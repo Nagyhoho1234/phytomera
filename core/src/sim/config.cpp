@@ -37,6 +37,10 @@ Json yaml_json(const YAML::Node& n) {
   int64_t integer = 0;
   auto parsed = std::from_chars(s.data(), s.data() + s.size(), integer);
   if (parsed.ec == std::errc{} && parsed.ptr == s.data() + s.size()) return integer;
+  uint64_t unsigned_integer = 0;
+  auto unsigned_parsed = std::from_chars(s.data(), s.data() + s.size(), unsigned_integer);
+  if (unsigned_parsed.ec == std::errc{} && unsigned_parsed.ptr == s.data() + s.size())
+    return unsigned_integer;
   char* end = nullptr;
   const double d = std::strtod(s.c_str(), &end);
   if (end == s.c_str() + s.size() && !s.empty() && std::isfinite(d)) return d;
@@ -75,7 +79,9 @@ Json read_document(const std::string& input) {
   if (!f) throw foundation::ErrorException({foundation::ErrorCode::io, "cannot read " + input, {}});
   std::ostringstream s;
   s << f.rdbuf();
-  return yaml_json(YAML::Load(s.str()));
+  const auto content = s.str();
+  if (Json::accept(content)) return Json::parse(content);
+  return yaml_json(YAML::Load(content));
 }
 Json read_weather_csv(const std::string& path) {
   std::ifstream input(std::filesystem::path(std::u8string(path.begin(), path.end())));

@@ -1,6 +1,7 @@
 ﻿#include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <set>
 #include <sstream>
 
@@ -31,6 +32,31 @@ TEST_CASE("Philox4x32-10 matches published zero-vector known answer", "[rng]") {
   REQUIRE(r[2] == 0xbc57ac4cu);
   REQUIRE(r[3] == 0x9b00dbd8u);
   REQUIRE(uniform(5, 1, 7) != uniform(5, 2, 7));
+}
+TEST_CASE("Run specifications preserve the full unsigned 64-bit seed range", "[rng]") {
+  auto selected = spec("tomato", "F");
+  selected["seed"] = std::numeric_limits<uint64_t>::max();
+  Simulation first(selected), replay(selected);
+  first.run_to(30);
+  replay.run_to(15);
+  replay.run_to(30);
+  REQUIRE(first.diagnostics()["seed"].get<uint64_t>() == std::numeric_limits<uint64_t>::max());
+  REQUIRE(first.diagnostics()["software"]["git_hash"].is_string());
+  REQUIRE(first.diagnostics()["software"]["abi"] == "0.1");
+  REQUIRE(first.snapshot(30) == replay.snapshot(30));
+  auto json_path = output() / "unsigned-seed.json";
+  write_json(json_path, selected);
+  auto from_json = read_document(json_path.string());
+  REQUIRE(from_json["seed"].is_number_unsigned());
+  REQUIRE(from_json["seed"].get<uint64_t>() == std::numeric_limits<uint64_t>::max());
+  Simulation file_replay(from_json);
+  file_replay.run_to(30);
+  REQUIRE(file_replay.snapshot(30) == first.snapshot(30));
+  auto yaml_path = output() / "unsigned-seed.yaml";
+  { std::ofstream yaml(yaml_path); yaml << "seed: 18446744073709551615\n"; }
+  REQUIRE(read_document(yaml_path.string())["seed"].get<uint64_t>() == std::numeric_limits<uint64_t>::max());
+  selected["seed"] = -1;
+  REQUIRE_THROWS(Simulation(selected));
 }
 TEST_CASE("Unit conversions and development clocks remain physically explicit", "[clock]") {
   REQUIRE(unit_scale("cm") == .01);

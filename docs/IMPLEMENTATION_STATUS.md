@@ -2,7 +2,9 @@
 
 Updated 2 December 2026. This is a working implementation record, not a declaration that the entire research programme is complete.
 
-The repository baseline was committed as `72e4d48`. Subsequent implementation, source-data and audit changes are committed separately. Literature mapping continues outside this software repository in `../literature/work/completion_2026-12-02/`; progress files identify the completed items and source pages. Two explicitly configured GPT-6.2 Sol high agents work on disjoint source batches.
+The repository baseline was committed as `72e4d48`. Subsequent implementation, source-data and audit changes are committed separately. Three explicitly configured GPT-6.2 Sol high mappers completed the available corpus outside this software repository: 198 core and 70 addendum map/CSV pairs. The two master tables contain 25,851 and 7,436 rows, respectively, and default evidence queries include both. The corpus audit is `../literature/work/completion_2026-12-02/mapping_corpus_audit.json`. Original Opus prose was preserved while 40 legacy addendum CSV companions were recovered.
+
+Two core records have no quantitative rows: the one-page `shared-051` conference abstract and `maize-090`, a review of the CERES-Maize book rather than the intended book itself. Addendum E12 covers selected thesis sections. These limitations are retained explicitly; record counts do not imply independent studies or complete model calibration.
 
 ## Working application
 
@@ -22,18 +24,22 @@ Maturity, first and repeated harvest, shoot cessation, canopy senescence and man
 
 | Check | Observed result |
 |---|---|
-| Integrated MSVC Release before latest weather/hardening additions | 73/73 native tests |
-| Same integrated Python run, with native evidence tests enabled | 181 passed, no skips |
+| Integrated MSVC Release | 80/80 native tests |
+| Same integrated Python run, with native evidence tests enabled | 196 passed, no skips |
 | Engine-free C# functional/report checks | 14 passed |
 | Unity EditMode, including production handles/jobs/bundles/layouts | 14 passed |
-| Latest completed backend compiler/sanitizer checkpoint | MSVC73/73, clang73/73, ASan71/71; no sanitizer errors |
-| Mono production player | Tomato211-day run; peak-leaf day106 scan with154 plant returns among3920 labelled returns |
-| IL2CPP production player | Maize150-day run/report passed |
+| Integrated compiler/sanitizer matrix | MSVC 80/80, clang 80/80, ASan 78/78; no sanitizer errors |
+| Production player matrix | All 18 crop × F/B/S × Mono/IL2CPP scenarios passed; all 9 backend hash comparisons matched |
+| Selected maturity endpoint | Actual maize player ended at physiological maturity on day 120, before configured harvest |
+| TLS workflow | Peak-leaf day 106 tomato scan produced 154 plant returns among 3920 labelled returns before the centered-raster refinement |
 | Off-screen production growth video | 300 frames,1280x720,30fps,NVENC,RTX A2000; manifest/hash written |
 | Independent LAS/LAZ readback | laspy parsed1.4/PF6,coordinates and exact organ/class/day extra fields |
 | DOCX | EN/HU OpenXML schema valid; both rendered through Word and visually inspected with Poppler |
+| Full report pagination | All 14 pages of an actual 211-day tomato report rendered and visually inspected |
+| Point-cloud rendering | All 44 benchmark configurations passed; 10 million points averaged 48 fps; 50 million point off-screen frame passed |
+| Ensembles | All 27 crop/model/seed runs passed, including zero and maximum uint64 seed |
 
-Later commits are being rerun against the same matrix. Per-command logs, JUnit XML and player manifests are under `out/logs/` and `out/test-results/`. An early IL2CPP run correctly failed when newly copied data and an older embedded native schema were mixed; refreshing matching native/data files resolved it. A full-path regression missed by ASCII worktree tests was caught by independent evidence tests and fixed with accented/Chinese template, parameter, command-line input and export path tests. Ordinary screen capture is unavailable in this unattended session; its experimental check was removed. Off-screen camera capture passed and remains the supported video path.
+Per-command logs, JUnit XML and player manifests are under `out/logs/` and `out/test-results/`. Verification found and fixed mismatched embedded-schema/data versions, Unicode path conversion, stale numeric-index counts, missing PLY class declarations and precision, ignored maturity-endpoint selection, and uint64 seed loss in file/report conversion. The supported rendering path is off-screen camera capture. Build helpers now preserve scene identities and restore the selected scripting backend rather than dirtying project settings.
 
 Reproduce the integrated checks from PowerShell:
 
@@ -47,4 +53,4 @@ The test script selects the installed native CLI for independent crop-evidence t
 
 ## Remaining work
 
-Mapping is still in progress. Source coverage and numerical conservation do not establish crop-model calibration or validated yield forecasts. The three variants explicitly retain scientific approximation status. Detailed cultivar morphology, stress/soil coupling, fully fitted reproductive/source-sink demand, free fractal mode and alternative architectural generators remain research/implementation work. Advanced beam divergence, multiple returns, waveforms and UAV/gantry/handheld/plot scanning remain outside the working TLS reference. Large-scene performance targets, compressed state archives, full application translation and broader user-interface acceptance still require completion. See [backend scope and evidence](BACKEND_COMPLETION.md) for precise native limits.
+Available-source mapping is complete. Source coverage and numerical conservation do not establish crop-model calibration or validated yield forecasts. The three variants explicitly retain scientific approximation status. Detailed cultivar morphology, stress/soil coupling, fully fitted reproductive/source-sink demand, free fractal mode and alternative architectural generators remain research/implementation work. Advanced beam divergence, multiple returns, waveforms and UAV/gantry/handheld/plot scanning remain outside the working TLS reference. Full production-application performance, compressed state archives, full application translation and broader user-interface acceptance still require completion. The 50 million point result is a renderer capacity check, not an end-to-end scan benchmark of that size. See [backend scope and evidence](BACKEND_COMPLETION.md) and [renderer results](../spikes/unity_pointcloud/RESULTS.md).

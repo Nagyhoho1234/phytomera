@@ -207,8 +207,8 @@ namespace CropSim.Runtime
                 var input = JObject.Parse(json);
                 var initial = JObject.Parse(Simulation.Snapshot(0));
                 string diagnostics = Simulation.Diagnostics();
-                Report = new RunReport { Crop = initial.Value<string>("crop") ?? "", Variant = initial.Value<string>("variant") ?? "B", Seed = JObject.Parse(diagnostics).Value<ulong?>("seed") ?? 42, Language = _language, Provenance = diagnostics };
                 var provenance = JObject.Parse(diagnostics);
+                Report = new RunReport { Crop = initial.Value<string>("crop") ?? "", Variant = initial.Value<string>("variant") ?? "B", Seed = ulong.Parse(provenance["seed"]?.ToString(Formatting.None) ?? "42", CultureInfo.InvariantCulture), Language = _language, Provenance = diagnostics };
                 Report.ProvenanceSummary = "Template hash " + provenance["template_hash"]?.ToString(Formatting.None) + ". " + provenance["limits"]?.ToString() + " Full source records: provenance.json.";
                 _activeJob = Simulation.RunUntilEndAsync();
             }

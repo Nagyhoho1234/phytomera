@@ -6,6 +6,7 @@
 #include <set>
 
 #include "cropsim/foundation/status.hpp"
+#include "cropsim/foundation/build_info.hpp"
 #include "cropsim/lsystem/lsystem.hpp"
 namespace cropsim::sim {
 namespace {
@@ -196,7 +197,8 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   }
   if (spec_.contains("seed") && (!spec_["seed"].is_number_unsigned() && !spec_["seed"].is_number_integer()))
     invalid("seed must be integer");
-  if (spec_.contains("seed") && spec_["seed"].get<int64_t>() < 0) invalid("seed must be nonnegative");
+  if (spec_.contains("seed") && !spec_["seed"].is_number_unsigned() && spec_["seed"].get<int64_t>() < 0)
+    invalid("seed must be nonnegative");
   seed_ = spec_.value("seed", uint64_t{42});
   const auto& life = template_["phenology"]["lifecycle"];
   if (life.empty()) invalid("template missing phenology.lifecycle; supply reviewed crop-specific lifecycle");
@@ -942,6 +944,7 @@ Simulation Simulation::from_bundle(const Json& bundle) {
 }
 Json Simulation::diagnostics() const {
   return {{"template_hash", hash128(template_.dump())},
+          {"software", Json::parse(foundation::build_info_json())},
           {"state_bytes", state_bytes_},
           {"memory_budget_bytes", memory_budget_},
           {"seed", seed_},
