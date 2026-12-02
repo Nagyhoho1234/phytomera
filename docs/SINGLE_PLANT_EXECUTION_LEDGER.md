@@ -1,0 +1,29 @@
+# Single-plant execution ledger
+
+Started 2026-12-02. Orchestrator owns coordination, review, clean merges and this ledger only; all implementation is delegated.
+
+## Starting inspection
+
+- Main: 487d65e, branch main, clean (including untracked status). Runtime checkpoint claimed by prior records: 99b1233; new verification pending.
+- Preserved clean worktrees: E:/cropsim_wt/core-completion at c8917b2; E:/cropsim_wt/crop-parameters at e8c5b64.
+- Initial agent inventory: root only. No Unity Editor, compiler, CTest or Python jobs found; existing Codex processes, Unity Hub and licensing service preserved.
+- No applicable AGENTS.md found in project/software ancestry or software tree. literature/now/AGENTS.md is retrieval-suite specific; no retrieval authorized by these assignments.
+- Explicit worker model overrides accepted by delegation API; current coordinator model is not changed or claimed changed.
+- Build helpers hardcode E:/cropsim. Workers warned to use explicit isolated source/build paths. Baseline worker initially owns native build/test slot. No Unity/GPU job assigned.
+
+## Active ownership
+
+| Package/subtask | Status | Owner; model/effort | Branch/worktree | Exact owned paths | Dependencies / contract | Tested commit / evidence | Next action |
+|---|---|---|---|---|---|---|---|
+| SP-01 contracts | running | /root/w0_contracts; gpt-6.2-sol high | sp/w0-contracts; E:/cropsim_wt/sp-w0-contracts | data/schema/run_spec.schema.json; data/schema/model_profile.schema.json; core/src/sim/config.cpp; core/src/sim/simulation.cpp (opt-in constructor/diagnostics only); core/CMakeLists.txt (schema embedding only); core/include/cropsim/sim/simulation.hpp (additive config only); tools/py/cropsim_tools/run_spec.py; tools/py/tests/test_run_spec_contract.py; tests/cpp/sim/test_run_spec_contract.cpp; tests/data/single_plant/contracts/**; docs/SINGLE_PLANT_CONTRACT_V1.md; docs/handoffs/W0_CONTRACTS.md | 487d65e; v1 candidate, not frozen | Pending; handoff records actual logs | Review proposal, preserve legacy/v2 compatibility |
+| SP-01 independent baseline | running | /root/w0_baseline; gpt-6.2-sol high | sp/w0-baseline; E:/cropsim_wt/sp-w0-baseline | tests/cpp/sim/test_single_plant_baseline.cpp; tools/py/tests/test_single_plant_baseline.py; tests/data/single_plant/baseline/**; docs/SINGLE_PLANT_BASELINE.md; docs/handoffs/W0_BASELINE.md | 487d65e; existing runtime behavior | Pending; out/logs/sp-w0-baseline | Establish fresh baseline, hashes and bundle/resume evidence |
+| SP-07 scientific audit | running | /root/w0_science; gpt-6.2-astra xhigh | sp/w0-science; E:/cropsim_wt/sp-w0-science | docs/SINGLE_PLANT_SCIENTIFIC_AUDIT.md; docs/handoffs/W0_SCIENCE.md | Local evidence, production read-only | Pending | Record cleared/held mechanisms; no archived code execution |
+| SP-02 / SP-04 shell | planned | Unassigned | Unassigned | Assign after v1 freeze | Wave 0 acceptance | None | Behavior-preserving extraction and editor |
+| SP-03 / SP-05 | planned | Unassigned | Unassigned | Assign after state contract | Wave 1 | None | Events/forcing and geometry |
+| SP-06 / SP-08 | planned | Unassigned | Unassigned | Assign after scenario integration | Waves 2-3 | None | Comparison and independent acceptance |
+| Optional SP-07 physiology | held | Unassigned | Unassigned | No production paths assigned | Source equation/units/supplement gates | No adoption | Must not block baseline release |
+| Release verification | planned | Unassigned | Main merged commit | Explicit build/output owner at milestone | Baseline acceptance gates | None | Compiler/sanitizer, Python/C#, Unity/player and workflow evidence |
+
+## Binding constraints
+
+Preserve both project scopes and research assets; Project 1 first. No biological algorithm changes in Wave 0. Keep current S gDM comparator, crop-specific origins/endpoints and named sets/F/B/S. A2-008, A2-012, A2-014 and A2-026 holds persist until supported by evidence. No parameter promotion from candidate tables. Four agents maximum including coordinator. All worker handoffs must be saved before reassignment.
