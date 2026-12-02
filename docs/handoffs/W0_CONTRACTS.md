@@ -56,3 +56,33 @@ The commands above ran against clean runtime commit `29f4a2afa18fbae6780d946a79b
 | Installed CLI run of the reduced-DM daily-weather fixture | Terminal day 3, resolved profile `reduced-dm/1` | `w0-contracts-cli-run.json`, bundle at `out/contract-run.json` |
 
 The positive CLI command was `out/install/msvc/Release/bin/cropsim.exe run tests/data/single_plant/contracts/rx958-reduced-weather.json --days 3 --out out/contract-run.json`. The Python suite exercised native evidence and generated ABI agreement with the installed artifacts, including malformed-template path reporting. `git diff --check` passed. The baseline fixtures are maintained by the independent baseline worker and are verified with this contract after integration.
+
+## Merged Wave 0 verification
+
+The integrated verification checkout was clean `main` at `d2a8c24e03aabc906cd2dcadc561b2d4f4939829` before and after the suite. The installed CLI reported clean Git revision `d2a8c24e03aa`, MSVC 19.51.36263.0 Release, ABI 0.1. The build, installed artifact checks, and combined test script exited 0.
+
+```powershell
+Set-Location E:/cropsim
+. ./scripts/env.ps1
+$env:CROPSIM_LITERATURE = Join-Path $script:ProjectRoot 'literature'
+powershell -NoProfile -File ./scripts/build.ps1 -Preset msvc -Config Release
+./out/install/msvc/Release/bin/cropsim.exe version --json
+powershell -NoProfile -File ./scripts/test.ps1 -Preset msvc -Config Release -Jobs 8 -Python -DotNet
+```
+
+- Native suite passed 92 tests, including the candidate contract, baseline compatibility, ABI, and CLI cases.
+- Full Python passed 246 tests and reproduced the two strict expected failures. All nine frozen F/B/S trajectories matched their 1,572 daily reference hashes. The 27 named crop, parameter-set, and variant combinations passed. The only six skips were the external parameter-table checks.
+- All 14 engine-free C# functional checks passed.
+- Legacy v2 still accepts edited embedded weather with a stale hash and may refuse to reopen a checkpoint saved at its exact memory budget. The strict probes reproduced both defects. V1 weather integrity is covered by the passing contract tests.
+
+The configured literature path existed before loading Visual Studio DevShell and did not resolve afterward. Restoring it after DevShell and explicitly selecting the installed main CLI and main Python package let all six skipped checks pass. The combined Python evidence is 252 passes and two expected failures.
+
+```powershell
+. ./scripts/devshell.ps1
+$env:CROPSIM_ROOT = 'E:\cropsim'
+$env:CROPSIM_LITERATURE = Join-Path $script:ProjectRoot 'literature'
+$env:CROPSIM_NATIVE_EXE = 'E:\cropsim\out\install\msvc\Release\bin\cropsim.exe'
+& $script:PythonExe -I -X utf8 -c "import pathlib, sys, pytest; sys.path.insert(0, 'E:/cropsim/tools/py'); import cropsim_tools; assert pathlib.Path(cropsim_tools.__file__).resolve().is_relative_to(pathlib.Path('E:/cropsim/tools/py').resolve()); raise SystemExit(pytest.main(['tools/py/tests/test_paramtable.py', '-q']))"
+```
+
+Logs under `E:\cropsim\out\logs\sp-w0-integrated\` include `msvc-release-build.log`, `msvc-release-version.json`, `msvc-release-test.log`, `msvc-release-ctest.xml`, `frozen-case-inventory.log`, `literature-environment.log`, and `msvc-release-paramtable-recheck.log`. This gate used MSVC Release and engine-free C# tests. Broader compiler, sanitizer, and Unity matrices remain later verification.
