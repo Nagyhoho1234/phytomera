@@ -1,6 +1,8 @@
 ﻿#include <cstring>
+#include <chrono>
 #include <filesystem>
 #include <string>
+#include <thread>
 
 #include <catch2/catch_test_macros.hpp>
 #include <nlohmann/json.hpp>
@@ -14,6 +16,7 @@ struct Api {
   DECLARE(cs_context_create)
   DECLARE(cs_context_destroy)
   DECLARE(cs_sim_create)
+  DECLARE(cs_job_status)
   DECLARE(cs_sim_destroy) DECLARE(cs_sim_run_to) DECLARE(cs_sim_current_day) DECLARE(cs_sim_snapshot_json)
       DECLARE(cs_sim_get_mesh) DECLARE(cs_lease_release) DECLARE(cs_sim_run_to_async) DECLARE(cs_job_wait)
           DECLARE(cs_job_progress) DECLARE(cs_job_cancel) DECLARE(cs_job_destroy) DECLARE(cs_scan_create)
@@ -33,6 +36,7 @@ struct Api {
     BIND(cs_context_create)
     BIND(cs_context_destroy)
     BIND(cs_sim_create)
+    BIND(cs_job_status)
     BIND(cs_sim_destroy) BIND(cs_sim_run_to) BIND(cs_sim_current_day) BIND(cs_sim_snapshot_json)
         BIND(cs_sim_get_mesh) BIND(cs_lease_release) BIND(cs_sim_run_to_async) BIND(cs_job_wait)
             BIND(cs_job_progress) BIND(cs_job_cancel) BIND(cs_job_destroy) BIND(cs_scan_create)
@@ -162,6 +166,60 @@ TEST_CASE("Scanner ABI returns leased labelled points and explicit fiction statu
   REQUIRE(first.x == static_cast<const cs_scan_point*>(view.data)->x);
   api().cs_lease_release(f.ctx, view.lease);
   api().cs_job_destroy(job);
+}
+
+TEST_CASE("Terminal asynchronous jobs release their target before readers", "[capi][job]") {
+  Fixture f;
+  REQUIRE(api().cs_sim_run_to(f.sim, 60) == CS_OK);
+  const auto observe_completion = [](cs_job* job, int iteration) {
+    if (iteration % 2 == 0) {
+      REQUIRE(api().cs_job_wait(job, 30000) == CS_OK);
+    } else {
+      const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(30);
+      cs_status status = CS_E_BUSY;
+      do {
+        REQUIRE(api().cs_job_status(job, &status) == CS_OK);
+        if (status == CS_E_BUSY) std::this_thread::yield();
+      } while (status == CS_E_BUSY && std::chrono::steady_clock::now() < deadline);
+      REQUIRE(status == CS_OK);
+    }
+  };
+  constexpr int repeats = 64;
+
+  SECTION("Scanner data is immediately readable") {
+    cs_scan* scanner = nullptr;
+    REQUIRE(api().cs_scan_create(
+                f.ctx, R"({"positions":[[2,0,1]],"target":[0,0,0.7],"angular_step_deg":2,"fov_deg":20})",
+                &scanner) == CS_OK);
+    for (int iteration = 0; iteration < repeats; ++iteration) {
+      CAPTURE(iteration);
+      cs_job* job = nullptr;
+      REQUIRE(api().cs_scan_run(scanner, f.sim, 60, 1, &job) == CS_OK);
+      observe_completion(job, iteration);
+      cs_buffer_view view{};
+      view.struct_size = sizeof(view);
+      REQUIRE(api().cs_scan_points(scanner, &view) == CS_OK);
+      REQUIRE(view.element_count > 0);
+      api().cs_lease_release(f.ctx, view.lease);
+      api().cs_job_destroy(job);
+    }
+    api().cs_scan_destroy(scanner);
+  }
+  SECTION("Simulation state and final progress are immediately readable") {
+    for (int iteration = 0; iteration < repeats; ++iteration) {
+      CAPTURE(iteration);
+      cs_job* job = nullptr;
+      REQUIRE(api().cs_sim_run_to_async(f.sim, 61, &job) == CS_OK);
+      observe_completion(job, iteration);
+      int32_t day = -1;
+      REQUIRE(api().cs_sim_current_day(f.sim, &day) == CS_OK);
+      CHECK(day == 61);
+      float progress = 0;
+      REQUIRE(api().cs_job_progress(job, &progress) == CS_OK);
+      CHECK(progress == 1);
+      api().cs_job_destroy(job);
+    }
+  }
 }
 
 TEST_CASE("Column tables retain typed columns and provenance after producer destruction", "[capi][table]") {

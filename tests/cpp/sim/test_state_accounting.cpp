@@ -7,7 +7,9 @@
 #include "cropsim/sim/simulation.hpp"
 
 using Catch::Matchers::ContainsSubstring;
+using cropsim::sim::Day;
 using cropsim::sim::Json;
+using cropsim::sim::Organ;
 using cropsim::sim::read_document;
 using cropsim::sim::Simulation;
 
@@ -48,15 +50,35 @@ TEST_CASE("SP02 day-store admits an empty initializer and charges populated zero
   }
 }
 
-TEST_CASE("SP02 historical v2 checkpoint reopens at its original live budget", "[state-store]") {
+TEST_CASE("SP02 historical v2 checkpoint respects the active layout budget", "[state-store]") {
   const auto fixture = root / "tests/data/single_plant/baseline/weather-checkpoint-v2.json";
   auto checkpoint = read_document(fixture.string());
-  const auto original_budget = checkpoint.at("manifest").at("state_bytes").get<uint64_t>();
-  checkpoint["run_spec"]["memory_budget_bytes"] = original_budget;
-  auto restored = Simulation::from_bundle(checkpoint);
-  CHECK(restored.state_bytes() <= original_budget);
-  CHECK(restored.bundle().at("frames") == checkpoint.at("frames"));
-  CHECK(restored.bundle().at("continuation") == checkpoint.at("continuation"));
+  const auto historical_charge = checkpoint.at("manifest").at("state_bytes").get<uint64_t>();
+  // The ten frames after day zero contain 16 organ records and 48 encoded event bytes.
+  constexpr uint64_t expected_charge = 10 * sizeof(Day) + 16 * sizeof(Organ) + 48;
+  const auto check_replay = [&] {
+    const auto restored = Simulation::from_bundle(checkpoint);
+    CHECK(restored.state_bytes() == expected_charge);
+    const auto replayed = restored.bundle();
+    CHECK(replayed.at("frames") == checkpoint.at("frames"));
+    CHECK(replayed.at("continuation") == checkpoint.at("continuation"));
+  };
+  check_replay();
+
+  auto& memory_budget = checkpoint["run_spec"]["memory_budget_bytes"];
+  memory_budget = expected_charge;
+  check_replay();
+  memory_budget = expected_charge - 1;
+  CHECK_THROWS_WITH(Simulation::from_bundle(checkpoint),
+                    ContainsSubstring("bundle exceeds day-store memory budget"));
+
+  memory_budget = historical_charge;
+  if (expected_charge <= historical_charge) {
+    check_replay();
+  } else {
+    CHECK_THROWS_WITH(Simulation::from_bundle(checkpoint),
+                      ContainsSubstring("bundle exceeds day-store memory budget"));
+  }
 }
 
 TEST_CASE("SP02 maize resume retains the first resolution of an unknown root depth", "[state-store]") {

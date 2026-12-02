@@ -59,6 +59,21 @@ std::shared_ptr<cs_job> get_job(cs_job* h) {
   auto it = jobs.find(h);
   return it == jobs.end() ? nullptr : it->second;
 }
+struct JobResult {
+  cs_status status;
+  std::string error;
+  bool complete_progress = false;
+};
+void publish_job_result(cs_job& job, JobResult result) {
+  // The target lock is already released. Synchronize terminal publication with job waiters.
+  {
+    std::lock_guard lock(job.mutex);
+    job.error = std::move(result.error);
+    if (result.complete_progress) job.progress = 1;
+    job.status = result.status;
+  }
+  job.cv.notify_all();
+}
 cs_status copy(const std::string& value, char* buf, size_t cap, size_t* needed) {
   if (needed) *needed = value.size() + 1;
   if (cap > 0 && !buf) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL output buffer");
@@ -284,22 +299,21 @@ CS_API cs_status CS_CALL cs_scan_run(cs_scan* h, cs_sim* sim, int32_t day, int32
   *out = job.get();
   auto seed = s->value->spec().value("seed", uint64_t{42});
   s->owner->pool->submit([scanner, job, mesh = std::move(mesh), day, seed, below] {
-    std::lock_guard guard(scanner->mutex);
+    JobResult result{CS_E_CANCELLED, {}};
     try {
-      if (job->cancel)
-        job->status = CS_E_CANCELLED;
-      else {
+      std::lock_guard guard(scanner->mutex);
+      if (!job->cancel) {
         scanner->points = cropsim::sim::scan(mesh, scanner->scanner, day, seed);
         scanner->fiction = below == 1;
-        job->progress = 1;
-        job->status = job->cancel ? CS_E_CANCELLED : CS_OK;
+        result.complete_progress = true;
+        result.status = job->cancel ? CS_E_CANCELLED : CS_OK;
       }
     } catch (...) {
       auto error = cropsim::foundation::error_from_current_exception();
-      job->error = error.message;
-      job->status = static_cast<cs_status>(error.code);
+      result.error = std::move(error.message);
+      result.status = static_cast<cs_status>(error.code);
     }
-    job->cv.notify_all();
+    publish_job_result(*job, std::move(result));
   });
   return CS_OK;
   CS_GUARD_END
@@ -399,11 +413,12 @@ CS_API cs_status CS_CALL cs_sim_run_to_async(cs_sim* h, int32_t day, cs_job** ou
   }
   *out = job.get();
   s->owner->pool->submit([s, job, target] {
-    std::unique_lock guard(s->mutex);
+    JobResult result{CS_OK, {}};
     try {
+      std::unique_lock guard(s->mutex);
       while (s->value && s->value->current_day() < target) {
         if (job->cancel) {
-          job->status = CS_E_CANCELLED;
+          result.status = CS_E_CANCELLED;
           break;
         }
         int previous = s->value->current_day();
@@ -411,16 +426,13 @@ CS_API cs_status CS_CALL cs_sim_run_to_async(cs_sim* h, int32_t day, cs_job** ou
         job->progress = static_cast<float>(s->value->current_day()) / static_cast<float>(std::max(1, target));
         if (s->value->at(s->value->current_day()).terminal) break;
       }
-      if (job->status == CS_E_BUSY) {
-        job->status = CS_OK;
-        job->progress = 1;
-      }
+      result.complete_progress = result.status == CS_OK;
     } catch (...) {
       auto error = cropsim::foundation::error_from_current_exception();
-      job->error = error.message;
-      job->status = static_cast<cs_status>(error.code);
+      result.error = std::move(error.message);
+      result.status = static_cast<cs_status>(error.code);
     }
-    job->cv.notify_all();
+    publish_job_result(*job, std::move(result));
   });
   return CS_OK;
   CS_GUARD_END
