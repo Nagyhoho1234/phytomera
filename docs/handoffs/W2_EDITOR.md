@@ -24,3 +24,26 @@ dotnet run --project tools/dotnet/CropSim.Core.Tests/CropSim.Core.Tests.csproj -
 ```
 
 Native candidate integration and Unity compilation are pending a reviewable SP-03 DLL and the reserved isolated Unity slot. The new case `CropSim.Tests.ScenarioEditorTests.V2EditorScheduleMatchesNativeResolvedPlanAndReplay` exercises that boundary. The exact DLL and both worktree commit identities should accompany the XML and Unity log when the gate runs. No Unity process was started in this checkpoint.
+
+## Isolated Unity against the first native preview
+
+Unity 6000.3.28f1 compiled editor source `9a898488de6f8bafb9989ff9311f100a66b70fbe` from checkout `006a3dd065a27f1766c16c288ab88f53614878a3`, which adds this documentation. The immutable SP-03 preview DLL at `E:/cropsim_wt/sp-w2-events/out/install/preview-173289b/bin/cropsim_native.dll` reports clean MSVC Release `173289bcb51b`, ABI 0.1. SHA-256 `8388b0a6a5ca198138ac6307185cd254f1ab825d11ae7edfc127f6a18767829a`.
+
+All 21 Unity EditMode cases passed with zero skips, exit 0, on the NVIDIA RTX A2000 12GB. This includes the positive v2 editor save/reload, sorted plan and v3 checkpoint/replay case. The continued run matched the continuous run over days 0–45. The compiled assembly contained the expected add, apply, cancel, playback target, stable ID and exploratory topping labels, including the en dash and middle dot. The Unicode probe checked the compiled text and the source encoding. Unity reported no C# errors.
+
+Evidence under `E:/cropsim_wt/sp-w2-editor/out/logs/sp-w2-editor` comprises `editmode-9a89848-native-173289b.xml`, `editmode-9a89848-native-173289b.log`, `native-build-info-173289b.log` and `compiled-labels-9a89848-native-173289b.log`.
+
+The legacy production EditMode tests use a fixed local DLL path. An isolated copy of the exact preview was installed at `out/install/msvc/Release/bin/cropsim_native.dll` for that path. The existing A/B loader stubs were copied from the verified main outputs into the matching isolated `spikes/native_stub/out/bin_A/Release` and `bin_B/Release` paths. Reproduce from the isolated editor root with profiles disabled:
+
+```powershell
+. ./scripts/process_errors.ps1
+$root = (Get-Location).Path
+$logs = Join-Path $root 'out/logs/sp-w2-editor'
+$env:CROPSIM_NATIVE_DIR = 'E:\cropsim_wt\sp-w2-events\out\install\preview-173289b\bin'
+$env:CROPSIM_DATA_DIR = Join-Path $root 'data'
+$unityArgs = @('-batchmode', '-projectPath', (Join-Path $root 'unity/CropSim'), '-runTests', '-testPlatform', 'EditMode', '-testResults', (Join-Path $logs 'editmode-9a89848-native-173289b.xml'), '-logFile', (Join-Path $logs 'editmode-9a89848-native-173289b.log'))
+$editor = Start-Process 'C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe' -ArgumentList $unityArgs -WindowStyle Hidden -Wait -PassThru
+$editor.ExitCode
+```
+
+The independent review's malformed-bundle findings remain open against this preview. The final editor gate uses the corrected native candidate. The isolated Unity process exited and the slot was released.
