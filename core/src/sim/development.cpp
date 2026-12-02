@@ -72,7 +72,7 @@ Simulation::Development Simulation::advance_development(StepDraft& draft, double
                             param("leaves_above_final_truss", 2);
     if (trusses >= limit && opening.leaf_count >= cap_leaf) capped = opening.leaf_count;
   }
-  if (d.day >= emerge && capped == 0 && d.maturity_day == 0)
+  if (d.day >= emerge && capped == 0 && d.maturity_day == 0 && !draft.continuation.primary_shoot_topped)
     draft.continuation.leaf_progress += rate * std::sqrt(stress);
   int maxleaf = static_cast<int>(param("max_leaf_count", crop_ == "maize"    ? 20
                                                          : crop_ == "potato" ? 35
@@ -171,6 +171,7 @@ Simulation::Development Simulation::advance_development(StepDraft& draft, double
   const auto prior = d.organs;
   for (const auto& o : prior)
     if (o.type == "inflorescence" && !o.reproductive_started && d.flowering_day > 0 &&
+        (!versioned_management_ || !o.removed) &&
         o.development_age >= param("anthesis_delay_days", 25)) {
       d.organs[o.id - 1].reproductive_started = true;
       auto flower = append_organ(d, "flower", o.id, o.b, {o.b.x + .012, o.b.y, o.b.z}, .012);

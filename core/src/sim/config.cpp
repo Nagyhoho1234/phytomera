@@ -15,6 +15,7 @@
 #include "crop_schema.hpp"
 #include "model_profile_schema.hpp"
 #include "run_spec_schema.hpp"
+#include "run_spec_v2_schema.hpp"
 namespace cropsim::sim {
 namespace {
 [[noreturn]] void error(const std::string& text) {
@@ -43,20 +44,30 @@ class RunSpecSchemaErrors : public nlohmann::json_schema::error_handler {
   std::string path_, reason_;
 };
 void check_run_spec_schema(const Json& spec) {
-  static const nlohmann::json_schema::json_validator validator(
-      Json::parse(embedded::run_spec_schema), [](const nlohmann::json_uri& uri, Json& schema) {
-        const auto& profile = model_profile_schema();
-        if (uri.location() != profile.at("$id").get<std::string>())
-          throw std::logic_error("unrecognized embedded run spec schema: " + uri.location());
-        schema = profile;
-      });
+  static const auto v1_schema = Json::parse(embedded::run_spec_schema);
+  const auto load_schema = [](const nlohmann::json_uri& uri, Json& schema) {
+    const auto& profile = model_profile_schema();
+    if (uri.location() == profile.at("$id").get_ref<const std::string&>()) {
+      schema = profile;
+    } else if (uri.location() == v1_schema.at("$id").get_ref<const std::string&>()) {
+      schema = v1_schema;
+    } else {
+      throw std::logic_error("unrecognized embedded run spec schema: " + uri.location());
+    }
+  };
+  static const nlohmann::json_schema::json_validator v1(v1_schema, load_schema);
   RunSpecSchemaErrors errors;
   // The native schema validator bounds integers as int64_t. Check the two
-  // uint64 fields exactly in prepare_run_spec_v1 and omit them here.
+  // uint64 fields exactly before schema validation and omit them here.
   auto shape = spec;
   shape.erase("seed");
   shape.erase("memory_budget_bytes");
-  validator.validate(shape, errors);
+  if (spec.at("run_spec_version") == 2) {
+    static const nlohmann::json_schema::json_validator v2(Json::parse(embedded::run_spec_v2_schema), load_schema);
+    v2.validate(shape, errors);
+  } else {
+    v1.validate(shape, errors);
+  }
   errors.check();
 }
 void check_finite(const Json& value, const Json::json_pointer& pointer = Json::json_pointer{}) {
@@ -261,12 +272,13 @@ uint64_t read_memory_budget_v1(const Json& spec, uint64_t fallback) {
     run_error("/memory_budget_bytes", "must be at least 1024 bytes");
   return budget;
 }
-void prepare_run_spec_v1(Json& spec) {
+void prepare_versioned_run_spec(Json& spec) {
   check_finite(spec);
   (void)unsigned_run_value(spec, "seed", 42);
   (void)read_memory_budget_v1(spec, 512ull * 1024 * 1024);
-  if (!spec.at("run_spec_version").is_number_integer() || spec.at("run_spec_version") != 1)
-    run_error("/run_spec_version", "only integer version 1 is supported");
+  const auto& version = spec.at("run_spec_version");
+  if (!version.is_number_integer() || (version != 1 && version != 2))
+    run_error("/run_spec_version", "expected integer version 1 or 2");
   check_run_spec_schema(spec);
   check_evidence_pointers(spec);
   const auto& profiles = model_profile_schema().at("x-cropsim-profiles");

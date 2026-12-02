@@ -1,0 +1,23 @@
+{
+  "run_spec_version": 2,
+  "template": "../../../../data/crops/tomato/tomato.yaml",
+  "paramset": "rx958_managed_reference",
+  "model_profile": {"id": "reduced-dm", "version": 1},
+  "seed": 42,
+  "scenario": {"harvest": "keep_ripe", "leaf_removal": false},
+  "scenario_info": {
+    "id": "rx958-scheduled-apex-arrest",
+    "label": "Exploratory apex arrest and leaf removal",
+    "evidence": [
+      {"path": "/management/events", "conf": "D", "note": "The day-42 eventless reference contains these leaves and an active main stem. The scheduled actions are exploratory."}
+    ]
+  },
+  "management": {
+    "events": [
+      {"id": "prune-after-growth", "day": 43, "phase": "end_of_day", "action": "prune", "target": {"kind": "organ", "id": 9}},
+      {"id": "prune-leaf-7", "day": 43, "phase": "start_of_day", "action": "prune", "target": {"kind": "organ", "id": 7}},
+      {"id": "stop-primary", "day": 43, "phase": "start_of_day", "action": "top", "target": {"kind": "primary_shoot"}},
+      {"id": "prune-leaf-5", "day": 43, "phase": "start_of_day", "action": "prune", "target": {"kind": "organ", "id": 5}}
+    ]
+  }
+}

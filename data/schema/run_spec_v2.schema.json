@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cropsim.invalid/schema/run_spec_v2.schema.json",
+  "title": "Single-plant run specification, v2",
+  "description": "V1 prescribed inputs with optional scheduled tomato management.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_spec_version", "template"],
+  "properties": {
+    "run_spec_version": { "type": "integer", "const": 2 },
+    "template": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/template" },
+    "paramset": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/paramset" },
+    "model_profile": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/model_profile" },
+    "variant": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/variant" },
+    "variants": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/variants" },
+    "seed": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/seed" },
+    "memory_budget_bytes": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/memory_budget_bytes" },
+    "max_days": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/max_days" },
+    "fractal_mode": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/fractal_mode" },
+    "clock": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/clock" },
+    "scenario": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/scenario" },
+    "overrides": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/overrides" },
+    "scenario_info": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/scenario_info" },
+    "management": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "termination_day": {
+          "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/management/properties/termination_day"
+        },
+        "first_harvest_day": {
+          "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/management/properties/first_harvest_day"
+        },
+        "events": { "type": "array", "items": { "$ref": "#/definitions/event" } }
+      }
+    },
+    "environment": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/environment" }
+  },
+  "definitions": {
+    "primary_shoot_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": { "kind": { "const": "primary_shoot" } }
+    },
+    "organ_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "const": "organ" },
+        "id": { "type": "integer", "minimum": 1, "maximum": 4294967295 }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "day", "phase", "action", "target"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+        "day": { "type": "integer", "minimum": 1, "maximum": 5000 },
+        "phase": { "enum": ["start_of_day", "end_of_day"] },
+        "action": { "enum": ["top", "prune", "harvest"] },
+        "target": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "action": { "const": "top" } } },
+          "then": {
+            "properties": {
+              "phase": { "const": "start_of_day" },
+              "target": { "$ref": "#/definitions/primary_shoot_target" }
+            }
+          },
+          "else": { "properties": { "target": { "$ref": "#/definitions/organ_target" } } }
+        },
+        {
+          "if": { "properties": { "action": { "const": "harvest" } } },
+          "then": { "properties": { "phase": { "const": "end_of_day" } } }
+        }
+      ]
+    }
+  }
+}

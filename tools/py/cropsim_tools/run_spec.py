@@ -1,4 +1,4 @@
-"""Validate a v1 single-plant run specification before passing it to CropSim."""
+"""Validate a versioned single-plant run specification before passing it to CropSim."""
 
 from __future__ import annotations
 
@@ -24,14 +24,33 @@ def _read_schema(name: str) -> dict[str, Any]:
     return json.loads((data_dir() / "schema" / name).read_text(encoding="utf-8"))
 
 
-@lru_cache(maxsize=1)
-def _contract() -> tuple[Draft7Validator, dict[str, Any]]:
+def _inline_v1_refs(value: Any, source: dict[str, Any]) -> Any:
+    if isinstance(value, dict):
+        prefix = source["$id"] + "#/"
+        ref = value.get("$ref", "")
+        if ref.startswith(prefix):
+            part = source
+            for key in ref[len(prefix):].split("/"):
+                part = part[key]
+            return part
+        return {key: _inline_v1_refs(child, source) for key, child in value.items()}
+    if isinstance(value, list):
+        return [_inline_v1_refs(child, source) for child in value]
+    return value
+
+
+@lru_cache(maxsize=2)
+def _contract(version: int) -> tuple[Draft7Validator, dict[str, Any]]:
     run_schema = _read_schema("run_spec.schema.json")
     profile_schema = _read_schema("model_profile.schema.json")
     if run_schema["properties"]["model_profile"]["$ref"] != profile_schema["$id"]:
         raise ValueError("unrecognized model profile schema reference")
     # Resolve the reference from the checkout, including with jsonschema 4.17.
     run_schema["properties"]["model_profile"] = {key: value for key, value in profile_schema.items() if key != "$schema"}
+    if version == 2:
+        v2_schema = _inline_v1_refs(_read_schema("run_spec_v2.schema.json"), run_schema)
+        v2_schema["definitions"] = {**run_schema["definitions"], **v2_schema["definitions"]}
+        run_schema = v2_schema
     return _CandidateValidator(run_schema), profile_schema["x-cropsim-profiles"]
 
 
@@ -64,8 +83,37 @@ def _points_to_input(spec: dict[str, Any], pointer: str) -> bool:
     return True
 
 
+def _check_events(spec: dict[str, Any]) -> list[dict[str, str]]:
+    management = spec.get("management", {})
+    ids: set[str] = set()
+    targets: set[tuple[int, int]] = set()
+    topped = False
+    bounds = [day for day in (spec.get("max_days"), management.get("termination_day")) if day]
+    errors = []
+    for i, event in enumerate(management.get("events", [])):
+        path = f"/management/events/{i}"
+        event_id, day = event["id"], event["day"]
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", event_id):
+            errors.append({"path": f"{path}/id", "message": "invalid ASCII event identifier"})
+        if event_id in ids:
+            errors.append({"path": f"{path}/id", "message": "duplicate event identifier"})
+        ids.add(event_id)
+        if bounds and day > min(bounds):
+            errors.append({"path": f"{path}/day", "message": "event day exceeds configured hard horizon"})
+        if event["action"] == "top":
+            if topped:
+                errors.append({"path": f"{path}/target", "message": "primary shoot can be topped once"})
+            topped = True
+        else:
+            target = day, event["target"]["id"]
+            if target in targets:
+                errors.append({"path": f"{path}/target", "message": "duplicate same-day management target"})
+            targets.add(target)
+    return errors
+
+
 def validate_run_spec(spec: Any) -> list[dict[str, str]]:
-    """Return v1 schema and document-local issues with JSON Pointer locations.
+    """Return versioned schema and document-local issues with JSON Pointer locations.
 
     The native constructor resolves crop files, overrides, and file-based weather.
     Its run entry point checks coverage against the requested terminal horizon.
@@ -73,7 +121,8 @@ def validate_run_spec(spec: Any) -> list[dict[str, str]]:
     errors = _nonfinite(spec)
     if errors:
         return errors
-    validator, profiles = _contract()
+    version = 2 if isinstance(spec, dict) and spec.get("run_spec_version") == 2 else 1
+    validator, profiles = _contract(version)
     errors = [{"path": _pointer(issue.absolute_path), "message": issue.message} for issue in validator.iter_errors(spec)]
     if errors:
         return errors
@@ -106,6 +155,8 @@ def validate_run_spec(spec: Any) -> list[dict[str, str]]:
                 "path": f"/environment/daily_weather/{i - 1}/day",
                 "message": "expected consecutive days beginning at 1",
             })
+    if version == 2:
+        errors.extend(_check_events(spec))
     return errors
 
 
