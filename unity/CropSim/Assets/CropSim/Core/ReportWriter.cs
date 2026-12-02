@@ -32,33 +32,58 @@ namespace CropSim.Core
                     Paragraph(x, Labels.Get("evidence", report.Language));
                     Paragraph(x, Labels.Get("crop", report.Language) + ": " + report.Crop + "; variant " + report.Variant + "; seed " + report.Seed);
                     Paragraph(x, Labels.Get("lifecycle", report.Language) + ": " + report.Lifecycle);
-                    Paragraph(x, report.Provenance);
+                    Paragraph(x, string.IsNullOrEmpty(report.ProvenanceSummary) ? report.Provenance : report.ProvenanceSummary);
                     string[] keys = report.Days.SelectMany(d => d.Metrics.Keys).Distinct().OrderBy(k => k, StringComparer.Ordinal).ToArray();
-                    x.WriteStartElement("w", "tbl", W);
-                    x.WriteStartElement("w", "tblPr", W); x.WriteStartElement("w", "tblW", W); x.WriteAttributeString("w", "w", W, "0"); x.WriteAttributeString("w", "type", W, "auto"); x.WriteEndElement(); x.WriteEndElement();
-                    x.WriteStartElement("w", "tblGrid", W);
-                    for (int i = 0; i < keys.Length + 2; i++) { x.WriteStartElement("w", "gridCol", W); x.WriteAttributeString("w", "w", W, (14000 / (keys.Length + 2)).ToString(CultureInfo.InvariantCulture)); x.WriteEndElement(); }
+                    bool hu = report.Language == "hu";
+                    Paragraph(x, hu ? "A napi mutatók összesítése" : "Summary of daily metrics", true);
+                    StartTable(x, 6);
+                    Row(x, hu ? new[] { "Mutató", "N", "Minimum", "Maximum", "Átlag", "Utolsó érték" } : new[] { "Metric", "N", "Minimum", "Maximum", "Mean", "Final value" }, true);
+                    foreach (string key in keys)
+                    {
+                        var values = report.Days.Where(d => d.Metrics.ContainsKey(key)).Select(d => d.Metrics[key]).ToArray(); var stats = new SeriesStats(values);
+                        Row(x, new[] { key.Replace('_', ' '), stats.Count.ToString(CultureInfo.InvariantCulture), Number(stats.Min), Number(stats.Max), Number(stats.Mean), Number(values.Last()) }, false);
+                    }
                     x.WriteEndElement();
-                    Row(x, new[] { Labels.Get("day", report.Language), "stage" }.Concat(keys).ToArray(), true);
+                    Paragraph(x, hu ? "Kiválasztott napi mutatók" : "Selected daily metrics", true);
+                    Paragraph(x, hu ? "A teljes napi táblázat a metrics.tsv fájlban, a források és becslések a provenance.json fájlban találhatók." : "The complete daily table is in metrics.tsv. Sources, estimated coefficients and model limits are in provenance.json.");
+                    string[] selected = new[] { "height_m", "leaf_area_m2", "leaf_count", "biomass_g", "harvest_g", "thermal_time_degC_day" }.Where(keys.Contains).ToArray();
+                    StartTable(x, selected.Length + 1);
+                    Row(x, new[] { Labels.Get("day", report.Language) }.Concat(selected.Select(k => k.Replace('_', ' '))).ToArray(), true);
                     foreach (var day in report.Days)
-                        Row(x, new[] { day.Day.ToString(CultureInfo.InvariantCulture), day.Stage }.Concat(keys.Select(k => day.Metrics.TryGetValue(k, out double v) ? v.ToString("G8", CultureInfo.InvariantCulture) : "")).ToArray(), false);
+                        Row(x, new[] { day.Day.ToString(CultureInfo.InvariantCulture) }.Concat(selected.Select(k => day.Metrics.TryGetValue(k, out double v) ? Number(v) : "")).ToArray(), false);
                     x.WriteEndElement();
-                    x.WriteStartElement("w", "sectPr", W); x.WriteStartElement("w", "pgSz", W); x.WriteAttributeString("w", "w", W, "16838"); x.WriteAttributeString("w", "h", W, "11906"); x.WriteAttributeString("w", "orient", W, "landscape"); x.WriteEndElement(); x.WriteEndElement();
+                    x.WriteStartElement("w", "sectPr", W); x.WriteStartElement("w", "pgSz", W); Attr(x, "w", "15840"); Attr(x, "h", "12240"); Attr(x, "orient", "landscape"); x.WriteEndElement();
+                    x.WriteStartElement("w", "pgMar", W); foreach (string side in new[] { "top", "right", "bottom", "left" }) Attr(x, side, "720"); x.WriteEndElement(); x.WriteEndElement();
                     x.WriteEndElement(); x.WriteEndElement(); x.WriteEndDocument();
                 }
             }
+        }
+        static string Number(double value) => value.ToString("G6", CultureInfo.InvariantCulture);
+        static void Attr(XmlWriter x, string name, string value) => x.WriteAttributeString("w", name, W, value);
+        static void StartTable(XmlWriter x, int columns)
+        {
+            x.WriteStartElement("w", "tbl", W); x.WriteStartElement("w", "tblPr", W);
+            x.WriteStartElement("w", "tblW", W); Attr(x, "w", "14400"); Attr(x, "type", "dxa"); x.WriteEndElement();
+            x.WriteStartElement("w", "tblBorders", W);
+            foreach (string edge in new[] { "top", "left", "bottom", "right", "insideH", "insideV" }) { x.WriteStartElement("w", edge, W); Attr(x, "val", "single"); Attr(x, "sz", "4"); Attr(x, "color", "D9D9D9"); x.WriteEndElement(); }
+            x.WriteEndElement(); x.WriteStartElement("w", "tblCellMar", W);
+            foreach (string edge in new[] { "top", "left", "bottom", "right" }) { x.WriteStartElement("w", edge, W); Attr(x, "w", "90"); Attr(x, "type", "dxa"); x.WriteEndElement(); }
+            x.WriteEndElement(); x.WriteEndElement(); x.WriteStartElement("w", "tblGrid", W);
+            for (int i = 0; i < columns; i++) { x.WriteStartElement("w", "gridCol", W); Attr(x, "w", (14400 / columns).ToString(CultureInfo.InvariantCulture)); x.WriteEndElement(); } x.WriteEndElement();
         }
         static void Row(XmlWriter x, string[] cells, bool header)
         {
             x.WriteStartElement("w", "tr", W);
             if (header) { x.WriteStartElement("w", "trPr", W); x.WriteStartElement("w", "tblHeader", W); x.WriteEndElement(); x.WriteEndElement(); }
-            foreach (string cell in cells) { x.WriteStartElement("w", "tc", W); Paragraph(x, cell, header); x.WriteEndElement(); }
+            foreach (string cell in cells) { x.WriteStartElement("w", "tc", W); x.WriteStartElement("w", "tcPr", W); if (header) { x.WriteStartElement("w", "shd", W); Attr(x, "val", "clear"); Attr(x, "fill", "E8EDF2"); x.WriteEndElement(); } x.WriteStartElement("w", "vAlign", W); Attr(x, "val", "center"); x.WriteEndElement(); x.WriteEndElement(); Paragraph(x, cell, header); x.WriteEndElement(); }
             x.WriteEndElement();
         }
         static void Paragraph(XmlWriter x, string text, bool bold = false)
         {
-            x.WriteStartElement("w", "p", W); x.WriteStartElement("w", "r", W);
-            if (bold) { x.WriteStartElement("w", "rPr", W); x.WriteStartElement("w", "b", W); x.WriteEndElement(); x.WriteEndElement(); }
+            x.WriteStartElement("w", "p", W); x.WriteStartElement("w", "pPr", W); x.WriteStartElement("w", "spacing", W); Attr(x, "after", "80"); x.WriteEndElement(); x.WriteEndElement(); x.WriteStartElement("w", "r", W);
+            x.WriteStartElement("w", "rPr", W); x.WriteStartElement("w", "rFonts", W); Attr(x, "ascii", "Calibri"); Attr(x, "hAnsi", "Calibri"); x.WriteEndElement();
+            if (bold) { x.WriteStartElement("w", "b", W); x.WriteEndElement(); }
+            x.WriteStartElement("w", "sz", W); Attr(x, "val", "20"); x.WriteEndElement(); x.WriteEndElement();
             x.WriteStartElement("w", "t", W); x.WriteAttributeString("xml", "space", "http://www.w3.org/XML/1998/namespace", "preserve"); x.WriteString(text ?? ""); x.WriteEndElement(); x.WriteEndElement(); x.WriteEndElement();
         }
         static void Text(ZipArchive zip, string name, string text)

@@ -19,6 +19,7 @@ namespace CropSim.Core
     public sealed class RunReport
     {
         public string Crop = "", Variant = "B", Language = "en", Lifecycle = "", Provenance = "";
+        public string ProvenanceSummary = "";
         public ulong Seed;
         public List<DaySummary> Days = new List<DaySummary>();
         public const string EvidenceStatement = "Simulated, literature-driven data; not observations or a validated yield forecast.";

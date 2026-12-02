@@ -41,7 +41,8 @@ namespace CropSim.Native
         readonly delegate* unmanaged[Cdecl]<IntPtr, MeshRequest*, MeshView*, int> _mesh;
         readonly delegate* unmanaged[Cdecl]<IntPtr, int, byte*, int> _hash;
 
-        public SimulationSession(NativeCore core, NativeContext context, string runSpecJson)
+        public SimulationSession(NativeCore core, NativeContext context, string runSpecJson) : this(core, context, runSpecJson, IntPtr.Zero) { }
+        SimulationSession(NativeCore core, NativeContext context, string runSpecJson, IntPtr imported)
         {
             _core = core ?? throw new ArgumentNullException(nameof(core));
             _context = context ?? throw new ArgumentNullException(nameof(context));
@@ -55,9 +56,12 @@ namespace CropSim.Native
             _diagnostics = core.Functions.cs_sim_get_diagnostics;
             _mesh = (delegate* unmanaged[Cdecl]<IntPtr, MeshRequest*, MeshView*, int>)core.ExportAddress("cs_sim_get_mesh");
             _hash = core.Functions.cs_sim_state_hash;
-            byte[] data = Encoding.UTF8.GetBytes((runSpecJson ?? throw new ArgumentNullException(nameof(runSpecJson))) + "\0");
-            IntPtr handle;
-            fixed (byte* p = data) Check(_create(context.Handle, p, &handle));
+            IntPtr handle = imported;
+            if (handle == IntPtr.Zero)
+            {
+                byte[] data = Encoding.UTF8.GetBytes((runSpecJson ?? throw new ArgumentNullException(nameof(runSpecJson))) + "\0");
+                fixed (byte* p = data) Check(_create(context.Handle, p, &handle));
+            }
             _simulation = handle;
             context.AddChild(this);
         }
@@ -67,6 +71,29 @@ namespace CropSim.Native
         public int SafetyLastDay { get { Alive(); int day; Check(_last(_simulation, &day)); return day; } }
         public void RunTo(int day) { Alive(); Check(_run(_simulation, day)); }
         public void RunUntilEnd() => RunTo(-1);
+        public static SimulationSession LoadBundle(NativeCore core, NativeContext context, string path)
+        {
+            var data = Encoding.UTF8.GetBytes(path + "\0"); IntPtr handle = IntPtr.Zero; int status;
+            fixed (byte* p = data) status = core.Functions.cs_bundle_load(context.Handle, p, &handle);
+            if (status != 0) throw new InvalidOperationException("Bundle status " + status + ": " + core.LastErrorMessage());
+            try { return new SimulationSession(core, context, null, handle); }
+            catch { core.Functions.cs_sim_destroy(handle); throw; }
+        }
+        public void SaveBundle(string path)
+        {
+            Alive(); var data = Encoding.UTF8.GetBytes(path + "\0"); fixed (byte* p = data) Check(_core.Functions.cs_bundle_save(_simulation, p, null));
+        }
+        public void ExportMesh(string path, int day, string format = "obj")
+        {
+            Alive(); var data = Encoding.UTF8.GetBytes(path + "\0"); var kind = Encoding.UTF8.GetBytes(format + "\0");
+            var request = new Generated.cs_mesh_request { struct_size = (uint)sizeof(Generated.cs_mesh_request), day = day, lod = 0, organ_group_mask = ulong.MaxValue };
+            fixed (byte* p = data) fixed (byte* f = kind) Check(_core.Functions.cs_export_mesh(_simulation, &request, p, f));
+        }
+        public void ExportOrgans(string path, int day)
+        {
+            Alive(); var data = Encoding.UTF8.GetBytes(path + "\0"); var kind = Encoding.UTF8.GetBytes("json\0");
+            fixed (byte* p = data) fixed (byte* f = kind) Check(_core.Functions.cs_export_organs(_simulation, day, p, f));
+        }
         public NativeJob RunUntilEndAsync()
         {
             Alive(); IntPtr job = IntPtr.Zero; Check(_runAsync(_simulation, -1, &job)); return new NativeJob(_core, _context, job);

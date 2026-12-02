@@ -1,5 +1,7 @@
 import math
+
 import pytest
+
 from cropsim_tools.ensemble import aggregate, run_ensemble
 
 

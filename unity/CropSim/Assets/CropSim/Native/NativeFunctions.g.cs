@@ -13,6 +13,15 @@ namespace CropSim.Native.Generated
         public ulong lease;
     }
     [StructLayout(LayoutKind.Sequential)]
+    public unsafe struct cs_column
+    {
+        public byte* name;
+        public byte* unit;
+        public uint type;
+        public uint stride;
+        public void* data;
+    }
+    [StructLayout(LayoutKind.Sequential)]
     public unsafe struct cs_context_desc
     {
         public uint struct_size;
@@ -63,6 +72,15 @@ namespace CropSim.Native.Generated
         public ushort day;
     }
     [StructLayout(LayoutKind.Sequential)]
+    public unsafe struct cs_table_view
+    {
+        public uint struct_size;
+        public ulong row_count;
+        public uint column_count;
+        public cs_column* columns;
+        public ulong lease;
+    }
+    [StructLayout(LayoutKind.Sequential)]
     public unsafe struct cs_vertex
     {
         public float x;
@@ -87,6 +105,7 @@ namespace CropSim.Native.Generated
         public readonly delegate* unmanaged[Cdecl]<IntPtr, byte*, byte*, int> cs_export_cloud;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, cs_mesh_request*, byte*, byte*, int> cs_export_mesh;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, int, byte*, byte*, int> cs_export_organs;
+        public readonly delegate* unmanaged[Cdecl]<IntPtr, int, byte*, int> cs_export_rsml;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, void> cs_job_cancel;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, void> cs_job_destroy;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, float*, int> cs_job_progress;
@@ -108,10 +127,14 @@ namespace CropSim.Native.Generated
         public readonly delegate* unmanaged[Cdecl]<IntPtr, cs_mesh_request*, cs_mesh_view*, int> cs_sim_get_mesh;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, int*, int> cs_sim_last_day;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, byte*, UIntPtr, UIntPtr*, int> cs_sim_metrics_json;
+        public readonly delegate* unmanaged[Cdecl]<IntPtr, cs_table_view*, int> cs_sim_metrics_table;
+        public readonly delegate* unmanaged[Cdecl]<IntPtr, int, cs_table_view*, int> cs_sim_organ_table;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, byte*, UIntPtr, UIntPtr*, int> cs_sim_parameter_json;
+        public readonly delegate* unmanaged[Cdecl]<IntPtr, cs_table_view*, int> cs_sim_parameter_table;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, int, int> cs_sim_run_to;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, int, IntPtr*, int> cs_sim_run_to_async;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, int, byte*, UIntPtr, UIntPtr*, int> cs_sim_snapshot_json;
+        public readonly delegate* unmanaged[Cdecl]<IntPtr, cs_table_view*, int> cs_sim_stage_table;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, int, byte*, int> cs_sim_state_hash;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, byte*, byte*, byte*, int> cs_template_hash;
         public readonly delegate* unmanaged[Cdecl]<IntPtr, byte*, byte*, byte*, UIntPtr, UIntPtr*, int> cs_template_options;
@@ -129,6 +152,7 @@ namespace CropSim.Native.Generated
             cs_export_cloud = (delegate* unmanaged[Cdecl]<IntPtr, byte*, byte*, int>)resolve("cs_export_cloud");
             cs_export_mesh = (delegate* unmanaged[Cdecl]<IntPtr, cs_mesh_request*, byte*, byte*, int>)resolve("cs_export_mesh");
             cs_export_organs = (delegate* unmanaged[Cdecl]<IntPtr, int, byte*, byte*, int>)resolve("cs_export_organs");
+            cs_export_rsml = (delegate* unmanaged[Cdecl]<IntPtr, int, byte*, int>)resolve("cs_export_rsml");
             cs_job_cancel = (delegate* unmanaged[Cdecl]<IntPtr, void>)resolve("cs_job_cancel");
             cs_job_destroy = (delegate* unmanaged[Cdecl]<IntPtr, void>)resolve("cs_job_destroy");
             cs_job_progress = (delegate* unmanaged[Cdecl]<IntPtr, float*, int>)resolve("cs_job_progress");
@@ -150,10 +174,14 @@ namespace CropSim.Native.Generated
             cs_sim_get_mesh = (delegate* unmanaged[Cdecl]<IntPtr, cs_mesh_request*, cs_mesh_view*, int>)resolve("cs_sim_get_mesh");
             cs_sim_last_day = (delegate* unmanaged[Cdecl]<IntPtr, int*, int>)resolve("cs_sim_last_day");
             cs_sim_metrics_json = (delegate* unmanaged[Cdecl]<IntPtr, byte*, UIntPtr, UIntPtr*, int>)resolve("cs_sim_metrics_json");
+            cs_sim_metrics_table = (delegate* unmanaged[Cdecl]<IntPtr, cs_table_view*, int>)resolve("cs_sim_metrics_table");
+            cs_sim_organ_table = (delegate* unmanaged[Cdecl]<IntPtr, int, cs_table_view*, int>)resolve("cs_sim_organ_table");
             cs_sim_parameter_json = (delegate* unmanaged[Cdecl]<IntPtr, byte*, UIntPtr, UIntPtr*, int>)resolve("cs_sim_parameter_json");
+            cs_sim_parameter_table = (delegate* unmanaged[Cdecl]<IntPtr, cs_table_view*, int>)resolve("cs_sim_parameter_table");
             cs_sim_run_to = (delegate* unmanaged[Cdecl]<IntPtr, int, int>)resolve("cs_sim_run_to");
             cs_sim_run_to_async = (delegate* unmanaged[Cdecl]<IntPtr, int, IntPtr*, int>)resolve("cs_sim_run_to_async");
             cs_sim_snapshot_json = (delegate* unmanaged[Cdecl]<IntPtr, int, byte*, UIntPtr, UIntPtr*, int>)resolve("cs_sim_snapshot_json");
+            cs_sim_stage_table = (delegate* unmanaged[Cdecl]<IntPtr, cs_table_view*, int>)resolve("cs_sim_stage_table");
             cs_sim_state_hash = (delegate* unmanaged[Cdecl]<IntPtr, int, byte*, int>)resolve("cs_sim_state_hash");
             cs_template_hash = (delegate* unmanaged[Cdecl]<IntPtr, byte*, byte*, byte*, int>)resolve("cs_template_hash");
             cs_template_options = (delegate* unmanaged[Cdecl]<IntPtr, byte*, byte*, byte*, UIntPtr, UIntPtr*, int>)resolve("cs_template_options");

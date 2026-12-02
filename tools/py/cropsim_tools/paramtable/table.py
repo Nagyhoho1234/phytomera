@@ -49,7 +49,7 @@ def default_table_path() -> Path:
 
 
 @lru_cache(maxsize=2)
-def _load_cached(path: str) -> tuple[ParamRow, ...]:
+def _load_cached(path: str, mtime_ns: int, size: int) -> tuple[ParamRow, ...]:
     rows: list[ParamRow] = []
     csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
     with open(path, encoding="utf-8", newline="") as fh:
@@ -60,7 +60,9 @@ def _load_cached(path: str) -> tuple[ParamRow, ...]:
 
 
 def load(path: str | Path | None = None) -> tuple[ParamRow, ...]:
-    return _load_cached(str(path or default_table_path()))
+    target = Path(path or default_table_path())
+    stamp = target.stat()
+    return _load_cached(str(target), stamp.st_mtime_ns, stamp.st_size)
 
 
 def lookup(crop: str, field_prefix: str, *, path: str | Path | None = None, include_generic: bool = True) -> list[ParamRow]:

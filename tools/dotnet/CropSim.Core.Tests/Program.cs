@@ -21,7 +21,7 @@ Check("statistics rejects nonfinite", () => { Throws<ArgumentException>(() => ne
 Check("TSV invariant decimal and missing values", () => { var prior = CultureInfo.CurrentCulture; try { CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("hu-HU"); var s = TableExport.Tsv(new[] { first, second, final }); Assert(s.Contains("0.02") && !s.Contains("0,02")); Assert(s.Split('\n').Length == 5 && s.Split('\n')[0].Contains("tuber_count")); } finally { CultureInfo.CurrentCulture = prior; } });
 Check("TSV removes spreadsheet row delimiter injection", () => { var d = new DaySummary { Day = 0, Stage = "a\tb\nc\rd" }; string s = TableExport.Tsv(new[] { d }); Assert(s.Contains("a b c d")); });
 Check("translations have matching coverage and accents", () => { foreach (string key in Labels.Keys) { Assert(Labels.Get(key, "en").Length > 0 && Labels.Get(key, "hu").Length > 0); } Assert(Labels.Get("lifecycle", "hu").Contains("Életciklus")); Throws<KeyNotFoundException>(() => Labels.Get("unknown", "en")); Throws<ArgumentException>(() => Labels.Get("day", "fr")); });
-string output = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../out/test-results/core-docx")); Directory.CreateDirectory(output);
+string output = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../../out/test-results/core-docx")); Directory.CreateDirectory(output);
 foreach (string language in new[] { "en", "hu" })
 {
     Check("DOCX " + language + " schema and lifecycle content", () => {

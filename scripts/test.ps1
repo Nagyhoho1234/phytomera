@@ -19,6 +19,10 @@ if ($Label) { $ctestArgs += @('-L', $Label) }
 & ctest @ctestArgs
 if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
 if ($Python) {
+  if ($Preset -notmatch 'asan') {
+    $env:CROPSIM_NATIVE_EXE = Join-Path (Get-InstallDir $Preset $Config) 'bin\cropsim.exe'
+    if (-not (Test-Path $env:CROPSIM_NATIVE_EXE)) { throw "Build and install native CLI before evidence tests: $env:CROPSIM_NATIVE_EXE" }
+  }
   if (Test-Path (Join-Path $script:CropsimRoot 'tools\py')) {
     & $script:PythonExe -I -X utf8 -m pytest (Join-Path $script:CropsimRoot 'tools\py\tests') -q
     if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }

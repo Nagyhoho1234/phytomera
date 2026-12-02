@@ -16,7 +16,8 @@ pytestmark = pytest.mark.skipif(not default_table_path().exists(), reason="liter
 
 def test_table_loads_with_expected_size():
     rows = load()
-    assert len(rows) == 12707
+    # 12,707 is the imported baseline; ongoing source mapping adds evidence rows.
+    assert len(rows) >= 12707
     assert {r.crop for r in rows} >= {"tomato", "potato", "maize", "generic"}
     assert {r.confidence for r in rows} <= {"L", "L?", "D"}
 

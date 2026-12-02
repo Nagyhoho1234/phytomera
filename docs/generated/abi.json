@@ -22,6 +22,28 @@
         "uint64_t"
       ]
     ],
+    "cs_column": [
+      [
+        "name",
+        "const char *"
+      ],
+      [
+        "unit",
+        "const char *"
+      ],
+      [
+        "type",
+        "uint32_t"
+      ],
+      [
+        "stride",
+        "uint32_t"
+      ],
+      [
+        "data",
+        "const void *"
+      ]
+    ],
     "cs_context_desc": [
       [
         "struct_size",
@@ -152,6 +174,28 @@
         "uint16_t"
       ]
     ],
+    "cs_table_view": [
+      [
+        "struct_size",
+        "uint32_t"
+      ],
+      [
+        "row_count",
+        "uint64_t"
+      ],
+      [
+        "column_count",
+        "uint32_t"
+      ],
+      [
+        "columns",
+        "const cs_column *"
+      ],
+      [
+        "lease",
+        "uint64_t"
+      ]
+    ],
     "cs_vertex": [
       [
         "x",
@@ -278,6 +322,15 @@
         "cs_sim *",
         "int32_t",
         "const char *",
+        "const char *"
+      ]
+    },
+    {
+      "name": "cs_export_rsml",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "int32_t",
         "const char *"
       ]
     },
@@ -462,6 +515,23 @@
       ]
     },
     {
+      "name": "cs_sim_metrics_table",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "cs_table_view *"
+      ]
+    },
+    {
+      "name": "cs_sim_organ_table",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "int32_t",
+        "cs_table_view *"
+      ]
+    },
+    {
       "name": "cs_sim_parameter_json",
       "return": "cs_status",
       "args": [
@@ -469,6 +539,14 @@
         "char *",
         "size_t",
         "size_t *"
+      ]
+    },
+    {
+      "name": "cs_sim_parameter_table",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "cs_table_view *"
       ]
     },
     {
@@ -497,6 +575,14 @@
         "char *",
         "size_t",
         "size_t *"
+      ]
+    },
+    {
+      "name": "cs_sim_stage_table",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "cs_table_view *"
       ]
     },
     {

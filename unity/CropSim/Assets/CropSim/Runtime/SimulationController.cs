@@ -106,8 +106,9 @@ namespace CropSim.Runtime
             catch (Exception e) { Fail(e); yield break; }
             yield return null;
             string spec = Arg("-runSpec");
-            if (spec != null) yield return RunScenario(File.ReadAllText(spec));
-            else if (HasArg("-selftest") || HasArg("-capture")) yield return RunScenario(DefaultSpec(Arg("-crop", "tomato"), Arg("-variant", "B"), 42, null));
+            if (HasArg("-bundle")) yield return RunScenario("{}", Arg("-bundle"));
+            else if (spec != null) yield return RunScenario(File.ReadAllText(spec));
+            else if (HasArg("-selftest") || HasArg("-capture")) yield return RunScenario(DefaultSpec(Arg("-crop", "tomato"), Arg("-variant", "B"), 42, Arg("-paramset")));
             if (HasArg("-scan") && Report != null)
             {
                 yield return ScanCurrent(false);
@@ -116,6 +117,12 @@ namespace CropSim.Runtime
             }
             if (HasArg("-capture") && Report != null)
                 yield return GetComponent<GrowthRecorder>().Capture(Arg("-capture"), 300, 30, result => { if (!result) Fail(new Exception("Capture failed; see log.")); });
+            if (HasArg("-screenshot"))
+            {
+                string path = Path.GetFullPath(Arg("-screenshot")); Directory.CreateDirectory(Path.GetDirectoryName(path));
+                ScreenCapture.CaptureScreenshot(path); for (int i = 0; i < 10; i++) yield return null;
+                if (!File.Exists(path)) throw new IOException("UI screenshot was not written.");
+            }
             if (HasArg("-selftest"))
             {
                 if (Report == null || Report.Days.Count < 2) { Fail(new Exception("Selftest did not create a complete daily run.")); yield break; }
@@ -128,7 +135,7 @@ namespace CropSim.Runtime
         string DefaultSpec(string crop, string variant, ulong seed, string paramset)
         {
             var spec = new JObject { ["template"] = Path.Combine(DataDirectory, "crops", crop, crop + ".yaml"), ["seed"] = seed, ["variant"] = variant };
-            if (!string.IsNullOrEmpty(paramset) && paramset != "default") spec["paramset"] = Path.Combine(DataDirectory, "crops", crop, "paramsets", paramset + ".yaml");
+            if (!string.IsNullOrEmpty(paramset) && paramset != "default") spec["paramset"] = paramset;
             return spec.ToString(Formatting.None);
         }
         void SetupUi()
@@ -154,6 +161,10 @@ namespace CropSim.Runtime
             _chart = new MetricsChart { Days = Timeline.Days }; _chart.style.height = 140; side.Add(_chart);
             side.Add(new Button(() => GUIUtility.systemCopyBuffer = TableExport.Tsv(Timeline.Days)) { text = Labels.Get("copy", _language) });
             side.Add(new Button(Export) { text = Labels.Get("export", _language) });
+            side.Add(new Button(() => { if (!_busy && !Recording && Simulation != null) { try { Simulation.SaveBundle(Path.Combine(OutputDirectory, "run.csim.json")); _status.text = "Standalone run bundle saved."; } catch (Exception e) { Fail(e); } } }) { text = "Save standalone run bundle" });
+            var loadPath = new TextField("Bundle path") { value = Path.Combine(OutputDirectory, "run.csim.json") }; side.Add(loadPath);
+            side.Add(new Button(() => StartCoroutine(Guarded(RunScenario("{}", loadPath.value)))) { text = "Load run bundle" });
+            side.Add(new Button(() => { if (!_busy && !Recording && Simulation != null) { try { Simulation.ExportMesh(Path.Combine(OutputDirectory, "plant_day_" + CurrentDay + ".obj"), CurrentDay); Simulation.ExportOrgans(Path.Combine(OutputDirectory, "organs_day_" + CurrentDay + ".json"), CurrentDay); _status.text = "Geometry and organ records saved."; } catch (Exception e) { Fail(e); } } }) { text = "Export current geometry and organs" });
             side.Add(new Button(() => StartCoroutine(Guarded(ScanCurrent(false)))) { text = "Scan current day (soil occludes)" });
             side.Add(new Button(() => StartCoroutine(Guarded(ScanCurrent(true)))) { text = "Scan see-through soil (FICTION)" });
             var cloudView = new Toggle("Point cloud view"); cloudView.RegisterValueChangedCallback(e => { _showCloud = e.newValue; _renderer.enabled = !_showCloud; }); side.Add(cloudView);
@@ -170,7 +181,7 @@ namespace CropSim.Runtime
             if (Directory.Exists(directory)) _paramset.choices.AddRange(Directory.GetFiles(directory, "*.yaml").Select(Path.GetFileNameWithoutExtension).OrderBy(x => x));
             _paramset.SetValueWithoutNotify("default");
         }
-        public IEnumerator RunScenario(string json)
+        public IEnumerator RunScenario(string json, string bundlePath = null)
         {
             if (_busy || Recording) yield break;
             _busy = true; _run.SetEnabled(false); Timeline.Playing = false;
@@ -178,9 +189,14 @@ namespace CropSim.Runtime
             try
             {
                 _cloud?.Dispose(); _cloud = null; _scanner?.Dispose(); _scanner = null; _scanDay = -1;
-                Simulation?.Dispose(); Simulation = new SimulationSession(_core, _context, json);
+                Simulation?.Dispose(); Simulation = null; Report = null;
+                Simulation = bundlePath == null ? new SimulationSession(_core, _context, json) : SimulationSession.LoadBundle(_core, _context, bundlePath);
                 var input = JObject.Parse(json);
-                Report = new RunReport { Crop = JObject.Parse(Simulation.Snapshot(0)).Value<string>("crop") ?? "", Variant = input.Value<string>("variant") ?? "B", Seed = input.Value<ulong?>("seed") ?? 42, Language = _language, Provenance = Simulation.Diagnostics() };
+                var initial = JObject.Parse(Simulation.Snapshot(0));
+                string diagnostics = Simulation.Diagnostics();
+                Report = new RunReport { Crop = initial.Value<string>("crop") ?? "", Variant = initial.Value<string>("variant") ?? "B", Seed = JObject.Parse(diagnostics).Value<ulong?>("seed") ?? 42, Language = _language, Provenance = diagnostics };
+                var provenance = JObject.Parse(diagnostics);
+                Report.ProvenanceSummary = "Template hash " + provenance["template_hash"]?.ToString(Formatting.None) + ". " + provenance["limits"]?.ToString() + " Full source records: provenance.json.";
                 _activeJob = Simulation.RunUntilEndAsync();
             }
             catch (Exception e) { failure = e; }
@@ -236,7 +252,7 @@ namespace CropSim.Runtime
                 _scanner?.Dispose();
                 var b = _mesh.bounds; float r = Mathf.Max(.4f, b.extents.magnitude);
                 // Native scanner coordinates are right-handed, Z up, metres.
-                var scanner = new JObject { ["positions"] = new JArray(new JArray(b.center.x + 2 * r, b.center.z, b.center.y)), ["target"] = new JArray(b.center.x, b.center.z, b.center.y), ["angular_step_deg"] = .75, ["fov_deg"] = 65, ["max_range_m"] = 100, ["range_noise_m"] = .001 };
+                var scanner = new JObject { ["positions"] = new JArray { new JArray(b.center.x + 2 * r, b.center.z, b.center.y) }, ["target"] = new JArray(b.center.x, b.center.z, b.center.y), ["angular_step_deg"] = .75, ["fov_deg"] = 65, ["max_range_m"] = 100, ["range_noise_m"] = .001 };
                 _scanner = new ScannerSession(_core, _context, scanner.ToString(Formatting.None));
                 _activeJob = _scanner.Run(Simulation, day, fiction);
             }

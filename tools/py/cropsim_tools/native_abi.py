@@ -1,7 +1,11 @@
 """Generated from Clang C AST. Do not edit."""
 import ctypes as ct
 
+
 class cs_buffer_view(ct.Structure):
+    pass
+
+class cs_column(ct.Structure):
     pass
 
 class cs_context_desc(ct.Structure):
@@ -19,6 +23,9 @@ class cs_point_xyzc(ct.Structure):
 class cs_scan_point(ct.Structure):
     pass
 
+class cs_table_view(ct.Structure):
+    pass
+
 class cs_vertex(ct.Structure):
     pass
 
@@ -28,6 +35,14 @@ cs_buffer_view._fields_ = [
     ('element_count', ct.c_uint64),
     ('data', ct.c_void_p),
     ('lease', ct.c_uint64),
+]
+
+cs_column._fields_ = [
+    ('name', ct.POINTER(ct.c_char)),
+    ('unit', ct.POINTER(ct.c_char)),
+    ('type', ct.c_uint32),
+    ('stride', ct.c_uint32),
+    ('data', ct.c_void_p),
 ]
 
 cs_context_desc._fields_ = [
@@ -75,6 +90,14 @@ cs_scan_point._fields_ = [
     ('day', ct.c_uint16),
 ]
 
+cs_table_view._fields_ = [
+    ('struct_size', ct.c_uint32),
+    ('row_count', ct.c_uint64),
+    ('column_count', ct.c_uint32),
+    ('columns', ct.POINTER(cs_column)),
+    ('lease', ct.c_uint64),
+]
+
 cs_vertex._fields_ = [
     ('x', ct.c_float),
     ('y', ct.c_float),
@@ -98,6 +121,7 @@ SIGNATURES = {
     'cs_export_cloud': (ct.c_int32, [ct.c_void_p, ct.POINTER(ct.c_char), ct.POINTER(ct.c_char)]),
     'cs_export_mesh': (ct.c_int32, [ct.c_void_p, ct.POINTER(cs_mesh_request), ct.POINTER(ct.c_char), ct.POINTER(ct.c_char)]),
     'cs_export_organs': (ct.c_int32, [ct.c_void_p, ct.c_int32, ct.POINTER(ct.c_char), ct.POINTER(ct.c_char)]),
+    'cs_export_rsml': (ct.c_int32, [ct.c_void_p, ct.c_int32, ct.POINTER(ct.c_char)]),
     'cs_job_cancel': (None, [ct.c_void_p]),
     'cs_job_destroy': (None, [ct.c_void_p]),
     'cs_job_progress': (ct.c_int32, [ct.c_void_p, ct.POINTER(ct.c_float)]),
@@ -119,10 +143,14 @@ SIGNATURES = {
     'cs_sim_get_mesh': (ct.c_int32, [ct.c_void_p, ct.POINTER(cs_mesh_request), ct.POINTER(cs_mesh_view)]),
     'cs_sim_last_day': (ct.c_int32, [ct.c_void_p, ct.POINTER(ct.c_int32)]),
     'cs_sim_metrics_json': (ct.c_int32, [ct.c_void_p, ct.POINTER(ct.c_char), ct.c_size_t, ct.POINTER(ct.c_size_t)]),
+    'cs_sim_metrics_table': (ct.c_int32, [ct.c_void_p, ct.POINTER(cs_table_view)]),
+    'cs_sim_organ_table': (ct.c_int32, [ct.c_void_p, ct.c_int32, ct.POINTER(cs_table_view)]),
     'cs_sim_parameter_json': (ct.c_int32, [ct.c_void_p, ct.POINTER(ct.c_char), ct.c_size_t, ct.POINTER(ct.c_size_t)]),
+    'cs_sim_parameter_table': (ct.c_int32, [ct.c_void_p, ct.POINTER(cs_table_view)]),
     'cs_sim_run_to': (ct.c_int32, [ct.c_void_p, ct.c_int32]),
     'cs_sim_run_to_async': (ct.c_int32, [ct.c_void_p, ct.c_int32, ct.POINTER(ct.c_void_p)]),
     'cs_sim_snapshot_json': (ct.c_int32, [ct.c_void_p, ct.c_int32, ct.POINTER(ct.c_char), ct.c_size_t, ct.POINTER(ct.c_size_t)]),
+    'cs_sim_stage_table': (ct.c_int32, [ct.c_void_p, ct.POINTER(cs_table_view)]),
     'cs_sim_state_hash': (ct.c_int32, [ct.c_void_p, ct.c_int32, ct.POINTER(ct.c_uint8)]),
     'cs_template_hash': (ct.c_int32, [ct.c_void_p, ct.POINTER(ct.c_char), ct.POINTER(ct.c_char), ct.POINTER(ct.c_uint8)]),
     'cs_template_options': (ct.c_int32, [ct.c_void_p, ct.POINTER(ct.c_char), ct.POINTER(ct.c_char), ct.POINTER(ct.c_char), ct.c_size_t, ct.POINTER(ct.c_size_t)]),
