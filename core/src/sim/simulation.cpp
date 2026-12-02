@@ -91,7 +91,8 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   if (!spec_.is_object()) invalid("run spec must be an object");
   const bool versioned = spec_.contains("run_spec_version");
   if (versioned) {
-    prepare_run_spec_v1(spec_);
+    prepare_versioned_run_spec(spec_);
+    versioned_management_ = spec_.at("run_spec_version") == 2;
   } else {
     const std::set<std::string> allowed{
         "template", "template_path", "seed",      "variant",      "variants",
@@ -279,6 +280,7 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   }
   memory_budget_ = spec_.value("memory_budget_bytes", uint64_t{512ull * 1024 * 1024});
   if (memory_budget_ < 1024) invalid("memory budget must be at least1024bytes");
+  if (versioned_management_) prepare_management_events();
   Day initial;
   initial.stage = "germination";
   initial.temperature = temp;
@@ -312,7 +314,7 @@ bool Simulation::management_enabled(std::string_view id, bool fallback) const {
 }
 
 void Simulation::step() {
-  StepDraft draft{days_.back(), continuation_, {}};
+  StepDraft draft{days_.back(), continuation_, {}, std::nullopt};
   auto& d = draft.day;
   d.day++;
   d.events = Json::array();
@@ -337,8 +339,11 @@ void Simulation::step() {
   }
   d.temperature = t;
   double stress = std::min(number(env, "water_stress", 1), number(env, "nitrogen_stress", 1));
+  const auto scheduled = management_due(draft);
+  apply_management_events(draft, scheduled, ManagementPhase::start_of_day);
   const auto [emerge, count, firstnode] = advance_development(draft, t, stress);
   realize_resources(draft, env, stress);
+  apply_management_events(draft, scheduled, ManagementPhase::end_of_day);
   bool harvest =
       management_enabled("harvest", true) && d.day >= first_harvest_ && first_harvest_ > 0 &&
       (harvest_interval_ == 0 ? d.day == first_harvest_ : (d.day - first_harvest_) % harvest_interval_ == 0);
@@ -346,6 +351,7 @@ void Simulation::step() {
     double amount = 0, dry_amount = 0;
     for (auto& o : d.organs)
       if ((o.type == "fruit" || o.type == "tuber" || o.type == "kernel") && !o.harvested &&
+          (!versioned_management_ || !o.removed) &&
           o.maturity >= 1. - 1e-9) {
         o.harvested = true;
         amount += o.mass;
@@ -396,6 +402,7 @@ void Simulation::step() {
     else
       d.events.push_back({{"kind", d.stop_reason}, {"day", d.day}});
   }
+  if (versioned_management_) validate_managed_day(d);
   commit_day(std::move(draft));
 }
 
@@ -431,7 +438,7 @@ Json Simulation::diagnostics() const {
        "lifecycle priors are scenario estimates. No validated yield forecasting."}};
   if (spec_.contains("run_spec_version"))
     result["resolved_inputs"] = {
-        {"run_spec_version", 1},
+        {"run_spec_version", spec_.at("run_spec_version")},
         {"scenario_info", spec_.value("scenario_info", Json())},
         {"crop", crop_},
         {"paramset", spec_.value("paramset", std::string{})},
@@ -452,6 +459,7 @@ Json Simulation::diagnostics() const {
           {"hard_horizon_day", management_ > 0 ? std::min(safety_, management_) : safety_},
           {"configured_first_harvest_day", first_harvest_},
           {"harvest_interval_days", harvest_interval_}}}};
+  if (versioned_management_) result["resolved_inputs"]["management_events"] = resolved_management_events();
   return result;
 }
 } // namespace cropsim::sim

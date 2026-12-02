@@ -47,14 +47,20 @@ void Simulation::realize_resources(StepDraft& draft, const Json& env, double str
                number(env, "radiation_mj_m2_day", 15) * param("global_radiation_to_par_fraction", .5));
     const double rue = param("assimilation_rue_g_mj", 2.5), ground_area = number(env, "ground_area_m2", .4);
     double source_area = 0;
-    for (const auto& leaf : opening.organs)
-      if ((leaf.type == "leaf" || leaf.type == "cotyledon") && !leaf.removed) source_area += leaf.area;
+    double opening_dry_biomass = opening.dry_biomass_g;
+    if (draft.post_prune_opening) {
+      source_area = draft.post_prune_opening->leaf_area;
+      opening_dry_biomass = draft.post_prune_opening->dry_biomass;
+    } else {
+      for (const auto& leaf : opening.organs)
+        if ((leaf.type == "leaf" || leaf.type == "cotyledon") && !leaf.removed) source_area += leaf.area;
+    }
     const double gross = std::max(0., par * ground_area *
                                           (1 - std::exp(-param("light_extinction_coefficient", .65) *
                                                         source_area / std::max(.001, ground_area))) *
                                           rue * stress);
     const double maintenance = std::min(
-        d.reserve_dry_g + gross, param("maintenance_respiration_per_day", .015) * opening.dry_biomass_g);
+        d.reserve_dry_g + gross, param("maintenance_respiration_per_day", .015) * opening_dry_biomass);
     const double available = std::max(0., d.reserve_dry_g + gross - maintenance);
     auto group = [](const Organ& o) {
       return o.type == "leaf" || o.type == "cotyledon"                      ? 0

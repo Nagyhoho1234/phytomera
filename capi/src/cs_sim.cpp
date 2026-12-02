@@ -679,7 +679,8 @@ CS_API cs_status CS_CALL cs_bundle_save(cs_sim* h, const char* path, const char*
 CS_API cs_status CS_CALL cs_bundle_load(cs_context* h, const char* path, cs_sim** out) {
   CS_GUARD_BEGIN if (!path || !out) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL bundle argument");
   auto j = cropsim::sim::read_document(path);
-  if (j.value("format", std::string{}) == "cropsim-run-2") {
+  const auto format = j.value("format", std::string{});
+  if (format == "cropsim-run-2" || format == "cropsim-run-3") {
     CS_REQUIRE_CONTEXT(ctx, h)
     *out = nullptr;
     auto simulation = std::make_shared<cs_sim>();

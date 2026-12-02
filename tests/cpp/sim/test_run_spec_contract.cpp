@@ -156,7 +156,7 @@ TEST_CASE("V1 rejects ineffective controls and reports their field paths", "[run
   invalid = spec;
   invalid["run_spec_version"] = 1.0;
   CHECK_THROWS_WITH(Simulation(invalid), ContainsSubstring("/run_spec_version"));
-  invalid["run_spec_version"] = 2;
+  invalid["run_spec_version"] = 3;
   CHECK_THROWS_WITH(Simulation(invalid), ContainsSubstring("/run_spec_version"));
   invalid = spec;
   invalid["environment"]["daily_weather"][1]["day"] = 4;
