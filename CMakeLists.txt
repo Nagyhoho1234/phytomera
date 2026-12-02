@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.29...4.4)
+﻿cmake_minimum_required(VERSION 3.29...4.4)
 
 # Policy for /Zi style debug info selection (CMAKE_MSVC_DEBUG_INFORMATION_FORMAT).
 if(POLICY CMP0141)
@@ -48,8 +48,14 @@ if(CROPSIM_WITH_LASZIP)
   find_library(CROPSIM_LASZIP_LIB NAMES laszip3 REQUIRED)
   find_path(CROPSIM_LASZIP_INCLUDE laszip/laszip_api.h REQUIRED)
   add_library(cropsim_laszip STATIC IMPORTED)
-  set_target_properties(cropsim_laszip PROPERTIES IMPORTED_LOCATION "${CROPSIM_LASZIP_LIB}"
-                        INTERFACE_INCLUDE_DIRECTORIES "${CROPSIM_LASZIP_INCLUDE}")
+  get_filename_component(_laszip_prefix "${CROPSIM_LASZIP_INCLUDE}" DIRECTORY)
+  set_target_properties(cropsim_laszip PROPERTIES
+    IMPORTED_CONFIGURATIONS "Debug;Release;RelWithDebInfo;MinSizeRel"
+    IMPORTED_LOCATION_DEBUG "${_laszip_prefix}/debug/lib/laszip3.lib"
+    IMPORTED_LOCATION_RELEASE "${_laszip_prefix}/lib/laszip3.lib"
+    IMPORTED_LOCATION_RELWITHDEBINFO "${_laszip_prefix}/lib/laszip3.lib"
+    IMPORTED_LOCATION_MINSIZEREL "${_laszip_prefix}/lib/laszip3.lib"
+    INTERFACE_INCLUDE_DIRECTORIES "${CROPSIM_LASZIP_INCLUDE}")
 endif()
 if(CROPSIM_BUILD_TESTS)
   find_package(Catch2 3 CONFIG REQUIRED)
@@ -78,3 +84,4 @@ foreach(_d schema crops sources scanners i18n environments)
     install(DIRECTORY "data/${_d}" DESTINATION share/cropsim/data)
   endif()
 endforeach()
+

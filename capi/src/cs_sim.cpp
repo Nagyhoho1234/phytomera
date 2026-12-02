@@ -331,14 +331,16 @@ CS_API cs_status CS_CALL cs_scan_display_points(cs_scan* h, int32_t frame, int32
     return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "invalid display arguments");
   std::unique_lock lock(s->mutex, std::try_to_lock);
   if (!lock.owns_lock()) return CS_E_BUSY;
-  if (colour < 0 || colour > 2)
-    return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "colour mode:0intensity,1height,2organ id");
+  if (colour < 0 || colour > 3)
+    return cropsim::capi::fail(CS_E_INVALID_ARGUMENT,
+                               "colour mode:0intensity,1height,2organ class,3organ id");
   std::vector<cs_point_xyzc> points;
   for (const auto& p : s->points)
     points.push_back(
         {static_cast<float>(p.x), static_cast<float>(frame ? p.z : p.y),
          static_cast<float>(frame ? p.y : p.z),
-         (colour == 2   ? (0xff000000u | ((p.organ_id * 2654435761u) & 0x00ffffffu))
+         (colour >= 2
+              ? (0xff000000u | (((colour == 2 ? p.organ_class : p.organ_id) * 2654435761u) & 0x00ffffffu))
           : colour == 1 ? (0xff000000u |
                            (static_cast<uint32_t>(std::clamp((p.z + 1.) / 4., 0., 1.) * 255) << 8) | 0x40u)
                         : (0xff000000u | static_cast<uint32_t>(

@@ -51,6 +51,7 @@ struct Mesh {
   std::vector<Vertex> vertices;
   std::vector<uint32_t> indices;
   std::array<float, 6> bounds{};
+  std::map<uint32_t, uint16_t> organ_classes;
 };
 struct Point {
   double x, y, z;
@@ -62,6 +63,7 @@ struct Hit {
   double distance = 0;
   uint32_t organ_id = 0;
   Vec normal;
+  uint16_t organ_class = 0;
 };
 class Simulation {
  public:
@@ -97,6 +99,7 @@ class Simulation {
   void step();
 };
 Hit intersect(const Mesh& mesh, Vec origin, Vec direction, double max_range = 1000);
+Hit intersect_accelerated(const Mesh& mesh, Vec origin, Vec direction, double max_range = 1000);
 std::vector<Point> scan(const Mesh& mesh, const Json& scanner, int day, uint64_t seed);
 void export_mesh(const Mesh& mesh, const std::filesystem::path& path, const std::string& format);
 void export_points(const std::vector<Point>& points, const std::filesystem::path& path,

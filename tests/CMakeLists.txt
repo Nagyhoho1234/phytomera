@@ -1,4 +1,4 @@
-# C++ unit tests: one executable, tests per module directory (tests/cpp/<module>/*.cpp).
+﻿# C++ unit tests: one executable, tests per module directory (tests/cpp/<module>/*.cpp).
 file(GLOB_RECURSE _unit_srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/*.cpp")
 add_executable(cropsim_tests ${_unit_srcs})
 cropsim_apply_warnings(cropsim_tests)
@@ -30,6 +30,8 @@ if(_py AND EXISTS "${_py}" AND NOT CROPSIM_ASAN)  # an ASan DLL cannot be loaded
   add_test(NAME capi.smoke_ctypes
     COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/smoke_ctypes.py" "$<TARGET_FILE:cropsim_native>")
   set_tests_properties(capi.smoke_ctypes PROPERTIES LABELS "capi")
+  add_test(NAME cli.unicode_paths COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/cli_unicode.py" "$<TARGET_FILE:cropsim>" "${CMAKE_SOURCE_DIR}/data/crops/tomato/tomato.yaml")
+  set_tests_properties(cli.unicode_paths PROPERTIES LABELS "capi")
 endif()
 
 # CLI smoke tests.
@@ -37,3 +39,4 @@ add_test(NAME cli.selftest COMMAND cropsim selftest)
 set_tests_properties(cli.selftest PROPERTIES LABELS "unit")
 add_test(NAME cli.version_json COMMAND cropsim version --json)
 set_tests_properties(cli.version_json PROPERTIES LABELS "unit" PASS_REGULAR_EXPRESSION "\"core_version\": \"0.1.0\"")
+

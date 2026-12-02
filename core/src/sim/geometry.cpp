@@ -143,6 +143,12 @@ Mesh Simulation::mesh(int day, int frame, int lod, uint64_t mask, double fractio
   int seg = lod >= 2 ? 6 : lod == 1 ? 8 : 12;
   for (const auto& o : d.organs) {
     if (o.harvested || o.removed) continue;
+    static const std::map<std::string, uint16_t> classes{
+        {"stem", 1},       {"leaf", 2},    {"root", 3},        {"flower", 4},         {"fruit", 5},
+        {"tuber", 6},      {"kernel", 7},  {"ear", 8},         {"stolon", 9},         {"seed", 10},
+        {"cotyledon", 11}, {"tassel", 12}, {"coleoptile", 13}, {"inflorescence", 14}, {"mother_tuber", 15}};
+    auto organ_class = classes.find(o.type);
+    m.organ_classes[o.id] = organ_class == classes.end() ? 0 : organ_class->second;
     unsigned group = o.type == "leaf" || o.type == "cotyledon"                                         ? 1
                      : o.type == "root" || o.type == "stolon"                                          ? 2
                      : o.type == "fruit" || o.type == "tuber" || o.type == "ear" || o.type == "kernel" ? 3
@@ -224,13 +230,152 @@ Hit intersect(const Mesh& m, Vec origin, Vec direction, double maximum) {
     if (t > 1e-7 && t < out.distance) {
       out.distance = t;
       out.organ_id = m.vertices[m.indices[i]].organ_id;
+      auto cls = m.organ_classes.find(out.organ_id);
+      out.organ_class = cls == m.organ_classes.end() ? 0 : cls->second;
       out.normal = norm(cross(e1, e2));
     }
   }
   if (out.distance == maximum) out.distance = 0;
   return out;
 }
+namespace {
+struct Bounds {
+  Vec low{1e300, 1e300, 1e300}, high{-1e300, -1e300, -1e300};
+  void extend(Vec p) {
+    low = {std::min(low.x, p.x), std::min(low.y, p.y), std::min(low.z, p.z)};
+    high = {std::max(high.x, p.x), std::max(high.y, p.y), std::max(high.z, p.z)};
+  }
+  bool hit(Vec o, Vec d, double maximum) const {
+    double lower = 0, upper = maximum;
+    const double origins[]{o.x, o.y, o.z}, dirs[]{d.x, d.y, d.z}, lo[]{low.x, low.y, low.z},
+        hi[]{high.x, high.y, high.z};
+    for (int k = 0; k < 3; ++k) {
+      if (std::abs(dirs[k]) < 1e-15) {
+        if (origins[k] < lo[k] || origins[k] > hi[k]) return false;
+      } else {
+        double a = (lo[k] - origins[k]) / dirs[k], b = (hi[k] - origins[k]) / dirs[k];
+        if (a > b) std::swap(a, b);
+        lower = std::max(lower, a);
+        upper = std::min(upper, b);
+        if (lower > upper) return false;
+      }
+    }
+    return upper >= 0;
+  }
+};
+class ReferenceBvh {
+  const Mesh& mesh_;
+  struct Node {
+    Bounds bounds;
+    uint32_t first = 0, count = 0, left = 0, right = 0;
+  };
+  std::vector<Node> nodes_;
+  std::vector<uint32_t> order_;
+  std::vector<Bounds> bounds_;
+  std::vector<Vec> centers_;
+  uint32_t build(uint32_t first, uint32_t count) {
+    uint32_t index = static_cast<uint32_t>(nodes_.size());
+    nodes_.push_back({});
+    Node node;
+    node.first = first;
+    node.count = count;
+    Bounds centers;
+    for (uint32_t i = first; i < first + count; ++i) {
+      auto primitive = order_[i];
+      node.bounds.extend(bounds_[primitive].low);
+      node.bounds.extend(bounds_[primitive].high);
+      centers.extend(centers_[primitive]);
+    }
+    if (count > 8) {
+      Vec extent = sub(centers.high, centers.low);
+      int axis = extent.x >= extent.y && extent.x >= extent.z ? 0 : extent.y >= extent.z ? 1 : 2;
+      auto coordinate = [&](uint32_t p) {
+        auto c = centers_[p];
+        return axis == 0 ? c.x : axis == 1 ? c.y : c.z;
+      };
+      std::stable_sort(order_.begin() + first, order_.begin() + first + count, [&](auto a, auto b) {
+        double x = coordinate(a), y = coordinate(b);
+        return x == y ? a < b : x < y;
+      });
+      uint32_t mid = count / 2;
+      node.left = build(first, mid);
+      node.right = build(first + mid, count - mid);
+      node.count = 0;
+    }
+    nodes_[index] = node;
+    return index;
+  }
+
+ public:
+  explicit ReferenceBvh(const Mesh& mesh) : mesh_(mesh) {
+    if (mesh.indices.size() % 3) throw std::invalid_argument("triangle index count is not divisible by3");
+    size_t count = mesh.indices.size() / 3;
+    if (count > std::numeric_limits<uint32_t>::max()) throw std::length_error("too many triangles");
+    order_.reserve(count);
+    bounds_.reserve(count);
+    centers_.reserve(count);
+    for (size_t i = 0; i < count; ++i) {
+      Bounds b;
+      for (size_t k = 0; k < 3; ++k) b.extend(pos(mesh.vertices.at(mesh.indices[i * 3 + k])));
+      bounds_.push_back(b);
+      centers_.push_back(mul(plus(b.low, b.high), .5));
+      order_.push_back(static_cast<uint32_t>(i));
+    }
+    if (count) build(0, static_cast<uint32_t>(count));
+  }
+  Hit hit(Vec origin, Vec direction, double maximum) const {
+    Hit best;
+    best.distance = maximum;
+    uint32_t best_id = std::numeric_limits<uint32_t>::max();
+    if (nodes_.empty()) return {};
+    direction = norm(direction);
+    std::array<uint32_t, 128> stack{};
+    size_t size = 1;
+    while (size) {
+      const auto& node = nodes_[stack[--size]];
+      if (!node.bounds.hit(origin, direction, best.distance)) continue;
+      if (!node.count) {
+        stack[size++] = node.right;
+        stack[size++] = node.left;
+        continue;
+      }
+      for (uint32_t n = 0; n < node.count; ++n) {
+        uint32_t primitive = order_[node.first + n];
+        size_t i = static_cast<size_t>(primitive) * 3;
+        Vec a = pos(mesh_.vertices[mesh_.indices[i]]), b = pos(mesh_.vertices[mesh_.indices[i + 1]]),
+            c = pos(mesh_.vertices[mesh_.indices[i + 2]]), e1 = sub(b, a), e2 = sub(c, a),
+            h = cross(direction, e2);
+        double det = dot(e1, h);
+        if (std::abs(det) < 1e-12) continue;
+        double inv = 1 / det;
+        Vec offset = sub(origin, a);
+        double u = inv * dot(offset, h);
+        if (u < 0 || u > 1) continue;
+        Vec q = cross(offset, e1);
+        double v = inv * dot(direction, q);
+        if (v < 0 || u + v > 1) continue;
+        double t = inv * dot(e2, q);
+        if (t > 1e-7 &&
+            (t < best.distance - 1e-12 || (std::abs(t - best.distance) <= 1e-12 && primitive < best_id))) {
+          best.distance = t;
+          best.organ_id = mesh_.vertices[mesh_.indices[i]].organ_id;
+          auto cls = mesh_.organ_classes.find(best.organ_id);
+          best.organ_class = cls == mesh_.organ_classes.end() ? 0 : cls->second;
+          best.normal = norm(cross(e1, e2));
+          best_id = primitive;
+        }
+      }
+    }
+    if (best_id == std::numeric_limits<uint32_t>::max()) return {};
+    return best;
+  }
+};
+} // namespace
+Hit intersect_accelerated(const Mesh& mesh, Vec origin, Vec direction, double maximum) {
+  return ReferenceBvh(mesh).hit(origin, direction, maximum);
+}
 std::vector<Point> scan(const Mesh& mesh, const Json& scanner, int day, uint64_t seed) {
+  const ReferenceBvh scene(mesh);
   std::vector<Point> points;
   auto positions = scanner.value("positions", Json::array({Json::array({2., 0., 1.})}));
   auto target = scanner.value("target", Json::array({0., 0., .7})).get<std::vector<double>>();
@@ -254,15 +399,15 @@ std::vector<Point> scan(const Mesh& mesh, const Json& scanner, int day, uint64_t
         if (uniform(seed, 100, pulse) < dropout) continue;
         Vec dir = norm(plus(forward, plus(mul(right, std::tan(-fov / 2 + i * step)),
                                           mul(up, std::tan(-fov / 2 + j * step)))));
-        auto hit = intersect(mesh, origin, dir, range);
+        auto hit = scene.hit(origin, dir, range);
         if (hit.distance == 0) continue;
         double u = uniform(seed, 101, pulse), v = uniform(seed, 102, pulse);
         double dist = hit.distance + noise * std::sqrt(-2 * std::log(u)) * std::cos(2 * pi * v);
         Vec point = plus(origin, mul(dir, dist));
         double incidence = std::abs(dot(dir, hit.normal));
         points.push_back({point.x, point.y, point.z,
-                          static_cast<float>(.45 * incidence / std::max(.01, dist * dist)), hit.organ_id, 0,
-                          static_cast<uint16_t>(day)});
+                          static_cast<float>(.45 * incidence / std::max(.01, dist * dist)), hit.organ_id,
+                          hit.organ_class, static_cast<uint16_t>(day)});
       }
   }
   return points;
@@ -292,6 +437,8 @@ void export_mesh(const Mesh& m, const std::filesystem::path& path, const std::st
     f.write(reinterpret_cast<const char*>(normals.data()), static_cast<std::streamsize>(nbytes));
     f.write(reinterpret_cast<const char*>(m.indices.data()), static_cast<std::streamsize>(ibytes));
     if (!f) throw std::runtime_error("glTF binary write failed");
+    auto uri8 = binary.filename().u8string();
+    std::string uri(uri8.begin(), uri8.end());
     Json doc{
         {"asset",
          {{"version", "2.0"},
@@ -303,8 +450,7 @@ void export_mesh(const Mesh& m, const std::filesystem::path& path, const std::st
          Json::array({{{"primitives", Json::array({{{"attributes", {{"POSITION", 0}, {"NORMAL", 1}}},
                                                     {"indices", 2},
                                                     {"mode", 4}}})}}})},
-        {"buffers",
-         Json::array({{{"uri", binary.filename().string()}, {"byteLength", pbytes + nbytes + ibytes}}})},
+        {"buffers", Json::array({{{"uri", uri}, {"byteLength", pbytes + nbytes + ibytes}}})},
         {"bufferViews",
          Json::array(
              {{{"buffer", 0}, {"byteOffset", 0}, {"byteLength", pbytes}, {"target", 34962}},
@@ -352,13 +498,19 @@ void export_mesh(const Mesh& m, const std::filesystem::path& path, const std::st
   }
   if (!f) throw std::runtime_error("mesh write failed");
 }
+void export_las(const std::vector<Point>& points, const std::filesystem::path& path, bool compressed);
 void export_points(const std::vector<Point>& points, const std::filesystem::path& path,
                    const std::string& format) {
-  if (format != "csv" && format != "ply") throw std::invalid_argument("point formats implemented: csv, ply");
+  if (format == "las" || format == "laz") {
+    export_las(points, path, format == "laz");
+    return;
+  }
+  if (format != "csv" && format != "ply")
+    throw std::invalid_argument("point formats implemented: csv, ply, las, laz");
   std::ofstream f(path, std::ios::binary);
   if (!f) throw foundation::ErrorException({foundation::ErrorCode::io, "cannot write points", {}});
   if (format == "csv")
-    f << "x,y,z,intensity,organ_id,day\n";
+    f << "x,y,z,intensity,organ_id,organ_class,day\n";
   else
     f << "ply\nformat ascii 1.0\ncomment CropSim simulated TLS; opaque first-hit triangle reference; "
          "intensity=0.45*cos(incidence)/range^2; Z-up metres\nelement vertex "
@@ -367,7 +519,8 @@ void export_points(const std::vector<Point>& points, const std::filesystem::path
          "organ_id\nproperty ushort day\nend_header\n";
   char sep = format == "csv" ? ',' : ' ';
   for (const auto& p : points)
-    f << p.x << sep << p.y << sep << p.z << sep << p.intensity << sep << p.organ_id << sep << p.day << '\n';
+    f << p.x << sep << p.y << sep << p.z << sep << p.intensity << sep << p.organ_id << sep << p.organ_class
+      << sep << p.day << '\n';
   if (!f) throw std::runtime_error("point write failed");
 }
 } // namespace cropsim::sim

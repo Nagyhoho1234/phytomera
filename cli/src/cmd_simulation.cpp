@@ -9,6 +9,9 @@
 #include "command.hpp"
 using cropsim::sim::Json;
 namespace {
+std::filesystem::path utf8path(const std::string& value) {
+  return std::filesystem::path(std::u8string(value.begin(), value.end()));
+}
 struct Args {
   std::string input, out, scanner, format = "obj", paramset;
   int day = -1, lod = 0, days = -1;
@@ -73,7 +76,7 @@ int run(const cropsim::cli::GlobalOptions&) {
     for (int d = 0; d <= s.current_day(); ++d) h.push_back(cropsim::sim::hash128(s.snapshot(d).dump()));
     result["daily_hashes"] = h;
   }
-  if (!run_args.out.empty()) cropsim::sim::write_json(run_args.out, result);
+  if (!run_args.out.empty()) cropsim::sim::write_json(utf8path(run_args.out), result);
   std::cout << result["snapshot"].dump(2) << '\n';
   return 0;
 }
@@ -88,7 +91,7 @@ int metrics(const cropsim::cli::GlobalOptions&) {
   if (metrics_args.out.empty())
     std::cout << rows.dump(2) << '\n';
   else {
-    std::ofstream f(metrics_args.out);
+    std::ofstream f(utf8path(metrics_args.out));
     if (!f) throw std::runtime_error("cannot write metrics CSV");
     f << "day,stage,height_m,leaf_area_m2,leaf_count,biomass_g,harvest_g,thermal_time_degC_day\n";
     for (const auto& r : rows)
@@ -108,7 +111,8 @@ void setup_mesh(CLI::App& a) {
 int mesh(const cropsim::cli::GlobalOptions&) {
   auto s = load(mesh_args.input);
   s.run_to(mesh_args.day);
-  cropsim::sim::export_mesh(s.mesh(mesh_args.day, 0, mesh_args.lod), mesh_args.out, mesh_args.format);
+  cropsim::sim::export_mesh(s.mesh(mesh_args.day, 0, mesh_args.lod), utf8path(mesh_args.out),
+                            mesh_args.format);
   return 0;
 }
 void setup_scan(CLI::App& a) {
@@ -125,7 +129,7 @@ int scan(const cropsim::cli::GlobalOptions&) {
   auto scanner = cropsim::sim::read_document(scan_args.scanner);
   auto points = cropsim::sim::scan(s.mesh(scan_args.day, 0, 2), scanner, scan_args.day,
                                    s.spec().value("seed", uint64_t{42}));
-  cropsim::sim::export_points(points, scan_args.out, scan_args.format);
+  cropsim::sim::export_points(points, utf8path(scan_args.out), scan_args.format);
   std::cout << Json{{"point_count", points.size()}, {"simulated_data", true}}.dump() << '\n';
   return 0;
 }

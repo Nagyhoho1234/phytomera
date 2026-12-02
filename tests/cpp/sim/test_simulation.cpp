@@ -1,4 +1,5 @@
-﻿#include <filesystem>
+﻿#include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <set>
 
@@ -256,9 +257,9 @@ TEST_CASE("Mesh and point export produce independently readable records", "[expo
   export_points({{1, 2, 3, .5, 7, 2, 80}}, dir / "points.csv", "csv");
   std::ifstream p(dir / "points.csv");
   std::getline(p, line);
-  REQUIRE(line == "x,y,z,intensity,organ_id,day");
+  REQUIRE(line == "x,y,z,intensity,organ_id,organ_class,day");
   std::getline(p, line);
-  REQUIRE(line == "1,2,3,0.5,7,80");
+  REQUIRE(line == "1,2,3,0.5,7,2,80");
   export_mesh(m, dir / "plant.gltf", "gltf");
   auto gltf = read_document((dir / "plant.gltf").string());
   REQUIRE(gltf["asset"]["version"] == "2.0");
@@ -422,4 +423,65 @@ TEST_CASE("UTF8 template paths and named parameter sets load without locale conv
   Simulation automatic(p);
   automatic.run_to(30);
   REQUIRE(automatic.at(30).leaf_count > 0);
+}
+TEST_CASE("Reference BVH agrees with independent brute triangle traversal", "[lidar][bvh]") {
+  Simulation s(spec("tomato"));
+  s.run_to(50);
+  auto mesh = s.mesh(50, 0, 2);
+  for (uint64_t i = 0; i < 80; ++i) {
+    Vec origin{2 * uniform(42, 1, i) - 1, 2 * uniform(42, 2, i) - 1, 2 * uniform(42, 3, i)};
+    Vec direction{-origin.x, -origin.y, .5 - origin.z};
+    auto a = intersect(mesh, origin, direction), b = intersect_accelerated(mesh, origin, direction);
+    REQUIRE(a.distance == Catch::Approx(b.distance).margin(1e-9));
+    REQUIRE(a.organ_id == b.organ_id);
+  }
+}
+#ifdef CROPSIM_LASZIP_ENABLED
+TEST_CASE("LAS14 point format6 and compressed LAZ retain labelled records", "[export][las]") {
+  auto dir = root() / "out/test-export";
+  std::filesystem::create_directories(dir);
+  std::vector<Point> points{{1.25, 2.5, -.125, .5, 123456, 3, 140}, {1.5, 2.75, .25, .25, 42, 2, 141}};
+  export_points(points, dir / "points.las", "las");
+  export_points(points, dir / "points.laz", "laz");
+  std::ifstream file(dir / "points.las", std::ios::binary);
+  std::array<char, 375> header{};
+  file.read(header.data(), 375);
+  REQUIRE(std::string(header.data(), 4) == "LASF");
+  REQUIRE(static_cast<unsigned char>(header[24]) == 1);
+  REQUIRE(static_cast<unsigned char>(header[25]) == 4);
+  REQUIRE(static_cast<unsigned char>(header[104]) == 6);
+  uint64_t count = 0;
+  std::memcpy(&count, header.data() + 247, 8);
+  REQUIRE(count == 2);
+  uint32_t offset = 0;
+  std::memcpy(&offset, header.data() + 96, 4);
+  file.seekg(offset);
+  std::array<char, 38> record{};
+  file.read(record.data(), 38);
+  uint32_t id = 0;
+  std::memcpy(&id, record.data() + 30, 4);
+  REQUIRE(id == 123456);
+  REQUIRE(std::filesystem::file_size(dir / "points.laz") > 375);
+}
+#endif
+
+TEST_CASE("TLS labels preserve botanical organ class and unique organ id", "[lidar][labels]") {
+  Simulation s(spec("tomato"));
+  s.run_to(90);
+  auto mesh = s.mesh(90, 0, 2);
+  Json scanner{{"positions", {{2, 0, 1}, {0, 2, 1}, {-2, 0, 1}}},
+               {"target", {0, 0, .7}},
+               {"angular_step_deg", 1},
+               {"fov_deg", 45}};
+  auto points = scan(mesh, scanner, 90, 42);
+  REQUIRE(points.size() > 10);
+  bool leaf = false;
+  for (const auto& p : points) {
+    REQUIRE(p.organ_id > 0);
+    REQUIRE(p.organ_class > 0);
+    REQUIRE(p.organ_class <= 15);
+    REQUIRE(p.organ_class == mesh.organ_classes.at(p.organ_id));
+    if (p.organ_class == 2) leaf = true;
+  }
+  REQUIRE(leaf);
 }

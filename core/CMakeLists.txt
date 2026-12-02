@@ -42,3 +42,7 @@ endforeach()
 target_link_libraries(cropsim_core PUBLIC yaml-cpp::yaml-cpp nlohmann_json_schema_validator::validator xxHash::xxhash)
 
 cropsim_embed_file("${CMAKE_SOURCE_DIR}/data/schema/crop_template.schema.json" "${CMAKE_BINARY_DIR}/generated/crop_schema.hpp" crop_schema)
+if(CROPSIM_WITH_LASZIP)
+  target_link_libraries(cropsim_core PUBLIC cropsim_laszip)
+  target_compile_definitions(cropsim_core PUBLIC CROPSIM_LASZIP_ENABLED=1)
+endif()

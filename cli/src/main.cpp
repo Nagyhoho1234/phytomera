@@ -1,12 +1,14 @@
-﻿#include <CLI/CLI.hpp>
-#include <algorithm>
+﻿#include <algorithm>
 #include <cstdio>
 #include <iostream>
 
-#include "command.hpp"
+#include <CLI/CLI.hpp>
+
 #include "cropsim/foundation/build_info.hpp"
 #include "cropsim/foundation/status.hpp"
 #include "cropsim/version.hpp"
+
+#include "command.hpp"
 
 namespace cropsim::cli {
 
@@ -15,14 +17,17 @@ std::vector<CommandSpec>& command_registry() {
   return r;
 }
 
-}  // namespace cropsim::cli
+} // namespace cropsim::cli
 
 int main(int argc, char** argv) {
   using namespace cropsim::cli;
   try {
-    CLI::App app{"cropsim: fractal crop growth simulation (core version " + std::string(cropsim::version::k_core_version) + ")", "cropsim"};
+    CLI::App app{"cropsim: fractal crop growth simulation (core version " +
+                     std::string(cropsim::version::k_core_version) + ")",
+                 "cropsim"};
+    argv = app.ensure_utf8(argv);
     app.require_subcommand(1);
-    app.fallthrough();  // global flags may follow the subcommand name
+    app.fallthrough(); // global flags may follow the subcommand name
     GlobalOptions global;
     app.add_option("--log-level", global.log_level, "trace|debug|info|warn|error|critical")
         ->check(CLI::IsMember({"trace", "debug", "info", "warn", "error", "critical"}));
@@ -31,8 +36,9 @@ int main(int argc, char** argv) {
     app.add_flag("--json", global.json, "machine-readable output on stdout");
 
     auto commands = command_registry();
-    std::sort(commands.begin(), commands.end(),
-              [](const CommandSpec& a, const CommandSpec& b) { return std::string(a.name) < std::string(b.name); });
+    std::sort(commands.begin(), commands.end(), [](const CommandSpec& a, const CommandSpec& b) {
+      return std::string(a.name) < std::string(b.name);
+    });
     for (const CommandSpec& c : commands) {
       CLI::App* sub = app.add_subcommand(c.name);
       if (c.setup != nullptr) c.setup(*sub);
@@ -52,9 +58,12 @@ int main(int argc, char** argv) {
         } catch (...) {
           const auto err = cropsim::foundation::error_from_current_exception();
           std::fprintf(stderr, "error: %s\n", err.message.c_str());
-          if(err.code==cropsim::foundation::ErrorCode::validation||err.code==cropsim::foundation::ErrorCode::invalid_argument)return exit_code::validation;
-          if(err.code==cropsim::foundation::ErrorCode::io)return exit_code::io;
-          return err.code==cropsim::foundation::ErrorCode::internal?exit_code::internal:exit_code::runtime;
+          if (err.code == cropsim::foundation::ErrorCode::validation ||
+              err.code == cropsim::foundation::ErrorCode::invalid_argument)
+            return exit_code::validation;
+          if (err.code == cropsim::foundation::ErrorCode::io) return exit_code::io;
+          return err.code == cropsim::foundation::ErrorCode::internal ? exit_code::internal
+                                                                      : exit_code::runtime;
         }
       }
     }
@@ -67,4 +76,3 @@ int main(int argc, char** argv) {
     return cropsim::cli::exit_code::internal;
   }
 }
-
