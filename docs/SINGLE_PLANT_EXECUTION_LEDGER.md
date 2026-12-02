@@ -63,3 +63,10 @@ Next Wave1 ownership: native state extraction plus serialization defects (Sol hi
 
 Reviewer /root/w0_review has completed with saved handoff; no review worker active. Wave1 compiler/sanitizer and application checks follow accepted commits; preserve all earlier worktrees.
 Wave1 ownership additions: editor owns Tests/EditMode/CropSim.Tests.EditMode.asmdef for Core/Newtonsoft references and Native/SimulationSession.cs only to expose existing RunToAsync(day) and keep RunUntilEndAsync wrapper. Partial day is an execution request, separate from persisted management/safety. Native owner approved speculative continuation and parameter/evidence transaction rollback within assigned files. No schema/ABI changes authorized in this wave.
+## Wave1 review and discovered failure cases
+
+Independent initial testsf1a5762 saved; author /root/w0_baseline idle awaiting combined verification. /root/w0_review (Astra high) occupies freed slot on sp/w1-review (E:/cropsim_wt/sp-w1-review), owns only docs/handoffs/W1_REVIEW.md. Reviews native extraction06949dd and separate weather7629237/accountingeb97ee2/helper0b1111f commits plus editor work.
+
+Independent probes reproduced D35 potato rollback defects: memory refusal leaks nine parameter provenance entries; late validation retry can skip tuber initiation. Native draft transactions address these, verification pending. Reviewer found day-zero accounting exemption must exclude populated frames and cached effective fallback values must survive resume (maize null root_depth_m). Native owner additionally owns tests/cpp/sim/test_state_accounting.cpp for focused regressions. All successful biological trajectories must remain frozen.
+
+Editor owns exclusive Unity EditMode slot for E:/cropsim_wt/sp-w1-editor/unity/CropSim, using main frozen d2a8c24 DLL read-only. Native compile slot remains state worker. Editor review requires unchanged schedule-cell provenance survive editing and unsupported v1 controls fail save/validation.
