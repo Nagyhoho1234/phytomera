@@ -557,7 +557,6 @@ void Simulation::step() {
                  : o.type == "stem"   ? .15
                                       : .1);
   };
-  double leafarea = 0;
   for (auto& o : d.organs) {
     double age = d.day - o.birth;
     if (o.harvested || o.removed) continue;
@@ -574,7 +573,6 @@ void Simulation::step() {
       if (age > senescence) f *= std::max(.05, 1 - (age - senescence) / 30);
       o.growth = f;
       o.area = o.removed ? 0 : std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65 * f * f;
-      leafarea += o.area;
       o.potential_mass = o.area * param("leaf_mass_per_area_dm_g_m2", 80) / dry_fraction(o);
     }
     if (o.type == "fruit" || o.type == "tuber" || o.type == "kernel") {
@@ -674,7 +672,7 @@ void Simulation::step() {
         }
         if (o.type == "fruit" || o.type == "tuber" || o.type == "kernel")
           o.radius = param("fruit_radius_m", .035) *
-                     std::cbrt(std::clamp(o.mass / param("fruit_mass_g", 100), 0.0001, 1.));
+                     std::cbrt(std::clamp(o.mass / param("fruit_mass_g", 100), 0., 1.));
       }
     d.assimilated_dry_g += gross;
     d.respired_dry_g += maintenance;
@@ -952,3 +950,4 @@ Json Simulation::diagnostics() const {
            "lifecycle priors are scenario estimates. No validated yield forecasting."}};
 }
 } // namespace cropsim::sim
+

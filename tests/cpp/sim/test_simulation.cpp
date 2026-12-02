@@ -541,6 +541,17 @@ TEST_CASE("S seedlings establish a photosynthetic source and darkness cannot cre
   dark.run_to(90);
   REQUIRE(dark.at(90).assimilated_dry_g == 0);
   REQUIRE(dark.at(90).dry_biomass_g <= dark.at(90).seed_source_dry_g + 1e-10);
+  REQUIRE(light.snapshot(90)["metrics"]["leaf_area_m2"].get<double>() >
+          dark.snapshot(90)["metrics"]["leaf_area_m2"].get<double>());
+  auto illuminated = light.mesh(90, 0, 1, uint64_t{1} << 1), unlit = dark.mesh(90, 0, 1, uint64_t{1} << 1);
+  REQUIRE(illuminated.bounds[3] - illuminated.bounds[0] > unlit.bounds[3] - unlit.bounds[0]);
+  double light_fruit_radius = 0, dark_fruit_radius = 0;
+  for (const auto& o : light.at(90).organs)
+    if (o.type == "fruit") light_fruit_radius = std::max(light_fruit_radius, o.radius);
+  for (const auto& o : dark.at(90).organs)
+    if (o.type == "fruit") dark_fruit_radius = std::max(dark_fruit_radius, o.radius);
+  REQUIRE(light_fruit_radius > dark_fruit_radius);
+  REQUIRE(dark_fruit_radius == 0);
 }
 TEST_CASE("TLS angular raster always includes exact target ray for uneven requested spacing",
           "[lidar][raster]") {
