@@ -156,7 +156,7 @@ class Simulation {
   void validate_managed_day(const Day& d) const;
   Json resolved_management_events() const;
   Json management_checkpoint() const;
-  void restore_management(const Json& checkpoint);
+  void restore_management(const Json& checkpoint, const Json& resolved);
   Development advance_development(StepDraft& draft, double temperature, double stress);
   double dry_fraction(const Organ& organ, ParameterUpdates& updates);
   void realize_resources(StepDraft& draft, const Json& environment, double stress);

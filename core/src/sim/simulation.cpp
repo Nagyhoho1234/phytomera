@@ -402,7 +402,7 @@ void Simulation::step() {
     else
       d.events.push_back({{"kind", d.stop_reason}, {"day", d.day}});
   }
-  if (!scheduled.empty()) validate_managed_day(d);
+  if (versioned_management_) validate_managed_day(d);
   commit_day(std::move(draft));
 }
 
