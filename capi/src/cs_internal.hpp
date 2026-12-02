@@ -69,3 +69,5 @@ std::unique_ptr<cs_context> unregister_context(cs_context* handle) noexcept;
   }
 
 namespace cropsim::capi { void cancel_context_jobs(cs_context* ctx); void release_context_simulations(cs_context* ctx); }
+
+namespace cropsim::capi {void retire_context(std::unique_ptr<cs_context> ctx);}

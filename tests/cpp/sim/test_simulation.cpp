@@ -485,3 +485,19 @@ TEST_CASE("TLS labels preserve botanical organ class and unique organ id", "[lid
   }
   REQUIRE(leaf);
 }
+TEST_CASE("Invalid physical dimensions fail explicitly and centimetres convert to metres",
+          "[validation][units]") {
+  auto p = spec("tomato");
+  p["overrides"] = {{"/phenology/simulation/leaf_length_m", {{"v", 0}, {"unit", "m"}, {"conf", "D"}}}};
+  Simulation bad(p);
+  REQUIRE_THROWS(bad.run_to(30));
+  p["overrides"]["/phenology/simulation/leaf_length_m"] = {{"v", 40}, {"unit", "cm"}, {"conf", "D"}};
+  Simulation reference(spec("tomato"));
+  p["overrides"]["/phenology/simulation/leaf_length_m"]["v"] =
+      reference.crop_template()["phenology"]["simulation"]["leaf_length_m"]["v"].get<double>() * 100;
+  Simulation converted(p);
+  converted.run_to(30);
+  reference.run_to(30);
+  REQUIRE(converted.snapshot(30)["metrics"]["leaf_area_m2"] ==
+          Catch::Approx(reference.snapshot(30)["metrics"]["leaf_area_m2"].get<double>()).margin(1e-12));
+}

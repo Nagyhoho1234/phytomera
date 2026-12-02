@@ -87,7 +87,7 @@ void release_context_simulations(cs_context* ctx) {
   std::lock_guard lock(registry_mutex);
   for (auto it = scans.begin(); it != scans.end();)
     if (it->second->owner == ctx) {
-      it->second->points.clear();
+      std::vector<cropsim::sim::Point>().swap(it->second->points);
       scan_tombstones.push_back(it->second);
       it = scans.erase(it);
     } else
@@ -249,7 +249,7 @@ CS_API void CS_CALL cs_scan_destroy(cs_scan* h) {
   if (s) {
     std::lock_guard guard(s->mutex);
     std::lock_guard lock(registry_mutex);
-    s->points.clear();
+    std::vector<cropsim::sim::Point>().swap(s->points);
     scan_tombstones.push_back(s);
     scans.erase(h);
   }
@@ -515,13 +515,16 @@ CS_API cs_status CS_CALL cs_sim_create(cs_context* h, const char* json, cs_sim**
   CS_GUARD_END
 }
 CS_API void CS_CALL cs_sim_destroy(cs_sim* h) {
-  CS_GUARD_VOID_BEGIN std::lock_guard lock(registry_mutex);
-  auto it = registry.find(h);
-  if (it != registry.end()) {
-    std::lock_guard slock(it->second->mutex);
-    it->second->value.reset();
-    tombstones.push_back(it->second);
-    registry.erase(it);
+  CS_GUARD_VOID_BEGIN auto s = get(h);
+  if (s) {
+    std::lock_guard lock(s->mutex);
+    std::lock_guard registry_lock(registry_mutex);
+    auto it = registry.find(h);
+    if (it != registry.end()) {
+      s->value.reset();
+      tombstones.push_back(s);
+      registry.erase(it);
+    }
   }
   CS_GUARD_VOID_END
 }
@@ -578,6 +581,13 @@ CS_API cs_status CS_CALL cs_sim_get_mesh(cs_sim* h, const cs_mesh_request* req, 
   auto mesh = s->value->mesh(req->day, req->frame, req->lod, req->organ_group_mask, req->fraction);
   static_assert(sizeof(cs_vertex) == sizeof(cropsim::sim::Vertex));
   size_t vb = mesh.vertices.size() * sizeof(cs_vertex), ib = mesh.indices.size() * sizeof(uint32_t);
+  const uint64_t budget = s->owner->desc.memory_budget_bytes;
+  if (budget > 0) {
+    const uint64_t held = s->owner->leases.live_bytes() + s->value->state_bytes();
+    if (held > budget || vb + ib > budget - held)
+      return cropsim::capi::fail(CS_E_OUT_OF_MEMORY,
+                                 "mesh plus retained states/leases exceeds context memory budget");
+  }
   std::vector<uint64_t> storage((vb + ib + 7) / 8);
   if (vb) std::memcpy(storage.data(), mesh.vertices.data(), vb);
   if (ib) std::memcpy(reinterpret_cast<char*>(storage.data()) + vb, mesh.indices.data(), ib);

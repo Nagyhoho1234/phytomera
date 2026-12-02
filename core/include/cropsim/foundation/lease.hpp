@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 // Reference-counted immutable buffers handed out to the host as 64-bit lease ids (design 5.4).
 // The memory stays valid until the lease is released AND every other owner dropped it (deferred
 // free): destroying the producer while the host still holds a lease is safe.
@@ -17,8 +17,7 @@ class ImmutableBuffer {
   ImmutableBuffer() = default;
 
   // Takes ownership of a vector's storage without copying.
-  template <class T>
-  static ImmutableBuffer from_vector(std::vector<T> v) {
+  template <class T> static ImmutableBuffer from_vector(std::vector<T> v) {
     auto owner = std::make_shared<const std::vector<T>>(std::move(v));
     ImmutableBuffer b;
     b.data_ = owner->data();
@@ -49,6 +48,8 @@ class LeaseTable {
   bool release(std::uint64_t lease);
 
   std::size_t live_count() const;
+  std::size_t live_bytes() const;
+  void clear();
 
  private:
   mutable std::mutex mutex_;
@@ -56,4 +57,4 @@ class LeaseTable {
   std::uint64_t next_id_ = 1;
 };
 
-}  // namespace cropsim::foundation
+} // namespace cropsim::foundation

@@ -5,6 +5,7 @@
 #include <CLI/CLI.hpp>
 
 #include "cropsim/foundation/build_info.hpp"
+#include "cropsim/foundation/process_errors.hpp"
 #include "cropsim/foundation/status.hpp"
 #include "cropsim/version.hpp"
 
@@ -20,6 +21,7 @@ std::vector<CommandSpec>& command_registry() {
 } // namespace cropsim::cli
 
 int main(int argc, char** argv) {
+  cropsim::foundation::suppress_error_dialogs();
   using namespace cropsim::cli;
   try {
     CLI::App app{"cropsim: fractal crop growth simulation (core version " +

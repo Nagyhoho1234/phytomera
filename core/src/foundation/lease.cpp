@@ -1,4 +1,4 @@
-#include "cropsim/foundation/lease.hpp"
+﻿#include "cropsim/foundation/lease.hpp"
 
 namespace cropsim::foundation {
 
@@ -10,7 +10,7 @@ std::uint64_t LeaseTable::acquire(ImmutableBuffer buffer) {
 }
 
 bool LeaseTable::release(std::uint64_t lease) {
-  ImmutableBuffer dropped;  // destroyed outside the lock
+  ImmutableBuffer dropped; // destroyed outside the lock
   {
     std::lock_guard<std::mutex> lock(mutex_);
     auto it = buffers_.find(lease);
@@ -26,4 +26,20 @@ std::size_t LeaseTable::live_count() const {
   return buffers_.size();
 }
 
-}  // namespace cropsim::foundation
+std::size_t LeaseTable::live_bytes() const {
+  std::lock_guard lock(mutex_);
+  std::size_t bytes = 0;
+  for (const auto& [id, buffer] : buffers_) {
+    (void)id;
+    bytes += buffer.size_bytes();
+  }
+  return bytes;
+}
+void LeaseTable::clear() {
+  std::unordered_map<std::uint64_t, ImmutableBuffer> dropped;
+  {
+    std::lock_guard lock(mutex_);
+    dropped.swap(buffers_);
+  }
+}
+} // namespace cropsim::foundation

@@ -34,13 +34,47 @@ double Simulation::param(std::string_view key, double fallback) {
   if (cached != parameters_.end()) return cached->second;
   const auto& block = template_["phenology"]["simulation"];
   std::string name(key);
+  if (block.contains(name) && block[name].contains("v") && !block[name]["v"].is_number() &&
+      !block[name]["v"].is_null())
+    invalid("simulation parameter must be numeric: " + name);
   double v = number(block, name, fallback);
+  if (!std::isfinite(v)) invalid("simulation parameter must be finite: " + name);
+  if (key.ends_with("_m") && block.contains(name) && block[name].contains("unit"))
+    v *= unit_scale(block[name]["unit"].get<std::string>());
+  const std::set<std::string_view> positive{"internode_length_m",
+                                            "stem_radius_m",
+                                            "leaf_length_m",
+                                            "leaf_width_m",
+                                            "leaf_expansion_days",
+                                            "leaf_senescence_days",
+                                            "root_depth_m",
+                                            "root_spread_m",
+                                            "root_growth_days",
+                                            "fruit_growth_days",
+                                            "fruit_radius_m",
+                                            "fruit_mass_g",
+                                            "leaf_phyllochron",
+                                            "leaf_mass_per_area_dm_g_m2",
+                                            "structural_fresh_density_g_m3"};
+  if (positive.contains(key) && v <= 0) invalid("simulation parameter must be positive: " + name);
+  if (key.ends_with("dry_matter_fraction") && (v <= 0 || v > 1))
+    invalid("dry matter fraction must be in(0,1]: " + name);
+  if ((key == "kernel_count" && (v < 0 || v > 10000)) || (key == "tuber_count" && (v < 0 || v > 1000)) ||
+      (key == "fruit_per_truss" && (v < 1 || v > 1000)) || (key == "max_leaf_count" && (v < 1 || v > 1000)))
+    invalid("organ count outside supported bounds: " + name);
+  if (key == "lifecycle_base_temp" && v >= 20) invalid("lifecycle thermal base must be below20C");
   used_[name] =
       block.contains(name)
           ? block[name]
           : Json{{"v", v},
                  {"conf", "E"},
                  {"note", "backend geometric/physiological approximation; not a calibrated prediction"}};
+  if (block.contains(name) && block[name].contains("v") && block[name]["v"].is_null())
+    used_[name] = {{"v", v},
+                   {"conf", "E"},
+                   {"note", "explicit backend fallback for unavailable parameter; original unknown record "
+                            "retained in template"}};
+  used_[name]["used_si_value"] = v;
   parameters_.emplace(name, v);
   return v;
 }
@@ -183,6 +217,27 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   auto env = spec_.value("environment", Json::object());
   if (env.is_string()) env = read_document(env.get<std::string>());
   if (!env.is_object()) invalid("environment must be an object or path");
+  if (env.contains("mode") && !std::set<std::string>{"constant", "chamber", "synthetic_season"}.contains(
+                                  env["mode"].get<std::string>()))
+    invalid("unsupported environment mode; use chamber, synthetic_season or explicit daily_temperature");
+  for (const auto* key : {"temperature", "water_stress", "nitrogen_stress", "radiation_mj_m2_day",
+                          "par_mj_m2_day", "ground_area_m2", "amplitude", "peak_day"})
+    if (env.contains(key)) {
+      auto value = env[key];
+      if (value.is_object()) value = value.value("v", Json());
+      if (!value.is_number() || !std::isfinite(value.get<double>()))
+        invalid(std::string("environment numeric value required: ") + key);
+    }
+  for (const auto* key : {"radiation_mj_m2_day", "par_mj_m2_day"})
+    if (number(env, key, 0) < 0) invalid("radiation must be nonnegative");
+  if (number(env, "ground_area_m2", .4) <= 0) invalid("ground area must be positive");
+  if (env.contains("daily_temperature")) {
+    if (!env["daily_temperature"].is_array() || env["daily_temperature"].empty())
+      invalid("daily_temperature must be a nonempty array");
+    for (const auto& t : env["daily_temperature"])
+      if (!t.is_number() || !std::isfinite(t.get<double>()) || t.get<double>() < -30 || t.get<double>() > 60)
+        invalid("daily temperature outside-30..60C");
+  }
   spec_["environment"] = env;
   double temp = number(env, "temperature", 20);
   if (temp < -30 || temp > 60) invalid("environment temperature out of range");

@@ -12,13 +12,16 @@ struct Api {
   HMODULE module = nullptr;
 #define DECLARE(name) decltype(&name) name = nullptr;
   DECLARE(cs_context_create)
-  DECLARE(cs_context_destroy) DECLARE(cs_sim_create) DECLARE(cs_sim_destroy) DECLARE(cs_sim_run_to)
-      DECLARE(cs_sim_current_day) DECLARE(cs_sim_snapshot_json) DECLARE(cs_sim_get_mesh)
-          DECLARE(cs_lease_release) DECLARE(cs_sim_run_to_async) DECLARE(cs_job_wait) DECLARE(cs_job_progress)
-              DECLARE(cs_job_cancel) DECLARE(cs_job_destroy) DECLARE(cs_scan_create) DECLARE(cs_scan_destroy)
-                  DECLARE(cs_scan_run) DECLARE(cs_scan_points) DECLARE(cs_scan_stats) DECLARE(cs_sim_metrics_table) DECLARE(cs_sim_parameter_table) DECLARE(cs_last_error_message) DECLARE(cs_export_rsml)
+  DECLARE(cs_context_destroy)
+  DECLARE(cs_sim_create)
+  DECLARE(cs_sim_destroy) DECLARE(cs_sim_run_to) DECLARE(cs_sim_current_day) DECLARE(cs_sim_snapshot_json)
+      DECLARE(cs_sim_get_mesh) DECLARE(cs_lease_release) DECLARE(cs_sim_run_to_async) DECLARE(cs_job_wait)
+          DECLARE(cs_job_progress) DECLARE(cs_job_cancel) DECLARE(cs_job_destroy) DECLARE(cs_scan_create)
+              DECLARE(cs_scan_destroy) DECLARE(cs_scan_run) DECLARE(cs_scan_points) DECLARE(cs_scan_stats)
+                  DECLARE(cs_sim_metrics_table) DECLARE(cs_sim_parameter_table) DECLARE(cs_last_error_message)
+                      DECLARE(cs_export_rsml)
 #undef DECLARE
-                      Api() {
+                          Api() {
     wchar_t exe[4096]{};
     GetModuleFileNameW(nullptr, exe, 4096);
     auto path = std::filesystem::path(exe).parent_path() / "cropsim_native.dll";
@@ -28,11 +31,14 @@ struct Api {
   name = reinterpret_cast<decltype(name)>(GetProcAddress(module, #name));                                    \
   REQUIRE(name);
     BIND(cs_context_create)
-    BIND(cs_context_destroy) BIND(cs_sim_create) BIND(cs_sim_destroy) BIND(cs_sim_run_to)
-        BIND(cs_sim_current_day) BIND(cs_sim_snapshot_json) BIND(cs_sim_get_mesh) BIND(cs_lease_release)
-            BIND(cs_sim_run_to_async) BIND(cs_job_wait) BIND(cs_job_progress) BIND(cs_job_cancel)
-                BIND(cs_job_destroy) BIND(cs_scan_create) BIND(cs_scan_destroy) BIND(cs_scan_run)
-                    BIND(cs_scan_points) BIND(cs_scan_stats) BIND(cs_sim_metrics_table) BIND(cs_sim_parameter_table) BIND(cs_last_error_message) BIND(cs_export_rsml)
+    BIND(cs_context_destroy)
+    BIND(cs_sim_create)
+    BIND(cs_sim_destroy) BIND(cs_sim_run_to) BIND(cs_sim_current_day) BIND(cs_sim_snapshot_json)
+        BIND(cs_sim_get_mesh) BIND(cs_lease_release) BIND(cs_sim_run_to_async) BIND(cs_job_wait)
+            BIND(cs_job_progress) BIND(cs_job_cancel) BIND(cs_job_destroy) BIND(cs_scan_create)
+                BIND(cs_scan_destroy) BIND(cs_scan_run) BIND(cs_scan_points) BIND(cs_scan_stats)
+                    BIND(cs_sim_metrics_table) BIND(cs_sim_parameter_table) BIND(cs_last_error_message)
+                        BIND(cs_export_rsml)
 #undef BIND
   }
 };
@@ -158,6 +164,54 @@ TEST_CASE("Scanner ABI returns leased labelled points and explicit fiction statu
   api().cs_job_destroy(job);
 }
 
-TEST_CASE("Column tables retain typed columns and provenance after producer destruction","[capi][table]"){Fixture f;REQUIRE(api().cs_sim_run_to(f.sim,30)==CS_OK);cs_table_view metrics{};metrics.struct_size=sizeof(metrics);REQUIRE(api().cs_sim_metrics_table(f.sim,&metrics)==CS_OK);REQUIRE(metrics.row_count==31);REQUIRE(metrics.column_count>=6);REQUIRE(std::string(metrics.columns[0].name)=="day");REQUIRE(metrics.columns[0].type==CS_COLUMN_F64);REQUIRE(static_cast<const double*>(metrics.columns[0].data)[30]==30);cs_table_view parameters{};parameters.struct_size=sizeof(parameters);REQUIRE(api().cs_sim_parameter_table(f.sim,&parameters)==CS_OK);REQUIRE(parameters.row_count>100);api().cs_sim_destroy(f.sim);f.sim=nullptr;REQUIRE(static_cast<const double*>(metrics.columns[0].data)[30]==30);REQUIRE(std::string(parameters.columns[0].name)=="path");api().cs_lease_release(f.ctx,metrics.lease);api().cs_lease_release(f.ctx,parameters.lease);}
-TEST_CASE("Async job errors restore useful diagnostics on the calling thread","[capi][job]"){Fixture f;REQUIRE(api().cs_sim_run_to(f.sim,30)==CS_OK);cs_scan* scanner=nullptr;REQUIRE(api().cs_scan_create(f.ctx,"{\"angular_step_deg\":0}",&scanner)==CS_OK);cs_job* job=nullptr;REQUIRE(api().cs_scan_run(scanner,f.sim,30,0,&job)==CS_OK);REQUIRE(api().cs_job_wait(job,30000)==CS_E_INVALID_ARGUMENT);size_t n=0;api().cs_last_error_message(nullptr,0,&n);std::string error(n,'\0');api().cs_last_error_message(error.data(),n,&n);REQUIRE(error.find("scanner")!=std::string::npos);api().cs_job_destroy(job);api().cs_scan_destroy(scanner);}
+TEST_CASE("Column tables retain typed columns and provenance after producer destruction", "[capi][table]") {
+  Fixture f;
+  REQUIRE(api().cs_sim_run_to(f.sim, 30) == CS_OK);
+  cs_table_view metrics{};
+  metrics.struct_size = sizeof(metrics);
+  REQUIRE(api().cs_sim_metrics_table(f.sim, &metrics) == CS_OK);
+  REQUIRE(metrics.row_count == 31);
+  REQUIRE(metrics.column_count >= 6);
+  REQUIRE(std::string(metrics.columns[0].name) == "day");
+  REQUIRE(metrics.columns[0].type == CS_COLUMN_F64);
+  REQUIRE(static_cast<const double*>(metrics.columns[0].data)[30] == 30);
+  cs_table_view parameters{};
+  parameters.struct_size = sizeof(parameters);
+  REQUIRE(api().cs_sim_parameter_table(f.sim, &parameters) == CS_OK);
+  REQUIRE(parameters.row_count > 100);
+  api().cs_sim_destroy(f.sim);
+  f.sim = nullptr;
+  REQUIRE(static_cast<const double*>(metrics.columns[0].data)[30] == 30);
+  REQUIRE(std::string(parameters.columns[0].name) == "path");
+  api().cs_lease_release(f.ctx, metrics.lease);
+  api().cs_lease_release(f.ctx, parameters.lease);
+}
+TEST_CASE("Async job errors restore useful diagnostics on the calling thread", "[capi][job]") {
+  Fixture f;
+  REQUIRE(api().cs_sim_run_to(f.sim, 30) == CS_OK);
+  cs_scan* scanner = nullptr;
+  REQUIRE(api().cs_scan_create(f.ctx, "{\"angular_step_deg\":0}", &scanner) == CS_OK);
+  cs_job* job = nullptr;
+  REQUIRE(api().cs_scan_run(scanner, f.sim, 30, 0, &job) == CS_OK);
+  REQUIRE(api().cs_job_wait(job, 30000) == CS_E_INVALID_ARGUMENT);
+  size_t n = 0;
+  api().cs_last_error_message(nullptr, 0, &n);
+  std::string error(n, '\0');
+  api().cs_last_error_message(error.data(), n, &n);
+  REQUIRE(error.find("scanner") != std::string::npos);
+  api().cs_job_destroy(job);
+  api().cs_scan_destroy(scanner);
+}
 
+TEST_CASE("Destroyed context handles never alias newly created contexts", "[capi][handle]") {
+  cs_context* stale = nullptr;
+  REQUIRE(api().cs_context_create(nullptr, &stale) == CS_OK);
+  api().cs_context_destroy(stale);
+  for (int i = 0; i < 20; ++i) {
+    cs_context* fresh = nullptr;
+    REQUIRE(api().cs_context_create(nullptr, &fresh) == CS_OK);
+    cs_sim* sim = nullptr;
+    REQUIRE(api().cs_sim_create(stale, "{}", &sim) == CS_E_INVALID_HANDLE);
+    api().cs_context_destroy(fresh);
+  }
+}
