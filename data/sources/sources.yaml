@@ -570,3 +570,9 @@ sources:
     status: mapped
     map:
     - tomato-052
+  potato-010:
+    citation: "Vos J and Biemond H (1992) Effects of Nitrogen on the Development and Growth of the Potato Plant 1 Leaf Appearance Expansion Growth Life Spans of Leaves and Stem Branching. Annals of Botany"
+    doi: 10.1093/oxfordjournals.aob.a088435
+    class: A
+    status: mapped
+    map: [potato-010]

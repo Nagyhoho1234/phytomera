@@ -25,11 +25,11 @@ namespace CropSim.Runtime
             if (controller == null || controller.IsBusy || controller.Report == null || controller.Timeline.Days.Count == 0 || frames < 2 || fps <= 0) { completed?.Invoke(false); yield break; }
             var gpu = GpuGate.Inspect(null);
             if (gpu.Software) { Debug.LogError("[Capture] Hardware GPU required: " + gpu.Reason); completed?.Invoke(false); yield break; }
-            _recording = true; controller.Recording = true; controller.Timeline.Playing = false;
+            _recording = true; controller.Recording = true; controller.SetCaptureView(true); controller.Timeline.Playing = false;
             int width = 1280, height = 720;
             string ffmpeg = Environment.GetEnvironmentVariable("CROPSIM_FFMPEG") ?? @"E:\tools\ffmpeg-lgpl\ffmpeg-n8.1.4-win64-lgpl-shared-8.1\bin\ffmpeg.exe";
             if (!File.Exists(ffmpeg)) ffmpeg = Path.Combine(Application.dataPath, "..", "ffmpeg", "ffmpeg.exe");
-            if (!File.Exists(ffmpeg)) { Debug.LogError("[Capture] Set CROPSIM_FFMPEG to the compatible LGPL ffmpeg executable."); _recording = false; controller.Recording = false; completed?.Invoke(false); yield break; }
+            if (!File.Exists(ffmpeg)) { Debug.LogError("[Capture] Set CROPSIM_FFMPEG to the compatible LGPL ffmpeg executable."); _recording = false; controller.Recording = false; controller.SetCaptureView(false); completed?.Invoke(false); yield break; }
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output)));
             string encoder = GpuGate.ProbeNvenc(ffmpeg, "h264_nvenc") ? "h264_nvenc" : "h264_mf";
             string arguments = "-hide_banner -loglevel warning -y -f rawvideo -pixel_format rgba -video_size " + width + "x" + height + " -framerate " + fps + " -i pipe:0 -vf vflip -an -c:v " + encoder + " -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -frames:v " + frames + " \"" + output + "\"";
@@ -76,7 +76,7 @@ namespace CropSim.Runtime
             {
                 foreach (var slot in pending) if (!slot.Request.done) slot.Request.WaitForCompletion();
                 sink?.Dispose(); foreach (var slot in all) if (slot.Data.IsCreated) slot.Data.Dispose();
-                target.Release(); Destroy(target); controller.ShowIndex(initial); _recording = false; controller.Recording = false;
+                target.Release(); Destroy(target); controller.ShowIndex(initial); _recording = false; controller.Recording = false; controller.SetCaptureView(false);
             }
             string digest = "";
             if (success) using (var hash = SHA256.Create()) using (var file = File.OpenRead(output)) digest = BitConverter.ToString(hash.ComputeHash(file)).Replace("-", "").ToLowerInvariant();

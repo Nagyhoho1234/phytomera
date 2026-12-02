@@ -51,7 +51,13 @@ namespace CropSim.Runtime
                 int a = Mathf.Min((int)f, key.Length - 2);
                 px[i] = Color.Lerp(key[a], key[a + 1], f - a);
             }
-            Color[] lab = { new Color(0.55f, 0.4f, 0.25f), new Color(0.2f, 0.55f, 0.2f), new Color(0.6f, 0.9f, 0.2f), new Color(0.2f, 0.8f, 0.9f) };
+            // Stable scientific classes from cs_lidar.h, not individual organ identifiers.
+            Color[] lab = {
+                new Color(.55f,.4f,.25f), new Color(.35f,.48f,.2f), new Color(.2f,.75f,.25f), new Color(.8f,.7f,.5f),
+                new Color(1f,.9f,.2f), new Color(.95f,.2f,.15f), new Color(.65f,.4f,.2f), new Color(1f,.75f,.1f),
+                new Color(.35f,.65f,.2f), new Color(.65f,.55f,.4f), new Color(.65f,.65f,.65f), new Color(.65f,.9f,.3f),
+                new Color(.9f,.8f,.4f), new Color(.6f,.8f,.3f), new Color(1f,.95f,.5f), new Color(.4f,.25f,.15f)
+            };
             for (int c = 0; c < lab.Length; c++) px[c * 16 + 8] = lab[c];
             t.SetPixels32(px);
             t.Apply(false, true);

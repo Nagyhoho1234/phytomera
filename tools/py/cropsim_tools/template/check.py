@@ -8,8 +8,8 @@ and paramset override paths, clock parameters. Semantic validation of the effect
 
 from __future__ import annotations
 
-import json
 import copy
+import json
 import math
 import re
 from collections.abc import Iterator
@@ -499,7 +499,8 @@ def check_lifecycle(data: dict[str, Any], report: FileReport) -> None:
     life = data.get("phenology", {}).get("lifecycle")
     if not isinstance(life, dict):
         return  # legacy transcription-only templates remain supported
-    val = lambda key: _val(life.get(key))
+    def val(key):
+        return _val(life.get(key))
     for key in ("origin", "endpoint_kind", "emergence_day", "physiological_maturity_day",
                 "first_harvest_day", "harvest_interval_day", "management_termination_day", "safety_max_days"):
         if key not in life:

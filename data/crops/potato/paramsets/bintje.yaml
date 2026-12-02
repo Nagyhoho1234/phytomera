@@ -8,22 +8,23 @@ label:
   en: Bintje
   hu: Bintje
 maps:
+- potato-010
 - potato-033
 - potato-002
 - potato-024
 overrides:
   leaves.appearance.phyllochron:
-    v: 28
+    v: 28.2
     unit: degC_day
     base_temp:
       v: 0
       unit: degC
     conf: M
     src:
-    - potato-002
+    - potato-010
     rows:
-    - potato-002:p7-8
-    note: per leaf, 'Bintje'; potato-002 cites Vos & Biemond and Fleisher et al.
+    - potato-010:p3
+    note: "Bintje seed-tuber plants, 18/12 degC glasshouse; paper explicitly reports 28.2 degC d per leaf with assumed base 0 degC. Pooled serial main-stem/apical-chain rate; terminal leaves can be slower, not a simultaneous whole-plant rate."
   phenology.simulation.default_paramset:
     v: bintje
     conf: D
@@ -33,23 +34,23 @@ overrides:
     conf: D
     note: Reference scenario prior; not a measured cultivar calibration.
   phenology.simulation.leaf_phyllochron:
-    v: 28
+    v: 28.2
     conf: M
-    note: Reference scenario prior; not a measured cultivar calibration.
+    note: "Direct primary-source pooled serial-axis Bintje leaf appearance coefficient; applying uniformly to procedural main-axis appearance remains a model approximation."
     unit: degC_day
     src:
-    - potato-002
+    - potato-010
     rows:
-    - potato-002:p7-8
+    - potato-010:p3
   phenology.simulation.leaf_base_temp:
     v: 0
     conf: M
-    note: Reference scenario prior; not a measured cultivar calibration.
+    note: "Base 0 degC explicitly assumed by the paper for this coefficient; not an independently fitted base."
     unit: degC
     src:
-    - potato-002
+    - potato-010
     rows:
-    - potato-002:p7-8
+    - potato-010:p3
   variant.type_or_cultivar:
     v: Bintje leaf-clock reference; other traits generic
     conf: D

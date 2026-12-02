@@ -7,8 +7,8 @@ suite skips these checks; no installed binary or other worktree is chosen silent
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import pytest
 
