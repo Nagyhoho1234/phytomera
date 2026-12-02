@@ -15,4 +15,6 @@ Parameter values already resolved by the run are read from its cache. A speculat
 
 The v2 bundle retains its existing `run_spec`, `resolved_template`, `last_day`, `frames`, `continuation`, and `manifest` fields. The continuation keys preserve the leaf, germination and development progress, cumulative harvest, dry-matter assimilation proxy, and tuber-initiation flag. The historical field names are used on save and replay.
 
+On v2 replay, an embedded weather schedule with a supplied `weather_hash` must match its XXH3-128 hash over the stored native JSON rows. A mismatch fails at `/run_spec/environment/weather_hash` before reconstruction. An unversioned checkpoint with inline weather and no stored hash remains loadable. V1 keeps its existing validation and normalization.
+
 Reference verification uses the nine frozen day series and the independent legacy resume cases. [Wave 0 baseline](SINGLE_PLANT_BASELINE.md)

@@ -169,7 +169,16 @@ Json Simulation::bundle() const {
 Simulation Simulation::from_bundle(const Json& bundle) {
   if (bundle.value("format", std::string{}) != "cropsim-run-2")
     invalid("bundle format must be cropsim-run-2; legacy replay requires source templates");
-  Simulation s(bundle.at("run_spec"), bundle.at("resolved_template"));
+  const auto& spec = bundle.at("run_spec");
+  if (!spec.contains("run_spec_version") && spec.contains("environment")) {
+    const auto& environment = spec.at("environment");
+    if (environment.contains("daily_weather") && environment.contains("weather_hash")) {
+      const Json hash = hash128(environment.at("daily_weather").dump());
+      if (hash != environment.at("weather_hash"))
+        invalid("bundle /run_spec/environment/weather_hash: does not match the embedded weather rows");
+    }
+  }
+  Simulation s(spec, bundle.at("resolved_template"));
   s.days_.clear();
   for (const auto& frame : bundle.at("frames")) {
     Day d;
