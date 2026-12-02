@@ -63,3 +63,28 @@ Both legacy defect probes passed with `--runxfail` before removing their markers
 ```
 
 At Python source commit `bdc8b5f`, both modules passed all 45 tests with no skips or expected failures in 57.21 seconds. The run covered the genuine legacy archive's offline continuation and exact-budget reopen, stale-weather rejection, newly written exact-budget reopen, the maize fallback-cache replay, all 27 retained named crop/variant cases, and all 1,572 frozen full-snapshot hashes. Logs `python-source.txt` and `python-state-baseline-final.log`.
+
+## Release and ASan Debug checkpoint-budget parity
+
+The legacy archive was written on MSVC Release and records a historical charge of 5,520 bytes. The budget test now opens the unmodified archive and compares its retained history with a fresh frame-equivalent run. It uses the fresh run's charge to test the exact bound and rejection one byte below it. The historical bound is tested separately against the active build's measured charge. Both binaries below report clean runtime `966b96bfcb1d`. The test uses CLI subprocesses with process-scoped crash-dialog suppression.
+
+| Existing CLI | Fresh charge and exact-limit result | One byte short | Historical 5,520-byte limit | Targeted pytest |
+| --- | --- | --- | --- | --- |
+| MSVC Release | 5,344 bytes, reopens with identical history | Rejected with the bundle memory-budget diagnostic | Reopens with identical history | 1 passed in 0.33 s |
+| MSVC ASan Debug | 5,712 bytes, reopens with identical history | Rejected with the bundle memory-budget diagnostic | Rejected with the bundle memory-budget diagnostic | 1 passed in 12.28 s |
+
+```powershell
+Set-Location E:/cropsim_wt/sp-w1-verification
+. E:/cropsim/scripts/devshell.ps1
+$env:CROPSIM_ROOT = 'E:/cropsim_wt/sp-w1-verification'
+$env:CROPSIM_LITERATURE = Join-Path $script:ProjectRoot 'literature'
+$test = 'tools/py/tests/test_single_plant_state.py::test_genuine_legacy_checkpoint_reopens_at_its_original_advertised_budget'
+foreach ($cli in @('E:/cropsim/out/install/msvc/Release/bin/cropsim.exe', 'E:/cropsim/out/build/msvc-asan/bin/Debug/cropsim.exe')) {
+    $env:CROPSIM_NATIVE_EXE = $cli
+    $artifacts = Join-Path $env:CROPSIM_ROOT ('out/budget-parity-' + [guid]::NewGuid().ToString('N'))
+    & $cli version --json
+    & $script:PythonExe -I -X utf8 -c "import sys, pytest; sys.path.insert(0, 'E:/cropsim_wt/sp-w1-verification/tools/py'); import cropsim_tools, pathlib; assert pathlib.Path(cropsim_tools.__file__).is_relative_to('E:/cropsim_wt/sp-w1-verification/tools/py'); raise SystemExit(pytest.main(sys.argv[1:]))" $test -q --basetemp $artifacts
+}
+```
+
+CLI provenance, measured charges, and exit results are in `E:/cropsim/out/logs/sp-w1-verification/budget-parity-msvc-release*` and `E:/cropsim/out/logs/sp-w1-verification/budget-parity-msvc-asan-debug*`.
