@@ -43,4 +43,55 @@ $editor = Start-Process -FilePath 'C:\Program Files\Unity\Hub\Editor\6000.3.28f1
 $editor.ExitCode
 ```
 
-The scenario UI retains the existing localized crop selector and Run label. New controls and validation messages are in English. Generic management events belong to SP-03. The numerical preset levels are exploratory design inputs. Integrated tests against the merged state-extraction DLL and the player matrix remain later verification. The isolated Unity process exited and the shared main MSVC DLL and Unity slots were released.
+The scenario UI retains the existing localized crop selector and Run label. New controls and validation messages are in English. Generic management events belong to SP-03. The numerical preset levels are exploratory design inputs. The isolated Unity process exited and the shared main MSVC DLL and Unity slots were released. The merged verification follows below.
+
+## Integrated verification on main
+
+The editor and checkpoint budget tests were integrated in `e1cba30e9a5e5b31807eb9605d07b8127e1d2240`. The checkout used to build the player was `f926f654053a16b6016dc10b23714a6bacc72170`. Only `docs/SINGLE_PLANT_EXECUTION_LEDGER.md` changed between these two commits. The installed native CLI and DLL reported MSVC Release `966b96bfcb1d`, clean, ABI 0.1. That native build includes state extraction `725c8f6`.
+
+| Check | Result | Log under `E:/cropsim/out/logs/sp-w1-editor-integrated` |
+|---|---|---|
+| .NET 8 Release | Exit 0, 21/21 | `dotnet-e1cba30.log` |
+| Unity 6000.3.28f1 EditMode | Exit 0, 20/20, zero skipped | `editmode-e1cba30.log`, `editmode-e1cba30.xml` |
+| Windows x64 Mono player build | Exit 0, zero build errors, RTX A2000 12GB with Direct3D 12 | `build-mono-f926f65.log` |
+| Four Mono player smokes and direct native comparisons | Four exit 0, all 224 daily hashes, stages and exported numeric metrics matched | `player-*.log`, `native-*.log`, `verify-smoke.log` |
+
+The packaged Mono player is `E:/cropsim/out/players/sp-w1-editor-integrated-mono`. It contains `MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll` and the copy of the installed native DLL. SHA-256 identities are recorded in `E:/cropsim/out/test-results/sp-w1-editor-integrated/smoke-verification.json`.
+
+| Artifact | SHA-256 |
+|---|---|
+| `CropSim.exe` | `fbd073ca59c4918edbc6704f5393cf59021173af11714c00db4212c50117492b` |
+| `CropSim_Data/Managed/CropSim.Runtime.dll` | `f3cb4936634c6a05c093c27a768571adea899a233728d9b8842c73f6c43a28aa` |
+| Packaged and installed `cropsim_native.dll` | `59fd870694af79cf85bf3a6e50527d739dbceedd881751855d35e3579a657689` |
+| Installed `cropsim.exe` CLI | `6e3cab563d9e53c9a23b423768cda77f9de221d7e18567c2f2be0aa40c1fc6e2` |
+
+| Player input | Last day | Matching days | Final native state hash |
+|---|---:|---:|---|
+| `rx958-reduced-weather.json` | 3 | 4 | `759bce4add696e7ac131cb4ef519e200` |
+| `potato-botanical-temperature.json` | 3 | 4 | `0b5b09d0d23b1749f1acd827de7d7b02` |
+| `tomato-fractal-mixed.json` | 3 | 4 | `f51a1a27fec7eae3fef0ab7f971aa9a7` |
+| Default B tomato, seed 42, managed season | 211 | 212 | `be74e837536471824f74511f5073e25c` |
+
+The player resolved all three v1 inputs as the direct CLI did and matched the frozen metadata. The player input for RX958 preserved `18446744073709551615`. The potato prefix retained the 12-day safety limit while stopping readback on day 3. All four outputs contained their scenario, provenance, daily metrics and readable DOCX. The default B tomato reported 172 plant returns among 4,061 total TLS returns on peak-leaf day 106. The TLS metadata referenced the same day-106 state hash as the direct CLI and the PLY vertex count matched the scanner record. This check compares the stored states and their presentation exports against the native source of truth.
+
+### Integrated reproduction
+
+Use the main checkout and installed Release files identified above. Launch PowerShell with profiles disabled. For .NET, use the same command as the isolated reproduction. For EditMode, set `CROPSIM_NATIVE_DIR` to `E:/cropsim/out/install/msvc/Release/bin` and `CROPSIM_DATA_DIR` to `E:/cropsim/data`. Use the same Unity invocation as the isolated reproduction with `E:/cropsim/unity/CropSim` as the project and integrated XML and log paths.
+
+The build helper delegates to `CropSim.Editor.BuildScript.BuildWindowsPlayer`. The exact integrated run used the same method directly with graphics enabled and a hidden window:
+
+```powershell
+. ./scripts/process_errors.ps1
+$repo = 'E:\cropsim'
+$logRoot = Join-Path $repo 'out/logs/sp-w1-editor-integrated'
+$playerDir = Join-Path $repo 'out/players/sp-w1-editor-integrated-mono'
+$env:CROPSIM_NATIVE_DIR = Join-Path $repo 'out/install/msvc/Release/bin'
+$env:CROPSIM_DATA_DIR = Join-Path $repo 'data'
+$buildArgs = @('-batchmode', '-quit', '-projectPath', (Join-Path $repo 'unity/CropSim'), '-executeMethod', 'CropSim.Editor.BuildScript.BuildWindowsPlayer', '-backend', 'Mono', '-out', $playerDir, '-logFile', (Join-Path $logRoot 'build-mono-f926f65.log'))
+$build = Start-Process 'C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe' -ArgumentList $buildArgs -WindowStyle Hidden -Wait -PassThru
+if ($build.ExitCode -ne 0) { exit $build.ExitCode }
+```
+
+Clear any `CROPSIM_DATA_DIR` and `CROPSIM_NATIVE_DIR` environment overrides before starting the player. Use its folder as the working directory. Start each run hidden with `-batchmode -selftest` and its own `-output` and `-logFile`. Supply `-runSpec <absolute-fixture-path> -runDay 3` for each frozen fixture. Use `-crop tomato -variant B -scan` for the default full run. Run the installed CLI with `run <fixture-path> --days 3 --out <reference-bundle> --hash-every-day` for each fixture. For default tomato, omit `--days` and use the explicit default input under `native-reference/default-tomato-spec.json`. The verification invocation used the project venv's Python on `out/logs/sp-w1-editor-integrated/verify-smoke.py`. The per-case outputs and native reference bundles are under `E:/cropsim/out/test-results/sp-w1-editor-integrated`.
+
+The full 18-case Mono/IL2CPP player matrix remains for release verification. All integrated verification processes exited, and the Unity/GPU slot and shared installed MSVC dependency were released.
