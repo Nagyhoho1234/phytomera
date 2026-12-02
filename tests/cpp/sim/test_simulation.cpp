@@ -1,0 +1,278 @@
+﻿#include <filesystem>
+#include <fstream>
+#include <set>
+
+#include <catch2/catch_approx.hpp>
+#include <catch2/catch_test_macros.hpp>
+
+#include "cropsim/sim/simulation.hpp"
+using namespace cropsim::sim;
+namespace {
+std::filesystem::path root() {
+  return std::filesystem::path(__FILE__).parent_path().parent_path().parent_path().parent_path();
+}
+Json spec(const std::string& crop, const std::string& variant = "B") {
+  return {{"template", (root() / "data" / "crops" / crop / (crop + ".yaml")).string()},
+          {"seed", 42},
+          {"variant", variant}};
+}
+} // namespace
+TEST_CASE("Philox4x32-10 matches published zero-vector known answer", "[rng]") {
+  auto r = philox(0, 0, 0);
+  REQUIRE(r[0] == 0x6627e8d5u);
+  REQUIRE(r[1] == 0xe169c58du);
+  REQUIRE(r[2] == 0xbc57ac4cu);
+  REQUIRE(r[3] == 0x9b00dbd8u);
+  REQUIRE(uniform(5, 1, 7) != uniform(5, 2, 7));
+}
+TEST_CASE("Unit conversions and development clocks remain physically explicit", "[clock]") {
+  REQUIRE(unit_scale("cm") == .01);
+  REQUIRE_THROWS(unit_scale("furlong"));
+  Json c{{"form", "log_rate"},
+         {"parameters", {{"a", {{"v", -.296}}}, {"b", {{"v", .1454}}}, {"c", {{"v", -.001}}}}}};
+  REQUIRE(clock_rate(c, 20, 1) == Catch::Approx(.138579472574));
+  REQUIRE(clock_rate(c, -1) == 0);
+  Json beta{{"form", "beta"},
+            {"parameters", {{"base", {{"v", 0}}}, {"optimum", {{"v", 28}}}, {"maximum", {{"v", 40}}}}}};
+  REQUIRE(clock_rate(beta, 28) == Catch::Approx(1));
+  REQUIRE(clock_rate(beta, 40) == 0);
+}
+TEST_CASE("Crop templates schema and evidence records validate", "[template]") {
+  for (const auto* crop : {"tomato", "maize", "potato"}) {
+    auto j = read_document(spec(crop)["template"].get<std::string>());
+    auto result = validate_template(j);
+    INFO(result.dump(2));
+    REQUIRE(result["valid"] == true);
+    j["crop"]["scientific_name"]["conf"] = "sourced-ish";
+    REQUIRE(validate_template(j)["valid"] == false);
+  }
+}
+TEST_CASE("Unknown inputs and malformed scenario settings fail before simulation", "[validation]") {
+  auto s = spec("tomato");
+  s["variant"] = "X";
+  REQUIRE_THROWS(Simulation(s));
+  s = spec("tomato");
+  s["typo"] = true;
+  REQUIRE_THROWS(Simulation(s));
+  s = spec("tomato");
+  s["environment"] = {{"water_stress", 1.1}};
+  REQUIRE_THROWS(Simulation(s));
+  s = spec("tomato");
+  s["max_days"] = 0;
+  REQUIRE_THROWS(Simulation(s));
+  s = spec("tomato");
+  s["overrides"] = {{"/missing", {{"v", 1}, {"conf", "D"}}}};
+  REQUIRE_THROWS(Simulation(s));
+}
+TEST_CASE("Daily state remains immutable and deterministic across incremental runs", "[determinism]") {
+  Simulation a(spec("tomato")), b(spec("tomato"));
+  a.run_to(50);
+  auto old = a.snapshot(50);
+  a.run_to(120);
+  b.run_to(120);
+  REQUIRE(a.snapshot(50) == old);
+  REQUIRE(a.snapshot(120) == b.snapshot(120));
+  REQUIRE(hash128(a.snapshot(120).dump()) == hash128(b.snapshot(120).dump()));
+  REQUIRE_THROWS(a.at(121));
+  REQUIRE_THROWS(a.run_to(5001));
+}
+TEST_CASE("Crop-specific maturity and harvest are not universal plant death", "[lifecycle]") {
+  std::set<int> ends;
+  for (const auto* crop : {"tomato", "maize", "potato"}) {
+    Simulation s(spec(crop));
+    s.run_to(s.last_day());
+    auto j = s.snapshot(s.current_day());
+    INFO(j["lifecycle"].dump());
+    ends.insert(s.current_day());
+    REQUIRE(j["lifecycle"]["terminal"] == true);
+    REQUIRE(j["lifecycle"]["stop_reason"] == "management_termination");
+    REQUIRE(s.current_day() != 200);
+    int first = j["lifecycle"]["first_harvest_day"];
+    REQUIRE(s.snapshot(first)["lifecycle"]["terminal"] == false);
+    if (crop == std::string("tomato")) {
+      REQUIRE(j["lifecycle"]["physiological_maturity_day"].is_null());
+      REQUIRE(j["metrics"]["harvest_g"].get<double>() > 0);
+      int harvests = 0;
+      for (int d = 0; d <= s.current_day(); ++d)
+        for (const auto& e : s.at(d).events)
+          if (e["kind"] == "harvest") ++harvests;
+      REQUIRE(harvests > 1);
+    } else {
+      int m = j["lifecycle"]["physiological_maturity_day"];
+      REQUIRE(s.snapshot(m)["lifecycle"]["terminal"] == false);
+    }
+  }
+  REQUIRE(ends.size() == 3);
+}
+TEST_CASE("Run safety limit is reported independently from biology", "[lifecycle]") {
+  auto p = spec("tomato");
+  p["max_days"] = 30;
+  Simulation s(p);
+  s.run_to(30);
+  REQUIRE(s.snapshot(30)["lifecycle"]["stop_reason"] == "safety_limit");
+  REQUIRE(s.snapshot(30)["lifecycle"]["physiological_maturity_day"].is_null());
+}
+TEST_CASE("Botanical yield anchors hold for all crops", "[architecture]") {
+  for (const auto* crop : {"tomato", "maize", "potato"}) {
+    Simulation s(spec(crop));
+    s.run_to(110);
+    const auto& organs = s.at(110).organs;
+    bool found = false;
+    for (const auto& o : organs) {
+      if (crop == std::string("tomato") && o.type == "fruit") {
+        found = true;
+        REQUIRE(o.a.z > 0);
+        REQUIRE(organs.at(o.parent - 1).type == "inflorescence");
+      }
+      if (crop == std::string("potato") && o.type == "tuber") {
+        found = true;
+        REQUIRE(o.a.z < 0);
+        const auto& stolon = organs.at(o.parent - 1);
+        REQUIRE(stolon.type == "stolon");
+        REQUIRE(stolon.b.x == o.a.x);
+        REQUIRE(stolon.b.z == o.a.z);
+      }
+      if (crop == std::string("maize") && o.type == "ear") {
+        found = true;
+        REQUIRE(o.a.z > 0);
+        REQUIRE(organs.at(o.parent - 1).type == "stem");
+        double tassel = 0;
+        for (const auto& p : organs)
+          if (p.type == "tassel") tassel = p.a.z;
+        REQUIRE(tassel > o.a.z);
+      }
+    }
+    REQUIRE(found);
+  }
+}
+TEST_CASE("Named cultivar overrides retain sourced clocks and lifecycle differences", "[paramset]") {
+  for (const auto* name : {"calypso", "counter", "merlice", "determinate_reference"}) {
+    auto p = spec("tomato");
+    p["paramset"] = name;
+    Simulation s(p);
+    s.run_to(50);
+    REQUIRE(s.at(50).leaf_count > 0);
+    if (name == std::string("determinate_reference")) {
+      s.run_to(s.last_day());
+      REQUIRE(s.current_day() < 250);
+    }
+  }
+}
+TEST_CASE("Environment stress and clock temperature affect development", "[environment]") {
+  auto p = spec("tomato");
+  p["environment"] = {{"temperature", 20}, {"water_stress", 1}};
+  Simulation a(p);
+  p["environment"]["water_stress"] = .25;
+  Simulation b(p);
+  a.run_to(60);
+  b.run_to(60);
+  REQUIRE(a.at(60).leaf_count > b.at(60).leaf_count);
+  p["environment"] = {{"temperature", 15}};
+  Simulation c(p);
+  c.run_to(60);
+  REQUIRE(a.at(60).leaf_count > c.at(60).leaf_count);
+}
+TEST_CASE("F B S variants expose deterministic distinct model behavior", "[variant]") {
+  Simulation f(spec("tomato", "F")), b(spec("tomato", "B")), s(spec("tomato", "S"));
+  f.run_to(90);
+  b.run_to(90);
+  s.run_to(90);
+  REQUIRE(f.snapshot(90) != b.snapshot(90));
+  REQUIRE(s.at(90).carbon_g > 0);
+  REQUIRE(s.at(90).biomass_g <= b.at(90).biomass_g);
+  REQUIRE(s.diagnostics()["limits"].get<std::string>().find("No validated yield") != std::string::npos);
+}
+TEST_CASE("Meshes preserve coordinates winding labels and valid bounds", "[mesh]") {
+  Simulation s(spec("tomato"));
+  s.run_to(80);
+  auto core = s.mesh(80), unity = s.mesh(80, 1);
+  REQUIRE(core.vertices.size() > 500);
+  REQUIRE(core.vertices.size() == unity.vertices.size());
+  REQUIRE(core.indices.size() % 3 == 0);
+  for (size_t i = 0; i < core.vertices.size(); ++i) {
+    auto a = core.vertices[i], b = unity.vertices[i];
+    REQUIRE(a.x == b.x);
+    REQUIRE(a.y == b.z);
+    REQUIRE(a.z == b.y);
+    REQUIRE(a.organ_id > 0);
+    REQUIRE(std::isfinite(a.x));
+  }
+  for (size_t i = 0; i < core.indices.size(); i += 3) {
+    REQUIRE(core.indices[i] < core.vertices.size());
+    REQUIRE(core.indices[i + 1] == unity.indices[i + 2]);
+  }
+  REQUIRE(core.bounds[2] < 0);
+  REQUIRE(core.bounds[5] > 0);
+  REQUIRE_THROWS(s.mesh(80, 9));
+}
+TEST_CASE("Analytic triangle target has exact distance normal and occlusion", "[lidar]") {
+  Mesh m;
+  m.vertices = {{-1, -1, 0, 0, 0, 1, 0, 8}, {1, -1, 0, 0, 0, 1, 0, 8}, {0, 1, 0, 0, 0, 1, 0, 8}};
+  m.indices = {0, 1, 2};
+  auto h = intersect(m, {0, 0, 2}, {0, 0, -1});
+  REQUIRE(h.distance == Catch::Approx(2));
+  REQUIRE(h.organ_id == 8);
+  REQUIRE(h.normal.z == Catch::Approx(1));
+  REQUIRE(intersect(m, {3, 0, 2}, {0, 0, -1}).distance == 0);
+  REQUIRE(intersect(m, {0, 0, 2}, {0, 0, -1}, 1).distance == 0);
+}
+TEST_CASE("TLS returns geometry hits and reproducible seeded noise", "[lidar]") {
+  Mesh m;
+  m.vertices = {{-10, -10, 0, 0, 0, 1, 0, 1}, {10, -10, 0, 0, 0, 1, 0, 1}, {0, 10, 0, 0, 0, 1, 0, 1}};
+  m.indices = {0, 1, 2};
+  Json scanner{{"positions", {{0, 0, 2}}},
+               {"target", {0, 0, 0}},
+               {"angular_step_deg", 5},
+               {"fov_deg", 20},
+               {"range_noise_m", .001}};
+  auto a = scan(m, scanner, 5, 42), b = scan(m, scanner, 5, 42);
+  REQUIRE(a.size() == 25);
+  REQUIRE(b.size() == a.size());
+  for (size_t i = 0; i < a.size(); ++i) {
+    REQUIRE(a[i].z == b[i].z);
+    REQUIRE(std::abs(a[i].z) < .01);
+    REQUIRE(a[i].organ_id == 1);
+  }
+  scanner["angular_step_deg"] = 0;
+  REQUIRE_THROWS(scan(m, scanner, 5, 42));
+}
+TEST_CASE("Mesh and point export produce independently readable records", "[export]") {
+  auto dir = root() / "out" / "test-export";
+  std::filesystem::create_directories(dir);
+  Simulation s(spec("potato"));
+  s.run_to(80);
+  auto m = s.mesh(80);
+  export_mesh(m, dir / "plant.obj", "obj");
+  export_mesh(m, dir / "plant.ply", "ply");
+  std::ifstream f(dir / "plant.obj");
+  std::string line;
+  size_t vertices = 0, faces = 0;
+  while (std::getline(f, line)) {
+    if (line.rfind("v ", 0) == 0) ++vertices;
+    if (line.rfind("f ", 0) == 0) ++faces;
+  }
+  REQUIRE(vertices == m.vertices.size());
+  REQUIRE(faces == m.indices.size() / 3);
+  export_points({{1, 2, 3, .5, 7, 2, 80}}, dir / "points.csv", "csv");
+  std::ifstream p(dir / "points.csv");
+  std::getline(p, line);
+  REQUIRE(line == "x,y,z,intensity,organ_id,day");
+  std::getline(p, line);
+  REQUIRE(line == "1,2,3,0.5,7,80");
+  REQUIRE_THROWS(export_mesh(m, dir / "plant.bad", "gltf"));
+}
+
+TEST_CASE("Scenario topping and harvest modify management without inventing mortality", "[scenario]") {
+  auto p = spec("tomato");
+  p["scenario"] = {{"topping", true}, {"truss_limit", 2}, {"harvest", "keep_ripe"}};
+  Simulation s(p);
+  s.run_to(150);
+  int trusses = 0;
+  for (const auto& o : s.at(150).organs)
+    if (o.type == "inflorescence") ++trusses;
+  REQUIRE(trusses == 2);
+  REQUIRE(s.at(150).harvest_g == 0);
+  REQUIRE(s.snapshot(150)["lifecycle"]["terminal"] == false);
+  p["scenario"] = {{"truss_limit", 1000}};
+  REQUIRE_THROWS(Simulation(p));
+}

@@ -1,0 +1,136 @@
+﻿#include <filesystem>
+#include <fstream>
+#include <iostream>
+
+#include <CLI/CLI.hpp>
+
+#include "cropsim/sim/simulation.hpp"
+
+#include "command.hpp"
+using cropsim::sim::Json;
+namespace {
+struct Args {
+  std::string input, out, scanner, format = "obj", paramset;
+  int day = -1, lod = 0, days = -1;
+  bool hash = false;
+};
+Args validate_args, options_args, run_args, metrics_args, mesh_args, scan_args;
+void input(CLI::App& a, Args& p) {
+  a.add_option("input", p.input)->required();
+}
+cropsim::sim::Simulation load(const std::string& path) {
+  auto j = cropsim::sim::read_document(path);
+  auto spec = j.contains("run_spec") ? j["run_spec"] : j;
+  if (spec.contains("template")) {
+    auto p = std::filesystem::path(spec["template"].get<std::string>());
+    if (p.is_relative())
+      spec["template"] = (std::filesystem::path(path).parent_path() / p).lexically_normal().string();
+  }
+  cropsim::sim::Simulation s(spec);
+  if (j.contains("last_day")) s.run_to(j["last_day"].get<int>());
+  return s;
+}
+void setup_validate(CLI::App& a) {
+  input(a, validate_args);
+  a.add_option("--paramset", validate_args.paramset);
+}
+int validate(const cropsim::cli::GlobalOptions&) {
+  auto j = cropsim::sim::read_document(validate_args.input);
+  auto r = cropsim::sim::validate_template(j);
+  if (!validate_args.paramset.empty()) {
+    Json spec{{"template", validate_args.input}, {"paramset", validate_args.paramset}};
+    cropsim::sim::Simulation s(spec);
+    r["paramset"] = validate_args.paramset;
+  }
+  std::cout << r.dump(2) << '\n';
+  return r["valid"].get<bool>() ? 0 : 2;
+}
+void setup_options(CLI::App& a) {
+  input(a, options_args);
+}
+int options(const cropsim::cli::GlobalOptions&) {
+  std::cout << cropsim::sim::options(cropsim::sim::read_document(options_args.input)).dump(2) << '\n';
+  return 0;
+}
+void setup_run(CLI::App& a) {
+  input(a, run_args);
+  a.add_option("--days", run_args.days);
+  a.add_option("--out", run_args.out);
+  a.add_flag("--hash-every-day", run_args.hash);
+}
+int run(const cropsim::cli::GlobalOptions&) {
+  auto s = load(run_args.input);
+  s.run_to(run_args.days < 0 ? s.last_day() : run_args.days);
+  Json result{{"format", "cropsim-run-1"},
+              {"run_spec", s.spec()},
+              {"last_day", s.current_day()},
+              {"manifest", s.diagnostics()},
+              {"snapshot", s.snapshot(s.current_day())}};
+  if (run_args.hash) {
+    auto h = Json::array();
+    for (int d = 0; d <= s.current_day(); ++d) h.push_back(cropsim::sim::hash128(s.snapshot(d).dump()));
+    result["daily_hashes"] = h;
+  }
+  if (!run_args.out.empty()) cropsim::sim::write_json(run_args.out, result);
+  std::cout << result["snapshot"].dump(2) << '\n';
+  return 0;
+}
+void setup_metrics(CLI::App& a) {
+  input(a, metrics_args);
+  a.add_option("--csv", metrics_args.out);
+}
+int metrics(const cropsim::cli::GlobalOptions&) {
+  auto s = load(metrics_args.input);
+  if (s.current_day() == 0) s.run_to(s.last_day());
+  auto rows = s.metrics();
+  if (metrics_args.out.empty())
+    std::cout << rows.dump(2) << '\n';
+  else {
+    std::ofstream f(metrics_args.out);
+    if (!f) throw std::runtime_error("cannot write metrics CSV");
+    f << "day,stage,height_m,leaf_area_m2,leaf_count,biomass_g,harvest_g,thermal_time_degC_day\n";
+    for (const auto& r : rows)
+      f << r["day"] << ',' << r["stage"].get<std::string>() << ',' << r["height_m"] << ','
+        << r["leaf_area_m2"] << ',' << r["leaf_count"] << ',' << r["biomass_g"] << ',' << r["harvest_g"]
+        << ',' << r["thermal_time_degC_day"] << '\n';
+  }
+  return 0;
+}
+void setup_mesh(CLI::App& a) {
+  input(a, mesh_args);
+  a.add_option("--day", mesh_args.day)->required();
+  a.add_option("--lod", mesh_args.lod);
+  a.add_option("--format", mesh_args.format);
+  a.add_option("--out", mesh_args.out)->required();
+}
+int mesh(const cropsim::cli::GlobalOptions&) {
+  auto s = load(mesh_args.input);
+  s.run_to(mesh_args.day);
+  cropsim::sim::export_mesh(s.mesh(mesh_args.day, 0, mesh_args.lod), mesh_args.out, mesh_args.format);
+  return 0;
+}
+void setup_scan(CLI::App& a) {
+  input(a, scan_args);
+  scan_args.format = "ply";
+  a.add_option("--day", scan_args.day)->required();
+  a.add_option("--scanner", scan_args.scanner)->required();
+  a.add_option("--format", scan_args.format);
+  a.add_option("--out", scan_args.out)->required();
+}
+int scan(const cropsim::cli::GlobalOptions&) {
+  auto s = load(scan_args.input);
+  s.run_to(scan_args.day);
+  auto scanner = cropsim::sim::read_document(scan_args.scanner);
+  auto points = cropsim::sim::scan(s.mesh(scan_args.day, 0, 2), scanner, scan_args.day,
+                                   s.spec().value("seed", uint64_t{42}));
+  cropsim::sim::export_points(points, scan_args.out, scan_args.format);
+  std::cout << Json{{"point_count", points.size()}, {"simulated_data", true}}.dump() << '\n';
+  return 0;
+}
+} // namespace
+CROPSIM_CLI_COMMAND("validate", setup_validate, validate);
+CROPSIM_CLI_COMMAND("options", setup_options, options);
+CROPSIM_CLI_COMMAND("run", setup_run, run);
+CROPSIM_CLI_COMMAND("metrics", setup_metrics, metrics);
+CROPSIM_CLI_COMMAND("mesh", setup_mesh, mesh);
+CROPSIM_CLI_COMMAND("scan", setup_scan, scan);

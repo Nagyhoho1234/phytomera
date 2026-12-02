@@ -1,0 +1,159 @@
+﻿#include <cstring>
+#include <filesystem>
+#include <string>
+
+#include <catch2/catch_test_macros.hpp>
+#include <nlohmann/json.hpp>
+#include <windows.h>
+
+#include "cropsim/cropsim.h"
+namespace {
+struct Api {
+  HMODULE module = nullptr;
+#define DECLARE(name) decltype(&name) name = nullptr;
+  DECLARE(cs_context_create)
+  DECLARE(cs_context_destroy) DECLARE(cs_sim_create) DECLARE(cs_sim_destroy) DECLARE(cs_sim_run_to)
+      DECLARE(cs_sim_current_day) DECLARE(cs_sim_snapshot_json) DECLARE(cs_sim_get_mesh)
+          DECLARE(cs_lease_release) DECLARE(cs_sim_run_to_async) DECLARE(cs_job_wait) DECLARE(cs_job_progress)
+              DECLARE(cs_job_cancel) DECLARE(cs_job_destroy) DECLARE(cs_scan_create) DECLARE(cs_scan_destroy)
+                  DECLARE(cs_scan_run) DECLARE(cs_scan_points) DECLARE(cs_scan_stats)
+#undef DECLARE
+                      Api() {
+    wchar_t exe[4096]{};
+    GetModuleFileNameW(nullptr, exe, 4096);
+    auto path = std::filesystem::path(exe).parent_path() / "cropsim_native.dll";
+    module = LoadLibraryW(path.c_str());
+    REQUIRE(module);
+#define BIND(name)                                                                                           \
+  name = reinterpret_cast<decltype(name)>(GetProcAddress(module, #name));                                    \
+  REQUIRE(name);
+    BIND(cs_context_create)
+    BIND(cs_context_destroy) BIND(cs_sim_create) BIND(cs_sim_destroy) BIND(cs_sim_run_to)
+        BIND(cs_sim_current_day) BIND(cs_sim_snapshot_json) BIND(cs_sim_get_mesh) BIND(cs_lease_release)
+            BIND(cs_sim_run_to_async) BIND(cs_job_wait) BIND(cs_job_progress) BIND(cs_job_cancel)
+                BIND(cs_job_destroy) BIND(cs_scan_create) BIND(cs_scan_destroy) BIND(cs_scan_run)
+                    BIND(cs_scan_points) BIND(cs_scan_stats)
+#undef BIND
+  }
+};
+Api& api() {
+  static Api a;
+  return a;
+}
+struct Fixture {
+  cs_context* ctx = nullptr;
+  cs_sim* sim = nullptr;
+  Fixture() {
+    cs_context_desc desc{};
+    desc.struct_size = sizeof(desc);
+    desc.worker_threads = 2;
+    REQUIRE(api().cs_context_create(&desc, &ctx) == CS_OK);
+    auto root = std::filesystem::path(__FILE__).parent_path().parent_path().parent_path();
+    auto spec = nlohmann::json{{"template", (root / "data/crops/tomato/tomato.yaml").string()},
+                               {"seed", 42},
+                               {"variant", "B"}}
+                    .dump();
+    REQUIRE(api().cs_sim_create(ctx, spec.c_str(), &sim) == CS_OK);
+  }
+  ~Fixture() {
+    api().cs_sim_destroy(sim);
+    api().cs_context_destroy(ctx);
+  }
+};
+} // namespace
+TEST_CASE("Simulation ABI validates handles arguments and copied JSON protocol", "[capi][sim]") {
+  Fixture f;
+  int32_t day = -1;
+  REQUIRE(api().cs_sim_current_day(reinterpret_cast<cs_sim*>(1), &day) == CS_E_INVALID_HANDLE);
+  REQUIRE(api().cs_sim_current_day(f.sim, nullptr) == CS_E_INVALID_ARGUMENT);
+  REQUIRE(api().cs_sim_run_to(f.sim, 30) == CS_OK);
+  REQUIRE(api().cs_sim_current_day(f.sim, &day) == CS_OK);
+  REQUIRE(day == 30);
+  size_t n = 0;
+  REQUIRE(api().cs_sim_snapshot_json(f.sim, 30, nullptr, 0, &n) == CS_E_BUFFER_TOO_SMALL);
+  REQUIRE(n > 100);
+  std::string value(n, '\0');
+  REQUIRE(api().cs_sim_snapshot_json(f.sim, 30, value.data(), value.size(), &n) == CS_OK);
+  auto j = nlohmann::json::parse(value.c_str());
+  REQUIRE(j["day"] == 30);
+  REQUIRE(j["metrics"]["height_m"].get<double>() > 0);
+  REQUIRE(api().cs_sim_snapshot_json(f.sim, 31, nullptr, 0, &n) == CS_E_OUT_OF_RANGE);
+  char tiny[2] = {'X', 'X'};
+  REQUIRE(api().cs_sim_snapshot_json(f.sim, 30, tiny, 2, &n) == CS_E_BUFFER_TOO_SMALL);
+  REQUIRE(tiny[1] == '\0');
+}
+TEST_CASE("Mesh leases retain immutable geometry after simulation destruction", "[capi][lease]") {
+  Fixture f;
+  REQUIRE(api().cs_sim_run_to(f.sim, 60) == CS_OK);
+  cs_mesh_request req{};
+  req.struct_size = sizeof(req);
+  req.day = 60;
+  req.frame = CS_FRAME_UNITY;
+  cs_mesh_view view{};
+  view.struct_size = sizeof(view);
+  REQUIRE(api().cs_sim_get_mesh(f.sim, &req, &view) == CS_OK);
+  REQUIRE(view.vertex_count > 100);
+  REQUIRE(view.indices[0] < view.vertex_count);
+  auto first = view.vertices[0];
+  auto old = f.sim;
+  api().cs_sim_destroy(f.sim);
+  f.sim = nullptr;
+  REQUIRE(std::memcmp(&first, &view.vertices[0], sizeof(first)) == 0);
+  int32_t day = 0;
+  REQUIRE(api().cs_sim_current_day(old, &day) == CS_E_INVALID_HANDLE);
+  api().cs_lease_release(f.ctx, view.lease);
+  api().cs_lease_release(f.ctx, view.lease);
+}
+TEST_CASE("Asynchronous simulation finishes and jobs reject stale handles", "[capi][job]") {
+  Fixture f;
+  cs_job* job = nullptr;
+  REQUIRE(api().cs_sim_run_to_async(f.sim, -1, &job) == CS_OK);
+  REQUIRE(job);
+  auto status = api().cs_job_wait(job, 30000);
+  REQUIRE(status == CS_OK);
+  float p = 0;
+  REQUIRE(api().cs_job_progress(job, &p) == CS_OK);
+  REQUIRE(p == 1);
+  int32_t day = 0;
+  REQUIRE(api().cs_sim_current_day(f.sim, &day) == CS_OK);
+  REQUIRE(day > 100);
+  REQUIRE(day < 500);
+  api().cs_job_destroy(job);
+  REQUIRE(api().cs_job_progress(job, &p) == CS_E_INVALID_HANDLE);
+}
+TEST_CASE("Context destruction cancels work joins workers and invalidates simulations", "[capi][job]") {
+  Fixture f;
+  cs_job* job = nullptr;
+  REQUIRE(api().cs_sim_run_to_async(f.sim, -1, &job) == CS_OK);
+  api().cs_context_destroy(f.ctx);
+  f.ctx = nullptr;
+  int32_t day = 0;
+  REQUIRE(api().cs_sim_current_day(f.sim, &day) == CS_E_INVALID_HANDLE);
+  REQUIRE(api().cs_job_wait(job, 0) == CS_E_INVALID_HANDLE);
+}
+TEST_CASE("Scanner ABI returns leased labelled points and explicit fiction status", "[capi][lidar]") {
+  Fixture f;
+  REQUIRE(api().cs_sim_run_to(f.sim, 60) == CS_OK);
+  cs_scan* scanner = nullptr;
+  REQUIRE(api().cs_scan_create(
+              f.ctx, "{\"positions\":[[2,0,1]],\"target\":[0,0,0.7],\"angular_step_deg\":2,\"fov_deg\":20}",
+              &scanner) == CS_OK);
+  cs_job* job = nullptr;
+  REQUIRE(api().cs_scan_run(scanner, f.sim, 60, 1, &job) == CS_OK);
+  REQUIRE(api().cs_job_wait(job, 30000) == CS_OK);
+  cs_buffer_view view{};
+  view.struct_size = sizeof(view);
+  REQUIRE(api().cs_scan_points(scanner, &view) == CS_OK);
+  REQUIRE(view.element_size == sizeof(cs_scan_point));
+  REQUIRE(view.element_count > 0);
+  size_t n = 0;
+  api().cs_scan_stats(scanner, nullptr, 0, &n);
+  std::string json(n, '\0');
+  REQUIRE(api().cs_scan_stats(scanner, json.data(), n, &n) == CS_OK);
+  REQUIRE(nlohmann::json::parse(json.c_str())["fiction"] == true);
+  auto first = *static_cast<const cs_scan_point*>(view.data);
+  api().cs_scan_destroy(scanner);
+  REQUIRE(first.x == static_cast<const cs_scan_point*>(view.data)->x);
+  api().cs_lease_release(f.ctx, view.lease);
+  api().cs_job_destroy(job);
+}

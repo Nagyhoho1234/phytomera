@@ -1,8 +1,13 @@
-/* cs_table.h : RESERVED. Planned content: generic column tables (WP-20, WP-24).
- * Names and shapes: SOFTWARE_DESIGN.md section 5.4. The owning work package fills this header in. */
-#ifndef CROPSIM_CS_TABLE_H
+﻿#ifndef CROPSIM_CS_TABLE_H
 #define CROPSIM_CS_TABLE_H
-
-#include "cs_base.h"
-
-#endif /* CROPSIM_CS_TABLE_H */
+#include "cs_sim.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* JSON tables preserve heterogeneous provenance values; needed includes NUL. */
+CS_API cs_status CS_CALL cs_sim_metrics_json(cs_sim* sim,char* buf,size_t cap,size_t* needed);
+CS_API cs_status CS_CALL cs_sim_parameter_json(cs_sim* sim,char* buf,size_t cap,size_t* needed);
+#ifdef __cplusplus
+}
+#endif
+#endif

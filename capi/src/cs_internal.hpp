@@ -67,3 +67,5 @@ std::unique_ptr<cs_context> unregister_context(cs_context* handle) noexcept;
   if (var == nullptr) {                                                                        \
     return ::cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid or foreign cs_context handle"); \
   }
+
+namespace cropsim::capi { void cancel_context_jobs(cs_context* ctx); void release_context_simulations(cs_context* ctx); }

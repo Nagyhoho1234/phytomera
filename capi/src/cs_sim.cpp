@@ -1,0 +1,498 @@
+﻿#include <algorithm>
+#include <chrono>
+#include <condition_variable>
+#include <cstring>
+#include <filesystem>
+#include <mutex>
+#include <unordered_map>
+
+#include "cropsim/sim/simulation.hpp"
+
+#include "cs_internal.hpp"
+using cropsim::sim::Json;
+struct cs_sim {
+  cs_context* owner = nullptr;
+  std::mutex mutex;
+  std::unique_ptr<cropsim::sim::Simulation> value;
+};
+struct cs_scan {
+  cs_context* owner = nullptr;
+  std::mutex mutex;
+  cropsim::sim::Json scanner;
+  std::vector<cropsim::sim::Point> points;
+  bool fiction = false;
+};
+struct cs_job {
+  cs_context* owner = nullptr;
+  std::atomic<bool> cancel{false};
+  std::atomic<float> progress{0};
+  std::atomic<cs_status> status{CS_E_BUSY};
+  std::mutex mutex;
+  std::condition_variable cv;
+};
+namespace {
+std::unordered_map<cs_scan*, std::shared_ptr<cs_scan>> scans;
+std::vector<std::shared_ptr<cs_scan>> scan_tombstones;
+std::unordered_map<cs_job*, std::shared_ptr<cs_job>> jobs;
+std::vector<std::shared_ptr<cs_job>> job_tombstones;
+std::mutex registry_mutex;
+std::unordered_map<cs_sim*, std::shared_ptr<cs_sim>> registry;
+// Tombstones prevent an allocator from reusing a destroyed handle address (ABA).
+std::vector<std::shared_ptr<cs_sim>> tombstones;
+std::shared_ptr<cs_sim> get(cs_sim* h) {
+  std::lock_guard lock(registry_mutex);
+  auto it = registry.find(h);
+  if (it == registry.end() || !cropsim::capi::validate_context(it->second->owner)) return {};
+  return it->second;
+}
+std::shared_ptr<cs_scan> get_scan(cs_scan* h) {
+  std::lock_guard lock(registry_mutex);
+  auto it = scans.find(h);
+  if (it == scans.end() || !cropsim::capi::validate_context(it->second->owner)) return nullptr;
+  return it->second;
+}
+std::shared_ptr<cs_job> get_job(cs_job* h) {
+  std::lock_guard lock(registry_mutex);
+  auto it = jobs.find(h);
+  return it == jobs.end() ? nullptr : it->second;
+}
+cs_status copy(const std::string& value, char* buf, size_t cap, size_t* needed) {
+  if (needed) *needed = value.size() + 1;
+  if (cap > 0 && !buf) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL output buffer");
+  if (buf && cap) {
+    size_t n = std::min(cap - 1, value.size());
+    std::memcpy(buf, value.data(), n);
+    buf[n] = '\0';
+  }
+  return cap > value.size() ? CS_OK : CS_E_BUFFER_TOO_SMALL;
+}
+#define SIM_LOCK(h)                                                                                          \
+  auto s = get(h);                                                                                           \
+  if (!s) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid simulation handle or destroyed owner");   \
+  std::unique_lock lock(s->mutex, std::try_to_lock);                                                         \
+  if (!lock.owns_lock()) return cropsim::capi::fail(CS_E_BUSY, "simulation is busy")
+} // namespace
+namespace cropsim::capi {
+void cancel_context_jobs(cs_context* ctx) {
+  std::lock_guard lock(registry_mutex);
+  for (auto& [key, job] : jobs) {
+    (void)key;
+    if (job->owner == ctx) job->cancel = true;
+  }
+}
+void release_context_simulations(cs_context* ctx) {
+  std::lock_guard lock(registry_mutex);
+  for (auto it = scans.begin(); it != scans.end();)
+    if (it->second->owner == ctx) {
+      it->second->points.clear();
+      scan_tombstones.push_back(it->second);
+      it = scans.erase(it);
+    } else
+      ++it;
+  for (auto it = registry.begin(); it != registry.end();)
+    if (it->second->owner == ctx) {
+      it->second->value.reset();
+      tombstones.push_back(it->second);
+      it = registry.erase(it);
+    } else
+      ++it;
+  for (auto it = jobs.begin(); it != jobs.end();)
+    if (it->second->owner == ctx) {
+      job_tombstones.push_back(it->second);
+      it = jobs.erase(it);
+    } else
+      ++it;
+}
+} // namespace cropsim::capi
+extern "C" {
+CS_API cs_status CS_CALL cs_scan_create(cs_context* h, const char* json, cs_scan** out) {
+  CS_GUARD_BEGIN CS_REQUIRE_CONTEXT(ctx, h) if (!json || !out) return cropsim::capi::fail(
+      CS_E_INVALID_ARGUMENT, "NULL scanner argument");
+  *out = nullptr;
+  auto s = std::make_shared<cs_scan>();
+  s->owner = ctx;
+  s->scanner = cropsim::sim::read_document(json);
+  std::lock_guard lock(registry_mutex);
+  scans[s.get()] = s;
+  *out = s.get();
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API void CS_CALL cs_scan_destroy(cs_scan* h) {
+  CS_GUARD_VOID_BEGIN auto s = get_scan(h);
+  if (s) {
+    std::lock_guard guard(s->mutex);
+    std::lock_guard lock(registry_mutex);
+    s->points.clear();
+    scan_tombstones.push_back(s);
+    scans.erase(h);
+  }
+  CS_GUARD_VOID_END
+}
+CS_API cs_status CS_CALL cs_scan_run(cs_scan* h, cs_sim* sim, int32_t day, int32_t below, cs_job** out) {
+  CS_GUARD_BEGIN auto scanner = get_scan(h);
+  if (!scanner) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid scanner");
+  SIM_LOCK(sim);
+  if (scanner->owner != s->owner)
+    return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "scanner and sim contexts differ");
+  if (!out) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL job output");
+  if (below < 0 || below > 1)
+    return cropsim::capi::fail(CS_E_NOT_IMPLEMENTED, "below mode supports none and see-through");
+  auto mesh = s->value->mesh(
+      day, 0, 2,
+      below == 0 ? ((uint64_t{1} << 0) | (uint64_t{1} << 1) | (uint64_t{1} << 3) | (uint64_t{1} << 4)) : 0);
+  if (below == 0) {
+    auto base = static_cast<uint32_t>(mesh.vertices.size());
+    mesh.vertices.insert(mesh.vertices.end(), {{-100, -100, 0, 0, 0, 1, 0, 0},
+                                               {100, -100, 0, 0, 0, 1, 0, 0},
+                                               {100, 100, 0, 0, 0, 1, 0, 0},
+                                               {-100, 100, 0, 0, 0, 1, 0, 0}});
+    mesh.indices.insert(mesh.indices.end(), {base, base + 1, base + 2, base, base + 2, base + 3});
+  }
+  auto job = std::make_shared<cs_job>();
+  job->owner = s->owner;
+  {
+    std::lock_guard guard(registry_mutex);
+    jobs[job.get()] = job;
+  }
+  *out = job.get();
+  auto seed = s->value->spec().value("seed", uint64_t{42});
+  s->owner->pool->submit([scanner, job, mesh = std::move(mesh), day, seed, below] {
+    std::lock_guard guard(scanner->mutex);
+    try {
+      if (job->cancel)
+        job->status = CS_E_CANCELLED;
+      else {
+        scanner->points = cropsim::sim::scan(mesh, scanner->scanner, day, seed);
+        scanner->fiction = below == 1;
+        job->progress = 1;
+        job->status = job->cancel ? CS_E_CANCELLED : CS_OK;
+      }
+    } catch (...) {
+      job->status = static_cast<cs_status>(cropsim::foundation::error_from_current_exception().code);
+    }
+    job->cv.notify_all();
+  });
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_scan_points(cs_scan* h, cs_buffer_view* out) {
+  CS_GUARD_BEGIN auto s = get_scan(h);
+  if (!s) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid scanner");
+  if (!out || out->struct_size < sizeof(cs_buffer_view))
+    return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "invalid point view");
+  std::unique_lock lock(s->mutex, std::try_to_lock);
+  if (!lock.owns_lock()) return CS_E_BUSY;
+  static_assert(sizeof(cs_scan_point) == sizeof(cropsim::sim::Point));
+  auto b = cropsim::foundation::ImmutableBuffer::from_vector(s->points);
+  cs_buffer_view v{};
+  v.struct_size = out->struct_size;
+  v.element_size = sizeof(cs_scan_point);
+  v.element_count = s->points.size();
+  v.data = b.data();
+  v.lease = s->owner->leases.acquire(std::move(b));
+  *out = v;
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_scan_display_points(cs_scan* h, int32_t frame, int32_t colour,
+                                                cs_buffer_view* out) {
+  CS_GUARD_BEGIN auto s = get_scan(h);
+  if (!s) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid scanner");
+  if (!out || out->struct_size < sizeof(cs_buffer_view) || frame < 0 || frame > 1)
+    return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "invalid display arguments");
+  std::unique_lock lock(s->mutex, std::try_to_lock);
+  if (!lock.owns_lock()) return CS_E_BUSY;
+  (void)colour;
+  std::vector<cs_point_xyzc> points;
+  for (const auto& p : s->points)
+    points.push_back({static_cast<float>(p.x), static_cast<float>(frame ? p.z : p.y),
+                      static_cast<float>(frame ? p.y : p.z), 0xff40c0ffu});
+  auto b = cropsim::foundation::ImmutableBuffer::from_vector(std::move(points));
+  cs_buffer_view v{};
+  v.struct_size = out->struct_size;
+  v.element_size = sizeof(cs_point_xyzc);
+  v.element_count = b.element_count();
+  v.data = b.data();
+  v.lease = s->owner->leases.acquire(std::move(b));
+  *out = v;
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_scan_stats(cs_scan* h, char* buf, size_t cap, size_t* needed) {
+  CS_GUARD_BEGIN auto s = get_scan(h);
+  if (!s) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid scanner");
+  std::unique_lock lock(s->mutex, std::try_to_lock);
+  if (!lock.owns_lock()) return CS_E_BUSY;
+  return copy(
+      Json{{"point_count", s->points.size()},
+           {"fiction", s->fiction},
+           {"scanner", s->scanner},
+           {"limits",
+            "Simulated opaque first-hit triangle TLS reference; no beam divergence or multiple returns"}}
+          .dump(),
+      buf, cap, needed);
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_export_cloud(cs_scan* h, const char* path, const char* format) {
+  CS_GUARD_BEGIN auto s = get_scan(h);
+  if (!s) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid scanner");
+  if (!path || !format) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL cloud export argument");
+  std::unique_lock lock(s->mutex, std::try_to_lock);
+  if (!lock.owns_lock()) return CS_E_BUSY;
+  cropsim::sim::export_points(
+      s->points, std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path))), format);
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_run_to_async(cs_sim* h, int32_t day, cs_job** out) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  if (!out) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL job output");
+  *out = nullptr;
+  int target = day == -1 ? s->value->last_day() : day;
+  if (target < 0 || target > s->value->last_day())
+    return cropsim::capi::fail(CS_E_OUT_OF_RANGE, "async day out of range");
+  auto job = std::make_shared<cs_job>();
+  job->owner = s->owner;
+  {
+    std::lock_guard guard(registry_mutex);
+    jobs[job.get()] = job;
+  }
+  *out = job.get();
+  s->owner->pool->submit([s, job, target] {
+    std::unique_lock guard(s->mutex);
+    try {
+      while (s->value && s->value->current_day() < target) {
+        if (job->cancel) {
+          job->status = CS_E_CANCELLED;
+          break;
+        }
+        int previous = s->value->current_day();
+        s->value->run_to(previous + 1);
+        job->progress = static_cast<float>(s->value->current_day()) / static_cast<float>(std::max(1, target));
+        if (s->value->at(s->value->current_day()).terminal) break;
+      }
+      if (job->status == CS_E_BUSY) {
+        job->status = CS_OK;
+        job->progress = 1;
+      }
+    } catch (...) {
+      job->status = static_cast<cs_status>(cropsim::foundation::error_from_current_exception().code);
+    }
+    job->cv.notify_all();
+  });
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_job_progress(cs_job* h, float* out) {
+  CS_GUARD_BEGIN auto j = get_job(h);
+  if (!j) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid job");
+  if (!out) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL progress");
+  *out = j->progress;
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_job_wait(cs_job* h, uint32_t timeout) {
+  CS_GUARD_BEGIN auto j = get_job(h);
+  if (!j) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid job");
+  std::unique_lock guard(j->mutex);
+  j->cv.wait_for(guard, std::chrono::milliseconds(timeout), [&] { return j->status != CS_E_BUSY; });
+  return j->status;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_job_status(cs_job* h, cs_status* out) {
+  CS_GUARD_BEGIN auto j = get_job(h);
+  if (!j) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid job");
+  if (!out) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL status");
+  *out = j->status;
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API void CS_CALL cs_job_cancel(cs_job* h) {
+  CS_GUARD_VOID_BEGIN auto j = get_job(h);
+  if (j) j->cancel = true;
+  CS_GUARD_VOID_END
+}
+CS_API void CS_CALL cs_job_destroy(cs_job* h) {
+  CS_GUARD_VOID_BEGIN auto j = get_job(h);
+  if (j) {
+    j->cancel = true;
+    std::unique_lock guard(j->mutex);
+    j->cv.wait(guard, [&] { return j->status != CS_E_BUSY; });
+    std::lock_guard lock(registry_mutex);
+    job_tombstones.push_back(j);
+    jobs.erase(h);
+  }
+  CS_GUARD_VOID_END
+}
+CS_API cs_status CS_CALL cs_template_validate(cs_context* h, const char* path, char* buf, size_t cap,
+                                              size_t* needed) {
+  CS_GUARD_BEGIN CS_REQUIRE_CONTEXT(ctx, h)(void) ctx;
+  if (!path) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL template");
+  auto result = cropsim::sim::validate_template(cropsim::sim::read_document(path));
+  auto status = copy(result.dump(), buf, cap, needed);
+  return status == CS_OK && !result["valid"].get<bool>() ? CS_E_VALIDATION : status;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_template_options(cs_context* h, const char* path, const char* paramset, char* buf,
+                                             size_t cap, size_t* needed) {
+  CS_GUARD_BEGIN CS_REQUIRE_CONTEXT(ctx, h)(void) ctx;
+  (void)paramset;
+  if (!path) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL template");
+  return copy(cropsim::sim::options(cropsim::sim::read_document(path)).dump(), buf, cap, needed);
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_template_hash(cs_context* h, const char* path, const char* spec,
+                                          uint8_t out[16]) {
+  CS_GUARD_BEGIN CS_REQUIRE_CONTEXT(ctx, h)(void) ctx;
+  if (!path || !out) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL hash argument");
+  auto j = cropsim::sim::read_document(path);
+  auto hash = cropsim::sim::hash128(j.dump() + std::string(spec ? spec : "{}"));
+  std::memcpy(out, hash.data(), 16);
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_create(cs_context* h, const char* json, cs_sim** out) {
+  CS_GUARD_BEGIN CS_REQUIRE_CONTEXT(ctx, h) if (!json || !out) return cropsim::capi::fail(
+      CS_E_INVALID_ARGUMENT, "NULL simulation argument");
+  *out = nullptr;
+  auto s = std::make_shared<cs_sim>();
+  s->owner = ctx;
+  s->value = std::make_unique<cropsim::sim::Simulation>(Json::parse(json));
+  std::lock_guard lock(registry_mutex);
+  registry[s.get()] = s;
+  *out = s.get();
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API void CS_CALL cs_sim_destroy(cs_sim* h) {
+  CS_GUARD_VOID_BEGIN std::lock_guard lock(registry_mutex);
+  auto it = registry.find(h);
+  if (it != registry.end()) {
+    std::lock_guard slock(it->second->mutex);
+    it->second->value.reset();
+    tombstones.push_back(it->second);
+    registry.erase(it);
+  }
+  CS_GUARD_VOID_END
+}
+CS_API cs_status CS_CALL cs_sim_run_to(cs_sim* h, int32_t day) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  s->value->run_to(day == -1 ? s->value->last_day() : day);
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_current_day(cs_sim* h, int32_t* day) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  if (!day) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL day");
+  *day = s->value->current_day();
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_last_day(cs_sim* h, int32_t* day) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  if (!day) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL day");
+  *day = s->value->last_day();
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_snapshot_json(cs_sim* h, int32_t day, char* buf, size_t cap, size_t* needed) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  return copy(s->value->snapshot(day).dump(), buf, cap, needed);
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_get_diagnostics(cs_sim* h, char* buf, size_t cap, size_t* needed) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  return copy(s->value->diagnostics().dump(), buf, cap, needed);
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_state_hash(cs_sim* h, int32_t day, uint8_t out[16]) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  if (!out) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL hash output");
+  auto hash = cropsim::sim::hash128(s->value->snapshot(day).dump());
+  std::memcpy(out, hash.data(), 16);
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_metrics_json(cs_sim* h, char* buf, size_t cap, size_t* needed) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  return copy(s->value->metrics().dump(), buf, cap, needed);
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_parameter_json(cs_sim* h, char* buf, size_t cap, size_t* needed) {
+  return cs_sim_get_diagnostics(h, buf, cap, needed);
+}
+CS_API cs_status CS_CALL cs_sim_get_mesh(cs_sim* h, const cs_mesh_request* req, cs_mesh_view* out) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  if (!req || !out || req->struct_size < sizeof(cs_mesh_request) || out->struct_size < sizeof(cs_mesh_view))
+    return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "invalid mesh struct");
+  if (req->fraction != 0)
+    return cropsim::capi::fail(CS_E_NOT_IMPLEMENTED,
+                               "fractional interpolation not yet supported; use daily frames");
+  auto mesh = s->value->mesh(req->day, req->frame, req->lod, req->organ_group_mask);
+  static_assert(sizeof(cs_vertex) == sizeof(cropsim::sim::Vertex));
+  size_t vb = mesh.vertices.size() * sizeof(cs_vertex), ib = mesh.indices.size() * sizeof(uint32_t);
+  std::vector<uint64_t> storage((vb + ib + 7) / 8);
+  if (vb) std::memcpy(storage.data(), mesh.vertices.data(), vb);
+  if (ib) std::memcpy(reinterpret_cast<char*>(storage.data()) + vb, mesh.indices.data(), ib);
+  auto buffer = cropsim::foundation::ImmutableBuffer::from_vector(std::move(storage));
+  cs_mesh_view result{};
+  result.struct_size = out->struct_size;
+  result.vertex_count = mesh.vertices.size();
+  result.index_count = mesh.indices.size();
+  result.vertices = static_cast<const cs_vertex*>(buffer.data());
+  result.indices = reinterpret_cast<const uint32_t*>(static_cast<const char*>(buffer.data()) + vb);
+  std::copy(mesh.bounds.begin(), mesh.bounds.end(), result.bounds);
+  result.lease = s->owner->leases.acquire(std::move(buffer));
+  *out = result;
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_export_mesh(cs_sim* h, const cs_mesh_request* req, const char* path,
+                                        const char* format) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  if (!req || req->struct_size < sizeof(cs_mesh_request) || !path || !format)
+    return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "invalid mesh export argument");
+  cropsim::sim::export_mesh(s->value->mesh(req->day, 0, req->lod, req->organ_group_mask),
+                            std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path))),
+                            format);
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_export_organs(cs_sim* h, int32_t day, const char* path, const char* format) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  if (!path || !format) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL organ export argument");
+  if (std::string(format) != "json")
+    return cropsim::capi::fail(CS_E_NOT_IMPLEMENTED, "organ export format: json");
+  cropsim::sim::write_json(std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path))),
+                           s->value->snapshot(day));
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_bundle_save(cs_sim* h, const char* path, const char* view) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  if (!path) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL bundle path");
+  Json j{{"format", "cropsim-run-1"},
+         {"run_spec", s->value->spec()},
+         {"last_day", s->value->current_day()},
+         {"manifest", s->value->diagnostics()},
+         {"view", view ? Json::parse(view) : Json::object()}};
+  cropsim::sim::write_json(std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path))), j);
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_bundle_load(cs_context* h, const char* path, cs_sim** out) {
+  CS_GUARD_BEGIN if (!path || !out) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL bundle argument");
+  auto j = cropsim::sim::read_document(path);
+  auto spec = j.at("run_spec").dump();
+  auto status = cs_sim_create(h, spec.c_str(), out);
+  if (status != CS_OK) return status;
+  status = cs_sim_run_to(*out, j.at("last_day").get<int>());
+  if (status != CS_OK) {
+    cs_sim_destroy(*out);
+    *out = nullptr;
+  }
+  return status;
+  CS_GUARD_END
+}
+}

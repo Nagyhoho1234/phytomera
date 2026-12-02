@@ -1,4 +1,4 @@
-add_library(cropsim_core STATIC)
+﻿add_library(cropsim_core STATIC)
 cropsim_apply_warnings(cropsim_core)
 
 target_include_directories(cropsim_core
@@ -38,3 +38,7 @@ foreach(_d ${_all_dirs})
     endif()
   endif()
 endforeach()
+
+target_link_libraries(cropsim_core PUBLIC yaml-cpp::yaml-cpp nlohmann_json_schema_validator::validator xxHash::xxhash)
+
+cropsim_embed_file("${CMAKE_SOURCE_DIR}/data/schema/crop_template.schema.json" "${CMAKE_BINARY_DIR}/generated/crop_schema.hpp" crop_schema)

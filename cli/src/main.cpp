@@ -1,4 +1,4 @@
-#include <CLI/CLI.hpp>
+﻿#include <CLI/CLI.hpp>
 #include <algorithm>
 #include <cstdio>
 #include <iostream>
@@ -52,7 +52,9 @@ int main(int argc, char** argv) {
         } catch (...) {
           const auto err = cropsim::foundation::error_from_current_exception();
           std::fprintf(stderr, "error: %s\n", err.message.c_str());
-          return err.code == cropsim::foundation::ErrorCode::internal ? exit_code::internal : exit_code::runtime;
+          if(err.code==cropsim::foundation::ErrorCode::validation||err.code==cropsim::foundation::ErrorCode::invalid_argument)return exit_code::validation;
+          if(err.code==cropsim::foundation::ErrorCode::io)return exit_code::io;
+          return err.code==cropsim::foundation::ErrorCode::internal?exit_code::internal:exit_code::runtime;
         }
       }
     }
@@ -65,3 +67,4 @@ int main(int argc, char** argv) {
     return cropsim::cli::exit_code::internal;
   }
 }
+

@@ -1,4 +1,4 @@
-#include <algorithm>
+﻿#include <algorithm>
 #include <cstddef>
 #include <cstring>
 
@@ -45,7 +45,9 @@ CS_API void CS_CALL cs_context_destroy(cs_context* ctx) {
   std::unique_ptr<cs_context> owned = cropsim::capi::unregister_context(ctx);
   if (!owned) return;
   owned->logs->get("capi")->debug("context destroyed");
+  cropsim::capi::cancel_context_jobs(ctx);
   owned->pool.reset();  // runs queued tasks and joins all workers
+  cropsim::capi::release_context_simulations(ctx);
   owned->logs.reset();
   CS_GUARD_VOID_END
 }
@@ -59,3 +61,4 @@ CS_API cs_status CS_CALL cs_set_log_callback(cs_context* handle, cs_log_fn fn, v
 }
 
 }  // extern "C"
+

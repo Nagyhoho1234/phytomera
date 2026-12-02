@@ -1,6 +1,8 @@
-#include "cropsim/foundation/status.hpp"
+﻿#include "cropsim/foundation/status.hpp"
 
 #include <new>
+#include <stdexcept>
+#include <nlohmann/json.hpp>
 
 namespace cropsim::foundation {
 
@@ -31,6 +33,12 @@ Error error_from_current_exception() noexcept {
     throw;
   } catch (const ErrorException& e) {
     return e.error();
+  } catch (const nlohmann::json::exception& e) {
+    return Error{ErrorCode::validation,e.what(),{}};
+  } catch (const std::invalid_argument& e) {
+    return Error{ErrorCode::invalid_argument,e.what(),{}};
+  } catch (const std::out_of_range& e) {
+    return Error{ErrorCode::out_of_range,e.what(),{}};
   } catch (const std::bad_alloc&) {
     return Error{ErrorCode::out_of_memory, "out of memory", {}};
   } catch (const std::exception& e) {
@@ -45,3 +53,4 @@ Error error_from_current_exception() noexcept {
 }
 
 }  // namespace cropsim::foundation
+

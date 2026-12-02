@@ -1,8 +1,21 @@
-/* cs_lidar.h : RESERVED. Planned content: LiDAR scans and point buffers (WP-16, WP-25).
- * Names and shapes: SOFTWARE_DESIGN.md section 5.4. The owning work package fills this header in. */
-#ifndef CROPSIM_CS_LIDAR_H
+﻿#ifndef CROPSIM_CS_LIDAR_H
 #define CROPSIM_CS_LIDAR_H
-
-#include "cs_base.h"
-
-#endif /* CROPSIM_CS_LIDAR_H */
+#include "cs_sim.h"
+#include "cs_debug.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct cs_scan cs_scan;
+typedef struct cs_scan_point {double x,y,z;float intensity;uint32_t organ_id;uint16_t organ_class,day;} cs_scan_point;
+CS_API cs_status CS_CALL cs_scan_create(cs_context* ctx,const char* scanner_yaml_or_json,cs_scan** out);
+CS_API void CS_CALL cs_scan_destroy(cs_scan* scan);
+/* below mode 0 soil occludes underground; 1 see-through (fiction), 2 excavated unsupported. */
+CS_API cs_status CS_CALL cs_scan_run(cs_scan* scan,cs_sim* sim,int32_t day,int32_t below_ground_mode,cs_job** out);
+CS_API cs_status CS_CALL cs_scan_points(cs_scan* scan,cs_buffer_view* out);
+CS_API cs_status CS_CALL cs_scan_display_points(cs_scan* scan,int32_t frame,int32_t colour_mode,cs_buffer_view* out);
+CS_API cs_status CS_CALL cs_scan_stats(cs_scan* scan,char* buf,size_t cap,size_t* needed);
+CS_API cs_status CS_CALL cs_export_cloud(cs_scan* scan,const char* path,const char* format);
+#ifdef __cplusplus
+}
+#endif
+#endif
