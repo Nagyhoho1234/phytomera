@@ -1,0 +1,25 @@
+{
+  "run_spec_version": 1,
+  "template": "../../../../data/crops/tomato/tomato.yaml",
+  "paramset": "rx958_managed_reference",
+  "model_profile": {"id": "reduced-dm", "version": 1},
+  "seed": 18446744073709551615,
+  "max_days": 18,
+  "management": {"termination_day": 3},
+  "scenario_info": {
+    "id": "rx958-weather-contract",
+    "label": "Exploratory daily forcing contract",
+    "evidence": [
+      {"path": "/environment/daily_weather", "conf": "D", "note": "Synthetic rows exercise radiation precedence and coverage."},
+      {"path": "/management/termination_day", "conf": "D", "note": "Three-day horizon for a contract fixture."}
+    ]
+  },
+  "environment": {
+    "mode": "weather_file",
+    "daily_weather": [
+      {"day": 1, "temperature": 18, "radiation_mj_m2_day": 10, "water_stress": 0.8},
+      {"day": 2, "temperature": 20, "radiation_mj_m2_day": 10, "par_mj_m2_day": 4},
+      {"day": 3, "temperature": 22, "nitrogen_stress": 0.7}
+    ]
+  }
+}

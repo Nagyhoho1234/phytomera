@@ -390,6 +390,7 @@ CS_API cs_status CS_CALL cs_sim_run_to_async(cs_sim* h, int32_t day, cs_job** ou
   int target = day == -1 ? s->value->last_day() : day;
   if (target < 0 || target > s->value->last_day())
     return cropsim::capi::fail(CS_E_OUT_OF_RANGE, "async day out of range");
+  s->value->preflight_run_to(target);
   auto job = std::make_shared<cs_job>();
   job->owner = s->owner;
   {
@@ -504,9 +505,12 @@ CS_API cs_status CS_CALL cs_sim_create(cs_context* h, const char* json, cs_sim**
   auto s = std::make_shared<cs_sim>();
   s->owner = ctx;
   auto spec = Json::parse(json);
-  if (ctx->desc.memory_budget_bytes > 0)
-    spec["memory_budget_bytes"] = std::min(spec.value("memory_budget_bytes", ctx->desc.memory_budget_bytes),
-                                           ctx->desc.memory_budget_bytes);
+  const auto limit = ctx->desc.memory_budget_bytes;
+  if (limit > 0) {
+    const auto requested = spec.contains("run_spec_version") ? cropsim::sim::read_memory_budget_v1(spec, limit)
+                                                           : spec.value("memory_budget_bytes", limit);
+    spec["memory_budget_bytes"] = std::min(requested, limit);
+  }
   s->value = std::make_unique<cropsim::sim::Simulation>(spec);
   std::lock_guard lock(registry_mutex);
   registry[s.get()] = s;

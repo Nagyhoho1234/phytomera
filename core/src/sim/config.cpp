@@ -13,10 +13,96 @@
 #include "cropsim/sim/simulation.hpp"
 
 #include "crop_schema.hpp"
+#include "model_profile_schema.hpp"
+#include "run_spec_schema.hpp"
 namespace cropsim::sim {
 namespace {
 [[noreturn]] void error(const std::string& text) {
   throw foundation::ErrorException({foundation::ErrorCode::validation, text, {}});
+}
+[[noreturn]] void run_error(const std::string& path, const std::string& reason) {
+  error("run spec " + path + ": " + reason);
+}
+const Json& model_profile_schema() {
+  static const auto schema = Json::parse(embedded::model_profile_schema);
+  return schema;
+}
+class RunSpecSchemaErrors : public nlohmann::json_schema::error_handler {
+ public:
+  void error(const Json::json_pointer& pointer, const Json&, const std::string& message) override {
+    if (reason_.empty()) {
+      path_ = pointer.to_string();
+      reason_ = message;
+    }
+  }
+  void check() const {
+    if (!reason_.empty()) run_error(path_.empty() ? "/" : path_, reason_);
+  }
+
+ private:
+  std::string path_, reason_;
+};
+void check_run_spec_schema(const Json& spec) {
+  static const nlohmann::json_schema::json_validator validator(
+      Json::parse(embedded::run_spec_schema), [](const nlohmann::json_uri& uri, Json& schema) {
+        const auto& profile = model_profile_schema();
+        if (uri.location() != profile.at("$id").get<std::string>())
+          throw std::logic_error("unrecognized embedded run spec schema: " + uri.location());
+        schema = profile;
+      });
+  RunSpecSchemaErrors errors;
+  // The native schema validator bounds integers as int64_t. Check the two
+  // uint64 fields exactly in prepare_run_spec_v1 and omit them here.
+  auto shape = spec;
+  shape.erase("seed");
+  shape.erase("memory_budget_bytes");
+  validator.validate(shape, errors);
+  errors.check();
+}
+void check_finite(const Json& value, const Json::json_pointer& pointer = Json::json_pointer{}) {
+  if (value.is_number_float() && !std::isfinite(value.get<double>()))
+    run_error(pointer.to_string(), "value must be finite");
+  if (value.is_object())
+    for (auto it = value.begin(); it != value.end(); ++it) check_finite(it.value(), pointer / it.key());
+  if (value.is_array())
+    for (size_t i = 0; i < value.size(); ++i) check_finite(value[i], pointer / i);
+}
+uint64_t unsigned_run_value(const Json& spec, const char* key, uint64_t fallback) {
+  if (!spec.contains(key)) return fallback;
+  const auto& value = spec.at(key);
+  if (!value.is_number_integer() || (!value.is_number_unsigned() && value.get<int64_t>() < 0))
+    run_error(std::string("/") + key, "expected an unsigned 64-bit integer");
+  return value.get<uint64_t>();
+}
+void check_evidence_pointers(const Json& spec) {
+  const auto entries = spec.value("scenario_info", Json::object()).value("evidence", Json::array());
+  for (size_t i = 0; i < entries.size(); ++i) {
+    const auto& path = entries[i].at("path").get_ref<const std::string&>();
+    auto pointer = Json::json_pointer(path);
+    auto root = pointer;
+    while (root.parent_pointer() != Json::json_pointer{}) root.pop_back();
+    if (root.back() == "scenario_info" || root.back() == "memory_budget_bytes" || !spec.contains(pointer))
+      run_error("/scenario_info/evidence/" + std::to_string(i) + "/path",
+                "expected a JSON Pointer to a supplied scenario input: " + path);
+  }
+  const auto overrides = spec.value("overrides", Json::object());
+  for (auto it = overrides.begin(); it != overrides.end(); ++it) {
+    const auto& record = it.value();
+    if (record.at("conf") != "M") continue;
+    const auto& sources = record.at("src");
+    for (const auto& reference : record.at("rows")) {
+      const auto& row = reference.get_ref<const std::string&>();
+      if (std::find(sources.begin(), sources.end(), row.substr(0, row.find(':'))) == sources.end())
+        run_error((Json::json_pointer("/overrides") / it.key() / "rows").to_string(),
+                  "physical page source must appear in src: " + row);
+    }
+  }
+}
+std::string radiation_basis(const Json& env, const Json& row = Json::object()) {
+  if (row.contains("par_mj_m2_day") || env.contains("par_mj_m2_day")) return "par_mj_m2_day";
+  if (row.contains("radiation_mj_m2_day") || env.contains("radiation_mj_m2_day"))
+    return "radiation_mj_m2_day";
+  return "default_global_radiation";
 }
 Json yaml_json(const YAML::Node& n) {
   if (n.IsNull()) return nullptr;
@@ -82,6 +168,17 @@ Json read_document(const std::string& input) {
   const auto content = s.str();
   if (Json::accept(content)) return Json::parse(content);
   return yaml_json(YAML::Load(content));
+}
+Json read_run_document_v1(const std::string& path, const std::string& field) {
+  try {
+    return read_document(path);
+  } catch (const foundation::ErrorException& cause) {
+    throw foundation::ErrorException({cause.error().code, "run spec " + field + ": " + cause.error().message, {}});
+  } catch (const Json::parse_error& cause) {
+    run_error(field, cause.what());
+  } catch (const YAML::Exception& cause) {
+    run_error(field, cause.what());
+  }
 }
 Json read_weather_csv(const std::string& path) {
   std::ifstream input(std::filesystem::path(std::u8string(path.begin(), path.end())));
@@ -157,6 +254,127 @@ Json read_weather_csv(const std::string& path) {
   }
   if (rows.empty()) error("weather CSV has no data rows");
   return rows;
+}
+uint64_t read_memory_budget_v1(const Json& spec, uint64_t fallback) {
+  const auto budget = unsigned_run_value(spec, "memory_budget_bytes", fallback);
+  if (budget < 1024)
+    run_error("/memory_budget_bytes", "must be at least 1024 bytes");
+  return budget;
+}
+void prepare_run_spec_v1(Json& spec) {
+  check_finite(spec);
+  (void)unsigned_run_value(spec, "seed", 42);
+  (void)read_memory_budget_v1(spec, 512ull * 1024 * 1024);
+  if (!spec.at("run_spec_version").is_number_integer() || spec.at("run_spec_version") != 1)
+    run_error("/run_spec_version", "only integer version 1 is supported");
+  check_run_spec_schema(spec);
+  check_evidence_pointers(spec);
+  const auto& profiles = model_profile_schema().at("x-cropsim-profiles");
+  auto selected = spec.value("variant", std::string("B"));
+  if (spec.contains("model_profile")) {
+    const auto& profile = spec.at("model_profile");
+    if (!profile.at("version").is_number_integer()) run_error("/model_profile/version", "expected an integer");
+    const auto& variant = profiles.at(profile.at("id").get<std::string>()).at("variant").get_ref<const std::string&>();
+    if (spec.contains("variant") && variant != selected)
+      run_error("/variant", "base variant conflicts with /model_profile");
+    selected = variant;
+  } else {
+    for (auto it = profiles.begin(); it != profiles.end(); ++it)
+      if (it.value().at("variant") == selected) {
+        spec["model_profile"] = {{"id", it.key()}, {"version", 1}};
+        break;
+      }
+  }
+  spec["variant"] = selected;
+
+  if (!spec.contains("environment")) return;
+  auto& env = spec.at("environment");
+  const auto mode = env.value("mode", std::string("constant"));
+  if (mode == "synthetic_season") {
+    const double mean = env.value("temperature", 20.);
+    const double amplitude = std::abs(env.value("amplitude", 8.));
+    if (mean - amplitude < -30 || mean + amplitude > 60)
+      run_error("/environment/amplitude", "synthetic season must stay within -30..60 degC");
+  }
+  if (mode != "weather_file") return;
+  if (!env.contains("daily_weather")) {
+    try {
+      env["daily_weather"] = read_weather_csv(env.at("weather_file").get<std::string>());
+    } catch (const foundation::ErrorException& cause) {
+      throw foundation::ErrorException(
+          {cause.error().code, "run spec /environment/weather_file: " + cause.error().message, {}});
+    } catch (const std::invalid_argument& cause) {
+      run_error("/environment/weather_file", cause.what());
+    }
+    // CSV parsing represents all numeric columns as doubles. Persist calendar day labels as integers.
+    auto& rows = env.at("daily_weather");
+    for (size_t i = 0; i < rows.size(); ++i) rows[i]["day"] = i + 1;
+    check_finite(rows, Json::json_pointer("/environment/daily_weather"));
+    check_run_spec_schema(spec);
+  }
+  const auto& rows = env.at("daily_weather");
+  for (size_t i = 0; i < rows.size(); ++i)
+    if (rows[i].at("day").get<double>() != static_cast<double>(i + 1))
+      run_error("/environment/daily_weather/" + std::to_string(i) + "/day",
+                "expected consecutive days beginning at 1");
+  const Json hash = hash128(rows.dump());
+  if (env.contains("weather_hash") && hash != env.at("weather_hash"))
+    run_error("/environment/weather_hash", "does not match the embedded weather rows");
+  env["weather_hash"] = hash;
+}
+void validate_run_clock_v1(const std::string& crop, const std::string& clock) {
+  if (clock == "fixed_daily_rate" ||
+      (crop == "tomato" && (clock == "tomato_log_rate" || clock == "thermal_time_base4")) ||
+      (crop == "maize" && clock == "maize_apsim_bilinear") ||
+      (crop == "potato" && clock == "potato_linear_base0"))
+    return;
+  run_error("/clock", "resolved leaf clock " + clock + " is unsupported for crop " + crop);
+}
+void validate_forcing_horizon_v1(const Json& env, int requested_day) {
+  for (const auto* field : {"daily_weather", "daily_temperature"})
+    if (env.contains(field) && env.at(field).size() < static_cast<size_t>(requested_day))
+      run_error(std::string("/environment/") + field,
+                "forcing covers through day " + std::to_string(env.at(field).size()) +
+                    "; requires day " + std::to_string(requested_day));
+}
+Json describe_forcing_v1(const Json& env, bool dry_matter_enabled) {
+  const auto mode = env.value("mode", std::string("constant"));
+  const bool weather = env.contains("daily_weather");
+  const bool temperature_schedule = env.contains("daily_temperature");
+  Json forcing = {{"mode", mode},
+                  {"temperature_basis", "daily_mean_degC"},
+                  {"temperature_source", weather ? "daily_weather" : temperature_schedule ? "daily_temperature"
+                                                     : mode == "synthetic_season"             ? "synthetic_season"
+                                                     : env.contains("temperature")           ? "temperature"
+                                                                                             : "default_temperature"},
+                  {"initial_temperature_degC", env.value("temperature", 20.)},
+                  {"stress",
+                   {{"combination", "minimum"},
+                    {"water_fallback", env.value("water_stress", 1.)},
+                    {"nitrogen_fallback", env.value("nitrogen_stress", 1.)}}},
+                  {"radiation", {{"active", dry_matter_enabled}}}};
+  if (weather) {
+    forcing["schedule_coverage_days"] = env.at("daily_weather").size();
+    forcing["weather_hash"] = env.at("weather_hash");
+  } else if (temperature_schedule) {
+    forcing["schedule_coverage_days"] = env.at("daily_temperature").size();
+  }
+  if (mode == "synthetic_season")
+    forcing["synthetic_season"] = {{"amplitude_degC", env.value("amplitude", 8.)},
+                                  {"phase_day", env.value("peak_day", 90.)}};
+  if (dry_matter_enabled) {
+    auto& radiation = forcing.at("radiation");
+    radiation["fallback_basis"] = radiation_basis(env);
+    if (radiation.at("fallback_basis") == "default_global_radiation")
+      radiation["default_global_radiation_mj_m2_day"] = 15.;
+    radiation["ground_area_m2"] = env.value("ground_area_m2", .4);
+    if (weather) {
+      auto daily = Json::array();
+      for (const auto& row : env.at("daily_weather")) daily.push_back(radiation_basis(env, row));
+      radiation["daily_basis"] = std::move(daily);
+    }
+  }
+  return forcing;
 }
 Json validate_template(const Json& j) {
   auto errors = Json::array();

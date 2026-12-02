@@ -1,0 +1,15 @@
+{
+  "run_spec_version": 1,
+  "template": "../../../../data/crops/tomato/tomato.yaml",
+  "model_profile": {"id": "fractal-anchored", "version": 1},
+  "variant": "F",
+  "variants": {"shoot": "B", "leaves": "F", "inflorescence": "B", "fruit": "S", "storage": "B", "roots": "F"},
+  "scenario": {"harvest": "keep_ripe"},
+  "environment": {"mode": "chamber", "radiation_mj_m2_day": 14, "par_mj_m2_day": 5, "ground_area_m2": 0.5},
+  "scenario_info": {
+    "id": "tomato-mixed-contract",
+    "evidence": [
+      {"path": "/environment/par_mj_m2_day", "conf": "D", "note": "Exploratory PAR supplied alongside global radiation."}
+    ]
+  }
+}

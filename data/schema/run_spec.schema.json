@@ -1,0 +1,227 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cropsim.invalid/schema/run_spec.schema.json",
+  "title": "Single-plant run specification, v1 candidate",
+  "description": "Explicit opt-in to the v1 candidate. Unversioned inputs and unversioned run specs embedded in cropsim-run-2 bundles use the legacy loader.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_spec_version", "template"],
+  "properties": {
+    "run_spec_version": { "type": "integer", "const": 1 },
+    "template": { "$ref": "#/definitions/nonempty_string" },
+    "paramset": { "type": "string" },
+    "model_profile": { "$ref": "https://cropsim.invalid/schema/model_profile.schema.json" },
+    "variant": { "$ref": "#/definitions/variant" },
+    "variants": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shoot": { "$ref": "#/definitions/variant" },
+        "leaves": { "$ref": "#/definitions/variant" },
+        "inflorescence": { "$ref": "#/definitions/variant" },
+        "fruit": { "$ref": "#/definitions/variant" },
+        "storage": { "$ref": "#/definitions/variant" },
+        "roots": { "$ref": "#/definitions/variant" }
+      }
+    },
+    "seed": { "$ref": "#/definitions/uint64" },
+    "memory_budget_bytes": {
+      "allOf": [{ "$ref": "#/definitions/uint64" }, { "minimum": 1024 }]
+    },
+    "max_days": { "$ref": "#/definitions/positive_day" },
+    "fractal_mode": { "const": "anchored" },
+    "clock": {
+      "enum": ["tomato_log_rate", "thermal_time_base4", "maize_apsim_bilinear", "potato_linear_base0", "fixed_daily_rate"]
+    },
+    "scenario": {
+      "type": "object",
+      "description": "Crop-specific option ids with existing native effects. The template supplies allowed values and ranges.",
+      "additionalProperties": false,
+      "properties": {
+        "growth_habit": { "enum": ["indeterminate", "determinate"] },
+        "harvest": { "enum": ["remove_ripe", "keep_ripe"] },
+        "leaf_removal": { "type": "boolean" },
+        "side_shoot_removal": { "type": "boolean" },
+        "topping": { "type": "boolean" },
+        "truss_limit": { "type": "integer", "minimum": 1, "maximum": 40 },
+        "propagule": { "enum": ["seed_tuber", "true_seed"] },
+        "maturity_class": { "enum": ["mid", "early_determinate", "late_indeterminate"] }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "description": "Existing JSON Pointer overrides with full crop-template evidence records, validated against the resolved crop template.",
+      "propertyNames": { "$ref": "#/definitions/input_pointer" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["v", "conf"],
+        "properties": { "conf": { "enum": ["M", "L", "E", "D", "?"] } },
+        "if": { "properties": { "conf": { "const": "M" } } },
+        "then": {
+          "required": ["src", "rows", "unit", "scope"],
+          "properties": {
+            "src": {
+              "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/nonempty_string" }
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "pattern": "^[A-Za-z0-9]+(-[A-Za-z0-9]+)*:p[1-9][0-9]*(-[1-9][0-9]*)?$" }
+            },
+            "unit": { "$ref": "#/definitions/nonempty_string" },
+            "scope": {
+              "type": "object",
+              "required": ["v"],
+              "properties": { "v": { "$ref": "#/definitions/nonempty_string" } }
+            }
+          }
+        }
+      }
+    },
+    "scenario_info": {
+      "type": "object",
+      "description": "Metadata for a named scenario and the evidence behind prescribed inputs.",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+        "label": { "$ref": "#/definitions/nonempty_string" },
+        "evidence": { "type": "array", "items": { "$ref": "#/definitions/evidence" } }
+      }
+    },
+    "management": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "termination_day": { "$ref": "#/definitions/day_or_disabled" },
+        "first_harvest_day": { "$ref": "#/definitions/day_or_disabled" }
+      }
+    },
+    "environment": { "$ref": "#/definitions/environment" }
+  },
+  "definitions": {
+    "nonempty_string": { "type": "string", "minLength": 1 },
+    "uint64": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+    "variant": { "enum": ["F", "B", "S"] },
+    "positive_day": { "type": "integer", "minimum": 1, "maximum": 5000 },
+    "day_or_disabled": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "description": "Positive calendar day relative to propagule initialization, or zero to disable."
+    },
+    "input_pointer": { "type": "string", "pattern": "^(/([^~/]|~[01])*)+$" },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "conf", "note"],
+      "properties": {
+        "path": { "$ref": "#/definitions/input_pointer" },
+        "conf": { "enum": ["M", "E", "D", "?"] },
+        "note": { "$ref": "#/definitions/nonempty_string" },
+        "src": { "$ref": "#/definitions/nonempty_string" },
+        "physical_page": { "type": "integer", "minimum": 1 },
+        "scope": { "$ref": "#/definitions/nonempty_string" },
+        "unit": { "$ref": "#/definitions/nonempty_string" }
+      },
+      "if": { "properties": { "conf": { "const": "M" } } },
+      "then": { "required": ["src", "physical_page", "scope", "unit"] }
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": -30,
+      "maximum": 60,
+      "description": "Daily mean temperature in degrees Celsius."
+    },
+    "radiation": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Daily energy in MJ per square metre per day, on the basis named by the field."
+    },
+    "stress": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Dimensionless prescribed multiplier. Zero is fully limiting and one is nonlimiting."
+    },
+    "weather_rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["day", "temperature"],
+        "properties": {
+          "day": { "$ref": "#/definitions/positive_day" },
+          "date": { "type": "string" },
+          "temperature": { "$ref": "#/definitions/temperature" },
+          "radiation_mj_m2_day": { "$ref": "#/definitions/radiation" },
+          "par_mj_m2_day": { "$ref": "#/definitions/radiation" },
+          "water_stress": { "$ref": "#/definitions/stress" },
+          "nitrogen_stress": { "$ref": "#/definitions/stress" }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["constant", "chamber", "synthetic_season", "weather_file"] },
+        "temperature": { "$ref": "#/definitions/temperature" },
+        "amplitude": { "type": "number", "description": "Synthetic-season temperature amplitude in degrees Celsius." },
+        "peak_day": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 365,
+          "description": "Synthetic-season warm-going zero crossing, as a day offset in a 365-day cycle."
+        },
+        "daily_temperature": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5000,
+          "items": { "$ref": "#/definitions/temperature" }
+        },
+        "radiation_mj_m2_day": { "$ref": "#/definitions/radiation" },
+        "par_mj_m2_day": { "$ref": "#/definitions/radiation" },
+        "ground_area_m2": { "type": "number", "exclusiveMinimum": 0 },
+        "water_stress": { "$ref": "#/definitions/stress" },
+        "nitrogen_stress": { "$ref": "#/definitions/stress" },
+        "weather_file": { "$ref": "#/definitions/nonempty_string" },
+        "daily_weather": { "$ref": "#/definitions/weather_rows" },
+        "weather_hash": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": { "type": "integer", "minimum": 0, "maximum": 255 }
+        }
+      },
+      "dependencies": {
+        "weather_hash": ["daily_weather"]
+      },
+      "allOf": [
+        {
+          "if": { "required": ["mode"], "properties": { "mode": { "const": "weather_file" } } },
+          "then": {
+            "anyOf": [{ "required": ["weather_file"] }, { "required": ["daily_weather"] }],
+            "not": { "required": ["daily_temperature"] }
+          },
+          "else": {
+            "not": {
+              "anyOf": [{ "required": ["weather_file"] }, { "required": ["daily_weather"] }]
+            }
+          }
+        },
+        {
+          "if": { "required": ["mode"], "properties": { "mode": { "const": "synthetic_season" } } },
+          "then": { "not": { "required": ["daily_temperature"] } },
+          "else": {
+            "not": {
+              "anyOf": [{ "required": ["amplitude"] }, { "required": ["peak_day"] }]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

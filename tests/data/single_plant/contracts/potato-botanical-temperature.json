@@ -1,0 +1,14 @@
+{
+  "run_spec_version": 1,
+  "template": "../../../../data/crops/potato/potato.yaml",
+  "paramset": "tps_reference",
+  "variant": "B",
+  "max_days": 12,
+  "environment": {"daily_temperature": [18, 19, 20], "par_mj_m2_day": 4},
+  "scenario_info": {
+    "id": "tps-partial-contract",
+    "evidence": [
+      {"path": "/environment/daily_temperature", "conf": "D", "note": "Exploratory partial-run temperatures."}
+    ]
+  }
+}

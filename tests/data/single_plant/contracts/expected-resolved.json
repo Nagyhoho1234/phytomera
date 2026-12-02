@@ -1,0 +1,51 @@
+{
+  "rx958-reduced-weather": {
+    "crop": "tomato",
+    "paramset": "rx958_managed_reference",
+    "model_profile": {"id": "reduced-dm", "version": 1},
+    "biological_seed": 18446744073709551615,
+    "forcing": {
+      "mode": "weather_file",
+      "temperature_source": "daily_weather",
+      "schedule_coverage_days": 3,
+      "radiation": {
+        "active": true,
+        "fallback_basis": "default_global_radiation",
+        "daily_basis": ["radiation_mj_m2_day", "par_mj_m2_day", "default_global_radiation"]
+      }
+    },
+    "lifecycle": {
+      "endpoint_kind": "management",
+      "management_termination_day": 3,
+      "safety_max_days": 18,
+      "hard_horizon_day": 3
+    }
+  },
+  "potato-botanical-temperature": {
+    "crop": "potato",
+    "paramset": "tps_reference",
+    "model_profile": {"id": "botanical", "version": 1},
+    "initial_state": {
+      "day": 0, "origin": "propagule_initialization", "calendar_origin": {"v": "sowing"}, "propagule": {"v": "true_seed"}
+    },
+    "forcing": {
+      "mode": "constant",
+      "temperature_source": "daily_temperature",
+      "schedule_coverage_days": 3,
+      "radiation": {"active": false}
+    },
+    "lifecycle": {"safety_max_days": 12, "hard_horizon_day": 12}
+  },
+  "tomato-fractal-mixed": {
+    "crop": "tomato",
+    "paramset": "rx958_managed_reference",
+    "model_profile": {"id": "fractal-anchored", "version": 1},
+    "organ_variants": {"shoot": "B", "leaves": "F", "inflorescence": "B", "fruit": "S", "storage": "B", "roots": "F"},
+    "biological_seed": 42,
+    "forcing": {
+      "mode": "chamber",
+      "temperature_source": "default_temperature",
+      "radiation": {"active": true, "fallback_basis": "par_mj_m2_day", "ground_area_m2": 0.5}
+    }
+  }
+}
