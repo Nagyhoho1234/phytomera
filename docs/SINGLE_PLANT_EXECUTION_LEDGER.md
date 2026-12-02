@@ -111,3 +111,7 @@ Editor candidate9a89848 with handoff006a3dd has exact25/25 managed checks; Unity
 ## Wave2 independent replay blockers
 
 Native feature173289b is not accepted. Astra review reproduced phantom future harvest by changing continuation.cumulative_harvest, accepted corrupted removed_dry_g, a contradictory manifest event plan, and run3/v2-to-run2/v1 downgrade retaining management frame records but losing topped continuation. Native owner corrects existing owned state/management files and regressions; independent acceptance owner adds separate corruption checks. Genuine historical bundle2 must remain loadable. Geometry review reports no runtime blocker; formal scoped acceptance/merge pending. Editor Unity integration stays pending corrected native candidate.
+
+Geometry accepted ed45c82 and merged through32bed3b. Reviewer4988cc7 records native107/Python34 evidence and independent maize/potato unchanged binary geometry. Pre-existing glTF raw URI basenames containing # require geometry-owner follow-up before release. Main runtime is not rebuilt yet; integrated native/compiler/Unity validation follows event integration.
+
+Reviewer released its worker slot. Editor now has exclusive isolated Unity slot against immutable173289b preview and will rerun affected cases against corrected preview. Independent acceptance holds nativecompile slot for combined event+geometry+newtest build while nativeowner hardens replay. Nativefix rebuild will be queued; no overlapping native builds or main installs.
