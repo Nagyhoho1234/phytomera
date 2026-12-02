@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cropsim.invalid/schema/model_profile.schema.json",
+  "title": "Single-plant curated model profile reference, v1 candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version"],
+  "properties": {
+    "id": { "enum": ["fractal-anchored", "botanical", "reduced-dm"] },
+    "version": { "type": "integer", "const": 1 }
+  },
+  "x-cropsim-profiles": {
+    "fractal-anchored": {
+      "variant": "F",
+      "crops": ["tomato", "maize", "potato"],
+      "architecture": "bounded stochastic dimensions with crop-specific botanical anchors",
+      "source": "procedural potential growth"
+    },
+    "botanical": {
+      "variant": "B",
+      "crops": ["tomato", "maize", "potato"],
+      "architecture": "crop-specific botanical phytomers and reproductive anchors",
+      "source": "procedural potential growth"
+    },
+    "reduced-dm": {
+      "variant": "S",
+      "crops": ["tomato", "maize", "potato"],
+      "architecture": "crop-specific botanical phytomers and reproductive anchors",
+      "source": "reduced RUE and whole-plant dry-matter allocation"
+    }
+  }
+}

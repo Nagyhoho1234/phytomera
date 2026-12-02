@@ -13,6 +13,12 @@ using Json = nlohmann::json;
 Json read_document(const std::string& path_or_json);
 Json read_weather_csv(const std::string& path);
 Json validate_template(const Json& value);
+void prepare_run_spec_v1(Json& spec);
+uint64_t read_memory_budget_v1(const Json& spec, uint64_t fallback);
+Json read_run_document_v1(const std::string& path, const std::string& field);
+void validate_run_clock_v1(const std::string& crop, const std::string& clock);
+void validate_forcing_horizon_v1(const Json& environment, int requested_day);
+Json describe_forcing_v1(const Json& environment, bool dry_matter_enabled);
 Json options(const Json& value);
 void apply_override(Json& root, const std::string& path, const Json& value);
 std::array<uint8_t, 16> hash128(const std::string& value);
@@ -69,6 +75,7 @@ struct Hit {
 class Simulation {
  public:
   explicit Simulation(Json run_spec, Json resolved_template = Json());
+  void preflight_run_to(int day) const;
   void run_to(int day);
   const Day& at(int day) const;
   Json snapshot(int day) const;

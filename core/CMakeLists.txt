@@ -42,6 +42,8 @@ endforeach()
 target_link_libraries(cropsim_core PUBLIC yaml-cpp::yaml-cpp nlohmann_json_schema_validator::validator xxHash::xxhash)
 
 cropsim_embed_file("${CMAKE_SOURCE_DIR}/data/schema/crop_template.schema.json" "${CMAKE_BINARY_DIR}/generated/crop_schema.hpp" crop_schema)
+cropsim_embed_file("${CMAKE_SOURCE_DIR}/data/schema/run_spec.schema.json" "${CMAKE_BINARY_DIR}/generated/run_spec_schema.hpp" run_spec_schema)
+cropsim_embed_file("${CMAKE_SOURCE_DIR}/data/schema/model_profile.schema.json" "${CMAKE_BINARY_DIR}/generated/model_profile_schema.hpp" model_profile_schema)
 if(CROPSIM_WITH_LASZIP)
   target_link_libraries(cropsim_core PUBLIC cropsim_laszip)
   target_compile_definitions(cropsim_core PUBLIC CROPSIM_LASZIP_ENABLED=1)

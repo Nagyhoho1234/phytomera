@@ -25,7 +25,7 @@ cropsim::sim::Simulation load(const std::string& path) {
   auto j = cropsim::sim::read_document(path);
   if (j.value("format", std::string{}) == "cropsim-run-2") return cropsim::sim::Simulation::from_bundle(j);
   auto spec = j.contains("run_spec") ? j["run_spec"] : j;
-  if (spec.contains("template")) {
+  if (spec.contains("template") && (!spec.contains("run_spec_version") || spec["template"].is_string())) {
     auto text = spec["template"].get<std::string>();
     auto p = std::filesystem::path(std::u8string(text.begin(), text.end()));
     if (p.is_relative()) {

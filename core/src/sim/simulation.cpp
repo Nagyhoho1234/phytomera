@@ -85,16 +85,22 @@ std::string_view Simulation::group_variant(std::string_view group) const {
 }
 Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   if (!spec_.is_object()) invalid("run spec must be an object");
-  const std::set<std::string> allowed{
-      "template", "template_path", "seed",      "variant",      "variants",
-      "scenario", "paramset",      "overrides", "environment",  "management",
-      "max_days", "days",          "clock",     "fractal_mode", "memory_budget_bytes"};
-  for (auto it = spec_.begin(); it != spec_.end(); ++it)
-    if (!allowed.count(it.key())) invalid("unknown run option: " + it.key());
+  const bool versioned = spec_.contains("run_spec_version");
+  if (versioned) {
+    prepare_run_spec_v1(spec_);
+  } else {
+    const std::set<std::string> allowed{
+        "template", "template_path", "seed",      "variant",      "variants",
+        "scenario", "paramset",      "overrides", "environment",  "management",
+        "max_days", "days",          "clock",     "fractal_mode", "memory_budget_bytes"};
+    for (auto it = spec_.begin(); it != spec_.end(); ++it)
+      if (!allowed.count(it.key())) invalid("unknown run option: " + it.key());
+  }
   std::string path = spec_.value("template", spec_.value("template_path", std::string{}));
   if (path.empty()) invalid("run spec requires template path");
   const bool embedded = !resolved.is_null();
-  template_ = embedded ? std::move(resolved) : read_document(path);
+  template_ = embedded ? std::move(resolved)
+                       : versioned ? read_run_document_v1(path, "/template") : read_document(path);
   if (!embedded) {
     if (!spec_.contains("paramset") || spec_["paramset"].get<std::string>().empty())
       spec_["paramset"] =
@@ -108,10 +114,11 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
       } else
         p = template_dir / "paramsets" / (selected + ".yaml");
       auto utf8 = p.u8string();
-      auto ps = read_document(std::string(utf8.begin(), utf8.end()));
+      const std::string paramset_path(utf8.begin(), utf8.end());
+      auto ps = versioned ? read_run_document_v1(paramset_path, "/paramset") : read_document(paramset_path);
       if (ps.contains("paramset") &&
           ps["paramset"].value("crop", std::string{}) != template_["crop"]["id"].get<std::string>())
-        invalid("paramset crop mismatch");
+        invalid(versioned ? "run spec /paramset: crop mismatch" : "paramset crop mismatch");
       if (ps.contains("overrides"))
         for (auto it = ps["overrides"].begin(); it != ps["overrides"].end(); ++it)
           apply_override(template_, it.key(), it.value());
@@ -148,14 +155,19 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
                   Json{{"v", it.value()}, {"conf", "D"}, {"note", "explicit run scenario selection"}});
             }
           }
-        if (!found) invalid("unknown scenario option: " + it.key());
+        if (!found)
+          invalid(versioned ? "run spec /scenario/" + it.key() + ": option unavailable for the crop"
+                            : "unknown scenario option: " + it.key());
       }
     }
     if (spec_.contains("overrides"))
       for (auto it = spec_["overrides"].begin(); it != spec_["overrides"].end(); ++it) {
         if (it.key().empty() || it.key()[0] != '/') invalid("overrides use JSON pointer keys");
         auto p = Json::json_pointer(it.key());
-        if (!template_.contains(p)) invalid("override path not found: " + it.key());
+        if (!template_.contains(p))
+          invalid(versioned ? "run spec " + (Json::json_pointer("/overrides") / it.key()).to_string() +
+                                  ": target not found in crop template"
+                            : "override path not found: " + it.key());
         if (!it.value().is_object() || !it.value().contains("v") || !it.value().contains("conf"))
           invalid("override must retain evidence record");
         template_[p] = it.value();
@@ -178,6 +190,12 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   crop_ = template_["crop"]["id"].get<std::string>();
   if (crop_ != "tomato" && crop_ != "maize" && crop_ != "potato")
     invalid("unsupported crop architecture: " + crop_);
+  if (versioned)
+    validate_run_clock_v1(
+        crop_, text(template_["phenology"].value("simulation", Json::object()), "leaf_clock",
+                    crop_ == "tomato" ? "tomato_log_rate"
+                    : crop_ == "maize" ? "maize_apsim_bilinear"
+                                       : "potato_linear_base0"));
   variant_ = spec_.value("variant", std::string("B"));
   if (variant_ != "B" && variant_ != "F" && variant_ != "S") invalid("variant must be F, B or S");
   for (const auto* group : {"shoot", "leaves", "inflorescence", "fruit", "storage", "roots"})
@@ -273,10 +291,15 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   }
   days_.push_back(initial);
 }
-void Simulation::run_to(int target) {
+void Simulation::preflight_run_to(int target) const {
   if (target < 0 || target > safety_)
     throw foundation::ErrorException(
         {foundation::ErrorCode::out_of_range, "requested day outside safety interval", {}});
+  if (spec_.contains("run_spec_version") && target > current_day() && !days_.back().terminal)
+    validate_forcing_horizon_v1(spec_.at("environment"), management_ > 0 ? std::min(target, management_) : target);
+}
+void Simulation::run_to(int target) {
+  preflight_run_to(target);
   while (current_day() < target && !days_.back().terminal) step();
 }
 const Day& Simulation::at(int d) const {
@@ -943,7 +966,7 @@ Simulation Simulation::from_bundle(const Json& bundle) {
   return s;
 }
 Json Simulation::diagnostics() const {
-  return {{"template_hash", hash128(template_.dump())},
+  Json result = {{"template_hash", hash128(template_.dump())},
           {"software", Json::parse(foundation::build_info_json())},
           {"state_bytes", state_bytes_},
           {"memory_budget_bytes", memory_budget_},
@@ -965,6 +988,29 @@ Json Simulation::diagnostics() const {
            "Uncalibrated literature-guided architecture. F uses bounded stochastic self-similar dimensions "
            "with crop anchors; B uses botanical phytomers; S adds a reduced RUE source/sink budget. Calendar "
            "lifecycle priors are scenario estimates. No validated yield forecasting."}};
+  if (spec_.contains("run_spec_version"))
+    result["resolved_inputs"] = {
+        {"run_spec_version", 1},
+        {"scenario_info", spec_.value("scenario_info", Json())},
+        {"crop", crop_},
+        {"paramset", spec_.value("paramset", std::string{})},
+        {"template_hash", result.at("template_hash")},
+        {"model_profile", spec_.at("model_profile")},
+        {"organ_variants", group_variants_},
+        {"biological_seed", seed_},
+        {"initial_state",
+         {{"day", 0}, {"origin", "propagule_initialization"},
+          {"calendar_origin", template_.at("phenology").at("lifecycle").value("origin", Json())},
+          {"propagule", template_.at("propagule").value("type", Json())}}},
+        {"forcing", describe_forcing_v1(spec_.at("environment"), carbon_enabled_)},
+        {"lifecycle",
+         {{"endpoint_kind", maturity_endpoint_ ? "physiological_maturity" : "management"},
+          {"management_termination_day", management_},
+          {"safety_max_days", safety_},
+          {"hard_horizon_day", management_ > 0 ? std::min(safety_, management_) : safety_},
+          {"configured_first_harvest_day", first_harvest_},
+          {"harvest_interval_days", harvest_interval_}}}};
+  return result;
 }
 } // namespace cropsim::sim
 
