@@ -3,12 +3,12 @@
 #include <fstream>
 #include <iomanip>
 #include <limits>
+#include <span>
 
-#include "cropsim/foundation/status.hpp"
-#include "cropsim/sim/simulation.hpp"
+#include "simulation_detail.hpp"
 namespace cropsim::sim {
 namespace {
-constexpr double pi = 3.14159265358979323846;
+using detail::pi;
 Vec sub(Vec a, Vec b) {
   return {a.x - b.x, a.y - b.y, a.z - b.z};
 }
@@ -103,6 +103,226 @@ void blade(Mesh& m, Vec a, Vec b, double width, uint32_t color, uint32_t id, int
     triangle(m, k + 2, k + 3, k + 1);
   }
 }
+
+bool foliage(const Organ& organ) {
+  return organ.type == "leaf" || organ.type == "cotyledon";
+}
+bool hidden(const Organ& organ) {
+  return organ.harvested || organ.removed;
+}
+uint16_t organ_class(const Mesh& mesh, uint32_t organ_id) {
+  const auto found = mesh.organ_classes.find(organ_id);
+  return found == mesh.organ_classes.end() ? 0 : found->second;
+}
+uint32_t triangle_organ(const Mesh& mesh, size_t index_offset) {
+  return mesh.vertices.at(mesh.indices[index_offset]).organ_id;
+}
+
+Json organ_ranges(const Mesh& mesh) {
+  auto ranges = Json::array();
+  for (size_t first = 0; first < mesh.indices.size();) {
+    const uint32_t id = triangle_organ(mesh, first);
+    size_t end = first + 3;
+    while (end < mesh.indices.size() && triangle_organ(mesh, end) == id) end += 3;
+    ranges.push_back({{"first_triangle", first / 3},
+                      {"triangle_count", (end - first) / 3},
+                      {"organ_id", id},
+                      {"organ_class", organ_class(mesh, id)}});
+    first = end;
+  }
+  return ranges;
+}
+
+uint32_t mix_color(uint32_t from, uint32_t to, double amount) {
+  uint32_t result = 0xff000000;
+  for (int shift : {0, 8, 16}) {
+    auto a = static_cast<double>((from >> shift) & 255);
+    auto b = static_cast<double>((to >> shift) & 255);
+    result |= static_cast<uint32_t>(std::lround(std::lerp(a, b, amount))) << shift;
+  }
+  return result;
+}
+
+// Tomato blade profile [D]. Parallel cross-sections make the faceted surface area linear in width.
+constexpr int finest_blade_steps = 8;
+struct Lamina {
+  struct Section {
+    Vec center;
+    double half_width;
+  };
+  std::array<Section, finest_blade_steps + 1> sections{};
+  Vec side;
+  double area = 0;
+};
+
+Lamina lamina(Vec a, Vec b, double width, int steps, bool lobed) {
+  Lamina shape;
+  const Vec axis = sub(b, a), along = norm(axis);
+  shape.side = norm(cross(along, std::abs(along.z) < .99 ? Vec{0, 0, 1} : Vec{1, 0, 0}));
+  const Vec up = cross(shape.side, along);
+  const double length = std::sqrt(dot(axis, axis));
+  shape.sections.front() = {a, 0};
+  shape.sections[static_cast<size_t>(steps)] = {b, 0};
+  for (int i = 1; i < steps; ++i) {
+    const double t = static_cast<double>(i) / steps, profile = std::sin(pi * t);
+    const double lobes = lobed && i % 2 == 0 ? .80 : 1.;
+    shape.sections[static_cast<size_t>(i)] = {plus(plus(a, mul(axis, t)), mul(up, length * .09 * profile)),
+                                              width * .5 * profile * lobes};
+  }
+  for (int i = 0; i < steps; ++i) {
+    const auto& start = shape.sections[static_cast<size_t>(i)];
+    const auto& end = shape.sections[static_cast<size_t>(i + 1)];
+    const Vec interval = cross(sub(end.center, start.center), shape.side);
+    shape.area += (start.half_width + end.half_width) * std::sqrt(dot(interval, interval));
+  }
+  return shape;
+}
+
+void emit_lamina(Mesh& mesh, const Lamina& shape, double width_scale, int steps, uint32_t color,
+                 uint32_t id) {
+  std::array<uint32_t, finest_blade_steps + 1> left{}, right{};
+  for (int i = 0; i <= steps; ++i) {
+    auto k = static_cast<size_t>(i);
+    const auto& section = shape.sections[k];
+    const Vec tangent = sub(shape.sections[static_cast<size_t>(std::min(i + 1, steps))].center,
+                            shape.sections[static_cast<size_t>(std::max(i - 1, 0))].center);
+    const Vec normal = norm(cross(shape.side, tangent));
+    const Vec span = mul(shape.side, section.half_width * width_scale);
+    left[k] = right[k] = static_cast<uint32_t>(mesh.vertices.size());
+    vertex(mesh, plus(section.center, span), normal, color, id);
+    if (i > 0 && i < steps) {
+      right[k] = static_cast<uint32_t>(mesh.vertices.size());
+      vertex(mesh, sub(section.center, span), normal, color, id);
+    }
+  }
+  auto two_sided = [&](uint32_t a, uint32_t b, uint32_t c) {
+    triangle(mesh, a, b, c);
+    triangle(mesh, a, c, b);
+  };
+  for (int i = 0; i < steps; ++i) {
+    auto k = static_cast<size_t>(i);
+    if (i > 0) two_sided(left[k], left[k + 1], right[k]);
+    if (i + 1 < steps) two_sided(right[k], left[k + 1], right[k + 1]);
+  }
+}
+
+void tomato_foliage(Mesh& mesh, const Organ& organ, uint32_t color, int lod) {
+  if (organ.area <= 0 || organ.growth <= 0) return;
+  constexpr std::array steps_by_lod{finest_blade_steps, 6, 4, 3};
+  const int steps = steps_by_lod[static_cast<size_t>(lod)];
+  const Vec axis = mul(sub(organ.b, organ.a), organ.growth), end = plus(organ.a, axis);
+  const double width = organ.width * organ.growth;
+  std::array<Lamina, 9> blades;
+  size_t count = 0;
+  if (organ.type == "cotyledon") {
+    blades[count++] = lamina(organ.a, end, width, steps, false);
+  } else {
+    const Vec side = norm(cross(axis, {0, 0, 1}));
+    // Keep the four paired blades and terminal blade distinct at every LOD [D].
+    constexpr std::array spread{.48, .61, .52, .34};
+    for (size_t pair = 0; pair < spread.size(); ++pair) {
+      const Vec start = plus(organ.a, mul(axis, .23 + .16 * static_cast<double>(pair)));
+      for (int sign : {-1, 1}) {
+        const Vec tip = plus(plus(start, mul(axis, .16)), mul(side, sign * width * spread[pair]));
+        blades[count++] = lamina(start, tip, width * spread[pair], steps, lod == 0);
+      }
+    }
+    blades[count++] = lamina(plus(organ.a, mul(axis, .73)), end, width * .46, steps, lod == 0);
+  }
+  const auto surface = std::span(blades).first(count);
+  double area = 0;
+  for (const auto& shape : surface) area += shape.area;
+  if (area <= 0) return;
+  for (const auto& shape : surface) emit_lamina(mesh, shape, organ.area / area, steps, color, organ.id);
+  if (organ.type == "leaf") {
+    const Vec split = plus(organ.a, mul(axis, .23));
+    const double radius = organ.radius * std::sqrt(organ.growth);
+    const uint32_t vein = mix_color(color, 0xff91b7a3, .50);
+    tube(mesh, organ.a, split, radius, vein, organ.id, 6);
+    tube(mesh, split, end, radius * .55, vein, organ.id, 6);
+  }
+}
+
+void tomato_flower(Mesh& mesh, const Organ& organ, int seg) {
+  if (organ.radius <= 0) return;
+  const Vec axis = norm(sub(organ.b, organ.a));
+  const Vec side = norm(cross(axis, std::abs(axis.z) < .9 ? Vec{0, 0, 1} : Vec{1, 0, 0}));
+  const Vec up = cross(axis, side);
+  tube(mesh, organ.a, organ.b, organ.radius * .10, 0xff38805d, organ.id, 6);
+  sphere(mesh, organ.b, organ.radius * .26, 1, 0xff1a9eea, organ.id, seg);
+  for (int petal = 0; petal < 5; ++petal) {
+    const double angle = petal * (2 * pi / 5);
+    const Vec radial = plus(mul(side, std::cos(angle)), mul(up, std::sin(angle)));
+    const Vec tangent = cross(axis, radial);
+    const Vec shoulder = plus(organ.b, mul(radial, organ.radius * .52));
+    const Vec width = mul(tangent, organ.radius * .22);
+    const Vec tip = plus(plus(organ.b, mul(radial, organ.radius)), mul(axis, organ.radius * .18));
+    auto start = static_cast<uint32_t>(mesh.vertices.size());
+    for (Vec point : {organ.b, sub(shoulder, width), tip, plus(shoulder, width)})
+      vertex(mesh, point, axis, 0xff38daff, organ.id);
+    triangle(mesh, start, start + 1, start + 2);
+    triangle(mesh, start, start + 2, start + 3);
+    triangle(mesh, start + 2, start + 1, start);
+    triangle(mesh, start + 3, start + 2, start);
+  }
+}
+
+void tomato_fruit(Mesh& mesh, const Organ& organ, std::span<const Organ> graph, int lod) {
+  if (organ.radius <= 0) return;
+  constexpr std::array segments_by_lod{24, 16, 12, 8};
+  const uint32_t color =
+      organ.maturity < .8
+          ? mix_color(0xff59a75e, 0xff369fe7, std::clamp((organ.maturity - .55) / .25, 0., 1.))
+          : mix_color(0xff369fe7, 0xff263ce5, std::clamp((organ.maturity - .8) / .2, 0., 1.));
+  sphere(mesh, organ.b, organ.radius, 1, color, organ.id, segments_by_lod[static_cast<size_t>(lod)]);
+  if (organ.parent > 0 && organ.parent <= graph.size()) {
+    const auto& parent = graph[organ.parent - 1];
+    if (parent.type != "inflorescence" || hidden(parent)) return;
+    const Vec towards_parent = sub(parent.b, organ.b);
+    const double distance = std::sqrt(dot(towards_parent, towards_parent));
+    if (distance > organ.radius) {
+      // Extend the pedicel into the inscribed body so it meets the surface even at LOD 3.
+      const Vec attachment = plus(organ.b, mul(towards_parent, .8 * organ.radius / distance));
+      tube(mesh, parent.b, attachment, std::min(.0016, organ.radius * .15), 0xff38805d, organ.id, 6);
+    }
+  }
+}
+
+std::vector<Organ> interpolate(const Day& opening, const Day& closing, double fraction, bool tomato) {
+  auto organs = closing.organs;
+  for (auto& organ : organs) {
+    // Committed IDs are contiguous and never reused. A retained organ keeps its vector slot.
+    const bool born = organ.id > opening.organs.size();
+    if (born && tomato && foliage(organ)) {
+      organ.growth *= fraction;
+      organ.area *= fraction * fraction;
+      continue;
+    }
+    Organ source = born ? organ : opening.organs[organ.id - 1];
+    if (!born && tomato && (hidden(source) || hidden(organ))) {
+      organ = source;
+      continue;
+    }
+    if (born) {
+      source.b = source.a;
+      source.radius = 0;
+      source.width = 0;
+      source.growth = 0;
+    }
+    auto lerp = [&](double a, double b) { return a + (b - a) * fraction; };
+    auto position = [&](Vec a, Vec b) { return Vec{lerp(a.x, b.x), lerp(a.y, b.y), lerp(a.z, b.z)}; };
+    organ.a = position(source.a, organ.a);
+    organ.b = position(source.b, organ.b);
+    organ.radius = lerp(source.radius, organ.radius);
+    organ.width = lerp(source.width, organ.width);
+    organ.growth = lerp(source.growth, organ.growth);
+    organ.area = lerp(source.area, organ.area);
+    organ.maturity = lerp(source.maturity, organ.maturity);
+    organ.harvested = source.harvested;
+    organ.removed = source.removed;
+  }
+  return organs;
+}
 } // namespace
 Mesh Simulation::mesh(int day, int frame, int lod, uint64_t mask, double fraction) const {
   if (frame != 0 && frame != 1)
@@ -111,46 +331,35 @@ Mesh Simulation::mesh(int day, int frame, int lod, uint64_t mask, double fractio
     throw foundation::ErrorException({foundation::ErrorCode::invalid_argument, "lod must be 0..3", {}});
   Mesh m;
   if (!std::isfinite(fraction) || fraction < 0 || fraction > 1)
-    throw std::invalid_argument("mesh fraction must be0..1");
-  Day interpolated;
-  if (fraction > 0) {
-    const auto& a = at(day);
-    const auto& b = at(day + 1);
-    interpolated = a;
-    interpolated.organs = b.organs;
-    auto lerp = [&](double x, double y) { return x + (y - x) * fraction; };
-    for (size_t i = 0; i < interpolated.organs.size(); ++i) {
-      auto& o = interpolated.organs[i];
-      Organ source = i < a.organs.size() ? a.organs[i] : o;
-      if (i >= a.organs.size()) {
-        source.b = source.a;
-        source.radius = 0;
-        source.width = 0;
-        source.growth = 0;
-      }
-      o.a = {lerp(source.a.x, o.a.x), lerp(source.a.y, o.a.y), lerp(source.a.z, o.a.z)};
-      o.b = {lerp(source.b.x, o.b.x), lerp(source.b.y, o.b.y), lerp(source.b.z, o.b.z)};
-      o.radius = lerp(source.radius, o.radius);
-      o.width = lerp(source.width, o.width);
-      o.growth = lerp(source.growth, o.growth);
-      o.maturity = lerp(source.maturity, o.maturity);
-      if (fraction < 1) {
-        o.harvested = source.harvested;
-        o.removed = source.removed;
-      }
-    }
+    throw std::invalid_argument("mesh fraction must be 0..1");
+  const bool tomato = crop_ == "tomato";
+  const auto& opening = at(day);
+  const auto& closing = fraction > 0 ? at(day + 1) : opening;
+  std::span<const Organ> graph = fraction == 1 ? closing.organs : opening.organs;
+  std::vector<Organ> interpolated;
+  if (fraction > 0 && fraction < 1) {
+    interpolated = interpolate(opening, closing, fraction, tomato);
+    graph = interpolated;
   }
-  const auto& d = fraction > 0 ? interpolated : at(day);
+  // Live runs and recent bundles supply the effective threshold. Older bundles can still carry it
+  // in the resolved crop template. If neither source has a value, retain the ordinary leaf color.
+  double senescence = std::numeric_limits<double>::infinity();
+  if (tomato) {
+    const auto effective = parameters_.values.find("leaf_senescence_days");
+    senescence = effective != parameters_.values.end()
+                     ? effective->second
+                     : detail::number(parameter_block(), "leaf_senescence_days", senescence);
+  }
   int seg = lod >= 2 ? 6 : lod == 1 ? 8 : 12;
-  for (const auto& o : d.organs) {
-    if (o.harvested || o.removed) continue;
+  for (const auto& o : graph) {
+    if (hidden(o)) continue;
     static const std::map<std::string, uint16_t> classes{
         {"stem", 1},       {"leaf", 2},    {"root", 3},        {"flower", 4},         {"fruit", 5},
         {"tuber", 6},      {"kernel", 7},  {"ear", 8},         {"stolon", 9},         {"seed", 10},
         {"cotyledon", 11}, {"tassel", 12}, {"coleoptile", 13}, {"inflorescence", 14}, {"mother_tuber", 15}};
     auto organ_class = classes.find(o.type);
     m.organ_classes[o.id] = organ_class == classes.end() ? 0 : organ_class->second;
-    unsigned group = o.type == "leaf" || o.type == "cotyledon"                                         ? 1
+    unsigned group = foliage(o)                                                                        ? 1
                      : o.type == "root" || o.type == "stolon"                                          ? 2
                      : o.type == "fruit" || o.type == "tuber" || o.type == "ear" || o.type == "kernel" ? 3
                      : o.type == "flower" || o.type == "inflorescence" || o.type == "tassel"           ? 4
@@ -161,23 +370,20 @@ Mesh Simulation::mesh(int day, int frame, int lod, uint64_t mask, double fractio
                      : group == 3 ? (o.type == "fruit" && o.maturity > .8 ? 0xff263ce5 : 0xff59a75e)
                      : group == 4 ? 0xff38daff
                                   : 0xff38805d;
-    if (o.type == "leaf" || o.type == "cotyledon") {
-      double age = d.day - o.birth;
-      double growth = (o.type == "leaf" || o.type == "cotyledon") ? o.growth : std::clamp(age / 12., .03, 1.);
-      Vec end = plus(o.a, mul(sub(o.b, o.a), growth));
-      if (crop_ == "tomato" && o.type == "leaf" && lod == 0) {
-        tube(m, o.a, end, .001, color, o.id, 6);
-        Vec axis = sub(end, o.a), side = norm(cross(axis, {0, 0, 1}));
-        for (int j = 1; j <= 4; ++j)
-          for (int sign : {-1, 1}) {
-            Vec p = plus(o.a, mul(axis, j * .18));
-            Vec tip = plus(plus(p, mul(axis, .12)), mul(side, sign * o.width * .7 * growth * (1 - j * .1)));
-            blade(m, p, tip, o.width * .45 * growth, color, o.id, 5);
-          }
-        blade(m, plus(o.a, mul(axis, .7)), end, o.width * .5 * growth, color, o.id, 5);
-      } else
-        blade(m, o.a, end, o.width * growth, color, o.id, 8);
-    } else if (group == 3 || o.type == "flower" || o.type == "mother_tuber")
+    if (foliage(o)) {
+      if (tomato) {
+        const double age = day + fraction - o.birth;
+        const double coloring = std::clamp((age - senescence) / 30., 0., 1.);
+        tomato_foliage(m, o, mix_color(color, 0xff3983b5, coloring), lod);
+      } else {
+        const Vec end = plus(o.a, mul(sub(o.b, o.a), o.growth));
+        blade(m, o.a, end, o.width * o.growth, color, o.id, 8);
+      }
+    } else if (tomato && o.type == "flower")
+      tomato_flower(m, o, seg);
+    else if (tomato && o.type == "fruit")
+      tomato_fruit(m, o, graph, lod);
+    else if (group == 3 || o.type == "flower" || o.type == "mother_tuber")
       sphere(m, o.b, o.radius, o.type == "ear" ? 3 : 1, color, o.id, seg);
     else if (o.type == "tassel") {
       tube(m, o.a, o.b, o.radius, color, o.id, seg);
@@ -230,9 +436,8 @@ Hit intersect(const Mesh& m, Vec origin, Vec direction, double maximum) {
     double t = inv * dot(e2, q);
     if (t > 1e-7 && t < out.distance) {
       out.distance = t;
-      out.organ_id = m.vertices[m.indices[i]].organ_id;
-      auto cls = m.organ_classes.find(out.organ_id);
-      out.organ_class = cls == m.organ_classes.end() ? 0 : cls->second;
+      out.organ_id = triangle_organ(m, i);
+      out.organ_class = organ_class(m, out.organ_id);
       out.normal = norm(cross(e1, e2));
     }
   }
@@ -359,9 +564,8 @@ class ReferenceBvh {
         if (t > 1e-7 &&
             (t < best.distance - 1e-12 || (std::abs(t - best.distance) <= 1e-12 && primitive < best_id))) {
           best.distance = t;
-          best.organ_id = mesh_.vertices[mesh_.indices[i]].organ_id;
-          auto cls = mesh_.organ_classes.find(best.organ_id);
-          best.organ_class = cls == mesh_.organ_classes.end() ? 0 : cls->second;
+          best.organ_id = triangle_organ(mesh_, i);
+          best.organ_class = organ_class(mesh_, best.organ_id);
           best.normal = norm(cross(e1, e2));
           best_id = primitive;
         }
@@ -416,7 +620,15 @@ std::vector<Point> scan(const Mesh& mesh, const Json& scanner, int day, uint64_t
   return points;
 }
 void export_mesh(const Mesh& m, const std::filesystem::path& path, const std::string& format) {
+  if (m.indices.size() % 3) throw std::invalid_argument("triangle index count is not divisible by 3");
   if (format == "gltf") {
+    const Json asset{
+        {"version", "2.0"},
+        {"generator", "CropSim simulated data; metres, right-handed Y-up; uncalibrated geometry"}};
+    if (m.indices.empty()) {
+      write_json(path, Json{{"asset", asset}, {"scene", 0}, {"scenes", Json::array({Json::object()})}});
+      return;
+    }
     std::vector<float> positions, normals;
     positions.reserve(m.vertices.size() * 3);
     normals.reserve(m.vertices.size() * 3);
@@ -443,16 +655,15 @@ void export_mesh(const Mesh& m, const std::filesystem::path& path, const std::st
     auto uri8 = binary.filename().u8string();
     std::string uri(uri8.begin(), uri8.end());
     Json doc{
-        {"asset",
-         {{"version", "2.0"},
-          {"generator", "CropSim simulated data; metres, right-handed Y-up; uncalibrated geometry"}}},
+        {"asset", asset},
         {"scene", 0},
         {"scenes", Json::array({{{"nodes", {0}}}})},
         {"nodes", Json::array({{{"mesh", 0}}})},
         {"meshes",
          Json::array({{{"primitives", Json::array({{{"attributes", {{"POSITION", 0}, {"NORMAL", 1}}},
                                                     {"indices", 2},
-                                                    {"mode", 4}}})}}})},
+                                                    {"mode", 4},
+                                                    {"extras", {{"organ_ranges", organ_ranges(m)}}}}})}}})},
         {"buffers", Json::array({{{"uri", uri}, {"byteLength", pbytes + nbytes + ibytes}}})},
         {"bufferViews",
          Json::array(
@@ -479,11 +690,18 @@ void export_mesh(const Mesh& m, const std::filesystem::path& path, const std::st
     throw std::invalid_argument("mesh formats implemented: obj, ply, gltf");
   std::ofstream f(path, std::ios::binary);
   if (!f) throw foundation::ErrorException({foundation::ErrorCode::io, "cannot write mesh", {}});
+  f << std::setprecision(std::numeric_limits<float>::max_digits10);
   if (format == "obj") {
     f << "# CropSim simulated geometry; right-handed Z up; metres\n";
     for (const auto& v : m.vertices) f << "v " << v.x << ' ' << v.y << ' ' << v.z << '\n';
     for (const auto& v : m.vertices) f << "vn " << v.nx << ' ' << v.ny << ' ' << v.nz << '\n';
+    uint32_t current_organ = 0;
     for (size_t i = 0; i < m.indices.size(); i += 3) {
+      const auto id = triangle_organ(m, i);
+      if (i == 0 || current_organ != id) {
+        current_organ = id;
+        f << "g organ_" << id << "_class_" << organ_class(m, id) << '\n';
+      }
       f << "f";
       for (size_t k = 0; k < 3; ++k) {
         auto n = m.indices[i + k] + 1;
@@ -493,9 +711,12 @@ void export_mesh(const Mesh& m, const std::filesystem::path& path, const std::st
     }
   } else {
     f << "ply\nformat ascii 1.0\ncomment CropSim simulated geometry Z-up metres\nelement vertex "
-      << m.vertices.size() << "\nproperty float x\nproperty float y\nproperty float z\nelement face "
+      << m.vertices.size()
+      << "\nproperty float x\nproperty float y\nproperty float z\nproperty uint organ_id\nproperty ushort "
+         "organ_class\nelement face "
       << m.indices.size() / 3 << "\nproperty list uchar uint vertex_indices\nend_header\n";
-    for (const auto& v : m.vertices) f << v.x << ' ' << v.y << ' ' << v.z << '\n';
+    for (const auto& v : m.vertices)
+      f << v.x << ' ' << v.y << ' ' << v.z << ' ' << v.organ_id << ' ' << organ_class(m, v.organ_id) << '\n';
     for (size_t i = 0; i < m.indices.size(); i += 3)
       f << "3 " << m.indices[i] << ' ' << m.indices[i + 1] << ' ' << m.indices[i + 2] << '\n';
   }
