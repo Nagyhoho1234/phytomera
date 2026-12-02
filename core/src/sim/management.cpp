@@ -33,6 +33,16 @@ bool ripe_fruit(const Organ& organ) {
   return organ.type == "fruit" && organ.maturity >= 1. - 1e-9;
 }
 
+bool same_mass(double reported, double expected) {
+  const auto tolerance = 1e-9 * std::max({1., std::abs(reported), std::abs(expected)});
+  return std::isfinite(reported) && std::isfinite(expected) && std::abs(reported - expected) <= tolerance;
+}
+
+bool exact_event_indices(const Json& record) {
+  return record.at("day").is_number_integer() &&
+         (!record.at("target").contains("id") || record.at("target").at("id").is_number_integer());
+}
+
 Json effect(Json result, const Day& day, const std::vector<uint32_t>& ids) {
   double fresh = 0, dry = 0;
   for (const auto id : ids) {
@@ -176,14 +186,34 @@ void Simulation::apply_management_events(StepDraft& draft, std::span<const Manag
 }
 
 void Simulation::validate_managed_day(const Day& day) const {
+  const auto label = "management day " + std::to_string(day.day);
+  double standing_fresh = 0, standing_dry = 0, removed_dry = 0, harvested_fresh = 0, harvested_dry = 0;
+  for (const auto& organ : day.organs) {
+    if (!std::isfinite(organ.mass) || !std::isfinite(organ.dry_mass) || organ.mass < 0 ||
+        organ.dry_mass < 0 || (organ.removed && organ.harvested))
+      invalid(label + " has invalid organ stocks");
+    if (organ.removed) {
+      removed_dry += organ.dry_mass;
+    } else if (organ.harvested) {
+      harvested_fresh += organ.mass;
+      harvested_dry += organ.dry_mass;
+    } else {
+      standing_fresh += organ.mass;
+      standing_dry += organ.dry_mass;
+    }
+  }
+  if (!same_mass(day.biomass_g, standing_fresh) || !same_mass(day.dry_biomass_g, standing_dry) ||
+      !same_mass(day.removed_dry_g, removed_dry) || !same_mass(day.harvest_g, harvested_fresh) ||
+      !same_mass(day.harvest_dry_g, harvested_dry))
+    invalid(label + " ledger does not match organ stocks");
   if (!carbon_enabled_) return;
   const double supply = day.seed_source_dry_g + day.assimilated_dry_g;
   const double accounted =
       day.dry_biomass_g + day.reserve_dry_g + day.respired_dry_g + day.harvest_dry_g + day.removed_dry_g;
   const double tolerance = 1e-9 * std::max({1., std::abs(supply), std::abs(accounted)});
-  if (!std::isfinite(supply) || !std::isfinite(accounted) || day.reserve_dry_g < -tolerance ||
-      std::abs(supply - accounted) > tolerance)
-    invalid("management day " + std::to_string(day.day) + " violates dry-matter closure");
+  if (day.seed_source_dry_g < 0 || day.assimilated_dry_g < 0 || day.respired_dry_g < 0 ||
+      day.reserve_dry_g < -tolerance || !same_mass(supply, accounted))
+    invalid(label + " violates dry-matter closure");
 }
 
 Json Simulation::resolved_management_events() const {
@@ -198,19 +228,26 @@ Json Simulation::management_checkpoint() const {
           {"schedule_hash", hash128(resolved_management_events().dump())}};
 }
 
-void Simulation::restore_management(const Json& checkpoint) {
+void Simulation::restore_management(const Json& checkpoint, const Json& resolved) {
   if (!checkpoint.is_object() || checkpoint.size() != 3)
     invalid(
         "bundle /continuation/management must contain next_event, primary_shoot_topped and schedule_hash");
   const auto expected_hash = management_checkpoint().at("schedule_hash");
   if (!checkpoint.contains("schedule_hash") || checkpoint.at("schedule_hash") != expected_hash)
     invalid("bundle /continuation/management/schedule_hash does not match the management plan");
+  if (resolved.contains("management_events")) {
+    const auto& advertised = resolved.at("management_events");
+    if (advertised != resolved_management_events() ||
+        !std::all_of(advertised.begin(), advertised.end(), exact_event_indices))
+      invalid("bundle /manifest/resolved_inputs/management_events does not match the management plan");
+  }
   size_t next = 0;
   bool topped = false;
   const Day* opening = nullptr;
   for (const auto& day : days_) {
     if (!day.events.is_array()) invalid("bundle frame events must be an array");
     if (day.day > safety_ || (opening && opening->terminal)) invalid("bundle has frames past a terminal day");
+    validate_managed_day(day);
     if (opening && day.organs.size() < opening->organs.size()) invalid("bundle loses committed organ IDs");
     for (const auto& organ : day.organs) {
       if ((organ.removed && organ.harvested) || organ.birth < 0 || organ.birth > day.day)
@@ -224,7 +261,9 @@ void Simulation::restore_management(const Json& checkpoint) {
     }
 
     for (const auto& record : day.events) {
-      if (!record.is_object() || record.value("kind", std::string{}) != "management") continue;
+      if (!record.is_object() || !record.contains("kind") || !record.at("kind").is_string())
+        invalid("bundle frame event kind must be a string");
+      if (record.at("kind") != "management") continue;
       if (next == management_events_.size() || management_events_[next].day != day.day)
         invalid("bundle management history contains an event outside the executed plan");
       const auto& event = management_events_[next];
@@ -259,7 +298,9 @@ void Simulation::restore_management(const Json& checkpoint) {
           }
         }
       }
-      if (record != effect(event.encode(), day, affected))
+      if (record != effect(event.encode(), day, affected) || !exact_event_indices(record) ||
+          !std::all_of(record.at("affected_organ_ids").begin(), record.at("affected_organ_ids").end(),
+                       [](const auto& id) { return id.is_number_integer(); }))
         invalid("bundle management history does not match the event plan and organ records");
       ++next;
     }
@@ -276,6 +317,13 @@ void Simulation::restore_management(const Json& checkpoint) {
   if (!checkpoint.contains("primary_shoot_topped") || !checkpoint.at("primary_shoot_topped").is_boolean() ||
       checkpoint.at("primary_shoot_topped") != topped)
     invalid("bundle /continuation/management/primary_shoot_topped does not match executed events");
+  if (topped) {
+    const double progress = continuation_.leaf_progress;
+    const double maximum = std::trunc(detail::number(parameter_block(), "max_leaf_count", 120));
+    if (!std::isfinite(progress) || progress < 0 ||
+        std::min(maximum, std::trunc(progress)) != days_.back().leaf_count)
+      invalid("bundle /continuation/leaf_progress conflicts with the topped primary shoot");
+  }
   continuation_.next_management_event = next;
   continuation_.primary_shoot_topped = topped;
 }

@@ -85,6 +85,9 @@ TEST_CASE("SP03 eventless v2 preserves each v1 daily trajectory", "[management]"
     CHECK(new_bundle.at("format") == "cropsim-run-3");
     CHECK(new_bundle.at("frames") == v1.bundle().at("frames"));
     CHECK(Simulation::from_bundle(new_bundle).bundle() == new_bundle);
+    auto tampered = new_bundle;
+    tampered["continuation"]["cumulative_harvest"] = 123;
+    CHECK_THROWS_WITH(Simulation::from_bundle(tampered), ContainsSubstring("/cumulative_harvest"));
   }
 }
 
@@ -139,6 +142,36 @@ TEST_CASE("SP03 topping and two-phase pruning execute in sorted order and resume
   tampered = checkpoint;
   tampered["format"] = "cropsim-run-2";
   CHECK_THROWS_WITH(Simulation::from_bundle(tampered), ContainsSubstring("/run_spec/run_spec_version"));
+  tampered = checkpoint;
+  tampered["continuation"]["leaf_progress"] = 0;
+  CHECK_THROWS_WITH(Simulation::from_bundle(tampered), ContainsSubstring("/leaf_progress"));
+  tampered = checkpoint;
+  tampered["frames"][43]["metrics"]["removed_dry_g"] = 123.;
+  tampered["frames"][43]["metrics"]["dry_biomass_g"] =
+      checkpoint.at("frames")[43].at("metrics").at("dry_biomass_g").get<double>() +
+      checkpoint.at("frames")[43].at("metrics").at("removed_dry_g").get<double>() - 123.;
+  CHECK_THROWS_WITH(Simulation::from_bundle(tampered),
+                    ContainsSubstring("ledger does not match organ stocks"));
+  tampered = checkpoint;
+  tampered["frames"][43]["metrics"]["reserve_dry_g"] = 123.;
+  CHECK_THROWS_WITH(Simulation::from_bundle(tampered), ContainsSubstring("violates dry-matter closure"));
+  tampered = checkpoint;
+  tampered["manifest"]["resolved_inputs"]["management_events"][0]["id"] = "changed";
+  CHECK_THROWS_WITH(Simulation::from_bundle(tampered), ContainsSubstring("/management_events"));
+  tampered = checkpoint;
+  tampered["frames"][43]["events"][1]["target"]["id"] = 5.0;
+  CHECK_THROWS_WITH(Simulation::from_bundle(tampered), ContainsSubstring("management history"));
+  tampered = checkpoint;
+  tampered["format"] = "cropsim-run-2";
+  tampered["run_spec"]["run_spec_version"] = 1;
+  tampered["run_spec"].erase("management");
+  tampered["run_spec"].erase("scenario_info");
+  tampered["manifest"].erase("resolved_inputs");
+  CHECK_THROWS_WITH(Simulation::from_bundle(tampered),
+                    ContainsSubstring("cannot contain versioned management"));
+  tampered["continuation"].erase("management");
+  CHECK_THROWS_WITH(Simulation::from_bundle(tampered),
+                    ContainsSubstring("versioned management frame records"));
 }
 
 TEST_CASE("SP03 start pruning excludes removed opening source and maintenance stock", "[management]") {
@@ -201,6 +234,7 @@ TEST_CASE("SP03 harvest and descendant pruning book each stock to the correct le
   REQUIRE(harvest.size() == 2);
   CHECK(harvest[0].at("id") == "export-fruit");
   CHECK(harvest[1].at("id") == "prune-leaf");
+  CHECK(managed.at(ripe.day).assimilated_dry_g == reference.at(ripe.day).assimilated_dry_g);
   CHECK(managed.at(ripe.day).harvest_dry_g == harvest[0].at("dry_mass_g").get<double>());
   const auto prune = effects(managed.at(ripe.day + 1)).at(0);
   const auto ids = prune.at("affected_organ_ids").get<std::vector<uint32_t>>();
@@ -233,6 +267,13 @@ TEST_CASE("SP03 pruning before anthesis prevents new descendants of that truss",
 
 TEST_CASE("SP03 static invalid requests and failed event days do not publish partial work", "[management]") {
   auto input = spec();
+  SECTION("Unsupported crops reject an otherwise valid action") {
+    input["template"] = (root / "data/crops/maize/maize.yaml").string();
+    input["paramset"] = "modern_hybrid";
+    input.erase("scenario");
+    input["management"]["events"] = Json::array({top_event("top", 20)});
+    CHECK_THROWS_WITH(Simulation(input), ContainsSubstring("require a tomato template"));
+  }
   SECTION("Repeated topping and duplicate targets reject during construction") {
     input["management"]["events"] = Json::array({top_event("one", 20), top_event("two", 21)});
     CHECK_THROWS_WITH(Simulation(input), ContainsSubstring("can be topped once"));
