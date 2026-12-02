@@ -1,0 +1,247 @@
+#include <algorithm>
+
+#include "simulation_detail.hpp"
+
+namespace cropsim::sim {
+using detail::invalid;
+using detail::text;
+
+namespace {
+Json vec(Vec v) {
+  return Json::array({v.x, v.y, v.z});
+}
+} // namespace
+
+uint32_t detail::append_organ(Day& day, std::string type, uint32_t parent, Vec start, Vec end, double radius,
+                              double width) {
+  Organ organ;
+  organ.id = static_cast<uint32_t>(day.organs.size() + 1);
+  organ.parent = parent;
+  organ.type = std::move(type);
+  organ.birth = day.day;
+  organ.a = start;
+  organ.b = end;
+  organ.radius = radius;
+  organ.width = width;
+  day.organs.push_back(organ);
+  return organ.id;
+}
+
+const Day& Simulation::at(int d) const {
+  if (d < 0 || d > current_day())
+    throw foundation::ErrorException({foundation::ErrorCode::out_of_range, "day not simulated", {}});
+  return days_[static_cast<size_t>(d)];
+}
+
+void Simulation::commit_day(StepDraft&& draft) {
+  const auto& d = draft.day;
+  const uint64_t bytes = sizeof(Day) + d.organs.capacity() * sizeof(Organ) + d.events.dump().size();
+  if (bytes > memory_budget_ || state_bytes_ > memory_budget_ - bytes)
+    throw foundation::ErrorException(
+        {foundation::ErrorCode::out_of_memory,
+         "immutable day-store memory budget exceeded; retained days remain available",
+         {}});
+
+  Json next_records;
+  if (!draft.parameters.values.empty()) {
+    next_records = parameters_.records;
+    for (auto it = draft.parameters.records.begin(); it != draft.parameters.records.end(); ++it)
+      next_records[it.key()] = it.value();
+  }
+  days_.push_back(std::move(draft.day));
+  if (!draft.parameters.values.empty()) {
+    parameters_.values.merge(draft.parameters.values);
+    parameters_.records.swap(next_records);
+  }
+  continuation_ = draft.continuation;
+  state_bytes_ += bytes;
+}
+
+Json Simulation::snapshot(int day) const {
+  const auto& d = at(day);
+  Json organs = Json::array();
+  double height = 0, area = 0;
+  Json counts = Json::object();
+  for (const auto& o : d.organs) {
+    height = std::max(height, std::max(o.a.z, o.b.z));
+    counts[o.type] = counts.value(o.type, 0) + 1;
+    if (o.type == "leaf" && !o.removed) area += o.area;
+    organs.push_back({{"id", o.id},
+                      {"parent", o.parent},
+                      {"type", o.type},
+                      {"birth_day", o.birth},
+                      {"start", vec(o.a)},
+                      {"end", vec(o.b)},
+                      {"radius_m", o.radius},
+                      {"width_m", o.width},
+                      {"mass_g", o.mass},
+                      {"dry_mass_g", o.dry_mass},
+                      {"leaf_area_m2", o.area},
+                      {"potential_mass_g", o.potential_mass},
+                      {"growth", o.growth},
+                      {"development_age", o.development_age},
+                      {"reproductive_started", o.reproductive_started},
+                      {"maturity", o.maturity},
+                      {"harvested", o.harvested},
+                      {"removed", o.removed}});
+  }
+  return {{"day", d.day},
+          {"crop", crop_},
+          {"variant", variant_},
+          {"variants", group_variants_},
+          {"carbon_feedback",
+           carbon_enabled_ ? "whole-plant dry-matter budget; activated by any S organ group" : "disabled"},
+          {"model",
+           {{"name", variant_ == "F"   ? "anchored parametric L-system architecture approximation"
+                     : variant_ == "S" ? "reduced radiation-use-efficiency source-sink approximation"
+                                       : "botanical phytomer architecture approximation"},
+            {"status", "scientific_approximation"},
+            {"validated_yield_forecast", false}}},
+          {"stage", d.stage},
+          {"lifecycle",
+           {{"terminal", d.terminal},
+            {"last_day", d.terminal ? d.day : (management_ > 0 ? std::min(safety_, management_) : safety_)},
+            {"planned_terminal_day", maturity_endpoint_
+                                         ? Json(nullptr)
+                                         : Json(management_ > 0 ? std::min(safety_, management_) : safety_)},
+            {"safety_max_days", safety_},
+            {"physiological_maturity_day", d.maturity_day > 0 ? Json(d.maturity_day) : Json(nullptr)},
+            {"reference_physiological_maturity_day", maturity_ > 0 ? Json(maturity_) : Json(nullptr)},
+            {"actual_flowering_day", d.flowering_day > 0 ? Json(d.flowering_day) : Json(nullptr)},
+            {"actual_emergence_day", d.emergence_day > 0 ? Json(d.emergence_day) : Json(nullptr)},
+            {"first_harvest_day", first_harvest_},
+            {"stop_reason", d.stop_reason},
+            {"definition", template_["phenology"]["lifecycle"]}}},
+          {"metrics",
+           {{"height_m", height},
+            {"leaf_area_m2", area},
+            {"leaf_count", d.leaf_count},
+            {"organ_count", d.organs.size()},
+            {"organ_counts", counts},
+            {"biomass_g", d.biomass_g},
+            {"fresh_biomass_g", d.biomass_g},
+            {"dry_biomass_g", d.dry_biomass_g},
+            {"harvest_dry_g", d.harvest_dry_g},
+            {"seed_source_dry_g", d.seed_source_dry_g},
+            {"assimilated_dry_g", d.assimilated_dry_g},
+            {"respired_dry_g", d.respired_dry_g},
+            {"reserve_dry_g", d.reserve_dry_g},
+            {"removed_dry_g", d.removed_dry_g},
+            {"harvest_g", d.harvest_g},
+            {"thermal_time_degC_day", d.thermal_time},
+            {"lifecycle_thermal_time_degC_day", d.lifecycle_thermal_time},
+            {"leaf_thermal_time_degC_day",
+             text(template_["phenology"]["simulation"], "leaf_clock", "") == "tomato_log_rate"
+                 ? Json(nullptr)
+                 : Json(d.leaf_thermal_time)},
+            {"temperature_degC", d.temperature}}},
+          {"events", d.events},
+          {"organs", organs},
+          {"simulated_data", true}};
+}
+Json Simulation::metrics() const {
+  auto result = Json::array();
+  for (const auto& d : days_) {
+    auto j = snapshot(d.day)["metrics"];
+    j["day"] = d.day;
+    j["stage"] = d.stage;
+    result.push_back(j);
+  }
+  return result;
+}
+Json Simulation::bundle() const {
+  auto frames = Json::array();
+  for (const auto& d : days_) frames.push_back(snapshot(d.day));
+  return {{"format", "cropsim-run-2"},
+          {"run_spec", spec_},
+          {"resolved_template", template_},
+          {"last_day", current_day()},
+          {"frames", frames},
+          {"continuation",
+           {{"leaf_progress", continuation_.leaf_progress},
+            {"cumulative_harvest", continuation_.cumulative_harvest},
+            {"carbon", continuation_.carbon},
+            {"development_days", continuation_.development_days},
+            {"germination_progress", continuation_.germination_progress},
+            {"tubers_initiated", continuation_.tubers_initiated}}},
+          {"manifest", diagnostics()}};
+}
+Simulation Simulation::from_bundle(const Json& bundle) {
+  if (bundle.value("format", std::string{}) != "cropsim-run-2")
+    invalid("bundle format must be cropsim-run-2; legacy replay requires source templates");
+  Simulation s(bundle.at("run_spec"), bundle.at("resolved_template"));
+  s.days_.clear();
+  for (const auto& frame : bundle.at("frames")) {
+    Day d;
+    d.day = frame.at("day");
+    if (d.day != static_cast<int>(s.days_.size())) invalid("bundle day sequence is not contiguous");
+    d.stage = frame.at("stage");
+    d.terminal = frame.at("lifecycle").at("terminal");
+    d.stop_reason = frame.at("lifecycle").at("stop_reason");
+    auto life = frame["lifecycle"];
+    if (!life["actual_emergence_day"].is_null()) d.emergence_day = life["actual_emergence_day"];
+    if (!life["actual_flowering_day"].is_null()) d.flowering_day = life["actual_flowering_day"];
+    if (!life["physiological_maturity_day"].is_null()) d.maturity_day = life["physiological_maturity_day"];
+    auto m = frame.at("metrics");
+    d.leaf_count = m.at("leaf_count");
+    d.temperature = m.at("temperature_degC");
+    d.thermal_time = m.at("thermal_time_degC_day");
+    d.lifecycle_thermal_time = m.at("lifecycle_thermal_time_degC_day");
+    d.leaf_thermal_time =
+        m["leaf_thermal_time_degC_day"].is_number() ? m["leaf_thermal_time_degC_day"].get<double>() : 0;
+    d.biomass_g = m.at("biomass_g");
+    d.harvest_g = m.at("harvest_g");
+    d.seed_source_dry_g = m.at("seed_source_dry_g");
+    d.dry_biomass_g = m.at("dry_biomass_g");
+    d.harvest_dry_g = m.at("harvest_dry_g");
+    d.assimilated_dry_g = m.at("assimilated_dry_g");
+    d.respired_dry_g = m.at("respired_dry_g");
+    d.reserve_dry_g = m.at("reserve_dry_g");
+    d.removed_dry_g = m.at("removed_dry_g");
+    d.carbon_g = d.assimilated_dry_g;
+    d.events = frame.at("events");
+    for (const auto& j : frame.at("organs")) {
+      Organ o;
+      o.id = j.at("id");
+      if (o.id != d.organs.size() + 1) invalid("bundle organ ids are not contiguous");
+      o.parent = j.at("parent");
+      if (o.parent >= o.id) invalid("bundle parent must precede organ");
+      o.type = j.at("type");
+      o.birth = j.at("birth_day");
+      auto a = j.at("start").get<std::vector<double>>(), b = j.at("end").get<std::vector<double>>();
+      if (a.size() != 3 || b.size() != 3) invalid("bundle coordinate dimensions invalid");
+      o.a = {a[0], a[1], a[2]};
+      o.b = {b[0], b[1], b[2]};
+      o.radius = j.at("radius_m");
+      o.width = j.at("width_m");
+      o.mass = j.at("mass_g");
+      o.dry_mass = j.at("dry_mass_g");
+      o.area = j.at("leaf_area_m2");
+      o.maturity = j.at("maturity");
+      o.harvested = j.at("harvested");
+      o.removed = j.at("removed");
+      o.potential_mass = j.at("potential_mass_g");
+      o.growth = j.at("growth");
+      o.development_age = j.at("development_age");
+      o.reproductive_started = j.at("reproductive_started");
+      d.organs.push_back(o);
+    }
+    s.state_bytes_ += sizeof(Day) + d.organs.capacity() * sizeof(Organ) + d.events.dump().size();
+    if (s.state_bytes_ > s.memory_budget_)
+      throw foundation::ErrorException(
+          {foundation::ErrorCode::out_of_memory, "bundle exceeds day-store memory budget", {}});
+    s.days_.push_back(std::move(d));
+  }
+  if (s.days_.empty() || s.current_day() != bundle.at("last_day").get<int>())
+    invalid("bundle last_day mismatch");
+  auto c = bundle.at("continuation");
+  s.continuation_.leaf_progress = c.at("leaf_progress");
+  s.continuation_.cumulative_harvest = c.at("cumulative_harvest");
+  s.continuation_.carbon = c.at("carbon");
+  s.continuation_.development_days = c.at("development_days");
+  s.continuation_.germination_progress = c.at("germination_progress");
+  s.continuation_.tubers_initiated = c.at("tubers_initiated");
+  s.parameters_.records = bundle.at("manifest").at("used_parameters");
+  return s;
+}
+} // namespace cropsim::sim

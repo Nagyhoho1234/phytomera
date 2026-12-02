@@ -1,0 +1,18 @@
+# Single-plant daily state and checkpoint ownership
+
+`Simulation` remains the C++ owner of the run specification, effective crop template, committed days, and continuation. The C ABI exposes its existing opaque handle. Snapshot, geometry, and export APIs read committed days.
+
+| File | Ownership |
+|---|---|
+| `simulation.cpp` | Resolves configuration and forcing, controls daily ordering, and applies the existing harvest and lifecycle rules. |
+| `development.cpp` | Advances emergence, leaf and lifecycle clocks, initiates organs and reproductive cohorts, and computes potential dimensions and growth. |
+| `resources.cpp` | Converts potential growth to procedural mass in F/B and applies the existing reduced dry-matter budget, allocation, and allometry where any group selects S. |
+| `state.cpp` | Appends and looks up organ IDs, commits daily state, serializes snapshots and metrics, and saves and decodes v2 checkpoints. |
+
+Each day starts with a copy of the preceding committed day and the six continuation values. The coordinator resolves forcing before clocks and organ births. Resource realization uses the opening day's leaf area and dry biomass, then updates the candidate organs. Existing harvest, counts, lifecycle priority, and stop events follow in their original order. An organ append assigns the next identity in the candidate graph and records the existing parent and birth day. Old days remain independently readable.
+
+Parameter values already resolved by the run are read from its cache. A speculative step stages new lookups and evidence records alongside its candidate state. State-store admission and preparation of the next evidence records occur before the day is published. An exception while computing, validating, or admitting the candidate leaves the previous day, continuation, evidence and budget unchanged. Each successful day charges the state store and advances the continuation once. A legacy multi-day request can still commit each covered day before the first uncovered day. V1 preflight retains its whole-request coverage check.
+
+The v2 bundle retains its existing `run_spec`, `resolved_template`, `last_day`, `frames`, `continuation`, and `manifest` fields. The continuation keys preserve the leaf, germination and development progress, cumulative harvest, dry-matter assimilation proxy, and tuber-initiation flag. The historical field names are used on save and replay.
+
+Reference verification uses the nine frozen day series and the independent legacy resume cases. [Wave 0 baseline](SINGLE_PLANT_BASELINE.md)

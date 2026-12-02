@@ -91,7 +91,27 @@ class Simulation {
   uint64_t state_bytes() const { return state_bytes_; }
 
  private:
-  Json spec_, template_, used_;
+  struct Continuation {
+    double leaf_progress = 0, cumulative_harvest = 0, carbon = 0, development_days = 0,
+           germination_progress = 0;
+    bool tubers_initiated = false;
+  };
+  struct ParameterUpdates {
+    std::map<std::string, double, std::less<>> values;
+    Json records;
+  };
+  struct StepDraft {
+    Day day;
+    Continuation continuation;
+    ParameterUpdates parameters;
+  };
+  struct Development {
+    int emergence_day;
+    int leaf_count;
+    int first_reproductive_node;
+  };
+
+  Json spec_, template_;
   std::string crop_, variant_;
   std::map<std::string, std::string, std::less<>> group_variants_;
   bool carbon_enabled_ = false;
@@ -99,12 +119,15 @@ class Simulation {
   std::string_view group_variant(std::string_view group) const;
   uint64_t seed_ = 0, state_bytes_ = 0, memory_budget_ = 512ull * 1024 * 1024;
   int safety_ = 0, management_ = 0, maturity_ = 0, first_harvest_ = 0, harvest_interval_ = 0;
-  double leaf_progress_ = 0, cumulative_harvest_ = 0, carbon_ = 0, development_days_ = 0,
-         germination_progress_ = 0;
-  bool tubers_initiated_ = false;
+  Continuation continuation_;
+  ParameterUpdates parameters_;
   std::vector<Day> days_;
-  std::map<std::string, double, std::less<>> parameters_;
-  double param(std::string_view key, double fallback);
+  double resolve_parameter(std::string_view key, double fallback, ParameterUpdates& updates);
+  bool management_enabled(std::string_view id, bool fallback) const;
+  Development advance_development(StepDraft& draft, double temperature, double stress);
+  double dry_fraction(const Organ& organ, ParameterUpdates& updates);
+  void realize_resources(StepDraft& draft, const Json& environment, double stress);
+  void commit_day(StepDraft&& draft);
   void step();
 };
 Hit intersect(const Mesh& mesh, Vec origin, Vec direction, double max_range = 1000);
