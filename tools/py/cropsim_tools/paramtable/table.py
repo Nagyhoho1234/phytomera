@@ -48,11 +48,17 @@ def default_table_path() -> Path:
     return literature_dir() / "PARAMETER_TABLE.csv"
 
 
-@lru_cache(maxsize=2)
+def default_table_paths() -> tuple[Path, ...]:
+    primary = default_table_path()
+    addon = literature_dir() / "addendum" / "PARAMETER_TABLE.csv"
+    return tuple(path for path in (primary, addon) if path.is_file())
+
+
+@lru_cache(maxsize=4)
 def _load_cached(path: str, mtime_ns: int, size: int) -> tuple[ParamRow, ...]:
     rows: list[ParamRow] = []
     csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
-    with open(path, encoding="utf-8", newline="") as fh:
+    with open(path, encoding="utf-8-sig", newline="") as fh:
         for rec in csv.DictReader(fh):
             rows.append(ParamRow(rec["source_id"], rec["crop"], (rec["template_field"] or "").strip(),
                                  rec["confidence"], rec["source_class"], rec["page"], rec))
@@ -60,9 +66,15 @@ def _load_cached(path: str, mtime_ns: int, size: int) -> tuple[ParamRow, ...]:
 
 
 def load(path: str | Path | None = None) -> tuple[ParamRow, ...]:
-    target = Path(path or default_table_path())
-    stamp = target.stat()
-    return _load_cached(str(target), stamp.st_mtime_ns, stamp.st_size)
+    """Default queries include core and addendum masters; explicit paths remain single-table."""
+    targets = (Path(path),) if path is not None else default_table_paths()
+    if not targets:
+        raise FileNotFoundError(default_table_path())
+    rows = []
+    for target in targets:
+        stamp = target.stat()
+        rows.extend(_load_cached(str(target), stamp.st_mtime_ns, stamp.st_size))
+    return tuple(rows)
 
 
 def lookup(crop: str, field_prefix: str, *, path: str | Path | None = None, include_generic: bool = True) -> list[ParamRow]:

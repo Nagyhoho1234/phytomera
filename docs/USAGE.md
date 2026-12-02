@@ -77,6 +77,10 @@ Coordinates are core right-handed Z-up metres. The Unity view converts to Y-up a
 
 The descriptor tool accepts CSV, ASCII PLY, LAS and LAZ. Soil exclusion requires CropSim labels and removes organ_id zero. Reported slopes and lacunarity are finite-sample descriptors with an explicit grid/scale convention, not a proof of fractality or an inferred botanical species.
 
+## Literature evidence lookup
+
+`python -m cropsim_tools.paramtable stats` reports the core and addendum master tables used by default. `lookup` and `evidence` query both; an explicit `--table <csv>` selects a single corpus file. Updated aggregate files invalidate the loader cache. Core/addendum aliases preserve their source ids; calibration should group identical DOI/hash records as a single underlying study.
+
 ## Ensembles and recording
 
 ```powershell

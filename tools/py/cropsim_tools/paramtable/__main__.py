@@ -7,7 +7,7 @@ import json
 import sys
 
 from ..common import ensure_utf8_stdio
-from .table import default_table_path, evidence_rows, load, load_template, lookup, write_evidence
+from .table import default_table_paths, evidence_rows, load, load_template, lookup, write_evidence
 
 
 def _evidence(a: argparse.Namespace) -> int:
@@ -32,14 +32,15 @@ def _stats(a: argparse.Namespace) -> int:
     by: dict[str, int] = {}
     for r in rows:
         by[r.crop] = by.get(r.crop, 0) + 1
-    print(json.dumps({"rows": len(rows), "by_crop": by, "table": str(a.table or default_table_path())}, indent=2))
+    paths = [str(a.table)] if a.table else [str(path) for path in default_table_paths()]
+    print(json.dumps({"rows": len(rows), "by_crop": by, "tables": paths}, indent=2))
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     ensure_utf8_stdio()
     ap = argparse.ArgumentParser(prog="python -m cropsim_tools.paramtable")
-    ap.add_argument("--table", help="PARAMETER_TABLE.csv (default: ../literature/PARAMETER_TABLE.csv)")
+    ap.add_argument("--table", help="Single parameter table (default: combine core and addendum masters)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("evidence", help="evidence candidates for every record of a template")
     e.add_argument("--crop", required=True)

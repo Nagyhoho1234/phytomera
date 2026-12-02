@@ -1,4 +1,4 @@
-"""Loader and evidence lookup for ``literature/PARAMETER_TABLE.csv`` (design section 8, ``paramtable``)."""
+"""Combined core/addendum parameter evidence lookup (design section 8, ``paramtable``)."""
 
 from .table import ParamRow, evidence_rows, load, lookup, write_evidence
 
