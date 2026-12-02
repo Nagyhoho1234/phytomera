@@ -237,6 +237,36 @@ phenology:
       rows:
       - maize-092:p7
   simulation:
+    initial_propagule_reserve_dm_g:
+      v: 0.25
+      unit: g
+      conf: E
+      note: Mobilizable propagule reserve drymass proxy for S carbon accounting; not measured cultivar seed/tuber mass.
+    leaf_mass_per_area_dm_g_m2:
+      v: 60
+      unit: g_per_m2
+      conf: E
+      note: Leaf drymass per expandedleaf area reference prior; not a calibrated cultivar value.
+    leaf_dry_matter_fraction:
+      v: 0.1
+      unit: g_per_g
+      conf: E
+      note: Explicit dry/fresh mass conversion prior for reduced source-sink accounting; not a calibrated cultivar value.
+    stem_dry_matter_fraction:
+      v: 0.15
+      unit: g_per_g
+      conf: E
+      note: Explicit dry/fresh mass conversion prior for reduced source-sink accounting; not a calibrated cultivar value.
+    root_dry_matter_fraction:
+      v: 0.1
+      unit: g_per_g
+      conf: E
+      note: Explicit dry/fresh mass conversion prior for reduced source-sink accounting; not a calibrated cultivar value.
+    fruit_dry_matter_fraction:
+      v: 0.85
+      unit: g_per_g
+      conf: E
+      note: Explicit dry/fresh mass conversion prior for reduced source-sink accounting; not a calibrated cultivar value.
     kernel_count:
       v: 400
       min: 400

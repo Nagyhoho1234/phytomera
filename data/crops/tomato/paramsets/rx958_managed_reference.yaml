@@ -119,8 +119,8 @@ overrides:
     conf: D
     note: Implement the observed ten-truss management cap.
   phenology.simulation.max_leaf_count:
-    v: 41
-    conf: E
-    note: 'Visual cap: nine pre-truss leaves plus ten units of three leaves plus two above final truss; not measured RX958
-      leaf count.'
+    v: 38
     unit: count
+    conf: E
+    note: 'Visual reference cap: firsttruss atnode9 plus9further3-leaf units plus2retained leaves; not measured RX958 leaf
+      count.'

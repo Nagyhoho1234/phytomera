@@ -142,3 +142,9 @@ def test_scenario_overrides_get_semantic_validation(crops_dir, registry):
     tps["overrides"]["phenology.lifecycle.safety_max_days"]["v"] = 100
     result = check_data(tpl, registry=registry)
     assert any(d.code == "LIFECYCLE_SAFETY" and d.path.startswith("/scenario_options/") for d in result.errors)
+
+
+@pytest.mark.parametrize("value", [0, -0.1, 1.01, math.inf, True])
+def test_dry_matter_mass_basis_is_a_physical_fraction(maize, value):
+    maize["phenology"]["simulation"]["fruit_dry_matter_fraction"]["v"] = value
+    assert "SIMULATION_DRY_FRACTION" in reports(maize)

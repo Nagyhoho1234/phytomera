@@ -88,3 +88,15 @@ overrides:
     unit: d
     conf: '?'
     note: No TPS-specific observation; Bintje seed-tuber canopy date does not apply.
+  phenology.simulation.tuber_initiation_day:
+    v: 45
+    unit: d
+    conf: E
+    min: 30
+    max: 65
+    note: Independent TPS tuber-initiation visual prior; not derived from seed-tuber emergence or flowering.
+  phenology.simulation.initial_propagule_reserve_dm_g:
+    v: 0.0007
+    unit: g
+    conf: E
+    note: TPS mobilizable seed drymass prior; not inherited10g mother-tuber reserve.

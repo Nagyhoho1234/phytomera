@@ -544,6 +544,13 @@ def check_lifecycle(data: dict[str, Any], report: FileReport) -> None:
 def check_simulation_clock(data: dict[str, Any], report: FileReport) -> None:
     """Prevent thermal coefficient/base mismatches in active compact model configurations."""
     sim = data.get("phenology", {}).get("simulation", {})
+    for key, record in sim.items():
+        if key.endswith("_dry_matter_fraction"):
+            value = _val(record)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 < value <= 1:
+                report.error("SIMULATION_DRY_FRACTION", pointer("phenology", "simulation", key), "dry/fresh mass fraction must be finite and in (0,1]")
+            if not isinstance(record, dict) or record.get("unit") != "g_per_g":
+                report.error("SIMULATION_DRY_UNIT", pointer("phenology", "simulation", key), "dry/fresh mass conversion requires unit g_per_g")
     clock = _val(sim.get("leaf_clock"))
     expected = {"thermal_time_base4": 4, "potato_linear_base0": 0}
     if clock in expected and _val(sim.get("leaf_base_temp")) != expected[clock]:

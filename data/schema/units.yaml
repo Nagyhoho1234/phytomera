@@ -27,8 +27,10 @@ dimensions:
   area_per_mass:      {si_unit: m2 kg-1,  canonical: cm2_per_g}
   mass_fraction:      {si_unit: "1",      canonical: g_per_g}
   mass_per_energy:    {si_unit: kg/J,     canonical: g_per_MJ_PAR}
+  mass_per_area:      {si_unit: kg/m2,    canonical: g_per_m2}
 units:
   g_per_MJ_PAR: {dimension: mass_per_energy, si_unit: kg/J, factor: 1.0e-9, offset: 0}
+  g_per_m2: {dimension: mass_per_area, si_unit: kg/m2, factor: 0.001, offset: 0}
   # length
   mm:   {dimension: length, si_unit: m, factor: 0.001, offset: 0}
   cm:   {dimension: length, si_unit: m, factor: 0.01, offset: 0}

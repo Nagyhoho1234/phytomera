@@ -236,6 +236,57 @@ phenology:
       rows:
       - tomato-052:p2
   simulation:
+    initial_propagule_reserve_dm_g:
+      v: 0.003
+      unit: g
+      conf: E
+      note: Mobilizable propagule reserve drymass proxy for S carbon accounting; not measured cultivar seed/tuber mass.
+    leaf_mass_per_area_dm_g_m2:
+      v: 40
+      unit: g_per_m2
+      conf: E
+      note: 40gDM/m2 proxy within seasonalSLA122-383cm2/g inverse26-82gDM/m2; not RX958 leaf measurement.
+      src:
+      - tomato-056
+      rows:
+      - tomato-056:p189
+      min: 26
+      max: 82
+    leaf_dry_matter_fraction:
+      v: 0.1
+      unit: g_per_g
+      conf: E
+      note: Explicit dry/fresh mass conversion prior for reduced source-sink accounting; not a calibrated cultivar value.
+    stem_dry_matter_fraction:
+      v: 0.15
+      unit: g_per_g
+      conf: E
+      note: Explicit dry/fresh mass conversion prior for reduced source-sink accounting; not a calibrated cultivar value.
+    root_dry_matter_fraction:
+      v: 0.1
+      unit: g_per_g
+      conf: E
+      note: Explicit dry/fresh mass conversion prior for reduced source-sink accounting; not a calibrated cultivar value.
+    fruit_dry_matter_fraction:
+      v: 0.056
+      unit: g_per_g
+      conf: E
+      note: Reference proxy within mapped4.7-6.5% fruit drymatter range; not a measured RX958 value.
+      src:
+      - tomato-056
+      rows:
+      - tomato-056:p82-88
+      min: 0.047
+      max: 0.065
+    leaves_above_final_truss:
+      v: 2
+      unit: count
+      conf: M
+      src:
+      - tomato-052
+      rows:
+      - tomato-052:p2
+      note: RX958 ten-truss topping treatment retained two leaves above final truss; applies only when source management selected.
     internode_length_m:
       v: 0.06
       conf: E
