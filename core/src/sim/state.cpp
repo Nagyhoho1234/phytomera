@@ -10,6 +10,12 @@ namespace {
 Json vec(Vec v) {
   return Json::array({v.x, v.y, v.z});
 }
+
+uint64_t committed_day_bytes(const Day& day) {
+  // The initialized day has always been outside the live run's store budget.
+  if (day.day == 0) return 0;
+  return sizeof(Day) + day.organs.size() * sizeof(Organ) + day.events.dump().size();
+}
 } // namespace
 
 uint32_t detail::append_organ(Day& day, std::string type, uint32_t parent, Vec start, Vec end, double radius,
@@ -34,9 +40,8 @@ const Day& Simulation::at(int d) const {
 }
 
 void Simulation::commit_day(StepDraft&& draft) {
-  const auto& d = draft.day;
-  const uint64_t bytes = sizeof(Day) + d.organs.capacity() * sizeof(Organ) + d.events.dump().size();
-  if (bytes > memory_budget_ || state_bytes_ > memory_budget_ - bytes)
+  const auto bytes = committed_day_bytes(draft.day);
+  if (bytes > memory_budget_ - state_bytes_)
     throw foundation::ErrorException(
         {foundation::ErrorCode::out_of_memory,
          "immutable day-store memory budget exceeded; retained days remain available",
@@ -235,11 +240,12 @@ Simulation Simulation::from_bundle(const Json& bundle) {
       o.reproductive_started = j.at("reproductive_started");
       d.organs.push_back(o);
     }
-    s.state_bytes_ += sizeof(Day) + d.organs.capacity() * sizeof(Organ) + d.events.dump().size();
-    if (s.state_bytes_ > s.memory_budget_)
+    const auto bytes = committed_day_bytes(d);
+    if (bytes > s.memory_budget_ - s.state_bytes_)
       throw foundation::ErrorException(
           {foundation::ErrorCode::out_of_memory, "bundle exceeds day-store memory budget", {}});
     s.days_.push_back(std::move(d));
+    s.state_bytes_ += bytes;
   }
   if (s.days_.empty() || s.current_day() != bundle.at("last_day").get<int>())
     invalid("bundle last_day mismatch");
