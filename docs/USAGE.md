@@ -35,6 +35,8 @@ Save it as `out/spec.json`, then:
 
 An omitted day limit runs to the scenario's management or safety endpoint. A shorter explicit `--days` request is a partial run. Neither means biological death. For indeterminate tomato, maturity belongs to fruit cohorts; management terminates the represented season. For maize and potato, the model also records physiological maturity separately from the scheduled management end. Exact inputs, estimates and model limitations remain in the output manifest.
 
+A run may explicitly select `phenology.lifecycle.endpoint_kind` as `physiological_maturity`. It then ends at the actually reached temperature-dependent maturity event, without asserting organism death. An earlier management or safety limit still ends the run with its own reason. Indeterminate tomato rejects a whole-plant maturity endpoint when no such event is defined. Run-spec overrides use JSON Pointer paths, for example `"overrides":{"/phenology/lifecycle/endpoint_kind":{"v":"physiological_maturity","conf":"D"}}`; parameter-set YAML uses its documented dotted/id-selector paths. A maturity endpoint has no fixed predicted terminal calendar day. Reports distinguish the configured earliest harvest from the first harvest actually reached.
+
 Parameter sets accept a registered name or explicit YAML file path. Relative input-template paths resolve beside the run specification. Actual accented and Chinese input/export path names are covered by subprocess tests. Unknown options, unresolved evidence or invalid dimensions return nonzero status and diagnostics.
 
 For measured daily weather, add this block to the run specification:

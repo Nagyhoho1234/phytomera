@@ -119,6 +119,32 @@ TEST_CASE("Run safety limit is reported independently from biology", "[lifecycle
   REQUIRE(s.snapshot(30)["lifecycle"]["stop_reason"] == "safety_limit");
   REQUIRE(s.snapshot(30)["lifecycle"]["physiological_maturity_day"].is_null());
 }
+TEST_CASE("Selected physiological maturity endpoint follows actual temperature-sensitive events", "[lifecycle]") {
+  auto selected = spec("maize");
+  selected["overrides"] = {{"/phenology/lifecycle/endpoint_kind", {{"v", "physiological_maturity"}, {"conf", "D"}}}};
+  Simulation reference(selected);
+  reference.run_to(reference.last_day());
+  REQUIRE(reference.current_day() == 120);
+  auto snapshot = reference.snapshot(reference.current_day());
+  REQUIRE(snapshot["lifecycle"]["stop_reason"] == "physiological_maturity");
+  REQUIRE(snapshot["lifecycle"]["last_day"] == 120);
+  REQUIRE(snapshot["lifecycle"]["planned_terminal_day"].is_null());
+  REQUIRE(snapshot["lifecycle"]["physiological_maturity_day"] == 120);
+  REQUIRE(reference.at(120).events.back()["plant_terminated"] == false);
+  selected["environment"] = {{"temperature", 25}};
+  Simulation warm(selected);
+  warm.run_to(warm.last_day());
+  REQUIRE(warm.current_day() < reference.current_day());
+  selected["environment"] = {{"temperature", 12}};
+  Simulation cold(selected);
+  cold.run_to(cold.last_day());
+  REQUIRE(cold.current_day() == 150);
+  REQUIRE(cold.snapshot(150)["lifecycle"]["physiological_maturity_day"].is_null());
+  REQUIRE(cold.snapshot(150)["lifecycle"]["stop_reason"] == "management_termination");
+  auto tomato = spec("tomato");
+  tomato["overrides"] = selected["overrides"];
+  REQUIRE_THROWS(Simulation(tomato));
+}
 TEST_CASE("Botanical yield anchors hold for all crops", "[architecture]") {
   for (const auto* crop : {"tomato", "maize", "potato"}) {
     Simulation s(spec(crop));

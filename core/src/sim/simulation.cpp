@@ -203,6 +203,12 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   safety_ = static_cast<int>(number(life, "safety_max_days", 0));
   management_ = static_cast<int>(number(life, "management_termination_day", 0));
   maturity_ = static_cast<int>(number(life, "physiological_maturity_day", 0));
+  const auto endpoint = text(life, "endpoint_kind", "");
+  if (endpoint != "management" && endpoint != "physiological_maturity")
+    invalid("lifecycle endpoint_kind must be management or physiological_maturity");
+  maturity_endpoint_ = endpoint == "physiological_maturity";
+  if (maturity_endpoint_ && maturity_ <= 0)
+    invalid("physiological maturity endpoint requires a crop-specific maturity reference");
   first_harvest_ = static_cast<int>(number(life, "first_harvest_day", 0));
   harvest_interval_ = static_cast<int>(number(life, "harvest_interval_day", 0));
   if (spec_.contains("max_days")) safety_ = spec_["max_days"].get<int>();
@@ -716,7 +722,10 @@ void Simulation::step() {
             : d.harvest_g > 0      ? "harvest"
             : d.maturity_day > 0   ? "physiological_maturity"
                                    : "flowering_and_filling";
-  if (management_ > 0 && d.day >= management_) {
+  if (maturity_endpoint_ && d.maturity_day > 0) {
+    d.terminal = true;
+    d.stop_reason = "physiological_maturity";
+  } else if (management_ > 0 && d.day >= management_) {
     d.terminal = true;
     d.stop_reason = "management_termination";
   } else if (d.day >= safety_) {
@@ -724,7 +733,12 @@ void Simulation::step() {
     d.stop_reason = "safety_limit";
   }
 
-  if (d.terminal) d.events.push_back({{"kind", d.stop_reason}, {"day", d.day}});
+  if (d.terminal) {
+    if (d.stop_reason == "physiological_maturity")
+      d.events.push_back({{"kind", "simulation_end"}, {"reason", d.stop_reason}, {"day", d.day}, {"plant_terminated", false}});
+    else
+      d.events.push_back({{"kind", d.stop_reason}, {"day", d.day}});
+  }
   const uint64_t bytes = sizeof(Day) + d.organs.capacity() * sizeof(Organ) + d.events.dump().size();
   if (bytes > memory_budget_ || state_bytes_ > memory_budget_ - bytes) {
     leaf_progress_ = old_leaf;
@@ -784,8 +798,8 @@ Json Simulation::snapshot(int day) const {
           {"stage", d.stage},
           {"lifecycle",
            {{"terminal", d.terminal},
-            {"last_day", management_ > 0 ? std::min(safety_, management_) : safety_},
-            {"planned_terminal_day", management_ > 0 ? std::min(safety_, management_) : safety_},
+            {"last_day", d.terminal ? d.day : (management_ > 0 ? std::min(safety_, management_) : safety_)},
+            {"planned_terminal_day", maturity_endpoint_ ? Json(nullptr) : Json(management_ > 0 ? std::min(safety_, management_) : safety_)},
             {"safety_max_days", safety_},
             {"physiological_maturity_day", d.maturity_day > 0 ? Json(d.maturity_day) : Json(nullptr)},
             {"reference_physiological_maturity_day", maturity_ > 0 ? Json(maturity_) : Json(nullptr)},

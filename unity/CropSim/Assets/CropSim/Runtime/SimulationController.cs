@@ -239,7 +239,8 @@ namespace CropSim.Runtime
                 Report.Days.Add(summary); _final = snapshot;
                 if (day % 30 == 0) { _status.text = "Reading day " + day + " / " + finalDay; yield return null; }
             }
-            Report.Lifecycle = (_final["lifecycle"]?["stop_reason"]?.ToString() ?? "configured endpoint") + "; last day " + finalDay + "; first harvest " + (_final["lifecycle"]?["first_harvest_day"]?.ToString() ?? "not specified") + ". Maturity, harvest and management termination are separate events.";
+            var firstHarvest = Report.Days.FirstOrDefault(day => day.Get("harvest_g") > 0);
+            Report.Lifecycle = (_final["lifecycle"]?["stop_reason"]?.ToString() ?? "configured endpoint") + "; last day " + finalDay + "; configured earliest harvest " + (_final["lifecycle"]?["first_harvest_day"]?.ToString() ?? "not specified") + "; actual first harvest " + (firstHarvest == null ? "not reached" : firstHarvest.Day.ToString(CultureInfo.InvariantCulture)) + ". Maturity, harvest and management termination are separate events.";
             Timeline.Load(Report.Days); _slider.highValue = Math.Max(0, Timeline.Days.Count - 1); _chart.Days = Timeline.Days;
             _busy = false; _run.SetEnabled(true); ShowIndex(Timeline.Days.Count - 1); FitCamera();
             _status.text = "Completed: " + Report.Crop + ", " + Report.Lifecycle;
