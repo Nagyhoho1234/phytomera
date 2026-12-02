@@ -32,4 +32,34 @@ The native library was probed through `cropsim_tools.native_abi` and the existin
 | Override `/phenology/simulation/fruit_radius_m` with `{"v":-1,"unit":"m","conf":"D"}` and run the same fixture through day 34. Call `cs_sim_run_to` twice for day 35 on the same handle. | The first attempt returned validation code 3. The second returned success and committed day 35 without the tuber-initiation event. | `wave0-late-validation-probe.log` |
 | Capture the tomato fixture to day 48, then run `cropsim scan` for day 42 with positions `[1.8,0,1.3]` and `[0,-1.8,1.3]`, target `[0,0,0.4]`, 60° FOV and 3° angular steps. | The CLI LOD2 scan produced 20 plant-labelled returns. The new native test uses the same scanner on an interpolated LOD1 mesh and independently asserts plant returns and unchanged history. | `wave0-scan-fixture-probe.log` |
 
-The two strict Wave 0 defect probes for stale embedded weather and exact-budget v2 reload are still marked as expected failures. The genuine saved legacy weather artifact still tests successful offline resume. After the native correction is available, verify the new C++ tests, activate both legacy defect probes as ordinary assertions, and rerun them and the frozen baseline against the corrected binary. [Wave 0 defect reproductions](W0_BASELINE.md)
+The two Wave 0 probes for stale embedded weather and exact-budget v2 reload were strict expected failures at the pre-fix checkpoint. The genuine saved legacy weather artifact remained the reference for successful offline resume. [Wave 0 defect reproductions](W0_BASELINE.md)
+
+## Independent combined verification
+
+The coordinator combined native state tip `725c8f6f102d072dbae515681e3fdf7c5877547b` with independent probe commit `f1a5762c80b3b1de7056a69a386230cb5d0ed118` at `25777ffdf501c2ba5ce0254967ff1a3d5ed4d602`. All combined verification ran in `E:/cropsim_wt/sp-w1-verification` on branch `sp/w1-verification`. The additional fallback and archived-budget regressions are in test-only commit `b3916380b485c9dcfab81e0dfcf1b9522d7e83fa`. Both were run against the older `d2a8c24e03aa` CLI before building the corrected runtime. The resumed maize lateral root differed from the uninterrupted day-14 root, and the original day-10 legacy checkpoint failed to reopen at its advertised 5,520-byte budget. Both probes passed against the corrected runtime. The version and outcomes are recorded in `differential-wave0-version.json`, `differential-wave0.log`, and `differential-wave1.log` under `E:/cropsim/out/logs/sp-w1-verification`.
+
+The MSVC compiler reported 19.51.36263.0. The CLI reports a clean Release runtime at `b3916380b485`, whose native source is identical to the combined `25777ff`. CMake used the installed dependency prefix in read-only mode. The configure warning that `VCPKG_MANIFEST_FEATURES` was unused is expected with manifest installation disabled. The isolated native build and all 101 CTest cases passed, including all four independent C++ tests. Logs `built-source.txt`, `verified-runtime.json`, `msvc-configure.log`, `msvc-build.log`, `msvc-ctest.log`, and `msvc-ctest.xml`.
+
+```powershell
+Set-Location E:/cropsim_wt/sp-w1-verification
+. E:/cropsim/scripts/devshell.ps1
+$worktreeRoot = 'E:/cropsim_wt/sp-w1-verification'
+$logDir = 'E:/cropsim/out/logs/sp-w1-verification'
+$env:CROPSIM_ROOT = $worktreeRoot
+$env:CROPSIM_LITERATURE = Join-Path $script:ProjectRoot 'literature'
+$buildDir = "$worktreeRoot/out/build/msvc"
+cmake --preset msvc -S $worktreeRoot -B $buildDir '-DVCPKG_MANIFEST_INSTALL=OFF' '-DVCPKG_INSTALLED_DIR=E:/cropsim/out/vcpkg_installed'
+cmake --build $buildDir --config Release --parallel 8
+ctest --test-dir $buildDir -C Release --parallel 8 --output-on-failure --no-tests=error --output-junit (Join-Path $logDir 'msvc-ctest.xml')
+$env:CROPSIM_NATIVE_EXE = "$buildDir/bin/Release/cropsim.exe"
+& $env:CROPSIM_NATIVE_EXE version --json
+& $script:PythonExe -I -X utf8 -c "import sys, pytest; sys.path.insert(0, 'E:/cropsim_wt/sp-w1-verification/tools/py'); import cropsim_tools, pathlib; assert pathlib.Path(cropsim_tools.__file__).is_relative_to('E:/cropsim_wt/sp-w1-verification/tools/py'); raise SystemExit(pytest.main(['tools/py/tests/test_single_plant_baseline.py', '-q', '--runxfail', '-k', 'v2_detects_weather or v2_reopens_checkpoint']))"
+```
+
+Both legacy defect probes passed with `--runxfail` before removing their markers. Test-only commit `bdc8b5fa0be7672ababc95b3cfe1cf19694e441a` removed the two markers and their exception helper. The C++ tests and native binaries were unchanged by that cleanup. Log `legacy-probes-runxfail.log`.
+
+```powershell
+& $script:PythonExe -I -X utf8 -c "import sys, pytest; sys.path.insert(0, 'E:/cropsim_wt/sp-w1-verification/tools/py'); import cropsim_tools, pathlib; assert pathlib.Path(cropsim_tools.__file__).is_relative_to('E:/cropsim_wt/sp-w1-verification/tools/py'); raise SystemExit(pytest.main(['tools/py/tests/test_single_plant_state.py', 'tools/py/tests/test_single_plant_baseline.py', '-q', '-rxXs']))"
+```
+
+At Python source commit `bdc8b5f`, both modules passed all 45 tests with no skips or expected failures in 57.21 seconds. The run covered the genuine legacy archive's offline continuation and exact-budget reopen, stale-weather rejection, newly written exact-budget reopen, the maize fallback-cache replay, all 27 retained named crop/variant cases, and all 1,572 frozen full-snapshot hashes. Logs `python-source.txt` and `python-state-baseline-final.log`.
