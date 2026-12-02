@@ -501,3 +501,31 @@ TEST_CASE("Invalid physical dimensions fail explicitly and centimetres convert t
   REQUIRE(converted.snapshot(30)["metrics"]["leaf_area_m2"] ==
           Catch::Approx(reference.snapshot(30)["metrics"]["leaf_area_m2"].get<double>()).margin(1e-12));
 }
+TEST_CASE("Weather CSV drives daily temperature radiation stress and survives bundle relocation",
+          "[weather]") {
+  auto path = root() / "out/test-weather.csv";
+  {
+    std::ofstream f(path);
+    f << "day,temperature_degC,radiation_mj_m2_day,water_stress,nitrogen_stress\n";
+    for (int d = 1; d <= 40; ++d) f << d << "," << (d < 20 ? 15 : 25) << ",12,0.5,0.8\n";
+  }
+  auto utf8 = path.u8string();
+  auto p = spec("tomato", "S");
+  p["environment"] = {{"mode", "weather_file"}, {"weather_file", std::string(utf8.begin(), utf8.end())}};
+  Simulation s(p);
+  s.run_to(30);
+  REQUIRE(s.at(10).temperature == 15);
+  REQUIRE(s.at(30).temperature == 25);
+  auto j = s.bundle();
+  j["run_spec"]["environment"]["weather_file"] = "Z:/missing.csv";
+  auto loaded = Simulation::from_bundle(j);
+  loaded.run_to(40);
+  s.run_to(40);
+  REQUIRE(loaded.snapshot(40) == s.snapshot(40));
+  REQUIRE_THROWS(s.run_to(41));
+  {
+    std::ofstream f(path);
+    f << "day,temperature_degC\n2,20\n";
+  }
+  REQUIRE_THROWS(read_weather_csv(std::string(utf8.begin(), utf8.end())));
+}

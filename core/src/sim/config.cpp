@@ -77,6 +77,81 @@ Json read_document(const std::string& input) {
   s << f.rdbuf();
   return yaml_json(YAML::Load(s.str()));
 }
+Json read_weather_csv(const std::string& path) {
+  std::ifstream input(std::filesystem::path(std::u8string(path.begin(), path.end())));
+  if (!input)
+    throw foundation::ErrorException({foundation::ErrorCode::io, "cannot read weather CSV: " + path, {}});
+  auto fields = [](const std::string& line) {
+    std::vector<std::string> values;
+    std::string value;
+    bool quote = false;
+    for (size_t i = 0; i < line.size(); ++i) {
+      char c = line[i];
+      if (c == '"') {
+        if (quote && i + 1 < line.size() && line[i + 1] == '"') {
+          value += '"';
+          ++i;
+        } else
+          quote = !quote;
+      } else if (c == ',' && !quote) {
+        values.push_back(value);
+        value.clear();
+      } else if (c != '\r')
+        value += c;
+    }
+    if (quote) throw std::invalid_argument("unterminated weather CSV quote");
+    values.push_back(value);
+    return values;
+  };
+  std::string line;
+  if (!std::getline(input, line)) error("weather CSV is empty");
+  if (line.size() >= 3 && static_cast<unsigned char>(line[0]) == 0xef) line.erase(0, 3);
+  auto names = fields(line);
+  std::set<std::string> unique;
+  bool temperature = false, day = false;
+  for (auto& name : names) {
+    if (name == "temperature_degC") name = "temperature";
+    if (!std::set<std::string>{"day", "date", "temperature", "radiation_mj_m2_day", "par_mj_m2_day",
+                               "water_stress", "nitrogen_stress"}
+             .contains(name) ||
+        !unique.insert(name).second)
+      error("unknown or duplicate weather CSV column: " + name);
+    temperature |= name == "temperature";
+    day |= name == "day";
+  }
+  if (!temperature || !day) error("weather CSV requires day and temperature_degC columns");
+  Json rows = Json::array();
+  while (std::getline(input, line)) {
+    if (line.empty() || line == "\r") continue;
+    auto values = fields(line);
+    if (values.size() != names.size()) error("weather CSV column count mismatch");
+    Json row = Json::object();
+    for (size_t k = 0; k < names.size(); ++k) {
+      if (names[k] == "date") {
+        row[names[k]] = values[k];
+        continue;
+      }
+      char* end = nullptr;
+      double value = std::strtod(values[k].c_str(), &end);
+      if (values[k].empty() || end != values[k].c_str() + values[k].size() || !std::isfinite(value))
+        error("weather CSV invalid number in " + names[k]);
+      row[names[k]] = value;
+    }
+    if (row["day"].get<double>() != static_cast<double>(rows.size() + 1))
+      error("weather CSV day must be consecutive integers starting at1");
+    if (row["temperature"].get<double>() < -30 || row["temperature"].get<double>() > 60)
+      error("weather temperature outside-30..60C");
+    for (const char* key : {"water_stress", "nitrogen_stress"})
+      if (row.contains(key) && (row[key].get<double>() < 0 || row[key].get<double>() > 1))
+        error("weather stress index must be0..1");
+    for (const char* key : {"radiation_mj_m2_day", "par_mj_m2_day"})
+      if (row.contains(key) && row[key].get<double>() < 0) error("weather radiation must be nonnegative");
+    rows.push_back(row);
+    if (rows.size() > 5000) error("weather CSV exceeds5000day safety guard");
+  }
+  if (rows.empty()) error("weather CSV has no data rows");
+  return rows;
+}
 Json validate_template(const Json& j) {
   auto errors = Json::array();
   try {

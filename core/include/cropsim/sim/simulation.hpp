@@ -11,6 +11,7 @@
 namespace cropsim::sim {
 using Json = nlohmann::json;
 Json read_document(const std::string& path_or_json);
+Json read_weather_csv(const std::string& path);
 Json validate_template(const Json& value);
 Json options(const Json& value);
 void apply_override(Json& root, const std::string& path, const Json& value);

@@ -217,8 +217,9 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   auto env = spec_.value("environment", Json::object());
   if (env.is_string()) env = read_document(env.get<std::string>());
   if (!env.is_object()) invalid("environment must be an object or path");
-  if (env.contains("mode") && !std::set<std::string>{"constant", "chamber", "synthetic_season"}.contains(
-                                  env["mode"].get<std::string>()))
+  if (env.contains("mode") &&
+      !std::set<std::string>{"constant", "chamber", "synthetic_season", "weather_file"}.contains(
+          env["mode"].get<std::string>()))
     invalid("unsupported environment mode; use chamber, synthetic_season or explicit daily_temperature");
   for (const auto* key : {"temperature", "water_stress", "nitrogen_stress", "radiation_mj_m2_day",
                           "par_mj_m2_day", "ground_area_m2", "amplitude", "peak_day"})
@@ -237,6 +238,12 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
     for (const auto& t : env["daily_temperature"])
       if (!t.is_number() || !std::isfinite(t.get<double>()) || t.get<double>() < -30 || t.get<double>() > 60)
         invalid("daily temperature outside-30..60C");
+  }
+  if (env.value("mode", std::string{}) == "weather_file" && !env.contains("daily_weather")) {
+    std::string weather = env.value("weather_file", env.value("path", std::string{}));
+    if (weather.empty()) invalid("weather_file environment requires a weather_file UTF8 path");
+    env["daily_weather"] = read_weather_csv(weather);
+    env["weather_hash"] = hash128(env["daily_weather"].dump());
   }
   spec_["environment"] = env;
   double temp = number(env, "temperature", 20);
@@ -277,12 +284,22 @@ void Simulation::step() {
   d.day++;
   d.events = Json::array();
   auto env = spec_["environment"];
+  if (env.contains("daily_weather")) {
+    const auto& days = env["daily_weather"];
+    if (!days.is_array() || static_cast<size_t>(d.day) > days.size())
+      invalid("weather data exhausted before requested simulation day");
+    const auto& values = days.at(static_cast<size_t>(d.day - 1));
+    for (auto it = values.begin(); it != values.end(); ++it)
+      if (it.key() != "day" && it.key() != "date") env[it.key()] = it.value();
+  }
   double t = number(env, "temperature", 20);
   if (env.value("mode", std::string{}) == "synthetic_season")
     t += number(env, "amplitude", 8) * std::sin(2 * pi * (d.day - number(env, "peak_day", 90)) / 365.);
   if (env.contains("daily_temperature")) {
     auto a = env["daily_temperature"];
     if (!a.is_array() || a.empty()) invalid("daily_temperature must be a nonempty array");
+    if (static_cast<size_t>(d.day) > a.size() && !env.value("repeat_daily_temperature", false))
+      invalid("daily_temperature data exhausted; set repeat_daily_temperature explicitly to cycle");
     t = a[static_cast<size_t>(d.day - 1) % a.size()].get<double>();
   }
   d.temperature = t;
