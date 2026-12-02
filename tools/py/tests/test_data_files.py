@@ -78,10 +78,12 @@ def test_registry_entries_match_source_schema(registry):
             assert entry.get("map"), key
 
 
-def test_registry_covers_all_used_sources(crop_files, registry):
+def test_registry_covers_all_used_sources(crop_files, paramset_files, registry):
     used: set[str] = set()
     for p in crop_files:
         used |= set(check_file(p, registry=registry).stats["sources_used"])
+    for p in paramset_files:
+        used |= set(check_file(p, paramset=True, registry=registry).stats["sources_used"])
     assert used <= set(registry)
     assert set(registry) <= used | {"potato-004", "potato-005"}, "registry has unused keys"
 
