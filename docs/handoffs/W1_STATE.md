@@ -51,3 +51,41 @@ The same installed executable passed 13 selected baseline cases, including all n
 The test-runner environment check parsed `scripts/test.ps1` and executed its exact capture and restore assignments around a real DevShell setup. The selected custom Unicode addendum path stopped resolving at DevShell import, then resolved after restoring the captured value. With the variable unset, the assignments selected the project literature directory. See `test-runner-path.log`.
 
 Independent W1 regression tests and their removal of Wave 0 expected-failure markers live on the separate testing branch. Coordinator-created integration verification combines the two branches. C# and broader compiler, sanitizer, and Unity matrices are outside these isolated owner checks.
+
+## Integrated compiler and sanitizer run
+
+The native state and independent tests were merged on clean main at `966b96bfcb1dc626b7bd386089eb9988399b8973`. All three installed binaries identified this exact clean revision and ABI 0.1. The checks used PowerShell with profiles disabled and process-scoped crash dialog suppression. The editor released its read-only MSVC DLL dependency before that DLL was rebuilt.
+
+```powershell
+Set-Location E:/cropsim
+. ./scripts/env.ps1
+powershell -NoProfile -File ./scripts/build.ps1 -Preset clang -Config Release
+powershell -NoProfile -File ./scripts/test.ps1 -Preset clang -Config Release -Jobs 8
+powershell -NoProfile -File ./scripts/build.ps1 -Preset msvc-asan -Config Debug
+powershell -NoProfile -File ./scripts/test.ps1 -Preset msvc-asan -Config Debug -Jobs 8
+powershell -NoProfile -File ./scripts/build.ps1 -Preset msvc -Config Release
+powershell -NoProfile -File ./scripts/test.ps1 -Preset msvc -Config Release -Jobs 8 -Python
+```
+
+| Configuration | Result at `966b96b` |
+|---|---|
+| clang-cl 23.1.7 Release | 101/101 CTest passed. The installed CLI separately matched all 1,572 daily hashes across nine F/B/S trajectories. |
+| MSVC 19.51.36263.0 AddressSanitizer Debug | 98/99 CTest passed. The historical-budget test failed at its artificially imposed Release charge. The failure was a normal budget exception. |
+| MSVC 19.51.36263.0 Release | 100/101 CTest passed. The scanner read after successful job wait returned `CS_E_BUSY`. All 265 Python checks passed with no skips or expected failures. |
+
+The genuine pre-contract weather checkpoint at its configured budget reopened under both Release and Debug with identical frames and continuation. Its recorded historical live charge is 5,520 bytes. The current charge is 5,344 bytes on Release and 5,712 bytes on ASan Debug. An isolated layout probe reported Release `sizeof(Day)=248`, `sizeof(Organ)=176` and Debug 272 and 184. The test only correction `f2fe3428e7928a331882601c87b6937e603fa68a` asserts the charge from the fixture's ten charged days, sixteen organ records, and 48 encoded event bytes. It checks the original bundle, the current exact budget, one byte below the current budget, and the historical recorded charge under the active layout.
+
+The scanner worker originally published terminal status while holding its scanner lock. The simulation worker had the same ordering for its own lock. The writers also notified the condition variable without using the mutex that guards waiter setup. In `ca027df92daecaac7846e2b32a6ddb39d86b711c`, both workers compute the result under the target lock and release that lock before publishing final progress, error, and status under the job mutex. The regression checks immediate observation after both wait and terminal-status polling for scanner and simulation jobs. The original MSVC CTest captured the race. A focused Python probe against the same installed binary ran 2,048 scanner and 2,048 simulation reads without a standalone recurrence.
+
+Original matrix logs live under `E:\cropsim\out\logs\sp-w1-integrated\`. Each toolchain has build, installed version, CTest transcript, and CTest XML logs, with separate Python XML for MSVC. `clang-release-frozen.log` records the nine exact cases. `asan-exact-budget-diagnosis.log` and `state-layout-probe.log` give the measured layout and replay results. `msvc-release-async-race-before.log` records the focused pre-fix probe.
+
+Both corrections were built and installed in `sp/w1-state`. The two isolated CLIs reported clean `ca027df92dae`. Seven focused tests passed on MSVC Release and seven on MSVC ASan Debug. These covered the historical checkpoint budget, immediate wait and status reads, scanner leases, asynchronous simulation, cancellation during context destruction, propagated job errors, and v1 ABI preflight. The Release immediate-read regression also passed 20 consecutive executions, each with 64 scanner jobs and 64 simulation jobs. Logs are under `E:\cropsim_wt\sp-w1-state\out\logs\sp-w1-state\matrix-fix\`.
+
+The isolated builds used the prior explicit CMake source and vcpkg arguments with local build and install directories. The Debug build set `-DCROPSIM_ASAN=ON`. The targeted commands used the two installed configurations and the following filter.
+
+```powershell
+$filter = 'SP02 historical v2 checkpoint|Terminal asynchronous jobs release|Scanner ABI returns|Asynchronous simulation finishes|Context destruction cancels|Async job errors|V1 ABI validates'
+ctest --test-dir ./out/build/msvc -C Release --parallel 4 --output-on-failure --no-tests=error -R $filter
+ctest --test-dir ./out/build/msvc-asan -C Debug --parallel 4 --output-on-failure --no-tests=error -R $filter
+ctest --test-dir ./out/build/msvc -C Release --output-on-failure --no-tests=error -R 'Terminal asynchronous jobs release their target before readers' --repeat until-fail:20
+```
