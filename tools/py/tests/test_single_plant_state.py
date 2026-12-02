@@ -206,15 +206,53 @@ def test_genuine_legacy_checkpoint_reopens_at_its_original_advertised_budget(nat
     archived = FIXTURES.parent / "baseline" / "weather-checkpoint-v2.json"
     original = json.loads(archived.read_text(encoding="utf-8"))
     assert "run_spec_version" not in original["run_spec"]
-    budget = original["manifest"]["state_bytes"]
-    assert 1024 <= budget < original["manifest"]["memory_budget_bytes"]
-    original["run_spec"]["memory_budget_bytes"] = budget
-    original["manifest"]["memory_budget_bytes"] = budget
-    bounded_path = tmp_path / "legacy-exact-budget.json"
-    bounded_path.write_text(json.dumps(original), encoding="utf-8")
+    historical_budget = original["manifest"]["state_bytes"]
+    assert 1024 <= historical_budget < original["manifest"]["memory_budget_bytes"]
+    day = original["last_day"]
 
-    reopened = native_cli(bounded_path, tmp_path / "reopened.json", original["last_day"])
-    assert reopened["manifest"]["memory_budget_bytes"] == budget
-    assert reopened["manifest"]["state_bytes"] <= budget
-    for key in ("last_day", "frames", "daily_hashes", "continuation"):
-        assert reopened[key] == original[key], key
+    def assert_same_history(reopened):
+        for key in ("last_day", "frames", "daily_hashes", "continuation"):
+            assert reopened[key] == original[key], key
+
+    untouched = native_cli(archived, tmp_path / "untouched.json", day)
+    assert_same_history(untouched)
+
+    # Measure the active build's charge from a fresh run of the same inputs.
+    template = ROOT / "data" / "crops" / "tomato" / "tomato.yaml"
+    source = original["run_spec"] | {
+        "template_path": str(template),
+        "paramset": "rx958_managed_reference",
+        "environment": {"mode": "weather_file", "path": str(archived.with_name("weather.csv"))},
+    }
+    fresh_path = tmp_path / "fresh-spec.json"
+    fresh_path.write_text(json.dumps(source), encoding="utf-8")
+    live = native_cli(fresh_path, tmp_path / "live.json", day)
+    assert_same_history(live)
+    live_charge = live["manifest"]["state_bytes"]
+    assert live_charge > 1024
+    assert untouched["manifest"]["state_bytes"] == live_charge
+
+    for label, budget in (("exact", live_charge), ("one-byte-short", live_charge - 1),
+                          ("historical", historical_budget)):
+        bounded = original | {
+            "run_spec": original["run_spec"] | {"memory_budget_bytes": budget},
+            "manifest": original["manifest"] | {"memory_budget_bytes": budget},
+        }
+        bounded_path = tmp_path / f"{label}.json"
+        bounded_path.write_text(json.dumps(bounded), encoding="utf-8")
+        output = tmp_path / f"{label}-reopened.json"
+        if budget >= live_charge:
+            reopened = native_cli(bounded_path, output, day)
+            assert reopened["manifest"]["memory_budget_bytes"] == budget
+            assert reopened["manifest"]["state_bytes"] == live_charge
+            assert_same_history(reopened)
+        else:
+            executable = Path(os.environ["CROPSIM_NATIVE_EXE"]).resolve()
+            result = subprocess.run(
+                [str(executable), "run", str(bounded_path), "--days", str(day), "--out", str(output)],
+                cwd=tmp_path, capture_output=True, encoding="utf-8", timeout=120,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            assert result.returncode == 4, (label, result.returncode, result.stderr)
+            assert "bundle exceeds day-store memory budget" in result.stderr, result.stderr
+            assert not output.exists()
