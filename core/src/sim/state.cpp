@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cmath>
 
 #include "simulation_detail.hpp"
 
@@ -256,7 +257,33 @@ Simulation Simulation::from_bundle(const Json& bundle) {
   s.continuation_.development_days = c.at("development_days");
   s.continuation_.germination_progress = c.at("germination_progress");
   s.continuation_.tubers_initiated = c.at("tubers_initiated");
-  s.parameters_.records = bundle.at("manifest").at("used_parameters");
+  s.restore_parameters(bundle.at("manifest").at("used_parameters"));
   return s;
+}
+
+void Simulation::restore_parameters(const Json& records) {
+  const auto& block = parameter_block();
+  if (records.is_object()) {
+    for (auto it = records.begin(); it != records.end(); ++it) {
+      const auto cached = it.value().find("used_si_value");
+      if (cached == it.value().end()) continue;
+      const auto path =
+          (Json::json_pointer("/manifest/used_parameters") / it.key() / "used_si_value").to_string();
+      if (!cached->is_number() || !std::isfinite(cached->get<double>()))
+        invalid("bundle " + path + ": expected a finite number");
+      const double value = cached->get<double>();
+      const auto configured = block.find(it.key());
+      if (configured != block.end() && configured->contains("v") && !configured->at("v").is_null()) {
+        if (resolve_parameter(it.key(), value, parameters_) != value)
+          invalid("bundle " + path + ": conflicts with the resolved crop template");
+      } else {
+        // A missing value may use different defaults at different call sites.
+        // Retain the value first resolved before the checkpoint.
+        validate_parameter_value(it.key(), value);
+        parameters_.values.insert_or_assign(it.key(), value);
+      }
+    }
+  }
+  parameters_.records = records;
 }
 } // namespace cropsim::sim

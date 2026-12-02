@@ -1,4 +1,5 @@
 #include <filesystem>
+#include <limits>
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
@@ -56,4 +57,54 @@ TEST_CASE("SP02 historical v2 checkpoint reopens at its original live budget", "
   CHECK(restored.state_bytes() <= original_budget);
   CHECK(restored.bundle().at("frames") == checkpoint.at("frames"));
   CHECK(restored.bundle().at("continuation") == checkpoint.at("continuation"));
+}
+
+TEST_CASE("SP02 maize resume retains the first resolution of an unknown root depth", "[state-store]") {
+  auto input = spec("maize");
+  input["overrides"] = {
+      {"/phenology/simulation/root_depth_m", {{"v", nullptr}, {"conf", "?"}, {"unit", "m"}}}};
+  Simulation continuous(input);
+  for (int day = 1; day <= 30 && continuous.at(continuous.current_day()).emergence_day == 0; ++day)
+    continuous.run_to(day);
+  const auto emergence = continuous.at(continuous.current_day()).emergence_day;
+  REQUIRE(emergence > 0);
+  const auto first_lateral_day = emergence + 7;
+  continuous.run_to(first_lateral_day - 1);
+  auto checkpoint = continuous.bundle();
+  auto& used = checkpoint["manifest"]["used_parameters"]["root_depth_m"];
+  REQUIRE(used.at("used_si_value") == 1.5);
+
+  SECTION("Resume crosses the first weekly lateral birth with the original depth") {
+    auto resumed = Simulation::from_bundle(checkpoint);
+    continuous.run_to(first_lateral_day);
+    resumed.run_to(first_lateral_day);
+    CHECK(resumed.snapshot(first_lateral_day) == continuous.snapshot(first_lateral_day));
+    CHECK(resumed.bundle() == continuous.bundle());
+  }
+  SECTION("Malformed effective values report the offending field") {
+    const auto path = "/manifest/used_parameters/root_depth_m/used_si_value";
+    used["used_si_value"] = "1.5";
+    CHECK_THROWS_WITH(Simulation::from_bundle(checkpoint), ContainsSubstring(path));
+    used["used_si_value"] = std::numeric_limits<double>::infinity();
+    CHECK_THROWS_WITH(Simulation::from_bundle(checkpoint), ContainsSubstring(path));
+  }
+  SECTION("Old provenance records without effective values can still be read") {
+    used.erase("used_si_value");
+    const auto resumed = Simulation::from_bundle(checkpoint);
+    CHECK(resumed.snapshot(resumed.current_day()) == continuous.snapshot(continuous.current_day()));
+  }
+}
+
+TEST_CASE("SP02 resumed cache cannot replace explicit crop-template values", "[state-store]") {
+  auto input = spec("maize");
+  input["overrides"] = {{"/phenology/simulation/root_depth_m", {{"v", 150}, {"conf", "D"}, {"unit", "cm"}}}};
+  Simulation source(input);
+  source.run_to(30);
+  auto checkpoint = source.bundle();
+  auto& cached = checkpoint["manifest"]["used_parameters"]["root_depth_m"]["used_si_value"];
+  REQUIRE(cached == 1.5);
+  CHECK_NOTHROW(Simulation::from_bundle(checkpoint));
+  cached = 0.8;
+  CHECK_THROWS_WITH(Simulation::from_bundle(checkpoint),
+                    ContainsSubstring("conflicts with the resolved crop template"));
 }

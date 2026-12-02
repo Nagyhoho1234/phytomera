@@ -122,7 +122,10 @@ class Simulation {
   Continuation continuation_;
   ParameterUpdates parameters_;
   std::vector<Day> days_;
+  const Json& parameter_block() const;
+  static void validate_parameter_value(std::string_view key, double value);
   double resolve_parameter(std::string_view key, double fallback, ParameterUpdates& updates);
+  void restore_parameters(const Json& records);
   bool management_enabled(std::string_view id, bool fallback) const;
   Development advance_development(StepDraft& draft, double temperature, double stress);
   double dry_fraction(const Organ& organ, ParameterUpdates& updates);

@@ -12,15 +12,45 @@ using detail::number;
 using detail::pi;
 using detail::text;
 
+const Json& Simulation::parameter_block() const {
+  const auto& phenology = template_.at("phenology");
+  const auto simulation = phenology.find("simulation");
+  static const Json empty;
+  return simulation == phenology.end() ? empty : *simulation;
+}
+
+void Simulation::validate_parameter_value(std::string_view key, double v) {
+  if (!std::isfinite(v)) invalid("simulation parameter must be finite: " + std::string(key));
+  static const std::set<std::string_view> positive{"internode_length_m",
+                                                   "stem_radius_m",
+                                                   "leaf_length_m",
+                                                   "leaf_width_m",
+                                                   "leaf_expansion_days",
+                                                   "leaf_senescence_days",
+                                                   "root_depth_m",
+                                                   "root_spread_m",
+                                                   "root_growth_days",
+                                                   "fruit_growth_days",
+                                                   "fruit_radius_m",
+                                                   "fruit_mass_g",
+                                                   "leaf_phyllochron",
+                                                   "leaf_mass_per_area_dm_g_m2",
+                                                   "structural_fresh_density_g_m3"};
+  if (positive.contains(key) && v <= 0) invalid("simulation parameter must be positive: " + std::string(key));
+  if (key.ends_with("dry_matter_fraction") && (v <= 0 || v > 1))
+    invalid("dry matter fraction must be in(0,1]: " + std::string(key));
+  if ((key == "kernel_count" && (v < 0 || v > 10000)) || (key == "tuber_count" && (v < 0 || v > 1000)) ||
+      (key == "fruit_per_truss" && (v < 1 || v > 1000)) || (key == "max_leaf_count" && (v < 1 || v > 1000)))
+    invalid("organ count outside supported bounds: " + std::string(key));
+  if (key == "lifecycle_base_temp" && v >= 20) invalid("lifecycle thermal base must be below20C");
+}
+
 double Simulation::resolve_parameter(std::string_view key, double fallback, ParameterUpdates& updates) {
   auto cached = parameters_.values.find(key);
   if (cached != parameters_.values.end()) return cached->second;
   const auto pending = updates.values.find(key);
   if (pending != updates.values.end()) return pending->second;
-  const auto& phenology = template_.at("phenology");
-  const auto simulation = phenology.find("simulation");
-  const Json empty;
-  const auto& block = simulation == phenology.end() ? empty : *simulation;
+  const auto& block = parameter_block();
   std::string name(key);
   if (block.contains(name) && block[name].contains("v") && !block[name]["v"].is_number() &&
       !block[name]["v"].is_null())
@@ -29,28 +59,7 @@ double Simulation::resolve_parameter(std::string_view key, double fallback, Para
   if (!std::isfinite(v)) invalid("simulation parameter must be finite: " + name);
   if (key.ends_with("_m") && block.contains(name) && block[name].contains("unit"))
     v *= unit_scale(block[name]["unit"].get<std::string>());
-  const std::set<std::string_view> positive{"internode_length_m",
-                                            "stem_radius_m",
-                                            "leaf_length_m",
-                                            "leaf_width_m",
-                                            "leaf_expansion_days",
-                                            "leaf_senescence_days",
-                                            "root_depth_m",
-                                            "root_spread_m",
-                                            "root_growth_days",
-                                            "fruit_growth_days",
-                                            "fruit_radius_m",
-                                            "fruit_mass_g",
-                                            "leaf_phyllochron",
-                                            "leaf_mass_per_area_dm_g_m2",
-                                            "structural_fresh_density_g_m3"};
-  if (positive.contains(key) && v <= 0) invalid("simulation parameter must be positive: " + name);
-  if (key.ends_with("dry_matter_fraction") && (v <= 0 || v > 1))
-    invalid("dry matter fraction must be in(0,1]: " + name);
-  if ((key == "kernel_count" && (v < 0 || v > 10000)) || (key == "tuber_count" && (v < 0 || v > 1000)) ||
-      (key == "fruit_per_truss" && (v < 1 || v > 1000)) || (key == "max_leaf_count" && (v < 1 || v > 1000)))
-    invalid("organ count outside supported bounds: " + name);
-  if (key == "lifecycle_base_temp" && v >= 20) invalid("lifecycle thermal base must be below20C");
+  validate_parameter_value(key, v);
   updates.records[name] =
       block.contains(name)
           ? block[name]
