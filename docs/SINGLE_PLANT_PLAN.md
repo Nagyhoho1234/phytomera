@@ -1,6 +1,6 @@
 # Single-plant model structure and follow-up work
 
-Version 1.0, 2 December 2026. Proposed implementation plan [D], grounded in the working `34d0314` documentation / `99b1233` runtime checkpoint. This is planning, not a new implementation or test result.
+Version 1.1, 2 December 2026. Proposed implementation plan [D], grounded in the working `34d0314` documentation / `99b1233` runtime checkpoint. This is planning, not a new implementation or test result. Version 1.1 adds explicit parallel ownership and model/reasoning assignments.
 
 ## 1. Deliverable and completion boundary
 
@@ -143,3 +143,51 @@ Project 1 baseline is complete when these workflow gates pass for the supported 
 Retain all original research plans, commercial/software comparisons, scenario combinations, maps, archives and handoff files. Project 2 later decides its environmental state, spatial scale, calibration data and coupling frequency before selecting integration contracts. The plant's explicit inputs, state/flux units, event history and versioned exports provide continuity without building unused interfaces now.
 
 The immediate next implementation task is **SP-01: scenario/model-profile contracts and baseline fixtures**. It produces reviewable contracts and tests before changes to the biological algorithm.
+
+## 9. Parallel development and model assignments
+
+The following assignments and reasoning levels are project engineering choices [D], not measured guarantees of model performance. Use **GPT-6.2 Sol high for most implementation**, **GPT-6.2 Astra high for coordination and cross-module review**, and **Astra xhigh for the hardest scientific/coupling decisions**. OpenAI's [current model guide](https://developers.openai.com/api/docs/guides/latest-model) positions Astra for the most demanding work and Sol for complex work at lower cost; the package-specific levels below are our workload assessment. The available agent tool exposes both named models and these reasoning levels. Recheck availability when execution starts; do not silently substitute models or claim an assignment was applied to an already-running session.
+
+Use at most **four concurrent agents total: one coordinator plus three workers**, matching this session's available capacity. Workers are reassigned between waves, not permanently added for every package. The coordinator is the sole merge/integration owner. A dedicated reviewer takes a worker slot when needed; do not hide a fifth agent behind a review task. This schedule plans later delegation and starts no agents now.
+
+### Assignments by work package
+
+| Work | Implementer / reasoning | Independent review / reasoning | Reason for the allocation |
+|---|---|---|---|
+| Coordinator, contracts and merge decisions | Astra **high** preferred | Worker reviews targeted changes before integration | Cross-layer compatibility, lifecycle semantics and sequencing. Escalate a bounded ambiguous decision to xhigh, not every routine integration step. |
+| SP-01 scenario/profile contracts and baseline fixtures | Sol **high** | Astra **high** | Nontrivial schema, provenance and compatibility work, with explicit frozen examples. |
+| SP-02 behavior-preserving state/process extraction | Sol **high** | Astra **high**; **xhigh** only for unresolved rollback/serialization design | Requires careful equivalence and ownership, not new biological equations. |
+| SP-03 forcing and management execution | Sol **high** | Astra **high** | Event ordering, resource export, atomic stepping and resume correctness cross several contracts. |
+| SP-04 scenario UI and engine-free editor state | Sol **high** | Astra **high** at native/UI boundary | Bounded implementation once the contract is frozen; focus on round-trip input fidelity and interaction behavior. |
+| SP-05 organ geometry and inspector | Sol **high** | Astra **high** for allometry/state consistency | Geometry and stable organ identity need substantive reasoning. Scientific derivations move to the SP-07 lane. |
+| SP-06 comparison, reports and paired manifests | Sol **high** | Astra **high** | Multiple run lifecycles, alignment, memory ownership and provenance. |
+| SP-07 equation/units audit and coupling design | Astra **xhigh** | Separate Sol **high** reviewer, returning unresolved derivations to Astra | Most demanding reasoning: inconsistent source equations, conversions, clocks, carbon ownership and transfer limits. More reasoning cannot replace missing supplements. |
+| SP-07 implementation after its mechanism contract passes | Sol **high**; Astra **xhigh** for a bounded unresolved numerical algorithm | Astra **high**, or **xhigh** for conservation/stability disputes | Separate source interpretation from coding. Begin with a small independently reproduced mechanism. |
+| SP-08 independent acceptance fixtures and failure cases | Sol **high** | Astra **high** final integration review | Tests derive from contracts and independently calculated outcomes rather than copying implementation. |
+| Routine deterministic commands, inventories and documentation synchronization | Sol **medium**, or the existing owner without a new agent | Coordinator checks logs/diffs | Lower ambiguity; executing a build does not itself need an expensive reasoning session. Investigating failures returns to high. |
+
+Do not routinely use low, max or ultra: medium suffices for mechanical work, high is the implementation default, and xhigh is reserved for explicit difficult questions. If high cannot resolve a reproducible issue after two substantially different approaches, save a compact reproduction and assign a bounded Astra xhigh investigation. A missing input/source is an evidence hold, not a reason to spend indefinitely at higher effort. A worker changing models is a new, explicit handoff with saved findings and commit references.
+
+### Four-slot wave schedule
+
+In every wave the coordinator reviews interfaces, integrates completed commits and maintains the task ledger. Entries below describe the **three worker slots**; a dash means leave capacity idle or use it for targeted review rather than inventing work.
+
+| Wave | Worker A | Worker B | Worker C | Gate to proceed |
+|---|---|---|---|---|
+| 0: establish contracts | Sol high: SP-01 scenario/profile schema and fixtures | Sol high: independent legacy/bundle and baseline characterization tests | Astra xhigh: SP-07 source audit and bounded mechanism proposals, read-only production access | Coordinator freezes v1 contract; reviewer checks backward compatibility. No biological algorithm changes. |
+| 1: split state and build editor | Sol high: SP-02 native extraction | Sol high: SP-04 editor models/UI shell against frozen fixtures | Sol high: independent graph, rollback and resume tests in owned new test files | Native extraction preserves baseline hashes; editor serialization matches contract. Complete tests can land after the native commit. |
+| 2: complete scenario execution | Sol high: SP-03 event/forcing implementation | Sol high: SP-04 integration, preset and event controls | Sol high: SP-05 native geometry work, consuming frozen graph contracts | Contract/ABI changes go through coordinator; events pass mass/resume checks. Coordinate native build-file edits centrally. |
+| 3: comparison and fidelity | Sol high: SP-06 comparison/report implementation | Sol high: SP-05 Unity presentation in separate files | Sol high: SP-08 scenario/observation acceptance fixtures, or targeted Astra high review | No concurrent editing of shared UI/controller files; current scenario runtime is stable. |
+| 4: optional bounded biology | Sol high: one SP-07 mechanism implementation after its audit passes | Sol high: independent source reproduction and demand/source experiments | Astra high: mechanism review; xhigh only for unresolved numerical/coupling questions | Each new profile passes isolated reference, closure and compatibility checks. A held optional model stays held without delaying baseline release. |
+| 5: release integration | Sol high: run targeted/full integrated verification and diagnose failures | Sol high: guide, reports and reproducible scenario pack | Astra high: independent release review | Coordinator verifies merged commit, evidence and known limitations; all accepted fixes receive relevant reruns. |
+
+Wave 4 is optional before the first baseline release; it can follow Wave 5 if its evidence gates are not ready. An idle slot may review a finished package, but cannot begin a dependency-bound change against an unfrozen interface. Only the coordinator runs the final integrated build/player matrix, or delegates that ownership explicitly; workers avoid competing Unity, GPU or output-directory jobs.
+
+### Ownership, handoff and merge protocol
+
+- Start from a recorded clean commit and give each worker a separate Git worktree/branch. A task brief names exact owned files, read-only dependencies, frozen contract version, model/effort, acceptance checks and excluded scope. Preserve all earlier worktrees and research files.
+- Native worker A owns `simulation.cpp`, `simulation.hpp`, state serialization and the daily coordinator during SP-02/03. Geometry worker C owns `geometry.cpp` and separate geometry tests; it requests header/state changes from A. The coordinator owns shared CMake registration, public ABI changes and generated binding regeneration unless explicitly delegated.
+- Split Unity work into separate scenario, comparison and organ-view files. One named owner edits `SimulationController.cs`, `RunData.cs` and each shared report/native bridge file in a wave. Other agents submit a requested interface change rather than editing those files. Independent test writers own new fixture/test files, not production implementation.
+- Each handoff contains commit hashes, changed files, resolved/remaining issues, source pages, assumptions, actual test commands/results and reproduction inputs. Store findings before stopping or replacing an agent. Never accept "tests passed" without the tested commit and logs.
+- Review and merge small behavior-preserving changes before new physiology. Rebase dependent work onto the merged contract; the coordinator resolves conflicts and reruns the affected checks. Maintain a ledger of planned/running/review/merged/held tasks, ownership and current commits.
+- For future model-specific delegation, pass the explicit `gpt-6.2-sol` or `gpt-6.2-astra` model and reasoning level in the agent launch. In this environment an override requires a fresh agent with `fork_turns="none"`; include the task brief and file references rather than relying on inherited chat. Do not revive the stopped addendum-2 agent automatically.
