@@ -12,8 +12,8 @@ Json vec(Vec v) {
 }
 
 uint64_t committed_day_bytes(const Day& day) {
-  // The initialized day has always been outside the live run's store budget.
-  if (day.day == 0) return 0;
+  // The live initializer has no graph or events and is outside the store budget.
+  if (day.day == 0 && day.organs.empty() && day.events.is_array() && day.events.empty()) return 0;
   return sizeof(Day) + day.organs.size() * sizeof(Organ) + day.events.dump().size();
 }
 } // namespace
