@@ -21,6 +21,7 @@ namespace CropSim.Editor
         public static void BuildWindowsPlayer()
         {
             int code = 1;
+            var previousBackend = PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone);
             try
             {
                 string backend = Arg("-backend", "Mono");
@@ -52,6 +53,7 @@ namespace CropSim.Editor
                 }
             }
             catch (Exception e) { Debug.LogError("[Build] exception: " + e); }
+            finally { PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, previousBackend); AssetDatabase.SaveAssets(); }
             EditorApplication.Exit(code);
         }
 

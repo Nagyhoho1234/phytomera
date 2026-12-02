@@ -2,6 +2,7 @@
 #include <filesystem>
 #include <fstream>
 #include <set>
+#include <sstream>
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -11,6 +12,11 @@ using namespace cropsim::sim;
 namespace {
 std::filesystem::path root() {
   return std::filesystem::path(__FILE__).parent_path().parent_path().parent_path().parent_path();
+}
+std::filesystem::path output() {
+  auto path = std::filesystem::current_path() / "native-test-output";
+  std::filesystem::create_directories(path);
+  return path;
 }
 Json spec(const std::string& crop, const std::string& variant = "B") {
   return {{"template", (root() / "data" / "crops" / crop / (crop + ".yaml")).string()},
@@ -238,7 +244,7 @@ TEST_CASE("TLS returns geometry hits and reproducible seeded noise", "[lidar]") 
   REQUIRE_THROWS(scan(m, scanner, 5, 42));
 }
 TEST_CASE("Mesh and point export produce independently readable records", "[export]") {
-  auto dir = root() / "out" / "test-export";
+  auto dir = output() / "test-export";
   std::filesystem::create_directories(dir);
   Simulation s(spec("potato"));
   s.run_to(80);
@@ -260,6 +266,26 @@ TEST_CASE("Mesh and point export produce independently readable records", "[expo
   REQUIRE(line == "x,y,z,intensity,organ_id,organ_class,day");
   std::getline(p, line);
   REQUIRE(line == "1,2,3,0.5,7,2,80");
+  export_points({{1.23456789012345, 2, 3, .5, 70001, 2, 80}}, dir / "points.ply", "ply");
+  std::ifstream cloud(dir / "points.ply");
+  std::vector<std::string> properties;
+  while (std::getline(cloud, line) && line != "end_header") {
+    std::istringstream declaration(line);
+    std::string kind, type, name;
+    if (declaration >> kind >> type >> name && kind == "property") properties.push_back(name);
+  }
+  const std::vector<std::string> expected_properties{"x", "y", "z", "intensity", "organ_id", "organ_class", "day"};
+  REQUIRE(properties == expected_properties);
+  REQUIRE(std::getline(cloud, line));
+  std::istringstream values(line);
+  std::vector<double> record;
+  double value;
+  while (values >> value) record.push_back(value);
+  REQUIRE(record.size() == properties.size());
+  REQUIRE(record[0] == 1.23456789012345);
+  REQUIRE(record[4] == 70001);
+  REQUIRE(record[5] == 2);
+  REQUIRE(record[6] == 80);
   export_mesh(m, dir / "plant.gltf", "gltf");
   auto gltf = read_document((dir / "plant.gltf").string());
   REQUIRE(gltf["asset"]["version"] == "2.0");
@@ -409,7 +435,7 @@ TEST_CASE("Per-organ variants compose geometry and whole-plant carbon without sh
   REQUIRE_THROWS(Simulation(p));
 }
 TEST_CASE("UTF8 template paths and named parameter sets load without locale conversion", "[unicode]") {
-  auto dir = root() / "out" / std::filesystem::path(u8"native_árvíztűrő_测试");
+  auto dir = output() / std::filesystem::path(u8"native_árvíztűrő_测试");
   std::filesystem::create_directories(dir);
   std::filesystem::copy(root() / "data/crops/tomato", dir / "tomato",
                         std::filesystem::copy_options::recursive |
@@ -438,7 +464,7 @@ TEST_CASE("Reference BVH agrees with independent brute triangle traversal", "[li
 }
 #ifdef CROPSIM_LASZIP_ENABLED
 TEST_CASE("LAS14 point format6 and compressed LAZ retain labelled records", "[export][las]") {
-  auto dir = root() / "out/test-export";
+  auto dir = output() / "test-export";
   std::filesystem::create_directories(dir);
   std::vector<Point> points{{1.25, 2.5, -.125, .5, 123456, 3, 140}, {1.5, 2.75, .25, .25, 42, 2, 141}};
   export_points(points, dir / "points.las", "las");
@@ -503,7 +529,7 @@ TEST_CASE("Invalid physical dimensions fail explicitly and centimetres convert t
 }
 TEST_CASE("Weather CSV drives daily temperature radiation stress and survives bundle relocation",
           "[weather]") {
-  auto path = root() / "out/test-weather.csv";
+  auto path = output() / "test-weather.csv";
   {
     std::ofstream f(path);
     f << "day,temperature_degC,radiation_mj_m2_day,water_stress,nitrogen_stress\n";

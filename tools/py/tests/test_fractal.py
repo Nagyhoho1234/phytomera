@@ -37,3 +37,10 @@ def test_ply_reader_preserves_property_order_and_ignores_faces(tmp_path):
     path = tmp_path / "sample.ply"
     path.write_text("ply\nformat ascii 1.0\nelement vertex 2\nproperty double z\nproperty double x\nproperty double y\nelement face 1\nproperty list uchar uint vertex_indices\nend_header\n3 1 2\n6 4 5\n3 0 1 0\n")
     assert list(read_points(path)) == [(1, 2, 3), (4, 5, 6)]
+
+
+def test_ply_reader_rejects_missing_property_declaration(tmp_path):
+    path = tmp_path / "invalid.ply"
+    path.write_text("ply\nformat ascii 1.0\nelement vertex 1\nproperty double x\nproperty double y\nproperty double z\nend_header\n1 2 3 4\n")
+    with pytest.raises(ValueError, match="field count"):
+        list(read_points(path))

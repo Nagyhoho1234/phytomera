@@ -2,6 +2,7 @@ param(
   [Parameter(Mandatory)][ValidateSet('msvc', 'clang', 'msvc-asan', 'vs2026', 'ci-msvc', 'ci-clang')][string]$Preset,
   [ValidateSet('Debug', 'Release', 'RelWithDebInfo')][string]$Config = 'Release',
   [string]$Label = '',
+  [ValidateRange(1,128)][int]$Jobs = 1,
   [switch]$UpdateGolden,
   [switch]$Python,
   [switch]$DotNet
@@ -14,7 +15,7 @@ $bd = Get-BuildDir $Preset
 $rc = 0
 New-Item -ItemType Directory -Force (Join-Path $script:CropsimRoot 'out\test-results') | Out-Null
 $junit = Join-Path $script:CropsimRoot ('out\test-results\{0}-{1}.xml' -f (Get-PresetDirName $Preset), $Config)
-$ctestArgs = @('--test-dir', $bd, '-C', $Config, '--output-on-failure', '--no-tests=error', '--output-junit', $junit)
+$ctestArgs = @('--test-dir', $bd, '-C', $Config, '--parallel', $Jobs, '--output-on-failure', '--no-tests=error', '--output-junit', $junit)
 if ($Label) { $ctestArgs += @('-L', $Label) }
 & ctest @ctestArgs
 if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }

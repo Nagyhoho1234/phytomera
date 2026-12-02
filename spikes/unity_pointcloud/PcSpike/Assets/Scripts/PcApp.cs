@@ -133,7 +133,7 @@ namespace PcSpike
                 PlaceCamera(_orbit);
                 if (Input.GetKeyDown(KeyCode.Escape)) Application.Quit(0);
             }
-            if (!_rtBench) _pc.Draw(_cam);
+            if (!_rtBench && _offPath == null) _pc.Draw(_cam);
         }
 
         // ---------------------------------------------------------------- off-screen
@@ -155,7 +155,7 @@ namespace PcSpike
                 Application.Quit(2); yield break;
             }
             // _pc.Draw is issued by Update() each frame for _cam; submit the request in the same frame after it.
-            yield return new WaitForEndOfFrame();
+            yield return null;
             _pc.Draw(_cam);
             RenderPipeline.SubmitRenderRequest(_cam, req);
             var rb = AsyncGPUReadback.Request(rt, 0, TextureFormat.RGBA32);
@@ -171,7 +171,8 @@ namespace PcSpike
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(_offPath)));
             File.WriteAllBytes(_offPath, bytes);
 
-            Color32 bg = (Color32)Background;
+            // Read the actual corner pixel so linear/sRGB conversion cannot count the clear colour as points.
+            Color32 bg = data[0];
             long nonBg = 0;
             for (int i = 0; i < data.Length; i++)
             {

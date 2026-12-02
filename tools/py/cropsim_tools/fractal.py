@@ -81,6 +81,8 @@ def read_points(path: Path, exclude_soil=False):
             organ_index = names.index("organ_id") if exclude_soil else None
             for _ in range(count):
                 values = stream.readline().split()
+                if len(values) != len(names):
+                    raise ValueError("PLY vertex field count does not match its property declarations")
                 if organ_index is not None and int(values[organ_index]) == 0:
                     continue
                 yield tuple(float(values[i]) for i in indices)

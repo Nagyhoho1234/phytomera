@@ -1,6 +1,7 @@
 ﻿#include <algorithm>
 #include <cmath>
 #include <fstream>
+#include <iomanip>
 #include <limits>
 
 #include "cropsim/foundation/status.hpp"
@@ -511,6 +512,7 @@ void export_points(const std::vector<Point>& points, const std::filesystem::path
     throw std::invalid_argument("point formats implemented: csv, ply, las, laz");
   std::ofstream f(path, std::ios::binary);
   if (!f) throw foundation::ErrorException({foundation::ErrorCode::io, "cannot write points", {}});
+  f << std::setprecision(std::numeric_limits<double>::max_digits10);
   if (format == "csv")
     f << "x,y,z,intensity,organ_id,organ_class,day\n";
   else
@@ -518,7 +520,7 @@ void export_points(const std::vector<Point>& points, const std::filesystem::path
          "intensity=0.45*cos(incidence)/range^2; Z-up metres\nelement vertex "
       << points.size()
       << "\nproperty double x\nproperty double y\nproperty double z\nproperty float intensity\nproperty uint "
-         "organ_id\nproperty ushort day\nend_header\n";
+         "organ_id\nproperty ushort organ_class\nproperty ushort day\nend_header\n";
   char sep = format == "csv" ? ',' : ' ';
   for (const auto& p : points)
     f << p.x << sep << p.y << sep << p.z << sep << p.intensity << sep << p.organ_id << sep << p.organ_class
