@@ -25,6 +25,7 @@ namespace CropSim.Runtime
         readonly Dictionary<string, bool> _open = new Dictionary<string, bool>();
         readonly string _dataDirectory;
         readonly Button _run;
+        readonly ScenarioEventsPanel _events;
         ScenarioModel _draft;
         Label _forcingSummary, _modelSummary;
         Foldout _evidence;
@@ -35,12 +36,17 @@ namespace CropSim.Runtime
         int? _requestedDay;
         int _presetIndex;
 
-        public ScenarioEditorPanel(string dataDirectory, string outputDirectory, Action<ScenarioRunRequest> run)
+        public ScenarioEditorPanel(string dataDirectory, string outputDirectory, Action<ScenarioRunRequest> run, Func<ScenarioManagementPreview> preview = null)
         {
             _dataDirectory = dataDirectory;
             _filePath = Path.Combine(outputDirectory, "scenario.json");
             _draft = ScenarioModel.Create(Path.Combine(_dataDirectory, "crops", "tomato", "tomato.yaml"));
-            _run = new Button(() => Attempt(() => { CommitSchedule(); run(_draft.PrepareRun(_requestedDay)); }));
+            _events = new ScenarioEventsPanel(() => _draft, () =>
+            {
+                if (_scheduleText != null || _errors.Count != 0) throw new FormatException("Validate the pending draft inputs before using playback targets.");
+                return preview?.Invoke();
+            }, RefreshDetails);
+            _run = new Button(() => Attempt(() => { _events.RequireApplied(); CommitSchedule(); run(_draft.PrepareRun(_requestedDay)); }));
             Add(_editor);
             _editor.Add(_form);
             Add(_run);
@@ -63,6 +69,7 @@ namespace CropSim.Runtime
             if (_draft.Crop == null) cropIds.Add("Custom template");
             _cropField = Choice(_form, Labels.Get("crop", _language), cropIds, _draft.Crop ?? "Custom template", selected =>
             {
+                _events.RequireApplied();
                 _draft.SetCrop(_dataDirectory, selected);
                 Forget("truss");
                 BuildForm();
@@ -96,6 +103,8 @@ namespace CropSim.Runtime
 
             BuildForcing(Section("Prescribed environment"));
             BuildEndpoints(Section("Endpoints and requested day"));
+            _events.Refresh();
+            Section("Scheduled management").Add(_events);
             if (_draft.Crop == "tomato" || _draft.Crop == "potato") BuildCropOptions(Section("Crop options"));
             BuildFiles(Section("Scenario file and evidence"));
             RefreshDetails();
@@ -224,11 +233,13 @@ namespace CropSim.Runtime
                 _errors.Clear();
                 _scheduleText = null;
                 _requestedDay = null;
+                _events.Reset();
                 BuildForm();
                 _message.text = "Scenario loaded into the draft.";
             }, requireValidFields: false)) { text = "Load scenario JSON" });
             parent.Add(new Button(() => Attempt(() =>
             {
+                _events.RequireApplied();
                 CommitSchedule();
                 _draft.SaveFile(RequirePath());
                 _message.text = "Scenario draft saved.";

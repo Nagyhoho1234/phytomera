@@ -11,8 +11,8 @@ namespace CropSim.Core
 {
     public enum ScenarioForcing { Constant, DailyWeather, DailyTemperature, CsvWeather, Seasonal }
 
-    /// <summary>Editable v1 inputs. The original document supplies fields outside the editor's controls.</summary>
-    public sealed class ScenarioModel
+    /// <summary>Editable scenario inputs. The original document supplies fields outside the editor's controls.</summary>
+    public sealed partial class ScenarioModel
     {
         public const int MaximumDay = 5000;
         public const string Par = "par_mj_m2_day", GlobalRadiation = "radiation_mj_m2_day";
@@ -126,6 +126,7 @@ namespace CropSim.Core
         }
 
         public string Template => _spec.Value<string>("template");
+        public int RunSpecVersion => _spec.Value<int>("run_spec_version");
         public string Crop => Crops.FirstOrDefault(crop => string.Equals(crop, Path.GetFileNameWithoutExtension(Template), StringComparison.OrdinalIgnoreCase));
         public string Paramset => _spec.Value<string>("paramset") ?? "";
         public string Profile => _spec["model_profile"]?.Value<string>("id") ?? Profiles[Array.IndexOf(Variants, _spec.Value<string>("variant") ?? "B")];
@@ -179,6 +180,8 @@ namespace CropSim.Core
         {
             if (!Crops.Contains(crop)) throw new ArgumentException("Unknown crop.", nameof(crop));
             if (Crop == crop) return;
+            if (ScheduledEvents.Count != 0)
+                throw new FormatException("Remove the draft's scheduled events before changing crops.");
             if (_spec.ContainsKey("overrides") || _spec.ContainsKey("clock"))
                 throw new FormatException("This scenario has explicit crop overrides or a leaf clock. Remove those inputs in the source JSON before changing crop.");
             Set("template", Path.GetFullPath(Path.Combine(dataDirectory, "crops", crop, crop + ".yaml")));
@@ -204,7 +207,7 @@ namespace CropSim.Core
 
         public void SetIdentity(string id, string label)
         {
-            if (!IdPattern.IsMatch(id))
+            if (!IsValidId(id))
                 throw new FormatException("Scenario ID must start with a letter or digit and use only letters, digits, dot, underscore or hyphen.");
             var info = GetOrCreate("scenario_info");
             info["id"] = id;
@@ -454,10 +457,11 @@ namespace CropSim.Core
         }
 
         static JObject Object(JToken token, string path) => token as JObject ?? throw new FormatException(path + " must be an object.");
+        internal static bool IsValidId(string id) => id != null && IdPattern.IsMatch(id);
         static void Fields(JObject obj, string path, params string[] permitted)
         {
             foreach (var field in obj.Properties())
-                if (!permitted.Contains(field.Name)) throw new FormatException("Unsupported v1 field " + path + "/" + field.Name + ".");
+                if (!permitted.Contains(field.Name)) throw new FormatException("Unsupported scenario field " + path + "/" + field.Name + ".");
         }
 
         static ulong Unsigned(JToken token, string path, ulong minimum)
@@ -474,8 +478,8 @@ namespace CropSim.Core
 
         void Validate()
         {
-            if (_spec["run_spec_version"] == null) throw new FormatException("The editor requires a v1 scenario JSON with run_spec_version set to 1.");
-            Integer(_spec["run_spec_version"], "/run_spec_version", 1, 1);
+            if (_spec["run_spec_version"] == null) throw new FormatException("The editor requires scenario JSON with run_spec_version set to 1 or 2.");
+            Integer(_spec["run_spec_version"], "/run_spec_version", 1, 2);
             foreach (var value in _spec.Descendants().OfType<JValue>())
                 if (value.Type == JTokenType.Undefined || value.Type == JTokenType.Float && value.Value is double number && (double.IsNaN(number) || double.IsInfinity(number)))
                     throw new FormatException("Invalid JSON value at " + value.Path + ".");
@@ -505,13 +509,7 @@ namespace CropSim.Core
                     OneOf(group.Value, "/variants/" + group.Name, Variants);
             }
             if (_spec["max_days"] != null) Integer(_spec["max_days"], "/max_days", 1, MaximumDay);
-            if (_spec["management"] != null)
-                foreach (var field in Object(_spec["management"], "/management").Properties())
-                {
-                    if (field.Name != "termination_day" && field.Name != "first_harvest_day")
-                        throw new FormatException("Unsupported v1 management field /management/" + field.Name + ".");
-                    Integer(field.Value, "/management/" + field.Name, 0, MaximumDay);
-                }
+            if (_spec["management"] != null) ValidateManagement(Object(_spec["management"], "/management"));
             if (_spec["scenario"] != null)
             {
                 var scenario = Object(_spec["scenario"], "/scenario");

@@ -33,6 +33,7 @@ namespace CropSim.Runtime
         MeshRenderer _renderer;
         VisualElement _root;
         Label _status, _day;
+        string _playbackInputJson;
         SliderInt _slider;
         ScenarioEditorPanel _scenarioEditor;
         Toggle _cloudToggle;
@@ -158,7 +159,7 @@ namespace CropSim.Runtime
             side.Add(new Label(Labels.Get("evidence", _language)) { style = { whiteSpace = WhiteSpace.Normal, fontSize = 11 } });
             var language = new DropdownField("Language / Nyelv", new List<string> { "en", "hu" }, _language == "hu" ? 1 : 0); language.RegisterValueChangedCallback(e => { _language = e.newValue; if (Report != null) Report.Language = _language; SetupUi(); }); side.Add(language);
             _scenarioEditor ??= new ScenarioEditorPanel(DataDirectory, OutputDirectory,
-                request => StartCoroutine(Guarded(RunScenario(request.InputJson, requestedDay: request.RequestedDay))));
+                request => StartCoroutine(Guarded(RunScenario(request.InputJson, requestedDay: request.RequestedDay))), ReadManagementPreview);
             _scenarioEditor.SetLanguage(_language);
             _scenarioEditor.SetCanRun(!_busy);
             side.Add(_scenarioEditor);
@@ -226,7 +227,13 @@ namespace CropSim.Runtime
                 for (int day = 0; day <= finalDay; day++)
                 {
                     final = day == 0 ? initial : JObject.Parse(candidate.Snapshot(day));
-                    var summary = new DaySummary { Day = day, Stage = final.Value<string>("stage") ?? "", StateHash = candidate.StateHash(day) };
+                    var summary = new DaySummary
+                    {
+                        Day = day,
+                        Stage = final.Value<string>("stage") ?? "",
+                        StateHash = candidate.StateHash(day),
+                        AppliedManagementEvents = ScenarioManagementPreview.AppliedEvents(final["events"])
+                    };
                     if (final["metrics"] is JObject metrics)
                         foreach (var property in metrics.Properties())
                             if (property.Value.Type == JTokenType.Float || property.Value.Type == JTokenType.Integer) summary.Metrics[property.Name] = property.Value.Value<double>();
@@ -247,6 +254,7 @@ namespace CropSim.Runtime
                 Simulation?.Dispose(); Simulation = candidate; candidate = null;
                 Report = report; _final = final;
                 Timeline.Load(report.Days); _slider.highValue = Math.Max(0, Timeline.Days.Count - 1); _chart.Days = Timeline.Days;
+                _playbackInputJson = bundlePath == null ? json : null;
                 published = true;
                 ShowIndex(Timeline.Days.Count - 1, mesh); FitCamera();
                 _status.text = "Completed: " + report.Crop + ", " + report.Lifecycle;
@@ -263,12 +271,28 @@ namespace CropSim.Runtime
                 _scenarioEditor.SetCanRun(true);
             }
         }
+        ScenarioManagementPreview ReadManagementPreview()
+        {
+            if (_busy || Recording || Simulation == null || Timeline.Current == null || _playbackInputJson == null) return null;
+            var storedInputs = JObject.Parse(Report.Provenance)["resolved_inputs"];
+            if (storedInputs == null) return null;
+            // External template, named-set or weather files can change while their paths stay the same.
+            using (var probe = new SimulationSession(_core, _context, _playbackInputJson))
+            {
+                var currentInputs = JObject.Parse(probe.Diagnostics())["resolved_inputs"];
+                if (!JToken.DeepEquals(storedInputs, currentInputs))
+                    throw new FormatException("Native inputs changed since playback was recorded. Run the draft again before selecting targets.");
+            }
+            return new ScenarioManagementPreview(_playbackInputJson, Simulation.Snapshot(CurrentDay), Timeline.Days.Last().Day);
+        }
+
         public void ShowIndex(int index) => ShowIndex(index, null);
         void ShowIndex(int index, MeshCopy copy)
         {
             if (Simulation == null || Timeline.Days.Count == 0) return;
             var summary = Timeline.SeekIndex(index); _slider.SetValueWithoutNotify(Timeline.Index);
             _day.text = Labels.Get("day", _language) + " " + summary.Day + " · " + summary.Stage + "\nheight " + summary.Get("height_m").ToString("F3", CultureInfo.InvariantCulture) + " m · leaf area " + summary.Get("leaf_area_m2").ToString("F3", CultureInfo.InvariantCulture) + " m²";
+            if (summary.AppliedManagementEvents.Count != 0) _day.text += "\nScheduled management applied\n" + string.Join("\n", summary.AppliedManagementEvents);
             copy ??= Simulation.GetMesh(summary.Day); var positions = new Vector3[copy.Vertices.Length]; var normals = new Vector3[positions.Length]; var colors = new Color32[positions.Length];
             for (int i = 0; i < positions.Length; i++) { var v = copy.Vertices[i]; positions[i] = new Vector3(v.x, v.y, v.z); normals[i] = new Vector3(v.nx, v.ny, v.nz); colors[i] = new Color32((byte)v.rgba, (byte)(v.rgba >> 8), (byte)(v.rgba >> 16), (byte)(v.rgba >> 24)); }
             _mesh.Clear(); _mesh.vertices = positions; _mesh.normals = normals; _mesh.colors32 = colors; _mesh.triangles = copy.Indices; _mesh.RecalculateBounds(); _chart?.MarkDirtyRepaint();
@@ -356,6 +380,7 @@ namespace CropSim.Runtime
                 string summary = label + " · " + resolved["paramset"] + " · " + resolved["model_profile"]?["id"] + " · seed " + resolved["biological_seed"]
                     + "\nDay 0 · " + origin + " · " + propagule
                     + "\n" + forcing?["temperature_source"] + " forcing · " + lifecycle?["endpoint_kind"] + " endpoint · safety day " + lifecycle?["safety_max_days"];
+                if (resolved["management_events"] is JArray scheduled) summary += "\nScenario v2 · " + scheduled.Count + " scheduled management events";
                 _parametersPanel.Add(new Label(summary) { style = { whiteSpace = WhiteSpace.Normal, fontSize = 11, marginBottom = 5 } });
             }
             var parameters = provenance["used_parameters"] as JObject;
