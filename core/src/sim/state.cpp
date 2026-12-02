@@ -5,7 +5,6 @@
 
 namespace cropsim::sim {
 using detail::invalid;
-using detail::text;
 
 namespace {
 Json vec(Vec v) {
@@ -137,9 +136,7 @@ Json Simulation::snapshot(int day) const {
             {"thermal_time_degC_day", d.thermal_time},
             {"lifecycle_thermal_time_degC_day", d.lifecycle_thermal_time},
             {"leaf_thermal_time_degC_day",
-             text(template_["phenology"]["simulation"], "leaf_clock", "") == "tomato_log_rate"
-                 ? Json(nullptr)
-                 : Json(d.leaf_thermal_time)},
+             effective_leaf_clock() == "tomato_log_rate" ? Json(nullptr) : Json(d.leaf_thermal_time)},
             {"temperature_degC", d.temperature}}},
           {"events", d.events},
           {"organs", organs},

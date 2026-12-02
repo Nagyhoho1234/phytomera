@@ -34,10 +34,7 @@ Simulation::Development Simulation::advance_development(StepDraft& draft, double
   d.lifecycle_thermal_time += std::max(0., std::min(t, 35.) - lifecycle_base);
   d.thermal_time = d.lifecycle_thermal_time;
   double rate = param("leaf_appearance_per_day", crop_ == "maize" ? .34 : crop_ == "potato" ? .6 : .42);
-  std::string clock = text(crop_data["phenology"].value("simulation", Json::object()), "leaf_clock",
-                           crop_ == "tomato"  ? "tomato_log_rate"
-                           : crop_ == "maize" ? "maize_apsim_bilinear"
-                                              : "potato_linear_base0");
+  const auto clock = effective_leaf_clock();
   if (clock == "tomato_log_rate") {
     for (const auto& c : crop_data["clocks"])
       if (c.value("id", std::string{}) == "truss_appearance")

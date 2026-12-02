@@ -108,3 +108,26 @@ TEST_CASE("SP02 resumed cache cannot replace explicit crop-template values", "[s
   CHECK_THROWS_WITH(Simulation::from_bundle(checkpoint),
                     ContainsSubstring("conflicts with the resolved crop template"));
 }
+
+TEST_CASE("SP02 snapshots and diagnostics handle an omitted optional leaf-clock record", "[state-store]") {
+  const auto input = spec("tomato");
+  auto crop = read_document(input.at("template").get<std::string>());
+  SECTION("Simulation block is absent") {
+    crop["phenology"].erase("simulation");
+  }
+  SECTION("Simulation block has no leaf clock field") {
+    crop["phenology"]["simulation"].erase("leaf_clock");
+  }
+  Simulation source(input, crop);
+  CHECK(source.snapshot(0).at("metrics").at("leaf_thermal_time_degC_day").is_null());
+  const auto manifest = source.diagnostics();
+  CHECK(manifest.at("clock_metadata").at("leaf_clock").at("v") == "tomato_log_rate");
+  CHECK(manifest.at("clock_metadata").at("leaf_clock").at("conf") == "D");
+  source.run_to(30);
+  CHECK(source.crop_template() == crop);
+  CHECK(source.snapshot(30).at("metrics").at("leaf_thermal_time_degC_day").is_null());
+  auto resumed = Simulation::from_bundle(source.bundle());
+  source.run_to(33);
+  resumed.run_to(33);
+  CHECK(resumed.bundle() == source.bundle());
+}

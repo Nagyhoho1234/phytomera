@@ -123,6 +123,7 @@ class Simulation {
   ParameterUpdates parameters_;
   std::vector<Day> days_;
   const Json& parameter_block() const;
+  std::string effective_leaf_clock() const;
   static void validate_parameter_value(std::string_view key, double value);
   double resolve_parameter(std::string_view key, double fallback, ParameterUpdates& updates);
   void restore_parameters(const Json& records);

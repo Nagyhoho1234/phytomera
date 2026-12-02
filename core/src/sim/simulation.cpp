@@ -19,6 +19,13 @@ const Json& Simulation::parameter_block() const {
   return simulation == phenology.end() ? empty : *simulation;
 }
 
+std::string Simulation::effective_leaf_clock() const {
+  return text(parameter_block(), "leaf_clock",
+              crop_ == "tomato"  ? "tomato_log_rate"
+              : crop_ == "maize" ? "maize_apsim_bilinear"
+                                 : "potato_linear_base0");
+}
+
 void Simulation::validate_parameter_value(std::string_view key, double v) {
   if (!std::isfinite(v)) invalid("simulation parameter must be finite: " + std::string(key));
   static const std::set<std::string_view> positive{"internode_length_m",
@@ -187,12 +194,7 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   crop_ = template_["crop"]["id"].get<std::string>();
   if (crop_ != "tomato" && crop_ != "maize" && crop_ != "potato")
     invalid("unsupported crop architecture: " + crop_);
-  if (versioned)
-    validate_run_clock_v1(
-        crop_, text(template_["phenology"].value("simulation", Json::object()), "leaf_clock",
-                    crop_ == "tomato" ? "tomato_log_rate"
-                    : crop_ == "maize" ? "maize_apsim_bilinear"
-                                       : "potato_linear_base0"));
+  if (versioned) validate_run_clock_v1(crop_, effective_leaf_clock());
   variant_ = spec_.value("variant", std::string("B"));
   if (variant_ != "B" && variant_ != "F" && variant_ != "S") invalid("variant must be F, B or S");
   for (const auto* group : {"shoot", "leaves", "inflorescence", "fruit", "storage", "roots"})
@@ -398,6 +400,12 @@ void Simulation::step() {
 }
 
 Json Simulation::diagnostics() const {
+  const auto& block = parameter_block();
+  const auto leaf_clock = block.contains("leaf_clock")
+                              ? block.at("leaf_clock")
+                              : Json{{"v", effective_leaf_clock()},
+                                     {"conf", "D"},
+                                     {"note", "crop-specific backend clock fallback"}};
   Json result = {
       {"template_hash", hash128(template_.dump())},
       {"software", Json::parse(foundation::build_info_json())},
@@ -405,7 +413,7 @@ Json Simulation::diagnostics() const {
       {"memory_budget_bytes", memory_budget_},
       {"seed", seed_},
       {"clock_metadata",
-       {{"leaf_clock", template_["phenology"]["simulation"]["leaf_clock"]},
+       {{"leaf_clock", leaf_clock},
         {"lifecycle_clock",
          {{"form", "linear base to35C cap normalized at20C"},
           {"conf", "E"},
