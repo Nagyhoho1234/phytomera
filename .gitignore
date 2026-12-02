@@ -1,0 +1,56 @@
+# Build outputs
+out/
+cmake-build-*/
+CMakeUserPresets.json
+
+# Unity (all projects: unity/CropSim and every spikes/unity_* project)
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Mm]emoryCaptures/
+**/[Rr]ecordings/
+unity/**/*.csproj
+unity/**/*.sln
+unity/**/*.suo
+unity/**/*.user
+unity/**/*.pidb.meta
+spikes/**/*.sln
+spikes/unity_*/**/*.csproj
+spikes/**/*.unitypackage
+*.log.meta
+sysinfo.txt
+crashlytics-build.properties
+
+# .NET outputs (tools/dotnet and spikes/dotnet_docx projects stay tracked, outputs do not)
+tools/dotnet/**/bin/
+spikes/dotnet_docx/bin/
+spikes/**/[Bb]in/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.VC.db
+*.VC.opendb
+*.aps
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+
+# Local settings and secrets
+.claude/settings.local.json
+.env
+
+# OS
+Thumbs.db
+desktop.ini

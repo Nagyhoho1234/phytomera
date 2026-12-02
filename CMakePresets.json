@@ -1,0 +1,118 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": { "major": 3, "minor": 29, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static",
+        "VCPKG_HOST_TRIPLET": "x64-windows",
+        "VCPKG_INSTALLED_DIR": "${sourceDir}/out/vcpkg_installed",
+        "VCPKG_MANIFEST_FEATURES": "tests",
+        "CROPSIM_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "ninja-base",
+      "hidden": true,
+      "inherits": "base",
+      "generator": "Ninja Multi-Config",
+      "cacheVariables": {
+        "CMAKE_CONFIGURATION_TYPES": "Debug;Release;RelWithDebInfo"
+      }
+    },
+    {
+      "name": "msvc",
+      "displayName": "MSVC (Ninja Multi-Config)",
+      "inherits": "ninja-base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl"
+      }
+    },
+    {
+      "name": "clang",
+      "displayName": "clang-cl (Ninja Multi-Config)",
+      "inherits": "ninja-base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-cl",
+        "CMAKE_CXX_COMPILER": "clang-cl"
+      }
+    },
+    {
+      "name": "msvc-asan",
+      "displayName": "MSVC with AddressSanitizer",
+      "inherits": "msvc",
+      "cacheVariables": {
+        "CROPSIM_ASAN": "ON"
+      }
+    },
+    {
+      "name": "vs2026",
+      "displayName": "Visual Studio 18 2026",
+      "inherits": "base",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64"
+    },
+    {
+      "name": "ci-msvc",
+      "inherits": "msvc",
+      "cacheVariables": { "CROPSIM_WERROR": "ON" }
+    },
+    {
+      "name": "ci-clang",
+      "inherits": "clang",
+      "cacheVariables": { "CROPSIM_WERROR": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "msvc-debug", "configurePreset": "msvc", "configuration": "Debug" },
+    { "name": "msvc-release", "configurePreset": "msvc", "configuration": "Release" },
+    { "name": "msvc-relwithdebinfo", "configurePreset": "msvc", "configuration": "RelWithDebInfo" },
+    { "name": "clang-debug", "configurePreset": "clang", "configuration": "Debug" },
+    { "name": "clang-release", "configurePreset": "clang", "configuration": "Release" },
+    { "name": "clang-relwithdebinfo", "configurePreset": "clang", "configuration": "RelWithDebInfo" },
+    { "name": "msvc-asan-debug", "configurePreset": "msvc-asan", "configuration": "Debug" },
+    { "name": "msvc-asan-release", "configurePreset": "msvc-asan", "configuration": "Release" },
+    { "name": "msvc-asan-relwithdebinfo", "configurePreset": "msvc-asan", "configuration": "RelWithDebInfo" },
+    { "name": "vs2026-debug", "configurePreset": "vs2026", "configuration": "Debug" },
+    { "name": "vs2026-release", "configurePreset": "vs2026", "configuration": "Release" },
+    { "name": "vs2026-relwithdebinfo", "configurePreset": "vs2026", "configuration": "RelWithDebInfo" },
+    { "name": "ci-msvc-debug", "configurePreset": "ci-msvc", "configuration": "Debug" },
+    { "name": "ci-msvc-release", "configurePreset": "ci-msvc", "configuration": "Release" },
+    { "name": "ci-msvc-relwithdebinfo", "configurePreset": "ci-msvc", "configuration": "RelWithDebInfo" },
+    { "name": "ci-clang-debug", "configurePreset": "ci-clang", "configuration": "Debug" },
+    { "name": "ci-clang-release", "configurePreset": "ci-clang", "configuration": "Release" },
+    { "name": "ci-clang-relwithdebinfo", "configurePreset": "ci-clang", "configuration": "RelWithDebInfo" }
+  ],
+  "testPresets": [
+    {
+      "name": "test-base",
+      "hidden": true,
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error" }
+    },
+    { "name": "msvc-debug", "inherits": "test-base", "configurePreset": "msvc", "configuration": "Debug" },
+    { "name": "msvc-release", "inherits": "test-base", "configurePreset": "msvc", "configuration": "Release" },
+    { "name": "msvc-relwithdebinfo", "inherits": "test-base", "configurePreset": "msvc", "configuration": "RelWithDebInfo" },
+    { "name": "clang-debug", "inherits": "test-base", "configurePreset": "clang", "configuration": "Debug" },
+    { "name": "clang-release", "inherits": "test-base", "configurePreset": "clang", "configuration": "Release" },
+    { "name": "clang-relwithdebinfo", "inherits": "test-base", "configurePreset": "clang", "configuration": "RelWithDebInfo" },
+    { "name": "msvc-asan-debug", "inherits": "test-base", "configurePreset": "msvc-asan", "configuration": "Debug" },
+    { "name": "msvc-asan-release", "inherits": "test-base", "configurePreset": "msvc-asan", "configuration": "Release" },
+    { "name": "msvc-asan-relwithdebinfo", "inherits": "test-base", "configurePreset": "msvc-asan", "configuration": "RelWithDebInfo" },
+    { "name": "vs2026-debug", "inherits": "test-base", "configurePreset": "vs2026", "configuration": "Debug" },
+    { "name": "vs2026-release", "inherits": "test-base", "configurePreset": "vs2026", "configuration": "Release" },
+    { "name": "vs2026-relwithdebinfo", "inherits": "test-base", "configurePreset": "vs2026", "configuration": "RelWithDebInfo" },
+    { "name": "ci-msvc-debug", "inherits": "test-base", "configurePreset": "ci-msvc", "configuration": "Debug" },
+    { "name": "ci-msvc-release", "inherits": "test-base", "configurePreset": "ci-msvc", "configuration": "Release" },
+    { "name": "ci-msvc-relwithdebinfo", "inherits": "test-base", "configurePreset": "ci-msvc", "configuration": "RelWithDebInfo" },
+    { "name": "ci-clang-debug", "inherits": "test-base", "configurePreset": "ci-clang", "configuration": "Debug" },
+    { "name": "ci-clang-release", "inherits": "test-base", "configurePreset": "ci-clang", "configuration": "Release" },
+    { "name": "ci-clang-relwithdebinfo", "inherits": "test-base", "configurePreset": "ci-clang", "configuration": "RelWithDebInfo" }
+  ]
+}

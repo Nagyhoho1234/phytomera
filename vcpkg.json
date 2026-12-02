@@ -1,0 +1,33 @@
+{
+  "name": "cropsim",
+  "version-string": "0.1.0",
+  "description": "Fractal crop growth simulation core",
+  "dependencies": [
+    "yaml-cpp",
+    { "name": "nlohmann-json" },
+    "json-schema-validator",
+    { "name": "spdlog" },
+    "fmt",
+    "cli11",
+    "glm",
+    "xxhash",
+    {
+      "name": "embree",
+      "default-features": false,
+      "features": ["geometry-triangle", "geometry-instance", "filter-function", "ray-mask"]
+    },
+    "laszip",
+    "miniz",
+    "tl-expected"
+  ],
+  "features": {
+    "tests": {
+      "description": "Unit test dependencies",
+      "dependencies": ["catch2"]
+    },
+    "profiling": {
+      "description": "Tracy profiler",
+      "dependencies": ["tracy"]
+    }
+  }
+}

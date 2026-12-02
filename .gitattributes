@@ -1,0 +1,33 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Git LFS (design 11): binary assets under unity/ and tests/data/large/
+unity/**/*.png filter=lfs diff=lfs merge=lfs -text
+unity/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+unity/**/*.exr filter=lfs diff=lfs merge=lfs -text
+unity/**/*.psd filter=lfs diff=lfs merge=lfs -text
+unity/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+unity/**/*.blend filter=lfs diff=lfs merge=lfs -text
+unity/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+unity/**/*.mov filter=lfs diff=lfs merge=lfs -text
+unity/**/*.las filter=lfs diff=lfs merge=lfs -text
+unity/**/*.laz filter=lfs diff=lfs merge=lfs -text
+unity/**/*.ply filter=lfs diff=lfs merge=lfs -text
+unity/**/*.dll filter=lfs diff=lfs merge=lfs -text
+unity/**/*.pdb filter=lfs diff=lfs merge=lfs -text
+tests/data/large/** filter=lfs diff=lfs merge=lfs -text
+
+# Unity YAML merge (one-time setup in README.md)
+*.unity merge=unityyamlmerge eol=lf
+*.prefab merge=unityyamlmerge eol=lf
+*.asset merge=unityyamlmerge eol=lf
+*.mat merge=unityyamlmerge eol=lf
+*.meta merge=unityyamlmerge eol=lf
+
+# Always binary
+*.png binary
+*.jpg binary
+*.docx binary
+*.pdf binary

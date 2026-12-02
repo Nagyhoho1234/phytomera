@@ -1,0 +1,39 @@
+# C++ unit tests: one executable, tests per module directory (tests/cpp/<module>/*.cpp).
+file(GLOB_RECURSE _unit_srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/*.cpp")
+add_executable(cropsim_tests ${_unit_srcs})
+cropsim_apply_warnings(cropsim_tests)
+target_link_libraries(cropsim_tests PRIVATE cropsim_core Catch2::Catch2WithMain)
+target_include_directories(cropsim_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/cpp")
+target_compile_definitions(cropsim_tests PRIVATE
+  "CROPSIM_GOLDEN_DIR=\"${CMAKE_SOURCE_DIR}/tests/golden\""
+  "CROPSIM_TOOLCHAIN_ID_STR=\"${CROPSIM_TOOLCHAIN_ID}\"")
+catch_discover_tests(cropsim_tests
+  TEST_PREFIX "unit."
+  PROPERTIES LABELS "unit"
+  DISCOVERY_MODE PRE_TEST)
+
+# C ABI conformance: loads cropsim_native.dll dynamically (not linked).
+file(GLOB _capi_test_srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/capi/*.cpp")
+add_executable(cropsim_capi_tests ${_capi_test_srcs})
+cropsim_apply_warnings(cropsim_capi_tests)
+target_link_libraries(cropsim_capi_tests PRIVATE Catch2::Catch2WithMain nlohmann_json::nlohmann_json)
+target_include_directories(cropsim_capi_tests PRIVATE "${CMAKE_SOURCE_DIR}/capi/include")
+add_dependencies(cropsim_capi_tests cropsim_native)
+catch_discover_tests(cropsim_capi_tests
+  TEST_PREFIX "capi."
+  PROPERTIES LABELS "capi"
+  DISCOVERY_MODE PRE_TEST)
+
+# Python ctypes smoke test (skipped when the project venv is not available).
+set(_py "$ENV{CROPSIM_PYTHON}")
+if(_py AND EXISTS "${_py}" AND NOT CROPSIM_ASAN)  # an ASan DLL cannot be loaded into the non-ASan python.exe
+  add_test(NAME capi.smoke_ctypes
+    COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/smoke_ctypes.py" "$<TARGET_FILE:cropsim_native>")
+  set_tests_properties(capi.smoke_ctypes PROPERTIES LABELS "capi")
+endif()
+
+# CLI smoke tests.
+add_test(NAME cli.selftest COMMAND cropsim selftest)
+set_tests_properties(cli.selftest PROPERTIES LABELS "unit")
+add_test(NAME cli.version_json COMMAND cropsim version --json)
+set_tests_properties(cli.version_json PROPERTIES LABELS "unit" PASS_REGULAR_EXPRESSION "\"core_version\": \"0.1.0\"")

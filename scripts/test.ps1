@@ -1,0 +1,35 @@
+param(
+  [Parameter(Mandatory)][ValidateSet('msvc', 'clang', 'msvc-asan', 'vs2026', 'ci-msvc', 'ci-clang')][string]$Preset,
+  [ValidateSet('Debug', 'Release', 'RelWithDebInfo')][string]$Config = 'Release',
+  [string]$Label = '',
+  [switch]$UpdateGolden,
+  [switch]$Python,
+  [switch]$DotNet
+)
+Set-StrictMode -Version Latest; $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'devshell.ps1')
+Set-Location $script:CropsimRoot
+if ($UpdateGolden) { $env:CROPSIM_UPDATE_GOLDEN = '1' }
+$bd = Get-BuildDir $Preset
+$rc = 0
+New-Item -ItemType Directory -Force (Join-Path $script:CropsimRoot 'out\test-results') | Out-Null
+$junit = Join-Path $script:CropsimRoot ('out\test-results\{0}-{1}.xml' -f (Get-PresetDirName $Preset), $Config)
+$ctestArgs = @('--test-dir', $bd, '-C', $Config, '--output-on-failure', '--no-tests=error', '--output-junit', $junit)
+if ($Label) { $ctestArgs += @('-L', $Label) }
+& ctest @ctestArgs
+if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
+if ($Python) {
+  if (Test-Path (Join-Path $script:CropsimRoot 'tools\py')) {
+    & $script:PythonExe -I -m pytest (Join-Path $script:CropsimRoot 'tools\py\tests') -q
+    if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
+  } else { Write-Host 'tools\py not present, skipping Python tests' }
+}
+if ($DotNet) {
+  if (Test-Path (Join-Path $script:CropsimRoot 'tools\dotnet')) {
+    Get-ChildItem (Join-Path $script:CropsimRoot 'tools\dotnet') -Filter *.csproj -Recurse | ForEach-Object {
+      & dotnet test $_.FullName
+      if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
+    }
+  } else { Write-Host 'tools\dotnet not present, skipping .NET tests' }
+}
+exit $rc

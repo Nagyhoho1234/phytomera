@@ -1,0 +1,21 @@
+BasedOnStyle: LLVM
+ColumnLimit: 110
+IndentWidth: 2
+PointerAlignment: Left
+AccessModifierOffset: -1
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<[a-z_]+>$'
+    Priority: 1
+  - Regex: '^<.*\.(h|hpp)>$'
+    Priority: 2
+  - Regex: '^<.*>$'
+    Priority: 2
+  - Regex: '^"cropsim/.*"$'
+    Priority: 3
+  - Regex: '^".*"$'
+    Priority: 4
+SortIncludes: CaseSensitive

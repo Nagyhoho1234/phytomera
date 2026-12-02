@@ -1,0 +1,52 @@
+# CropSim software
+
+C++20 simulation core, C ABI DLL (`cropsim_native.dll`), CLI (`cropsim.exe`), Unity 6 front end, Python tools.
+Architecture: `SOFTWARE_DESIGN.md`; work packages: `WORK_PACKAGES.md`; decisions: `DECISIONS.md`.
+
+The repository root is `E:\Paradicsom_fejlődés\software`. Always work through the ASCII junction `E:\cropsim`
+(ADR-02): `cmd /c mklink /J E:\cropsim "E:\Paradicsom_fejlődés\software"` if it does not exist.
+
+## Build and test (Windows PowerShell 5.1)
+
+```powershell
+$PS1 = 'powershell -NoProfile -ExecutionPolicy Bypass -File'
+& powershell -NoProfile -ExecutionPolicy Bypass -File E:\cropsim\scripts\bootstrap.ps1                       # check tools
+& powershell -NoProfile -ExecutionPolicy Bypass -File E:\cropsim\scripts\build.ps1 -Preset msvc -Config Release
+& powershell -NoProfile -ExecutionPolicy Bypass -File E:\cropsim\scripts\test.ps1  -Preset msvc -Config Release
+```
+
+Presets: `msvc` (reference compiler), `clang` (clang-cl), `msvc-asan`, `vs2026` (IDE), `ci-msvc`, `ci-clang`.
+The install tree is `out\install\<preset>\<config>` (`bin\cropsim.exe`, `bin\cropsim_native.dll`, PDBs, headers).
+Set `$env:CROPSIM_BUILD_SUFFIX` to get separate build directories (parallel agents).
+
+Dependencies come from vcpkg in manifest mode (`E:\tools\vcpkg`, baseline pinned in `vcpkg-configuration.json`,
+triplet `x64-windows-static`). The first configure builds them (Embree takes a while); later builds reuse
+`out\vcpkg_installed` and the vcpkg binary cache.
+
+## Scripts
+
+| Script | Purpose |
+|---|---|
+| `scripts\env.ps1` | constants (paths) |
+| `scripts\devshell.ps1` | dot-source: Visual Studio dev shell, LLVM and CMake on PATH, `VCPKG_ROOT` |
+| `scripts\bootstrap.ps1` | prerequisite check, prints versions |
+| `scripts\build.ps1` | configure, build, install for `-Preset` and `-Config` |
+| `scripts\test.ps1` | CTest (`-Label`, `-UpdateGolden`, `-Python`, `-DotNet`) |
+| `scripts\ci.ps1` | local CI (format check, msvc + clang build and tests, optional `-Asan`, `-Tidy`) |
+| `scripts\deploy_native.ps1` | copy DLL and PDB to a target directory (Unity plug-in folder) |
+| `scripts\wp_worktree.ps1` | git worktree `E:\cropsim_wt\wp<Id>` on branch `wp/<Id>-<slug>` |
+
+## Layout notes
+
+- Core modules are directories under `core\src\<module>` and are globbed automatically (ADR-25). CLI commands
+  (`cli\src\cmd_<name>.cpp`, macro `CROPSIM_CLI_COMMAND`) and test files are globbed too, so work packages
+  add files without editing CMake.
+- The C ABI wave-1 subset is frozen (design 5.3). `cs_*.h` headers of unowned areas are reserved stubs.
+- Golden files live in `tests\golden\<toolchain>\`; regenerate with `scripts\test.ps1 -UpdateGolden`.
+
+## Git
+
+- Git LFS is initialised locally (`git lfs install --local`); rules are in `.gitattributes`.
+- Unity YAML merge (one-time, local): `git config merge.unityyamlmerge.name "Unity SmartMerge"` and
+  `git config merge.unityyamlmerge.driver "'C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Data\Tools\UnityYAMLMerge.exe' merge -p %O %B %A %A"`.
+- Repositories on the NAS share need `git -c safe.directory='*' <command>` per command (no global exception).
