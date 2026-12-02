@@ -1,0 +1,49 @@
+#pragma kernel ClearArgs
+#pragma kernel Decimate
+
+RWStructuredBuffer<uint> _Args;      // IndirectDrawArgs: vertexCountPerInstance, instanceCount, startVertex, startInstance
+RWStructuredBuffer<uint> _Visible;   // compacted point ids
+uint _Count;
+uint _Capacity;
+float _Keep;                          // keep probability = budget / count
+uint _Seed;
+
+[numthreads(1, 1, 1)]
+void ClearArgs(uint3 id : SV_DispatchThreadID)
+{
+    _Args[0] = 0; _Args[1] = 1; _Args[2] = 0; _Args[3] = 0;
+}
+
+uint Hash(uint x)
+{
+    x ^= x >> 16; x *= 0x7feb352dU; x ^= x >> 15; x *= 0x846ca68bU; x ^= x >> 16;
+    return x;
+}
+
+groupshared uint gsCount;
+groupshared uint gsBase;
+
+// Stable random subset: the decision depends only on (point id, seed), so subsets nest as the budget grows.
+[numthreads(256, 1, 1)]
+void Decimate(uint3 id : SV_DispatchThreadID, uint gi : SV_GroupIndex)
+{
+    if (gi == 0) gsCount = 0;
+    GroupMemoryBarrierWithGroupSync();
+    uint pid = id.x + id.y * 65535u * 256u;
+    bool keep = false;
+    uint local = 0;
+    if (pid < _Count)
+    {
+        float h = (Hash(pid ^ _Seed) >> 8) * (1.0 / 16777216.0);
+        keep = h < _Keep;
+    }
+    if (keep) InterlockedAdd(gsCount, 1, local);
+    GroupMemoryBarrierWithGroupSync();
+    if (gi == 0 && gsCount > 0) InterlockedAdd(_Args[0], gsCount * 6, gsBase);
+    GroupMemoryBarrierWithGroupSync();
+    if (keep)
+    {
+        uint slot = gsBase / 6 + local;
+        if (slot < _Capacity) _Visible[slot] = pid;
+    }
+}

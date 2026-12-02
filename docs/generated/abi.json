@@ -1,0 +1,545 @@
+{
+  "records": {
+    "cs_buffer_view": [
+      [
+        "struct_size",
+        "uint32_t"
+      ],
+      [
+        "element_size",
+        "uint32_t"
+      ],
+      [
+        "element_count",
+        "uint64_t"
+      ],
+      [
+        "data",
+        "const void *"
+      ],
+      [
+        "lease",
+        "uint64_t"
+      ]
+    ],
+    "cs_context_desc": [
+      [
+        "struct_size",
+        "uint32_t"
+      ],
+      [
+        "worker_threads",
+        "uint32_t"
+      ],
+      [
+        "log_dir",
+        "const char *"
+      ],
+      [
+        "log_level",
+        "int32_t"
+      ],
+      [
+        "memory_budget_bytes",
+        "uint64_t"
+      ]
+    ],
+    "cs_mesh_request": [
+      [
+        "struct_size",
+        "uint32_t"
+      ],
+      [
+        "day",
+        "int32_t"
+      ],
+      [
+        "fraction",
+        "float"
+      ],
+      [
+        "lod",
+        "int32_t"
+      ],
+      [
+        "frame",
+        "int32_t"
+      ],
+      [
+        "organ_group_mask",
+        "uint64_t"
+      ],
+      [
+        "flags",
+        "uint32_t"
+      ]
+    ],
+    "cs_mesh_view": [
+      [
+        "struct_size",
+        "uint32_t"
+      ],
+      [
+        "vertex_count",
+        "uint64_t"
+      ],
+      [
+        "index_count",
+        "uint64_t"
+      ],
+      [
+        "vertices",
+        "const cs_vertex *"
+      ],
+      [
+        "indices",
+        "const uint32_t *"
+      ],
+      [
+        "bounds",
+        "float[6]"
+      ],
+      [
+        "lease",
+        "uint64_t"
+      ]
+    ],
+    "cs_point_xyzc": [
+      [
+        "x",
+        "float"
+      ],
+      [
+        "y",
+        "float"
+      ],
+      [
+        "z",
+        "float"
+      ],
+      [
+        "rgba",
+        "uint32_t"
+      ]
+    ],
+    "cs_scan_point": [
+      [
+        "x",
+        "double"
+      ],
+      [
+        "y",
+        "double"
+      ],
+      [
+        "z",
+        "double"
+      ],
+      [
+        "intensity",
+        "float"
+      ],
+      [
+        "organ_id",
+        "uint32_t"
+      ],
+      [
+        "organ_class",
+        "uint16_t"
+      ],
+      [
+        "day",
+        "uint16_t"
+      ]
+    ],
+    "cs_vertex": [
+      [
+        "x",
+        "float"
+      ],
+      [
+        "y",
+        "float"
+      ],
+      [
+        "z",
+        "float"
+      ],
+      [
+        "nx",
+        "float"
+      ],
+      [
+        "ny",
+        "float"
+      ],
+      [
+        "nz",
+        "float"
+      ],
+      [
+        "rgba",
+        "uint32_t"
+      ],
+      [
+        "organ_id",
+        "uint32_t"
+      ]
+    ]
+  },
+  "functions": [
+    {
+      "name": "cs_abi_version",
+      "return": "uint32_t",
+      "args": []
+    },
+    {
+      "name": "cs_build_info",
+      "return": "const char *",
+      "args": []
+    },
+    {
+      "name": "cs_bundle_load",
+      "return": "cs_status",
+      "args": [
+        "cs_context *",
+        "const char *",
+        "cs_sim **"
+      ]
+    },
+    {
+      "name": "cs_bundle_save",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "const char *",
+        "const char *"
+      ]
+    },
+    {
+      "name": "cs_context_create",
+      "return": "cs_status",
+      "args": [
+        "const cs_context_desc *",
+        "cs_context **"
+      ]
+    },
+    {
+      "name": "cs_context_destroy",
+      "return": "void",
+      "args": [
+        "cs_context *"
+      ]
+    },
+    {
+      "name": "cs_debug_log",
+      "return": "cs_status",
+      "args": [
+        "cs_context *",
+        "int32_t",
+        "const char *",
+        "int32_t"
+      ]
+    },
+    {
+      "name": "cs_debug_make_points",
+      "return": "cs_status",
+      "args": [
+        "cs_context *",
+        "uint64_t",
+        "uint64_t",
+        "int32_t",
+        "cs_buffer_view *"
+      ]
+    },
+    {
+      "name": "cs_export_cloud",
+      "return": "cs_status",
+      "args": [
+        "cs_scan *",
+        "const char *",
+        "const char *"
+      ]
+    },
+    {
+      "name": "cs_export_mesh",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "const cs_mesh_request *",
+        "const char *",
+        "const char *"
+      ]
+    },
+    {
+      "name": "cs_export_organs",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "int32_t",
+        "const char *",
+        "const char *"
+      ]
+    },
+    {
+      "name": "cs_job_cancel",
+      "return": "void",
+      "args": [
+        "cs_job *"
+      ]
+    },
+    {
+      "name": "cs_job_destroy",
+      "return": "void",
+      "args": [
+        "cs_job *"
+      ]
+    },
+    {
+      "name": "cs_job_progress",
+      "return": "cs_status",
+      "args": [
+        "cs_job *",
+        "float *"
+      ]
+    },
+    {
+      "name": "cs_job_status",
+      "return": "cs_status",
+      "args": [
+        "cs_job *",
+        "cs_status *"
+      ]
+    },
+    {
+      "name": "cs_job_wait",
+      "return": "cs_status",
+      "args": [
+        "cs_job *",
+        "uint32_t"
+      ]
+    },
+    {
+      "name": "cs_last_error_message",
+      "return": "cs_status",
+      "args": [
+        "char *",
+        "size_t",
+        "size_t *"
+      ]
+    },
+    {
+      "name": "cs_lease_release",
+      "return": "void",
+      "args": [
+        "cs_context *",
+        "uint64_t"
+      ]
+    },
+    {
+      "name": "cs_scan_create",
+      "return": "cs_status",
+      "args": [
+        "cs_context *",
+        "const char *",
+        "cs_scan **"
+      ]
+    },
+    {
+      "name": "cs_scan_destroy",
+      "return": "void",
+      "args": [
+        "cs_scan *"
+      ]
+    },
+    {
+      "name": "cs_scan_display_points",
+      "return": "cs_status",
+      "args": [
+        "cs_scan *",
+        "int32_t",
+        "int32_t",
+        "cs_buffer_view *"
+      ]
+    },
+    {
+      "name": "cs_scan_points",
+      "return": "cs_status",
+      "args": [
+        "cs_scan *",
+        "cs_buffer_view *"
+      ]
+    },
+    {
+      "name": "cs_scan_run",
+      "return": "cs_status",
+      "args": [
+        "cs_scan *",
+        "cs_sim *",
+        "int32_t",
+        "int32_t",
+        "cs_job **"
+      ]
+    },
+    {
+      "name": "cs_scan_stats",
+      "return": "cs_status",
+      "args": [
+        "cs_scan *",
+        "char *",
+        "size_t",
+        "size_t *"
+      ]
+    },
+    {
+      "name": "cs_set_log_callback",
+      "return": "cs_status",
+      "args": [
+        "cs_context *",
+        "cs_log_fn",
+        "void *"
+      ]
+    },
+    {
+      "name": "cs_sim_create",
+      "return": "cs_status",
+      "args": [
+        "cs_context *",
+        "const char *",
+        "cs_sim **"
+      ]
+    },
+    {
+      "name": "cs_sim_current_day",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "int32_t *"
+      ]
+    },
+    {
+      "name": "cs_sim_destroy",
+      "return": "void",
+      "args": [
+        "cs_sim *"
+      ]
+    },
+    {
+      "name": "cs_sim_get_diagnostics",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "char *",
+        "size_t",
+        "size_t *"
+      ]
+    },
+    {
+      "name": "cs_sim_get_mesh",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "const cs_mesh_request *",
+        "cs_mesh_view *"
+      ]
+    },
+    {
+      "name": "cs_sim_last_day",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "int32_t *"
+      ]
+    },
+    {
+      "name": "cs_sim_metrics_json",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "char *",
+        "size_t",
+        "size_t *"
+      ]
+    },
+    {
+      "name": "cs_sim_parameter_json",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "char *",
+        "size_t",
+        "size_t *"
+      ]
+    },
+    {
+      "name": "cs_sim_run_to",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "int32_t"
+      ]
+    },
+    {
+      "name": "cs_sim_run_to_async",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "int32_t",
+        "cs_job **"
+      ]
+    },
+    {
+      "name": "cs_sim_snapshot_json",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "int32_t",
+        "char *",
+        "size_t",
+        "size_t *"
+      ]
+    },
+    {
+      "name": "cs_sim_state_hash",
+      "return": "cs_status",
+      "args": [
+        "cs_sim *",
+        "int32_t",
+        "uint8_t *"
+      ]
+    },
+    {
+      "name": "cs_template_hash",
+      "return": "cs_status",
+      "args": [
+        "cs_context *",
+        "const char *",
+        "const char *",
+        "uint8_t *"
+      ]
+    },
+    {
+      "name": "cs_template_options",
+      "return": "cs_status",
+      "args": [
+        "cs_context *",
+        "const char *",
+        "const char *",
+        "char *",
+        "size_t",
+        "size_t *"
+      ]
+    },
+    {
+      "name": "cs_template_validate",
+      "return": "cs_status",
+      "args": [
+        "cs_context *",
+        "const char *",
+        "char *",
+        "size_t",
+        "size_t *"
+      ]
+    }
+  ]
+}

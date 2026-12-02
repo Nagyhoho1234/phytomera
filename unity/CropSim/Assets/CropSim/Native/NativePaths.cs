@@ -15,8 +15,8 @@ namespace CropSim.Native
 
         public static string RepoRoot => Path.GetFullPath(Path.Combine(ProjectRoot, "..", ".."));
 
-        /// <summary>Spike stub output; replaced by the real install directory once WP-11 lands.</summary>
-        public static string DefaultEditorDir => Path.Combine(RepoRoot, "spikes", "native_stub", "out", "bin", "Release");
+        /// <summary>Production core; explicit overrides remain available to isolated spike tests.</summary>
+        public static string DefaultEditorDir => Path.Combine(RepoRoot, "out", "install", "msvc", "Release", "bin");
 
         public static string ResolveDir()
         {

@@ -20,14 +20,15 @@ if ($Label) { $ctestArgs += @('-L', $Label) }
 if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
 if ($Python) {
   if (Test-Path (Join-Path $script:CropsimRoot 'tools\py')) {
-    & $script:PythonExe -I -m pytest (Join-Path $script:CropsimRoot 'tools\py\tests') -q
+    & $script:PythonExe -I -X utf8 -m pytest (Join-Path $script:CropsimRoot 'tools\py\tests') -q
     if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
   } else { Write-Host 'tools\py not present, skipping Python tests' }
 }
 if ($DotNet) {
   if (Test-Path (Join-Path $script:CropsimRoot 'tools\dotnet')) {
     Get-ChildItem (Join-Path $script:CropsimRoot 'tools\dotnet') -Filter *.csproj -Recurse | ForEach-Object {
-      & dotnet test $_.FullName
+      if ($_.Name -eq 'CropSim.Core.Tests.csproj') { & dotnet run --project $_.FullName -c Release --no-launch-profile }
+      else { & dotnet test $_.FullName }
       if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
     }
   } else { Write-Host 'tools\dotnet not present, skipping .NET tests' }

@@ -4,6 +4,12 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/CropSim/Scenes/Main.unity
+    guid: d94dee017d8200046a60811bccffe9a3
+  - enabled: 1
+    path: Assets/CropSim/Scenes/Capture.unity
+    guid: ffa8b04f5f3c9d04cbf4065d4aff6bc1
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

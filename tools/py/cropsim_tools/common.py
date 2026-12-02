@@ -14,7 +14,7 @@ def repo_root() -> Path:
     """Root of the software repository (the directory that holds ``data`` and ``tools``)."""
     env = os.environ.get("CROPSIM_ROOT")
     if env:
-        return Path(env)
+        return Path(env).resolve()
     return Path(__file__).resolve().parents[3]
 
 

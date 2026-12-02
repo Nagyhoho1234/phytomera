@@ -26,6 +26,7 @@ namespace CropSim.Editor
                 string backend = Arg("-backend", "Mono");
                 string outDir = Arg("-out");
                 if (string.IsNullOrEmpty(outDir)) throw new ArgumentException("-out missing");
+                ProductionSetup.BuildScenes();
                 Directory.CreateDirectory(outDir);
                 bool il2cpp = string.Equals(backend, "IL2CPP", StringComparison.OrdinalIgnoreCase);
                 PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, il2cpp ? ScriptingImplementation.IL2CPP : ScriptingImplementation.Mono2x);
@@ -36,7 +37,7 @@ namespace CropSim.Editor
                 }
                 var opts = new BuildPlayerOptions
                 {
-                    scenes = new[] { SpikeSceneBuilder.ScenePath },
+                    scenes = new[] { ProductionSetup.MainScene },
                     locationPathName = Path.Combine(outDir, "CropSim.exe"),
                     target = BuildTarget.StandaloneWindows64,
                     options = BuildOptions.None
@@ -46,11 +47,19 @@ namespace CropSim.Editor
                 if (report.summary.result == BuildResult.Succeeded)
                 {
                     CopyNative(outDir);
+                    CopyDirectory(Path.Combine(NativePaths.RepoRoot, "data"), Path.Combine(outDir, "data"));
                     code = 0;
                 }
             }
             catch (Exception e) { Debug.LogError("[Build] exception: " + e); }
             EditorApplication.Exit(code);
+        }
+
+        static void CopyDirectory(string source, string destination)
+        {
+            Directory.CreateDirectory(destination);
+            foreach (string file in Directory.GetFiles(source)) File.Copy(file, Path.Combine(destination, Path.GetFileName(file)), true);
+            foreach (string directory in Directory.GetDirectories(source)) CopyDirectory(directory, Path.Combine(destination, Path.GetFileName(directory)));
         }
 
         /// <summary>Post-process: cropsim_native.dll + .pdb into CropSim_Data\Plugins\x86_64.</summary>

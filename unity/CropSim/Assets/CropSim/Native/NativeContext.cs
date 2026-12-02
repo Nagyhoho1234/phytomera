@@ -11,8 +11,11 @@ namespace CropSim.Native
         readonly NativeCore _core;
         IntPtr _ctx;
         int _openLeases;
+        readonly System.Collections.Generic.List<IDisposable> _children = new System.Collections.Generic.List<IDisposable>();
         public IntPtr Handle => _ctx;
         public int OpenLeases => _openLeases;
+        internal void AddChild(IDisposable child) => _children.Add(child);
+        internal void RemoveChild(IDisposable child) => _children.Remove(child);
 
         internal NativeContext(NativeCore core, IntPtr ctx) { _core = core; _ctx = ctx; }
 
@@ -46,6 +49,9 @@ namespace CropSim.Native
         public void Dispose()
         {
             if (_ctx == IntPtr.Zero) return;
+            var children = _children.ToArray();
+            for (int i = children.Length - 1; i >= 0; i--) children[i].Dispose();
+            _children.Clear();
             _core.Api.cs_context_destroy(_ctx);
             _ctx = IntPtr.Zero;
             _core.Forget(this);

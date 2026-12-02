@@ -1,0 +1,1 @@
+{"name":"CropSim.Runtime","rootNamespace":"CropSim.Runtime","references":["CropSim.Core","CropSim.Native","Unity.RenderPipelines.Universal.Runtime","Unity.RenderPipelines.Core.Runtime","Unity.Collections"],"allowUnsafeCode":true,"autoReferenced":true}

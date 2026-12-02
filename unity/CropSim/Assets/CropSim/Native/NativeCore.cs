@@ -35,6 +35,8 @@ namespace CropSim.Native
         public static int BindingMinorOverride = -1;
 
         public NativeApiV0 Api;
+        Generated.NativeFunctions _functions;
+        public Generated.NativeFunctions Functions => _functions ?? (_functions = new Generated.NativeFunctions(ExportAddress));
         public string LoadedPath { get; private set; }
         public string SourcePath { get; private set; }
         public uint AbiVersion { get; private set; }
@@ -109,6 +111,14 @@ namespace CropSim.Native
             Api.cs_debug_make_points = (delegate* unmanaged[Cdecl]<IntPtr, ulong, ulong, int, CsBufferView*, int>)Proc<IntPtr>("cs_debug_make_points");
             Api.cs_debug_log = (delegate* unmanaged[Cdecl]<IntPtr, int, byte*, int, int>)Proc<IntPtr>("cs_debug_log");
             Api.cs_lease_release = (delegate* unmanaged[Cdecl]<IntPtr, ulong, void>)Proc<IntPtr>("cs_lease_release");
+        }
+
+        public IntPtr ExportAddress(string name)
+        {
+            if (!IsLoaded) throw new ObjectDisposedException(nameof(NativeCore));
+            IntPtr pointer = Kernel32.GetProcAddress(_module, name);
+            if (pointer == IntPtr.Zero) throw new EntryPointNotFoundException("missing export " + name);
+            return pointer;
         }
 
         /// <summary>Rule (design 5.1): equal major, core minor &gt;= binding minor. On failure nothing else is called.</summary>

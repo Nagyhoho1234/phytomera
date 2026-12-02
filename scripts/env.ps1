@@ -1,5 +1,6 @@
 # Constants only. Dot-sourced by the other scripts. ASCII only (Windows PowerShell 5.1 reads BOM-less files as ANSI).
 Set-StrictMode -Version Latest
+. (Join-Path $PSScriptRoot 'process_errors.ps1')
 $script:CropsimRoot = 'E:\cropsim'
 $script:ProjectRoot = 'E:\Paradicsom_fejl' + [char]0x0151 + 'd' + [char]0x00E9 + 's'
 $script:RealRoot    = Join-Path $script:ProjectRoot 'software'

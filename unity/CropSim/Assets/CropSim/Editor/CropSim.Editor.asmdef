@@ -1,7 +1,7 @@
 {
   "name": "CropSim.Editor",
   "rootNamespace": "CropSim.Editor",
-  "references": [ "CropSim.Native", "CropSim.Spikes", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.Collections" ],
+  "references": [ "CropSim.Native", "CropSim.Spikes", "CropSim.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.Collections" ],
   "includePlatforms": [ "Editor" ],
   "excludePlatforms": [],
   "allowUnsafeCode": true,
