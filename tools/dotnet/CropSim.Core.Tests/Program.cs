@@ -37,4 +37,5 @@ foreach (string language in new[] { "en", "hu" })
     });
 }
 Check("DOCX rejects empty and unsupported language", () => { Throws<ArgumentException>(() => ReportWriter.WriteDocx(Path.Combine(output,"empty.docx"), new RunReport())); Throws<ArgumentException>(() => ReportWriter.WriteDocx(Path.Combine(output,"bad.docx"), new RunReport { Language = "xx", Days = new() { first } })); });
+ScenarioTests.Register(Check);
 Console.WriteLine($"All {passed} C# functional checks passed.");
