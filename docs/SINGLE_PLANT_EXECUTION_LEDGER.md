@@ -35,3 +35,8 @@ Scientific audit preliminary finding: A2-026 Table 1 physical p. 2 and Fig. 2A c
 ## Independent review allocation
 
 /root/w0_science completed and saved handoff; merged documentation-only 294fb61 through d6190c3. /root/w0_review (gpt-6.2-astra high) now occupies that worker slot on sp/w0-review, E:/cropsim_wt/sp-w0-review. Owns only docs/handoffs/W0_REVIEW.md; all implementation read-only. Reviewing candidate schemas/config and baseline fixtures before exact final-commit review. No native/Unity/GPU compute slot allocated to reviewer.
+## Wave 0 baseline findings and compute handoff
+
+Baseline worker reports isolated native 84/84 including four new tests; main 80/196/14 evidence remains at runtime 487d65e. Nine complete crop/F-B-S trajectories match MSVC 487d65e and clang 99b1233 (runtime-equivalent source). Logs and final fixture commit pending. Native build slot transferred to /root/w0_contracts; baseline may run its Python tests against existing binaries only.
+
+Two pre-existing v2 defects need bounded Wave 1 serialization work: changed future embedded weather can retain a stale weather_hash; day-10 checkpoint saved at exact state budget 5520 bytes cannot reload, replay accounting reports 5946 under default budget. Baseline worker saves independent repros. No fix is claimed. V1 contract verifies its weather hash, but legacy validation and state-budget correction require explicit review and regression tests before release.
