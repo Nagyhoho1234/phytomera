@@ -259,7 +259,12 @@ TEST_CASE("Mesh and point export produce independently readable records", "[expo
   REQUIRE(line == "x,y,z,intensity,organ_id,day");
   std::getline(p, line);
   REQUIRE(line == "1,2,3,0.5,7,80");
-  REQUIRE_THROWS(export_mesh(m, dir / "plant.bad", "gltf"));
+  export_mesh(m, dir / "plant.gltf", "gltf");
+  auto gltf = read_document((dir / "plant.gltf").string());
+  REQUIRE(gltf["asset"]["version"] == "2.0");
+  REQUIRE(gltf["accessors"][0]["count"] == m.vertices.size());
+  REQUIRE(std::filesystem::file_size(dir / "plant.bin") == gltf["buffers"][0]["byteLength"].get<uint64_t>());
+  REQUIRE_THROWS(export_mesh(m, dir / "plant.bad", "bad"));
 }
 
 TEST_CASE("Scenario topping and harvest modify management without inventing mortality", "[scenario]") {
@@ -379,4 +384,42 @@ TEST_CASE("Day memory budget fails transactionally while retained days remain av
   REQUIRE(s.current_day() == day);
   REQUIRE(s.snapshot(day) == snapshot);
   REQUIRE(s.state_bytes() <= 10000);
+}
+TEST_CASE("Per-organ variants compose geometry and whole-plant carbon without shifting RNG streams",
+          "[variant][mixing]") {
+  auto p = spec("tomato");
+  p["variants"] = {{"roots", "F"}, {"leaves", "B"}, {"fruit", "S"}};
+  Simulation mixed(p), repeat(p);
+  mixed.run_to(90);
+  repeat.run_to(90);
+  REQUIRE(mixed.snapshot(90) == repeat.snapshot(90));
+  REQUIRE(mixed.snapshot(90)["variants"]["roots"] == "F");
+  REQUIRE(mixed.at(90).assimilated_dry_g > 0);
+  int roots = 0;
+  for (const auto& o : mixed.at(90).organs)
+    if (o.type == "root") ++roots;
+  REQUIRE(roots > 20);
+  const auto& d = mixed.at(90);
+  REQUIRE(
+      d.seed_source_dry_g + d.assimilated_dry_g ==
+      Catch::Approx(d.dry_biomass_g + d.harvest_dry_g + d.removed_dry_g + d.reserve_dry_g + d.respired_dry_g)
+          .margin(1e-8));
+  p["variants"] = {{"alien", "F"}};
+  REQUIRE_THROWS(Simulation(p));
+}
+TEST_CASE("UTF8 template paths and named parameter sets load without locale conversion", "[unicode]") {
+  auto dir = root() / "out" / std::filesystem::path(u8"native_árvíztűrő_测试");
+  std::filesystem::create_directories(dir);
+  std::filesystem::copy(root() / "data/crops/tomato", dir / "tomato",
+                        std::filesystem::copy_options::recursive |
+                            std::filesystem::copy_options::overwrite_existing);
+  auto path = (dir / "tomato/tomato.yaml").u8string();
+  Json p{{"template", std::string(path.begin(), path.end())}, {"paramset", "calypso"}};
+  Simulation s(p);
+  s.run_to(30);
+  REQUIRE(s.at(30).leaf_count > 0);
+  p.erase("paramset");
+  Simulation automatic(p);
+  automatic.run_to(30);
+  REQUIRE(automatic.at(30).leaf_count > 0);
 }

@@ -268,7 +268,66 @@ std::vector<Point> scan(const Mesh& mesh, const Json& scanner, int day, uint64_t
   return points;
 }
 void export_mesh(const Mesh& m, const std::filesystem::path& path, const std::string& format) {
-  if (format != "obj" && format != "ply") throw std::invalid_argument("mesh formats implemented: obj, ply");
+  if (format == "gltf") {
+    std::vector<float> positions, normals;
+    positions.reserve(m.vertices.size() * 3);
+    normals.reserve(m.vertices.size() * 3);
+    std::array<float, 3> lo{1e30f, 1e30f, 1e30f}, hi{-1e30f, -1e30f, -1e30f};
+    for (const auto& v : m.vertices) {
+      std::array<float, 3> p{v.x, v.z, -v.y};
+      for (size_t k = 0; k < 3; ++k) {
+        positions.push_back(p[k]);
+        lo[k] = std::min(lo[k], p[k]);
+        hi[k] = std::max(hi[k], p[k]);
+      }
+      normals.insert(normals.end(), {v.nx, v.nz, -v.ny});
+    }
+    auto binary = path;
+    binary.replace_extension(".bin");
+    std::ofstream f(binary, std::ios::binary);
+    if (!f) throw std::runtime_error("cannot write glTF binary");
+    const size_t pbytes = positions.size() * sizeof(float), nbytes = normals.size() * sizeof(float),
+                 ibytes = m.indices.size() * sizeof(uint32_t);
+    f.write(reinterpret_cast<const char*>(positions.data()), static_cast<std::streamsize>(pbytes));
+    f.write(reinterpret_cast<const char*>(normals.data()), static_cast<std::streamsize>(nbytes));
+    f.write(reinterpret_cast<const char*>(m.indices.data()), static_cast<std::streamsize>(ibytes));
+    if (!f) throw std::runtime_error("glTF binary write failed");
+    Json doc{
+        {"asset",
+         {{"version", "2.0"},
+          {"generator", "CropSim simulated data; metres, right-handed Y-up; uncalibrated geometry"}}},
+        {"scene", 0},
+        {"scenes", Json::array({{{"nodes", {0}}}})},
+        {"nodes", Json::array({{{"mesh", 0}}})},
+        {"meshes",
+         Json::array({{{"primitives", Json::array({{{"attributes", {{"POSITION", 0}, {"NORMAL", 1}}},
+                                                    {"indices", 2},
+                                                    {"mode", 4}}})}}})},
+        {"buffers",
+         Json::array({{{"uri", binary.filename().string()}, {"byteLength", pbytes + nbytes + ibytes}}})},
+        {"bufferViews",
+         Json::array(
+             {{{"buffer", 0}, {"byteOffset", 0}, {"byteLength", pbytes}, {"target", 34962}},
+              {{"buffer", 0}, {"byteOffset", pbytes}, {"byteLength", nbytes}, {"target", 34962}},
+              {{"buffer", 0}, {"byteOffset", pbytes + nbytes}, {"byteLength", ibytes}, {"target", 34963}}})},
+        {"accessors",
+         Json::array(
+             {{{"bufferView", 0},
+               {"componentType", 5126},
+               {"count", m.vertices.size()},
+               {"type", "VEC3"},
+               {"min", lo},
+               {"max", hi}},
+              {{"bufferView", 1}, {"componentType", 5126}, {"count", m.vertices.size()}, {"type", "VEC3"}},
+              {{"bufferView", 2},
+               {"componentType", 5125},
+               {"count", m.indices.size()},
+               {"type", "SCALAR"}}})}};
+    write_json(path, doc);
+    return;
+  }
+  if (format != "obj" && format != "ply")
+    throw std::invalid_argument("mesh formats implemented: obj, ply, gltf");
   std::ofstream f(path, std::ios::binary);
   if (!f) throw foundation::ErrorException({foundation::ErrorCode::io, "cannot write mesh", {}});
   if (format == "obj") {

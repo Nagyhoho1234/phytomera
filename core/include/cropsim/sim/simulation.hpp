@@ -83,6 +83,9 @@ class Simulation {
  private:
   Json spec_, template_, used_;
   std::string crop_, variant_;
+  std::map<std::string, std::string, std::less<>> group_variants_;
+  bool carbon_enabled_ = false;
+  std::string_view group_variant(std::string_view group) const;
   uint64_t seed_ = 0, state_bytes_ = 0, memory_budget_ = 512ull * 1024 * 1024;
   int safety_ = 0, management_ = 0, maturity_ = 0, first_harvest_ = 0, harvest_interval_ = 0;
   double leaf_progress_ = 0, cumulative_harvest_ = 0, carbon_ = 0, development_days_ = 0,

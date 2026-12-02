@@ -3,6 +3,8 @@
 #include <condition_variable>
 #include <cstring>
 #include <filesystem>
+#include <fstream>
+#include <functional>
 #include <mutex>
 #include <unordered_map>
 
@@ -27,6 +29,7 @@ struct cs_job {
   std::atomic<bool> cancel{false};
   std::atomic<float> progress{0};
   std::atomic<cs_status> status{CS_E_BUSY};
+  std::string error;
   std::mutex mutex;
   std::condition_variable cv;
 };
@@ -104,7 +107,130 @@ void release_context_simulations(cs_context* ctx) {
       ++it;
 }
 } // namespace cropsim::capi
+namespace {
+struct TableStorage {
+  std::vector<std::string> names, units;
+  std::vector<std::vector<double>> numbers;
+  std::vector<std::vector<std::string>> strings;
+  std::vector<std::vector<const char*>> pointers;
+  std::vector<cs_column> columns;
+};
+cs_status make_table(cs_context* ctx, const Json& rows,
+                     const std::vector<std::pair<std::string, std::string>>& fields, cs_table_view* out) {
+  if (!out || out->struct_size < sizeof(cs_table_view))
+    return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "invalid table view");
+  auto t = std::make_shared<TableStorage>();
+  size_t n = fields.size();
+  t->names.reserve(n);
+  t->units.reserve(n);
+  t->numbers.resize(n);
+  t->strings.resize(n);
+  t->pointers.resize(n);
+  t->columns.resize(n);
+  for (size_t c = 0; c < n; ++c) {
+    t->names.push_back(fields[c].first);
+    t->units.push_back(fields[c].second);
+    bool numeric = true;
+    for (const auto& row : rows)
+      if (!row.contains(fields[c].first) || !row[fields[c].first].is_number()) numeric = false;
+    if (numeric) {
+      for (const auto& row : rows) t->numbers[c].push_back(row[fields[c].first].get<double>());
+    } else {
+      t->strings[c].reserve(rows.size());
+      for (const auto& row : rows) {
+        auto value = row.value(fields[c].first, Json());
+        t->strings[c].push_back(value.is_string() ? value.get<std::string>() : value.dump());
+      }
+      for (const auto& value : t->strings[c]) t->pointers[c].push_back(value.c_str());
+    }
+    t->columns[c] = {t->names[c].c_str(), t->units[c].c_str(),
+                     static_cast<uint32_t>(numeric ? CS_COLUMN_F64 : CS_COLUMN_UTF8),
+                     numeric ? static_cast<uint32_t>(sizeof(double))
+                             : static_cast<uint32_t>(sizeof(const char*)),
+                     numeric ? static_cast<const void*>(t->numbers[c].data())
+                             : static_cast<const void*>(t->pointers[c].data())};
+  }
+  cs_table_view v{};
+  v.struct_size = out->struct_size;
+  v.row_count = rows.size();
+  v.column_count = static_cast<uint32_t>(n);
+  v.columns = t->columns.data();
+  v.lease = ctx->leases.acquire(
+      cropsim::foundation::ImmutableBuffer::from_vector(std::vector<std::shared_ptr<TableStorage>>{t}));
+  *out = v;
+  return CS_OK;
+}
+void parameter_rows(const Json& value, const std::string& path, Json& rows) {
+  if (value.is_object()) {
+    if (value.contains("v"))
+      rows.push_back({{"path", path},
+                      {"value", value["v"]},
+                      {"unit", value.value("unit", std::string{})},
+                      {"conf", value.value("conf", std::string{})},
+                      {"src", value.value("src", Json::array())},
+                      {"rows", value.value("rows", Json::array())},
+                      {"note", value.value("note", std::string{})}});
+    for (auto it = value.begin(); it != value.end(); ++it)
+      parameter_rows(it.value(), path + "/" + it.key(), rows);
+  } else if (value.is_array())
+    for (size_t i = 0; i < value.size(); ++i) parameter_rows(value[i], path + "/" + std::to_string(i), rows);
+}
+} // namespace
 extern "C" {
+CS_API cs_status CS_CALL cs_sim_organ_table(cs_sim* h, int32_t day, cs_table_view* out) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  return make_table(s->owner, s->value->snapshot(day)["organs"],
+                    {{"id", ""},
+                     {"parent", ""},
+                     {"type", ""},
+                     {"birth_day", "d"},
+                     {"radius_m", "m"},
+                     {"mass_g", "g_fresh"},
+                     {"dry_mass_g", "gDM"},
+                     {"maturity", "1"}},
+                    out);
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_metrics_table(cs_sim* h, cs_table_view* out) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  return make_table(s->owner, s->value->metrics(),
+                    {{"day", "d"},
+                     {"stage", ""},
+                     {"height_m", "m"},
+                     {"leaf_area_m2", "m2"},
+                     {"leaf_count", "count"},
+                     {"fresh_biomass_g", "g_fresh"},
+                     {"dry_biomass_g", "gDM"},
+                     {"harvest_g", "g_fresh"}},
+                    out);
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_stage_table(cs_sim* h, cs_table_view* out) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  Json rows = Json::array();
+  std::string previous;
+  for (int d = 0; d <= s->value->current_day(); ++d) {
+    auto j = s->value->snapshot(d);
+    auto stage = j["stage"].get<std::string>();
+    if (stage != previous) {
+      rows.push_back({{"day", d}, {"stage", stage}});
+      previous = stage;
+    }
+    for (const auto& event : j["events"]) rows.push_back({{"day", d}, {"stage", event["kind"]}});
+  }
+  return make_table(s->owner, rows, {{"day", "d"}, {"stage", ""}}, out);
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_sim_parameter_table(cs_sim* h, cs_table_view* out) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  Json rows = Json::array();
+  parameter_rows(s->value->crop_template(), "", rows);
+  return make_table(
+      s->owner, rows,
+      {{"path", ""}, {"value", ""}, {"unit", ""}, {"conf", ""}, {"src", ""}, {"rows", ""}, {"note", ""}},
+      out);
+  CS_GUARD_END
+}
 CS_API cs_status CS_CALL cs_scan_create(cs_context* h, const char* json, cs_scan** out) {
   CS_GUARD_BEGIN CS_REQUIRE_CONTEXT(ctx, h) if (!json || !out) return cropsim::capi::fail(
       CS_E_INVALID_ARGUMENT, "NULL scanner argument");
@@ -169,7 +295,9 @@ CS_API cs_status CS_CALL cs_scan_run(cs_scan* h, cs_sim* sim, int32_t day, int32
         job->status = job->cancel ? CS_E_CANCELLED : CS_OK;
       }
     } catch (...) {
-      job->status = static_cast<cs_status>(cropsim::foundation::error_from_current_exception().code);
+      auto error = cropsim::foundation::error_from_current_exception();
+      job->error = error.message;
+      job->status = static_cast<cs_status>(error.code);
     }
     job->cv.notify_all();
   });
@@ -285,7 +413,9 @@ CS_API cs_status CS_CALL cs_sim_run_to_async(cs_sim* h, int32_t day, cs_job** ou
         job->progress = 1;
       }
     } catch (...) {
-      job->status = static_cast<cs_status>(cropsim::foundation::error_from_current_exception().code);
+      auto error = cropsim::foundation::error_from_current_exception();
+      job->error = error.message;
+      job->status = static_cast<cs_status>(error.code);
     }
     job->cv.notify_all();
   });
@@ -305,7 +435,10 @@ CS_API cs_status CS_CALL cs_job_wait(cs_job* h, uint32_t timeout) {
   if (!j) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid job");
   std::unique_lock guard(j->mutex);
   j->cv.wait_for(guard, std::chrono::milliseconds(timeout), [&] { return j->status != CS_E_BUSY; });
-  return j->status;
+  auto status = j->status.load();
+  if (status != CS_OK && status != CS_E_BUSY)
+    return cropsim::capi::fail(status, j->error.empty() ? "operation cancelled" : j->error);
+  return status;
   CS_GUARD_END
 }
 CS_API cs_status CS_CALL cs_job_status(cs_job* h, cs_status* out) {
@@ -313,6 +446,8 @@ CS_API cs_status CS_CALL cs_job_status(cs_job* h, cs_status* out) {
   if (!j) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid job");
   if (!out) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL status");
   *out = j->status;
+  if (*out != CS_OK && *out != CS_E_BUSY)
+    cropsim::capi::set_last_error(j->error.empty() ? "operation cancelled" : j->error);
   return CS_OK;
   CS_GUARD_END
 }
@@ -465,6 +600,32 @@ CS_API cs_status CS_CALL cs_export_mesh(cs_sim* h, const cs_mesh_request* req, c
   cropsim::sim::export_mesh(s->value->mesh(req->day, 0, req->lod, req->organ_group_mask, req->fraction),
                             std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path))),
                             format);
+  return CS_OK;
+  CS_GUARD_END
+}
+CS_API cs_status CS_CALL cs_export_rsml(cs_sim* h, int32_t day, const char* path) {
+  CS_GUARD_BEGIN SIM_LOCK(h);
+  if (!path) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL RSML path");
+  const auto& organs = s->value->at(day).organs;
+  std::ofstream f(std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path))),
+                  std::ios::binary);
+  if (!f) return cropsim::capi::fail(CS_E_IO, "cannot write RSML");
+  f << "<?xml version=\"1.0\" "
+       "encoding=\"UTF-8\"?>\n<rsml><metadata><version>1.0</version><unit>m</unit><resolution>1</"
+       "resolution><software>CropSim simulated uncalibrated data</software></metadata><scene><plant "
+       "id=\"1\">\n";
+  std::function<void(const cropsim::sim::Organ&)> emit = [&](const auto& o) {
+    f << "<root id=\"" << o.id << "\"><geometry><polyline><point x=\"" << o.a.x << "\" y=\"" << o.a.y
+      << "\" z=\"" << o.a.z << "\"/><point x=\"" << o.b.x << "\" y=\"" << o.b.y << "\" z=\"" << o.b.z
+      << "\"/></polyline></geometry>\n";
+    for (const auto& child : organs)
+      if (child.type == "root" && child.parent == o.id) emit(child);
+    f << "</root>\n";
+  };
+  for (const auto& o : organs)
+    if (o.type == "root" && (o.parent == 0 || organs.at(o.parent - 1).type != "root")) emit(o);
+  f << "</plant></scene></rsml>\n";
+  if (!f) return cropsim::capi::fail(CS_E_IO, "RSML write failed");
   return CS_OK;
   CS_GUARD_END
 }

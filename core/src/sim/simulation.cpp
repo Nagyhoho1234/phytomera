@@ -44,6 +44,10 @@ double Simulation::param(std::string_view key, double fallback) {
   parameters_.emplace(name, v);
   return v;
 }
+std::string_view Simulation::group_variant(std::string_view group) const {
+  auto it = group_variants_.find(group);
+  return it == group_variants_.end() ? std::string_view(variant_) : std::string_view(it->second);
+}
 Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   if (!spec_.is_object()) invalid("run spec must be an object");
   const std::set<std::string> allowed{
@@ -61,10 +65,15 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
       spec_["paramset"] =
           text(template_["phenology"].value("simulation", Json::object()), "default_paramset", "");
     if (spec_.contains("paramset") && !spec_["paramset"].get<std::string>().empty()) {
-      auto p =
-          std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path.c_str()))).parent_path() /
-          "paramsets" / (spec_["paramset"].get<std::string>() + ".yaml");
-      auto ps = read_document(p.string());
+      auto selected = spec_["paramset"].get<std::string>();
+      auto template_dir = std::filesystem::path(std::u8string(path.begin(), path.end())).parent_path();
+      auto p = std::filesystem::path(std::u8string(selected.begin(), selected.end()));
+      if (p.has_extension() || selected.find_first_of("/\\") != std::string::npos) {
+        if (p.is_relative()) p = template_dir / p;
+      } else
+        p = template_dir / "paramsets" / (selected + ".yaml");
+      auto utf8 = p.u8string();
+      auto ps = read_document(std::string(utf8.begin(), utf8.end()));
       if (ps.contains("paramset") &&
           ps["paramset"].value("crop", std::string{}) != template_["crop"]["id"].get<std::string>())
         invalid("paramset crop mismatch");
@@ -116,8 +125,7 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
           invalid("override must retain evidence record");
         template_[p] = it.value();
       }
-    if (spec_.contains("variants"))
-      invalid("per-organ variant mixing is not yet implemented; select one variant");
+
     if (spec_.contains("fractal_mode") && spec_["fractal_mode"] != "anchored")
       invalid("only anchored fractal mode is implemented");
     if (spec_.contains("clock")) {
@@ -137,6 +145,21 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
     invalid("unsupported crop architecture: " + crop_);
   variant_ = spec_.value("variant", std::string("B"));
   if (variant_ != "B" && variant_ != "F" && variant_ != "S") invalid("variant must be F, B or S");
+  for (const auto* group : {"shoot", "leaves", "inflorescence", "fruit", "storage", "roots"})
+    group_variants_[group] = variant_;
+  if (spec_.contains("variants")) {
+    if (!spec_["variants"].is_object()) invalid("variants must map organ groups to F/B/S");
+    for (auto it = spec_["variants"].begin(); it != spec_["variants"].end(); ++it) {
+      if (!group_variants_.contains(it.key())) invalid("unknown organ group: " + it.key());
+      auto v = it.value().get<std::string>();
+      if (v != "F" && v != "B" && v != "S") invalid("organ variant must be F/B/S");
+      group_variants_[it.key()] = v;
+    }
+  }
+  for (const auto& [group, v] : group_variants_) {
+    (void)group;
+    if (v == "S") carbon_enabled_ = true;
+  }
   if (spec_.contains("seed") && (!spec_["seed"].is_number_unsigned() && !spec_["seed"].is_number_integer()))
     invalid("seed must be integer");
   if (spec_.contains("seed") && spec_["seed"].get<int64_t>() < 0) invalid("seed must be nonnegative");
@@ -172,7 +195,7 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   Day initial;
   initial.stage = "germination";
   initial.temperature = temp;
-  if (variant_ == "S") {
+  if (carbon_enabled_) {
     initial.seed_source_dry_g = param("initial_propagule_reserve_dm_g", crop_ == "maize"    ? .25
                                                                         : crop_ == "potato" ? 10
                                                                                             : .003);
@@ -316,13 +339,22 @@ void Simulation::step() {
   }
   for (int n = static_cast<int>(days_.back().leaf_count) + 1; n <= count; ++n) {
     double angle = divergence * n + (uniform(seed_, 1, static_cast<uint64_t>(n)) - .5) * .15;
-    Vec a{0, 0, (n - 1) * internode}, b{0, 0, n * internode};
+    auto height = [&](int rank) {
+      double h = 0;
+      for (int k = 1; k <= rank; ++k)
+        h += internode * (group_variant("shoot") == "F"
+                              ? 1 + param("fractal_internode_variation", .2) *
+                                        (uniform(seed_, 5, static_cast<uint64_t>(k)) - .5)
+                              : 1);
+      return h;
+    };
+    Vec a{0, 0, height(n - 1)}, b{0, 0, height(n)};
     auto stem = add("stem", 0, a, b, stemradius);
     double len = param("leaf_length_m", crop_ == "maize"    ? .65
                                         : crop_ == "potato" ? .18
                                                             : .4),
            w = param("leaf_width_m", crop_ == "maize" ? .06 : .14);
-    if (variant_ == "F") {
+    if (group_variant("leaves") == "F") {
       len *= .88 + .24 * uniform(seed_, 2, static_cast<uint64_t>(n));
     }
     add("leaf", stem, b, {std::cos(angle) * len, std::sin(angle) * len, b.z + len * .22}, .001, w);
@@ -411,7 +443,7 @@ void Simulation::step() {
     add("root", root, {0, 0, -depth}, {spread * std::cos(angle), spread * std::sin(angle), -depth - .08},
         .0015);
   }
-  if (variant_ == "F" && d.day == emerge + 28) {
+  if (group_variant("roots") == "F" && d.day == emerge + 28) {
     const double scale = param("fractal_root_scale", .62);
     const int depth = static_cast<int>(param("fractal_root_iterations", 3));
     lsystem::Rules rules{{'F',
@@ -493,13 +525,13 @@ void Simulation::step() {
                          std::sqrt((o.b.x - o.a.x) * (o.b.x - o.a.x) + (o.b.y - o.a.y) * (o.b.y - o.a.y) +
                                    (o.b.z - o.a.z) * (o.b.z - o.a.z)) *
                          param("structural_fresh_density_g_m3", 1e6);
-    if (variant_ != "S") {
+    if (!carbon_enabled_) {
       o.mass = o.potential_mass;
       o.dry_mass = o.mass * dry_fraction(o);
     }
   }
   // S: daily dry-matter source/sink allocation. All fluxes and reserves are gDM.
-  if (variant_ == "S") {
+  if (carbon_enabled_) {
     const double par =
         number(env, "par_mj_m2_day",
                number(env, "radiation_mj_m2_day", 15) * param("global_radiation_to_par_fraction", .5));
@@ -631,6 +663,9 @@ Json Simulation::snapshot(int day) const {
   return {{"day", d.day},
           {"crop", crop_},
           {"variant", variant_},
+          {"variants", group_variants_},
+          {"carbon_feedback",
+           carbon_enabled_ ? "whole-plant dry-matter budget; activated by any S organ group" : "disabled"},
           {"model",
            {{"name", variant_ == "F"   ? "anchored parametric L-system architecture approximation"
                      : variant_ == "S" ? "reduced radiation-use-efficiency source-sink approximation"
@@ -795,6 +830,9 @@ Json Simulation::diagnostics() const {
               {"note", "reference calendar priors scaled thermally; not a calibrated phenology model; "
                        "management remains calendar"}}}}},
           {"variant", variant_},
+          {"variants", group_variants_},
+          {"carbon_feedback",
+           carbon_enabled_ ? "whole-plant dry-matter budget; activated by any S organ group" : "disabled"},
           {"used_parameters", used_},
           {"template", template_},
           {"limits",

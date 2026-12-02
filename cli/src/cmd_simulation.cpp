@@ -23,9 +23,13 @@ cropsim::sim::Simulation load(const std::string& path) {
   if (j.value("format", std::string{}) == "cropsim-run-2") return cropsim::sim::Simulation::from_bundle(j);
   auto spec = j.contains("run_spec") ? j["run_spec"] : j;
   if (spec.contains("template")) {
-    auto p = std::filesystem::path(spec["template"].get<std::string>());
-    if (p.is_relative())
-      spec["template"] = (std::filesystem::path(path).parent_path() / p).lexically_normal().string();
+    auto text = spec["template"].get<std::string>();
+    auto p = std::filesystem::path(std::u8string(text.begin(), text.end()));
+    if (p.is_relative()) {
+      auto parent = std::filesystem::path(std::u8string(path.begin(), path.end())).parent_path();
+      auto utf8 = (parent / p).lexically_normal().u8string();
+      spec["template"] = std::string(utf8.begin(), utf8.end());
+    }
   }
   cropsim::sim::Simulation s(spec);
   if (j.contains("last_day")) s.run_to(j["last_day"].get<int>());
