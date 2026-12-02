@@ -6,6 +6,19 @@ using System.Text;
 
 namespace CropSim.Core
 {
+    /// <summary>A frozen copy of scenario input and its optional caller-selected execution horizon.</summary>
+    public sealed class ScenarioRunRequest
+    {
+        internal ScenarioRunRequest(string inputJson, int? requestedDay)
+        {
+            InputJson = inputJson;
+            RequestedDay = requestedDay;
+        }
+
+        public string InputJson { get; }
+        public int? RequestedDay { get; }
+    }
+
     [Serializable]
     public sealed class DaySummary
     {

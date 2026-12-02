@@ -94,9 +94,10 @@ namespace CropSim.Native
             Alive(); var data = Encoding.UTF8.GetBytes(path + "\0"); var kind = Encoding.UTF8.GetBytes("json\0");
             fixed (byte* p = data) fixed (byte* f = kind) Check(_core.Functions.cs_export_organs(_simulation, day, p, f));
         }
-        public NativeJob RunUntilEndAsync()
+        public NativeJob RunUntilEndAsync() => RunToAsync(-1);
+        public NativeJob RunToAsync(int day)
         {
-            Alive(); IntPtr job = IntPtr.Zero; Check(_runAsync(_simulation, -1, &job)); return new NativeJob(_core, _context, job);
+            Alive(); IntPtr job = IntPtr.Zero; Check(_runAsync(_simulation, day, &job)); return new NativeJob(_core, _context, job);
         }
         public string Snapshot(int day)
         {

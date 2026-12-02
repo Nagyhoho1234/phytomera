@@ -34,9 +34,7 @@ namespace CropSim.Runtime
         VisualElement _root;
         Label _status, _day;
         SliderInt _slider;
-        DropdownField _crop, _variant, _paramset;
-        TextField _seed;
-        Button _run;
+        ScenarioEditorPanel _scenarioEditor;
         Toggle _cloudToggle;
         MetricsChart _chart;
         Foldout _parametersPanel;
@@ -86,7 +84,7 @@ namespace CropSim.Runtime
                     object next = null; bool moved = false; Exception failure = null;
                     try { moved = stack.Peek().MoveNext(); if (moved) next = stack.Peek().Current; }
                     catch (Exception e) { failure = e; }
-                    if (failure != null) { _busy = false; _run?.SetEnabled(true); Fail(failure); yield break; }
+                    if (failure != null) { _busy = false; _scenarioEditor?.SetCanRun(true); Fail(failure); yield break; }
                     if (!moved) { (stack.Pop() as IDisposable)?.Dispose(); continue; }
                     if (next is IEnumerator nested) stack.Push(nested); else yield return next;
                 }
@@ -108,13 +106,20 @@ namespace CropSim.Runtime
             {
                 _core = NativeCore.Load(NativePaths.ResolveDll(), Application.isEditor ? NativeCore.DefaultShadowDir(NativePaths.ProjectRoot) : null);
                 _context = _core.CreateContext();
-                _status.text = "Ready. Choose crop, parameter set and model variant.";
+                _status.text = "Ready. Choose crop, parameter set and model profile.";
             }
             catch (Exception e) { Fail(e); yield break; }
             yield return null;
             string spec = Arg("-runSpec");
             if (HasArg("-bundle")) yield return RunScenario("{}", Arg("-bundle"));
-            else if (spec != null) yield return RunScenario(File.ReadAllText(spec));
+            else if (spec != null)
+            {
+                string json = File.ReadAllText(spec);
+                int? day = ScenarioModel.ReadRequestedDay(Arg("-runDay"));
+                if (JObject.Parse(json).ContainsKey("run_spec_version"))
+                    json = ScenarioModel.Parse(json, Path.GetDirectoryName(Path.GetFullPath(spec))).PrepareRun(day).InputJson;
+                yield return RunScenario(json, requestedDay: day);
+            }
             else if (HasArg("-selftest") || HasArg("-capture")) yield return RunScenario(DefaultSpec(Arg("-crop", "tomato"), Arg("-variant", "B"), 42, Arg("-paramset")));
             if (HasArg("-scan") && Report != null)
             {
@@ -144,7 +149,6 @@ namespace CropSim.Runtime
         }
         void SetupUi()
         {
-            string priorCrop = _crop?.value ?? "tomato", priorVariant = _variant?.value ?? "B", priorSet = _paramset?.value ?? "default", priorSeed = _seed?.value ?? "42";
             var document = GetComponent<UIDocument>() ?? gameObject.AddComponent<UIDocument>(); document.panelSettings = Panel;
             _root = document.rootVisualElement; _root.Clear(); _root.style.unityFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             _root.style.color = new Color(.88f, .94f, 1); _root.style.fontSize = 14;
@@ -153,12 +157,11 @@ namespace CropSim.Runtime
             var heading = new Label(Labels.Get("title", _language)); heading.style.fontSize = 20; heading.style.unityFontStyleAndWeight = FontStyle.Bold; side.Add(heading);
             side.Add(new Label(Labels.Get("evidence", _language)) { style = { whiteSpace = WhiteSpace.Normal, fontSize = 11 } });
             var language = new DropdownField("Language / Nyelv", new List<string> { "en", "hu" }, _language == "hu" ? 1 : 0); language.RegisterValueChangedCallback(e => { _language = e.newValue; if (Report != null) Report.Language = _language; SetupUi(); }); side.Add(language);
-            var crops = new List<string> { "tomato", "maize", "potato" }; _crop = new DropdownField(Labels.Get("crop", _language), crops, Math.Max(0, crops.IndexOf(priorCrop))); side.Add(_crop);
-            _paramset = new DropdownField("Parameter set", new List<string> { "default" }, 0); side.Add(_paramset); _crop.RegisterValueChangedCallback(e => RefreshParamsets()); RefreshParamsets();
-            if (_paramset.choices.Contains(priorSet)) _paramset.SetValueWithoutNotify(priorSet);
-            var variants = new List<string> { "B", "F", "S" }; _variant = new DropdownField("Model", variants, Math.Max(0, variants.IndexOf(priorVariant))); side.Add(_variant);
-            _seed = new TextField("Seed") { value = priorSeed }; side.Add(_seed);
-            _run = new Button(() => { if (!ulong.TryParse(_seed.value, out ulong seed)) { _status.text = "Seed must be an unsigned integer."; return; } StartCoroutine(Guarded(RunScenario(DefaultSpec(_crop.value, _variant.value, seed, _paramset.value)))); }) { text = Labels.Get("run", _language) }; side.Add(_run);
+            _scenarioEditor ??= new ScenarioEditorPanel(DataDirectory, OutputDirectory,
+                request => StartCoroutine(Guarded(RunScenario(request.InputJson, requestedDay: request.RequestedDay))));
+            _scenarioEditor.SetLanguage(_language);
+            _scenarioEditor.SetCanRun(!_busy);
+            side.Add(_scenarioEditor);
             side.Add(new Button(() => _activeJob?.Cancel()) { text = "Cancel active job" });
             var play = new Button(() => Timeline.Playing = !Timeline.Playing) { text = Labels.Get("play", _language) }; side.Add(play);
             side.Add(new Button(() => { Timeline.Step(); ShowIndex(Timeline.Index); }) { text = Labels.Get("step", _language) });
@@ -174,7 +177,8 @@ namespace CropSim.Runtime
             side.Add(new Button(Export) { text = Labels.Get("export", _language) });
             side.Add(new Button(() => { if (!_busy && !Recording && Simulation != null) { try { Simulation.SaveBundle(Path.Combine(OutputDirectory, "run.csim.json")); _status.text = "Standalone run bundle saved."; } catch (Exception e) { Fail(e); } } }) { text = "Save standalone run bundle" });
             var loadPath = new TextField("Bundle path") { value = Path.Combine(OutputDirectory, "run.csim.json") }; side.Add(loadPath);
-            side.Add(new Button(() => StartCoroutine(Guarded(RunScenario("{}", loadPath.value)))) { text = "Load run bundle" });
+            var resumeBundle = new Toggle("Continue bundle to endpoint"); side.Add(resumeBundle);
+            side.Add(new Button(() => StartCoroutine(Guarded(RunScenario("{}", loadPath.value, resumeBundle: resumeBundle.value)))) { text = "Load run bundle" });
             side.Add(new Button(() => { if (!_busy && !Recording && Simulation != null) { try { Simulation.ExportMesh(Path.Combine(OutputDirectory, "plant_day_" + CurrentDay + ".obj"), CurrentDay); Simulation.ExportOrgans(Path.Combine(OutputDirectory, "organs_day_" + CurrentDay + ".json"), CurrentDay); _status.text = "Geometry and organ records saved."; } catch (Exception e) { Fail(e); } } }) { text = "Export current geometry and organs" });
             side.Add(new Button(() => StartCoroutine(Guarded(ScanCurrent(false)))) { text = "Scan current day (soil occludes)" });
             side.Add(new Button(() => StartCoroutine(Guarded(ScanCurrent(true)))) { text = "Scan see-through soil (FICTION)" });
@@ -185,82 +189,94 @@ namespace CropSim.Runtime
             _status = new Label { text = _busy ? "Running…" : "Ready.", style = { whiteSpace = WhiteSpace.Normal, marginTop = 10 } }; side.Add(_status);
             if (Timeline.Days.Count != 0) ShowIndex(Timeline.Index);
         }
-        void RefreshParamsets()
-        {
-            string directory = Path.Combine(DataDirectory, "crops", _crop.value, "paramsets");
-            _paramset.choices = new List<string> { "default" };
-            if (Directory.Exists(directory)) _paramset.choices.AddRange(Directory.GetFiles(directory, "*.yaml").Select(Path.GetFileNameWithoutExtension).OrderBy(x => x));
-            _paramset.SetValueWithoutNotify("default");
-        }
-        public IEnumerator RunScenario(string json, string bundlePath = null)
+        public IEnumerator RunScenario(string json, string bundlePath = null, int? requestedDay = null, bool resumeBundle = true)
         {
             if (_busy || Recording) yield break;
-            _busy = true; _run.SetEnabled(false); Timeline.Playing = false;
-            Timeline.Load(Array.Empty<DaySummary>()); _mesh.Clear(); _final = null;
-            _showCloud = false; _renderer.enabled = true; _cloudToggle?.SetValueWithoutNotify(false);
-            Exception failure = null;
+            _busy = true;
+            _scenarioEditor.SetCanRun(false);
+            bool wasPlaying = Timeline.Playing;
+            Timeline.Playing = false;
+            SimulationSession candidate = null;
+            bool published = false;
             try
             {
-                _cloud?.Dispose(); _cloud = null; _scanner?.Dispose(); _scanner = null; _scanDay = -1;
-                Simulation?.Dispose(); Simulation = null; Report = null;
-                Simulation = bundlePath == null ? new SimulationSession(_core, _context, json) : SimulationSession.LoadBundle(_core, _context, bundlePath);
-                var input = JObject.Parse(json);
-                var initial = JObject.Parse(Simulation.Snapshot(0));
-                string diagnostics = Simulation.Diagnostics();
-                var provenance = JObject.Parse(diagnostics);
-                Report = new RunReport { Crop = initial.Value<string>("crop") ?? "", Variant = initial.Value<string>("variant") ?? "B", Seed = ulong.Parse(provenance["seed"]?.ToString(Formatting.None) ?? "42", CultureInfo.InvariantCulture), Language = _language, Provenance = diagnostics };
-                Report.ProvenanceSummary = "Template hash " + provenance["template_hash"]?.ToString(Formatting.None) + ". " + provenance["limits"]?.ToString() + " Full source records: provenance.json.";
-                _activeJob = Simulation.RunUntilEndAsync();
-            }
-            catch (Exception e) { failure = e; }
-            if (failure != null) { _busy = false; _run.SetEnabled(true); Fail(failure); yield break; }
-            while (_activeJob != null)
-            {
-                bool done = false;
-                try { done = _activeJob.IsComplete; _status.text = "Simulating " + Math.Round(100 * _activeJob.Progress) + "%"; }
-                catch (Exception e) { failure = e; done = true; }
-                if (done)
+                candidate = bundlePath == null ? new SimulationSession(_core, _context, json) : SimulationSession.LoadBundle(_core, _context, bundlePath);
+                if (bundlePath == null || resumeBundle)
                 {
-                    try { if (failure == null) _activeJob.Complete(); }
-                    catch (Exception e) { failure = e; }
+                    _activeJob = candidate.RunToAsync(requestedDay ?? -1);
+                    try
+                    {
+                        while (!_activeJob.IsComplete)
+                        {
+                            _status.text = "Simulating " + Math.Round(100 * _activeJob.Progress) + "%";
+                            yield return null;
+                        }
+                        _activeJob.Complete();
+                    }
                     finally { _activeJob.Dispose(); _activeJob = null; }
-                    break;
                 }
-                yield return null;
+
+                var initial = JObject.Parse(candidate.Snapshot(0));
+                string diagnostics = candidate.Diagnostics();
+                var provenance = JObject.Parse(diagnostics);
+                var report = new RunReport { Crop = initial.Value<string>("crop") ?? "", Variant = initial.Value<string>("variant") ?? "B", Seed = ulong.Parse(provenance["seed"]?.ToString(Formatting.None) ?? "42", CultureInfo.InvariantCulture), Provenance = diagnostics };
+                report.ProvenanceSummary = "Template hash " + provenance["template_hash"]?.ToString(Formatting.None) + ". " + provenance["limits"]?.ToString() + " Full source records: provenance.json.";
+                int finalDay = candidate.CurrentDay;
+                JObject final = initial;
+                for (int day = 0; day <= finalDay; day++)
+                {
+                    final = day == 0 ? initial : JObject.Parse(candidate.Snapshot(day));
+                    var summary = new DaySummary { Day = day, Stage = final.Value<string>("stage") ?? "", StateHash = candidate.StateHash(day) };
+                    if (final["metrics"] is JObject metrics)
+                        foreach (var property in metrics.Properties())
+                            if (property.Value.Type == JTokenType.Float || property.Value.Type == JTokenType.Integer) summary.Metrics[property.Name] = property.Value.Value<double>();
+                    report.Days.Add(summary);
+                    if (day % 30 == 0) { _status.text = "Reading day " + day + " / " + finalDay; yield return null; }
+                }
+                var firstHarvest = report.Days.FirstOrDefault(day => day.Get("harvest_g") > 0);
+                var lifecycle = final["lifecycle"];
+                string stop = lifecycle?["stop_reason"]?.Value<string>();
+                if (string.IsNullOrEmpty(stop)) stop = requestedDay.HasValue ? "requested day " + requestedDay.Value : "stored horizon";
+                report.Lifecycle = stop + "; last day " + finalDay + "; configured earliest harvest " + (lifecycle?["first_harvest_day"]?.ToString() ?? "not specified") + "; actual first harvest " + (firstHarvest == null ? "not reached" : firstHarvest.Day.ToString(CultureInfo.InvariantCulture)) + ". Maturity, harvest and management termination are separate events.";
+                report.Language = _language;
+                var mesh = candidate.GetMesh(finalDay);
+
+                // Publish playback only after the native job and its readback succeed.
+                _cloud?.Dispose(); _cloud = null; _scanner?.Dispose(); _scanner = null; _scanDay = -1;
+                _showCloud = false; _renderer.enabled = true; _cloudToggle?.SetValueWithoutNotify(false);
+                Simulation?.Dispose(); Simulation = candidate; candidate = null;
+                Report = report; _final = final;
+                Timeline.Load(report.Days); _slider.highValue = Math.Max(0, Timeline.Days.Count - 1); _chart.Days = Timeline.Days;
+                published = true;
+                ShowIndex(Timeline.Days.Count - 1, mesh); FitCamera();
+                _status.text = "Completed: " + report.Crop + ", " + report.Lifecycle;
+                RefreshEvidence();
+                if (bundlePath == null) File.WriteAllText(Path.Combine(OutputDirectory, "run_spec.json"), json);
+                File.WriteAllText(Path.Combine(OutputDirectory, "provenance.json"), report.Provenance);
+                Debug.Log("[CropSim] crop=" + report.Crop + " final_day=" + finalDay + " hash=" + Timeline.Current.StateHash + " " + report.Lifecycle);
             }
-            if (failure != null) { _busy = false; _run.SetEnabled(true); Fail(failure); yield break; }
-            int finalDay = Simulation.CurrentDay;
-            for (int day = 0; day <= finalDay; day++)
+            finally
             {
-                JObject snapshot = JObject.Parse(Simulation.Snapshot(day));
-                var summary = new DaySummary { Day = day, Stage = snapshot.Value<string>("stage") ?? "", StateHash = Simulation.StateHash(day) };
-                var metrics = snapshot["metrics"] as JObject;
-                if (metrics != null) foreach (var property in metrics.Properties()) if (property.Value.Type == JTokenType.Float || property.Value.Type == JTokenType.Integer) summary.Metrics[property.Name] = property.Value.Value<double>();
-                Report.Days.Add(summary); _final = snapshot;
-                if (day % 30 == 0) { _status.text = "Reading day " + day + " / " + finalDay; yield return null; }
+                candidate?.Dispose();
+                if (!published) Timeline.Playing = wasPlaying;
+                _busy = false;
+                _scenarioEditor.SetCanRun(true);
             }
-            var firstHarvest = Report.Days.FirstOrDefault(day => day.Get("harvest_g") > 0);
-            Report.Lifecycle = (_final["lifecycle"]?["stop_reason"]?.ToString() ?? "configured endpoint") + "; last day " + finalDay + "; configured earliest harvest " + (_final["lifecycle"]?["first_harvest_day"]?.ToString() ?? "not specified") + "; actual first harvest " + (firstHarvest == null ? "not reached" : firstHarvest.Day.ToString(CultureInfo.InvariantCulture)) + ". Maturity, harvest and management termination are separate events.";
-            Timeline.Load(Report.Days); _slider.highValue = Math.Max(0, Timeline.Days.Count - 1); _chart.Days = Timeline.Days;
-            _busy = false; _run.SetEnabled(true); ShowIndex(Timeline.Days.Count - 1); FitCamera();
-            _status.text = "Completed: " + Report.Crop + ", " + Report.Lifecycle;
-            RefreshEvidence();
-            File.WriteAllText(Path.Combine(OutputDirectory, "run_spec.json"), json); File.WriteAllText(Path.Combine(OutputDirectory, "provenance.json"), Report.Provenance);
-            Debug.Log("[CropSim] crop=" + Report.Crop + " final_day=" + finalDay + " hash=" + Timeline.Current.StateHash + " " + Report.Lifecycle);
         }
-        public void ShowIndex(int index)
+        public void ShowIndex(int index) => ShowIndex(index, null);
+        void ShowIndex(int index, MeshCopy copy)
         {
             if (Simulation == null || Timeline.Days.Count == 0) return;
             var summary = Timeline.SeekIndex(index); _slider.SetValueWithoutNotify(Timeline.Index);
             _day.text = Labels.Get("day", _language) + " " + summary.Day + " · " + summary.Stage + "\nheight " + summary.Get("height_m").ToString("F3", CultureInfo.InvariantCulture) + " m · leaf area " + summary.Get("leaf_area_m2").ToString("F3", CultureInfo.InvariantCulture) + " m²";
-            var copy = Simulation.GetMesh(summary.Day); var positions = new Vector3[copy.Vertices.Length]; var normals = new Vector3[positions.Length]; var colors = new Color32[positions.Length];
+            copy ??= Simulation.GetMesh(summary.Day); var positions = new Vector3[copy.Vertices.Length]; var normals = new Vector3[positions.Length]; var colors = new Color32[positions.Length];
             for (int i = 0; i < positions.Length; i++) { var v = copy.Vertices[i]; positions[i] = new Vector3(v.x, v.y, v.z); normals[i] = new Vector3(v.nx, v.ny, v.nz); colors[i] = new Color32((byte)v.rgba, (byte)(v.rgba >> 8), (byte)(v.rgba >> 16), (byte)(v.rgba >> 24)); }
             _mesh.Clear(); _mesh.vertices = positions; _mesh.normals = normals; _mesh.colors32 = colors; _mesh.triangles = copy.Indices; _mesh.RecalculateBounds(); _chart?.MarkDirtyRepaint();
         }
         IEnumerator ScanCurrent(bool fiction)
         {
             if (_busy || Recording || Simulation == null || Timeline.Days.Count == 0) yield break;
-            Timeline.Playing = false; _busy = true; _run.SetEnabled(false); int day = CurrentDay;
+            Timeline.Playing = false; _busy = true; _scenarioEditor.SetCanRun(false); int day = CurrentDay;
             Exception failure = null;
             try
             {
@@ -314,7 +330,7 @@ namespace CropSim.Runtime
                 _status.text = points.Length + " simulated TLS returns (" + _plantReturns + " plant) at day " + day + (fiction ? "; see-through soil FICTION." : "; soil occludes underground organs.");
             }
             catch (Exception e) { Fail(e); }
-            finally { _busy = false; _run.SetEnabled(true); }
+            finally { _busy = false; _scenarioEditor.SetCanRun(true); }
         }
         float below() => _mesh.bounds.min.y;
         void FitCamera()
@@ -327,7 +343,22 @@ namespace CropSim.Runtime
         {
             if (_parametersPanel == null) return; _parametersPanel.contentContainer.Clear();
             if (Report == null) return;
-            var parameters = JObject.Parse(Report.Provenance)["used_parameters"] as JObject;
+            var provenance = JsonConvert.DeserializeObject<JObject>(Report.Provenance, new JsonSerializerSettings { DateParseHandling = DateParseHandling.None });
+            if (provenance["resolved_inputs"] is JObject resolved)
+            {
+                var lifecycle = resolved["lifecycle"];
+                var forcing = resolved["forcing"];
+                var info = resolved["scenario_info"] as JObject;
+                var initialization = (JObject)resolved["initial_state"];
+                string origin = (initialization?["calendar_origin"] as JObject)?.Value<string>("v") ?? "crop calendar origin";
+                string propagule = (initialization?["propagule"] as JObject)?.Value<string>("v") ?? "propagule";
+                string label = (string)info?["label"] ?? (string)info?["id"] ?? (string)resolved["crop"];
+                string summary = label + " · " + resolved["paramset"] + " · " + resolved["model_profile"]?["id"] + " · seed " + resolved["biological_seed"]
+                    + "\nDay 0 · " + origin + " · " + propagule
+                    + "\n" + forcing?["temperature_source"] + " forcing · " + lifecycle?["endpoint_kind"] + " endpoint · safety day " + lifecycle?["safety_max_days"];
+                _parametersPanel.Add(new Label(summary) { style = { whiteSpace = WhiteSpace.Normal, fontSize = 11, marginBottom = 5 } });
+            }
+            var parameters = provenance["used_parameters"] as JObject;
             if (parameters == null) return;
             foreach (var parameter in parameters.Properties())
             {
