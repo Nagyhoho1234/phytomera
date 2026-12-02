@@ -27,3 +27,8 @@ Started 2026-12-02. Orchestrator owns coordination, review, clean merges and thi
 ## Binding constraints
 
 Preserve both project scopes and research assets; Project 1 first. No biological algorithm changes in Wave 0. Keep current S gDM comparator, crop-specific origins/endpoints and named sets/F/B/S. A2-008, A2-012, A2-014 and A2-026 holds persist until supported by evidence. No parameter promotion from candidate tables. Four agents maximum including coordinator. All worker handoffs must be saved before reassignment.
+## Wave 0 verification checkpoint
+
+Baseline worker rebuilt main runtime at 487d65e. Inspected out/logs/sp-w0-baseline/main-msvc-test.log: native 80/80, Python 196 passed, C# 14 functional checks passed. These are current baseline results, not acceptance of pending SP-01 changes. Independent frozen fixtures and isolated new-test verification remain running. Native compute slot remains with baseline worker until its handoff. Contract owner additionally authorized a narrow run_to forcing-coverage preflight for opt-in v1 only; no step algorithm edits.
+
+Scientific audit preliminary finding: A2-026 Table 1 physical p. 2 and Fig. 2A caption physical p. 5 disagree (g/root versus g/plant). Full mechanism stays held; final audit pending.
