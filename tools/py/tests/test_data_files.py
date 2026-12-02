@@ -18,9 +18,9 @@ from cropsim_tools.template.position import PositionError, parse_position, parse
 CROPS = ["tomato", "potato", "maize"]
 
 
-def test_three_crops_and_five_paramsets_exist(crop_files, paramset_files):
+def test_three_crops_and_seven_paramsets_exist(crop_files, paramset_files):
     assert [p.stem for p in crop_files] == ["maize", "potato", "tomato"]
-    assert sorted(p.stem for p in paramset_files) == ["bintje", "calypso", "counter", "merlice", "modern_hybrid"]
+    assert sorted(p.stem for p in paramset_files) == ["bintje", "calypso", "counter", "determinate_reference", "merlice", "modern_hybrid", "tps_reference"]
 
 
 @pytest.mark.parametrize("crop", CROPS)
@@ -36,7 +36,8 @@ def test_paramsets_pass(crops_dir, registry, crop):
         report = check_file(p, paramset=True, registry=registry)
         assert report.ok, (p, [d.to_dict() for d in report.errors])
         data = load_yaml(p)
-        assert data["paramset"]["status"] == "stub"
+        assert data["paramset"]["status"] == "filled"
+        assert data["overrides"], p
         assert data["maps"], p
 
 
@@ -147,17 +148,21 @@ def test_all_data_is_lf_and_utf8():
 
 def test_cli_exit_codes(tmp_path: Path):
     py = sys.executable
-    ok = subprocess.run([py, "-I", "-m", "cropsim_tools.template", "check", str(data_dir() / "crops" / "maize" / "maize.yaml")],
+    # Bootstrap the checked-out source even when the venv has another editable worktree installed.
+    source = str(Path(__file__).resolve().parents[1])
+    bootstrap = f"import sys,runpy;sys.path.insert(0,{source!r});runpy.run_module('cropsim_tools.template',run_name='__main__')"
+    command = [py, "-I", "-c", bootstrap]
+    ok = subprocess.run(command + ["check", str(data_dir() / "crops" / "maize" / "maize.yaml")],
                         capture_output=True, text=True, encoding="utf-8")
     assert ok.returncode == 0, ok.stdout + ok.stderr
     bad = tmp_path / "bad.yaml"
     bad.write_text("schema_version: '0.3'\ncrop: {id: x}\n", encoding="utf-8")
-    res = subprocess.run([py, "-I", "-m", "cropsim_tools.template", "check", "--json", str(bad)],
+    res = subprocess.run(command + ["check", "--json", str(bad)],
                          capture_output=True, text=True, encoding="utf-8")
     assert res.returncode == 2
     report = json.loads(res.stdout)
     assert report["ok"] is False
     assert report["files"][0]["error_count"] > 0
-    missing = subprocess.run([py, "-I", "-m", "cropsim_tools.template", "check", str(tmp_path / "nope.yaml")],
+    missing = subprocess.run(command + ["check", str(tmp_path / "nope.yaml")],
                              capture_output=True, text=True, encoding="utf-8")
     assert missing.returncode == 2

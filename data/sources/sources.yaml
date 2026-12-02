@@ -508,3 +508,28 @@ sources:
     map_candidate:
     - potato-021
     note: 'same DOI as manifest id potato-021 (manifest status: OA-download-blocked); located at snippet level, no map read'
+  tomato-001:
+    citation: Lilac Pnueli; Lea Carmel-Goren; Dana Hareven; Tamar Gutfinger; John Paul Alvarez; Martin W. Ganal; Dani Zamir;
+      Eliezer Lifschitz (1998) The SELF-PRUNING gene of tomato regulates vegetative to reproductive switching of sympodial meristems
+      and is the ortholog of CEN and TFL1. Development
+    doi: 10.1242/dev.125.11.1979
+    class: A
+    status: mapped
+    map:
+    - tomato-001
+  potato-024:
+    citation: Carolina Celis-Gamboa; P.C. Struik; Evert Jacobsen; Richard G. F. Visser (2003) Temporal dynamics of tuber formation
+      and related processes in a crossing population of potato (Solanum tuberosum). Annals of Applied Biology
+    doi: 10.1111/j.1744-7348.2003.tb00284.x
+    class: A
+    status: mapped
+    map:
+    - potato-024
+  maize-092:
+    citation: Yang HS, Dobermann A, Cassman KG, Walters DT (2006) Features, Applications,
+      and Limitations of the Hybrid-Maize Simulation Model. Agronomy Journal
+    doi: 10.2134/agronj2005.0162
+    class: C
+    status: mapped
+    map:
+    - maize-092

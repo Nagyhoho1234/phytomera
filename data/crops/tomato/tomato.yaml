@@ -131,13 +131,237 @@ yield:
   colour_sequence: {v: [green, breaker, turning, pink, light red, red], conf: E}
   growth_curve: {v: "sigmoid (Gompertz or Richards)", conf: M, src: [tomato-056, tomato-072], note: "fruit growth periods in clocks fruit_period_de_koning and fruit_period_tomsim"}
 phenology:
+  lifecycle:
+    origin:
+      v: sowing
+      conf: D
+      note: Day zero before emergence; transplanting does not reset plant age.
+    endpoint_kind:
+      v: management
+      conf: D
+      note: Managed season endpoint, independent of organism death.
+    emergence_day:
+      v: 7
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+      min: 5
+      max: 28
+    physiological_maturity_day:
+      v: null
+      conf: D
+      note: 'No single whole-plant maturity: fruit cohorts mature separately.'
+      unit: d
+    first_harvest_day:
+      v: 114
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+      min: 90
+      max: 190
+    harvest_interval_day:
+      v: 7
+      conf: D
+      note: Seven-day tomato picking; zero means one harvest event.
+      unit: d
+    management_termination_day:
+      v: 300
+      conf: D
+      note: Configured end of season; not intrinsic lifespan.
+      unit: d
+    safety_max_days:
+      v: 400
+      conf: D
+      note: Numerical guard; report safety stop separately from crop maturity.
+      unit: d
+    harvest_ends_plant:
+      v: false
+      conf: D
+      note: Harvest and death are distinct events.
+    shoot_cessation_day:
+      v: null
+      conf: D
+      note: Shoot cessation is not plant death.
+      unit: d
+    organism_life_history:
+      v: tender_perennial_managed_as_annual
+      conf: D
+      note: One managed season is represented.
+  simulation:
+    internode_length_m:
+      v: 0.06
+      conf: E
+      note: Counter0.0515-0.0652m visual proxy; not Calypso calibration.
+      unit: m
+      src:
+      - tomato-072
+      rows:
+      - tomato-072:p45
+      min: 0.0515
+      max: 0.0652
+    stem_radius_m:
+      v: 0.005
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    leaf_length_m:
+      v: 0.35
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    leaf_width_m:
+      v: 0.22
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    leaf_expansion_days:
+      v: 14
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    leaf_senescence_days:
+      v: 80
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    root_depth_m:
+      v: 1.0
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    root_spread_m:
+      v: 0.5
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    root_growth_days:
+      v: 90
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    flowering_day:
+      v: 55
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    fruit_growth_days:
+      v: 59
+      conf: E
+      note: 20C interpolation of measured62d at19C and56d at21C; dynamic fruit table takes precedence.
+      unit: d
+      src:
+      - tomato-056
+      rows:
+      - tomato-056:p57
+      min: 49
+      max: 72
+    fruit_radius_m:
+      v: 0.026
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    fruit_mass_g:
+      v: 75
+      conf: E
+      note: Commercial50-95g proxy; not potential fruit mass.
+      unit: g
+      src:
+      - tomato-056
+      rows:
+      - tomato-056:p165
+      min: 50
+      max: 95
+    fruit_per_truss:
+      v: 7
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    first_reproductive_node:
+      v: 9
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    leaves_per_reproductive_unit:
+      v: 3
+      conf: M
+      note: Continuing sympodial unit, not a plant-death rule.
+      unit: count
+      src:
+      - tomato-072
+      rows:
+      - tomato-072:p25-26
+    max_leaf_count:
+      v: 100
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    leaf_appearance_per_day:
+      v: 0.42
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: per_day
+    tuber_count:
+      v: 0
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    tuber_depth_m:
+      v: 0
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    ear_node_offset_from_top:
+      v: 0
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    assimilation_rue_g_mj:
+      v: 2.5
+      conf: E
+      unit: g_per_MJ_PAR
+      note: Estimated g dry matter per MJ intercepted PAR; stand-scale proxy, not validated single-plant assimilation.
+    default_paramset:
+      v: calypso
+      conf: D
+      note: Reference scenario prior; not a measured cultivar calibration.
+    leaf_clock:
+      v: tomato_log_rate
+      conf: D
+      note: Coefficients must stay paired with the named clock response and origin.
+    leaf_phyllochron:
+      v: 32.5
+      conf: M
+      note: Inactive Merlice alternative in default log-rate configuration.
+      unit: degC_day
+      src:
+      - tomato-038
+      rows:
+      - tomato-038:p5
+    leaf_base_temp:
+      v: 4
+      conf: M
+      note: Merlice leaf base only.
+      unit: degC
+      src:
+      - tomato-038
+      rows:
+      - tomato-038:p5
+    sympodial_leaf_count:
+      v: 3
+      conf: M
+      note: Normal SP continuing units; self-pruning units progressively shorten, not a universal rigid3-2-1 sequence.
+      unit: count
+      src:
+      - tomato-001
+      rows:
+      - tomato-001:p1-3
   master_scale: {v: "BBCH solanaceous fruit, with 3-digit per-truss codes (501.., 601.., 701..)", conf: L, src: [Feller95]}
   development_clock:
     default: {v: "rate laws in ln(T) for trusses, leaves and fruit growth period, integrated daily", conf: M, src: [tomato-056, tomato-072], note: "clocks truss_appearance, leaf_initiation, fruit_period_de_koning"}
     alt: {v: "thermal time at base 4 degC with a phyllochron of 29-48 degC_day per phytomer by cultivar and fit, 32.5 for 'Merlice'", conf: M, src: [tomato-038], rows: ["tomato-038:p5", "tomato-038:p8", "tomato-038:p14"], note: "clock thermal_time_base4"}
     why: {v: "at base 10 degC the measured fruit growth periods give 503-632 degC_day, not a constant", conf: M, src: [tomato-056], rows: ["tomato-056:p57"], note: "derived from tomato-056 p57; the 10 degC base of v0.1 is dropped"}
   stop_rule:
-    rule: {v: "an indeterminate plant has no natural end; the run stops after a set number of trusses", conf: D}
+    rule: {v: "indeterminate continuation is unrestricted; truss limit is an optional management cap on new shoots; lifecycle controls the season endpoint", conf: D}
     truss_limit: {v: 7, unit: count, conf: E, note: "option table: integer, default 7"}
   stages:
     - {id: germination, bbch: "00-09", scale: BBCH, label: {en: Germination to emergence, hu: Csírázástól a kelésig}, timing: {v: 7.5, min: 5, max: 10, unit: d, conf: E, note: "5-10 days at 20-25 degC; v = midpoint, no default in plan"}}
@@ -159,8 +383,8 @@ phenology:
       effect: {v: "anthesis, fruit set, fruit growth, colour change, each truss on its own clock", conf: D}
     - id: run_end
       stage: {v: end_of_run, conf: D}
-      trigger: {v: "truss count reaches the configured limit", conf: D}
-      effect: {v: "run ends", conf: D}
+      trigger: {v: "explicit topping enabled and truss count reaches the configured limit", conf: D}
+      effect: {v: "new shoot production stops; existing fruit cohorts continue ripening until lifecycle endpoint", conf: D}
 clocks:
   - id: truss_appearance
     process: truss_appearance
@@ -273,172 +497,346 @@ management_events:
     enabled: {v: true, conf: D, note: "default 'remove ripe trusses' from the run-spec example in design 4.4"}
     trigger: {v: "ripe colour", conf: D}
 scenario_options:
-  - id: growth_habit
-    label: {en: "Growth habit", hu: "Növekedési típus"}
-    kind: choice
-    default: indeterminate
-    values:
-      - id: indeterminate
-        label: {en: "indeterminate", hu: "folytonos növekedésű"}
-        overrides:
-          "variant.growth_habit": {v: indeterminate, conf: D}
-          "axes[sympodial_unit].indeterminate": {v: true, conf: E, note: "repeats without limit"}
-      - id: determinate
-        label: {en: "determinate (self-pruning, sp)", hu: "determinált (önlecsonkoló, sp)"}
-        overrides:
-          "variant.growth_habit": {v: determinate, conf: D, note: "self-pruning, sp"}
-          "axes[sympodial_unit].indeterminate": {v: false, conf: L, src: [Pnueli98], note: "units shorten progressively until two successive inflorescences end the shoot"}
-  - id: growing_system
-    label: {en: "Growing system", hu: "Termesztési rendszer"}
-    kind: choice
-    default: greenhouse_trellised
-    note: "stem mechanics and root-system effects have no template values yet"
-    values:
-      - id: greenhouse_trellised
-        label: {en: "greenhouse, trellised (single stem on a string)", hu: "üvegház, felkötözött (egy szár zsinegen)"}
-        overrides:
-          "scenario.growing_system": {v: greenhouse_trellised, conf: D}
-          "axes[side_shoot].removal_in_greenhouse": {v: true, conf: E, note: "removed in greenhouse practice"}
-      - id: field_bush
-        label: {en: "field bush (unpruned, unsupported)", hu: "szabadföldi bokor (metszetlen, támasz nélkül)"}
-        overrides:
-          "scenario.growing_system": {v: field_bush, conf: D}
-          "axes[side_shoot].removal_in_greenhouse": {v: false, conf: D, note: "unpruned"}
-  - id: propagation
-    label: {en: "Propagation", hu: "Szaporítás"}
-    kind: choice
-    default: transplanted
-    values:
-      - id: transplanted
-        label: {en: "transplanted", hu: "palántázott"}
-        overrides:
-          "roots.system": {v: "fibrous system with adventitious roots on hypocotyl and buried stem", conf: L, src: [scoping_snippet], note: "transplants tend to a fibrous system; extension sources"}
-      - id: direct_seeded
-        label: {en: "direct-seeded", hu: "közvetlen vetésű"}
-        overrides:
-          "roots.system": {v: "taproot with laterals, plus adventitious stem roots", conf: L, src: [scoping_snippet], note: "seed-grown plants keep a taproot; extension sources"}
-  - id: side_shoot_removal
-    label: {en: "Side-shoot removal", hu: "Hónaljhajtások eltávolítása"}
-    kind: boolean
-    default: true
-    overrides_path: "management_events[side_shoot_removal].enabled"
-  - id: leaf_removal
-    label: {en: "Leaf removal", hu: "Levélritkítás"}
-    kind: boolean
-    default: true
-    overrides_path: "management_events[leaf_removal].enabled"
-  - id: truss_pruning
-    label: {en: "Truss pruning", hu: "Fürtritkítás"}
-    kind: boolean
-    default: false
-    overrides_path: "management_events[truss_pruning].enabled"
-  - id: topping
-    label: {en: "Topping", hu: "Csúcsrügy-eltávolítás"}
-    kind: boolean
-    default: false
-    overrides_path: "management_events[topping].enabled"
-  - id: truss_limit
-    label: {en: "Truss limit", hu: "Fürtkorlát"}
-    kind: integer
-    default: 7
-    range: {min: 1, max: 40}
-    overrides_path: "phenology.stop_rule.truss_limit"
-    default_conf: E
-    note: "integer, default 7 [E]; stop rule for indeterminate plants; the range bound is a design choice [D]"
-  - id: fruit_type
-    label: {en: "Fruit type", hu: "Terméstípus"}
-    kind: choice
-    default: round
-    note: "flowers per truss, fruit size, locule number; only the round-type truss value is in the plan"
-    values:
-      - id: round
-        label: {en: "round", hu: "gömb alakú"}
-        overrides:
-          "inflorescences[truss].flowers_per_inflorescence": {v: 8.5, min: 5, max: 12, unit: count, conf: E, note: "round types; v = midpoint, no default in plan"}
-      - id: cherry
-        label: {en: "cherry", hu: "cseresznyeparadicsom"}
-        overrides:
-          "inflorescences[truss].flowers_per_inflorescence": {v: null, conf: "?", unit: count, note: "more than round types [E]; no value in plan"}
-          "fruits_seeds[fruit].size": {v: null, conf: "?", unit: cm, note: "no value in plan"}
-      - id: cocktail
-        label: {en: "cocktail", hu: "koktélparadicsom"}
-        overrides:
-          "inflorescences[truss].flowers_per_inflorescence": {v: null, conf: "?", unit: count, note: "no value in plan"}
-          "fruits_seeds[fruit].size": {v: null, conf: "?", unit: cm, note: "no value in plan"}
-      - id: beef
-        label: {en: "beef", hu: "húsos (marha)paradicsom"}
-        overrides:
-          "inflorescences[truss].flowers_per_inflorescence": {v: null, conf: "?", unit: count, note: "no value in plan"}
-          "fruits_seeds[fruit].size": {v: null, conf: "?", unit: cm, note: "no value in plan"}
-  - id: harvest
-    label: {en: "Harvest", hu: "Szedés"}
-    kind: choice
-    default: remove_ripe
-    values:
-      - id: remove_ripe
-        label: {en: "remove ripe trusses", hu: "érett fürtök eltávolítása"}
-        overrides:
-          "management_events[harvest].enabled": {v: true, conf: D}
-      - id: keep_ripe
-        label: {en: "keep ripe trusses", hu: "érett fürtök meghagyása"}
-        overrides:
-          "management_events[harvest].enabled": {v: false, conf: D}
-  - id: paramset
-    label: {en: "Parameter set", hu: "Paraméterkészlet"}
-    kind: choice
-    default: generic
-    values:
-      - id: generic
-        label: {en: "generic", hu: "általános"}
-      - id: counter
-        label: {en: "Counter", hu: "Counter"}
-        paramset: counter
-      - id: calypso
-        label: {en: "Calypso", hu: "Calypso"}
-        paramset: calypso
-      - id: merlice
-        label: {en: "Merlice", hu: "Merlice"}
-        paramset: merlice
-  - id: environment
-    label: {en: "Environment", hu: "Környezet"}
-    kind: runtime
-    default: null
-    values:
-      - id: chamber_preset
-        label: {en: "constant chamber preset", hu: "állandó klímakamra-előbeállítás"}
-      - id: synthetic_season
-        label: {en: "synthetic season for a site and sowing date", hu: "szintetikus évjárat helyszínre és vetési napra"}
-      - id: weather_file
-        label: {en: "daily weather file", hu: "napi időjárásfájl"}
-  - id: plant_context
-    label: {en: "Plant context", hu: "Növényi környezet"}
-    kind: choice
-    default: in_stand
-    note: "branching probabilities have no template values yet"
-    values:
-      - id: in_stand
-        label: {en: "in-stand phenotype", hu: "állományban nevelt fenotípus"}
-        overrides:
-          "scenario.plant_context": {v: in_stand, conf: D}
-      - id: isolated
-        label: {en: "isolated plant", hu: "egyedül álló növény"}
-        overrides:
-          "scenario.plant_context": {v: isolated, conf: D}
-  - id: random_seed
-    label: {en: "Random seed", hu: "Véletlenszám-mag"}
-    kind: runtime
-    default: null
-  - id: ensemble_size
-    label: {en: "Ensemble size", hu: "Ensemble-méret"}
-    kind: runtime
-    default: null
-    note: "30 seeds for statistics"
-  - id: run_length
-    label: {en: "Run length", hu: "Futtatási hossz"}
-    kind: runtime
-    default: null
-    note: "set by the truss limit for indeterminate plants"
-paramsets: [counter, calypso, merlice]
+- id: growth_habit
+  label:
+    en: Growth habit
+    hu: Növekedési típus
+  kind: choice
+  default: indeterminate
+  values:
+  - id: indeterminate
+    label:
+      en: indeterminate
+      hu: folytonos növekedésű
+    overrides:
+      variant.growth_habit:
+        v: indeterminate
+        conf: D
+      axes[sympodial_unit].indeterminate:
+        v: true
+        conf: E
+        note: repeats without limit
+  - id: determinate
+    label:
+      en: determinate (self-pruning, sp)
+      hu: determinált (önlecsonkoló, sp)
+    overrides:
+      variant.growth_habit:
+        v: determinate
+        conf: D
+        note: self-pruning, sp
+      axes[sympodial_unit].indeterminate:
+        v: false
+        conf: L
+        src:
+        - Pnueli98
+        note: units shorten progressively until two successive inflorescences end the shoot
+      phenology.lifecycle.management_termination_day:
+        v: 170
+        conf: D
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.safety_max_days:
+        v: 220
+        conf: D
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.shoot_cessation_day:
+        v: 100
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+        min: 70
+        max: 130
+      phenology.simulation.max_leaf_count:
+        v: 30
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: count
+- id: growing_system
+  label:
+    en: Growing system
+    hu: Termesztési rendszer
+  kind: choice
+  default: greenhouse_trellised
+  note: stem mechanics and root-system effects have no template values yet
+  values:
+  - id: greenhouse_trellised
+    label:
+      en: greenhouse, trellised (single stem on a string)
+      hu: üvegház, felkötözött (egy szár zsinegen)
+    overrides:
+      scenario.growing_system:
+        v: greenhouse_trellised
+        conf: D
+      axes[side_shoot].removal_in_greenhouse:
+        v: true
+        conf: E
+        note: removed in greenhouse practice
+  - id: field_bush
+    label:
+      en: field bush (unpruned, unsupported)
+      hu: szabadföldi bokor (metszetlen, támasz nélkül)
+    overrides:
+      scenario.growing_system:
+        v: field_bush
+        conf: D
+      axes[side_shoot].removal_in_greenhouse:
+        v: false
+        conf: D
+        note: unpruned
+- id: propagation
+  label:
+    en: Propagation
+    hu: Szaporítás
+  kind: choice
+  default: transplanted
+  values:
+  - id: transplanted
+    label:
+      en: transplanted
+      hu: palántázott
+    overrides:
+      roots.system:
+        v: fibrous system with adventitious roots on hypocotyl and buried stem
+        conf: L
+        src:
+        - scoping_snippet
+        note: transplants tend to a fibrous system; extension sources
+  - id: direct_seeded
+    label:
+      en: direct-seeded
+      hu: közvetlen vetésű
+    overrides:
+      roots.system:
+        v: taproot with laterals, plus adventitious stem roots
+        conf: L
+        src:
+        - scoping_snippet
+        note: seed-grown plants keep a taproot; extension sources
+- id: side_shoot_removal
+  label:
+    en: Side-shoot removal
+    hu: Hónaljhajtások eltávolítása
+  kind: boolean
+  default: true
+  overrides_path: management_events[side_shoot_removal].enabled
+- id: leaf_removal
+  label:
+    en: Leaf removal
+    hu: Levélritkítás
+  kind: boolean
+  default: true
+  overrides_path: management_events[leaf_removal].enabled
+- id: truss_pruning
+  label:
+    en: Truss pruning
+    hu: Fürtritkítás
+  kind: boolean
+  default: false
+  overrides_path: management_events[truss_pruning].enabled
+- id: topping
+  label:
+    en: Topping
+    hu: Csúcsrügy-eltávolítás
+  kind: boolean
+  default: false
+  overrides_path: management_events[topping].enabled
+- id: truss_limit
+  label:
+    en: Truss limit
+    hu: Fürtkorlát
+  kind: integer
+  default: 7
+  range:
+    min: 1
+    max: 40
+  overrides_path: phenology.stop_rule.truss_limit
+  default_conf: E
+  note: integer, default 7 [E]; stop rule for indeterminate plants; the range bound is a design choice [D]
+- id: fruit_type
+  label:
+    en: Fruit type
+    hu: Terméstípus
+  kind: choice
+  default: round
+  note: flowers per truss, fruit size, locule number; only the round-type truss value is in the plan
+  values:
+  - id: round
+    label:
+      en: round
+      hu: gömb alakú
+    overrides:
+      inflorescences[truss].flowers_per_inflorescence:
+        v: 8.5
+        min: 5
+        max: 12
+        unit: count
+        conf: E
+        note: round types; v = midpoint, no default in plan
+  - id: cherry
+    label:
+      en: cherry
+      hu: cseresznyeparadicsom
+    overrides:
+      inflorescences[truss].flowers_per_inflorescence:
+        v: null
+        conf: '?'
+        unit: count
+        note: more than round types [E]; no value in plan
+      fruits_seeds[fruit].size:
+        v: null
+        conf: '?'
+        unit: cm
+        note: no value in plan
+  - id: cocktail
+    label:
+      en: cocktail
+      hu: koktélparadicsom
+    overrides:
+      inflorescences[truss].flowers_per_inflorescence:
+        v: null
+        conf: '?'
+        unit: count
+        note: no value in plan
+      fruits_seeds[fruit].size:
+        v: null
+        conf: '?'
+        unit: cm
+        note: no value in plan
+  - id: beef
+    label:
+      en: beef
+      hu: húsos (marha)paradicsom
+    overrides:
+      inflorescences[truss].flowers_per_inflorescence:
+        v: null
+        conf: '?'
+        unit: count
+        note: no value in plan
+      fruits_seeds[fruit].size:
+        v: null
+        conf: '?'
+        unit: cm
+        note: no value in plan
+- id: harvest
+  label:
+    en: Harvest
+    hu: Szedés
+  kind: choice
+  default: remove_ripe
+  values:
+  - id: remove_ripe
+    label:
+      en: remove ripe trusses
+      hu: érett fürtök eltávolítása
+    overrides:
+      management_events[harvest].enabled:
+        v: true
+        conf: D
+  - id: keep_ripe
+    label:
+      en: keep ripe trusses
+      hu: érett fürtök meghagyása
+    overrides:
+      management_events[harvest].enabled:
+        v: false
+        conf: D
+- id: paramset
+  label:
+    en: Parameter set
+    hu: Paraméterkészlet
+  kind: choice
+  default: calypso
+  values:
+  - id: generic
+    label:
+      en: generic
+      hu: általános
+  - id: counter
+    label:
+      en: Counter
+      hu: Counter
+    paramset: counter
+  - id: calypso
+    label:
+      en: Calypso
+      hu: Calypso
+    paramset: calypso
+  - id: merlice
+    label:
+      en: Merlice
+      hu: Merlice
+    paramset: merlice
+  - id: determinate_reference
+    label:
+      en: Determinate Reference
+      hu: Determinate Reference
+    paramset: determinate_reference
+- id: environment
+  label:
+    en: Environment
+    hu: Környezet
+  kind: runtime
+  default: null
+  values:
+  - id: chamber_preset
+    label:
+      en: constant chamber preset
+      hu: állandó klímakamra-előbeállítás
+  - id: synthetic_season
+    label:
+      en: synthetic season for a site and sowing date
+      hu: szintetikus évjárat helyszínre és vetési napra
+  - id: weather_file
+    label:
+      en: daily weather file
+      hu: napi időjárásfájl
+- id: plant_context
+  label:
+    en: Plant context
+    hu: Növényi környezet
+  kind: choice
+  default: in_stand
+  note: branching probabilities have no template values yet
+  values:
+  - id: in_stand
+    label:
+      en: in-stand phenotype
+      hu: állományban nevelt fenotípus
+    overrides:
+      scenario.plant_context:
+        v: in_stand
+        conf: D
+  - id: isolated
+    label:
+      en: isolated plant
+      hu: egyedül álló növény
+    overrides:
+      scenario.plant_context:
+        v: isolated
+        conf: D
+- id: random_seed
+  label:
+    en: Random seed
+    hu: Véletlenszám-mag
+  kind: runtime
+  default: null
+- id: ensemble_size
+  label:
+    en: Ensemble size
+    hu: Ensemble-méret
+  kind: runtime
+  default: null
+  note: 30 seeds for statistics
+- id: run_length
+  label:
+    en: Run length
+    hu: Futtatási hossz
+  kind: runtime
+  default: null
+  note: set by the truss limit for indeterminate plants
+paramsets: [counter, calypso, merlice, determinate_reference]
 model_variants:
   - {id: F, name: strict_fractal, status: planned, derived_file: tomato.variants.yaml, fractal_modes: [anchored, free]}
   - {id: B, name: botanical, status: planned, recommended: true, derived_file: tomato.variants.yaml}
@@ -492,6 +890,7 @@ sources:
   - VT_extension
   - Welty07
   - scoping_snippet
+  - tomato-001
   - tomato-010
   - tomato-012
   - tomato-013

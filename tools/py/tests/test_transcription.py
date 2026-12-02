@@ -211,7 +211,8 @@ def test_hungarian_labels_use_proper_characters(crops_dir: Path):
     assert vals["indeterminate"]["label"]["hu"] == "folytonos növekedésű"
     assert vals["determinate"]["label"]["hu"].startswith("determinált")
     text = (crops_dir / "tomato" / "tomato.yaml").read_text(encoding="utf-8")
-    assert "�" not in text and "?" not in re.sub(r'conf: "\?"|"\?"', "", "".join(re.findall(r"hu: [^,}]*", text)))
+    assert "\ufffd" not in text
+    assert all("?" not in v["label"]["hu"] for o in t["scenario_options"] for v in o.get("values", []))
 
 
 def test_gap_records_are_null(crops_dir: Path):

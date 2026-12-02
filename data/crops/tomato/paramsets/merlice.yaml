@@ -1,14 +1,65 @@
-# Named tomato parameter set 'Merlice' (stub): phyllochron 32.5 degC_day at base 4 degC from tomato-038 (plan 2.2, 2.6).
-schema_version: "0.3"
-paramset: {id: merlice, crop: tomato, status: stub, note: "only the phyllochron is named in the plan"}
-label: {en: Merlice, hu: Merlice}
-maps: [tomato-038]
+schema_version: '0.3'
+paramset:
+  id: merlice
+  crop: tomato
+  status: filled
+  note: 'Reference configuration: only marked fields are cultivar evidence; E values remain scenario priors.'
+label:
+  en: Merlice
+  hu: Merlice
+maps:
+- tomato-038
 overrides:
-  "leaves.appearance.phyllochron":
+  leaves.appearance.phyllochron:
     v: 32.5
     unit: degC_day
-    base_temp: {v: 4, unit: degC}
+    base_temp:
+      v: 4
+      unit: degC
     conf: M
-    src: [tomato-038]
-    rows: ["tomato-038:p5", "tomato-038:p8", "tomato-038:p14"]
-    note: "cultivar 'Merlice'"
+    src:
+    - tomato-038
+    rows:
+    - tomato-038:p5
+    - tomato-038:p8
+    - tomato-038:p14
+    note: cultivar 'Merlice'
+  phenology.simulation.default_paramset:
+    v: merlice
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  phenology.simulation.leaf_clock:
+    v: thermal_time_base4
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  phenology.simulation.leaf_phyllochron:
+    v: 32.5
+    conf: M
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: degC_day
+    src:
+    - tomato-038
+    rows:
+    - tomato-038:p5
+  phenology.simulation.leaf_base_temp:
+    v: 4
+    conf: M
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: degC
+    src:
+    - tomato-038
+    rows:
+    - tomato-038:p5
+  variant.type_or_cultivar:
+    v: Merlice leaf-clock reference; other traits generic
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  phenology.simulation.internode_length_m:
+    v: 0.071
+    conf: M
+    note: Exp1 optimized Merlice maxlen paired with32.5degCd phyllochron; exp2 uses47.8 and0.060m, kept separate.
+    unit: m
+    src:
+    - tomato-038
+    rows:
+    - tomato-038:p8

@@ -1,0 +1,106 @@
+"""Active default sets keep source clocks and biological/management endpoints distinct."""
+
+import copy
+import math
+
+import pytest
+
+from cropsim_tools.common import load_yaml
+from cropsim_tools.template.check import (
+    FileReport, check_data, check_lifecycle, check_simulation_clock, effective_overrides,
+)
+
+
+def reports(template):
+    report = FileReport("test", "template")
+    check_lifecycle(template, report)
+    check_simulation_clock(template, report)
+    return {d.code for d in report.errors}
+
+
+@pytest.fixture()
+def maize(crops_dir):
+    return load_yaml(crops_dir / "maize/maize.yaml")
+
+
+@pytest.mark.parametrize("value", [0, -1, math.inf, math.nan, True])
+def test_no_unbounded_or_nonpositive_safety_limit(maize, value):
+    maize["phenology"]["lifecycle"]["safety_max_days"]["v"] = value
+    assert "LIFECYCLE_DAY" in reports(maize)
+
+
+def test_safety_guard_is_later_than_planned_events(maize):
+    maize["phenology"]["lifecycle"]["safety_max_days"]["v"] = 150
+    assert "LIFECYCLE_SAFETY" in reports(maize)
+
+
+def test_management_and_maturity_are_distinct(maize):
+    life = maize["phenology"]["lifecycle"]
+    life["endpoint_kind"]["v"] = "physiological_maturity"
+    life["physiological_maturity_day"]["v"] = 140
+    life["management_termination_day"]["v"] = 135
+    life["first_harvest_day"]["v"] = 130
+    assert "LIFECYCLE_STOP" in reports(maize)
+    life["endpoint_kind"]["v"] = "management"
+    assert "LIFECYCLE_STOP" not in reports(maize)
+
+
+def test_harvest_does_not_kill_a_plant(maize):
+    maize["phenology"]["lifecycle"]["harvest_ends_plant"]["v"] = True
+    assert "LIFECYCLE_DEATH" in reports(maize)
+
+
+def test_maize_base10_cannot_replace_apsim_leaf_base8(maize):
+    maize["leaves"]["appearance"]["phyllochron_phase1"]["base_temp"]["v"] = 10
+    assert "SIMULATION_THERMAL_BASE" in reports(maize)
+
+
+@pytest.mark.parametrize("crop,base", [("tomato", 0), ("potato", 4)])
+def test_thermal_coefficients_cannot_change_base(crops_dir, crop, base):
+    tpl = load_yaml(crops_dir / crop / f"{crop}.yaml")
+    if crop == "tomato":
+        tpl["phenology"]["simulation"]["leaf_clock"]["v"] = "thermal_time_base4"
+    tpl["phenology"]["simulation"]["leaf_base_temp"]["v"] = base
+    assert "SIMULATION_THERMAL_BASE" in reports(tpl)
+
+
+def test_indeterminate_and_self_pruning_do_not_invent_death_age(crops_dir, registry):
+    tpl = load_yaml(crops_dir / "tomato/tomato.yaml")
+    det = load_yaml(crops_dir / "tomato/paramsets/determinate_reference.yaml")
+    reference = effective_overrides(tpl, det["overrides"])
+    assert tpl["phenology"]["lifecycle"]["physiological_maturity_day"]["v"] is None
+    assert reference["phenology"]["lifecycle"]["physiological_maturity_day"]["v"] is None
+    assert reference["phenology"]["lifecycle"]["shoot_cessation_day"]["v"] > 0
+    assert not reports(reference)
+    assert check_data(tpl, registry=registry).ok
+
+
+def test_tps_has_separate_origin_and_no_bintje_leaf_coefficient_transfer(crops_dir):
+    tpl = load_yaml(crops_dir / "potato/potato.yaml")
+    ps = load_yaml(crops_dir / "potato/paramsets/tps_reference.yaml")
+    effective = effective_overrides(tpl, ps["overrides"])
+    assert tpl["phenology"]["lifecycle"]["origin"]["v"] == "planting"
+    assert effective["phenology"]["lifecycle"]["origin"]["v"] == "sowing"
+    assert effective["phenology"]["simulation"]["leaf_clock"]["v"] == "fixed_daily_rate"
+    assert effective["phenology"]["lifecycle"]["physiological_maturity_day"]["conf"] == "E"
+    assert not reports(effective)
+
+
+def test_paramset_validation_checks_effective_clock(crops_dir, registry):
+    tpl = load_yaml(crops_dir / "potato/potato.yaml")
+    ps = load_yaml(crops_dir / "potato/paramsets/bintje.yaml")
+    ps["overrides"]["phenology.simulation.leaf_base_temp"]["v"] = 4
+    result = check_data(ps, kind="paramset", template=tpl, registry=registry)
+    assert "SIMULATION_THERMAL_BASE" in {d.code for d in result.errors}
+
+
+def test_effective_overrides_preserve_input_and_replace_provenance(crops_dir):
+    tpl = load_yaml(crops_dir / "tomato/tomato.yaml")
+    before = copy.deepcopy(tpl)
+    ps = load_yaml(crops_dir / "tomato/paramsets/counter.yaml")
+    result = effective_overrides(tpl, ps["overrides"])
+    assert tpl == before
+    a = next(c for c in result["clocks"] if c["id"] == "truss_appearance")["parameters"]["a"]
+    assert a["v"] == -.2903
+    assert a["src"] == ["tomato-072"]
+    assert a["rows"] == ["tomato-072:p189"]

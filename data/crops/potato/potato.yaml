@@ -179,6 +179,223 @@ yield:
   shape: {v: "round to long ellipsoid", conf: E}
   growth_curve: {v: "tuber growth after initiation rises until it equals crop growth rate; fixed harvest index at the end", conf: L, src: [Haverkort15]}
 phenology:
+  lifecycle:
+    origin:
+      v: planting
+      conf: D
+      note: Day zero before emergence; transplanting does not reset plant age.
+    endpoint_kind:
+      v: management
+      conf: D
+      note: Managed season endpoint, independent of organism death.
+    emergence_day:
+      v: 14
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+      min: 5
+      max: 28
+    physiological_maturity_day:
+      v: 140
+      conf: E
+      note: Canopy-senescence proxy for reference seasonal endpoint; source measures complete senescence, not tuber skin set
+        or biochemical maturity. No transfer to TPS.
+      unit: d
+      src:
+      - potato-024
+      rows:
+      - potato-024:p5
+    first_harvest_day:
+      v: 150
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+      min: 90
+      max: 190
+    harvest_interval_day:
+      v: 0
+      conf: D
+      note: Seven-day tomato picking; zero means one harvest event.
+      unit: d
+    management_termination_day:
+      v: 160
+      conf: D
+      note: Configured end of season; not intrinsic lifespan.
+      unit: d
+    safety_max_days:
+      v: 240
+      conf: D
+      note: Numerical guard; report safety stop separately from crop maturity.
+      unit: d
+    harvest_ends_plant:
+      v: false
+      conf: D
+      note: Harvest and death are distinct events.
+    shoot_cessation_day:
+      v: null
+      conf: D
+      note: Shoot cessation is not plant death.
+      unit: d
+    organism_life_history:
+      v: perennial_tuber_forming
+      conf: D
+      note: One managed season is represented.
+    canopy_senescence_day:
+      v: 140
+      conf: M
+      note: Complete aboveground senescence of Bintje, pre-sprouted seed tubers,12May1999 Wageningen irrigated sandy field;
+        Table5; surviving tubers excluded.
+      unit: d
+      src:
+      - potato-024
+      rows:
+      - potato-024:p2-5
+    senescence_onset_proxy_day:
+      v: 96
+      conf: M
+      note: Last sampling date without senescence, not exact onset; same field scenario.
+      unit: d
+      src:
+      - potato-024
+      rows:
+      - potato-024:p3-5
+  simulation:
+    internode_length_m:
+      v: 0.04
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    stem_radius_m:
+      v: 0.005
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    leaf_length_m:
+      v: 0.25
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    leaf_width_m:
+      v: 0.16
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    leaf_expansion_days:
+      v: 12
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    leaf_senescence_days:
+      v: 60
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    root_depth_m:
+      v: 0.8
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    root_spread_m:
+      v: 0.5
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    root_growth_days:
+      v: 75
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    flowering_day:
+      v: 55
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    fruit_growth_days:
+      v: 85
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    fruit_radius_m:
+      v: 0.035
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    fruit_mass_g:
+      v: 100
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: g
+    fruit_per_truss:
+      v: 1
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    first_reproductive_node:
+      v: 17
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    leaves_per_reproductive_unit:
+      v: 3
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    max_leaf_count:
+      v: 45
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    leaf_appearance_per_day:
+      v: 0.43
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: per_day
+    tuber_count:
+      v: 12
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    tuber_depth_m:
+      v: 0.15
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    ear_node_offset_from_top:
+      v: 0
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    assimilation_rue_g_mj:
+      v: 2.35
+      conf: E
+      unit: g_per_MJ_PAR
+      note: Estimated g dry matter per MJ intercepted PAR; stand-scale proxy, not validated single-plant assimilation.
+    default_paramset:
+      v: bintje
+      conf: D
+      note: Reference scenario prior; not a measured cultivar calibration.
+    leaf_clock:
+      v: potato_linear_base0
+      conf: D
+      note: Coefficients must stay paired with the named clock response and origin.
+    leaf_phyllochron:
+      v: 28
+      conf: M
+      note: Bintje appearance coefficient; not TPS.
+      unit: degC_day
+      src:
+      - potato-002
+      rows:
+      - potato-002:p7-8
+    leaf_base_temp:
+      v: 0
+      conf: M
+      note: Bintje leaf base only.
+      unit: degC
+      src:
+      - potato-002
+      rows:
+      - potato-002:p7-8
   master_scale: {v: BBCH potato, conf: L, src: [Hack01]}
   photoperiod_response: {v: "short days and higher temperature shorten emergence-to-tuber-initiation", conf: L, src: [Haverkort15]}
   note: {v: "timing of tuber initiation is only loosely tied to stolon formation, flowering or cycle length", conf: L, src: [Celis03]}
@@ -306,141 +523,357 @@ management_events:
     enabled: {v: true, conf: D, note: "default on (plan 2.2: hilling on, off)"}
     trigger: {v: "set day or stage", conf: D}
 scenario_options:
-  - id: propagule
-    label: {en: "Propagule", hu: "Szaporítóanyag"}
-    kind: choice
-    default: seed_tuber
-    values:
-      - id: seed_tuber
-        label: {en: "seed tuber", hu: "vetőgumó"}
-      - id: true_seed
-        label: {en: "true potato seed (TPS)", hu: "valódi burgonyamag (TPS)"}
-        overrides:
-          "propagule.type": {v: true_seed, conf: D}
-          "propagule.germination": {v: epigeal, conf: E, note: "epigeal seedling with cotyledons"}
-          "propagule.axes_per_propagule": {v: 1, unit: count, conf: L, src: [Gu24], note: "one main stem per true seed"}
-          "roots.system": {v: "taproot at first, then adventitious", conf: E}
-  - id: main_stems
-    label: {en: "Main stems per seed tuber", hu: "Főszárak száma vetőgumónként"}
-    kind: integer
-    default: 3
-    range: {min: 1, max: 5}
-    overrides_path: "propagule.axes_per_propagule"
-    default_conf: E
-    note: "3 default; 1 to 5 [E]"
-  - id: maturity_class
-    label: {en: "Maturity class", hu: "Éréscsoport"}
-    kind: choice
-    default: mid
-    values:
-      - id: mid
-        label: {en: "mid", hu: "középérésű"}
-      - id: early_determinate
-        label: {en: "early determinate", hu: "korai, determinált"}
-        overrides:
-          "variant.maturity_class": {v: early, conf: D}
-          "variant.growth_habit": {v: determinate, conf: L, src: [Firman95], note: "cultivars range from determinate to indeterminate"}
-          "phenology.cycle_length": {v: null, conf: "?", unit: d, note: "cycle 90-150 days by maturity class [E]; per-class value not in plan"}
-      - id: late_indeterminate
-        label: {en: "late indeterminate", hu: "kései, indeterminált"}
-        overrides:
-          "variant.maturity_class": {v: late, conf: D}
-          "variant.growth_habit": {v: indeterminate, conf: L, src: [Firman95], note: "cultivars range from determinate to indeterminate"}
-          "phenology.cycle_length": {v: null, conf: "?", unit: d, note: "cycle 90-150 days by maturity class [E]; per-class value not in plan"}
-  - id: hilling
-    label: {en: "Hilling", hu: "Töltögetés"}
-    kind: choice
-    default: enabled
-    values:
-      - id: enabled
-        label: {en: "on", hu: "bekapcsolva"}
-        overrides:
-          "management_events[hilling].enabled": {v: true, conf: D}
-      - id: disabled
-        label: {en: "off", hu: "kikapcsolva"}
-        overrides:
-          "management_events[hilling].enabled": {v: false, conf: D}
-  - id: berries
-    label: {en: "Berries", hu: "Bogyótermés"}
-    kind: choice
-    default: low_set_rate
-    values:
-      - id: low_set_rate
-        label: {en: "low set rate", hu: "alacsony termésmegkötődés"}
-      - id: none
-        label: {en: "none", hu: "nincs"}
-        overrides:
-          "fruits_seeds[berry].set_rate": {v: none, conf: D}
-      - id: high
-        label: {en: "high", hu: "magas"}
-        overrides:
-          "fruits_seeds[berry].set_rate": {v: high, conf: D}
-  - id: tuber_type
-    label: {en: "Tuber type", hu: "Gumótípus"}
-    kind: choice
-    default: generic
-    note: "shape and colours; the colours have no template field yet (open question)"
-    values:
-      - id: generic
-        label: {en: "generic (round to long ellipsoid)", hu: "általános (gömbölyűtől a hosszú ellipszoidig)"}
-      - id: round
-        label: {en: "round", hu: "gömbölyű"}
-        overrides:
-          "yield.shape": {v: round, conf: D}
-      - id: long_ellipsoid
-        label: {en: "long ellipsoid", hu: "hosszú ellipszoid"}
-        overrides:
-          "yield.shape": {v: long ellipsoid, conf: D}
-  - id: paramset
-    label: {en: "Parameter set", hu: "Paraméterkészlet"}
-    kind: choice
-    default: generic
-    values:
-      - id: generic
-        label: {en: "generic", hu: "általános"}
-      - id: bintje
-        label: {en: "Bintje", hu: "Bintje"}
-        paramset: bintje
-  - id: environment
-    label: {en: "Environment", hu: "Környezet"}
-    kind: runtime
-    default: null
-    values:
-      - id: chamber_preset
-        label: {en: "constant chamber preset", hu: "állandó klímakamra-előbeállítás"}
-      - id: synthetic_season
-        label: {en: "synthetic season for a site and sowing date", hu: "szintetikus évjárat helyszínre és vetési napra"}
-      - id: weather_file
-        label: {en: "daily weather file", hu: "napi időjárásfájl"}
-  - id: plant_context
-    label: {en: "Plant context", hu: "Növényi környezet"}
-    kind: choice
-    default: in_stand
-    values:
-      - id: in_stand
-        label: {en: "in-stand phenotype", hu: "állományban nevelt fenotípus"}
-        overrides:
-          "scenario.plant_context": {v: in_stand, conf: D}
-      - id: isolated
-        label: {en: "isolated plant", hu: "egyedül álló növény"}
-        overrides:
-          "scenario.plant_context": {v: isolated, conf: D}
-          "axes[basal_branch].count": {v: 25, min: 24, max: 26, unit: count, conf: L, src: [Gu24], note: "per unconstrained greenhouse plant; v = midpoint, no default in plan"}
-  - id: random_seed
-    label: {en: "Random seed", hu: "Véletlenszám-mag"}
-    kind: runtime
-    default: null
-  - id: ensemble_size
-    label: {en: "Ensemble size", hu: "Ensemble-méret"}
-    kind: runtime
-    default: null
-    note: "30 seeds for statistics"
-  - id: run_length
-    label: {en: "Run length", hu: "Futtatási hossz"}
-    kind: runtime
-    default: null
-    note: "to full senescence"
-paramsets: [bintje]
+- id: propagule
+  label:
+    en: Propagule
+    hu: Szaporítóanyag
+  kind: choice
+  default: seed_tuber
+  values:
+  - id: seed_tuber
+    label:
+      en: seed tuber
+      hu: vetőgumó
+  - id: true_seed
+    label:
+      en: true potato seed (TPS)
+      hu: valódi burgonyamag (TPS)
+    overrides:
+      propagule.type:
+        v: true_seed
+        conf: D
+      propagule.germination:
+        v: epigeal
+        conf: E
+        note: epigeal seedling with cotyledons
+      propagule.axes_per_propagule:
+        v: 1
+        unit: count
+        conf: L
+        src:
+        - Gu24
+        note: one main stem per true seed
+      roots.system:
+        v: taproot at first, then adventitious
+        conf: E
+      phenology.lifecycle.origin:
+        v: sowing
+        conf: D
+        note: Reference scenario prior; not a measured cultivar calibration.
+      phenology.lifecycle.emergence_day:
+        v: 10
+        conf: E
+        note: TPS emergence prior; tuber sprout elongation must not be used.
+        unit: d
+        min: 7
+        max: 21
+      phenology.lifecycle.physiological_maturity_day:
+        v: 150
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+        min: 120
+        max: 180
+      phenology.lifecycle.first_harvest_day:
+        v: 160
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.management_termination_day:
+        v: 180
+        conf: D
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.safety_max_days:
+        v: 250
+        conf: D
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.simulation.default_paramset:
+        v: tps_reference
+        conf: D
+        note: Reference scenario prior; not a measured cultivar calibration.
+      phenology.simulation.leaf_clock:
+        v: fixed_daily_rate
+        conf: D
+        note: TPS has no transferred Bintje thermal coefficient.
+      phenology.simulation.leaf_appearance_per_day:
+        v: 0.35
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: per_day
+- id: main_stems
+  label:
+    en: Main stems per seed tuber
+    hu: Főszárak száma vetőgumónként
+  kind: integer
+  default: 3
+  range:
+    min: 1
+    max: 5
+  overrides_path: propagule.axes_per_propagule
+  default_conf: E
+  note: 3 default; 1 to 5 [E]
+- id: maturity_class
+  label:
+    en: Maturity class
+    hu: Éréscsoport
+  kind: choice
+  default: mid
+  values:
+  - id: mid
+    label:
+      en: mid
+      hu: középérésű
+  - id: early_determinate
+    label:
+      en: early determinate
+      hu: korai, determinált
+    overrides:
+      variant.maturity_class:
+        v: early
+        conf: D
+      variant.growth_habit:
+        v: determinate
+        conf: L
+        src:
+        - Firman95
+        note: cultivars range from determinate to indeterminate
+      phenology.cycle_length:
+        v: 90
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.physiological_maturity_day:
+        v: 90
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.first_harvest_day:
+        v: 100
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.management_termination_day:
+        v: 120
+        conf: D
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.safety_max_days:
+        v: 190
+        conf: D
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+  - id: late_indeterminate
+    label:
+      en: late indeterminate
+      hu: kései, indeterminált
+    overrides:
+      variant.maturity_class:
+        v: late
+        conf: D
+      variant.growth_habit:
+        v: indeterminate
+        conf: L
+        src:
+        - Firman95
+        note: cultivars range from determinate to indeterminate
+      phenology.cycle_length:
+        v: 150
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.physiological_maturity_day:
+        v: 150
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.first_harvest_day:
+        v: 160
+        conf: E
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.management_termination_day:
+        v: 180
+        conf: D
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.safety_max_days:
+        v: 250
+        conf: D
+        note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+- id: hilling
+  label:
+    en: Hilling
+    hu: Töltögetés
+  kind: choice
+  default: enabled
+  values:
+  - id: enabled
+    label:
+      en: 'on'
+      hu: bekapcsolva
+    overrides:
+      management_events[hilling].enabled:
+        v: true
+        conf: D
+  - id: disabled
+    label:
+      en: 'off'
+      hu: kikapcsolva
+    overrides:
+      management_events[hilling].enabled:
+        v: false
+        conf: D
+- id: berries
+  label:
+    en: Berries
+    hu: Bogyótermés
+  kind: choice
+  default: low_set_rate
+  values:
+  - id: low_set_rate
+    label:
+      en: low set rate
+      hu: alacsony termésmegkötődés
+  - id: none
+    label:
+      en: none
+      hu: nincs
+    overrides:
+      fruits_seeds[berry].set_rate:
+        v: none
+        conf: D
+  - id: high
+    label:
+      en: high
+      hu: magas
+    overrides:
+      fruits_seeds[berry].set_rate:
+        v: high
+        conf: D
+- id: tuber_type
+  label:
+    en: Tuber type
+    hu: Gumótípus
+  kind: choice
+  default: generic
+  note: shape and colours; the colours have no template field yet (open question)
+  values:
+  - id: generic
+    label:
+      en: generic (round to long ellipsoid)
+      hu: általános (gömbölyűtől a hosszú ellipszoidig)
+  - id: round
+    label:
+      en: round
+      hu: gömbölyű
+    overrides:
+      yield.shape:
+        v: round
+        conf: D
+  - id: long_ellipsoid
+    label:
+      en: long ellipsoid
+      hu: hosszú ellipszoid
+    overrides:
+      yield.shape:
+        v: long ellipsoid
+        conf: D
+- id: paramset
+  label:
+    en: Parameter set
+    hu: Paraméterkészlet
+  kind: choice
+  default: bintje
+  values:
+  - id: generic
+    label:
+      en: generic
+      hu: általános
+  - id: bintje
+    label:
+      en: Bintje
+      hu: Bintje
+    paramset: bintje
+  - id: tps_reference
+    label:
+      en: Tps Reference
+      hu: Tps Reference
+    paramset: tps_reference
+- id: environment
+  label:
+    en: Environment
+    hu: Környezet
+  kind: runtime
+  default: null
+  values:
+  - id: chamber_preset
+    label:
+      en: constant chamber preset
+      hu: állandó klímakamra-előbeállítás
+  - id: synthetic_season
+    label:
+      en: synthetic season for a site and sowing date
+      hu: szintetikus évjárat helyszínre és vetési napra
+  - id: weather_file
+    label:
+      en: daily weather file
+      hu: napi időjárásfájl
+- id: plant_context
+  label:
+    en: Plant context
+    hu: Növényi környezet
+  kind: choice
+  default: in_stand
+  values:
+  - id: in_stand
+    label:
+      en: in-stand phenotype
+      hu: állományban nevelt fenotípus
+    overrides:
+      scenario.plant_context:
+        v: in_stand
+        conf: D
+  - id: isolated
+    label:
+      en: isolated plant
+      hu: egyedül álló növény
+    overrides:
+      scenario.plant_context:
+        v: isolated
+        conf: D
+      axes[basal_branch].count:
+        v: 25
+        min: 24
+        max: 26
+        unit: count
+        conf: L
+        src:
+        - Gu24
+        note: per unconstrained greenhouse plant; v = midpoint, no default in plan
+- id: random_seed
+  label:
+    en: Random seed
+    hu: Véletlenszám-mag
+  kind: runtime
+  default: null
+- id: ensemble_size
+  label:
+    en: Ensemble size
+    hu: Ensemble-méret
+  kind: runtime
+  default: null
+  note: 30 seeds for statistics
+- id: run_length
+  label:
+    en: Run length
+    hu: Futtatási hossz
+  kind: runtime
+  default: null
+  note: to full senescence
+paramsets: [bintje, tps_reference]
 model_variants:
   - {id: F, name: strict_fractal, status: planned, derived_file: potato.variants.yaml, fractal_modes: [anchored, free]}
   - {id: B, name: botanical, status: planned, recommended: true, derived_file: potato.variants.yaml}
@@ -524,6 +957,7 @@ sources:
   - Wishart13
   - Xu98
   - potato-002
+  - potato-024
   - potato-031
   - potato-032
   - potato-033

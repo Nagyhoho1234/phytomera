@@ -157,6 +157,231 @@ yield:
   kernel_set: {v: full, conf: D, note: "default of the kernel-set option (plan 2.2)"}
   kernel_type: {v: yellow_dent, conf: D, note: "default of the kernel-type option (plan 2.2)"}
 phenology:
+  lifecycle:
+    origin:
+      v: sowing
+      conf: D
+      note: Day zero before emergence; transplanting does not reset plant age.
+    endpoint_kind:
+      v: management
+      conf: D
+      note: Managed season endpoint, independent of organism death.
+    emergence_day:
+      v: 7
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+      min: 5
+      max: 28
+    physiological_maturity_day:
+      v: 120
+      conf: E
+      note: Reference prior:113d simulated emergence-to-R6 plus7d emergence. Hybrid-Maize1500GDD10 Lincoln irrigated19weather-year
+        mean is scenario-specific, not observation.
+      unit: d
+      src:
+      - maize-092
+      rows:
+      - maize-092:p6-7
+      min: 110
+      max: 150
+    first_harvest_day:
+      v: 130
+      conf: E
+      note: Reference grain harvest after black layer; drying/harvest moisture not modelled.
+      unit: d
+    harvest_interval_day:
+      v: 0
+      conf: D
+      note: Seven-day tomato picking; zero means one harvest event.
+      unit: d
+    management_termination_day:
+      v: 150
+      conf: D
+      note: Managed reference season.
+      unit: d
+    safety_max_days:
+      v: 230
+      conf: D
+      note: Numerical guard only.
+      unit: d
+    harvest_ends_plant:
+      v: false
+      conf: D
+      note: Harvest and death are distinct events.
+    shoot_cessation_day:
+      v: null
+      conf: D
+      note: Shoot cessation is not plant death.
+      unit: d
+    organism_life_history:
+      v: annual
+      conf: D
+      note: One managed season is represented.
+    reference_emergence_to_maturity_day:
+      v: 113
+      conf: M
+      note: Hybrid-Maize model mean, Lincoln irrigated1May planting1500GDD10,1986-2004; not measured lifespan.
+      unit: d
+      src:
+      - maize-092
+      rows:
+      - maize-092:p7
+    reference_emergence_to_silking_day:
+      v: 63
+      conf: M
+      note: Same model scenario; independently rounded intervals do not exactly sum to113.
+      unit: d
+      src:
+      - maize-092
+      rows:
+      - maize-092:p7
+  simulation:
+    kernel_count:
+      v: 400
+      min: 400
+      max: 700
+      unit: count
+      conf: E
+      note: Reference inside template400-700kernel range; not cultivar measurement.
+    ear_radius_m:
+      v: 0.025
+      unit: m
+      conf: E
+      note: Visual ear envelope prior.
+    ear_length_m:
+      v: 0.18
+      unit: m
+      conf: E
+      note: Visual ear envelope prior.
+    internode_length_m:
+      v: 0.13
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    stem_radius_m:
+      v: 0.012
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    leaf_length_m:
+      v: 0.8
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    leaf_width_m:
+      v: 0.08
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    leaf_expansion_days:
+      v: 12
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    leaf_senescence_days:
+      v: 65
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    root_depth_m:
+      v: 1.5
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    root_spread_m:
+      v: 0.65
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    root_growth_days:
+      v: 95
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    flowering_day:
+      v: 70
+      conf: E
+      note: Reference63d emergence-to-silking plus7d emergence.
+      unit: d
+      src:
+      - maize-092
+      rows:
+      - maize-092:p7
+    fruit_growth_days:
+      v: 60
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: d
+    fruit_radius_m:
+      v: 0.005
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    fruit_mass_g:
+      v: 0.3
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: g
+    fruit_per_truss:
+      v: 1
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    first_reproductive_node:
+      v: 14
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    leaves_per_reproductive_unit:
+      v: 1
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    max_leaf_count:
+      v: 20
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    leaf_appearance_per_day:
+      v: 0.25
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: per_day
+    tuber_count:
+      v: 0
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: count
+    tuber_depth_m:
+      v: 0
+      conf: E
+      note: Reference scenario prior; not a measured cultivar calibration.
+      unit: m
+    ear_node_offset_from_top:
+      v: 5
+      conf: E
+      note: Rounded visual anchor from hybrid means5.1-5.7.
+      unit: count
+      src:
+      - maize-021
+      rows:
+      - maize-021:p4
+      min: 4
+      max: 7
+    assimilation_rue_g_mj:
+      v: 3.5
+      conf: E
+      unit: g_per_MJ_PAR
+      note: Estimated g dry matter per MJ intercepted PAR; stand-scale proxy, not validated single-plant assimilation.
+    default_paramset:
+      v: modern_hybrid
+      conf: D
+      note: Reference scenario prior; not a measured cultivar calibration.
+    leaf_clock:
+      v: maize_apsim_bilinear
+      conf: D
+      note: Coefficients must stay paired with the named clock response and origin.
   master_scale: {v: BBCH maize, conf: L, src: [Lancashire91, Meier18]}
   alias_scales: {v: [V/R leaf-collar staging, Ritchie-Hanway], conf: L, src: [Ritchie-Hanway], note: "VE, V1..Vn, VT, R1 silking .. R6 black layer"}
   bbch_codes_note: {v: "BBCH maize codes recalled for orientation, to be checked against Meier (2018)", conf: E}
@@ -243,127 +468,234 @@ stress_response:
   nitrogen_stress: {v: null, conf: "?", note: "multiplier from a weather file's optional stress index; no value in plan"}
 management_events: []
 scenario_options:
-  - id: genotype_class
-    label: {en: "Genotype class", hu: "Genotípus-osztály"}
-    kind: choice
-    default: hybrid
-    values:
-      - id: hybrid
-        label: {en: "hybrid", hu: "hibrid"}
-      - id: inbred
-        label: {en: "inbred", hu: "beltenyésztett vonal"}
-        overrides:
-          "variant.genotype_class": {v: inbred, conf: D}
-          "axes[culm].leaves_above_ear": {v: 5.29, unit: count, pm: {v: 0.81, unit: count, note: "'+-' as written in the plan"}, conf: M, src: [maize-020], rows: ["maize-020:p5"], note: "inbred panel"}
-          "axes[culm].phytomer_count": {v: null, conf: "?", unit: count, note: "no inbred leaf-number value in plan"}
-          "axes[culm].height": {v: null, conf: "?", unit: m, note: "no inbred height in plan"}
-          "yield.number_per_plant": {v: null, conf: "?", note: "no inbred ear and kernel numbers in plan"}
-  - id: tillers
-    label: {en: "Tillers", hu: "Bokrosodás"}
-    kind: choice
-    default: "off"
-    note: "branching and tillering probabilities have no template values yet"
-    values:
-      - id: "off"
-        label: {en: "off", hu: "kikapcsolva"}
-        overrides:
-          "axes[tiller].suppressed": {v: true, conf: D}
-      - id: "on"
-        label: {en: "on", hu: "bekapcsolva"}
-        overrides:
-          "axes[tiller].suppressed": {v: false, conf: D}
-  - id: ears
-    label: {en: "Ears", hu: "Csövek"}
-    kind: choice
-    default: one
-    values:
-      - id: one
-        label: {en: "one", hu: "egy"}
-        overrides:
-          "axes[ear_shank].ear_shoots_developing": {v: 1, unit: count, conf: D}
-      - id: two
-        label: {en: "two", hu: "kettő"}
-        overrides:
-          "axes[ear_shank].ear_shoots_developing": {v: 2, unit: count, conf: D}
-  - id: kernel_set
-    label: {en: "Kernel set", hu: "Szemkötődés"}
-    kind: choice
-    default: full
-    values:
-      - id: full
-        label: {en: "full", hu: "teljes"}
-        overrides:
-          "yield.kernel_set": {v: full, conf: D}
-      - id: tip_abortion
-        label: {en: "tip abortion", hu: "csúcsi szemelhalás"}
-        overrides:
-          "yield.kernel_set": {v: tip_abortion, conf: D}
-  - id: kernel_type
-    label: {en: "Kernel type", hu: "Szemtípus"}
-    kind: choice
-    default: yellow_dent
-    values:
-      - id: yellow_dent
-        label: {en: "yellow dent", hu: "sárga fogazott"}
-        overrides:
-          "yield.kernel_type": {v: yellow_dent, conf: D}
-      - id: white_dent
-        label: {en: "white dent", hu: "fehér fogazott"}
-        overrides:
-          "yield.kernel_type": {v: white_dent, conf: D}
-      - id: flint
-        label: {en: "flint", hu: "kovás"}
-        overrides:
-          "yield.kernel_type": {v: flint, conf: D}
-  - id: paramset
-    label: {en: "Parameter set", hu: "Paraméterkészlet"}
-    kind: choice
-    default: generic
-    values:
-      - id: generic
-        label: {en: "generic", hu: "általános"}
-      - id: modern_hybrid
-        label: {en: "modern hybrid", hu: "modern hibrid"}
-        paramset: modern_hybrid
-  - id: environment
-    label: {en: "Environment", hu: "Környezet"}
-    kind: runtime
-    default: null
-    values:
-      - id: chamber_preset
-        label: {en: "constant chamber preset", hu: "állandó klímakamra-előbeállítás"}
-      - id: synthetic_season
-        label: {en: "synthetic season for a site and sowing date", hu: "szintetikus évjárat helyszínre és vetési napra"}
-      - id: weather_file
-        label: {en: "daily weather file", hu: "napi időjárásfájl"}
-  - id: plant_context
-    label: {en: "Plant context", hu: "Növényi környezet"}
-    kind: choice
-    default: in_stand
-    note: "branching and tillering probabilities have no template values yet"
-    values:
-      - id: in_stand
-        label: {en: "in-stand phenotype", hu: "állományban nevelt fenotípus"}
-        overrides:
-          "scenario.plant_context": {v: in_stand, conf: D}
-      - id: isolated
-        label: {en: "isolated plant", hu: "egyedül álló növény"}
-        overrides:
-          "scenario.plant_context": {v: isolated, conf: D}
-  - id: random_seed
-    label: {en: "Random seed", hu: "Véletlenszám-mag"}
-    kind: runtime
-    default: null
-  - id: ensemble_size
-    label: {en: "Ensemble size", hu: "Ensemble-méret"}
-    kind: runtime
-    default: null
-    note: "30 seeds for statistics"
-  - id: run_length
-    label: {en: "Run length", hu: "Futtatási hossz"}
-    kind: runtime
-    default: null
-    note: "to full senescence"
+- id: genotype_class
+  label:
+    en: Genotype class
+    hu: Genotípus-osztály
+  kind: choice
+  default: hybrid
+  values:
+  - id: hybrid
+    label:
+      en: hybrid
+      hu: hibrid
+  - id: inbred
+    label:
+      en: inbred
+      hu: beltenyésztett vonal
+    overrides:
+      variant.genotype_class:
+        v: inbred
+        conf: D
+      axes[culm].leaves_above_ear:
+        v: 5.29
+        unit: count
+        pm:
+          v: 0.81
+          unit: count
+          note: '''+-'' as written in the plan'
+        conf: M
+        src:
+        - maize-020
+        rows:
+        - maize-020:p5
+        note: inbred panel
+      axes[culm].phytomer_count:
+        v: null
+        conf: '?'
+        unit: count
+        note: no inbred leaf-number value in plan
+      axes[culm].height:
+        v: null
+        conf: '?'
+        unit: m
+        note: no inbred height in plan
+      yield.number_per_plant:
+        v: null
+        conf: '?'
+        note: no inbred ear and kernel numbers in plan
+- id: tillers
+  label:
+    en: Tillers
+    hu: Bokrosodás
+  kind: choice
+  default: 'off'
+  note: branching and tillering probabilities have no template values yet
+  values:
+  - id: 'off'
+    label:
+      en: 'off'
+      hu: kikapcsolva
+    overrides:
+      axes[tiller].suppressed:
+        v: true
+        conf: D
+  - id: 'on'
+    label:
+      en: 'on'
+      hu: bekapcsolva
+    overrides:
+      axes[tiller].suppressed:
+        v: false
+        conf: D
+- id: ears
+  label:
+    en: Ears
+    hu: Csövek
+  kind: choice
+  default: one
+  values:
+  - id: one
+    label:
+      en: one
+      hu: egy
+    overrides:
+      axes[ear_shank].ear_shoots_developing:
+        v: 1
+        unit: count
+        conf: D
+  - id: two
+    label:
+      en: two
+      hu: kettő
+    overrides:
+      axes[ear_shank].ear_shoots_developing:
+        v: 2
+        unit: count
+        conf: D
+- id: kernel_set
+  label:
+    en: Kernel set
+    hu: Szemkötődés
+  kind: choice
+  default: full
+  values:
+  - id: full
+    label:
+      en: full
+      hu: teljes
+    overrides:
+      yield.kernel_set:
+        v: full
+        conf: D
+  - id: tip_abortion
+    label:
+      en: tip abortion
+      hu: csúcsi szemelhalás
+    overrides:
+      yield.kernel_set:
+        v: tip_abortion
+        conf: D
+- id: kernel_type
+  label:
+    en: Kernel type
+    hu: Szemtípus
+  kind: choice
+  default: yellow_dent
+  values:
+  - id: yellow_dent
+    label:
+      en: yellow dent
+      hu: sárga fogazott
+    overrides:
+      yield.kernel_type:
+        v: yellow_dent
+        conf: D
+  - id: white_dent
+    label:
+      en: white dent
+      hu: fehér fogazott
+    overrides:
+      yield.kernel_type:
+        v: white_dent
+        conf: D
+  - id: flint
+    label:
+      en: flint
+      hu: kovás
+    overrides:
+      yield.kernel_type:
+        v: flint
+        conf: D
+- id: paramset
+  label:
+    en: Parameter set
+    hu: Paraméterkészlet
+  kind: choice
+  default: modern_hybrid
+  values:
+  - id: generic
+    label:
+      en: generic
+      hu: általános
+  - id: modern_hybrid
+    label:
+      en: modern hybrid
+      hu: modern hibrid
+    paramset: modern_hybrid
+- id: environment
+  label:
+    en: Environment
+    hu: Környezet
+  kind: runtime
+  default: null
+  values:
+  - id: chamber_preset
+    label:
+      en: constant chamber preset
+      hu: állandó klímakamra-előbeállítás
+  - id: synthetic_season
+    label:
+      en: synthetic season for a site and sowing date
+      hu: szintetikus évjárat helyszínre és vetési napra
+  - id: weather_file
+    label:
+      en: daily weather file
+      hu: napi időjárásfájl
+- id: plant_context
+  label:
+    en: Plant context
+    hu: Növényi környezet
+  kind: choice
+  default: in_stand
+  note: branching and tillering probabilities have no template values yet
+  values:
+  - id: in_stand
+    label:
+      en: in-stand phenotype
+      hu: állományban nevelt fenotípus
+    overrides:
+      scenario.plant_context:
+        v: in_stand
+        conf: D
+  - id: isolated
+    label:
+      en: isolated plant
+      hu: egyedül álló növény
+    overrides:
+      scenario.plant_context:
+        v: isolated
+        conf: D
+- id: random_seed
+  label:
+    en: Random seed
+    hu: Véletlenszám-mag
+  kind: runtime
+  default: null
+- id: ensemble_size
+  label:
+    en: Ensemble size
+    hu: Ensemble-méret
+  kind: runtime
+  default: null
+  note: 30 seeds for statistics
+- id: run_length
+  label:
+    en: Run length
+    hu: Futtatási hossz
+  kind: runtime
+  default: null
+  note: to full senescence
 paramsets: [modern_hybrid]
 model_variants:
   - {id: F, name: strict_fractal, status: planned, derived_file: maize.variants.yaml, fractal_modes: [anchored, free], note: {v: "the culm is a chain and the ear a lattice; variant F reports the trivial dimension instead of inventing recursion (plan 3.6)", conf: D}}
@@ -448,5 +780,6 @@ sources:
   - maize-017
   - maize-020
   - maize-021
+  - maize-092
   - scoping_snippet
   - shared-063

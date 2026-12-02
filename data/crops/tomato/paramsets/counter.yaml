@@ -1,7 +1,90 @@
-# Named tomato parameter set 'Counter' (stub). The plan names the cultivar pair 'Counter' and 'Calypso' with the maps
-# tomato-056 and tomato-072; which of the two maps holds which cultivar is not stated in the plan.
-schema_version: "0.3"
-paramset: {id: counter, crop: tomato, status: stub, note: "no overrides yet; the plan names none for this set"}
-label: {en: Counter, hu: Counter}
-maps: [tomato-056, tomato-072]
-overrides: {}
+schema_version: '0.3'
+paramset:
+  id: counter
+  crop: tomato
+  status: filled
+  note: 'Reference configuration: only marked fields are cultivar evidence; E values remain scenario priors.'
+label:
+  en: Counter
+  hu: Counter
+maps:
+- tomato-072
+overrides:
+  phenology.simulation.default_paramset:
+    v: counter
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  clocks[truss_appearance].parameters.a:
+    v: -0.2903
+    conf: M
+    note: Reference scenario prior; not a measured cultivar calibration.
+    src:
+    - tomato-072
+    rows:
+    - tomato-072:p189
+  clocks[truss_appearance].parameters.b:
+    v: 0.1454
+    conf: M
+    note: Reference scenario prior; not a measured cultivar calibration.
+    src:
+    - tomato-072
+    rows:
+    - tomato-072:p189
+  clocks[truss_appearance].parameters.c:
+    v: 0
+    conf: D
+    note: Counter TOMSIM has no truss-age term.
+    src:
+    - tomato-072
+    rows:
+    - tomato-072:p189
+  phenology.simulation.leaf_clock:
+    v: tomato_log_rate
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  variant.type_or_cultivar:
+    v: Counter reference greenhouse
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  clocks[fruit_period_de_koning].parameters.x:
+    v:
+    - 17
+    - 20
+    - 23
+    conf: M
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: degC
+    src:
+    - tomato-072
+    rows:
+    - tomato-072:p190
+  clocks[fruit_period_de_koning].parameters.y:
+    v:
+    - 71
+    - 56
+    - 48
+    conf: D
+    note: Daily integrated TOMSIM equation, not measured table.
+    unit: d
+    src:
+    - tomato-072
+    rows:
+    - tomato-072:p190
+  phenology.simulation.fruit_growth_days:
+    v: 56
+    conf: D
+    note: Integrated TOMSIM20C reference.
+    unit: d
+    src:
+    - tomato-072
+    rows:
+    - tomato-072:p190
+  phenology.simulation.fruit_per_truss:
+    v: 7
+    conf: M
+    note: Reference crop pruning.
+    unit: count
+    src:
+    - tomato-072
+    rows:
+    - tomato-072:p24-26

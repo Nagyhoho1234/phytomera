@@ -9,6 +9,8 @@ and paramset override paths, clock parameters. Semantic validation of the effect
 from __future__ import annotations
 
 import json
+import copy
+import math
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
@@ -223,7 +225,11 @@ def check_record(rec: Rec, report: FileReport, registry: dict[str, dict[str, Any
             report.error(f"{conf}_NO_SRC", ptr, f"conf {conf} record needs a non-empty 'src' naming a source id")
     if conf == "?" and d.get("v") is not None:
         report.warn("UNKNOWN_NONNULL", ptr + "/v", "conf '?' (gap) with a non-null value")
-    if conf in ("M", "L", "E", "D") and "v" in d and d["v"] is None:
+    # An explicitly inapplicable lifecycle event is a design choice, not a missing parameter.
+    lifecycle_null = conf == "D" and rec.dotted in (
+        "phenology.lifecycle.physiological_maturity_day", "phenology.lifecycle.shoot_cessation_day"
+    )
+    if conf in ("M", "L", "E", "D") and "v" in d and d["v"] is None and not lifecycle_null:
         report.error("NULL_VALUE", ptr + "/v", f"conf {conf} record has a null value (null is only allowed with conf '?')")
     if "v" not in d and not rec.qualifier:
         report.error("RECORD_V", ptr, "record without 'v'")
@@ -465,7 +471,7 @@ def _check_override(target: Any, orec: Any, opath: str, po: str, report: FileRep
     dim = dimension_for_key(last)
     if dim and isinstance(unit, str) and units_mod.dimension_of(unit) not in (None, dim):
         report.error("UNIT_DIMENSION", po + "/unit", f"unit {unit!r} has dimension {units_mod.dimension_of(unit)}, but override target {last!r} expects {dim}")
-    if last in ("arises_from", "origin", "borne_on", "position") and isinstance(orec.get("v"), (str, list)):
+    if last in ("arises_from", "origin", "borne_on", "position") and opath != "phenology.lifecycle.origin" and isinstance(orec.get("v"), (str, list)):
         try:
             parse_position(orec["v"])
         except PositionError as e:
@@ -477,6 +483,85 @@ def check_model_variants(data: dict[str, Any], report: FileReport) -> None:
     for need in ("F", "B", "S"):
         if need not in ids:
             report.error("MODEL_VARIANT", pointer("model_variants"), f"model_variants must contain variant {need}")
+
+
+def check_lifecycle(data: dict[str, Any], report: FileReport) -> None:
+    """Validate managed season endpoints without turning harvest into organism death."""
+    life = data.get("phenology", {}).get("lifecycle")
+    if not isinstance(life, dict):
+        return  # legacy transcription-only templates remain supported
+    val = lambda key: _val(life.get(key))
+    for key in ("origin", "endpoint_kind", "emergence_day", "physiological_maturity_day",
+                "first_harvest_day", "harvest_interval_day", "management_termination_day", "safety_max_days"):
+        if key not in life:
+            report.error("LIFECYCLE_REQUIRED", pointer("phenology", "lifecycle", key), "missing lifecycle record")
+    if val("origin") not in ("sowing", "planting", "emergence", "transplanting"):
+        report.error("LIFECYCLE_ORIGIN", "/phenology/lifecycle/origin", "declare the calendar day-zero event")
+    endpoint = val("endpoint_kind")
+    if endpoint not in ("physiological_maturity", "management"):
+        report.error("LIFECYCLE_ENDPOINT", "/phenology/lifecycle/endpoint_kind", "endpoint must be physiological_maturity or management")
+    numeric = {}
+    for key in ("emergence_day", "physiological_maturity_day", "first_harvest_day", "harvest_interval_day",
+                "shoot_cessation_day", "management_termination_day", "safety_max_days"):
+        v = val(key)
+        if v is None and key in ("physiological_maturity_day", "shoot_cessation_day"):
+            continue
+        zero_allowed = key in ("emergence_day", "harvest_interval_day")
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0 or (v == 0 and not zero_allowed):
+            report.error("LIFECYCLE_DAY", pointer("phenology", "lifecycle", key), "expected a finite positive day (zero allowed for emergence or single harvest interval)")
+        else:
+            numeric[key] = v
+        if key in life and life[key].get("unit") != "d":
+            report.error("LIFECYCLE_UNIT", pointer("phenology", "lifecycle", key), "lifecycle day fields require unit d")
+    maturity = numeric.get("physiological_maturity_day")
+    management = numeric.get("management_termination_day")
+    cap = numeric.get("safety_max_days")
+    harvest = numeric.get("first_harvest_day")
+    emergence = numeric.get("emergence_day")
+    if endpoint == "physiological_maturity" and maturity is None:
+        report.error("LIFECYCLE_MATURITY", "/phenology/lifecycle/physiological_maturity_day", "a maturity endpoint needs a positive crop-specific maturity date")
+    if cap is not None and any(v >= cap for k, v in numeric.items() if k != "safety_max_days"):
+        report.error("LIFECYCLE_SAFETY", "/phenology/lifecycle/safety_max_days", "safety guard must exceed every planned lifecycle event")
+    if management is not None and harvest is not None and management < harvest:
+        report.error("LIFECYCLE_HARVEST", "/phenology/lifecycle/management_termination_day", "reference harvest cannot start after management termination")
+    if endpoint == "physiological_maturity" and management is not None and maturity is not None and management < maturity:
+        report.error("LIFECYCLE_STOP", "/phenology/lifecycle/endpoint_kind", "management ends before maturity; select a management endpoint for this scenario")
+    if emergence is not None and harvest is not None and harvest <= emergence:
+        report.error("LIFECYCLE_ORDER", "/phenology/lifecycle/first_harvest_day", "first harvest must follow emergence")
+    if val("harvest_ends_plant") is True:
+        report.error("LIFECYCLE_DEATH", "/phenology/lifecycle/harvest_ends_plant", "harvest event must not imply organism death")
+
+
+def check_simulation_clock(data: dict[str, Any], report: FileReport) -> None:
+    """Prevent thermal coefficient/base mismatches in active compact model configurations."""
+    sim = data.get("phenology", {}).get("simulation", {})
+    clock = _val(sim.get("leaf_clock"))
+    expected = {"thermal_time_base4": 4, "potato_linear_base0": 0}
+    if clock in expected and _val(sim.get("leaf_base_temp")) != expected[clock]:
+        report.error("SIMULATION_THERMAL_BASE", "/phenology/simulation/leaf_base_temp", f"{clock} requires base {expected[clock]} degC")
+    if clock in expected:
+        ph = _val(sim.get("leaf_phyllochron"))
+        if isinstance(ph, bool) or not isinstance(ph, (int, float)) or not math.isfinite(ph) or ph <= 0:
+            report.error("SIMULATION_PHYLLOCHRON", "/phenology/simulation/leaf_phyllochron", "thermal clock requires a positive phyllochron")
+    if clock == "maize_apsim_bilinear":
+        appearance = data.get("leaves", {}).get("appearance", {})
+        for key in ("phyllochron_phase1", "phyllochron_phase2"):
+            if _val(appearance.get(key, {}).get("base_temp")) != 8:
+                report.error("SIMULATION_THERMAL_BASE", pointer("leaves", "appearance", key), "maize APSIM bilinear coefficients require nominal base 8 degC, not the separate base-10 stage clock")
+    supported = {"tomato_log_rate", "thermal_time_base4", "potato_linear_base0", "maize_apsim_bilinear", "fixed_daily_rate"}
+    if clock is not None and clock not in supported:
+        report.error("SIMULATION_CLOCK", "/phenology/simulation/leaf_clock", "unknown active leaf-clock response")
+
+
+def effective_overrides(template: dict[str, Any], overrides: dict[str, Any]) -> dict[str, Any]:
+    """Build a copy for semantic validation. Overrides replace complete provenance records."""
+    effective = copy.deepcopy(template)
+    for path, replacement in overrides.items():
+        target = resolve_path(effective, path)
+        if is_record(target) and is_record(replacement):
+            target.clear()
+            target.update(copy.deepcopy(replacement))
+    return effective
 
 
 # --------------------------------------------------------------------------------------------------
@@ -550,6 +635,8 @@ def check_data(data: Any, *, kind: str = "template", file: str = "<memory>", reg
                 skip.append(d.path)
         check_cross_fields(data, report)
         check_clocks(data, report)
+        check_lifecycle(data, report)
+        check_simulation_clock(data, report)
         check_options(data, report, paramset_dir)
         check_model_variants(data, report)
         listed = data.get("sources")
@@ -573,6 +660,10 @@ def check_data(data: Any, *, kind: str = "template", file: str = "<memory>", reg
                     report.error("OVERRIDE_PATH", po, f"override path {opath!r} does not resolve in the {data.get('paramset', {}).get('crop')} template: {e}")
                     continue
                 _check_override(tgt, orec, opath, po, report)
+            if not report.errors:
+                effective = effective_overrides(template, data.get("overrides") or {})
+                check_lifecycle(effective, report)
+                check_simulation_clock(effective, report)
     check_labels(data, "", report)
     report.stats = conf_stats(data)
     report.stats["sources_used"] = sorted(used)

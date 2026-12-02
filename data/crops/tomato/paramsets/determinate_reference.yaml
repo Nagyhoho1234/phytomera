@@ -1,0 +1,80 @@
+schema_version: '0.3'
+paramset:
+  id: determinate_reference
+  crop: tomato
+  status: filled
+  note: Reference scenario with explicit E timing and geometry; not validated cultivar model.
+label:
+  en: Determinate Reference
+  hu: Determinate Reference
+maps:
+- tomato-056
+overrides:
+  phenology.simulation.default_paramset:
+    v: determinate_reference
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  clocks[truss_appearance].parameters.a:
+    v: -0.296
+    conf: M
+    note: Reference scenario prior; not a measured cultivar calibration.
+    src:
+    - tomato-056
+    rows:
+    - tomato-056:p47
+  clocks[truss_appearance].parameters.b:
+    v: 0.1454
+    conf: M
+    note: Reference scenario prior; not a measured cultivar calibration.
+    src:
+    - tomato-056
+    rows:
+    - tomato-056:p47
+  clocks[truss_appearance].parameters.c:
+    v: -0.001
+    conf: M
+    note: Calypso truss-age coefficient.
+    src:
+    - tomato-056
+    rows:
+    - tomato-056:p47
+  phenology.simulation.leaf_clock:
+    v: tomato_log_rate
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  variant.type_or_cultivar:
+    v: determinate reference
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  variant.growth_habit:
+    v: determinate
+    conf: D
+    note: self-pruning, sp
+  axes[sympodial_unit].indeterminate:
+    v: false
+    conf: L
+    src:
+    - Pnueli98
+    note: units shorten progressively until two successive inflorescences end the shoot
+  phenology.lifecycle.management_termination_day:
+    v: 170
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: d
+  phenology.lifecycle.safety_max_days:
+    v: 220
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: d
+  phenology.lifecycle.shoot_cessation_day:
+    v: 100
+    conf: E
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: d
+    min: 70
+    max: 130
+  phenology.simulation.max_leaf_count:
+    v: 30
+    conf: E
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: count

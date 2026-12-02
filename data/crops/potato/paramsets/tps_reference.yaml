@@ -1,0 +1,90 @@
+schema_version: '0.3'
+paramset:
+  id: tps_reference
+  crop: potato
+  status: filled
+  note: Reference scenario with explicit E timing and geometry; not validated cultivar model.
+label:
+  en: Tps Reference
+  hu: Tps Reference
+maps:
+- potato-033
+- potato-002
+overrides:
+  phenology.simulation.default_paramset:
+    v: tps_reference
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  phenology.simulation.leaf_clock:
+    v: fixed_daily_rate
+    conf: D
+    note: TPS has no transferred Bintje thermal coefficient.
+  variant.type_or_cultivar:
+    v: tps reference
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  propagule.type:
+    v: true_seed
+    conf: D
+  propagule.germination:
+    v: epigeal
+    conf: E
+    note: epigeal seedling with cotyledons
+  propagule.axes_per_propagule:
+    v: 1
+    unit: count
+    conf: L
+    src:
+    - Gu24
+    note: one main stem per true seed
+  roots.system:
+    v: taproot at first, then adventitious
+    conf: E
+  phenology.lifecycle.origin:
+    v: sowing
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  phenology.lifecycle.emergence_day:
+    v: 10
+    conf: E
+    note: TPS emergence prior; tuber sprout elongation must not be used.
+    unit: d
+    min: 7
+    max: 21
+  phenology.lifecycle.physiological_maturity_day:
+    v: 150
+    conf: E
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: d
+    min: 120
+    max: 180
+  phenology.lifecycle.first_harvest_day:
+    v: 160
+    conf: E
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: d
+  phenology.lifecycle.management_termination_day:
+    v: 180
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: d
+  phenology.lifecycle.safety_max_days:
+    v: 250
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: d
+  phenology.simulation.leaf_appearance_per_day:
+    v: 0.35
+    conf: E
+    note: Reference scenario prior; not a measured cultivar calibration.
+    unit: per_day
+  phenology.lifecycle.canopy_senescence_day:
+    v: null
+    unit: d
+    conf: '?'
+    note: No TPS-specific observation; Bintje seed-tuber canopy date does not apply.
+  phenology.lifecycle.senescence_onset_proxy_day:
+    v: null
+    unit: d
+    conf: '?'
+    note: No TPS-specific observation; Bintje seed-tuber canopy date does not apply.

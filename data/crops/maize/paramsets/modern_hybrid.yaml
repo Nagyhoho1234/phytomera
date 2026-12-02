@@ -1,7 +1,68 @@
-# Named maize parameter set 'modern hybrids' (stub, maize-017). The generic maize template already uses the maize-017
-# leaf-appearance values (98 datasets of modern hybrids), so this set holds no further overrides yet.
-schema_version: "0.3"
-paramset: {id: modern_hybrid, crop: maize, status: stub, note: "no overrides yet; the generic template uses the same maize-017 values"}
-label: {en: Modern hybrid, hu: Modern hibrid}
-maps: [maize-017]
-overrides: {}
+schema_version: '0.3'
+paramset:
+  id: modern_hybrid
+  crop: maize
+  status: filled
+  note: 'Reference configuration: only marked fields are cultivar evidence; E values remain scenario priors.'
+label:
+  en: Modern hybrid
+  hu: Modern hibrid
+maps:
+- maize-017
+overrides:
+  phenology.simulation.default_paramset:
+    v: modern_hybrid
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  leaves.appearance.phyllochron_phase1:
+    v: 57.9
+    unit: degC_day
+    pm:
+      v: 7.5
+      unit: degC_day
+      note: '''+-'' as written in the plan'
+    base_temp:
+      v: 8
+      unit: degC
+    conf: M
+    src:
+    - maize-017
+    rows:
+    - maize-017:p1
+    - maize-017:p4
+    note: per leaf, up to the switch leaf; 98 datasets of modern hybrids
+  leaves.appearance.phyllochron_phase2:
+    v: 30.9
+    unit: degC_day
+    pm:
+      v: 5.7
+      unit: degC_day
+      note: '''+-'' as written in the plan'
+    base_temp:
+      v: 8
+      unit: degC
+    conf: M
+    src:
+    - maize-017
+    rows:
+    - maize-017:p1
+    - maize-017:p4
+    note: per leaf, after the switch leaf
+  leaves.appearance.switch_leaf:
+    v: 9.8
+    unit: count
+    pm:
+      v: 1.2
+      unit: count
+      note: '''+-'' as written in the plan'
+    conf: M
+    src:
+    - maize-017
+    rows:
+    - maize-017:p1
+    - maize-017:p4
+    note: leaf at which the phyllochron changes
+  phenology.simulation.leaf_clock:
+    v: maize_apsim_bilinear
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.

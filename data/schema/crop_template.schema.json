@@ -445,6 +445,9 @@
     "mass_fraction": [
       "g_per_g"
     ],
+    "mass_per_energy": [
+      "g_per_MJ_PAR"
+    ],
     "rate": [
       "leaves per day",
       "per_day",
@@ -539,6 +542,7 @@
         "unit": {
           "type": "string",
           "enum": [
+            "g_per_MJ_PAR",
             "mm",
             "cm",
             "m",
@@ -627,6 +631,7 @@
         "unit": {
           "type": "string",
           "enum": [
+            "g_per_MJ_PAR",
             "mm",
             "cm",
             "m",
@@ -734,6 +739,7 @@
         "unit": {
           "type": "string",
           "enum": [
+            "g_per_MJ_PAR",
             "mm",
             "cm",
             "m",
