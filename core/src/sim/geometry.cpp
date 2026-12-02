@@ -103,13 +103,43 @@ void blade(Mesh& m, Vec a, Vec b, double width, uint32_t color, uint32_t id, int
   }
 }
 } // namespace
-Mesh Simulation::mesh(int day, int frame, int lod, uint64_t mask) const {
+Mesh Simulation::mesh(int day, int frame, int lod, uint64_t mask, double fraction) const {
   if (frame != 0 && frame != 1)
     throw foundation::ErrorException({foundation::ErrorCode::invalid_argument, "unknown mesh frame", {}});
   if (lod < 0 || lod > 3)
     throw foundation::ErrorException({foundation::ErrorCode::invalid_argument, "lod must be 0..3", {}});
   Mesh m;
-  const auto& d = at(day);
+  if (!std::isfinite(fraction) || fraction < 0 || fraction > 1)
+    throw std::invalid_argument("mesh fraction must be0..1");
+  Day interpolated;
+  if (fraction > 0) {
+    const auto& a = at(day);
+    const auto& b = at(day + 1);
+    interpolated = a;
+    interpolated.organs = b.organs;
+    auto lerp = [&](double x, double y) { return x + (y - x) * fraction; };
+    for (size_t i = 0; i < interpolated.organs.size(); ++i) {
+      auto& o = interpolated.organs[i];
+      Organ source = i < a.organs.size() ? a.organs[i] : o;
+      if (i >= a.organs.size()) {
+        source.b = source.a;
+        source.radius = 0;
+        source.width = 0;
+        source.growth = 0;
+      }
+      o.a = {lerp(source.a.x, o.a.x), lerp(source.a.y, o.a.y), lerp(source.a.z, o.a.z)};
+      o.b = {lerp(source.b.x, o.b.x), lerp(source.b.y, o.b.y), lerp(source.b.z, o.b.z)};
+      o.radius = lerp(source.radius, o.radius);
+      o.width = lerp(source.width, o.width);
+      o.growth = lerp(source.growth, o.growth);
+      o.maturity = lerp(source.maturity, o.maturity);
+      if (fraction < 1) {
+        o.harvested = source.harvested;
+        o.removed = source.removed;
+      }
+    }
+  }
+  const auto& d = fraction > 0 ? interpolated : at(day);
   int seg = lod >= 2 ? 6 : lod == 1 ? 8 : 12;
   for (const auto& o : d.organs) {
     if (o.harvested || o.removed) continue;
@@ -126,7 +156,7 @@ Mesh Simulation::mesh(int day, int frame, int lod, uint64_t mask) const {
                                   : 0xff38805d;
     if (o.type == "leaf" || o.type == "cotyledon") {
       double age = d.day - o.birth;
-      double growth = std::clamp(age / 12., .03, 1.);
+      double growth = o.type == "leaf" ? o.growth : std::clamp(age / 12., .03, 1.);
       Vec end = plus(o.a, mul(sub(o.b, o.a), growth));
       if (crop_ == "tomato" && o.type == "leaf" && lod == 0) {
         tube(m, o.a, end, .001, color, o.id, 6);
@@ -140,7 +170,7 @@ Mesh Simulation::mesh(int day, int frame, int lod, uint64_t mask) const {
         blade(m, plus(o.a, mul(axis, .7)), end, o.width * .5 * growth, color, o.id, 5);
       } else
         blade(m, o.a, end, o.width * growth, color, o.id, 8);
-    } else if (group == 3 || o.type == "flower")
+    } else if (group == 3 || o.type == "flower" || o.type == "mother_tuber")
       sphere(m, o.b, o.radius, o.type == "ear" ? 3 : 1, color, o.id, seg);
     else if (o.type == "tassel") {
       tube(m, o.a, o.b, o.radius, color, o.id, seg);

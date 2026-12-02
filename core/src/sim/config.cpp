@@ -84,7 +84,12 @@ Json validate_template(const Json& j) {
     validator.set_root_schema(Json::parse(embedded::crop_schema));
     validator.validate(j);
   } catch (const std::exception& e) {
-    errors.push_back({{"path", "/"}, {"message", e.what()}});
+    std::string message = e.what();
+    auto value = message.find(" of ");
+    auto suffix = message.find(" - ");
+    std::string pointer = value != std::string::npos ? message.substr(3, value - 3) : "/";
+    std::string reason = suffix != std::string::npos ? message.substr(suffix + 3) : message;
+    errors.push_back({{"path", pointer}, {"message", reason}});
   }
   for (const auto* k : {"schema_version", "crop", "axes", "leaves", "phenology"})
     if (!j.contains(k))
@@ -188,7 +193,7 @@ double clock_rate(const Json& c, double t, double rank) {
     return y.back();
   }
   if (form == "beta") {
-    double lo = val("base", 0), opt = val("optimum", 28), hi = val("maximum", 40);
+    double lo = val("base", 0), opt = val("optimum", 28), hi = val("ceiling", val("maximum", 40));
     if (t <= lo || t >= hi) return 0;
     double a = (opt - lo) / (hi - opt);
     return ((hi - t) / (hi - opt)) * std::pow((t - lo) / (opt - lo), a);

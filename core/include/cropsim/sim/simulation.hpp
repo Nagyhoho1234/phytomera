@@ -2,7 +2,9 @@
 #include <array>
 #include <cstdint>
 #include <filesystem>
+#include <map>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include <nlohmann/json.hpp>
@@ -25,12 +27,16 @@ struct Organ {
   std::string type;
   int birth = 0;
   Vec a, b;
-  double radius = 0, width = 0, mass = 0, maturity = 0;
-  bool harvested = false, removed = false;
+  double radius = 0, width = 0, mass = 0, maturity = 0, dry_mass = 0, potential_mass = 0, area = 0,
+         growth = 0, development_age = 0;
+  bool harvested = false, removed = false, reproductive_started = false;
 };
 struct Day {
-  int day = 0;
-  double thermal_time = 0, temperature = 0, leaf_count = 0, harvest_g = 0, biomass_g = 0, carbon_g = 0;
+  int day = 0, maturity_day = 0, flowering_day = 0, emergence_day = 0;
+  double leaf_thermal_time = 0, lifecycle_thermal_time = 0, thermal_time = 0, temperature = 0, leaf_count = 0,
+         harvest_g = 0, biomass_g = 0, carbon_g = 0;
+  double seed_source_dry_g = 0, dry_biomass_g = 0, harvest_dry_g = 0, assimilated_dry_g = 0,
+         respired_dry_g = 0, reserve_dry_g = 0, removed_dry_g = 0;
   std::string stage;
   bool terminal = false;
   std::string stop_reason;
@@ -59,26 +65,32 @@ struct Hit {
 };
 class Simulation {
  public:
-  explicit Simulation(Json run_spec);
+  explicit Simulation(Json run_spec, Json resolved_template = Json());
   void run_to(int day);
   const Day& at(int day) const;
   Json snapshot(int day) const;
   Json metrics() const;
   Json diagnostics() const;
-  Mesh mesh(int day, int frame = 0, int lod = 0, uint64_t mask = 0) const;
+  Json bundle() const;
+  static Simulation from_bundle(const Json& bundle);
+  Mesh mesh(int day, int frame = 0, int lod = 0, uint64_t mask = 0, double fraction = 0) const;
   const Json& spec() const { return spec_; }
   const Json& crop_template() const { return template_; }
   int current_day() const { return static_cast<int>(days_.size()) - 1; }
   int last_day() const { return safety_; }
+  uint64_t state_bytes() const { return state_bytes_; }
 
  private:
   Json spec_, template_, used_;
   std::string crop_, variant_;
-  uint64_t seed_ = 0;
+  uint64_t seed_ = 0, state_bytes_ = 0, memory_budget_ = 512ull * 1024 * 1024;
   int safety_ = 0, management_ = 0, maturity_ = 0, first_harvest_ = 0, harvest_interval_ = 0;
-  double leaf_progress_ = 0, cumulative_harvest_ = 0, carbon_ = 0;
+  double leaf_progress_ = 0, cumulative_harvest_ = 0, carbon_ = 0, development_days_ = 0,
+         germination_progress_ = 0;
+  bool tubers_initiated_ = false;
   std::vector<Day> days_;
-  double param(const std::string& key, double fallback);
+  std::map<std::string, double, std::less<>> parameters_;
+  double param(std::string_view key, double fallback);
   void step();
 };
 Hit intersect(const Mesh& mesh, Vec origin, Vec direction, double max_range = 1000);

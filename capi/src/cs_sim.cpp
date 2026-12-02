@@ -203,11 +203,19 @@ CS_API cs_status CS_CALL cs_scan_display_points(cs_scan* h, int32_t frame, int32
     return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "invalid display arguments");
   std::unique_lock lock(s->mutex, std::try_to_lock);
   if (!lock.owns_lock()) return CS_E_BUSY;
-  (void)colour;
+  if (colour < 0 || colour > 2)
+    return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "colour mode:0intensity,1height,2organ id");
   std::vector<cs_point_xyzc> points;
   for (const auto& p : s->points)
-    points.push_back({static_cast<float>(p.x), static_cast<float>(frame ? p.z : p.y),
-                      static_cast<float>(frame ? p.y : p.z), 0xff40c0ffu});
+    points.push_back(
+        {static_cast<float>(p.x), static_cast<float>(frame ? p.z : p.y),
+         static_cast<float>(frame ? p.y : p.z),
+         (colour == 2   ? (0xff000000u | ((p.organ_id * 2654435761u) & 0x00ffffffu))
+          : colour == 1 ? (0xff000000u |
+                           (static_cast<uint32_t>(std::clamp((p.z + 1.) / 4., 0., 1.) * 255) << 8) | 0x40u)
+                        : (0xff000000u | static_cast<uint32_t>(
+                                             std::clamp(static_cast<double>(p.intensity) * 4, 0., 1.) * 255) *
+                                             0x010101u))});
   auto b = cropsim::foundation::ImmutableBuffer::from_vector(std::move(points));
   cs_buffer_view v{};
   v.struct_size = out->struct_size;
@@ -358,7 +366,11 @@ CS_API cs_status CS_CALL cs_sim_create(cs_context* h, const char* json, cs_sim**
   *out = nullptr;
   auto s = std::make_shared<cs_sim>();
   s->owner = ctx;
-  s->value = std::make_unique<cropsim::sim::Simulation>(Json::parse(json));
+  auto spec = Json::parse(json);
+  if (ctx->desc.memory_budget_bytes > 0)
+    spec["memory_budget_bytes"] = std::min(spec.value("memory_budget_bytes", ctx->desc.memory_budget_bytes),
+                                           ctx->desc.memory_budget_bytes);
+  s->value = std::make_unique<cropsim::sim::Simulation>(spec);
   std::lock_guard lock(registry_mutex);
   registry[s.get()] = s;
   *out = s.get();
@@ -426,10 +438,7 @@ CS_API cs_status CS_CALL cs_sim_get_mesh(cs_sim* h, const cs_mesh_request* req, 
   CS_GUARD_BEGIN SIM_LOCK(h);
   if (!req || !out || req->struct_size < sizeof(cs_mesh_request) || out->struct_size < sizeof(cs_mesh_view))
     return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "invalid mesh struct");
-  if (req->fraction != 0)
-    return cropsim::capi::fail(CS_E_NOT_IMPLEMENTED,
-                               "fractional interpolation not yet supported; use daily frames");
-  auto mesh = s->value->mesh(req->day, req->frame, req->lod, req->organ_group_mask);
+  auto mesh = s->value->mesh(req->day, req->frame, req->lod, req->organ_group_mask, req->fraction);
   static_assert(sizeof(cs_vertex) == sizeof(cropsim::sim::Vertex));
   size_t vb = mesh.vertices.size() * sizeof(cs_vertex), ib = mesh.indices.size() * sizeof(uint32_t);
   std::vector<uint64_t> storage((vb + ib + 7) / 8);
@@ -453,7 +462,7 @@ CS_API cs_status CS_CALL cs_export_mesh(cs_sim* h, const cs_mesh_request* req, c
   CS_GUARD_BEGIN SIM_LOCK(h);
   if (!req || req->struct_size < sizeof(cs_mesh_request) || !path || !format)
     return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "invalid mesh export argument");
-  cropsim::sim::export_mesh(s->value->mesh(req->day, 0, req->lod, req->organ_group_mask),
+  cropsim::sim::export_mesh(s->value->mesh(req->day, 0, req->lod, req->organ_group_mask, req->fraction),
                             std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path))),
                             format);
   return CS_OK;
@@ -472,11 +481,8 @@ CS_API cs_status CS_CALL cs_export_organs(cs_sim* h, int32_t day, const char* pa
 CS_API cs_status CS_CALL cs_bundle_save(cs_sim* h, const char* path, const char* view) {
   CS_GUARD_BEGIN SIM_LOCK(h);
   if (!path) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL bundle path");
-  Json j{{"format", "cropsim-run-1"},
-         {"run_spec", s->value->spec()},
-         {"last_day", s->value->current_day()},
-         {"manifest", s->value->diagnostics()},
-         {"view", view ? Json::parse(view) : Json::object()}};
+  auto j = s->value->bundle();
+  j["view"] = view ? Json::parse(view) : Json::object();
   cropsim::sim::write_json(std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path))), j);
   return CS_OK;
   CS_GUARD_END
@@ -484,6 +490,17 @@ CS_API cs_status CS_CALL cs_bundle_save(cs_sim* h, const char* path, const char*
 CS_API cs_status CS_CALL cs_bundle_load(cs_context* h, const char* path, cs_sim** out) {
   CS_GUARD_BEGIN if (!path || !out) return cropsim::capi::fail(CS_E_INVALID_ARGUMENT, "NULL bundle argument");
   auto j = cropsim::sim::read_document(path);
+  if (j.value("format", std::string{}) == "cropsim-run-2") {
+    CS_REQUIRE_CONTEXT(ctx, h)
+    *out = nullptr;
+    auto simulation = std::make_shared<cs_sim>();
+    simulation->owner = ctx;
+    simulation->value = std::make_unique<cropsim::sim::Simulation>(cropsim::sim::Simulation::from_bundle(j));
+    std::lock_guard guard(registry_mutex);
+    registry[simulation.get()] = simulation;
+    *out = simulation.get();
+    return CS_OK;
+  }
   auto spec = j.at("run_spec").dump();
   auto status = cs_sim_create(h, spec.c_str(), out);
   if (status != CS_OK) return status;

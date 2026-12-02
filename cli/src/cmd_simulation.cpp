@@ -20,6 +20,7 @@ void input(CLI::App& a, Args& p) {
 }
 cropsim::sim::Simulation load(const std::string& path) {
   auto j = cropsim::sim::read_document(path);
+  if (j.value("format", std::string{}) == "cropsim-run-2") return cropsim::sim::Simulation::from_bundle(j);
   auto spec = j.contains("run_spec") ? j["run_spec"] : j;
   if (spec.contains("template")) {
     auto p = std::filesystem::path(spec["template"].get<std::string>());
@@ -61,11 +62,8 @@ void setup_run(CLI::App& a) {
 int run(const cropsim::cli::GlobalOptions&) {
   auto s = load(run_args.input);
   s.run_to(run_args.days < 0 ? s.last_day() : run_args.days);
-  Json result{{"format", "cropsim-run-1"},
-              {"run_spec", s.spec()},
-              {"last_day", s.current_day()},
-              {"manifest", s.diagnostics()},
-              {"snapshot", s.snapshot(s.current_day())}};
+  Json result = s.bundle();
+  result["snapshot"] = s.snapshot(s.current_day());
   if (run_args.hash) {
     auto h = Json::array();
     for (int d = 0; d <= s.current_day(); ++d) h.push_back(cropsim::sim::hash128(s.snapshot(d).dump()));

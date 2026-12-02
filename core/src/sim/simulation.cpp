@@ -6,6 +6,7 @@
 #include <set>
 
 #include "cropsim/foundation/status.hpp"
+#include "cropsim/lsystem/lsystem.hpp"
 namespace cropsim::sim {
 namespace {
 constexpr double pi = 3.14159265358979323846;
@@ -28,83 +29,107 @@ Json vec(Vec v) {
   return Json::array({v.x, v.y, v.z});
 }
 } // namespace
-double Simulation::param(const std::string& key, double fallback) {
+double Simulation::param(std::string_view key, double fallback) {
+  auto cached = parameters_.find(key);
+  if (cached != parameters_.end()) return cached->second;
   const auto& block = template_["phenology"]["simulation"];
-  double v = number(block, key, fallback);
-  used_[key] =
-      block.contains(key)
-          ? block[key]
+  std::string name(key);
+  double v = number(block, name, fallback);
+  used_[name] =
+      block.contains(name)
+          ? block[name]
           : Json{{"v", v},
                  {"conf", "E"},
                  {"note", "backend geometric/physiological approximation; not a calibrated prediction"}};
+  parameters_.emplace(name, v);
   return v;
 }
-Simulation::Simulation(Json spec) : spec_(std::move(spec)) {
+Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   if (!spec_.is_object()) invalid("run spec must be an object");
-  const std::set<std::string> allowed{"template", "template_path", "seed",      "variant",     "variants",
-                                      "scenario", "paramset",      "overrides", "environment", "management",
-                                      "max_days", "days",          "clock",     "fractal_mode"};
+  const std::set<std::string> allowed{
+      "template", "template_path", "seed",      "variant",      "variants",
+      "scenario", "paramset",      "overrides", "environment",  "management",
+      "max_days", "days",          "clock",     "fractal_mode", "memory_budget_bytes"};
   for (auto it = spec_.begin(); it != spec_.end(); ++it)
     if (!allowed.count(it.key())) invalid("unknown run option: " + it.key());
   std::string path = spec_.value("template", spec_.value("template_path", std::string{}));
   if (path.empty()) invalid("run spec requires template path");
-  template_ = read_document(path);
-  if (spec_.contains("paramset") && !spec_["paramset"].get<std::string>().empty()) {
-    auto p =
-        std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path.c_str()))).parent_path() /
-        "paramsets" / (spec_["paramset"].get<std::string>() + ".yaml");
-    auto ps = read_document(p.string());
-    if (ps.contains("paramset") &&
-        ps["paramset"].value("crop", std::string{}) != template_["crop"]["id"].get<std::string>())
-      invalid("paramset crop mismatch");
-    if (ps.contains("overrides"))
-      for (auto it = ps["overrides"].begin(); it != ps["overrides"].end(); ++it)
-        apply_override(template_, it.key(), it.value());
-  }
-  if (spec_.contains("scenario")) {
-    if (!spec_["scenario"].is_object()) invalid("scenario must map option ids to values");
-    for (auto it = spec_["scenario"].begin(); it != spec_["scenario"].end(); ++it) {
-      bool found = false;
-      for (const auto& option : template_.value("scenario_options", Json::array()))
-        if (option.value("id", std::string{}) == it.key()) {
-          found = true;
-          auto kind = option.value("kind", std::string{});
-          if (kind == "choice") {
-            bool choice = false;
-            for (const auto& v : option.at("values"))
-              if (v.at("id") == it.value()) {
-                choice = true;
-                for (auto ov = v.at("overrides").begin(); ov != v.at("overrides").end(); ++ov)
-                  apply_override(template_, ov.key(), ov.value());
+  const bool embedded = !resolved.is_null();
+  template_ = embedded ? std::move(resolved) : read_document(path);
+  if (!embedded) {
+    if (!spec_.contains("paramset") || spec_["paramset"].get<std::string>().empty())
+      spec_["paramset"] =
+          text(template_["phenology"].value("simulation", Json::object()), "default_paramset", "");
+    if (spec_.contains("paramset") && !spec_["paramset"].get<std::string>().empty()) {
+      auto p =
+          std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(path.c_str()))).parent_path() /
+          "paramsets" / (spec_["paramset"].get<std::string>() + ".yaml");
+      auto ps = read_document(p.string());
+      if (ps.contains("paramset") &&
+          ps["paramset"].value("crop", std::string{}) != template_["crop"]["id"].get<std::string>())
+        invalid("paramset crop mismatch");
+      if (ps.contains("overrides"))
+        for (auto it = ps["overrides"].begin(); it != ps["overrides"].end(); ++it)
+          apply_override(template_, it.key(), it.value());
+    }
+    if (spec_.contains("scenario")) {
+      if (!spec_["scenario"].is_object()) invalid("scenario must map option ids to values");
+      for (auto it = spec_["scenario"].begin(); it != spec_["scenario"].end(); ++it) {
+        bool found = false;
+        for (const auto& option : template_.value("scenario_options", Json::array()))
+          if (option.value("id", std::string{}) == it.key()) {
+            found = true;
+            auto kind = option.value("kind", std::string{});
+            if (kind == "choice") {
+              bool choice = false;
+              for (const auto& v : option.at("values"))
+                if (v.at("id") == it.value()) {
+                  choice = true;
+                  for (auto ov = v.at("overrides").begin(); ov != v.at("overrides").end(); ++ov)
+                    apply_override(template_, ov.key(), ov.value());
+                }
+              if (!choice) invalid("unknown scenario choice: " + it.key());
+            } else {
+              if (kind == "boolean" && !it.value().is_boolean())
+                invalid("scenario option requires boolean: " + it.key());
+              if (kind == "integer" && !it.value().is_number_integer())
+                invalid("scenario option requires integer: " + it.key());
+              if (option.contains("range")) {
+                double val = it.value().get<double>();
+                if (val < option["range"]["min"].get<double>() || val > option["range"]["max"].get<double>())
+                  invalid("scenario option out of range: " + it.key());
               }
-            if (!choice) invalid("unknown scenario choice: " + it.key());
-          } else {
-            if (kind == "boolean" && !it.value().is_boolean())
-              invalid("scenario option requires boolean: " + it.key());
-            if (kind == "integer" && !it.value().is_number_integer())
-              invalid("scenario option requires integer: " + it.key());
-            if (option.contains("range")) {
-              double val = it.value().get<double>();
-              if (val < option["range"]["min"].get<double>() || val > option["range"]["max"].get<double>())
-                invalid("scenario option out of range: " + it.key());
+              apply_override(
+                  template_, option.at("overrides_path").get<std::string>(),
+                  Json{{"v", it.value()}, {"conf", "D"}, {"note", "explicit run scenario selection"}});
             }
-            apply_override(
-                template_, option.at("overrides_path").get<std::string>(),
-                Json{{"v", it.value()}, {"conf", "D"}, {"note", "explicit run scenario selection"}});
           }
-        }
-      if (!found) invalid("unknown scenario option: " + it.key());
+        if (!found) invalid("unknown scenario option: " + it.key());
+      }
+    }
+    if (spec_.contains("overrides"))
+      for (auto it = spec_["overrides"].begin(); it != spec_["overrides"].end(); ++it) {
+        if (it.key().empty() || it.key()[0] != '/') invalid("overrides use JSON pointer keys");
+        auto p = Json::json_pointer(it.key());
+        if (!template_.contains(p)) invalid("override path not found: " + it.key());
+        if (!it.value().is_object() || !it.value().contains("v") || !it.value().contains("conf"))
+          invalid("override must retain evidence record");
+        template_[p] = it.value();
+      }
+    if (spec_.contains("variants"))
+      invalid("per-organ variant mixing is not yet implemented; select one variant");
+    if (spec_.contains("fractal_mode") && spec_["fractal_mode"] != "anchored")
+      invalid("only anchored fractal mode is implemented");
+    if (spec_.contains("clock")) {
+      const std::string chosen = spec_["clock"].get<std::string>();
+      if (!std::set<std::string>{"tomato_log_rate", "thermal_time_base4", "maize_apsim_bilinear",
+                                 "potato_linear_base0", "fixed_daily_rate"}
+               .count(chosen))
+        invalid("unsupported development clock: " + chosen);
+      template_["phenology"]["simulation"]["leaf_clock"] = {
+          {"v", chosen}, {"conf", "D"}, {"note", "explicit run clock selection"}};
     }
   }
-  if (spec_.contains("overrides"))
-    for (auto it = spec_["overrides"].begin(); it != spec_["overrides"].end(); ++it) {
-      if (it.key().empty() || it.key()[0] != '/') invalid("overrides use JSON pointer keys");
-      auto p = Json::json_pointer(it.key());
-      if (!template_.contains(p)) invalid("override path not found: " + it.key());
-      if (!it.value().is_object() || !it.value().contains("v") || !it.value().contains("conf"))
-        invalid("override must retain evidence record");
-      template_[p] = it.value();
-    }
   auto validation = validate_template(template_);
   if (!validation["valid"].get<bool>()) invalid(validation.dump());
   crop_ = template_["crop"]["id"].get<std::string>();
@@ -116,7 +141,7 @@ Simulation::Simulation(Json spec) : spec_(std::move(spec)) {
     invalid("seed must be integer");
   if (spec_.contains("seed") && spec_["seed"].get<int64_t>() < 0) invalid("seed must be nonnegative");
   seed_ = spec_.value("seed", uint64_t{42});
-  auto life = template_["phenology"].value("lifecycle", Json::object());
+  const auto& life = template_["phenology"]["lifecycle"];
   if (life.empty()) invalid("template missing phenology.lifecycle; supply reviewed crop-specific lifecycle");
   safety_ = static_cast<int>(number(life, "safety_max_days", 0));
   management_ = static_cast<int>(number(life, "management_termination_day", 0));
@@ -142,9 +167,17 @@ Simulation::Simulation(Json spec) : spec_(std::move(spec)) {
     double v = number(env, k, 1);
     if (v < 0 || v > 1) invalid(std::string(k) + " must be 0..1");
   }
+  memory_budget_ = spec_.value("memory_budget_bytes", uint64_t{512ull * 1024 * 1024});
+  if (memory_budget_ < 1024) invalid("memory budget must be at least1024bytes");
   Day initial;
   initial.stage = "germination";
   initial.temperature = temp;
+  if (variant_ == "S") {
+    initial.seed_source_dry_g = param("initial_propagule_reserve_dm_g", crop_ == "maize"    ? .25
+                                                                        : crop_ == "potato" ? 10
+                                                                                            : .003);
+    initial.reserve_dry_g = initial.seed_source_dry_g;
+  }
   days_.push_back(initial);
 }
 void Simulation::run_to(int target) {
@@ -159,6 +192,9 @@ const Day& Simulation::at(int d) const {
   return days_[static_cast<size_t>(d)];
 }
 void Simulation::step() {
+  const double old_leaf = leaf_progress_, old_harvest = cumulative_harvest_, old_carbon = carbon_,
+               old_development = development_days_, old_germination = germination_progress_;
+  const bool old_tubers = tubers_initiated_;
   Day d = days_.back();
   d.day++;
   d.events = Json::array();
@@ -174,43 +210,70 @@ void Simulation::step() {
   d.temperature = t;
   double stress = std::min(number(env, "water_stress", 1), number(env, "nitrogen_stress", 1));
   auto life = template_["phenology"]["lifecycle"];
-  int emerge = static_cast<int>(number(life, "emergence_day", 7));
+  int reference_emerge = static_cast<int>(number(life, "emergence_day", 7));
+  const double lifecycle_base = param("lifecycle_base_temp", crop_ == "maize"    ? 10
+                                                             : crop_ == "potato" ? 0
+                                                                                 : 4);
+  const double development_rate = std::max(0., std::min(t, 35.) - lifecycle_base) / (20. - lifecycle_base);
+  if (d.emergence_day == 0) {
+    germination_progress_ += development_rate;
+    if (germination_progress_ >= reference_emerge - 1e-9) d.emergence_day = d.day;
+  }
+  int emerge = d.emergence_day > 0 ? d.emergence_day : 5001;
   double base = param("leaf_base_temp", crop_ == "maize" ? 8 : crop_ == "potato" ? 0 : 4);
   double thermal = std::max(0., t - base);
-  d.thermal_time += thermal;
+  d.lifecycle_thermal_time += std::max(0., std::min(t, 35.) - lifecycle_base);
+  d.thermal_time = d.lifecycle_thermal_time;
   double rate = param("leaf_appearance_per_day", crop_ == "maize" ? .34 : crop_ == "potato" ? .6 : .42);
   std::string clock = text(template_["phenology"].value("simulation", Json::object()), "leaf_clock",
                            crop_ == "tomato"  ? "tomato_log_rate"
                            : crop_ == "maize" ? "maize_apsim_bilinear"
                                               : "potato_linear_base0");
   if (clock == "tomato_log_rate") {
-    for (const auto& c : template_.value("clocks", Json::array()))
+    for (const auto& c : template_["clocks"])
       if (c.value("id", std::string{}) == "truss_appearance")
         rate = 3 * clock_rate(c, t, std::max(0., (leaf_progress_ - 9) / 3));
   } else if (clock == "maize_apsim_bilinear") {
-    double tt = t <= 0 || t >= 44 ? 0 : t <= 18 ? t : t <= 34 ? 18 : 18 * (44 - t) / 10;
-    double ph = leaf_progress_ < 6 ? 57.9 : 30.9;
+    double tt = t <= 0 || t >= 44 ? 0 : t <= 18 ? (10. / 18.) * t : t <= 34 ? t - 8 : 26 - 2.6 * (t - 34);
+    const auto& appearance = template_["leaves"]["appearance"];
+    double ph = leaf_progress_ < number(appearance, "switch_leaf", 9.8)
+                    ? number(appearance, "phyllochron_phase1", 57.9)
+                    : number(appearance, "phyllochron_phase2", 30.9);
     rate = tt / ph;
-  } else if (clock != "fixed_daily_rate")
+    if (d.day >= emerge) d.leaf_thermal_time += tt;
+  } else if (clock != "fixed_daily_rate") {
     rate = thermal / param("leaf_phyllochron", crop_ == "potato" ? 28 : 32.5);
+    if (d.day >= emerge) d.leaf_thermal_time += thermal;
+  }
   auto enabled = [&](const std::string& id, bool fallback) {
-    for (const auto& event : template_.value("management_events", Json::array()))
+    for (const auto& event : template_["management_events"])
       if (event.value("id", std::string{}) == id) {
         auto v = event.value("enabled", Json{{"v", fallback}});
         return v.is_object() ? v.value("v", fallback) : v.get<bool>();
       }
     return fallback;
   };
+  if (d.day > emerge) development_days_ += development_rate;
+  for (auto& o : d.organs) o.development_age += development_rate;
+  if (maturity_ > 0 && d.maturity_day == 0 && development_days_ >= maturity_ - reference_emerge - 1e-9) {
+    d.maturity_day = d.day;
+    d.events.push_back({{"kind", "physiological_maturity"},
+                        {"day", d.day},
+                        {"plant_terminated", false},
+                        {"clock_conf", "E"}});
+  }
   double capped = 0;
   if (enabled("topping", false)) {
     int trusses = 0;
     for (const auto& organ : d.organs)
       if (organ.type == "inflorescence") ++trusses;
     double limit = number(template_["phenology"].value("stop_rule", Json::object()), "truss_limit", 7);
-    if (trusses >= limit) capped = days_.back().leaf_count;
+    const double cap_leaf = param("first_reproductive_node", 9) +
+                            (limit - 1) * param("leaves_per_reproductive_unit", 3) +
+                            param("leaves_above_final_truss", 2);
+    if (trusses >= limit && days_.back().leaf_count >= cap_leaf) capped = days_.back().leaf_count;
   }
-  if (d.day >= emerge && capped == 0 && (!maturity_ || d.day <= maturity_))
-    leaf_progress_ += rate * std::sqrt(stress);
+  if (d.day >= emerge && capped == 0 && d.maturity_day == 0) leaf_progress_ += rate * std::sqrt(stress);
   int maxleaf = static_cast<int>(param("max_leaf_count", crop_ == "maize"    ? 20
                                                          : crop_ == "potato" ? 35
                                                                              : 120));
@@ -242,8 +305,13 @@ void Simulation::step() {
   };
   if (d.day == emerge) {
     add("root", 0, {0, 0, 0}, {0, 0, -.01}, .002);
-    add("cotyledon", 0, {0, 0, .01}, {.025, 0, .01}, .001, .012);
-    add("cotyledon", 0, {0, 0, .01}, {-.025, 0, .01}, .001, .012);
+    if (crop_ == "tomato" || (crop_ == "potato" && text(template_["propagule"], "type", "") == "true_seed")) {
+      add("cotyledon", 0, {0, 0, .01}, {.025, 0, .01}, .001, .012);
+      add("cotyledon", 0, {0, 0, .01}, {-.025, 0, .01}, .001, .012);
+    } else if (crop_ == "maize")
+      add("coleoptile", 0, {0, 0, -.015}, {0, 0, .025}, .003);
+    else if (crop_ == "potato")
+      add("mother_tuber", 0, {0, 0, -.08}, {0, 0, -.08}, .025);
     d.events.push_back({{"kind", "emergence"}, {"day", d.day}});
   }
   for (int n = static_cast<int>(days_.back().leaf_count) + 1; n <= count; ++n) {
@@ -280,10 +348,15 @@ void Simulation::step() {
   int flowerday = static_cast<int>(param("flowering_day", crop_ == "tomato"  ? 55
                                                           : crop_ == "maize" ? 65
                                                                              : 45));
-  if (crop_ == "maize" && d.day == flowerday) {
+  if (d.flowering_day == 0 && development_days_ >= flowerday - reference_emerge - 1e-9) {
+    d.flowering_day = d.day;
+    d.events.push_back({{"kind", "flowering_threshold"}, {"day", d.day}, {"clock_conf", "E"}});
+  }
+  if (crop_ == "maize" && d.flowering_day > 0) {
     const auto prior_organs = d.organs;
     for (const auto& ear : prior_organs)
-      if (ear.type == "ear") {
+      if (ear.type == "ear" && !ear.reproductive_started) {
+        d.organs[ear.id - 1].reproductive_started = true;
         int kernels = static_cast<int>(param("kernel_count", 400));
         double radius = param("ear_radius_m", .025), length = param("ear_length_m", .18);
         for (int k = 0; k < kernels; ++k) {
@@ -298,8 +371,9 @@ void Simulation::step() {
   }
   const auto prior = d.organs;
   for (const auto& o : prior)
-    if (o.type == "inflorescence" && d.day >= flowerday &&
-        d.day == std::max(flowerday, o.birth + static_cast<int>(param("anthesis_delay_days", 25)))) {
+    if (o.type == "inflorescence" && !o.reproductive_started && d.flowering_day > 0 &&
+        o.development_age >= param("anthesis_delay_days", 25)) {
+      d.organs[o.id - 1].reproductive_started = true;
       auto flower = add("flower", o.id, o.b, {o.b.x + .012, o.b.y, o.b.z}, .012);
       d.events.push_back({{"kind", "anthesis"}, {"organ_id", flower}});
       if (crop_ == "tomato") {
@@ -311,7 +385,9 @@ void Simulation::step() {
         }
       }
     }
-  if (crop_ == "potato" && d.day == flowerday) {
+  if (crop_ == "potato" && !tubers_initiated_ &&
+      development_days_ >= param("tuber_initiation_day", 35) - reference_emerge) {
+    tubers_initiated_ = true;
     int n = static_cast<int>(param("tuber_count", 8));
     double depth = param("tuber_depth_m", .15);
     for (int i = 0; i < n; ++i) {
@@ -335,26 +411,71 @@ void Simulation::step() {
     add("root", root, {0, 0, -depth}, {spread * std::cos(angle), spread * std::sin(angle), -depth - .08},
         .0015);
   }
+  if (variant_ == "F" && d.day == emerge + 28) {
+    const double scale = param("fractal_root_scale", .62);
+    const int depth = static_cast<int>(param("fractal_root_iterations", 3));
+    lsystem::Rules rules{{'F',
+                          {{1,
+                            {{'F', scale, scale, 1},
+                             {'[', 1, 1, 1},
+                             {'+', 1, 1, 1},
+                             {'&', 1, 1, 1},
+                             {'F', scale, scale, 1},
+                             {']', 1, 1, 1},
+                             {'[', 1, 1, 1},
+                             {'-', 1, 1, 1},
+                             {'^', 1, 1, 1},
+                             {'F', scale, scale, 1},
+                             {']', 1, 1, 1}}}}}};
+    auto word = lsystem::derive({{'F', param("root_spread_m", .35), .003, 1}}, rules, depth, seed_);
+    auto segments = lsystem::interpret(word, {0, 0, -.04}, {0, 0, -1}, .55);
+    uint32_t parent = 0;
+    for (const auto& o : d.organs)
+      if (o.type == "root" && o.parent == 0) {
+        parent = o.id;
+        break;
+      }
+    std::vector<uint32_t> ids;
+    for (const auto& segment : segments) {
+      auto id = add("root", segment.parent ? ids.at(segment.parent - 1) : parent, segment.start, segment.end,
+                    segment.radius);
+      ids.push_back(id);
+    }
+  }
+  auto dry_fraction = [&](const Organ& o) {
+    return param(o.type == "leaf" || o.type == "cotyledon"                      ? "leaf_dry_matter_fraction"
+                 : o.type == "root" || o.type == "stolon"                       ? "root_dry_matter_fraction"
+                 : o.type == "fruit" || o.type == "tuber" || o.type == "kernel" ? "fruit_dry_matter_fraction"
+                                                                                : "stem_dry_matter_fraction",
+                 o.type == "fruit"    ? .056
+                 : o.type == "tuber"  ? .20
+                 : o.type == "kernel" ? .85
+                 : o.type == "stem"   ? .15
+                                      : .1);
+  };
   double leafarea = 0;
   for (auto& o : d.organs) {
     double age = d.day - o.birth;
+    if (o.harvested || o.removed) continue;
     if (o.type == "root" && o.parent == 0) {
       double f =
           std::min(1., static_cast<double>(std::max(0, d.day - emerge)) / param("root_growth_days", 90));
       o.b.z = -param("root_depth_m", crop_ == "maize" ? 1.5 : .8) * f;
     }
-    if (o.type == "leaf") {
+    if (o.type == "leaf" || o.type == "cotyledon") {
       if (enabled("leaf_removal", false) && age > param("leaf_senescence_days", 80) + 30) o.removed = true;
       double f = std::clamp(age / param("leaf_expansion_days", 12), .03, 1.);
       double senescence = param("leaf_senescence_days", 80);
       if (age > senescence) f *= std::max(.05, 1 - (age - senescence) / 30);
-      leafarea += std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65 * f;
-      o.mass = std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65 * f * 80;
+      o.growth = f;
+      o.area = o.removed ? 0 : std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65 * f * f;
+      leafarea += o.area;
+      o.potential_mass = o.area * param("leaf_mass_per_area_dm_g_m2", 80) / dry_fraction(o);
     }
     if (o.type == "fruit" || o.type == "tuber" || o.type == "kernel") {
       double duration = param("fruit_growth_days", crop_ == "tomato" ? 59 : crop_ == "potato" ? 70 : 65);
       if (crop_ == "tomato")
-        for (const auto& c : template_.value("clocks", Json::array()))
+        for (const auto& c : template_["clocks"])
           if (c.value("id", std::string{}) == "fruit_period_de_koning") duration = clock_rate(c, t);
       o.maturity = std::min(1., o.maturity + (stress > 0 ? stress : 0) / std::max(1., duration));
       double growth = o.maturity * o.maturity * (3 - 2 * o.maturity);
@@ -362,48 +483,98 @@ void Simulation::step() {
                                          : crop_ == "potato" ? .035
                                                              : .03) *
                  std::cbrt(std::max(.0001, growth));
-      o.mass = param("fruit_mass_g", crop_ == "maize" ? 180 : 100) * growth;
+      o.potential_mass = param("fruit_mass_g", crop_ == "maize" ? .3 : 100) * growth;
     }
   }
-  // S: explicit reduced radiation-use-efficiency source/sink budget, not calibrated TOMGRO.
+  for (auto& o : d.organs) {
+    if (o.harvested || o.removed) continue;
+    if (o.type == "stem" || o.type == "root" || o.type == "stolon")
+      o.potential_mass = pi * o.radius * o.radius *
+                         std::sqrt((o.b.x - o.a.x) * (o.b.x - o.a.x) + (o.b.y - o.a.y) * (o.b.y - o.a.y) +
+                                   (o.b.z - o.a.z) * (o.b.z - o.a.z)) *
+                         param("structural_fresh_density_g_m3", 1e6);
+    if (variant_ != "S") {
+      o.mass = o.potential_mass;
+      o.dry_mass = o.mass * dry_fraction(o);
+    }
+  }
+  // S: daily dry-matter source/sink allocation. All fluxes and reserves are gDM.
   if (variant_ == "S") {
-    double rad = number(env, "radiation_mj_m2_day", 15), rue = param("assimilation_rue_g_mj", 2.5),
-           area = number(env, "ground_area_m2", .4);
-    double absorbed = rad * area * (1 - std::exp(-.65 * leafarea / std::max(.001, area)));
-    double supply = std::max(0., absorbed * rue * stress - .015 * days_.back().biomass_g);
-    carbon_ += supply;
-    double demand = 0;
-    for (const auto& o : d.organs) demand += o.mass;
-    double scale = demand > 0 ? std::min(1., carbon_ / demand) : 1;
-    for (auto& o : d.organs) o.mass *= scale;
+    const double par =
+        number(env, "par_mj_m2_day",
+               number(env, "radiation_mj_m2_day", 15) * param("global_radiation_to_par_fraction", .5));
+    const double rue = param("assimilation_rue_g_mj", 2.5), ground_area = number(env, "ground_area_m2", .4);
+    double source_area = 0;
+    for (const auto& leaf : days_.back().organs)
+      if ((leaf.type == "leaf" || leaf.type == "cotyledon") && !leaf.removed) source_area += leaf.area;
+    const double gross = std::max(0., par * ground_area *
+                                          (1 - std::exp(-param("light_extinction_coefficient", .65) *
+                                                        source_area / std::max(.001, ground_area))) *
+                                          rue * stress);
+    const double maintenance = std::min(
+        d.reserve_dry_g + gross, param("maintenance_respiration_per_day", .015) * days_.back().dry_biomass_g);
+    double available = std::max(0., d.reserve_dry_g + gross - maintenance), demand = 0;
+    for (const auto& o : d.organs)
+      if (!o.harvested && !o.removed) demand += std::max(0., o.potential_mass * dry_fraction(o) - o.dry_mass);
+    const double allocated = std::min(available, demand), factor = demand > 0 ? allocated / demand : 0;
+    for (auto& o : d.organs)
+      if (!o.harvested && !o.removed) {
+        o.dry_mass += std::max(0., o.potential_mass * dry_fraction(o) - o.dry_mass) * factor;
+        o.mass = o.dry_mass / dry_fraction(o);
+      }
+    for (auto& o : d.organs)
+      if (!o.harvested && !o.removed) {
+        if (o.type == "leaf" || o.type == "cotyledon") {
+          o.area = std::min(o.area, o.dry_mass / param("leaf_mass_per_area_dm_g_m2", 80));
+          const double full_area = std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65;
+          o.growth = std::sqrt(std::clamp(o.area / std::max(1e-12, full_area), 0., 1.));
+        }
+        if (o.type == "fruit" || o.type == "tuber" || o.type == "kernel")
+          o.radius = param("fruit_radius_m", .035) *
+                     std::cbrt(std::clamp(o.mass / param("fruit_mass_g", 100), 0.0001, 1.));
+      }
+    d.assimilated_dry_g += gross;
+    d.respired_dry_g += maintenance;
+    d.reserve_dry_g = available - allocated;
+    carbon_ = d.assimilated_dry_g;
   }
   bool harvest =
       enabled("harvest", true) && d.day >= first_harvest_ && first_harvest_ > 0 &&
       (harvest_interval_ == 0 ? d.day == first_harvest_ : (d.day - first_harvest_) % harvest_interval_ == 0);
   if (harvest) {
-    double amount = 0;
+    double amount = 0, dry_amount = 0;
     for (auto& o : d.organs)
       if ((o.type == "fruit" || o.type == "tuber" || o.type == "kernel") && !o.harvested &&
-          o.maturity >= .95) {
+          o.maturity >= 1. - 1e-9) {
         o.harvested = true;
         amount += o.mass;
+        dry_amount += o.dry_mass;
       }
     if (amount > 0) {
       cumulative_harvest_ += amount;
+      d.harvest_dry_g += dry_amount;
       d.events.push_back({{"kind", "harvest"}, {"mass_g", amount}, {"plant_terminated", false}});
     }
   }
   d.harvest_g = cumulative_harvest_;
   d.carbon_g = carbon_;
   d.biomass_g = 0;
-  for (const auto& o : d.organs)
-    if (!o.harvested && !o.removed) d.biomass_g += o.mass;
-  d.stage = d.day < emerge                    ? "germination"
-            : count < firstnode               ? "leaf_development"
-            : d.day < flowerday               ? "inflorescence_visible"
-            : d.harvest_g > 0                 ? "harvest"
-            : maturity_ && d.day >= maturity_ ? "physiological_maturity"
-                                              : "flowering_and_filling";
+  d.dry_biomass_g = 0;
+  d.removed_dry_g = 0;
+  for (const auto& o : d.organs) {
+    if (o.removed)
+      d.removed_dry_g += o.dry_mass;
+    else if (!o.harvested) {
+      d.biomass_g += o.mass;
+      d.dry_biomass_g += o.dry_mass;
+    }
+  }
+  d.stage = d.day < emerge         ? "germination"
+            : count < firstnode    ? "leaf_development"
+            : d.flowering_day == 0 ? "inflorescence_visible"
+            : d.harvest_g > 0      ? "harvest"
+            : d.maturity_day > 0   ? "physiological_maturity"
+                                   : "flowering_and_filling";
   if (management_ > 0 && d.day >= management_) {
     d.terminal = true;
     d.stop_reason = "management_termination";
@@ -411,9 +582,22 @@ void Simulation::step() {
     d.terminal = true;
     d.stop_reason = "safety_limit";
   }
-  if (maturity_ && d.day == maturity_)
-    d.events.push_back({{"kind", "physiological_maturity"}, {"plant_terminated", false}});
+
   if (d.terminal) d.events.push_back({{"kind", d.stop_reason}, {"day", d.day}});
+  const uint64_t bytes = sizeof(Day) + d.organs.capacity() * sizeof(Organ) + d.events.dump().size();
+  if (bytes > memory_budget_ || state_bytes_ > memory_budget_ - bytes) {
+    leaf_progress_ = old_leaf;
+    cumulative_harvest_ = old_harvest;
+    carbon_ = old_carbon;
+    development_days_ = old_development;
+    germination_progress_ = old_germination;
+    tubers_initiated_ = old_tubers;
+    throw foundation::ErrorException(
+        {foundation::ErrorCode::out_of_memory,
+         "immutable day-store memory budget exceeded; retained days remain available",
+         {}});
+  }
+  state_bytes_ += bytes;
   days_.push_back(std::move(d));
 }
 Json Simulation::snapshot(int day) const {
@@ -424,7 +608,7 @@ Json Simulation::snapshot(int day) const {
   for (const auto& o : d.organs) {
     height = std::max(height, std::max(o.a.z, o.b.z));
     counts[o.type] = counts.value(o.type, 0) + 1;
-    if (o.type == "leaf" && !o.removed) area += std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65;
+    if (o.type == "leaf" && !o.removed) area += o.area;
     organs.push_back({{"id", o.id},
                       {"parent", o.parent},
                       {"type", o.type},
@@ -434,6 +618,12 @@ Json Simulation::snapshot(int day) const {
                       {"radius_m", o.radius},
                       {"width_m", o.width},
                       {"mass_g", o.mass},
+                      {"dry_mass_g", o.dry_mass},
+                      {"leaf_area_m2", o.area},
+                      {"potential_mass_g", o.potential_mass},
+                      {"growth", o.growth},
+                      {"development_age", o.development_age},
+                      {"reproductive_started", o.reproductive_started},
                       {"maturity", o.maturity},
                       {"harvested", o.harvested},
                       {"removed", o.removed}});
@@ -442,7 +632,7 @@ Json Simulation::snapshot(int day) const {
           {"crop", crop_},
           {"variant", variant_},
           {"model",
-           {{"name", variant_ == "F"   ? "anchored stochastic architecture approximation"
+           {{"name", variant_ == "F"   ? "anchored parametric L-system architecture approximation"
                      : variant_ == "S" ? "reduced radiation-use-efficiency source-sink approximation"
                                        : "botanical phytomer architecture approximation"},
             {"status", "scientific_approximation"},
@@ -453,7 +643,10 @@ Json Simulation::snapshot(int day) const {
             {"last_day", management_ > 0 ? std::min(safety_, management_) : safety_},
             {"planned_terminal_day", management_ > 0 ? std::min(safety_, management_) : safety_},
             {"safety_max_days", safety_},
-            {"physiological_maturity_day", maturity_ > 0 ? Json(maturity_) : Json(nullptr)},
+            {"physiological_maturity_day", d.maturity_day > 0 ? Json(d.maturity_day) : Json(nullptr)},
+            {"reference_physiological_maturity_day", maturity_ > 0 ? Json(maturity_) : Json(nullptr)},
+            {"actual_flowering_day", d.flowering_day > 0 ? Json(d.flowering_day) : Json(nullptr)},
+            {"actual_emergence_day", d.emergence_day > 0 ? Json(d.emergence_day) : Json(nullptr)},
             {"first_harvest_day", first_harvest_},
             {"stop_reason", d.stop_reason},
             {"definition", template_["phenology"]["lifecycle"]}}},
@@ -464,8 +657,21 @@ Json Simulation::snapshot(int day) const {
             {"organ_count", d.organs.size()},
             {"organ_counts", counts},
             {"biomass_g", d.biomass_g},
+            {"fresh_biomass_g", d.biomass_g},
+            {"dry_biomass_g", d.dry_biomass_g},
+            {"harvest_dry_g", d.harvest_dry_g},
+            {"seed_source_dry_g", d.seed_source_dry_g},
+            {"assimilated_dry_g", d.assimilated_dry_g},
+            {"respired_dry_g", d.respired_dry_g},
+            {"reserve_dry_g", d.reserve_dry_g},
+            {"removed_dry_g", d.removed_dry_g},
             {"harvest_g", d.harvest_g},
             {"thermal_time_degC_day", d.thermal_time},
+            {"lifecycle_thermal_time_degC_day", d.lifecycle_thermal_time},
+            {"leaf_thermal_time_degC_day",
+             text(template_["phenology"]["simulation"], "leaf_clock", "") == "tomato_log_rate"
+                 ? Json(nullptr)
+                 : Json(d.leaf_thermal_time)},
             {"temperature_degC", d.temperature}}},
           {"events", d.events},
           {"organs", organs},
@@ -481,9 +687,113 @@ Json Simulation::metrics() const {
   }
   return result;
 }
+Json Simulation::bundle() const {
+  auto frames = Json::array();
+  for (const auto& d : days_) frames.push_back(snapshot(d.day));
+  return {{"format", "cropsim-run-2"},
+          {"run_spec", spec_},
+          {"resolved_template", template_},
+          {"last_day", current_day()},
+          {"frames", frames},
+          {"continuation",
+           {{"leaf_progress", leaf_progress_},
+            {"cumulative_harvest", cumulative_harvest_},
+            {"carbon", carbon_},
+            {"development_days", development_days_},
+            {"germination_progress", germination_progress_},
+            {"tubers_initiated", tubers_initiated_}}},
+          {"manifest", diagnostics()}};
+}
+Simulation Simulation::from_bundle(const Json& bundle) {
+  if (bundle.value("format", std::string{}) != "cropsim-run-2")
+    invalid("bundle format must be cropsim-run-2; legacy replay requires source templates");
+  Simulation s(bundle.at("run_spec"), bundle.at("resolved_template"));
+  s.days_.clear();
+  for (const auto& frame : bundle.at("frames")) {
+    Day d;
+    d.day = frame.at("day");
+    if (d.day != static_cast<int>(s.days_.size())) invalid("bundle day sequence is not contiguous");
+    d.stage = frame.at("stage");
+    d.terminal = frame.at("lifecycle").at("terminal");
+    d.stop_reason = frame.at("lifecycle").at("stop_reason");
+    auto life = frame["lifecycle"];
+    if (!life["actual_emergence_day"].is_null()) d.emergence_day = life["actual_emergence_day"];
+    if (!life["actual_flowering_day"].is_null()) d.flowering_day = life["actual_flowering_day"];
+    if (!life["physiological_maturity_day"].is_null()) d.maturity_day = life["physiological_maturity_day"];
+    auto m = frame.at("metrics");
+    d.leaf_count = m.at("leaf_count");
+    d.temperature = m.at("temperature_degC");
+    d.thermal_time = m.at("thermal_time_degC_day");
+    d.lifecycle_thermal_time = m.at("lifecycle_thermal_time_degC_day");
+    d.leaf_thermal_time =
+        m["leaf_thermal_time_degC_day"].is_number() ? m["leaf_thermal_time_degC_day"].get<double>() : 0;
+    d.biomass_g = m.at("biomass_g");
+    d.harvest_g = m.at("harvest_g");
+    d.seed_source_dry_g = m.at("seed_source_dry_g");
+    d.dry_biomass_g = m.at("dry_biomass_g");
+    d.harvest_dry_g = m.at("harvest_dry_g");
+    d.assimilated_dry_g = m.at("assimilated_dry_g");
+    d.respired_dry_g = m.at("respired_dry_g");
+    d.reserve_dry_g = m.at("reserve_dry_g");
+    d.removed_dry_g = m.at("removed_dry_g");
+    d.carbon_g = d.assimilated_dry_g;
+    d.events = frame.at("events");
+    for (const auto& j : frame.at("organs")) {
+      Organ o;
+      o.id = j.at("id");
+      if (o.id != d.organs.size() + 1) invalid("bundle organ ids are not contiguous");
+      o.parent = j.at("parent");
+      if (o.parent >= o.id) invalid("bundle parent must precede organ");
+      o.type = j.at("type");
+      o.birth = j.at("birth_day");
+      auto a = j.at("start").get<std::vector<double>>(), b = j.at("end").get<std::vector<double>>();
+      if (a.size() != 3 || b.size() != 3) invalid("bundle coordinate dimensions invalid");
+      o.a = {a[0], a[1], a[2]};
+      o.b = {b[0], b[1], b[2]};
+      o.radius = j.at("radius_m");
+      o.width = j.at("width_m");
+      o.mass = j.at("mass_g");
+      o.dry_mass = j.at("dry_mass_g");
+      o.area = j.at("leaf_area_m2");
+      o.maturity = j.at("maturity");
+      o.harvested = j.at("harvested");
+      o.removed = j.at("removed");
+      o.potential_mass = j.at("potential_mass_g");
+      o.growth = j.at("growth");
+      o.development_age = j.at("development_age");
+      o.reproductive_started = j.at("reproductive_started");
+      d.organs.push_back(o);
+    }
+    s.state_bytes_ += sizeof(Day) + d.organs.capacity() * sizeof(Organ) + d.events.dump().size();
+    if (s.state_bytes_ > s.memory_budget_)
+      throw foundation::ErrorException(
+          {foundation::ErrorCode::out_of_memory, "bundle exceeds day-store memory budget", {}});
+    s.days_.push_back(std::move(d));
+  }
+  if (s.days_.empty() || s.current_day() != bundle.at("last_day").get<int>())
+    invalid("bundle last_day mismatch");
+  auto c = bundle.at("continuation");
+  s.leaf_progress_ = c.at("leaf_progress");
+  s.cumulative_harvest_ = c.at("cumulative_harvest");
+  s.carbon_ = c.at("carbon");
+  s.development_days_ = c.at("development_days");
+  s.germination_progress_ = c.at("germination_progress");
+  s.tubers_initiated_ = c.at("tubers_initiated");
+  s.used_ = bundle.at("manifest").at("used_parameters");
+  return s;
+}
 Json Simulation::diagnostics() const {
   return {{"template_hash", hash128(template_.dump())},
+          {"state_bytes", state_bytes_},
+          {"memory_budget_bytes", memory_budget_},
           {"seed", seed_},
+          {"clock_metadata",
+           {{"leaf_clock", template_["phenology"]["simulation"]["leaf_clock"]},
+            {"lifecycle_clock",
+             {{"form", "linear base to35C cap normalized at20C"},
+              {"conf", "E"},
+              {"note", "reference calendar priors scaled thermally; not a calibrated phenology model; "
+                       "management remains calendar"}}}}},
           {"variant", variant_},
           {"used_parameters", used_},
           {"template", template_},

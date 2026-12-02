@@ -276,3 +276,107 @@ TEST_CASE("Scenario topping and harvest modify management without inventing mort
   p["scenario"] = {{"truss_limit", 1000}};
   REQUIRE_THROWS(Simulation(p));
 }
+#include "cropsim/lsystem/lsystem.hpp"
+TEST_CASE("Parametric L-system preserves branch parentage scaling and deterministic lineage", "[lsystem]") {
+  using namespace cropsim::lsystem;
+  Rules rules{{'F',
+               {{1,
+                 {{'F', .5, .7, 1},
+                  {'[', 1, 1, 1},
+                  {'+', 1, 1, 1},
+                  {'F', .5, .7, 1},
+                  {']', 1, 1, 1},
+                  {'F', .5, .7, 1}}}}}};
+  auto a = derive({{'F', 1, .01, 1}}, rules, 2, 42), b = derive({{'F', 1, .01, 1}}, rules, 2, 42);
+  REQUIRE(a.size() == b.size());
+  for (size_t i = 0; i < a.size(); ++i) REQUIRE(a[i].lineage == b[i].lineage);
+  auto segments = interpret(a, {0, 0, 0}, {0, 0, 1}, .5);
+  REQUIRE(segments.size() == 9);
+  REQUIRE(segments[0].end.z == Catch::Approx(.25));
+  REQUIRE(segments[0].radius == Catch::Approx(.0049));
+  REQUIRE(segments[1].parent == 1);
+  REQUIRE_THROWS(derive({{'F', 1, 1, 1}}, rules, 5, 42, 10));
+  REQUIRE_THROWS(interpret({{']', 1, 1, 1}}, {0, 0, 0}, {0, 0, 1}, .5));
+}
+TEST_CASE("S dry matter balance closes and explicit PAR equals half global radiation", "[carbon]") {
+  for (const auto* crop : {"tomato", "maize", "potato"}) {
+    auto p = spec(crop, "S");
+    Simulation s(p);
+    s.run_to(140);
+    for (int day = 0; day <= s.current_day(); ++day) {
+      const auto& d = s.at(day);
+      REQUIRE(d.seed_source_dry_g + d.assimilated_dry_g ==
+              Catch::Approx(d.dry_biomass_g + d.harvest_dry_g + d.removed_dry_g + d.reserve_dry_g +
+                            d.respired_dry_g)
+                  .margin(1e-7));
+    }
+    p["environment"] = {{"radiation_mj_m2_day", 15}};
+    Simulation a(p);
+    p["environment"] = {{"par_mj_m2_day", 7.5}};
+    Simulation b(p);
+    a.run_to(50);
+    b.run_to(50);
+    REQUIRE(a.at(50).assimilated_dry_g == b.at(50).assimilated_dry_g);
+  }
+}
+TEST_CASE("Thermal lifecycle shifts emergence and maturity but never management endpoint",
+          "[lifecycle][temperature]") {
+  auto p = spec("maize");
+  p["environment"] = {{"temperature", 25}};
+  Simulation warm(p);
+  p["environment"]["temperature"] = 15;
+  Simulation cool(p);
+  warm.run_to(warm.last_day());
+  cool.run_to(cool.last_day());
+  auto a = warm.snapshot(warm.current_day()), b = cool.snapshot(cool.current_day());
+  REQUIRE(warm.current_day() == cool.current_day());
+  REQUIRE(a["lifecycle"]["actual_emergence_day"].get<int>() <
+          b["lifecycle"]["actual_emergence_day"].get<int>());
+  REQUIRE(a["lifecycle"]["physiological_maturity_day"].is_number());
+  REQUIRE(b["lifecycle"]["physiological_maturity_day"].is_null());
+  REQUIRE(a["lifecycle"]["reference_physiological_maturity_day"] ==
+          b["lifecycle"]["reference_physiological_maturity_day"]);
+}
+TEST_CASE("Standalone bundles retain history and resume without external templates", "[bundle]") {
+  Simulation a(spec("tomato", "S"));
+  a.run_to(90);
+  auto bundle = a.bundle();
+  bundle["run_spec"]["template"] = "Z:/missing/moved/template.yaml";
+  auto b = Simulation::from_bundle(bundle);
+  for (int d = 0; d <= 90; ++d) REQUIRE(a.snapshot(d) == b.snapshot(d));
+  a.run_to(120);
+  b.run_to(120);
+  REQUIRE(a.snapshot(120) == b.snapshot(120));
+  bundle["frames"][0]["day"] = 7;
+  REQUIRE_THROWS(Simulation::from_bundle(bundle));
+}
+TEST_CASE("Fractional mesh changes geometry while stored daily states remain immutable",
+          "[mesh][interpolation]") {
+  Simulation s(spec("tomato"));
+  s.run_to(41);
+  auto before = s.snapshot(40);
+  auto a = s.mesh(40), half = s.mesh(40, 0, 1, 0, .5), b = s.mesh(41, 0, 1);
+  REQUIRE(half.vertices.size() == b.vertices.size());
+  REQUIRE(s.snapshot(40) == before);
+  REQUIRE(half.bounds[5] >= a.bounds[5]);
+  for (const auto& v : half.vertices) {
+    REQUIRE(std::isfinite(v.x));
+    REQUIRE(std::isfinite(v.y));
+    REQUIRE(std::isfinite(v.z));
+  }
+  REQUIRE_THROWS(s.mesh(41, 0, 1, 0, .5));
+  REQUIRE_THROWS(s.mesh(40, 0, 1, 0, -.1));
+}
+TEST_CASE("Day memory budget fails transactionally while retained days remain available", "[memory]") {
+  auto p = spec("tomato");
+  p["memory_budget_bytes"] = 10000;
+  Simulation s(p);
+  REQUIRE_THROWS(s.run_to(100));
+  int day = s.current_day();
+  auto snapshot = s.snapshot(day);
+  REQUIRE(day < 100);
+  REQUIRE_THROWS(s.run_to(100));
+  REQUIRE(s.current_day() == day);
+  REQUIRE(s.snapshot(day) == snapshot);
+  REQUIRE(s.state_bytes() <= 10000);
+}
