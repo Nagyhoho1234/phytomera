@@ -17,6 +17,10 @@ static class ScenarioTests
         check("all five presets record exploratory D inputs and respect profile applicability", Presets);
         check("local v1 validation rejects malformed inputs and future controls", Refusals);
         check("advanced v1 fields and override metadata survive targeted edits", PreserveAdvanced);
+        check("v2 schedules preserve submitted order, exact IDs, advanced inputs and execution horizon", V2RoundTrip);
+        check("v2 schedule edits are atomic and leave eventless v2 explicit", V2Validation);
+        check("event evidence follows stable IDs and removes only stale records", V2Evidence);
+        check("playback target hints require matching committed inputs and supported phases", V2PlaybackTargets);
     }
 
     static void FrozenFixtures()
@@ -169,6 +173,125 @@ static class ScenarioTests
         Assert(draft.Id == "advanced" && draft.Label == "Advanced inputs");
         Refuse(() => draft.SetCrop("data", "potato"));
         Assert(draft.Crop == "tomato");
+    }
+
+    static void V2RoundTrip()
+    {
+        string input = """
+            {"run_spec_version":2,"template":"tomato.yaml","seed":18446744073709551615,
+             "clock":"tomato_log_rate","max_days":100,"memory_budget_bytes":18446744073709551615,
+             "overrides":{"/custom~1field":{"v":1,"conf":"D","extra":{"date":"2026-03-02"}}},
+             "management":{"termination_day":50,"events":[
+                {"id":"late-harvest","day":40,"phase":"end_of_day","action":"harvest","target":{"kind":"organ","id":4294967295}},
+                {"id":"top","day":15,"phase":"start_of_day","action":"top","target":{"kind":"primary_shoot"}}]},
+             "scenario_info":{"id":"v2-draft","evidence":[{"path":"/management/events/0/day","conf":"D","note":"fixture order"}]}}
+            """;
+        var draft = ScenarioModel.Parse(input);
+        Assert(draft.RunSpecVersion == 2 && draft.Seed == ulong.MaxValue && draft.ScheduledEvents[0].OrganId == uint.MaxValue);
+        draft.SetScheduledEvents(draft.ScheduledEvents);
+        Assert(JToken.DeepEquals(JObject.Parse(input), JObject.Parse(draft.ToJson())), "no-op edit must preserve submitted data");
+        string path = Path.Combine(Path.GetTempPath(), "cropsim-v2-" + Guid.NewGuid().ToString("N") + ".json");
+        try
+        {
+            draft.SaveFile(path);
+            var reopened = ScenarioModel.LoadFile(path);
+            var before = draft.PrepareRun(5);
+            var after = reopened.PrepareRun(5);
+            Assert(JToken.DeepEquals(JObject.Parse(before.InputJson), JObject.Parse(after.InputJson)));
+            Assert(after.RequestedDay == 5 && reopened.ManagementDay == 50 && reopened.MaximumDays == 100);
+            Assert(reopened.ScheduledEvents.Select(entry => entry.Id).SequenceEqual(new[] { "late-harvest", "top" }));
+        }
+        finally { File.Delete(path); }
+    }
+
+    static void V2Validation()
+    {
+        var draft = ScenarioModel.Create("tomato.yaml");
+        var top = new ScenarioEvent("top-1", 5, ScenarioEventPhase.StartOfDay, ScenarioEventAction.Top);
+        var prune = new ScenarioEvent("prune-2", 5, ScenarioEventPhase.StartOfDay, ScenarioEventAction.Prune, 104);
+        var sameDay = new ScenarioEvent("same-day", 5, ScenarioEventPhase.EndOfDay, ScenarioEventAction.Harvest, 104);
+        Refuse(() => draft.SetScheduledEvents(new[] { top, top }));
+        Refuse(() => draft.SetScheduledEvents(new[] { prune, sameDay }));
+        Refuse(() => draft.SetScheduledEvents(new[] { top, new ScenarioEvent("another-top", 6, ScenarioEventPhase.StartOfDay, ScenarioEventAction.Top) }));
+        Assert(draft.RunSpecVersion == 1 && draft.ScheduledEvents.Count == 0);
+        draft.SetManagementDay("4");
+        Refuse(() => draft.SetScheduledEvents(new[] { top }));
+        Assert(draft.RunSpecVersion == 1);
+        draft.SetManagementDay("5");
+        draft.SetScheduledEvents(new[] { top });
+        var request = draft.PrepareRun(2);
+        Assert(draft.RunSpecVersion == 2 && request.RequestedDay == 2 && draft.Evidence.Any(line => line.StartsWith("[D] /management/events/0 ·")));
+        Refuse(() => draft.SetCrop("data", "potato"));
+        Refuse(() => ScenarioModel.Create("maize.yaml").SetScheduledEvents(new[] { top }));
+        draft.SetScheduledEvents(Array.Empty<ScenarioEvent>());
+        Assert(draft.RunSpecVersion == 2 && draft.ScheduledEvents.Count == 0);
+        Assert(JObject.Parse(request.InputJson)["management"]["events"].Count() == 1);
+        Assert(ScenarioModel.Parse("{\"run_spec_version\":2,\"template\":\"tomato.yaml\"}").RunSpecVersion == 2);
+
+        const string prefix = "{\"run_spec_version\":2,\"template\":\"tomato.yaml\",\"management\":{\"events\":[";
+        const string suffix = "]}}";
+        const string valid = "{\"id\":\"event\",\"day\":3,\"phase\":\"start_of_day\",\"action\":\"prune\",\"target\":{\"kind\":\"organ\",\"id\":1}}";
+        foreach (string invalid in new[]
+        {
+            valid.Replace("\"day\":3", "\"day\":3.0"), valid.Replace("\"day\":3", "\"day\":0"),
+            valid.Replace("\"id\":1", "\"id\":4294967296"), valid.Replace("\"id\":1", "\"id\":0"),
+            valid.Replace("\"id\":1", "\"id\":1.0"), valid.Replace("\"id\":1", "\"id\":\"1\""),
+            valid.Replace("\"event\"", "\"event?\""), valid.Replace("\"prune\"", "\"thin\""),
+            valid.Replace("\"prune\"", "\"harvest\""), valid.Replace("\"prune\"", "\"top\""),
+            valid.Replace("\"organ\"", "\"primary_shoot\""), valid.Replace("\"organ\"", "\"axis\""),
+        }) Refuse(() => ScenarioModel.Parse(prefix + invalid + suffix));
+    }
+
+    static void V2Evidence()
+    {
+        var draft = ScenarioModel.Parse("""
+            {"run_spec_version":2,"template":"tomato.yaml","clock":"tomato_log_rate","management":{"termination_day":60,"events":[
+                {"id":"discard","day":10,"phase":"start_of_day","action":"top","target":{"kind":"primary_shoot"}},
+                {"id":"keep","day":21,"phase":"start_of_day","action":"prune","target":{"kind":"organ","id":14}},
+                {"id":"later","day":41,"phase":"end_of_day","action":"harvest","target":{"kind":"organ","id":61}}
+            ]},"scenario_info":{"id":"mapped","evidence":[
+              {"path":"/management/events/0","conf":"M","note":"remove this evidence","src":"study-1","physical_page":2,"scope":"fixture","unit":"day"},
+              {"path":"/management/events/1/day","conf":"M","note":"replace this evidence","src":"study-1","physical_page":2,"scope":"fixture","unit":"day"},
+              {"path":"/management/events/1/target/id","conf":"M","note":"same organ evidence","src":"study-1","physical_page":2,"scope":"fixture","unit":"id"},
+              {"path":"/management/events/2","conf":"E","note":"unchanged whole row evidence"},
+              {"path":"/management/termination_day","conf":"E","note":"keep termination"},
+              {"path":"/clock","conf":"E","note":"keep clock"}
+            ]}}
+            """);
+        var row = draft.ScheduledEvents[1];
+        draft.SetScheduledEvents(new[] { new ScenarioEvent(row.Id, 22, row.Phase, row.Action, row.OrganId), draft.ScheduledEvents[2] });
+        var reopened = ScenarioModel.Parse(draft.ToJson());
+        Assert(reopened.Evidence.Any(e => e.StartsWith("[M] /management/events/0/target/id") && e.Contains("same organ evidence")));
+        Assert(reopened.Evidence.Any(e => e.StartsWith("[E] /management/events/1 ·") && e.Contains("unchanged whole row")));
+        Assert(reopened.Evidence.Any(e => e.StartsWith("[D] /management/events/0/day")));
+        Assert(reopened.Evidence.Any(e => e.StartsWith("[E] /clock")) && reopened.Evidence.Any(e => e.Contains("keep termination")));
+        Assert(!reopened.Evidence.Any(e => e.Contains("remove this") || e.Contains("replace this")));
+    }
+
+    static void V2PlaybackTargets()
+    {
+        var draft = ScenarioModel.Create("tomato.yaml");
+        var request = draft.PrepareRun(50);
+        const string snapshot = """
+            {"day":40,"crop":"tomato","lifecycle":{"terminal":false},"organs":[
+             {"id":1,"type":"stem","parent":0}, {"id":2,"type":"leaf","parent":1},
+             {"id":3,"type":"leaf","parent":1,"removed":true}, {"id":4,"type":"inflorescence","parent":1},
+             {"id":5,"type":"fruit","parent":4,"maturity":1.0}, {"id":6,"type":"fruit","parent":4,"maturity":0.5},
+             {"id":7,"type":"fruit","parent":4,"maturity":1.0,"harvested":true},
+             {"id":8,"type":"fruit","parent":9,"maturity":1.0}, {"id":9,"type":"inflorescence","parent":1,"removed":true}]}
+            """;
+        var playback = new ScenarioManagementPreview(request.InputJson, snapshot, 50);
+        var top = playback.ExploratoryTopping(draft);
+        Assert(top.Day == 41 && top.Action == ScenarioEventAction.Top && top.Phase == ScenarioEventPhase.StartOfDay);
+        Assert(playback.InspectOrgans(draft, ScenarioEventPhase.StartOfDay, ScenarioEventAction.Prune).Select(o => o.Id).SequenceEqual(new uint[] { 2, 4 }));
+        Assert(playback.InspectOrgans(draft, ScenarioEventPhase.EndOfDay, ScenarioEventAction.Harvest).Single().Id == 5);
+        Assert(playback.EventDay(draft, ScenarioEventPhase.EndOfDay) == 40);
+        Refuse(() => new ScenarioManagementPreview(request.InputJson, snapshot, 40).ExploratoryTopping(draft));
+        draft.SetIdentity("named", "metadata edit");
+        Assert(playback.ExploratoryTopping(draft).Day == 41);
+        draft.SetSeed("43");
+        Refuse(() => playback.ExploratoryTopping(draft));
+        Assert(draft.RunSpecVersion == 1);
     }
 
     static void Assert(bool condition, string message = "assertion failed")

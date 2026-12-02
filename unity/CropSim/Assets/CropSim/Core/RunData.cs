@@ -25,6 +25,7 @@ namespace CropSim.Core
         public int Day;
         public string Stage = "";
         public string StateHash = "";
+        public IReadOnlyList<string> AppliedManagementEvents = Array.Empty<string>();
         public Dictionary<string, double> Metrics = new Dictionary<string, double>();
         public double Get(string name) => Metrics.TryGetValue(name, out var value) ? value : 0;
     }

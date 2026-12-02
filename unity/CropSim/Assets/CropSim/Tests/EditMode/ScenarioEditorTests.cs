@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using CropSim.Core;
 using CropSim.Native;
@@ -114,6 +115,70 @@ namespace CropSim.Tests
                 }
             }
             finally { File.Delete(bundle); File.Delete(editedBundle); }
+        }
+
+        [Test]
+        public void V2EditorScheduleMatchesNativeResolvedPlanAndReplay()
+        {
+            string template = Path.Combine(NativePaths.RepoRoot, "data", "crops", "tomato", "tomato.yaml");
+            var draft = ScenarioModel.Create(template, "rx958_managed_reference", "reduced-dm", ulong.MaxValue);
+            draft.SetManagementDay("45");
+            var baseline = draft.PrepareRun(45);
+            string saved = TempFile(), checkpoint = TempFile();
+            try
+            {
+                using (var core = NativeCore.Load(NativePaths.ResolveDll()))
+                using (var context = core.CreateContext())
+                using (var previous = new SimulationSession(core, context, baseline.InputJson))
+                {
+                    using (var job = previous.RunToAsync(baseline.RequestedDay.Value)) job.Complete();
+                    var playback = new ScenarioManagementPreview(baseline.InputJson, previous.Snapshot(20), previous.CurrentDay);
+                    var top = playback.ExploratoryTopping(draft);
+                    var target = playback.InspectOrgans(draft, ScenarioEventPhase.StartOfDay, ScenarioEventAction.Prune).First();
+                    var prune = new ScenarioEvent("exploratory-prune", top.Day, ScenarioEventPhase.StartOfDay, ScenarioEventAction.Prune, target.Id);
+                    draft.SetScheduledEvents(new[] { prune, top });
+                    var editing = draft.PrepareRun(45);
+                    draft.SaveFile(saved);
+                    var reopened = ScenarioModel.LoadFile(saved).PrepareRun(45);
+                    Assert.IsTrue(JToken.DeepEquals(JObject.Parse(editing.InputJson), JObject.Parse(reopened.InputJson)));
+                    string baselineLastHash = previous.StateHash(45);
+
+                    using (var continuous = new SimulationSession(core, context, editing.InputJson))
+                    using (var staged = new SimulationSession(core, context, reopened.InputJson))
+                    {
+                        using (var job = continuous.RunToAsync(45)) job.Complete();
+                        using (var job = staged.RunToAsync(top.Day)) job.Complete();
+                        var resolved = JObject.Parse(staged.Diagnostics())["resolved_inputs"];
+                        Assert.AreEqual(2, resolved.Value<int>("run_spec_version"));
+                        Assert.AreEqual("18446744073709551615", resolved["biological_seed"].ToString(Formatting.None));
+                        CollectionAssert.AreEqual(new[] { top.Id, prune.Id }, resolved["management_events"].Select(e => e.Value<string>("id")));
+                        Assert.IsTrue(JToken.DeepEquals(resolved, JObject.Parse(continuous.Diagnostics())["resolved_inputs"]));
+
+                        var snapshot = JObject.Parse(staged.Snapshot(top.Day));
+                        var applied = snapshot["events"].Where(e => e.Value<string>("kind") == "management").ToArray();
+                        CollectionAssert.AreEqual(new[] { top.Id, prune.Id }, applied.Select(e => e.Value<string>("id")));
+                        Assert.AreEqual("primary_shoot", applied[0]["target"].Value<string>("kind"));
+                        Assert.AreEqual(0, applied[0].Value<double>("dry_mass_g"));
+                        Assert.AreEqual(target.Id, applied[1]["target"].Value<uint>("id"));
+                        Assert.IsTrue(snapshot["organs"].Single(organ => organ.Value<uint>("id") == target.Id).Value<bool>("removed"));
+                        Assert.AreEqual(2, ScenarioManagementPreview.AppliedEvents(snapshot["events"]).Count);
+
+                        staged.SaveBundle(checkpoint);
+                        var record = JObject.Parse(File.ReadAllText(checkpoint));
+                        Assert.AreEqual("cropsim-run-3", record.Value<string>("format"));
+                        CollectionAssert.AreEqual(new[] { prune.Id, top.Id }, record["run_spec"]["management"]["events"].Select(e => e.Value<string>("id")));
+                        Assert.AreEqual(2, record["continuation"]["management"].Value<int>("next_event"));
+                        using (var replay = SimulationSession.LoadBundle(core, context, checkpoint))
+                        {
+                            Assert.AreEqual(top.Day, replay.CurrentDay);
+                            using (var job = replay.RunToAsync(45)) job.Complete();
+                            for (int day = 0; day <= 45; day++) Assert.AreEqual(continuous.StateHash(day), replay.StateHash(day), "day " + day);
+                        }
+                    }
+                    Assert.AreEqual(baselineLastHash, previous.StateHash(45));
+                }
+            }
+            finally { File.Delete(saved); File.Delete(checkpoint); }
         }
 
         [Test]
