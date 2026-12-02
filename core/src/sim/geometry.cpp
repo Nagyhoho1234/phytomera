@@ -162,7 +162,7 @@ Mesh Simulation::mesh(int day, int frame, int lod, uint64_t mask, double fractio
                                   : 0xff38805d;
     if (o.type == "leaf" || o.type == "cotyledon") {
       double age = d.day - o.birth;
-      double growth = o.type == "leaf" ? o.growth : std::clamp(age / 12., .03, 1.);
+      double growth = (o.type == "leaf" || o.type == "cotyledon") ? o.growth : std::clamp(age / 12., .03, 1.);
       Vec end = plus(o.a, mul(sub(o.b, o.a), growth));
       if (crop_ == "tomato" && o.type == "leaf" && lod == 0) {
         tube(m, o.a, end, .001, color, o.id, 6);
@@ -394,11 +394,13 @@ std::vector<Point> scan(const Mesh& mesh, const Json& scanner, int day, uint64_t
         right = norm(cross(forward, std::abs(forward.z) < .99 ? Vec{0, 0, 1} : Vec{0, 1, 0})),
         up = cross(right, forward);
     int n = static_cast<int>(std::ceil(fov / step));
+    if (n % 2) ++n;
+    const double increment = fov / n;
     for (int j = 0; j <= n; ++j)
       for (int i = 0; i <= n; ++i, ++pulse) {
         if (uniform(seed, 100, pulse) < dropout) continue;
-        Vec dir = norm(plus(forward, plus(mul(right, std::tan(-fov / 2 + i * step)),
-                                          mul(up, std::tan(-fov / 2 + j * step)))));
+        Vec dir = norm(plus(forward, plus(mul(right, std::tan(-fov / 2 + i * increment)),
+                                          mul(up, std::tan(-fov / 2 + j * increment)))));
         auto hit = scene.hit(origin, dir, range);
         if (hit.distance == 0) continue;
         double u = uniform(seed, 101, pulse), v = uniform(seed, 102, pulse);

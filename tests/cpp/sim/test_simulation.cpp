@@ -529,3 +529,30 @@ TEST_CASE("Weather CSV drives daily temperature radiation stress and survives bu
   }
   REQUIRE_THROWS(read_weather_csv(std::string(utf8.begin(), utf8.end())));
 }
+TEST_CASE("S seedlings establish a photosynthetic source and darkness cannot create carbon",
+          "[carbon][seedling]") {
+  auto p = spec("tomato", "S");
+  Simulation light(p);
+  light.run_to(200);
+  REQUIRE(light.at(90).assimilated_dry_g > 1);
+  REQUIRE(light.at(200).harvest_g > 0);
+  p["environment"] = {{"par_mj_m2_day", 0}};
+  Simulation dark(p);
+  dark.run_to(90);
+  REQUIRE(dark.at(90).assimilated_dry_g == 0);
+  REQUIRE(dark.at(90).dry_biomass_g <= dark.at(90).seed_source_dry_g + 1e-10);
+}
+TEST_CASE("TLS angular raster always includes exact target ray for uneven requested spacing",
+          "[lidar][raster]") {
+  Mesh m;
+  m.vertices = {{-.0001f, -.0001f, 0, 0, 0, 1, 0, 1},
+                {.0001f, -.0001f, 0, 0, 0, 1, 0, 1},
+                {0, .0001f, 0, 0, 0, 1, 0, 1}};
+  m.indices = {0, 1, 2};
+  m.organ_classes[1] = 2;
+  Json scanner{{"positions", {{2, 0, 1}}}, {"target", {0, 0, 0}}, {"angular_step_deg", .75}, {"fov_deg", 65}};
+  auto points = scan(m, scanner, 1, 42);
+  REQUIRE(points.size() == 1);
+  REQUIRE(points[0].organ_id == 1);
+  REQUIRE(points[0].organ_class == 2);
+}

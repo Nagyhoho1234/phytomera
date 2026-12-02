@@ -568,7 +568,8 @@ void Simulation::step() {
     }
     if (o.type == "leaf" || o.type == "cotyledon") {
       if (enabled("leaf_removal", false) && age > param("leaf_senescence_days", 80) + 30) o.removed = true;
-      double f = std::clamp(age / param("leaf_expansion_days", 12), .03, 1.);
+      double f = o.type == "cotyledon" ? std::clamp(age / param("cotyledon_expansion_days", 4), .2, 1.)
+                                       : std::clamp(age / param("leaf_expansion_days", 12), .03, 1.);
       double senescence = param("leaf_senescence_days", 80);
       if (age > senescence) f *= std::max(.05, 1 - (age - senescence) / 30);
       o.growth = f;
@@ -617,13 +618,51 @@ void Simulation::step() {
                                           rue * stress);
     const double maintenance = std::min(
         d.reserve_dry_g + gross, param("maintenance_respiration_per_day", .015) * days_.back().dry_biomass_g);
-    double available = std::max(0., d.reserve_dry_g + gross - maintenance), demand = 0;
+    const double available = std::max(0., d.reserve_dry_g + gross - maintenance);
+    auto group = [](const Organ& o) {
+      return o.type == "leaf" || o.type == "cotyledon"                      ? 0
+             : o.type == "fruit" || o.type == "tuber" || o.type == "kernel" ? 1
+             : o.type == "root" || o.type == "stolon"                       ? 3
+                                                                            : 2;
+    };
+    std::array<double, 4> demands{}, allocations{};
     for (const auto& o : d.organs)
-      if (!o.harvested && !o.removed) demand += std::max(0., o.potential_mass * dry_fraction(o) - o.dry_mass);
-    const double allocated = std::min(available, demand), factor = demand > 0 ? allocated / demand : 0;
+      if (!o.harvested && !o.removed)
+        demands[static_cast<size_t>(group(o))] +=
+            std::max(0., o.potential_mass * dry_fraction(o) - o.dry_mass);
+    // E stage-dependent partition quotas protect the seedling photosynthetic source from root sink demand.
+    const bool filling = demands[1] > 0;
+    double leaf_share = param("allocation_leaf_fraction_vegetative", .6),
+           root_share = param("allocation_root_fraction", .2);
+    if (filling) {
+      leaf_share = param("allocation_leaf_fraction_filling", .2);
+      root_share = param("allocation_root_fraction_filling", .1);
+    }
+    std::array<double, 4> fractions{leaf_share, filling ? param("allocation_reproductive_fraction", .6) : 0.,
+                                    filling ? .1 : .2, root_share};
+    double sum_fraction = 0;
+    for (double v : fractions) {
+      if (v < 0) invalid("carbon allocation fractions must be nonnegative");
+      sum_fraction += v;
+    }
+    if (sum_fraction <= 0) invalid("carbon allocation requires a positive total fraction");
+    double allocated = 0;
+    for (size_t g = 0; g < 4; ++g) {
+      allocations[g] = std::min(demands[g], available * fractions[g] / sum_fraction);
+      allocated += allocations[g];
+    }
+    double remaining_demand = 0;
+    for (size_t g = 0; g < 4; ++g) remaining_demand += demands[g] - allocations[g];
+    const double redistribute = std::min(available - allocated, remaining_demand);
+    if (remaining_demand > 0)
+      for (size_t g = 0; g < 4; ++g)
+        allocations[g] += (demands[g] - allocations[g]) * redistribute / remaining_demand;
+    allocated += redistribute;
     for (auto& o : d.organs)
       if (!o.harvested && !o.removed) {
-        o.dry_mass += std::max(0., o.potential_mass * dry_fraction(o) - o.dry_mass) * factor;
+        size_t g = static_cast<size_t>(group(o));
+        double demand = std::max(0., o.potential_mass * dry_fraction(o) - o.dry_mass);
+        o.dry_mass += demands[g] > 0 ? demand * allocations[g] / demands[g] : 0;
         o.mass = o.dry_mass / dry_fraction(o);
       }
     for (auto& o : d.organs)
