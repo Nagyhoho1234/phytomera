@@ -8,6 +8,7 @@ param(
   [switch]$DotNet
 )
 Set-StrictMode -Version Latest; $ErrorActionPreference = 'Stop'
+$requestedLiterature = $env:CROPSIM_LITERATURE
 . (Join-Path $PSScriptRoot 'devshell.ps1')
 Set-Location $script:CropsimRoot
 if ($UpdateGolden) { $env:CROPSIM_UPDATE_GOLDEN = '1' }
@@ -20,6 +21,10 @@ if ($Label) { $ctestArgs += @('-L', $Label) }
 & ctest @ctestArgs
 if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
 if ($Python) {
+  # Visual Studio's environment import can alter Unicode paths.
+  $env:CROPSIM_LITERATURE = if ($requestedLiterature) { $requestedLiterature } else {
+    Join-Path $script:ProjectRoot 'literature'
+  }
   if ($Preset -notmatch 'asan') {
     $env:CROPSIM_NATIVE_EXE = Join-Path (Get-InstallDir $Preset $Config) 'bin\cropsim.exe'
     if (-not (Test-Path $env:CROPSIM_NATIVE_EXE)) { throw "Build and install native CLI before evidence tests: $env:CROPSIM_NATIVE_EXE" }
