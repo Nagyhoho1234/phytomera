@@ -133,6 +133,26 @@ Json organ_ranges(const Mesh& mesh) {
   return ranges;
 }
 
+std::string relative_file_uri(const std::filesystem::path& filename) {
+  constexpr char hex[] = "0123456789ABCDEF";
+  const auto utf8 = filename.u8string();
+  std::string uri;
+  uri.reserve(utf8.size());
+  for (const char8_t byte : utf8) {
+    const bool unreserved = (byte >= u8'A' && byte <= u8'Z') || (byte >= u8'a' && byte <= u8'z') ||
+                            (byte >= u8'0' && byte <= u8'9') || byte == u8'-' || byte == u8'.' ||
+                            byte == u8'_' || byte == u8'~';
+    if (unreserved) {
+      uri.push_back(static_cast<char>(byte));
+    } else {
+      uri.push_back('%');
+      uri.push_back(hex[byte >> 4]);
+      uri.push_back(hex[byte & 0x0f]);
+    }
+  }
+  return uri;
+}
+
 uint32_t mix_color(uint32_t from, uint32_t to, double amount) {
   uint32_t result = 0xff000000;
   for (int shift : {0, 8, 16}) {
@@ -652,8 +672,7 @@ void export_mesh(const Mesh& m, const std::filesystem::path& path, const std::st
     f.write(reinterpret_cast<const char*>(normals.data()), static_cast<std::streamsize>(nbytes));
     f.write(reinterpret_cast<const char*>(m.indices.data()), static_cast<std::streamsize>(ibytes));
     if (!f) throw std::runtime_error("glTF binary write failed");
-    auto uri8 = binary.filename().u8string();
-    std::string uri(uri8.begin(), uri8.end());
+    const auto uri = relative_file_uri(binary.filename());
     Json doc{
         {"asset", asset},
         {"scene", 0},

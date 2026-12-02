@@ -41,3 +41,11 @@ $env:CROPSIM_NATIVE_EXE = Join-Path $env:CROPSIM_ROOT 'out/install/msvc/Release/
 For the export probe, the installed CLI generated the generic tomato template at seed 42, day 95, once for each F, B and S variant using `run <spec> --days 95 --out <bundle>`. It reopened each bundle and exported using `mesh <bundle> --day 95 --lod <0..3> --format ply --out <mesh>`. The measurement script read the exported PLY coordinates, labels and index triples with NumPy. It counted co-indexed reverse windings once for leaf area and integrated signed tetrahedron volumes for the fruit body vertices at the stored radius.
 
 Log directory `E:/cropsim_wt/sp-w2-geometry/out/logs/sp-w2-geometry`. Final CLI, build, install and CTest evidence uses the `exact-` prefix with CTest and pytest XML. The export probe results are in `exact-export-measurements.log`.
+
+## Release correction for glTF sidecar URIs
+
+Commit `bb94cd9ef79903044afa0044d63de7155978c95a` percent-encodes the UTF-8 bytes of the sidecar basename in `buffers[0].uri`. The literal `.bin` filename keeps the original stem. On the prior CLI, Python's `urllib.parse.urlsplit` read the portion after `#` as a fragment. The remaining URI path did not identify the written sidecar. See `uri-prior-export.log`.
+
+The isolated MSVC Release configure, compile, install and CTest commands above completed with exit 0. The installed CLI reported clean `bb94cd9ef799`, and all 108 native, ABI and CLI cases passed. The new C++ case exports a filename with spaces, `#`, `%`, and two non-ASCII characters, decodes its URI independently with `std::from_chars`, opens the resolved `.bin`, and checks its byte length, positions, normals, and indices. The ordinary `ids.bin` reference is checked separately. See `uri-version.json`, `uri-ctest.log`, and `uri-ctest.xml`.
+
+A separate Python probe ran the installed CLI with `mesh <tomato-spec> --day 30 --format gltf --out <path>` under both naming patterns. Splitting and decoding the emitted URI identified the expected sidecar in each case, and the 96,720-byte files matched byte for byte. See `uri-roundtrip.log`.
