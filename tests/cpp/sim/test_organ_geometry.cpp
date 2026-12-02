@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <array>
+#include <charconv>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
@@ -343,6 +344,7 @@ TEST_CASE("Mesh formats preserve exact organ IDs and classes without changing tr
 
   export_mesh(mesh, directory / "ids.gltf", "gltf");
   const auto gltf = read_document((directory / "ids.gltf").string());
+  CHECK(gltf.at("buffers").at(0).at("uri") == "ids.bin");
   const auto& primitive = gltf.at("meshes").at(0).at("primitives").at(0);
   const auto& ranges = primitive.at("extras").at("organ_ranges");
   REQUIRE(ranges.size() == 3);
@@ -368,4 +370,52 @@ TEST_CASE("Mesh formats preserve exact organ IDs and classes without changing tr
   const auto hit = intersect_accelerated(mesh, {.1, .1, 1}, {0, 0, -1});
   CHECK(hit.organ_id == leaf);
   CHECK(hit.organ_class == 2);
+}
+
+TEST_CASE("glTF buffer URI resolves to the actual UTF-8 sidecar basename", "[organ-geometry][export]") {
+  const auto directory = std::filesystem::current_path() / "native-test-output" / "test-gltf-uri";
+  std::filesystem::create_directories(directory);
+  const auto path = directory / u8"Plant # % \u00E9\u8449.gltf";
+  Mesh mesh;
+  mesh.vertices = {{0, 0, 0, 0, 0, 1, 0, 1}, {1, 0, 0, 0, 0, 1, 0, 1}, {0, 2, 0, 0, 0, 1, 0, 1}};
+  mesh.indices = {0, 1, 2};
+  export_mesh(mesh, path, "gltf");
+
+  std::ifstream document(path, std::ios::binary);
+  REQUIRE(document.is_open());
+  const auto gltf = Json::parse(document);
+  const auto& buffer = gltf.at("buffers").at(0);
+  const std::string uri = buffer.at("uri");
+  CHECK(uri == "Plant%20%23%20%25%20%C3%A9%E8%91%89.bin");
+  std::u8string decoded;
+  for (size_t i = 0; i < uri.size(); ++i) {
+    if (uri[i] == '%') {
+      REQUIRE(i + 2 < uri.size());
+      const auto* begin = uri.data() + i + 1;
+      unsigned byte = 0;
+      const auto parsed = std::from_chars(begin, begin + 2, byte, 16);
+      REQUIRE(parsed.ec == std::errc{});
+      REQUIRE(parsed.ptr == begin + 2);
+      decoded.push_back(static_cast<char8_t>(byte));
+      i += 2;
+    } else {
+      decoded.push_back(static_cast<char8_t>(uri[i]));
+    }
+  }
+  auto expected_sidecar = path;
+  expected_sidecar.replace_extension(".bin");
+  const auto sidecar = path.parent_path() / decoded;
+  CHECK(sidecar == expected_sidecar);
+  REQUIRE(std::filesystem::is_regular_file(sidecar));
+  CHECK(std::filesystem::file_size(sidecar) == buffer.at("byteLength").get<uintmax_t>());
+  std::ifstream binary(sidecar, std::ios::binary);
+  constexpr std::array<float, 18> expected_attributes{0, 0, 0, 1, 0, 0, 0, 0, -2, 0, 1, 0, 0, 1, 0, 0, 1, 0};
+  std::array<float, expected_attributes.size()> attributes{};
+  std::vector<uint32_t> indices(mesh.indices.size());
+  REQUIRE(static_cast<bool>(binary.read(reinterpret_cast<char*>(attributes.data()), sizeof(attributes))));
+  const auto index_bytes = static_cast<std::streamsize>(indices.size() * sizeof(uint32_t));
+  REQUIRE(static_cast<bool>(binary.read(reinterpret_cast<char*>(indices.data()), index_bytes)));
+  CHECK(attributes == expected_attributes);
+  CHECK(indices == mesh.indices);
+  CHECK(binary.peek() == std::char_traits<char>::eof());
 }
