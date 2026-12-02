@@ -155,7 +155,7 @@ Json Simulation::metrics() const {
 Json Simulation::bundle() const {
   auto frames = Json::array();
   for (const auto& d : days_) frames.push_back(snapshot(d.day));
-  return {{"format", "cropsim-run-2"},
+  Json result = {{"format", versioned_management_ ? "cropsim-run-3" : "cropsim-run-2"},
           {"run_spec", spec_},
           {"resolved_template", template_},
           {"last_day", current_day()},
@@ -168,11 +168,17 @@ Json Simulation::bundle() const {
             {"germination_progress", continuation_.germination_progress},
             {"tubers_initiated", continuation_.tubers_initiated}}},
           {"manifest", diagnostics()}};
+  if (versioned_management_) result["continuation"]["management"] = management_checkpoint();
+  return result;
 }
 Simulation Simulation::from_bundle(const Json& bundle) {
-  if (bundle.value("format", std::string{}) != "cropsim-run-2")
-    invalid("bundle format must be cropsim-run-2; legacy replay requires source templates");
+  const auto format = bundle.value("format", std::string{});
+  const bool version3 = format == "cropsim-run-3";
+  if (!version3 && format != "cropsim-run-2")
+    invalid("bundle format must be cropsim-run-2 or cropsim-run-3; legacy replay requires source templates");
   const auto& spec = bundle.at("run_spec");
+  if (version3 != (spec.contains("run_spec_version") && spec.at("run_spec_version") == 2))
+    invalid("bundle /run_spec/run_spec_version: cropsim-run-3 and run specification v2 must be used together");
   if (!spec.contains("run_spec_version") && spec.contains("environment")) {
     const auto& environment = spec.at("environment");
     if (environment.contains("daily_weather") && environment.contains("weather_hash")) {
@@ -186,7 +192,9 @@ Simulation Simulation::from_bundle(const Json& bundle) {
   for (const auto& frame : bundle.at("frames")) {
     Day d;
     d.day = frame.at("day");
-    if (d.day != static_cast<int>(s.days_.size())) invalid("bundle day sequence is not contiguous");
+    if (d.day != static_cast<int>(s.days_.size()) ||
+        (version3 && (!frame.at("day").is_number_integer() || frame.at("day") != d.day)))
+      invalid("bundle day sequence is not contiguous");
     d.stage = frame.at("stage");
     d.terminal = frame.at("lifecycle").at("terminal");
     d.stop_reason = frame.at("lifecycle").at("stop_reason");
@@ -220,6 +228,10 @@ Simulation Simulation::from_bundle(const Json& bundle) {
       if (o.parent >= o.id) invalid("bundle parent must precede organ");
       o.type = j.at("type");
       o.birth = j.at("birth_day");
+      if (version3 && (!j.at("id").is_number_integer() || j.at("id") != o.id ||
+                       !j.at("parent").is_number_integer() || j.at("parent") != o.parent ||
+                       !j.at("birth_day").is_number_integer() || j.at("birth_day") != o.birth))
+        invalid("bundle organ id, parent and birth require exact integer values");
       auto a = j.at("start").get<std::vector<double>>(), b = j.at("end").get<std::vector<double>>();
       if (a.size() != 3 || b.size() != 3) invalid("bundle coordinate dimensions invalid");
       o.a = {a[0], a[1], a[2]};
@@ -245,7 +257,8 @@ Simulation Simulation::from_bundle(const Json& bundle) {
     s.days_.push_back(std::move(d));
     s.state_bytes_ += bytes;
   }
-  if (s.days_.empty() || s.current_day() != bundle.at("last_day").get<int>())
+  if (s.days_.empty() || s.current_day() != bundle.at("last_day").get<int>() ||
+      (version3 && (!bundle.at("last_day").is_number_integer() || bundle.at("last_day") != s.current_day())))
     invalid("bundle last_day mismatch");
   auto c = bundle.at("continuation");
   s.continuation_.leaf_progress = c.at("leaf_progress");
@@ -254,6 +267,10 @@ Simulation Simulation::from_bundle(const Json& bundle) {
   s.continuation_.development_days = c.at("development_days");
   s.continuation_.germination_progress = c.at("germination_progress");
   s.continuation_.tubers_initiated = c.at("tubers_initiated");
+  if (version3) {
+    if (!c.contains("management")) invalid("bundle /continuation/management is required for cropsim-run-3");
+    s.restore_management(c.at("management"));
+  }
   s.restore_parameters(bundle.at("manifest").at("used_parameters"));
   return s;
 }

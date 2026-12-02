@@ -3,6 +3,8 @@
 #include <cstdint>
 #include <filesystem>
 #include <map>
+#include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -13,7 +15,7 @@ using Json = nlohmann::json;
 Json read_document(const std::string& path_or_json);
 Json read_weather_csv(const std::string& path);
 Json validate_template(const Json& value);
-void prepare_run_spec_v1(Json& spec);
+void prepare_versioned_run_spec(Json& spec);
 uint64_t read_memory_budget_v1(const Json& spec, uint64_t fallback);
 Json read_run_document_v1(const std::string& path, const std::string& field);
 void validate_run_clock_v1(const std::string& crop, const std::string& clock);
@@ -91,19 +93,37 @@ class Simulation {
   uint64_t state_bytes() const { return state_bytes_; }
 
  private:
+  enum class ManagementPhase { start_of_day, end_of_day };
+  enum class ManagementAction { top, harvest, prune };
+  struct ManagementEvent {
+    std::string id;
+    int day;
+    ManagementPhase phase;
+    ManagementAction action;
+    uint32_t organ_id;
+    size_t input_index;
+    Json encode() const;
+    [[noreturn]] void reject(const std::string& reason) const;
+  };
   struct Continuation {
     double leaf_progress = 0, cumulative_harvest = 0, carbon = 0, development_days = 0,
            germination_progress = 0;
     bool tubers_initiated = false;
+    size_t next_management_event = 0;
+    bool primary_shoot_topped = false;
   };
   struct ParameterUpdates {
     std::map<std::string, double, std::less<>> values;
     Json records;
   };
   struct StepDraft {
+    struct OpeningResources {
+      double leaf_area = 0, dry_biomass = 0;
+    };
     Day day;
     Continuation continuation;
     ParameterUpdates parameters;
+    std::optional<OpeningResources> post_prune_opening;
   };
   struct Development {
     int emergence_day;
@@ -116,18 +136,27 @@ class Simulation {
   std::map<std::string, std::string, std::less<>> group_variants_;
   bool carbon_enabled_ = false;
   bool maturity_endpoint_ = false;
+  bool versioned_management_ = false;
   std::string_view group_variant(std::string_view group) const;
   uint64_t seed_ = 0, state_bytes_ = 0, memory_budget_ = 512ull * 1024 * 1024;
   int safety_ = 0, management_ = 0, maturity_ = 0, first_harvest_ = 0, harvest_interval_ = 0;
   Continuation continuation_;
   ParameterUpdates parameters_;
   std::vector<Day> days_;
+  std::vector<ManagementEvent> management_events_;
   const Json& parameter_block() const;
   std::string effective_leaf_clock() const;
   static void validate_parameter_value(std::string_view key, double value);
   double resolve_parameter(std::string_view key, double fallback, ParameterUpdates& updates);
   void restore_parameters(const Json& records);
   bool management_enabled(std::string_view id, bool fallback) const;
+  void prepare_management_events();
+  std::span<const ManagementEvent> management_due(const StepDraft& draft) const;
+  void apply_management_events(StepDraft& draft, std::span<const ManagementEvent> events, ManagementPhase phase);
+  void validate_managed_day(const Day& d) const;
+  Json resolved_management_events() const;
+  Json management_checkpoint() const;
+  void restore_management(const Json& checkpoint);
   Development advance_development(StepDraft& draft, double temperature, double stress);
   double dry_fraction(const Organ& organ, ParameterUpdates& updates);
   void realize_resources(StepDraft& draft, const Json& environment, double stress);

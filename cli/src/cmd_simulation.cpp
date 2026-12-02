@@ -23,7 +23,8 @@ void input(CLI::App& a, Args& p) {
 }
 cropsim::sim::Simulation load(const std::string& path) {
   auto j = cropsim::sim::read_document(path);
-  if (j.value("format", std::string{}) == "cropsim-run-2") return cropsim::sim::Simulation::from_bundle(j);
+  const auto format = j.value("format", std::string{});
+  if (format == "cropsim-run-2" || format == "cropsim-run-3") return cropsim::sim::Simulation::from_bundle(j);
   auto spec = j.contains("run_spec") ? j["run_spec"] : j;
   if (spec.contains("template") && (!spec.contains("run_spec_version") || spec["template"].is_string())) {
     auto text = spec["template"].get<std::string>();
