@@ -62,3 +62,18 @@ Run the same pytest command with the path `tools/py/tests/test_single_plant_base
 - For day-store accounting, re-create the fixture from its source files and capture day 10. Set the resulting `manifest.state_bytes` as the fresh run spec's `memory_budget_bytes`. Capture the bounded run through day 10 and immediately reload it. On MSVC the bounded capture succeeds at 5,520 bytes and reload exits 4 with `bundle exceeds day-store memory budget`. A default-budget load reports 5,946 bytes for the same frames. Carry this probe into Wave 1 state and serialization work.
 
 Detailed output is in `legacy-defects.log`. The compatibility cases compare saved and resumed biological state and selected provenance fields. Byte-accounting diagnostics currently differ after decoding. Unity, rendering and scientific calibration were outside this baseline exercise.
+
+## Main merge verification
+
+The baseline merged at `a599cbbe7df8b90fc5216e1261886668cec4836d`. The checkout used to run the merged tests was `f1dd37640ca1239fecbc712541946ff0998ce9b0`, which adds a ledger-only documentation update. `git merge-base --is-ancestor` confirmed ancestry. `git diff --quiet a599cbb -- tools/py tests data core cli capi` succeeded before and after the test. The existing CLI reported runtime commit `487d65e14680`, clean MSVC 19.51.36263.0 Release. No build was run for this check.
+
+```powershell
+Set-Location E:/cropsim
+. ./scripts/env.ps1
+$env:CROPSIM_ROOT = 'E:/cropsim'
+$env:CROPSIM_LITERATURE = Join-Path $script:ProjectRoot 'literature'
+$env:CROPSIM_NATIVE_EXE = 'E:/cropsim/out/install/msvc/Release/bin/cropsim.exe'
+& $script:PythonExe -I -X utf8 -c "import sys, pytest; sys.path.insert(0, 'E:/cropsim/tools/py'); import cropsim_tools, pathlib; assert pathlib.Path(cropsim_tools.__file__).resolve().is_relative_to(pathlib.Path('E:/cropsim/tools/py').resolve()); raise SystemExit(pytest.main(['tools/py/tests/test_single_plant_baseline.py', '-q', '-rxXs']))"
+```
+
+The merged module reported 32 passed and the two documented expected failures in 44.59 seconds. The command exited 0 with no skips. Logs `merged-msvc-provenance.txt` and `merged-msvc-baseline-cli.log`.
