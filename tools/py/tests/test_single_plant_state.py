@@ -175,3 +175,46 @@ def test_repeated_resume_crosses_event_once_and_preserves_terminal_meaning(traje
         }
     else:
         assert end["events"][-1] == {"kind": reason, "day": terminal_day}
+
+
+def test_resume_preserves_first_resolved_fallback_across_first_lateral_root(native_cli, tmp_path):
+    source = FIXTURES / "maize-fallback-cache.json"
+    continuous = native_cli(source, tmp_path / "continuous.json")
+    frames = continuous["frames"]
+    emergence = next(frame["day"] for frame in frames if any(e["kind"] == "emergence" for e in frame["events"]))
+    first_lateral = next(
+        organ for frame in frames for organ in frame["organs"] if organ["type"] == "root" and organ["parent"] != 0
+    )
+    lateral_day = first_lateral["birth_day"]
+    assert emergence < lateral_day < continuous["last_day"]
+    path = tmp_path / "before-lateral.json"
+    prefix = native_cli(source, path, lateral_day - 1)
+    assert prefix["resolved_template"]["phenology"]["simulation"]["root_depth_m"]["v"] is None
+    selected_depth = prefix["manifest"]["used_parameters"]["root_depth_m"]["used_si_value"]
+    assert math.isfinite(selected_depth) and selected_depth > 0
+
+    resumed = native_cli(path, tmp_path / "resumed.json")
+    laterals = [organ for organ in resumed["frames"][lateral_day]["organs"] if organ["id"] == first_lateral["id"]]
+    assert laterals == [first_lateral]
+    assert resumed["manifest"]["used_parameters"]["root_depth_m"]["used_si_value"] == selected_depth
+    assert resumed["frames"] == frames
+    assert resumed["daily_hashes"] == continuous["daily_hashes"]
+    assert resumed["continuation"] == continuous["continuation"]
+
+
+def test_genuine_legacy_checkpoint_reopens_at_its_original_advertised_budget(native_cli, tmp_path):
+    archived = FIXTURES.parent / "baseline" / "weather-checkpoint-v2.json"
+    original = json.loads(archived.read_text(encoding="utf-8"))
+    assert "run_spec_version" not in original["run_spec"]
+    budget = original["manifest"]["state_bytes"]
+    assert 1024 <= budget < original["manifest"]["memory_budget_bytes"]
+    original["run_spec"]["memory_budget_bytes"] = budget
+    original["manifest"]["memory_budget_bytes"] = budget
+    bounded_path = tmp_path / "legacy-exact-budget.json"
+    bounded_path.write_text(json.dumps(original), encoding="utf-8")
+
+    reopened = native_cli(bounded_path, tmp_path / "reopened.json", original["last_day"])
+    assert reopened["manifest"]["memory_budget_bytes"] == budget
+    assert reopened["manifest"]["state_bytes"] <= budget
+    for key in ("last_day", "frames", "daily_hashes", "continuation"):
+        assert reopened[key] == original[key], key
