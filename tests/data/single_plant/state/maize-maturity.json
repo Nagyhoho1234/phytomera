@@ -1,0 +1,11 @@
+{
+  "run_spec_version": 1,
+  "template": "../../../../data/crops/maize/maize.yaml",
+  "paramset": "modern_hybrid",
+  "model_profile": {"id": "reduced-dm", "version": 1},
+  "seed": 53,
+  "environment": {"temperature": 22},
+  "overrides": {
+    "/phenology/lifecycle/endpoint_kind": {"v": "physiological_maturity", "conf": "D"}
+  }
+}
