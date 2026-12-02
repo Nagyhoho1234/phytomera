@@ -89,3 +89,39 @@ ctest --test-dir ./out/build/msvc -C Release --parallel 4 --output-on-failure --
 ctest --test-dir ./out/build/msvc-asan -C Debug --parallel 4 --output-on-failure --no-tests=error -R $filter
 ctest --test-dir ./out/build/msvc -C Release --output-on-failure --no-tests=error -R 'Terminal asynchronous jobs release their target before readers' --repeat until-fail:20
 ```
+
+## Corrected Wave 1 integrated gate
+
+The final native matrix was rebuilt on clean main at `171e71d9386717d40899e70a3ef221aa75f48a3d`. All installed CLI manifests identify this revision as clean, with ABI 0.1. The ordinary MSVC Release DLL was installed and verified before the editor used it read-only. Its SHA-256 is `820c88c8ce0c7c2f3fbe459f77f3b6716f45ce69d6af84e609d812a976e3a8e0`. Clang Release and ASan Debug used separate build and install directories.
+
+```powershell
+Set-Location E:/cropsim
+. ./scripts/env.ps1
+powershell -NoProfile -File ./scripts/build.ps1 -Preset msvc -Config Release
+powershell -NoProfile -File ./scripts/test.ps1 -Preset msvc -Config Release -Jobs 8
+powershell -NoProfile -File ./scripts/build.ps1 -Preset clang -Config Release
+powershell -NoProfile -File ./scripts/test.ps1 -Preset clang -Config Release -Jobs 8
+powershell -NoProfile -File ./scripts/build.ps1 -Preset msvc-asan -Config Debug
+powershell -NoProfile -File ./scripts/test.ps1 -Preset msvc-asan -Config Debug -Jobs 8
+```
+
+The installed-binary Python check selected the generated ABI tests, all independent state tests, the nine frozen trajectories, the two legacy defect probes, and offline legacy bundle replay. It used the project venv in isolated mode, the main Python package, and the final MSVC Release CLI and DLL.
+
+```powershell
+. ./scripts/env.ps1
+$env:CROPSIM_ROOT = 'E:\cropsim'
+$env:CROPSIM_LITERATURE = Join-Path $script:ProjectRoot 'literature'
+$env:CROPSIM_NATIVE_EXE = 'E:\cropsim\out\install\msvc\Release\bin\cropsim.exe'
+& $script:PythonExe -I -X utf8 -c "import pathlib, sys, pytest; sys.path.insert(0, 'E:/cropsim/tools/py'); import cropsim_tools; assert pathlib.Path(cropsim_tools.__file__).resolve().is_relative_to(pathlib.Path('E:/cropsim/tools/py').resolve()); tests = ['tools/py/tests/test_native_generated.py', 'tools/py/tests/test_single_plant_state.py', 'tools/py/tests/test_single_plant_baseline.py']; selection = 'test_native_generated or test_single_plant_state or (test_retained_named_set_and_variant and (rx958_managed_reference or bintje or modern_hybrid)) or test_v2_detects_weather or test_v2_reopens_checkpoint or test_saved_precontract_weather_bundle'; raise SystemExit(pytest.main(tests + ['-v', '-k', selection, '--junitxml=out/logs/sp-w1-final/msvc-release-python-targeted.xml']))"
+```
+
+| Check on `171e71d` | Result |
+|---|---|
+| MSVC 19.51.36263.0 Release CTest | 102 passed |
+| clang-cl 23.1.7 Release CTest | 102 passed |
+| MSVC 19.51.36263.0 AddressSanitizer Debug CTest | 100 passed |
+| Installed MSVC Release Python target selection | 31 passed with no skips, including all 1,572 frozen day hashes |
+
+Every command exited 0 and the main checkout remained clean at the tested revision. The previously failing scanner read and historical-budget tests passed on every native configuration. The ASan configuration omits the two Python-driven CTest entries through its existing registration guard. The separate 265-test full Python result applies to `966b96b`. The table above records the targeted installed-binary results at the corrected merge.
+
+Logs under `E:\cropsim\out\logs\sp-w1-final\` contain the three build and CTest transcripts, installed CLI provenance JSON, and CTest XML. Python selection and results appear in `msvc-release-python-targeted.log` and its XML. The installed Release DLL hash is in `msvc-release-dll-sha256.txt`.
