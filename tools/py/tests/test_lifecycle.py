@@ -104,3 +104,41 @@ def test_effective_overrides_preserve_input_and_replace_provenance(crops_dir):
     assert a["v"] == -.2903
     assert a["src"] == ["tomato-072"]
     assert a["rows"] == ["tomato-072:p189"]
+
+
+def test_observed_transplant_season_keeps_nursery_conversion_estimated(crops_dir):
+    from datetime import date
+
+    tpl = load_yaml(crops_dir / "tomato/tomato.yaml")
+    ps = load_yaml(crops_dir / "tomato/paramsets/rx958_managed_reference.yaml")
+    effective = effective_overrides(tpl, ps["overrides"])
+    life = effective["phenology"]["lifecycle"]
+    assert life["origin"]["v"] == "sowing"
+    observed_days = (date.fromisoformat(life["reference_last_ripe_harvest_date"]["v"])
+                     - date.fromisoformat(life["reference_greenhouse_planting_date"]["v"])).days
+    assert observed_days == life["observed_transplant_to_termination_day"]["v"] == 176
+    assert life["nursery_age_days"]["conf"] == "E"
+    assert life["management_termination_day"]["v"] == observed_days + life["nursery_age_days"]["v"] == 211
+    assert life["management_termination_day"]["conf"] == "E"
+    assert life["first_harvest_day"]["conf"] == "E"
+    assert all(value["conf"] == "E" for key, value in ps["overrides"].items()
+               if key.startswith("clocks[truss_appearance].parameters."))
+
+
+def test_long_greenhouse_cycle_is_explicit_design_scenario(crops_dir):
+    tpl = load_yaml(crops_dir / "tomato/tomato.yaml")
+    ps = load_yaml(crops_dir / "tomato/paramsets/calypso_long_cycle.yaml")
+    life = effective_overrides(tpl, ps["overrides"])["phenology"]["lifecycle"]
+    assert tpl["phenology"]["simulation"]["default_paramset"]["v"] == "rx958_managed_reference"
+    assert life["management_termination_day"]["v"] == 300
+    assert life["management_termination_day"]["conf"] == "D"
+    assert life["physiological_maturity_day"]["v"] is None
+
+
+def test_scenario_overrides_get_semantic_validation(crops_dir, registry):
+    tpl = load_yaml(crops_dir / "potato/potato.yaml")
+    scenario = next(o for o in tpl["scenario_options"] if o["id"] == "propagule")
+    tps = next(v for v in scenario["values"] if v["id"] == "true_seed")
+    tps["overrides"]["phenology.lifecycle.safety_max_days"]["v"] = 100
+    result = check_data(tpl, registry=registry)
+    assert any(d.code == "LIFECYCLE_SAFETY" and d.path.startswith("/scenario_options/") for d in result.errors)

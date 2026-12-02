@@ -9,6 +9,7 @@ label:
   hu: Modern hibrid
 maps:
 - maize-017
+- maize-092
 overrides:
   phenology.simulation.default_paramset:
     v: modern_hybrid

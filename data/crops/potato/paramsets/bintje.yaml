@@ -10,6 +10,7 @@ label:
 maps:
 - potato-033
 - potato-002
+- potato-024
 overrides:
   leaves.appearance.phyllochron:
     v: 28

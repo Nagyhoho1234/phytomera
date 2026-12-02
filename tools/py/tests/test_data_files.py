@@ -18,9 +18,9 @@ from cropsim_tools.template.position import PositionError, parse_position, parse
 CROPS = ["tomato", "potato", "maize"]
 
 
-def test_three_crops_and_seven_paramsets_exist(crop_files, paramset_files):
+def test_three_crops_and_nine_paramsets_exist(crop_files, paramset_files):
     assert [p.stem for p in crop_files] == ["maize", "potato", "tomato"]
-    assert sorted(p.stem for p in paramset_files) == ["bintje", "calypso", "counter", "determinate_reference", "merlice", "modern_hybrid", "tps_reference"]
+    assert sorted(p.stem for p in paramset_files) == ["bintje", "calypso", "calypso_long_cycle", "counter", "determinate_reference", "merlice", "modern_hybrid", "rx958_managed_reference", "tps_reference"]
 
 
 @pytest.mark.parametrize("crop", CROPS)

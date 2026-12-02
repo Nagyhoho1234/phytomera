@@ -9,6 +9,7 @@ label:
   hu: Determinate Reference
 maps:
 - tomato-056
+- tomato-001
 overrides:
   phenology.simulation.default_paramset:
     v: determinate_reference
@@ -52,10 +53,12 @@ overrides:
     note: self-pruning, sp
   axes[sympodial_unit].indeterminate:
     v: false
-    conf: L
+    conf: M
     src:
-    - Pnueli98
-    note: units shorten progressively until two successive inflorescences end the shoot
+    - tomato-001
+    rows:
+    - tomato-001:p1-3
+    note: sp units shorten progressively until consecutive inflorescences; no universal calendar duration.
   phenology.lifecycle.management_termination_day:
     v: 170
     conf: D

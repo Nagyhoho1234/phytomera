@@ -1,6 +1,3 @@
-# Source registry (WP-02): every `src` key used by crop templates and paramsets.
-# status: mapped = read through literature/maps/<id>.md (map ids); located = cited at snippet or reference level, no map read;
-#         extension = web page or standard summary.  map_candidate = manifest id of the same paper, not mapped.
 version: 1
 sources:
   AHDB:
@@ -38,13 +35,14 @@ sources:
     status: extension
     url: https://www.britannica.com/plant/potato
   Celis03:
-    citation: Celis-Gamboa C et al. (2003) Temporal dynamics of tuber formation and related processes in a crossing population of potato. Ann Appl Biol 143:175-186
+    citation: Celis-Gamboa C et al. (2003) Temporal dynamics of tuber formation and related processes in a crossing population
+      of potato. Ann Appl Biol 143:175-186
     doi: 10.1111/j.1744-7348.2003.tb00284.x
     class: A
-    status: located
-    map_candidate:
+    status: mapped
+    note: Full local source mapped 2026-12-02; earlier L flags retained unless individual records are reconciled.
+    map:
     - potato-024
-    note: 'same DOI as manifest id potato-024 (manifest status: paywalled); located at snippet level, no map read'
   Cui17:
     citation: Cui M et al. (2017) Genetic mapping of the leaf number above the primary ear in maize. Front Plant Sci 8:1437
     doi: 10.3389/fpls.2017.01437
@@ -67,12 +65,14 @@ sources:
     - maize-014
     note: 'same DOI as manifest id maize-014 (manifest status: paywalled); located at snippet level, no map read'
   Feller95:
-    citation: Feller C et al. (1995) Phaenologische Entwicklungsstadien von Gemuesepflanzen II. Fruchtgemuese und Huelsenfruechte. Nachrichtenbl Deut Pflanzenschutzd 47:217-232. Seen through a Wikipedia summary
+    citation: Feller C et al. (1995) Phaenologische Entwicklungsstadien von Gemuesepflanzen II. Fruchtgemuese und Huelsenfruechte.
+      Nachrichtenbl Deut Pflanzenschutzd 47:217-232. Seen through a Wikipedia summary
     class: standard
     status: extension
     url: https://en.wikipedia.org/wiki/BBCH-scale_(solanaceous_fruit)
   Firman95:
-    citation: Firman DM, O'Brien PJ, Allen EJ (1995) Appearance and growth of individual leaves in the canopies of several potato cultivars. J Agric Sci 125:379-394
+    citation: Firman DM, O'Brien PJ, Allen EJ (1995) Appearance and growth of individual leaves in the canopies of several
+      potato cultivars. J Agric Sci 125:379-394
     doi: 10.1017/S0021859600084884
     class: A
     status: located
@@ -98,7 +98,8 @@ sources:
     status: extension
     url: https://www.genesys-pgr.org/descriptors/a0f98b9c-9efa-42c0-8291-07e24a3a479e
   Gu24:
-    citation: Gu J, Struik PC, Evers JB et al. (2024) Quantifying differences in plant architectural development between hybrid potato plants grown from two types of propagules. Ann Bot 133:365-378
+    citation: Gu J, Struik PC, Evers JB et al. (2024) Quantifying differences in plant architectural development between hybrid
+      potato plants grown from two types of propagules. Ann Bot 133:365-378
     doi: 10.1093/aob/mcad194
     class: A
     status: mapped
@@ -107,7 +108,8 @@ sources:
     - potato-005
     note: short key of the plan; same paper as the listed map ids (plan section 11)
   Hack01:
-    citation: 'Hack H et al. (2001) The BBCH scale for phenological growth stages of potato. In: Meier U (ed.) BBCH Monograph. Seen through a Wikipedia summary'
+    citation: 'Hack H et al. (2001) The BBCH scale for phenological growth stages of potato. In: Meier U (ed.) BBCH Monograph.
+      Seen through a Wikipedia summary'
     class: standard
     status: extension
     url: https://en.wikipedia.org/wiki/BBCH-scale_(potato)
@@ -120,7 +122,8 @@ sources:
     - potato-031
     note: short key of the plan; same paper as the listed map ids (plan section 11)
   Hochholdinger04:
-    citation: Hochholdinger F et al. (2004) Genetic dissection of root formation in maize reveals root-type specific developmental programmes. Ann Bot 93:359-368
+    citation: Hochholdinger F et al. (2004) Genetic dissection of root formation in maize reveals root-type specific developmental
+      programmes. Ann Bot 93:359-368
     doi: 10.1093/aob/mch056
     class: A
     status: located
@@ -128,7 +131,8 @@ sources:
     - maize-026
     note: 'same DOI as manifest id maize-026 (manifest status: OA-download-blocked); located at snippet level, no map read'
   Hochholdinger18:
-    citation: Hochholdinger F, Yu P, Marcon C (2018) Genetic control of root system development in maize. Trends Plant Sci 23:79-88
+    citation: Hochholdinger F, Yu P, Marcon C (2018) Genetic control of root system development in maize. Trends Plant Sci
+      23:79-88
     doi: 10.1016/j.tplants.2017.10.004
     class: A
     status: located
@@ -141,7 +145,8 @@ sources:
     status: extension
     url: https://www.hutton.ac.uk/sites/default/files/documents/posters/prashar/Prashar_potatorootarchitecture.pdf
   Iwama08:
-    citation: 'Iwama K (2008) Physiology of the potato: new insights into root system and repercussions for crop management. Potato Res 51:333-353'
+    citation: 'Iwama K (2008) Physiology of the potato: new insights into root system and repercussions for crop management.
+      Potato Res 51:333-353'
     doi: 10.1007/s11540-008-9120-3
     class: A
     status: located
@@ -171,7 +176,8 @@ sources:
     status: located
     map_candidate:
     - tomato-003
-    note: same DOI as the listed manifest id; mapped there, but this plan value is located at snippet level only (no page read)
+    note: same DOI as the listed manifest id; mapped there, but this plan value is located at snippet level only (no page
+      read)
   Lovell69:
     citation: Lovell PH, Booth A (1969) Stolon initiation and development in Solanum tuberosum L. New Phytol 68:1175-1185
     doi: 10.1111/j.1469-8137.1969.tb06516.x
@@ -187,9 +193,11 @@ sources:
     status: located
     map_candidate:
     - tomato-004
-    note: same DOI as the listed manifest id; mapped there, but this plan value is located at snippet level only (no page read)
+    note: same DOI as the listed manifest id; mapped there, but this plan value is located at snippet level only (no page
+      read)
   maize-017:
-    citation: 'Santos et al. (2022) Maize Leaf Appearance Rates: A Synthesis From the United States Corn Belt. Frontiers in Plant Science'
+    citation: 'Santos et al. (2022) Maize Leaf Appearance Rates: A Synthesis From the United States Corn Belt. Frontiers in
+      Plant Science'
     doi: 10.3389/fpls.2022.872738
     map:
     - maize-017
@@ -197,7 +205,8 @@ sources:
     status: mapped
     year: 2022
   maize-020:
-    citation: Cui et al. (2017) Genetic Mapping of the Leaf Number above the Primary Ear and Its Relationship with Plant Height and Flowering Time in Maize. Frontiers in Plant Science
+    citation: Cui et al. (2017) Genetic Mapping of the Leaf Number above the Primary Ear and Its Relationship with Plant Height
+      and Flowering Time in Maize. Frontiers in Plant Science
     doi: 10.3389/fpls.2017.01437
     map:
     - maize-020
@@ -205,7 +214,8 @@ sources:
     status: mapped
     year: 2017
   maize-021:
-    citation: Xu et al. (2023) The effects of photoperiod and temperature-related factors on maize leaf number and leaf positional distribution in the field. Frontiers in Plant Science
+    citation: Xu et al. (2023) The effects of photoperiod and temperature-related factors on maize leaf number and leaf positional
+      distribution in the field. Frontiers in Plant Science
     doi: 10.3389/fpls.2023.1006245
     map:
     - maize-021
@@ -231,7 +241,8 @@ sources:
     status: extension
     url: https://www.nparks.gov.sg/florafaunaweb/flora/6/4/6493
   Ordonez18:
-    citation: Ordonez RA et al. (2018) Maize and soybean root front velocity and maximum depth in Iowa, USA. Field Crops Res 215:122-131
+    citation: Ordonez RA et al. (2018) Maize and soybean root front velocity and maximum depth in Iowa, USA. Field Crops Res
+      215:122-131
     doi: 10.1016/j.fcr.2017.09.003
     class: A
     status: located
@@ -249,13 +260,14 @@ sources:
     status: extension
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3568312
   Pnueli98:
-    citation: Pnueli L et al. (1998) The SELF-PRUNING gene of tomato regulates vegetative to reproductive switching of sympodial meristems. Development 125:1979-1989
+    citation: Pnueli L et al. (1998) The SELF-PRUNING gene of tomato regulates vegetative to reproductive switching of sympodial
+      meristems. Development 125:1979-1989
     doi: 10.1242/dev.125.11.1979
     class: A
-    status: located
-    map_candidate:
+    status: mapped
+    note: Full local source mapped 2026-12-02; earlier L flags retained unless individual records are reconciled.
+    map:
     - tomato-001
-    note: 'same DOI as manifest id tomato-001 (manifest status: paywalled); located at snippet level, no map read'
   potato-002:
     citation: Struik (2022) Plant development in potato. Elsevier eBooks
     doi: 10.1016/b978-0-12-822925-5.00025-6
@@ -265,7 +277,8 @@ sources:
     status: mapped
     year: 2022
   potato-004:
-    citation: Gu et al. (2023) Quantifying differences in plant architectural development between hybrid potato (Solanum tuberosum) plants grown from two types of propagules. Annals of Botany
+    citation: Gu et al. (2023) Quantifying differences in plant architectural development between hybrid potato (Solanum tuberosum)
+      plants grown from two types of propagules. Annals of Botany
     doi: 10.1093/aob/mcad194
     map:
     - potato-004
@@ -273,7 +286,8 @@ sources:
     status: mapped
     year: 2023
   potato-005:
-    citation: Gu et al. (2024) Branching response to stem density and its impact on yield in hybrid potato grown from true seeds and seedling tubers. Field Crops Research
+    citation: Gu et al. (2024) Branching response to stem density and its impact on yield in hybrid potato grown from true
+      seeds and seedling tubers. Field Crops Research
     doi: 10.1016/j.fcr.2024.109548
     map:
     - potato-005
@@ -289,7 +303,8 @@ sources:
     status: mapped
     year: 2015
   potato-032:
-    citation: 'Kooman et al. (1995) Modelling development and growth of the potato crop influenced by temperature and daylength: LINTUL-POTATO. Current issues in production ecology'
+    citation: 'Kooman et al. (1995) Modelling development and growth of the potato crop influenced by temperature and daylength:
+      LINTUL-POTATO. Current issues in production ecology'
     doi: 10.1007/978-94-011-0051-9_3
     map:
     - potato-032
@@ -348,7 +363,8 @@ sources:
     class: unknown
     status: located
   shared-063:
-    citation: Foroutan‐pour (1998) Fractal geometry concepts applied to the morphology of crop plants. eScholarship@McGill (McGill)
+    citation: Foroutan‐pour (1998) Fractal geometry concepts applied to the morphology of crop plants. eScholarship@McGill
+      (McGill)
     doi: 10.82308/50280
     map:
     - shared-063
@@ -356,7 +372,8 @@ sources:
     status: mapped
     year: 1998
   Stalham01:
-    citation: Stalham MA, Allen EJ (2001) Effect of variety, irrigation regime and planting date on depth, rate, duration and density of root growth in the potato crop. J Agric Sci 137:251-270
+    citation: Stalham MA, Allen EJ (2001) Effect of variety, irrigation regime and planting date on depth, rate, duration
+      and density of root growth in the potato crop. J Agric Sci 137:251-270
     doi: 10.1017/S0021859601001332
     class: A
     status: located
@@ -364,7 +381,8 @@ sources:
     - potato-028
     note: 'same DOI as manifest id potato-028 (manifest status: paywalled); located at snippet level, no map read'
   Stewart99:
-    citation: Stewart DW, Dwyer LM (1999) Mathematical characterization of leaf shape and area of maize hybrids. Crop Sci 39:422-427
+    citation: Stewart DW, Dwyer LM (1999) Mathematical characterization of leaf shape and area of maize hybrids. Crop Sci
+      39:422-427
     doi: 10.2135/cropsci1999.0011183X0039000200021x
     class: A
     status: located
@@ -372,7 +390,8 @@ sources:
     - maize-013
     note: 'same DOI as manifest id maize-013 (manifest status: paywalled); located at snippet level, no map read'
   tomato-010:
-    citation: Visser et al. (2014) Optimizing illumination in the greenhouse using a 3D model of tomato and a ray tracer. Frontiers in Plant Science
+    citation: Visser et al. (2014) Optimizing illumination in the greenhouse using a 3D model of tomato and a ray tracer.
+      Frontiers in Plant Science
     doi: 10.3389/fpls.2014.00048
     map:
     - tomato-010
@@ -380,7 +399,8 @@ sources:
     status: mapped
     year: 2014
   tomato-012:
-    citation: Zhang et al. (2022) Analyzing the Impact of Greenhouse Planting Strategy and Plant Architecture on Tomato Plant Physiology and Estimated Dry Matter. Frontiers in Plant Science
+    citation: Zhang et al. (2022) Analyzing the Impact of Greenhouse Planting Strategy and Plant Architecture on Tomato Plant
+      Physiology and Estimated Dry Matter. Frontiers in Plant Science
     doi: 10.3389/fpls.2022.828252
     map:
     - tomato-012
@@ -388,7 +408,8 @@ sources:
     status: mapped
     year: 2022
   tomato-013:
-    citation: 'Meer (2022) Variability in light absorption and photosynthesis within tomato canopies: a 3D model assisted analysis'
+    citation: 'Meer (2022) Variability in light absorption and photosynthesis within tomato canopies: a 3D model assisted
+      analysis'
     doi: 10.18174/572230
     map:
     - tomato-013
@@ -396,7 +417,8 @@ sources:
     status: mapped
     year: 2022
   tomato-038:
-    citation: Smoleňová et al. (2025) Development of a tomato functional–structural plant model for digital twin applications. in silico Plants
+    citation: Smoleňová et al. (2025) Development of a tomato functional–structural plant model for digital twin applications.
+      in silico Plants
     doi: 10.1093/insilicoplants/diaf022
     map:
     - tomato-038
@@ -404,7 +426,9 @@ sources:
     status: mapped
     year: 2025
   tomato-040:
-    citation: Chen et al. (2014) Quantification of the effects of architectural traits on dry mass production and light interception of tomato canopy under different temperature regimes using a dynamic functional–structural plant model. Journal of Experimental Botany
+    citation: Chen et al. (2014) Quantification of the effects of architectural traits on dry mass production and light interception
+      of tomato canopy under different temperature regimes using a dynamic functional–structural plant model. Journal of Experimental
+      Botany
     doi: 10.1093/jxb/eru356
     map:
     - tomato-040
@@ -420,7 +444,9 @@ sources:
     status: mapped
     year: 1994
   tomato-060:
-    citation: Oda et al. (2005) Initiation and Development of Flower Truss in 'Momotaro' Tomato Plants Associated with Night Temperature, and Decrease in the Number of Leaves under the First Truss by Raising Plug Seedlings at a Cool Highland. Journal of the Japanese Society for Horticultural Science
+    citation: Oda et al. (2005) Initiation and Development of Flower Truss in 'Momotaro' Tomato Plants Associated with Night
+      Temperature, and Decrease in the Number of Leaves under the First Truss by Raising Plug Seedlings at a Cool Highland.
+      Journal of the Japanese Society for Horticultural Science
     doi: 10.2503/jjshs.74.42
     map:
     - tomato-060
@@ -446,7 +472,8 @@ sources:
     status: extension
     url: https://labs.plb.ucdavis.edu/rost/Tomato/Roots/taproot.html
   vanderMeer:
-    citation: 'van der Meer M. Variability in light absorption and photosynthesis within tomato canopies: a 3D model assisted analysis. PhD thesis, Wageningen'
+    citation: 'van der Meer M. Variability in light absorption and photosynthesis within tomato canopies: a 3D model assisted
+      analysis. PhD thesis, Wageningen'
     doi: 10.18174/572230
     class: A
     status: mapped
@@ -454,7 +481,8 @@ sources:
     - tomato-013
     note: short key of the plan; same paper as the listed map ids (plan section 11)
   Viola01:
-    citation: Viola R et al. (2001) Tuberization in potato involves a switch from apoplastic to symplastic phloem unloading. Plant Cell 13:385-398
+    citation: Viola R et al. (2001) Tuberization in potato involves a switch from apoplastic to symplastic phloem unloading.
+      Plant Cell 13:385-398
     doi: 10.1105/tpc.13.2.385
     class: A
     status: located
@@ -501,7 +529,8 @@ sources:
     status: extension
     url: https://edepot.wur.nl/672178
   Xu98:
-    citation: Xu X, Vreugdenhil D, van Lammeren AAM (1998) Cell division and cell enlargement during potato tuber formation. J Exp Bot 49:573-582
+    citation: Xu X, Vreugdenhil D, van Lammeren AAM (1998) Cell division and cell enlargement during potato tuber formation.
+      J Exp Bot 49:573-582
     doi: 10.1093/jxb/49.320.573
     class: A
     status: located
@@ -510,8 +539,8 @@ sources:
     note: 'same DOI as manifest id potato-021 (manifest status: OA-download-blocked); located at snippet level, no map read'
   tomato-001:
     citation: Lilac Pnueli; Lea Carmel-Goren; Dana Hareven; Tamar Gutfinger; John Paul Alvarez; Martin W. Ganal; Dani Zamir;
-      Eliezer Lifschitz (1998) The SELF-PRUNING gene of tomato regulates vegetative to reproductive switching of sympodial meristems
-      and is the ortholog of CEN and TFL1. Development
+      Eliezer Lifschitz (1998) The SELF-PRUNING gene of tomato regulates vegetative to reproductive switching of sympodial
+      meristems and is the ortholog of CEN and TFL1. Development
     doi: 10.1242/dev.125.11.1979
     class: A
     status: mapped
@@ -526,10 +555,18 @@ sources:
     map:
     - potato-024
   maize-092:
-    citation: Yang HS, Dobermann A, Cassman KG, Walters DT (2006) Features, Applications,
-      and Limitations of the Hybrid-Maize Simulation Model. Agronomy Journal
+    citation: Yang HS, Dobermann A, Cassman KG, Walters DT (2006) Features, Applications, and Limitations of the Hybrid-Maize
+      Simulation Model. Agronomy Journal
     doi: 10.2134/agronj2005.0162
     class: C
     status: mapped
     map:
     - maize-092
+  tomato-052:
+    citation: Zoltán Pék; Lájos Helyes (2004) The effect of daily temperature on truss flowering rate of tomato. Journal of
+      the Science of Food and Agriculture
+    doi: 10.1002/jsfa.1858
+    class: A
+    status: mapped
+    map:
+    - tomato-052

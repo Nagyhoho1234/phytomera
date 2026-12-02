@@ -1,0 +1,62 @@
+schema_version: '0.3'
+paramset:
+  id: calypso_long_cycle
+  crop: tomato
+  status: filled
+  note: Explicit long-cycle management design scenario; 300 d is not observed natural lifespan.
+label:
+  en: Calypso long cycle (design)
+  hu: Calypso long cycle (design)
+maps:
+- tomato-056
+overrides:
+  phenology.simulation.default_paramset:
+    v: calypso_long_cycle
+    conf: D
+    note: ''
+  clocks[truss_appearance].parameters.a:
+    v: -0.296
+    conf: M
+    note: Reference scenario prior; not a measured cultivar calibration.
+    src:
+    - tomato-056
+    rows:
+    - tomato-056:p47
+  clocks[truss_appearance].parameters.b:
+    v: 0.1454
+    conf: M
+    note: Reference scenario prior; not a measured cultivar calibration.
+    src:
+    - tomato-056
+    rows:
+    - tomato-056:p47
+  clocks[truss_appearance].parameters.c:
+    v: -0.001
+    conf: M
+    note: Calypso truss-age coefficient.
+    src:
+    - tomato-056
+    rows:
+    - tomato-056:p47
+  phenology.simulation.leaf_clock:
+    v: tomato_log_rate
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  variant.type_or_cultivar:
+    v: Calypso reference greenhouse
+    conf: D
+    note: Reference scenario prior; not a measured cultivar calibration.
+  phenology.lifecycle.management_termination_day:
+    v: 300
+    conf: D
+    note: Chosen long greenhouse season, not biological death age or observed cultivar duration.
+    unit: d
+  phenology.lifecycle.safety_max_days:
+    v: 400
+    conf: D
+    note: Numerical guard for long-cycle scenario.
+    unit: d
+  management_events[topping].enabled:
+    v: false
+    conf: D
+    note: ''

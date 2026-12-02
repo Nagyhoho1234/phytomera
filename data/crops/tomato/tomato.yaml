@@ -165,14 +165,21 @@ phenology:
       note: Seven-day tomato picking; zero means one harvest event.
       unit: d
     management_termination_day:
-      v: 300
-      conf: D
-      note: Configured end of season; not intrinsic lifespan.
+      v: 211
+      conf: E
+      note: Observed RX958 transplant-to-last-harvest 176 d plus assumed nursery 35 d. Managed sowing-age proxy; not observed
+        RX958 sowing age or a Calypso cultivar duration.
       unit: d
+      src:
+      - tomato-052
+      rows:
+      - tomato-052:p1
+      min: 201
+      max: 226
     safety_max_days:
-      v: 400
+      v: 280
       conf: D
-      note: Numerical guard; report safety stop separately from crop maturity.
+      note: Guard beyond reference season; never an intrinsic crop lifespan.
       unit: d
     harvest_ends_plant:
       v: false
@@ -187,6 +194,47 @@ phenology:
       v: tender_perennial_managed_as_annual
       conf: D
       note: One managed season is represented.
+    nursery_age_days:
+      v: 35
+      conf: E
+      note: Nursery-age assumption; tomato-052 provides no sowing date.
+      unit: d
+      min: 25
+      max: 50
+    observed_transplant_to_termination_day:
+      v: 176
+      conf: D
+      note: 1999-07-22 minus 1999-01-27 = 176 elapsed days. Last ripe harvest is a managed endpoint, not death.
+      unit: d
+      src:
+      - tomato-052
+      rows:
+      - tomato-052:p1
+    reference_greenhouse_planting_date:
+      v: '1999-01-27'
+      conf: M
+      note: RX958 Hungarian greenhouse experiment.
+      src:
+      - tomato-052
+      rows:
+      - tomato-052:p1
+    reference_last_ripe_harvest_date:
+      v: '1999-07-22'
+      conf: M
+      note: RX958 experiment; no first-harvest date supplied.
+      src:
+      - tomato-052
+      rows:
+      - tomato-052:p1
+    reference_topping_truss:
+      v: 10
+      conf: M
+      note: Grower cut above second leaf beyond truss 10; no topping day supplied.
+      unit: count
+      src:
+      - tomato-052
+      rows:
+      - tomato-052:p2
   simulation:
     internode_length_m:
       v: 0.06
@@ -321,9 +369,9 @@ phenology:
       unit: g_per_MJ_PAR
       note: Estimated g dry matter per MJ intercepted PAR; stand-scale proxy, not validated single-plant assimilation.
     default_paramset:
-      v: calypso
+      v: rx958_managed_reference
       conf: D
-      note: Reference scenario prior; not a measured cultivar calibration.
+      note: Observed managed-season reference with explicit nursery/physiology estimates.
     leaf_clock:
       v: tomato_log_rate
       conf: D
@@ -527,10 +575,12 @@ scenario_options:
         note: self-pruning, sp
       axes[sympodial_unit].indeterminate:
         v: false
-        conf: L
+        conf: M
         src:
-        - Pnueli98
-        note: units shorten progressively until two successive inflorescences end the shoot
+        - tomato-001
+        rows:
+        - tomato-001:p1-3
+        note: sp units shorten progressively until consecutive inflorescences; no universal calendar duration.
       phenology.lifecycle.management_termination_day:
         v: 170
         conf: D
@@ -747,7 +797,7 @@ scenario_options:
     en: Parameter set
     hu: Paraméterkészlet
   kind: choice
-  default: calypso
+  default: rx958_managed_reference
   values:
   - id: generic
     label:
@@ -773,6 +823,16 @@ scenario_options:
       en: Determinate Reference
       hu: Determinate Reference
     paramset: determinate_reference
+  - id: rx958_managed_reference
+    label:
+      en: Rx958 Managed Reference
+      hu: Rx958 Managed Reference
+    paramset: rx958_managed_reference
+  - id: calypso_long_cycle
+    label:
+      en: Calypso Long Cycle
+      hu: Calypso Long Cycle
+    paramset: calypso_long_cycle
 - id: environment
   label:
     en: Environment
@@ -836,7 +896,7 @@ scenario_options:
   kind: runtime
   default: null
   note: set by the truss limit for indeterminate plants
-paramsets: [counter, calypso, merlice, determinate_reference]
+paramsets: [counter, calypso, merlice, determinate_reference, rx958_managed_reference, calypso_long_cycle]
 model_variants:
   - {id: F, name: strict_fractal, status: planned, derived_file: tomato.variants.yaml, fractal_modes: [anchored, free]}
   - {id: B, name: botanical, status: planned, recommended: true, derived_file: tomato.variants.yaml}
@@ -896,6 +956,7 @@ sources:
   - tomato-013
   - tomato-038
   - tomato-040
+  - tomato-052
   - tomato-056
   - tomato-060
   - tomato-072

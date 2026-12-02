@@ -602,6 +602,16 @@ scenario_options:
         conf: E
         note: Reference scenario prior; not a measured cultivar calibration.
         unit: per_day
+      phenology.lifecycle.canopy_senescence_day:
+        v: null
+        conf: '?'
+        note: No TPS-specific observation; Bintje seed-tuber dates do not apply.
+        unit: d
+      phenology.lifecycle.senescence_onset_proxy_day:
+        v: null
+        conf: '?'
+        note: No TPS-specific observation; Bintje seed-tuber dates do not apply.
+        unit: d
 - id: main_stems
   label:
     en: Main stems per seed tuber
@@ -664,6 +674,16 @@ scenario_options:
         conf: D
         note: Reference scenario prior; not a measured cultivar calibration.
         unit: d
+      phenology.lifecycle.canopy_senescence_day:
+        v: 90
+        conf: E
+        note: Maturity-class seasonal prior; not Bintje observation.
+        unit: d
+      phenology.lifecycle.senescence_onset_proxy_day:
+        v: null
+        conf: '?'
+        note: No class-specific onset observation.
+        unit: d
   - id: late_indeterminate
     label:
       en: late indeterminate
@@ -702,6 +722,16 @@ scenario_options:
         v: 250
         conf: D
         note: Reference scenario prior; not a measured cultivar calibration.
+        unit: d
+      phenology.lifecycle.canopy_senescence_day:
+        v: 150
+        conf: E
+        note: Maturity-class seasonal prior; not Bintje observation.
+        unit: d
+      phenology.lifecycle.senescence_onset_proxy_day:
+        v: null
+        conf: '?'
+        note: No class-specific onset observation.
         unit: d
 - id: hilling
   label:

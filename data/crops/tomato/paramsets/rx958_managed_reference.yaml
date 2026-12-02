@@ -1,0 +1,126 @@
+schema_version: '0.3'
+paramset:
+  id: rx958_managed_reference
+  crop: tomato
+  status: filled
+  note: RX958 observed management dates with assumed nursery age; physiology and geometry are explicit E proxies, not RX958
+    genotype calibration.
+label:
+  en: RX958 managed reference
+  hu: RX958 managed reference
+maps:
+- tomato-052
+- tomato-056
+overrides:
+  variant.type_or_cultivar:
+    v: RX958 managed-season reference; physiology estimated
+    conf: D
+    note: ''
+  phenology.simulation.default_paramset:
+    v: rx958_managed_reference
+    conf: D
+    note: ''
+  phenology.lifecycle.management_termination_day:
+    v: 211
+    conf: E
+    note: Observed RX958 transplant-to-last-harvest 176 d plus assumed nursery 35 d. Managed sowing-age proxy; not observed
+      RX958 sowing age or a Calypso cultivar duration.
+    unit: d
+    src:
+    - tomato-052
+    rows:
+    - tomato-052:p1
+    min: 201
+    max: 226
+  phenology.lifecycle.nursery_age_days:
+    v: 35
+    conf: E
+    note: Nursery-age assumption; tomato-052 provides no sowing date.
+    unit: d
+    min: 25
+    max: 50
+  phenology.lifecycle.observed_transplant_to_termination_day:
+    v: 176
+    conf: D
+    note: 1999-07-22 minus 1999-01-27 = 176 elapsed days. Last ripe harvest is a managed endpoint, not death.
+    unit: d
+    src:
+    - tomato-052
+    rows:
+    - tomato-052:p1
+  phenology.lifecycle.reference_greenhouse_planting_date:
+    v: '1999-01-27'
+    conf: M
+    note: RX958 Hungarian greenhouse experiment.
+    src:
+    - tomato-052
+    rows:
+    - tomato-052:p1
+  phenology.lifecycle.reference_last_ripe_harvest_date:
+    v: '1999-07-22'
+    conf: M
+    note: RX958 experiment; no first-harvest date supplied.
+    src:
+    - tomato-052
+    rows:
+    - tomato-052:p1
+  phenology.lifecycle.reference_topping_truss:
+    v: 10
+    conf: M
+    note: Grower cut above second leaf beyond truss 10; no topping day supplied.
+    unit: count
+    src:
+    - tomato-052
+    rows:
+    - tomato-052:p2
+  phenology.lifecycle.safety_max_days:
+    v: 280
+    conf: D
+    note: Guard beyond reference season; never an intrinsic crop lifespan.
+    unit: d
+  clocks[truss_appearance].parameters.a:
+    v: -0.296
+    conf: E
+    note: Calypso generic response borrowed as an explicit proxy; not an RX958 fit. RX958 management dates do not calibrate
+      this clock.
+    src:
+    - tomato-056
+    rows:
+    - tomato-056:p47
+  clocks[truss_appearance].parameters.b:
+    v: 0.1454
+    conf: E
+    note: Calypso generic response borrowed as an explicit proxy; not an RX958 fit. RX958 management dates do not calibrate
+      this clock.
+    src:
+    - tomato-056
+    rows:
+    - tomato-056:p47
+  clocks[truss_appearance].parameters.c:
+    v: -0.001
+    conf: E
+    note: Calypso generic response borrowed as an explicit proxy; not an RX958 fit. RX958 management dates do not calibrate
+      this clock.
+    src:
+    - tomato-056
+    rows:
+    - tomato-056:p47
+  phenology.stop_rule.truss_limit:
+    v: 10
+    conf: M
+    note: Retained truss rank for the source managed treatment.
+    unit: count
+    src:
+    - tomato-052
+    rows:
+    - tomato-052:p2
+  management_events[topping].enabled:
+    v: true
+    conf: D
+    note: Implement the observed ten-truss management cap.
+  phenology.simulation.max_leaf_count:
+    v: 41
+    conf: E
+    note: 'Visual cap: nine pre-truss leaves plus ten units of three leaves plus two above final truss; not measured RX958
+      leaf count.'
+    unit: count

@@ -453,6 +453,15 @@ def check_options(data: dict[str, Any], report: FileReport, paramset_dir: Path |
                     report.error("OVERRIDE_PATH", po, f"override path {opath!r} does not resolve: {e}")
                     continue
                 _check_override(tgt, orec, opath, po, report)
+            overrides = val.get("overrides") or {}
+            if overrides and not any(d.path.startswith(pv) for d in report.errors):
+                candidate = effective_overrides(data, overrides)
+                semantic = FileReport(file=report.file, kind="scenario")
+                check_lifecycle(candidate, semantic)
+                check_simulation_clock(candidate, semantic)
+                for diagnostic in semantic.diagnostics:
+                    diagnostic.path = pv + diagnostic.path
+                    report.diagnostics.append(diagnostic)
     if paramset_dir is not None:
         for name in paramsets:
             if not (paramset_dir / f"{name}.yaml").exists():
