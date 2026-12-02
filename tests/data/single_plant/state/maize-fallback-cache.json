@@ -1,0 +1,11 @@
+{
+  "run_spec_version": 1,
+  "template": "../../../../data/crops/maize/maize.yaml",
+  "paramset": "modern_hybrid",
+  "model_profile": {"id": "botanical", "version": 1},
+  "seed": 53,
+  "max_days": 30,
+  "overrides": {
+    "/phenology/simulation/root_depth_m": {"v": null, "unit": "m", "conf": "?"}
+  }
+}

@@ -213,15 +213,10 @@ def test_resume_after_crop_specific_event(native_run, tmp_path, crop, paramset, 
     assert_resume_matches(resumed, continuous)
 
 
-class KnownV2Defect(Exception):
-    """Signal only the reproduced outcome, so unrelated failures remain visible."""
-
-
-@pytest.mark.xfail(strict=True, raises=KnownV2Defect, reason="v2 does not verify its embedded weather hash")
 def test_v2_detects_weather_edited_after_checkpoint(native_process, tmp_path):
     bundle = load_json(FIXTURES / "weather-checkpoint-v2.json")
     environment = bundle["run_spec"]["environment"]
-    original_hash = environment["weather_hash"]
+    assert environment["weather_hash"]
     day = 15
     assert day > bundle["last_day"]
     row = environment["daily_weather"][day - 1]
@@ -231,15 +226,10 @@ def test_v2_detects_weather_edited_after_checkpoint(native_process, tmp_path):
     source.write_text(json.dumps(bundle), encoding="utf-8")
     output = tmp_path / "resumed.json"
     result = native_process("run", source, "--days", day, "--out", output)
-    if result.returncode == 0:
-        resumed = load_json(output)
-        assert resumed["run_spec"]["environment"]["weather_hash"] == original_hash
-        assert resumed["frames"][day]["metrics"]["temperature_degC"] == 35
-        raise KnownV2Defect("resume used the changed row while retaining the original weather hash")
+    assert result.returncode != 0, "resumed with changed weather rows and their original hash"
     assert "weather" in result.stderr.lower() and "hash" in result.stderr.lower(), result.stderr
 
 
-@pytest.mark.xfail(strict=True, raises=KnownV2Defect, reason="v2 recalculates a larger day-store budget on load")
 def test_v2_reopens_checkpoint_saved_at_exact_memory_budget(native_run, native_process, tmp_path):
     saved = load_json(FIXTURES / "weather-checkpoint-v2.json")
     source = weather_source(saved)
@@ -252,7 +242,5 @@ def test_v2_reopens_checkpoint_saved_at_exact_memory_budget(native_run, native_p
     output = tmp_path / "reopened.json"
     result = native_process("run", tmp_path / "exact-budget.json", "--days", day, "--out", output,
                             "--hash-every-day")
-    if result.returncode == 4 and "bundle exceeds day-store memory budget" in result.stderr:
-        raise KnownV2Defect(result.stderr.strip())
     assert result.returncode == 0, result.stderr
     assert_resume_matches(load_json(output), checkpoint)

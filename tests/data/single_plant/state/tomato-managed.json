@@ -1,0 +1,9 @@
+{
+  "run_spec_version": 1,
+  "template": "../../../../data/crops/tomato/tomato.yaml",
+  "paramset": "rx958_managed_reference",
+  "model_profile": {"id": "reduced-dm", "version": 1},
+  "variants": {"roots": "F", "leaves": "F"},
+  "scenario": {"leaf_removal": true, "side_shoot_removal": false},
+  "seed": 18446744073709551615
+}
