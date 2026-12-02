@@ -1,0 +1,66 @@
+# Verbatim copy of a RESEARCH_PLAN.md v0.3 section; test_transcription.py counts the evidence tags of kind M in it.
+### 2.5 Maize, filled
+
+```yaml
+crop:     {id: maize, scientific_name: Zea mays L., family: Poaceae, clade: monocot, photosynthesis: C4}
+variant:  {type_or_cultivar: "temperate dent hybrid, single ear" [E], growth_habit: determinate}
+propagule:
+  type: caryopsis (kernel, a true seed with fused fruit coat)
+  germination: hypogeal; order is radicle, then coleoptile with plumule, then 3-4 lateral seminal roots [L: Purdue]
+  mesocotyl: elongates to lift the coleoptile to the surface; crown settles about 1.3-1.9 cm below the surface [L: Purdue]
+  emergence: 100-120 GDD (degF, base 50 degF) = 56-67 degC_day base 10 degC [L: Purdue, OSU]
+axes:
+  - id: culm
+    growth: monopodial; determinate; terminates_in: inflorescence (tassel) [L: Bortiri07]
+    phytomer_count: 16-22 leaves [E]; leaves above the primary ear: inbred panel 5.29 +- 0.81 [M: maize-020 p5];
+                    hybrids 5.1-5.7, treatment means 4.5-6.2 [M: maize-021 p4, p8]; the v0.1 range 4-7 is confirmed
+    phyllotaxis: distichous, 180 deg [L: weak, review snippet; Sharman42 to confirm]
+    internode: basal internodes short and below ground, bearing crown roots; upper ones elongate in sequence [L: Fournier00]
+    height: 2-3 m [E]
+  - id: tiller
+    arises_from: axillary(culm, basal nodes); usually suppressed in hybrids grown in stands [E]
+  - id: ear_shank
+    arises_from: axillary(culm, mid-stem nodes); 2-3 ear shoots start, normally one develops [L: weak, review snippet]
+    structure: short internodes, husk leaves, terminates_in: inflorescence (ear)
+leaves:
+  type: simple
+  parts: [sheath, ligule, auricles, blade, midrib]; venation parallel; leaf 1 has a rounded tip [L: Ritchie-Hanway]
+  shape_model: width as a function of distance from tip [L: Prevot91, Stewart99]
+  size_by_rank: bell-shaped area profile [L: Dwyer86]
+  appearance: bilinear phyllochron, 57.9 +- 7.5 then 30.9 +- 5.7 degC_day per leaf, switching at leaf 9.8 +- 1.2; base 8 degC;
+              98 datasets of modern hybrids [M: maize-017 p1, p4]; cited alternatives 52 then 36, APSIM default 65 then 35
+roots:
+  classes:
+    - {id: primary, origin: embryonic, count: 1}
+    - {id: seminal, origin: embryonic (scutellar node), count: 3-4, variable by genotype [L: Purdue, Hochholdinger04]}
+    - {id: crown, origin: node_whorl(culm, below-ground nodes), whorls: about 6 [L: Hochholdinger04 citing Hoppe86]}
+    - {id: brace, origin: node_whorl(culm, lowest above-ground nodes), whorls: 2-3 [L: same]}
+  shoot_borne_total: about 70 roots per plant, range 5 to 70+ by genotype [L: Hochholdinger04, Hochholdinger18]
+  onset: crown whorls from 3-4 weeks after germination; more roots per whorl at higher nodes [L]
+  depth: maximum 120-157 cm (Iowa, limited by water table) [L: Ordonez18]
+  root_front_velocity: 0.62 cm per day to V5, then 3.12 cm per day to about V18 (860 degC_day after planting) [L: Ordonez18]
+inflorescences:
+  - id: tassel
+    sex: male; position: terminal(culm)
+    structure: central spike plus long lateral branches at the base; paired spikelets, two florets each [L: Bortiri07]
+    branch_number: 5-30 [E]
+  - id: ear
+    sex: female; position: axillary(culm, about node 12-14 from the base) [L: weak snippet], i.e. 4-7 leaves below the tassel [L: Cui17]
+    structure: thick axis (cob) with paired spikelets, one floret each [L: Bortiri07]; kernel rows even in number, 8-20 [L: weak, scoping snippets]
+    kernels_per_row: 30-45 [E]; silks: one style per ovule, emerging at the husk tip [L]
+yield:
+  organ: kernel on the ear
+  location: {above_ground: true, borne_on: ear_shank, position: axillary(culm, mid-stem)}
+  requires_pollination: true           # wind pollination, tassel to silk
+  number_per_plant: one ear, 400-700 kernels [E]
+phenology:
+  master_scale: BBCH maize [L: Lancashire91, Meier18]
+  alias_scales: [V/R leaf-collar staging, Ritchie-Hanway] (VE, V1..Vn, VT, R1 silking .. R6 black layer) [L: Ritchie-Hanway]
+  thermal_time: leaf appearance at base 8 degC [M: maize-017]; the base 10 degC milestones below come from extension sources and keep their own clock [L: Purdue, OSU]
+  milestones: R1 about 1420 GDD degF = 790 degC_day; R6 about 2350-2650 GDD degF = 1300-1470 degC_day; R6 is 55-65 days after R1 [L: OSU, Wisconsin]
+fractal_descriptors_expected:
+  shoot: 2-D box-counting dimension 1.07-1.26 from the 4-5 leaf stage to tasselling, one hybrid, mostly figure read-offs [M: shared-063 p131-139]
+  roots: no value in hand [?]
+```
+
+BBCH maize codes recalled for orientation and **to be checked against Meier (2018)** [E]: 00 dry seed, 05 radicle, 07 coleoptile, 09 emergence, 10-19 leaves, 30-39 stem elongation and nodes, 51-59 tassel emergence, 61-69 flowering (male: pollen shed; female: stigmata visible), 71-79 kernel development, 83-89 ripening with 87 as physiological maturity, 97-99. The Wikipedia page for the maize scale redirects to the cereal scale and is not a usable source.

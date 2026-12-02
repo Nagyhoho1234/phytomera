@@ -1,0 +1,77 @@
+# Verbatim copy of a RESEARCH_PLAN.md v0.3 section; test_transcription.py counts the evidence tags of kind M in it.
+### 2.4 Potato, filled (best-known values)
+
+Propagule (decision 3): **both are supported and selectable at run time.** **Seed tuber** is the default: it is the agronomic norm; the potato crop models (LINTUL-POTATO, SUBSTOR, SPUDSIM) assume it and the BBCH potato scale treats tuber development as its main track (with seed variants for the earliest stages); it gives the typical multi-stem plant. **True potato seed (TPS)** is the second value of the `propagule` option (`propagule.type: true_seed`): one main stem, an epigeal seedling with cotyledons, a taproot at first [E], slower early growth [E]. Gu et al. (2024) give comparative architecture data for both propagule types [L]. The YAML below holds the seed-tuber values. Gu et al. is now mapped (potato-004, potato-005) and gives branching by node for TPS and seedling-tuber plants; every other TPS override is still [?] (section 5.8).
+
+```yaml
+crop:     {id: potato, scientific_name: Solanum tuberosum L., family: Solanaceae, clade: dicot, photosynthesis: C3}
+variant:  {type_or_cultivar: "generic tetraploid, long-day adapted, mid maturity" [E],
+           growth_habit: "cultivars range from determinate to indeterminate" [L: Firman95]}
+propagule:
+  type: seed_tuber                    # alt: true_seed
+  germination: sprouting from eyes (axillary buds; spiral on the tuber, first eye at the end opposite the stolon) [L: UBC, Geneseo]
+  axes_per_propagule: several main stems per seed tuber; one per true seed [L: Gu24]; default 3 [E]
+  sprout_elongation:                  # two coherent pairs from two model versions; never mix them
+    default: {v: 1.0, unit: mm per degC_day, base: 2 degC}   # LINTUL-POTATO [M: potato-032 p4, potato-033 p114]
+    alt:     {v: 0.7, unit: mm per degC_day, base: 0 degC}   # LINTUL-POTATO-DSS [M: potato-031 p4]
+  planting_depth: 10-15 cm [E]
+axes:
+  - id: main_stem
+    arises_from: eye of seed tuber; orthotropic; growth sympodial; terminates_in: inflorescence [L: Gu24, Almekinders96]
+    phytomer_count: 15.9 +- 1.0 (true seed) / 17.2 +- 1.6 (seedling tuber) nodes at week 12, greenhouse diploid hybrids [L: Gu24]
+    internode: 1.6-2.3 cm mean, same experiment [L: Gu24]; field tetraploids probably longer [E]
+    phyllotaxis: spiral; divergence 5/13 = 138.5 deg, cited from Artschwager 1918 [M: potato-061 p7, literature review]; the unconfirmed 2/5 of v0.1 is dropped
+    stem: angular, winged [L: weak, popular sources]
+  - id: apical_branch   # sympodial continuation
+    arises_from: axillary(main_stem, top nodes below the inflorescence); each ends in an inflorescence; order up to 4 [L: Gu24]
+    count: 9.4-14.0 per stem at week 12 [L: Gu24]
+  - id: basal_branch
+    arises_from: axillary(main_stem, lower nodes); 24-26 per unconstrained greenhouse plant [L: Gu24]; far fewer in stands [E]
+  - id: stolon
+    arises_from: axillary(main_stem, below-ground nodes); diageotropic; long internodes; hooked apex; scale leaves [L: WUR-672178, Lovell69]
+    count: 10.5-11.6 per single-stem plant [L: Gu24]
+    length: 5-30 cm [E]; depth about 75% of planting depth [L: AHDB]
+    branching: yes, promoted by long days [L: weak, WUR snippet]
+leaves:
+  type: compound, imparipinnate
+  parts: [petiole, rachis, terminal leaflet, primary lateral leaflet pairs, interjected (secondary) leaflets, petiolules]
+  lateral_pairs: 2-4 [L: Britannica]; 3-8 [L: NParks]; cultivar dependent
+  interjected_leaflets: small leaflets between the primary pairs; graded in CIP descriptors; sometimes absent in modern tetraploids [L: Cultivariable, Genesys]
+  length: 20-30 cm [L: Britannica]
+  leaflet_shape: ovate, entire margin [E]
+  appearance: phyllochron 28 degC_day per leaf at base 0 degC ('Bintje') or 24.3-28.2 at base 4 degC; 32-41 across cultivars;
+              0.33-0.53 leaves per day [M: potato-002 p7-8, citing Vos & Biemond and Fleisher et al.]
+  size_by_rank: rises then falls along the stem [L: Firman95, Vos92]
+roots:
+  system: adventitious; no taproot on tuber-grown plants [E]
+  classes: [basal roots at the stem base, stolon-junction roots, stolon-node roots, tuber roots] [L: Wishart13, Hutton poster]
+  depth: mostly 0-30 cm, some to 100 cm [L: Iwama08]; maximum 59-140 cm across trials [L: Stalham01]
+  elongation: about 1.2 cm per day for the first 3-5 weeks [L: Stalham01]
+  total_length: 10-20 km per m2 ground [L: Iwama08]
+inflorescences:
+  - id: cyme
+    type: cymose; position: terminal(main_stem) and terminal(apical_branch) [L: Almekinders96, Gu24]
+    flowers_per_inflorescence: 5-20 [E]
+    flower: {merosity: 5, corolla: fused, rotate to star-shaped, colour: white|pink|lilac|purple|blue, anthers: yellow cone} [L: Britannica, RHS; partly E]
+fruits_seeds:
+  - {id: berry, type: true fruit (berry), size: 1.3 cm [L: NC State] to 4 cm [E], colour: green, seeds: many [L]; often not set in modern cultivars [E]}
+yield:
+  organ: tuber
+  botanical_nature: swollen stolon tip, i.e. a modified stem; eyes are nodes in a spiral [L: UBC, Geneseo]
+  location: {above_ground: false, borne_on: stolon, position: subapical_swelling(stolon)}
+  initiation: stolon elongation stops; the region just behind the apex expands radially; counted as initiated at twice the stolon diameter [L: Viola01, Xu98, BBCH 40]
+  requires_pollination: false          # yield is independent of flowers and berries
+  number_per_plant: 24.6-31.4 (greenhouse, single-stem diploid hybrid) [L: Gu24]; field 8-15 per plant, 3-5 per stem [E]
+  shape: round to long ellipsoid [E]
+  growth_curve: tuber growth after initiation rises until it equals crop growth rate; fixed harvest index at the end [L: Haverkort15]
+phenology:
+  master_scale: BBCH potato [L: Hack01]
+  thermal_time:                       # one clock per process; the base differs by process and by model version
+    sprout_and_canopy: base 2 degC in LINTUL-POTATO [M: potato-032, potato-033]; base 0 degC in the DSS version [M: potato-031]
+    leaf_appearance: base 0 or 4 degC, see leaves.appearance [M: potato-002]
+    tuberisation: thermal time from planting at base 0 degC (Jefferies & MacKerron, cited) [M: potato-033 p115]
+    beta_response: optimum 23.4, ceiling 34.6, base 5.5 +- 5.2 degC (base poorly determined) [M: potato-074 p33]
+  photoperiod_response: short days and higher temperature shorten emergence-to-tuber-initiation [L: Haverkort15]
+  note: timing of tuber initiation is only loosely tied to stolon formation, flowering or cycle length [L: Celis03]
+  cycle_length: 90-150 days by maturity class [E]
+```

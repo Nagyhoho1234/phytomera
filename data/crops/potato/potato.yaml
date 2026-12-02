@@ -1,0 +1,532 @@
+# Potato crop template (schema v0.3), transcribed from RESEARCH_PLAN.md v0.3 section 2.4 (+ 2.2 options, 2.7, 3.6, 4, 7).
+# Flags: M = read in mapped paper (src = map id, rows = source_id:page), L = located (src = registry key), E = estimate,
+#        "?" = gap (v null), D = design decision. Ranges without a default in the plan: v = midpoint (stated in note).
+# The plan's thermal-time block (phenology.thermal_time) lives in `clocks` (one clock per process).
+schema_version: "0.3"
+crop:
+  id: potato
+  label: {en: "Potato", hu: "Burgonya"}
+  common_name: {v: potato, conf: D, note: "label of the crop, declared by the plan"}
+  scientific_name: {v: Solanum tuberosum L., conf: D, note: "taxonomic identity declared by the plan"}
+  family: {v: Solanaceae, conf: D, note: "declared by the plan"}
+  clade: {v: dicot, conf: D, note: "declared by the plan"}
+  photosynthesis: {v: C3, conf: D, note: "declared by the plan"}
+variant:
+  type_or_cultivar: {v: "generic tetraploid, long-day adapted, mid maturity", conf: E}
+  growth_habit: {v: "cultivars range from determinate to indeterminate", conf: L, src: [Firman95]}
+  maturity_class: {v: mid, conf: E, note: "plan: 'mid maturity' in type_or_cultivar; options early determinate and late indeterminate"}
+scenario:
+  plant_context: {v: in_stand, conf: D, note: "default of the plant-context option (plan 2.2)"}
+propagule:
+  type: {v: seed_tuber, conf: D, note: "decision 3: both supported, seed tuber is the default; alt true_seed"}
+  germination: {v: sprouting, conf: L, src: [UBC, Geneseo], note: "from eyes (axillary buds; spiral on the tuber, first eye at the end opposite the stolon)"}
+  axes_per_propagule:
+    v: 3
+    min: 1
+    max: 5
+    unit: count
+    conf: E
+    note: "several main stems per seed tuber; default 3 [E]; range 1 to 5 [E] (option table)"
+    true_seed: {v: 1, unit: count, conf: L, src: [Gu24], note: "one per true seed"}
+  sprout_elongation:      # two coherent pairs from two model versions; never mix them
+    default:
+      v: 1.0
+      unit: "mm per degC_day"
+      base_temp: {v: 2, unit: degC}
+      conf: M
+      src: [potato-032, potato-033]
+      rows: ["potato-032:p4", "potato-033:p114"]
+      note: "LINTUL-POTATO"
+    alt:
+      v: 0.7
+      unit: "mm per degC_day"
+      base_temp: {v: 0, unit: degC}
+      conf: M
+      src: [potato-031]
+      rows: ["potato-031:p4"]
+      note: "LINTUL-POTATO-DSS"
+  planting_depth: {v: 12.5, min: 10, max: 15, unit: cm, conf: E, note: "v = midpoint, no default in plan"}
+axes:
+  - id: main_stem
+    role: {v: main, conf: D, note: "axis class"}
+    arises_from: {v: embryonic, conf: L, src: [Gu24, Almekinders96], note: "eye of seed tuber (axillary bud of the propagule); position rule embryonic = arises from the propagule"}
+    tropism: {v: orthotropic, conf: L, src: [Gu24, Almekinders96]}
+    growth: {v: sympodial, conf: L, src: [Gu24, Almekinders96]}
+    terminates_in: {v: inflorescence, conf: L, src: [Gu24, Almekinders96]}
+    phytomer_count:
+      true_seed: {v: 15.9, unit: count, pm: {v: 1.0, unit: count, note: "'+-' as written in the plan; SD or SE not stated"}, conf: L, src: [Gu24], note: "nodes at week 12, greenhouse diploid hybrids"}
+      seedling_tuber: {v: 17.2, unit: count, pm: {v: 1.6, unit: count, note: "'+-' as written in the plan; SD or SE not stated"}, conf: L, src: [Gu24], note: "nodes at week 12, greenhouse diploid hybrids"}
+    internode:
+      mean_internode_length: {v: 1.95, min: 1.6, max: 2.3, unit: cm, conf: L, src: [Gu24], note: "mean, same experiment; v = midpoint, no default in plan"}
+      field_tetraploids: {v: "probably longer than the greenhouse diploid values", conf: E}
+    phyllotaxis:
+      type: {v: spiral, conf: M, src: [potato-061], rows: ["potato-061:p7"], note: "literature review"}
+      divergence_deg: {v: 138.5, unit: deg, conf: M, src: [potato-061], rows: ["potato-061:p7"], note: "5/13 = 138.5 deg, cited from Artschwager 1918 (literature review in potato-061); the unconfirmed 2/5 of v0.1 is dropped"}
+    stem: {morphology: {v: "angular, winged", conf: L, src: [scoping_snippet], note: "weak, popular sources"}}
+  - id: apical_branch      # sympodial continuation
+    role: {v: sympodial_unit, conf: D, note: "axis class"}
+    arises_from: {v: "axillary(main_stem, top_below_terminal)", conf: L, src: [Gu24], note: "top nodes below the inflorescence; each ends in an inflorescence"}
+    terminates_in: {v: inflorescence, conf: L, src: [Gu24]}
+    branching: {max_order: {v: 4, unit: count, conf: L, src: [Gu24], note: "order up to 4"}}
+    count: {v: 11.7, min: 9.4, max: 14.0, unit: count, conf: L, src: [Gu24], note: "per stem at week 12; v = midpoint, no default in plan"}
+  - id: basal_branch
+    role: {v: branch, conf: D, note: "axis class"}
+    arises_from: {v: "axillary(main_stem, lower)", conf: L, src: [Gu24], note: "lower nodes"}
+    count: {v: null, conf: "?", note: "in stands 'far fewer' [E]; no value in plan; used by the plant_context option"}
+    count_unconstrained_greenhouse: {v: 25, min: 24, max: 26, unit: count, conf: L, src: [Gu24], note: "per unconstrained greenhouse plant; v = midpoint, no default in plan"}
+    stand_effect: {v: "far fewer branches in stands than in an unconstrained plant", conf: E}
+  - id: stolon
+    role: {v: stolon, conf: D, note: "axis class; underground"}
+    arises_from: {v: "axillary(main_stem, below_ground)", conf: L, src: [WUR-672178, Lovell69]}
+    tropism: {v: diageotropic, conf: L, src: [WUR-672178, Lovell69]}
+    morphology: {v: "long internodes; hooked apex; scale leaves", conf: L, src: [WUR-672178, Lovell69]}
+    terminates_in: {v: storage_organ, conf: D, note: "the tuber forms at the stolon tip (yield block)"}
+    count: {v: 11.05, min: 10.5, max: 11.6, unit: count, conf: L, src: [Gu24], note: "per single-stem plant; v = midpoint, no default in plan"}
+    length: {v: 17.5, min: 5, max: 30, unit: cm, conf: E, note: "v = midpoint, no default in plan"}
+    burial_fraction: {v: 75, unit: percent, conf: L, src: [AHDB], note: "depth about 75% of planting depth"}
+    branching: {occurs: {v: true, conf: L, src: [scoping_snippet], note: "yes, promoted by long days; weak, WUR snippet"}}
+leaves:
+  type: {v: compound, conf: E, note: "imparipinnate; plan states no flag"}
+  parts: {v: [petiole, rachis, terminal leaflet, primary lateral leaflet pairs, interjected (secondary) leaflets, petiolules], conf: E, note: "plan states no flag"}
+  lateral_pairs:
+    britannica: {v: 3, min: 2, max: 4, unit: count, conf: L, src: [Britannica], note: "cultivar dependent; v = midpoint, no default in plan"}
+    nparks: {v: 5.5, min: 3, max: 8, unit: count, conf: L, src: [NParks], note: "cultivar dependent; v = midpoint, no default in plan"}
+  interjected_leaflets: {v: "small leaflets between the primary pairs; graded in CIP descriptors; sometimes absent in modern tetraploids", conf: L, src: [Cultivariable, Genesys]}
+  length: {v: 25, min: 20, max: 30, unit: cm, conf: L, src: [Britannica], note: "v = midpoint, no default in plan"}
+  leaflet_shape: {v: "ovate, entire margin", conf: E}
+  appearance:
+    phyllochron:
+      v: 36.5
+      min: 32
+      max: 41
+      unit: degC_day
+      conf: M
+      src: [potato-002]
+      rows: ["potato-002:p7-8"]
+      note: "per leaf, across cultivars (generic); base temperature not stated in the plan; v = midpoint, no default in plan; potato-002 cites Vos & Biemond and Fleisher et al."
+    phyllochron_bintje_base0: {v: 28, unit: degC_day, base_temp: {v: 0, unit: degC}, conf: M, src: [potato-002], rows: ["potato-002:p7-8"], note: "per leaf, 'Bintje' (paramset bintje)"}
+    phyllochron_base4: {v: 26.25, min: 24.3, max: 28.2, unit: degC_day, base_temp: {v: 4, unit: degC}, conf: M, src: [potato-002], rows: ["potato-002:p7-8"], note: "per leaf; v = midpoint, no default in plan"}
+    leaf_appearance_rate: {v: 0.43, min: 0.33, max: 0.53, unit: "leaves per day", conf: M, src: [potato-002], rows: ["potato-002:p7-8"], note: "v = midpoint, no default in plan"}
+  size_by_rank: {v: "rises then falls along the stem", conf: L, src: [Firman95, Vos92]}
+roots:
+  system: {v: "adventitious; no taproot on tuber-grown plants", conf: E}
+  classes:
+    - id: basal
+      label: {en: "Basal roots at the stem base", hu: "Tőközeli (bazális) gyökerek"}
+      origin: {v: "adventitious(main_stem, stem_base)", conf: D, note: "position rule interpreted from the class name; class list [L: Wishart13, Hutton poster]"}
+      exists: {v: true, conf: L, src: [Wishart13, Hutton_poster]}
+    - id: stolon_junction
+      label: {en: "Stolon-junction roots", hu: "Sztólócsatlakozási gyökerek"}
+      origin: {v: "adventitious(main_stem, stolon_junction)", conf: D, note: "position rule interpreted from the class name"}
+      exists: {v: true, conf: L, src: [Wishart13, Hutton_poster]}
+    - id: stolon_node
+      label: {en: "Stolon-node roots", hu: "Sztólócsomó-gyökerek"}
+      origin: {v: "adventitious(stolon, stolon_node)", conf: D, note: "position rule interpreted from the class name"}
+      exists: {v: true, conf: L, src: [Wishart13, Hutton_poster]}
+    - id: tuber_root
+      label: {en: "Tuber roots", hu: "Gumógyökerek"}
+      origin: {v: "adventitious(tuber, tuber)", conf: D, note: "position rule interpreted from the class name"}
+      exists: {v: true, conf: L, src: [Wishart13, Hutton_poster]}
+  depth:
+    bulk: {v: 15, min: 0, max: 30, unit: cm, conf: L, src: [Iwama08], note: "mostly 0-30 cm; v = midpoint, no default in plan"}
+    some_roots: {v: 100, unit: cm, conf: L, src: [Iwama08], note: "some roots to 100 cm"}
+  max_depth: {v: 99.5, min: 59, max: 140, unit: cm, conf: L, src: [Stalham01], note: "maximum across trials; v = midpoint, no default in plan"}
+  elongation_rate:
+    v: 1.2
+    unit: "cm per day"
+    conf: L
+    src: [Stalham01]
+    note: "about 1.2 cm per day for the first 3-5 weeks"
+    duration: {v: 4, min: 3, max: 5, unit: week, note: "v = midpoint, no default in plan"}
+  total_length: {v: 15, min: 10, max: 20, unit: "km per m2", conf: L, src: [Iwama08], note: "per m2 ground; v = midpoint, no default in plan"}
+storage_organs:
+  - id: tuber
+    borne_on: {v: "subapical_swelling(stolon)", conf: D, note: "hard anchor; botanical nature and growth in the yield block"}
+inflorescences:
+  - id: cyme
+    type: {v: cymose, conf: L, src: [Almekinders96, Gu24]}
+    position: {v: "terminal(main_stem) and terminal(apical_branch)", conf: L, src: [Almekinders96, Gu24]}
+    flowers_per_inflorescence: {v: 12.5, min: 5, max: 20, unit: count, conf: E, note: "v = midpoint, no default in plan"}
+    flower:
+      merosity: {v: 5, unit: count, conf: E, src: [Britannica, RHS], note: "plan: [L: Britannica, RHS; partly E]; which parts are E is not specified, treated as E"}
+      corolla: {v: "fused, rotate to star-shaped", conf: E, src: [Britannica, RHS], note: "plan: [L: Britannica, RHS; partly E]"}
+      colour: {v: [white, pink, lilac, purple, blue], conf: E, src: [Britannica, RHS], note: "plan: [L: Britannica, RHS; partly E]"}
+      anthers: {v: yellow cone, conf: E, src: [Britannica, RHS], note: "plan: [L: Britannica, RHS; partly E]"}
+fruits_seeds:
+  - id: berry
+    type: {v: "true fruit (berry)", conf: E, note: "plan states no flag"}
+    size:
+      typical: {v: 1.3, unit: cm, conf: L, src: [NC_State]}
+      upper_bound: {v: 4, unit: cm, conf: E}
+    colour: {v: green, conf: E, note: "plan states no flag"}
+    seeds: {v: many, conf: L, src: [scoping_snippet]}
+    set_rate: {v: "low; often not set in modern cultivars", conf: E}
+yield:
+  organ: {v: tuber, conf: D, note: "yield organ of the potato (hard anchor, CLAUDE.md rule 4)"}
+  botanical_nature: {v: "swollen stolon tip, i.e. a modified stem; eyes are nodes in a spiral", conf: L, src: [UBC, Geneseo]}
+  location:
+    above_ground: {v: false, conf: D, note: "hard anchor: tubers on stolon tips below ground (CLAUDE.md rule 4)"}
+    borne_on: {v: stolon, conf: D, note: "hard anchor"}
+    position: {v: "subapical_swelling(stolon)", conf: D, note: "hard anchor"}
+  initiation:
+    rule: {v: "stolon elongation stops; the region just behind the apex expands radially", conf: L, src: [Viola01, Xu98, BBCH]}
+    stolon_diameter_multiple: {v: 2, unit: "1", conf: L, src: [Viola01, Xu98, BBCH], note: "counted as initiated at twice the stolon diameter (BBCH 40)"}
+  requires_pollination: {v: false, conf: D, note: "yield is independent of flowers and berries"}
+  number_per_plant:
+    greenhouse: {v: 28, min: 24.6, max: 31.4, unit: count, conf: L, src: [Gu24], note: "single-stem diploid hybrid; v = midpoint, no default in plan"}
+    field: {v: 11.5, min: 8, max: 15, unit: count, conf: E, note: "per plant; v = midpoint, no default in plan"}
+    field_per_stem: {v: 4, min: 3, max: 5, unit: count, conf: E, note: "v = midpoint, no default in plan"}
+  shape: {v: "round to long ellipsoid", conf: E}
+  growth_curve: {v: "tuber growth after initiation rises until it equals crop growth rate; fixed harvest index at the end", conf: L, src: [Haverkort15]}
+phenology:
+  master_scale: {v: BBCH potato, conf: L, src: [Hack01]}
+  photoperiod_response: {v: "short days and higher temperature shorten emergence-to-tuber-initiation", conf: L, src: [Haverkort15]}
+  note: {v: "timing of tuber initiation is only loosely tied to stolon formation, flowering or cycle length", conf: L, src: [Celis03]}
+  cycle_length: {v: 120, min: 90, max: 150, unit: d, conf: E, note: "by maturity class; v = midpoint, no default in plan"}
+  stages:
+    - {id: sprouting, bbch: "00-09", scale: BBCH, label: {en: Sprouting, hu: Csírázás}}
+    - {id: leaf_development, bbch: "10-19", scale: BBCH, label: {en: Leaf development, hu: Levélfejlődés}}
+    - {id: basal_side_shoots, bbch: "21-29", scale: BBCH, label: {en: Basal side shoots, hu: Bazális oldalhajtások}}
+    - {id: stem_elongation, bbch: "31-39", scale: BBCH, label: {en: Stem elongation and crop cover, hu: Szárnyúlás és záródás}}
+    - {id: tuber_formation, bbch: "40-49", scale: BBCH, label: {en: Tuber formation, hu: Gumóképződés}, track: {v: "runs in parallel with stages 5-6", conf: L, src: [Hack01]}}
+    - {id: inflorescence_emergence, bbch: "51-59", scale: BBCH, label: {en: Inflorescence emergence, hu: Virágzat megjelenése}}
+    - {id: flowering, bbch: "60-69", scale: BBCH, label: {en: Flowering, hu: Virágzás}}
+    - {id: fruit_development, bbch: "70-79", scale: BBCH, label: {en: Fruit development, hu: Terméskötődés}, condition: {v: "only if berries set", conf: E}}
+    - {id: ripening, bbch: "81-89", scale: BBCH, label: {en: Ripening of fruit and seed, hu: Termés- és magérés}, condition: {v: "only if berries set", conf: E}}
+    - {id: senescence, bbch: "91-99", scale: BBCH, label: {en: Senescence, hu: Öregedés}}
+  timing:
+    emergence_chamber:
+      t10: {v: 21, unit: d, temperature: {v: 10, unit: degC}, conf: M, src: [potato-032], rows: ["potato-032:p14"], note: "planting to emergence at constant 10 degC (LINTUL-POTATO)"}
+      t17: {v: 9, unit: d, temperature: {v: 17, unit: degC}, conf: M, src: [potato-032], rows: ["potato-032:p14"], note: "planting to emergence at constant 17 degC (LINTUL-POTATO)"}
+      t25: {v: 7, unit: d, temperature: {v: 25, unit: degC}, conf: M, src: [potato-032], rows: ["potato-032:p14"], note: "planting to emergence at constant 25 degC (LINTUL-POTATO)"}
+    emergence_dss_example: {v: 28, unit: d, conf: M, src: [potato-031], rows: ["potato-031:p11"], note: "planting to emergence, DSS example"}
+    leaf_stages_weeks: {v: "weeks 3-9 after planting", conf: E, note: "BBCH stages 1-3"}
+    tuber_initiation: {v: "2-4 weeks after emergence", conf: E}
+    bulking: {v: "6-10 weeks", conf: E}
+    flowering_weeks: {v: "weeks 6-11", conf: E, note: "stolon and tuber-incipient production peaks within the flowering period [L: Celis03]"}
+  triggers:
+    - id: emergence_leaf_on
+      stage: {v: sprouting, conf: D}
+      trigger: {v: "thermal time since planting; sprout reaches surface", conf: D, note: "plan section 4 scheduling table"}
+      effect: {v: "BBCH 09; leaf module on", conf: D}
+    - id: stolon_bud_fate
+      stage: {v: leaf_development, conf: D}
+      trigger: {v: "below-ground nodes formed", conf: D}
+      effect: {v: "stolon bud fate enabled", conf: D}
+    - id: tuber_induction
+      stage: {v: tuber_formation, conf: D}
+      trigger: {v: "induction signal: function of thermal time, photoperiod, maturity class", conf: D}
+      effect: {v: "stolon tips switch to tuber (BBCH 40); runs in parallel with BBCH 5x-6x", conf: D}
+    - id: terminal_cyme
+      stage: {v: inflorescence_emergence, conf: D}
+      trigger: {v: "stem phytomer count reaches N", conf: D}
+      effect: {v: "terminal cyme; apical branches released", conf: D}
+clocks:
+  - id: sprout_canopy_lintul
+    process: sprout_and_canopy
+    form: linear
+    role: default
+    label: {en: "Sprout and canopy, LINTUL-POTATO", hu: "Csírázás és lombkorona, LINTUL-POTATO"}
+    parameters:
+      base: {v: 2, unit: degC, conf: M, src: [potato-032, potato-033], note: "LINTUL-POTATO"}
+  - id: sprout_canopy_dss
+    process: sprout_and_canopy
+    form: linear
+    role: alt
+    label: {en: "Sprout and canopy, LINTUL-POTATO-DSS", hu: "Csírázás és lombkorona, LINTUL-POTATO-DSS"}
+    parameters:
+      base: {v: 0, unit: degC, conf: M, src: [potato-031], note: "DSS version"}
+  - id: leaf_appearance_base0
+    process: leaf_appearance
+    form: linear
+    role: default
+    label: {en: "Leaf appearance, base 0 degC", hu: "Levélmegjelenés, 0 degC alaphőmérséklet"}
+    parameters:
+      base: {v: 0, unit: degC, conf: M, src: [potato-002], note: "see leaves.appearance.phyllochron"}
+  - id: leaf_appearance_base4
+    process: leaf_appearance
+    form: linear
+    role: alt
+    label: {en: "Leaf appearance, base 4 degC", hu: "Levélmegjelenés, 4 degC alaphőmérséklet"}
+    parameters:
+      base: {v: 4, unit: degC, conf: M, src: [potato-002], note: "see leaves.appearance.phyllochron"}
+  - id: tuberisation
+    process: tuberisation
+    form: linear
+    role: default
+    label: {en: "Tuberisation, thermal time from planting", hu: "Gumóképződés, hőösszeg az ültetéstől"}
+    parameters:
+      base: {v: 0, unit: degC, conf: M, src: [potato-033], rows: ["potato-033:p115"], note: "thermal time from planting at base 0 degC (Jefferies & MacKerron, cited in potato-033)"}
+  - id: development_beta
+    process: development
+    form: beta
+    role: default
+    label: {en: "Development, beta response", hu: "Fejlődés, béta függvény"}
+    parameters:
+      base: {v: 5.5, unit: degC, pm: {v: 5.2, unit: degC, note: "'+-' as written in the plan"}, conf: M, src: [potato-074], rows: ["potato-074:p33"], note: "base temperature poorly determined"}
+      optimum: {v: 23.4, unit: degC, conf: M, src: [potato-074], rows: ["potato-074:p33"]}
+      ceiling: {v: 34.6, unit: degC, conf: M, src: [potato-074], rows: ["potato-074:p33"]}
+biomass:
+  leaf:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+    specific_leaf_area: {v: null, conf: "?", unit: cm2_per_g, note: "no value in plan; see evidence report"}
+  stem:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+  root:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+  tuber:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+optics:
+  organ_classes:
+    leaf: &optics_unknown
+      reflectance:
+        "532": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+        "905": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+        "1064": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+        "1550": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+    stem: *optics_unknown
+    storage_organ: *optics_unknown
+    inflorescence: *optics_unknown
+    soil: *optics_unknown
+physiology:
+  radiation_use_efficiency: {v: null, conf: "?", note: "variant S placeholder; candidate sources potato-032, potato-033 (LINTUL-POTATO), shared-050 (GreenLab)"}
+  maintenance_respiration: {v: null, conf: "?", note: "variant S placeholder"}
+  partitioning: {v: null, conf: "?", note: "variant S placeholder; tuber sink from initiation, fixed harvest index at the end [L: Haverkort15]"}
+stress_response:
+  water_stress: {v: null, conf: "?", note: "multiplier from a weather file's optional stress index; no value in plan"}
+  nitrogen_stress: {v: null, conf: "?", note: "multiplier from a weather file's optional stress index; no value in plan"}
+management_events:
+  - id: hilling
+    label: {en: "Hilling", hu: "Töltögetés"}
+    kind: hilling
+    enabled: {v: true, conf: D, note: "default on (plan 2.2: hilling on, off)"}
+    trigger: {v: "set day or stage", conf: D}
+scenario_options:
+  - id: propagule
+    label: {en: "Propagule", hu: "Szaporítóanyag"}
+    kind: choice
+    default: seed_tuber
+    values:
+      - id: seed_tuber
+        label: {en: "seed tuber", hu: "vetőgumó"}
+      - id: true_seed
+        label: {en: "true potato seed (TPS)", hu: "valódi burgonyamag (TPS)"}
+        overrides:
+          "propagule.type": {v: true_seed, conf: D}
+          "propagule.germination": {v: epigeal, conf: E, note: "epigeal seedling with cotyledons"}
+          "propagule.axes_per_propagule": {v: 1, unit: count, conf: L, src: [Gu24], note: "one main stem per true seed"}
+          "roots.system": {v: "taproot at first, then adventitious", conf: E}
+  - id: main_stems
+    label: {en: "Main stems per seed tuber", hu: "Főszárak száma vetőgumónként"}
+    kind: integer
+    default: 3
+    range: {min: 1, max: 5}
+    overrides_path: "propagule.axes_per_propagule"
+    default_conf: E
+    note: "3 default; 1 to 5 [E]"
+  - id: maturity_class
+    label: {en: "Maturity class", hu: "Éréscsoport"}
+    kind: choice
+    default: mid
+    values:
+      - id: mid
+        label: {en: "mid", hu: "középérésű"}
+      - id: early_determinate
+        label: {en: "early determinate", hu: "korai, determinált"}
+        overrides:
+          "variant.maturity_class": {v: early, conf: D}
+          "variant.growth_habit": {v: determinate, conf: L, src: [Firman95], note: "cultivars range from determinate to indeterminate"}
+          "phenology.cycle_length": {v: null, conf: "?", unit: d, note: "cycle 90-150 days by maturity class [E]; per-class value not in plan"}
+      - id: late_indeterminate
+        label: {en: "late indeterminate", hu: "kései, indeterminált"}
+        overrides:
+          "variant.maturity_class": {v: late, conf: D}
+          "variant.growth_habit": {v: indeterminate, conf: L, src: [Firman95], note: "cultivars range from determinate to indeterminate"}
+          "phenology.cycle_length": {v: null, conf: "?", unit: d, note: "cycle 90-150 days by maturity class [E]; per-class value not in plan"}
+  - id: hilling
+    label: {en: "Hilling", hu: "Töltögetés"}
+    kind: choice
+    default: enabled
+    values:
+      - id: enabled
+        label: {en: "on", hu: "bekapcsolva"}
+        overrides:
+          "management_events[hilling].enabled": {v: true, conf: D}
+      - id: disabled
+        label: {en: "off", hu: "kikapcsolva"}
+        overrides:
+          "management_events[hilling].enabled": {v: false, conf: D}
+  - id: berries
+    label: {en: "Berries", hu: "Bogyótermés"}
+    kind: choice
+    default: low_set_rate
+    values:
+      - id: low_set_rate
+        label: {en: "low set rate", hu: "alacsony termésmegkötődés"}
+      - id: none
+        label: {en: "none", hu: "nincs"}
+        overrides:
+          "fruits_seeds[berry].set_rate": {v: none, conf: D}
+      - id: high
+        label: {en: "high", hu: "magas"}
+        overrides:
+          "fruits_seeds[berry].set_rate": {v: high, conf: D}
+  - id: tuber_type
+    label: {en: "Tuber type", hu: "Gumótípus"}
+    kind: choice
+    default: generic
+    note: "shape and colours; the colours have no template field yet (open question)"
+    values:
+      - id: generic
+        label: {en: "generic (round to long ellipsoid)", hu: "általános (gömbölyűtől a hosszú ellipszoidig)"}
+      - id: round
+        label: {en: "round", hu: "gömbölyű"}
+        overrides:
+          "yield.shape": {v: round, conf: D}
+      - id: long_ellipsoid
+        label: {en: "long ellipsoid", hu: "hosszú ellipszoid"}
+        overrides:
+          "yield.shape": {v: long ellipsoid, conf: D}
+  - id: paramset
+    label: {en: "Parameter set", hu: "Paraméterkészlet"}
+    kind: choice
+    default: generic
+    values:
+      - id: generic
+        label: {en: "generic", hu: "általános"}
+      - id: bintje
+        label: {en: "Bintje", hu: "Bintje"}
+        paramset: bintje
+  - id: environment
+    label: {en: "Environment", hu: "Környezet"}
+    kind: runtime
+    default: null
+    values:
+      - id: chamber_preset
+        label: {en: "constant chamber preset", hu: "állandó klímakamra-előbeállítás"}
+      - id: synthetic_season
+        label: {en: "synthetic season for a site and sowing date", hu: "szintetikus évjárat helyszínre és vetési napra"}
+      - id: weather_file
+        label: {en: "daily weather file", hu: "napi időjárásfájl"}
+  - id: plant_context
+    label: {en: "Plant context", hu: "Növényi környezet"}
+    kind: choice
+    default: in_stand
+    values:
+      - id: in_stand
+        label: {en: "in-stand phenotype", hu: "állományban nevelt fenotípus"}
+        overrides:
+          "scenario.plant_context": {v: in_stand, conf: D}
+      - id: isolated
+        label: {en: "isolated plant", hu: "egyedül álló növény"}
+        overrides:
+          "scenario.plant_context": {v: isolated, conf: D}
+          "axes[basal_branch].count": {v: 25, min: 24, max: 26, unit: count, conf: L, src: [Gu24], note: "per unconstrained greenhouse plant; v = midpoint, no default in plan"}
+  - id: random_seed
+    label: {en: "Random seed", hu: "Véletlenszám-mag"}
+    kind: runtime
+    default: null
+  - id: ensemble_size
+    label: {en: "Ensemble size", hu: "Ensemble-méret"}
+    kind: runtime
+    default: null
+    note: "30 seeds for statistics"
+  - id: run_length
+    label: {en: "Run length", hu: "Futtatási hossz"}
+    kind: runtime
+    default: null
+    note: "to full senescence"
+paramsets: [bintje]
+model_variants:
+  - {id: F, name: strict_fractal, status: planned, derived_file: potato.variants.yaml, fractal_modes: [anchored, free]}
+  - {id: B, name: botanical, status: planned, recommended: true, derived_file: potato.variants.yaml}
+  - {id: S, name: functional, status: planned, derived_file: potato.variants.yaml}
+validation_ranges:
+  - id: main_stem_nodes
+    metric: main-stem nodes
+    label: {en: "Main-stem nodes", hu: "Főszár nóduszainak száma"}
+    range: {v: 16.5, min: 16, max: 17, unit: count, conf: L, src: [Gu24], note: "about 16-17, greenhouse; v = midpoint, no default in plan"}
+  - id: stolons_per_stem
+    metric: stolons per stem
+    label: {en: "Stolons per stem", hu: "Sztólók száma főszáranként"}
+    range: {v: 11, min: 10, max: 12, unit: count, conf: L, src: [Gu24], note: "about 10-12, greenhouse; v = midpoint, no default in plan"}
+  - id: tubers_per_plant_field
+    metric: tubers per plant (field)
+    label: {en: "Tubers per plant (field)", hu: "Gumók száma növényenként (szántóföld)"}
+    range: {v: 11.5, min: 8, max: 15, unit: count, conf: E, note: "v = midpoint, no default in plan"}
+  - id: tubers_per_plant_greenhouse
+    metric: tubers per plant (greenhouse hybrid)
+    label: {en: "Tubers per plant (greenhouse hybrid)", hu: "Gumók száma növényenként (üvegházi hibrid)"}
+    range: {v: 28, min: 25, max: 31, unit: count, conf: L, src: [Gu24], note: "v = midpoint, no default in plan"}
+  - id: root_depth_bulk
+    metric: root depth, bulk
+    label: {en: "Root depth (bulk)", hu: "Gyökérmélység (zöme)"}
+    range: {v: 15, min: 0, max: 30, unit: cm, conf: L, src: [Iwama08], note: "v = midpoint, no default in plan"}
+  - id: root_depth_max
+    metric: root depth, maximum
+    label: {en: "Root depth (maximum)", hu: "Gyökérmélység (maximum)"}
+    range: {v: 99.5, min: 59, max: 140, unit: cm, conf: L, src: [Stalham01], note: "v = midpoint, no default in plan"}
+  - id: leaf_length
+    metric: leaf length
+    label: {en: "Leaf length", hu: "Levélhossz"}
+    range: {v: 25, min: 20, max: 30, unit: cm, conf: L, src: [Britannica], note: "weak source; v = midpoint, no default in plan"}
+  - id: peak_lai_estimate
+    metric: peak LAI (plant leaf area times density)
+    label: {en: "Peak LAI (estimate)", hu: "Maximális LAI (becslés)"}
+    range: {v: 4.5, min: 3, max: 6, unit: "1", conf: E, note: "v = midpoint, no default in plan"}
+  - id: peak_lai_single_studies
+    metric: peak LAI (single studies found by scoping)
+    label: {en: "Peak LAI (single studies)", hu: "Maximális LAI (egyedi vizsgálatok)"}
+    range: {v: 2.3, min: 1.4, max: 3.2, unit: "1", conf: L, src: [scoping_snippet], note: "weak; v = midpoint, no default in plan"}
+fractal_descriptors_expected:
+  shoot:
+    box_counting: {v: null, conf: "?", unit: "1", note: "no potato value in the plan"}
+  roots:
+    box_counting: {v: null, conf: "?", unit: "1", note: "no value in hand (plan 5.8, gap 1)"}
+render_hints:
+  palette: {v: null, conf: "?", note: "no value in plan"}
+  hero_stage: {v: null, conf: "?", note: "no value in plan"}
+  cutaway: {v: null, conf: "?", note: "no value in plan; tubers are below ground"}
+open_questions:
+  - "TPS-grown potato: seedling stage, roots, stolon timing and early vigour overrides are still [?] (plan 5.8, gap 3)."
+  - "Tuber colour and skin materials have no template field yet (tuber_type option)."
+  - "Hilling effect on below-ground stem length has no template value yet."
+  - "Per-maturity-class cycle length and tuber-initiation timing are not in the plan."
+  - "Potato leaf and root primary sources are paywalled; values reach the plan second-hand through potato-002 (plan 5.8, gap 4)."
+sources:
+  - AHDB
+  - Almekinders96
+  - BBCH
+  - Britannica
+  - Celis03
+  - Cultivariable
+  - Firman95
+  - Geneseo
+  - Genesys
+  - Gu24
+  - Hack01
+  - Haverkort15
+  - Hutton_poster
+  - Iwama08
+  - Lovell69
+  - NC_State
+  - NParks
+  - RHS
+  - Stalham01
+  - UBC
+  - Viola01
+  - Vos92
+  - WUR-672178
+  - Wishart13
+  - Xu98
+  - potato-002
+  - potato-031
+  - potato-032
+  - potato-033
+  - potato-061
+  - potato-074
+  - scoping_snippet

@@ -1,0 +1,83 @@
+# Smallest valid crop template, the base of the negative fixtures in test_negative.py.
+schema_version: "0.3"
+crop:
+  id: toy
+  label: {en: "Toy crop", hu: "Játék növény"}
+  common_name: {v: toy, conf: D}
+  scientific_name: {v: Toyus plantus, conf: D}
+  family: {v: Toyaceae, conf: D}
+  clade: {v: dicot, conf: D}
+  photosynthesis: {v: C3, conf: D}
+variant:
+  type_or_cultivar: {v: generic, conf: E}
+propagule:
+  type: {v: seed_tuber, conf: D}
+  planting_depth: {v: 10, unit: cm, conf: E}
+axes:
+  - id: main_stem
+    role: {v: main, conf: D}
+    arises_from: {v: embryonic, conf: E}
+    phytomer_count: {v: 15.9, unit: count, conf: L, src: [srcL]}
+  - id: stolon
+    role: {v: stolon, conf: D}
+    arises_from: {v: "axillary(main_stem, below_ground)", conf: L, src: [srcL]}
+leaves:
+  appearance:
+    phyllochron: {v: 28, unit: degC_day, base_temp: {v: 0, unit: degC}, conf: M, src: [map-001], rows: ["map-001:p7"]}
+inflorescences:
+  - id: cyme
+    position: {v: "terminal(main_stem) and terminal(stolon)", conf: L, src: [srcL]}
+yield:
+  organ: {v: tuber, conf: D}
+  location:
+    above_ground: {v: false, conf: D}
+    borne_on: {v: stolon, conf: D}
+    position: {v: "subapical_swelling(stolon)", conf: D}
+  requires_pollination: {v: false, conf: D}
+  inflorescence: {v: cyme, conf: D}
+phenology:
+  master_scale: {v: BBCH, conf: L, src: [srcL]}
+clocks:
+  - id: leaf_clock
+    process: leaf_appearance
+    form: linear
+    role: default
+    parameters:
+      base: {v: 0, unit: degC, conf: M, src: [map-001]}
+  - id: fruit_table
+    process: fruit_period
+    form: table
+    role: default
+    parameters:
+      x: {v: [17, 19, 21], unit: degC, conf: M, src: [map-001]}
+      y: {v: [72, 62, 56], unit: d, conf: M, src: [map-001]}
+management_events:
+  - id: hilling
+    label: {en: Hilling, hu: Töltögetés}
+    kind: hilling
+    enabled: {v: true, conf: D}
+scenario_options:
+  - id: hilling
+    label: {en: Hilling, hu: Töltögetés}
+    kind: choice
+    default: enabled
+    values:
+      - id: enabled
+        label: {en: "on", hu: bekapcsolva}
+        overrides:
+          "management_events[hilling].enabled": {v: true, conf: D}
+      - id: disabled
+        label: {en: "off", hu: kikapcsolva}
+        overrides:
+          "management_events[hilling].enabled": {v: false, conf: D}
+model_variants:
+  - {id: F, name: strict_fractal, status: planned, derived_file: toy.variants.yaml}
+  - {id: B, name: botanical, status: planned, derived_file: toy.variants.yaml}
+  - {id: S, name: functional, status: planned, derived_file: toy.variants.yaml}
+validation_ranges:
+  - id: main_stem_nodes
+    metric: main-stem nodes
+    range: {v: 16.5, min: 16, max: 17, unit: count, conf: L, src: [srcL]}
+sources:
+  - map-001
+  - srcL

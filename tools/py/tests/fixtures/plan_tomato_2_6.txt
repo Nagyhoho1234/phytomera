@@ -1,0 +1,60 @@
+# Verbatim copy of a RESEARCH_PLAN.md v0.3 section; test_transcription.py counts the evidence tags of kind M in it.
+### 2.6 Tomato, filled
+
+```yaml
+crop:     {id: tomato, scientific_name: Solanum lycopersicum L., family: Solanaceae, clade: dicot, photosynthesis: C3}
+variant:  {type_or_cultivar: "indeterminate round truss type" [D], growth_habit: indeterminate; alt: determinate (self-pruning, sp)}
+scenario: {plant_context: "greenhouse, single stem on a string, side shoots removed" [D]; alt: field bush, unpruned}
+propagule:
+  type: true_seed
+  germination: epigeal; radicle, then hypocotyl with two cotyledons through the soil surface [L: BBCH 05-09]
+  emergence: 5-10 days at 20-25 degC [E]
+axes:
+  - id: primary_shoot
+    growth: monopodial, then terminal inflorescence; leaves before the first truss 7.5-8.8 in most experiments, 9.0-11.8 after low-light raising
+            [M: tomato-072 p25]; 7.1-10.1 depending on night temperature [M: tomato-060]; default 9 [M: tomato-072 p220]
+    phyllotaxis: spiral; 130 deg [M: tomato-010 p3], 140 deg measured mean [M: tomato-012 p4], 144 +- 10 deg [M: tomato-040 p4-5];
+                 default 140 deg with +-10 deg scatter [D]; the fixed 2/5 of v0.1 is dropped
+  - id: sympodial_unit
+    arises_from: axillary(previous unit, uppermost leaf axil)
+    content: 3 leaves, then terminates_in: inflorescence [L: Lozano09, Lifschitz14]; measured 2.87-3.06 leaves per truss [M: tomato-072 p26]
+    displacement: the unit grows on so that the truss appears lateral, on the internode, and the stem looks continuous [L: Pnueli98]
+    indeterminate: repeats without limit
+    determinate_sp: units shorten progressively until two successive inflorescences end the shoot [L: Pnueli98]
+  - id: side_shoot
+    arises_from: axillary(any leaf); removed in greenhouse practice [E]; needed for BBCH stage 2 coding in determinate types [L: BBCH]
+leaves:
+  type: compound, imparipinnate
+  parts: [petiole, rachis, terminal leaflet, lateral leaflet pairs, intercalary leaflets] [L: PMC3568312]
+  leaflet_shape: lobed and toothed; realistic outlines change simulated light absorption slightly but significantly versus simple shapes [L: vanderMeer]
+  leaflets: 11-leaflet template with area fractions (a 7-leaflet template also occurs); petiole and rachis angles by rank for 27 phytomers [M: tomato-013]
+  length: 30-50 cm in greenhouse crops [E]
+roots:
+  classes: [taproot (embryonic), lateral roots from the pericycle, adventitious roots on hypocotyl and buried stem] [L: UC Davis, VT extension]
+  note: seed-grown plants keep a taproot; transplants tend to a fibrous system [L: extension sources]
+  depth: sources conflict (about 60% of roots above 28 cm versus taproots to 0.75-1.5 m) [L: conflicting, weak]
+inflorescences:
+  - id: truss
+    type: cyme (interpretation debated) [L: Welty07]
+    position: terminal(primary_shoot) and terminal(sympodial_unit), appearing as extra_axillary on the stem
+    flowers_per_inflorescence: 5-12 in round types, more in cherry and compound trusses [E]; about 20 in wild relatives [L: Welty07]
+    flower: {merosity: 5-6, corolla: yellow, anthers: fused cone, pedicel: jointed} [E]
+    rate: FR = -0.296 + 0.1454 ln(T) - 0.0010 A trusses per day (T in degC, A = truss number): 7.2 days per truss at 20 degC for the
+          first truss, 9.2 days at truss 31; leaf initiation rate is 3 x FR [M: tomato-056 p31, p47]
+yield:
+  organ: fruit
+  botanical_nature: fleshy berry, two to many locules
+  location: {above_ground: true, borne_on: truss, position: extra_axillary(stem, every third internode after the first truss)}
+  requires_pollination: true           # self-pollination; fruit set per flower depends on source-sink ratio [L: Kang11]
+  growth_curve: sigmoid (Gompertz or Richards) [M: tomato-056, tomato-072]; fruit growth period 72/62/56/49 days at 17/19/21/23 degC
+                [M: tomato-056 p57]; TOMSIM gives 71/56/48 days at 17/20/23 degC [M: tomato-072 p190]
+  colour_sequence: green, breaker, turning, pink, light red, red [E]
+phenology:
+  master_scale: BBCH solanaceous fruit, with 3-digit per-truss codes (501.., 601.., 701..) [L: Feller95]
+  development_clock:                  # v0.3: no single base temperature; the 10 degC base of v0.1 is dropped
+    default: rate laws in ln(T) for trusses, leaves and fruit growth period, integrated daily [M: tomato-056, tomato-072]
+    alt: thermal time at base 4 degC with a phyllochron of 29-48 degC_day per phytomer by cultivar and fit, 32.5 for 'Merlice' [M: tomato-038 p5, p8, p14]
+    leaf_elongation: base 6.8 degC [M: tomato-040 p4]
+    why: at base 10 degC the measured fruit growth periods give 503-632 degC_day, not a constant [derived from tomato-056 p57]
+  note: an indeterminate plant has no natural end; the run stops after a set number of trusses [D]
+```

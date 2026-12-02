@@ -1,0 +1,7 @@
+# Named maize parameter set 'modern hybrids' (stub, maize-017). The generic maize template already uses the maize-017
+# leaf-appearance values (98 datasets of modern hybrids), so this set holds no further overrides yet.
+schema_version: "0.3"
+paramset: {id: modern_hybrid, crop: maize, status: stub, note: "no overrides yet; the generic template uses the same maize-017 values"}
+label: {en: Modern hybrid, hu: Modern hibrid}
+maps: [maize-017]
+overrides: {}

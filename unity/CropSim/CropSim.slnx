@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="CropSim.Spikes.csproj" />
+  <Project Path="CropSim.Native.csproj" />
+  <Project Path="CropSim.Editor.csproj" />
+  <Project Path="CropSim.Tests.EditMode.csproj" />
+</Solution>

@@ -1,0 +1,503 @@
+# Tomato crop template (schema v0.3), transcribed from RESEARCH_PLAN.md v0.3 section 2.6 (+ 2.2 options, 3.6, 4, 7). Flagship crop.
+# Flags: M = read in mapped paper (src = map id, rows = source_id:page), L = located (src = registry key), E = estimate,
+#        "?" = gap (v null), D = design decision. Ranges without a default in the plan: v = midpoint (stated in note).
+# Lines the plan states without a flag are transcribed as E with the note "plan states no flag".
+# Rate laws, fruit-growth-period tables and thermal-time bases live in `clocks` (one clock per process).
+schema_version: "0.3"
+crop:
+  id: tomato
+  label: {en: "Tomato", hu: "Paradicsom"}
+  common_name: {v: tomato, conf: D, note: "label of the crop, declared by the plan"}
+  scientific_name: {v: Solanum lycopersicum L., conf: D, note: "taxonomic identity declared by the plan"}
+  family: {v: Solanaceae, conf: D, note: "declared by the plan"}
+  clade: {v: dicot, conf: D, note: "declared by the plan"}
+  photosynthesis: {v: C3, conf: D, note: "declared by the plan"}
+variant:
+  type_or_cultivar: {v: "indeterminate round truss type", conf: D}
+  growth_habit: {v: indeterminate, conf: D, note: "alt: determinate (self-pruning, sp)"}
+scenario:
+  growing_system: {v: greenhouse_trellised, conf: D, note: "plan: 'greenhouse, single stem on a string, side shoots removed' [D]; alt: field bush, unpruned"}
+  plant_context: {v: in_stand, conf: D, note: "default of the plant-context option (plan 2.2)"}
+propagule:
+  type: {v: true_seed, conf: E, note: "plan states no flag"}
+  germination: {v: epigeal, conf: L, src: [BBCH], note: "radicle, then hypocotyl with two cotyledons through the soil surface (BBCH 05-09)"}
+  emergence_time: {v: 7.5, min: 5, max: 10, unit: d, temperature: {v: 22.5, min: 20, max: 25, unit: degC}, conf: E, note: "5-10 days at 20-25 degC; v = midpoint, no default in plan"}
+axes:
+  - id: primary_shoot
+    role: {v: main, conf: D, note: "axis class"}
+    arises_from: {v: embryonic, conf: E, note: "plumule of the seed; plan states no flag"}
+    growth: {v: "monopodial, then terminal inflorescence", conf: E, note: "plan states no flag"}
+    leaves_before_first_truss:
+      v: 9
+      unit: count
+      conf: M
+      src: [tomato-072]
+      rows: ["tomato-072:p220"]
+      note: "default 9"
+    leaves_before_first_truss_most_experiments: {v: 8.15, min: 7.5, max: 8.8, unit: count, conf: M, src: [tomato-072], rows: ["tomato-072:p25"], note: "in most experiments; v = midpoint, no default in plan"}
+    leaves_before_first_truss_low_light_raising: {v: 10.4, min: 9.0, max: 11.8, unit: count, conf: M, src: [tomato-072], rows: ["tomato-072:p25"], note: "after low-light raising; v = midpoint, no default in plan"}
+    leaves_before_first_truss_night_temperature: {v: 8.6, min: 7.1, max: 10.1, unit: count, conf: M, src: [tomato-060], note: "depending on night temperature; v = midpoint, no default in plan"}
+    phyllotaxis:
+      type: {v: spiral, conf: E, note: "plan states no flag"}
+      divergence_deg:
+        v: 140
+        unit: deg
+        pm: {v: 10, unit: deg, note: "scatter as written in the plan"}
+        conf: D
+        note: "default 140 deg with +-10 deg scatter; the fixed 2/5 (144 deg) of v0.1 is dropped"
+      divergence_deg_tomato_010: {v: 130, unit: deg, conf: M, src: [tomato-010], rows: ["tomato-010:p3"]}
+      divergence_deg_tomato_012: {v: 140, unit: deg, conf: M, src: [tomato-012], rows: ["tomato-012:p4"], note: "measured mean"}
+      divergence_deg_tomato_040: {v: 144, unit: deg, pm: {v: 10, unit: deg, note: "'+-' as written in the plan"}, conf: M, src: [tomato-040], rows: ["tomato-040:p4-5"]}
+  - id: sympodial_unit
+    role: {v: sympodial_unit, conf: D, note: "axis class"}
+    arises_from: {v: "axillary(primary_shoot, uppermost) and axillary(sympodial_unit, uppermost)", conf: E, note: "axillary(previous unit, uppermost leaf axil); plan states no flag"}
+    leaves_per_unit: {v: 3, unit: count, conf: L, src: [Lozano09, Lifschitz14], note: "3 leaves, then the unit ends in an inflorescence"}
+    terminates_in: {v: inflorescence, conf: L, src: [Lozano09, Lifschitz14]}
+    leaves_per_truss_measured: {v: 2.97, min: 2.87, max: 3.06, unit: count, conf: M, src: [tomato-072], rows: ["tomato-072:p26"], note: "measured; v = midpoint, no default in plan"}
+    displacement: {v: "the unit grows on so that the truss appears lateral, on the internode, and the stem looks continuous", conf: L, src: [Pnueli98]}
+    indeterminate: {v: true, conf: E, note: "repeats without limit; plan states no flag"}
+    determinate_sp: {v: "units shorten progressively until two successive inflorescences end the shoot", conf: L, src: [Pnueli98]}
+  - id: side_shoot
+    role: {v: branch, conf: D, note: "axis class"}
+    arises_from: {v: "axillary(primary_shoot, all)", conf: E, note: "axillary(any leaf); plan states no flag"}
+    removal_in_greenhouse: {v: true, conf: E, note: "removed in greenhouse practice"}
+    bbch_stage2_coding: {v: "needed for BBCH stage 2 coding in determinate types", conf: L, src: [BBCH]}
+leaves:
+  type: {v: compound, conf: E, note: "imparipinnate; plan states no flag"}
+  parts: {v: [petiole, rachis, terminal leaflet, lateral leaflet pairs, intercalary leaflets], conf: L, src: [PMC3568312]}
+  leaflet_shape: {v: "lobed and toothed; realistic outlines change simulated light absorption slightly but significantly versus simple shapes", conf: L, src: [vanderMeer]}
+  leaflet_count: {v: 11, unit: count, conf: M, src: [tomato-013], note: "11-leaflet template with area fractions"}
+  leaflet_count_alt: {v: 7, unit: count, conf: M, src: [tomato-013], note: "a 7-leaflet template also occurs"}
+  insertion_angle_by_rank: {v: "petiole and rachis angles by rank for 27 phytomers", conf: M, src: [tomato-013]}
+  length: {v: 40, min: 30, max: 50, unit: cm, conf: E, note: "in greenhouse crops; v = midpoint, no default in plan"}
+  appearance:
+    phyllochron:
+      v: 38.5
+      min: 29
+      max: 48
+      unit: degC_day
+      base_temp: {v: 4, unit: degC}
+      conf: M
+      src: [tomato-038]
+      rows: ["tomato-038:p5", "tomato-038:p8", "tomato-038:p14"]
+      note: "per phytomer by cultivar and fit, generic = midpoint of the range, no default in plan; 32.5 for 'Merlice' (paramset merlice)"
+roots:
+  system: {v: "fibrous system with adventitious roots on hypocotyl and buried stem", conf: L, src: [scoping_snippet], note: "transplants tend to a fibrous system (default propagation: transplanted); seed-grown plants keep a taproot; extension sources"}
+  classes:
+    - id: taproot
+      label: {en: "Taproot (embryonic)", hu: "Főgyökér (embrionális)"}
+      origin: {v: embryonic, conf: L, src: [UC_Davis, VT_extension]}
+    - id: lateral
+      label: {en: "Lateral roots from the pericycle", hu: "Oldalgyökerek (periciklusból)"}
+      origin: {v: embryonic, conf: D, note: "lateral roots branch from root classes (here the taproot lineage); no dedicated position rule exists, interpretation by the transcriber; class list [L: UC Davis, VT extension]"}
+      exists: {v: true, conf: L, src: [UC_Davis, VT_extension]}
+    - id: adventitious_hypocotyl
+      label: {en: "Adventitious roots on the hypocotyl", hu: "Járulékos gyökerek (hipokotil)"}
+      origin: {v: "adventitious(primary_shoot, hypocotyl)", conf: L, src: [UC_Davis, VT_extension]}
+    - id: adventitious_buried_stem
+      label: {en: "Adventitious roots on the buried stem", hu: "Járulékos gyökerek a betemetett száron"}
+      origin: {v: "adventitious(primary_shoot, buried_stem)", conf: L, src: [UC_Davis, VT_extension]}
+  note: {v: "seed-grown plants keep a taproot; transplants tend to a fibrous system", conf: L, src: [scoping_snippet], note: "extension sources"}
+  rooting_profile:
+    fraction_above_28cm: {v: 60, unit: percent, conf: L, src: [scoping_snippet], note: "about 60% of roots above 28 cm; sources conflict, weak"}
+    taproot_depth: {v: 1.125, min: 0.75, max: 1.5, unit: m, conf: L, src: [scoping_snippet], note: "taproots to 0.75-1.5 m; sources conflict, weak; v = midpoint, no default in plan"}
+storage_organs: []
+inflorescences:
+  - id: truss
+    type: {v: "cyme (interpretation debated)", conf: L, src: [Welty07]}
+    position: {v: "terminal(primary_shoot) and terminal(sympodial_unit)", conf: E, note: "appearing as extra_axillary on the stem; plan states no flag"}
+    flowers_per_inflorescence: {v: 8.5, min: 5, max: 12, unit: count, conf: E, note: "round types; more in cherry and compound trusses; v = midpoint, no default in plan"}
+    flowers_per_inflorescence_wild_relatives: {v: 20, unit: count, conf: L, src: [Welty07], note: "about 20 in wild relatives"}
+    flower:
+      merosity: {v: 5.5, min: 5, max: 6, unit: count, conf: E, note: "v = midpoint, no default in plan"}
+      corolla: {v: yellow, conf: E}
+      anthers: {v: fused cone, conf: E}
+      pedicel: {v: jointed, conf: E}
+fruits_seeds:
+  - id: fruit
+    type: {v: "fleshy berry", conf: E, note: "plan states no flag"}
+    borne_on: {v: truss, conf: D, note: "fruit trusses"}
+    locule_number: {v: "two to many", conf: E, note: "plan: 'two to many locules'"}
+    size: {v: null, conf: "?", unit: cm, note: "no value in plan; fruit-type option; see evidence report"}
+yield:
+  organ: {v: fruit, conf: D, note: "yield organ of the tomato (hard anchor, CLAUDE.md rule 4)"}
+  botanical_nature: {v: "fleshy berry, two to many locules", conf: E, note: "plan states no flag"}
+  location:
+    above_ground: {v: true, conf: D, note: "hard anchor"}
+    borne_on: {v: truss, conf: D, note: "hard anchor: trusses end each sympodial unit (CLAUDE.md rule 4)"}
+    position: {v: "extra_axillary(primary_shoot, every_third_after_first_truss)", conf: D, note: "hard anchor; every third internode after the first truss (plan wording: extra_axillary(stem, ...); the axis id is primary_shoot)"}
+  requires_pollination: {v: true, conf: L, src: [Kang11], note: "self-pollination; fruit set per flower depends on source-sink ratio"}
+  inflorescence: {v: truss, conf: D, note: "per-flower fruit set on each truss (plan 2.7)"}
+  colour_sequence: {v: [green, breaker, turning, pink, light red, red], conf: E}
+  growth_curve: {v: "sigmoid (Gompertz or Richards)", conf: M, src: [tomato-056, tomato-072], note: "fruit growth periods in clocks fruit_period_de_koning and fruit_period_tomsim"}
+phenology:
+  master_scale: {v: "BBCH solanaceous fruit, with 3-digit per-truss codes (501.., 601.., 701..)", conf: L, src: [Feller95]}
+  development_clock:
+    default: {v: "rate laws in ln(T) for trusses, leaves and fruit growth period, integrated daily", conf: M, src: [tomato-056, tomato-072], note: "clocks truss_appearance, leaf_initiation, fruit_period_de_koning"}
+    alt: {v: "thermal time at base 4 degC with a phyllochron of 29-48 degC_day per phytomer by cultivar and fit, 32.5 for 'Merlice'", conf: M, src: [tomato-038], rows: ["tomato-038:p5", "tomato-038:p8", "tomato-038:p14"], note: "clock thermal_time_base4"}
+    why: {v: "at base 10 degC the measured fruit growth periods give 503-632 degC_day, not a constant", conf: M, src: [tomato-056], rows: ["tomato-056:p57"], note: "derived from tomato-056 p57; the 10 degC base of v0.1 is dropped"}
+  stop_rule:
+    rule: {v: "an indeterminate plant has no natural end; the run stops after a set number of trusses", conf: D}
+    truss_limit: {v: 7, unit: count, conf: E, note: "option table: integer, default 7"}
+  stages:
+    - {id: germination, bbch: "00-09", scale: BBCH, label: {en: Germination to emergence, hu: Csírázástól a kelésig}, timing: {v: 7.5, min: 5, max: 10, unit: d, conf: E, note: "5-10 days at 20-25 degC; v = midpoint, no default in plan"}}
+    - {id: cotyledons, bbch: "10", scale: BBCH, label: {en: Cotyledons unfolded, hu: Sziklevelek kibomlottak}}
+    - {id: leaf_development, bbch: "11-19", scale: BBCH, label: {en: Leaves on the main shoot, hu: Levelek a főhajtáson}, timing: {v: "first truss after 7.5-11.8 leaves, default 9", conf: M, src: [tomato-072], note: "values in axes[primary_shoot].leaves_before_first_truss*"}}
+    - {id: inflorescence_visible, bbch: "51-59", scale: "BBCH 501..", label: {en: nth inflorescence visible, hu: n-edik virágzat látható}, timing: {v: "7.2 days per truss at 20 degC for the first truss", conf: M, src: [tomato-056], rows: ["tomato-056:p47"], note: "see clock truss_appearance"}}
+    - {id: first_flower_open, bbch: "61-69", scale: "BBCH 601..", label: {en: nth inflorescence with first open flower, hu: n-edik virágzat első nyílt virággal}}
+    - {id: first_fruit, bbch: "71-79", scale: "BBCH 701..", label: {en: nth truss with first fruit at typical size, hu: n-edik fürt első termése tipikus méretben}, timing: {v: "72 to 49 days from anthesis to colouring at 17 to 23 degC", conf: M, src: [tomato-056], rows: ["tomato-056:p57"], note: "see clock fruit_period_de_koning"}}
+    - {id: fruit_ripening, bbch: "81-89", scale: BBCH, label: {en: Share of fruits in ripe colour, hu: Érett színű termések aránya}}
+    - {id: end_of_run, bbch: "97-99", scale: BBCH, label: {en: End of run, hu: A futtatás vége}, timing: {v: "set by the stop rule for indeterminate types", conf: D}}
+  triggers:
+    - id: first_truss
+      stage: {v: leaf_development, conf: D}
+      trigger: {v: "leaf count on primary shoot reaches N_first", conf: D, note: "plan section 4 scheduling table"}
+      effect: {v: "first truss; sympodial rule starts", conf: D}
+    - id: truss_cycle
+      stage: {v: first_fruit, conf: D}
+      trigger: {v: "per truss: thermal time since truss initiation", conf: D}
+      effect: {v: "anthesis, fruit set, fruit growth, colour change, each truss on its own clock", conf: D}
+    - id: run_end
+      stage: {v: end_of_run, conf: D}
+      trigger: {v: "truss count reaches the configured limit", conf: D}
+      effect: {v: "run ends", conf: D}
+clocks:
+  - id: truss_appearance
+    process: truss_appearance
+    form: log_rate
+    role: default
+    label: {en: "Truss appearance rate (de Koning)", hu: "Fürtmegjelenési ráta (de Koning)"}
+    parameters:
+      expression: {v: "FR = a + b ln(T) + c A, trusses per day; T in degC, A = truss number", conf: M, src: [tomato-056], rows: ["tomato-056:p31", "tomato-056:p47"]}
+      a: {v: -0.296, conf: M, src: [tomato-056], rows: ["tomato-056:p31", "tomato-056:p47"]}
+      b: {v: 0.1454, conf: M, src: [tomato-056], rows: ["tomato-056:p31", "tomato-056:p47"], note: "multiplies ln(T)"}
+      c: {v: -0.0010, conf: M, src: [tomato-056], rows: ["tomato-056:p31", "tomato-056:p47"], note: "multiplies the truss number A (written '- 0.0010 A' in the plan)"}
+      check_first_truss_20C: {v: 7.2, unit: d, conf: M, src: [tomato-056], rows: ["tomato-056:p47"], note: "days per truss at 20 degC for the first truss"}
+      check_truss_31_20C: {v: 9.2, unit: d, conf: M, src: [tomato-056], rows: ["tomato-056:p47"], note: "days per truss at 20 degC for truss 31"}
+  - id: leaf_initiation
+    process: leaf_initiation
+    form: log_rate
+    role: default
+    label: {en: "Leaf initiation rate (3 x truss rate)", hu: "Levélinicializációs ráta (3 x fürtráta)"}
+    parameters:
+      factor_of_truss_rate: {v: 3, unit: "1", conf: M, src: [tomato-056], rows: ["tomato-056:p31", "tomato-056:p47"], note: "leaf initiation rate is 3 x FR"}
+  - id: fruit_period_de_koning
+    process: fruit_growth_period
+    form: table
+    role: default
+    label: {en: "Fruit growth period (de Koning)", hu: "Termésnövekedési időszak (de Koning)"}
+    parameters:
+      x: {v: [17, 19, 21, 23], unit: degC, conf: M, src: [tomato-056], rows: ["tomato-056:p57"], note: "temperature"}
+      y: {v: [72, 62, 56, 49], unit: d, conf: M, src: [tomato-056], rows: ["tomato-056:p57"], note: "fruit growth period"}
+  - id: fruit_period_tomsim
+    process: fruit_growth_period
+    form: table
+    role: alt
+    label: {en: "Fruit growth period (TOMSIM)", hu: "Termésnövekedési időszak (TOMSIM)"}
+    parameters:
+      x: {v: [17, 20, 23], unit: degC, conf: M, src: [tomato-072], rows: ["tomato-072:p190"], note: "temperature"}
+      y: {v: [71, 56, 48], unit: d, conf: M, src: [tomato-072], rows: ["tomato-072:p190"], note: "fruit growth period"}
+  - id: thermal_time_base4
+    process: leaf_initiation
+    form: linear
+    role: alt
+    label: {en: "Leaf appearance, thermal time base 4 degC", hu: "Levélmegjelenés, hőösszeg 4 degC alaphőmérséklettel"}
+    parameters:
+      base: {v: 4, unit: degC, conf: M, src: [tomato-038], rows: ["tomato-038:p5", "tomato-038:p8", "tomato-038:p14"], note: "phyllochron in leaves.appearance.phyllochron"}
+  - id: leaf_elongation
+    process: leaf_elongation
+    form: linear
+    role: default
+    label: {en: "Leaf elongation, base 6.8 degC", hu: "Levélnyúlás, 6,8 degC alaphőmérséklet"}
+    parameters:
+      base: {v: 6.8, unit: degC, conf: M, src: [tomato-040], rows: ["tomato-040:p4"]}
+biomass:
+  leaf:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+    specific_leaf_area: {v: null, conf: "?", unit: cm2_per_g, note: "no value in plan; see evidence report"}
+  stem:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+  root:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+  fruit:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+optics:
+  organ_classes:
+    leaf: &optics_unknown
+      reflectance:
+        "532": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+        "905": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+        "1064": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+        "1550": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+    stem: *optics_unknown
+    fruit: *optics_unknown
+    inflorescence: *optics_unknown
+    soil: *optics_unknown
+physiology:
+  radiation_use_efficiency: {v: null, conf: "?", note: "variant S placeholder; candidate sources tomato-072 (TOMSIM) and tomato-056"}
+  maintenance_respiration: {v: null, conf: "?", note: "variant S placeholder"}
+  partitioning: {v: null, conf: "?", note: "variant S placeholder; fruit set per flower depends on source-sink ratio [L: Kang11]"}
+stress_response:
+  water_stress: {v: null, conf: "?", note: "multiplier from a weather file's optional stress index; no value in plan"}
+  nitrogen_stress: {v: null, conf: "?", note: "multiplier from a weather file's optional stress index; no value in plan"}
+management_events:
+  - id: side_shoot_removal
+    label: {en: "Side-shoot removal", hu: "Hónaljhajtások eltávolítása"}
+    kind: removal
+    enabled: {v: true, conf: E, note: "removed in greenhouse practice"}
+    trigger: {v: "set days or stages", conf: D}
+    target: {v: side_shoot, conf: D}
+  - id: leaf_removal
+    label: {en: "Leaf removal", hu: "Levélritkítás"}
+    kind: removal
+    enabled: {v: true, conf: D, note: "default from the run-spec example in design 4.4"}
+    trigger: {v: "set days or stages", conf: D}
+  - id: truss_pruning
+    label: {en: "Truss pruning", hu: "Fürtritkítás"}
+    kind: pruning
+    enabled: {v: false, conf: D, note: "default from the run-spec example in design 4.4"}
+    trigger: {v: "set days or stages", conf: D}
+    target: {v: truss, conf: D}
+  - id: topping
+    label: {en: "Topping", hu: "Csúcsrügy-eltávolítás"}
+    kind: topping
+    enabled: {v: false, conf: D, note: "default from the run-spec example in design 4.4"}
+    trigger: {v: "set days or stages", conf: D}
+  - id: harvest
+    label: {en: "Harvest of ripe trusses", hu: "Érett fürtök szedése"}
+    kind: harvest
+    enabled: {v: true, conf: D, note: "default 'remove ripe trusses' from the run-spec example in design 4.4"}
+    trigger: {v: "ripe colour", conf: D}
+scenario_options:
+  - id: growth_habit
+    label: {en: "Growth habit", hu: "Növekedési típus"}
+    kind: choice
+    default: indeterminate
+    values:
+      - id: indeterminate
+        label: {en: "indeterminate", hu: "folytonos növekedésű"}
+        overrides:
+          "variant.growth_habit": {v: indeterminate, conf: D}
+          "axes[sympodial_unit].indeterminate": {v: true, conf: E, note: "repeats without limit"}
+      - id: determinate
+        label: {en: "determinate (self-pruning, sp)", hu: "determinált (önlecsonkoló, sp)"}
+        overrides:
+          "variant.growth_habit": {v: determinate, conf: D, note: "self-pruning, sp"}
+          "axes[sympodial_unit].indeterminate": {v: false, conf: L, src: [Pnueli98], note: "units shorten progressively until two successive inflorescences end the shoot"}
+  - id: growing_system
+    label: {en: "Growing system", hu: "Termesztési rendszer"}
+    kind: choice
+    default: greenhouse_trellised
+    note: "stem mechanics and root-system effects have no template values yet"
+    values:
+      - id: greenhouse_trellised
+        label: {en: "greenhouse, trellised (single stem on a string)", hu: "üvegház, felkötözött (egy szár zsinegen)"}
+        overrides:
+          "scenario.growing_system": {v: greenhouse_trellised, conf: D}
+          "axes[side_shoot].removal_in_greenhouse": {v: true, conf: E, note: "removed in greenhouse practice"}
+      - id: field_bush
+        label: {en: "field bush (unpruned, unsupported)", hu: "szabadföldi bokor (metszetlen, támasz nélkül)"}
+        overrides:
+          "scenario.growing_system": {v: field_bush, conf: D}
+          "axes[side_shoot].removal_in_greenhouse": {v: false, conf: D, note: "unpruned"}
+  - id: propagation
+    label: {en: "Propagation", hu: "Szaporítás"}
+    kind: choice
+    default: transplanted
+    values:
+      - id: transplanted
+        label: {en: "transplanted", hu: "palántázott"}
+        overrides:
+          "roots.system": {v: "fibrous system with adventitious roots on hypocotyl and buried stem", conf: L, src: [scoping_snippet], note: "transplants tend to a fibrous system; extension sources"}
+      - id: direct_seeded
+        label: {en: "direct-seeded", hu: "közvetlen vetésű"}
+        overrides:
+          "roots.system": {v: "taproot with laterals, plus adventitious stem roots", conf: L, src: [scoping_snippet], note: "seed-grown plants keep a taproot; extension sources"}
+  - id: side_shoot_removal
+    label: {en: "Side-shoot removal", hu: "Hónaljhajtások eltávolítása"}
+    kind: boolean
+    default: true
+    overrides_path: "management_events[side_shoot_removal].enabled"
+  - id: leaf_removal
+    label: {en: "Leaf removal", hu: "Levélritkítás"}
+    kind: boolean
+    default: true
+    overrides_path: "management_events[leaf_removal].enabled"
+  - id: truss_pruning
+    label: {en: "Truss pruning", hu: "Fürtritkítás"}
+    kind: boolean
+    default: false
+    overrides_path: "management_events[truss_pruning].enabled"
+  - id: topping
+    label: {en: "Topping", hu: "Csúcsrügy-eltávolítás"}
+    kind: boolean
+    default: false
+    overrides_path: "management_events[topping].enabled"
+  - id: truss_limit
+    label: {en: "Truss limit", hu: "Fürtkorlát"}
+    kind: integer
+    default: 7
+    range: {min: 1, max: 40}
+    overrides_path: "phenology.stop_rule.truss_limit"
+    default_conf: E
+    note: "integer, default 7 [E]; stop rule for indeterminate plants; the range bound is a design choice [D]"
+  - id: fruit_type
+    label: {en: "Fruit type", hu: "Terméstípus"}
+    kind: choice
+    default: round
+    note: "flowers per truss, fruit size, locule number; only the round-type truss value is in the plan"
+    values:
+      - id: round
+        label: {en: "round", hu: "gömb alakú"}
+        overrides:
+          "inflorescences[truss].flowers_per_inflorescence": {v: 8.5, min: 5, max: 12, unit: count, conf: E, note: "round types; v = midpoint, no default in plan"}
+      - id: cherry
+        label: {en: "cherry", hu: "cseresznyeparadicsom"}
+        overrides:
+          "inflorescences[truss].flowers_per_inflorescence": {v: null, conf: "?", unit: count, note: "more than round types [E]; no value in plan"}
+          "fruits_seeds[fruit].size": {v: null, conf: "?", unit: cm, note: "no value in plan"}
+      - id: cocktail
+        label: {en: "cocktail", hu: "koktélparadicsom"}
+        overrides:
+          "inflorescences[truss].flowers_per_inflorescence": {v: null, conf: "?", unit: count, note: "no value in plan"}
+          "fruits_seeds[fruit].size": {v: null, conf: "?", unit: cm, note: "no value in plan"}
+      - id: beef
+        label: {en: "beef", hu: "húsos (marha)paradicsom"}
+        overrides:
+          "inflorescences[truss].flowers_per_inflorescence": {v: null, conf: "?", unit: count, note: "no value in plan"}
+          "fruits_seeds[fruit].size": {v: null, conf: "?", unit: cm, note: "no value in plan"}
+  - id: harvest
+    label: {en: "Harvest", hu: "Szedés"}
+    kind: choice
+    default: remove_ripe
+    values:
+      - id: remove_ripe
+        label: {en: "remove ripe trusses", hu: "érett fürtök eltávolítása"}
+        overrides:
+          "management_events[harvest].enabled": {v: true, conf: D}
+      - id: keep_ripe
+        label: {en: "keep ripe trusses", hu: "érett fürtök meghagyása"}
+        overrides:
+          "management_events[harvest].enabled": {v: false, conf: D}
+  - id: paramset
+    label: {en: "Parameter set", hu: "Paraméterkészlet"}
+    kind: choice
+    default: generic
+    values:
+      - id: generic
+        label: {en: "generic", hu: "általános"}
+      - id: counter
+        label: {en: "Counter", hu: "Counter"}
+        paramset: counter
+      - id: calypso
+        label: {en: "Calypso", hu: "Calypso"}
+        paramset: calypso
+      - id: merlice
+        label: {en: "Merlice", hu: "Merlice"}
+        paramset: merlice
+  - id: environment
+    label: {en: "Environment", hu: "Környezet"}
+    kind: runtime
+    default: null
+    values:
+      - id: chamber_preset
+        label: {en: "constant chamber preset", hu: "állandó klímakamra-előbeállítás"}
+      - id: synthetic_season
+        label: {en: "synthetic season for a site and sowing date", hu: "szintetikus évjárat helyszínre és vetési napra"}
+      - id: weather_file
+        label: {en: "daily weather file", hu: "napi időjárásfájl"}
+  - id: plant_context
+    label: {en: "Plant context", hu: "Növényi környezet"}
+    kind: choice
+    default: in_stand
+    note: "branching probabilities have no template values yet"
+    values:
+      - id: in_stand
+        label: {en: "in-stand phenotype", hu: "állományban nevelt fenotípus"}
+        overrides:
+          "scenario.plant_context": {v: in_stand, conf: D}
+      - id: isolated
+        label: {en: "isolated plant", hu: "egyedül álló növény"}
+        overrides:
+          "scenario.plant_context": {v: isolated, conf: D}
+  - id: random_seed
+    label: {en: "Random seed", hu: "Véletlenszám-mag"}
+    kind: runtime
+    default: null
+  - id: ensemble_size
+    label: {en: "Ensemble size", hu: "Ensemble-méret"}
+    kind: runtime
+    default: null
+    note: "30 seeds for statistics"
+  - id: run_length
+    label: {en: "Run length", hu: "Futtatási hossz"}
+    kind: runtime
+    default: null
+    note: "set by the truss limit for indeterminate plants"
+paramsets: [counter, calypso, merlice]
+model_variants:
+  - {id: F, name: strict_fractal, status: planned, derived_file: tomato.variants.yaml, fractal_modes: [anchored, free]}
+  - {id: B, name: botanical, status: planned, recommended: true, derived_file: tomato.variants.yaml}
+  - {id: S, name: functional, status: planned, derived_file: tomato.variants.yaml}
+validation_ranges:
+  - id: leaves_before_first_truss
+    metric: leaves before the first truss
+    label: {en: "Leaves before the first truss", hu: "Levelek száma az első fürt előtt"}
+    range: {v: 9.45, min: 7.1, max: 11.8, unit: count, conf: M, src: [tomato-072, tomato-060], note: "v = midpoint, no default in plan"}
+  - id: leaves_between_trusses
+    metric: leaves between trusses
+    label: {en: "Leaves between trusses", hu: "Levelek száma a fürtök között"}
+    range: {v: 3, min: 2.87, max: 3.06, unit: count, conf: M, src: [tomato-072], rows: ["tomato-072:p26"], note: "3 (measured 2.87-3.06)"}
+  - id: truss_interval_first
+    metric: truss interval, first truss at 20 degC
+    label: {en: "Truss interval (first truss, 20 degC)", hu: "Fürtköz (első fürt, 20 degC)"}
+    range: {v: 7.2, unit: d, conf: M, src: [tomato-056], rows: ["tomato-056:p47"]}
+  - id: truss_interval_31
+    metric: truss interval, truss 31 at 20 degC
+    label: {en: "Truss interval (truss 31, 20 degC)", hu: "Fürtköz (31. fürt, 20 degC)"}
+    range: {v: 9.2, unit: d, conf: M, src: [tomato-056], rows: ["tomato-056:p47"]}
+  - id: fruit_growth_period
+    metric: fruit growth period at 17 to 23 degC
+    label: {en: "Fruit growth period (17-23 degC)", hu: "Termésnövekedési időszak (17-23 degC)"}
+    range: {v: 60.5, min: 49, max: 72, unit: d, conf: M, src: [tomato-056], rows: ["tomato-056:p57"], note: "72 to 49 days at 17 to 23 degC; v = midpoint, no default in plan"}
+fractal_descriptors_expected:
+  shoot:
+    box_counting: {v: null, conf: "?", unit: "1", note: "no tomato value in the plan"}
+  roots:
+    box_counting: {v: null, conf: "?", unit: "1", note: "no value in hand (plan 5.8, gap 1)"}
+render_hints:
+  palette: {v: null, conf: "?", note: "no value in plan"}
+  hero_stage: {v: null, conf: "?", note: "no value in plan"}
+  cutaway: {v: null, conf: "?", note: "no value in plan"}
+open_questions:
+  - "Field and determinate tomato: nearly all quantitative shoot data are indeterminate greenhouse plants; determinate data come from tomato-029 and tomato-091 (plan 5.8, gap 5)."
+  - "Root depth: sources conflict (about 60% of roots above 28 cm versus taproots to 0.75-1.5 m)."
+  - "Root fractal dimension: no value in hand (plan 5.8, gap 1)."
+  - "Parameter tables in supplements not in hand (tomato-040 S3) (plan 5.8, gap 6)."
+  - "Fruit-type option (cherry, cocktail, beef): flowers per truss, fruit size and locule number have no values in the plan."
+  - "Stem mechanics and root system for the field-bush growing system have no template values."
+sources:
+  - BBCH
+  - Feller95
+  - Kang11
+  - Lifschitz14
+  - Lozano09
+  - PMC3568312
+  - Pnueli98
+  - UC_Davis
+  - VT_extension
+  - Welty07
+  - scoping_snippet
+  - tomato-010
+  - tomato-012
+  - tomato-013
+  - tomato-038
+  - tomato-040
+  - tomato-056
+  - tomato-060
+  - tomato-072
+  - vanderMeer

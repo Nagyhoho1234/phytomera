@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cropsim-tools"
+version = "0.1.0"
+description = "Tooling for the fractal crop growth simulation: template checks, parameter-table evidence lookup"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6", "jsonschema>=4.17"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "types-PyYAML", "types-jsonschema"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["cropsim_tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # long diagnostic messages and data tables
+
+[tool.mypy]
+ignore_missing_imports = true
+

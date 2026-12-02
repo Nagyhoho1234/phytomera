@@ -1,0 +1,6 @@
+# Named tomato parameter set 'Calypso' (stub). See counter.yaml for the open question on map assignment.
+schema_version: "0.3"
+paramset: {id: calypso, crop: tomato, status: stub, note: "no overrides yet; the plan names none for this set"}
+label: {en: Calypso, hu: Calypso}
+maps: [tomato-056, tomato-072]
+overrides: {}

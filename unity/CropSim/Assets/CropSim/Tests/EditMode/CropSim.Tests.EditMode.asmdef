@@ -1,0 +1,13 @@
+{
+  "name": "CropSim.Tests.EditMode",
+  "rootNamespace": "CropSim.Tests",
+  "references": [ "UnityEngine.TestRunner", "UnityEditor.TestRunner", "CropSim.Native", "Unity.Collections" ],
+  "includePlatforms": [ "Editor" ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true,
+  "overrideReferences": true,
+  "precompiledReferences": [ "nunit.framework.dll" ],
+  "autoReferenced": false,
+  "defineConstraints": [ "UNITY_INCLUDE_TESTS" ],
+  "noEngineReferences": false
+}

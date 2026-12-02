@@ -1,0 +1,20 @@
+﻿{
+    "source":  "https://api.nuget.org/v3-flatcontainer",
+    "packages":  [
+                     {
+                         "id":  "documentformat.openxml",
+                         "version":  "3.5.1",
+                         "sha512":  "KujkUMySBytPfAHwwXnU0z8LvCLWUjG3kGqeO8xMb2fSmVaOcF7IAnUNXMrjvxiAO5DvCEpxAUUEVzJxBiYG9g=="
+                     },
+                     {
+                         "id":  "documentformat.openxml.framework",
+                         "version":  "3.5.1",
+                         "sha512":  "E81n0A49xjgEtdTlQyBJ9VWEe2oqYyUwV+GCuEMNZYVi1vBMkxwyO+HdH2YM/obXQtwQa6L5bmllYe3Fpvlz+A=="
+                     },
+                     {
+                         "id":  "system.io.packaging",
+                         "version":  "8.0.1",
+                         "sha512":  "VZkg6d4ZWOvNQeEwWHxlWxTkU7Ezwy0PWlss31gxLAcOwx8iXn4NwbSY7ikaw5VK+8Vgi9GYwKFn4N3aOjN/Kg=="
+                     }
+                 ]
+}

@@ -1,0 +1,86 @@
+# Controlled vocabulary for crop templates (WP-02, schema v0.3). Shared by Python (cropsim_tools) and the C++ loader.
+version: 1
+
+# Position rules (RESEARCH_PLAN 2.1). A position field holds a rule string or a list of rule strings.
+position_rule:
+  ebnf: |
+    position   = rule | rule { " and " rule } ;
+    rule       = "terminal(" axis ")"
+               | "axillary(" axis "," range ")"
+               | "extra_axillary(" axis "," range ")"
+               | "subapical_swelling(" axis ")"
+               | "node_whorl(" axis "," range ")"
+               | "embryonic"
+               | "adventitious(" on "," zone ")" ;
+    axis       = id ;                      (* id of an axes[] element, or "propagule" *)
+    on         = id ;                      (* id of an axis or root class *)
+    range      = int | int ".." int | zone ;
+    zone       = name from `zones` below ;
+    id         = letter { letter | digit | "_" } ;
+    int        = digit { digit } ;
+  # Regular expressions the schema and the checkers use (kept in sync by a test).
+  regex:
+    id: "[a-z][a-z0-9_]*"
+    int: "[0-9]+"
+    range: "(?:[0-9]+(?:\\.\\.[0-9]+)?|[a-z][a-z0-9_]*)"
+    rule: "(?:terminal\\([a-z][a-z0-9_]*\\)|axillary\\([a-z][a-z0-9_]*, ?(?:[0-9]+(?:\\.\\.[0-9]+)?|[a-z][a-z0-9_]*)\\)|extra_axillary\\([a-z][a-z0-9_]*, ?(?:[0-9]+(?:\\.\\.[0-9]+)?|[a-z][a-z0-9_]*)\\)|subapical_swelling\\([a-z][a-z0-9_]*\\)|node_whorl\\([a-z][a-z0-9_]*, ?(?:[0-9]+(?:\\.\\.[0-9]+)?|[a-z][a-z0-9_]*)\\)|embryonic|adventitious\\([a-z][a-z0-9_]*, ?[a-z][a-z0-9_]*\\))"
+  zones:
+    all: every node of the axis
+    any: any node (position not constrained further)
+    basal: lowest nodes of the axis
+    lower: lower part of the axis
+    mid: middle part of the axis
+    upper: upper part of the axis
+    uppermost: the uppermost node
+    top_below_terminal: top nodes just below the terminal inflorescence
+    below_ground: nodes that lie below the soil surface
+    lowest_above_ground: lowest above-ground nodes
+    hypocotyl: hypocotyl zone
+    buried_stem: buried part of the stem (transplants)
+    stem_base: base of the stem
+    stolon_junction: junction of stolon and stem
+    stolon_node: nodes of the stolon
+    tuber: surface of the (seed) tuber
+    every_third_after_first_truss: every third internode after the first truss (tomato sympodial rhythm)
+    previous_unit_uppermost_axil: axil of the uppermost leaf of the previous sympodial unit
+  axis_special_ids: [propagule]
+
+# Evidence flags (plan v0.3 section 0 and design 4.3).
+conf:
+  M: read in a mapped paper; needs src naming a map id (or a registry key of a mapped paper) and normally rows
+  L: located at snippet level (search result, abstract, extension page); needs src
+  E: estimate, never presented as sourced
+  "?": gap; v may be null, the model must use a declared fallback or refuse
+  D: design decision
+parametertable_confidence_map:
+  L: {conf: M}
+  "L?": {conf: M, note: uncertain read}
+  D: {conf: M, note: "derived: <formula>"}
+
+dist_types: [fixed, uniform, normal, lognormal, triangular, discrete, empirical]
+
+enums:
+  clade: [monocot, dicot]
+  photosynthesis: [C3, C4]
+  growth_habit: [determinate, indeterminate, intermediate]
+  plant_context: [isolated, in_stand]
+  propagule_type: [true_seed, caryopsis, seed_tuber, cutting, bulb, other]
+  germination: [epigeal, hypogeal, sprouting]
+  axis_role: [main, branch, sympodial_unit, tiller, stolon, rhizome, peduncle, rachis]
+  axis_growth: [monopodial, sympodial]
+  axis_terminates_in: [none, inflorescence, storage_organ]
+  tropism: [orthotropic, plagiotropic, diageotropic, plagiogravitropic, gravitropic]
+  leaf_type: [simple, compound]
+  sex: [perfect, male, female]
+  clock_form: [linear, beta, log_rate, table]
+  integration: [mean, sine, triangle]
+  variant_id: [F, B, S]
+  variant_name: {F: strict_fractal, B: botanical, S: functional}
+  variant_status: [available, planned]
+  fractal_mode: [anchored, free]
+  source_class: [A, B, C, plan, extension, standard, book, unknown]
+  source_status: [mapped, located, extension]
+  option_kind: [choice, integer, boolean, runtime]
+  management_event_kind: [removal, pruning, topping, hilling, harvest]
+  wavelength_nm: [532, 905, 1064, 1550]
+  optics_organ_class: [leaf, stem, fruit, storage_organ, inflorescence, soil]

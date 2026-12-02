@@ -1,0 +1,15 @@
+# Named potato parameter set 'Bintje' (stub). The plan names the set with potato-033 (Kooman 1995); the phyllochron of 'Bintje'
+# is from potato-002 (28 degC_day per leaf at base 0 degC).
+schema_version: "0.3"
+paramset: {id: bintje, crop: potato, status: stub, note: "only the phyllochron is named in the plan"}
+label: {en: Bintje, hu: Bintje}
+maps: [potato-033, potato-002]
+overrides:
+  "leaves.appearance.phyllochron":
+    v: 28
+    unit: degC_day
+    base_temp: {v: 0, unit: degC}
+    conf: M
+    src: [potato-002]
+    rows: ["potato-002:p7-8"]
+    note: "per leaf, 'Bintje'; potato-002 cites Vos & Biemond and Fleisher et al."

@@ -1,0 +1,63 @@
+// RGBA RenderTexture -> NV12 (BT.709, limited range) with optional vertical flip.
+// Y plane: W*H bytes, then interleaved UV plane: W*H/2 bytes. W must be a multiple of 4, H even.
+#pragma kernel CSY
+#pragma kernel CSUV
+
+Texture2D<float4> _Src;
+RWByteAddressBuffer _Dst;
+uint _W;
+uint _H;
+uint _Flip;    // 1: source row 0 is the bottom row
+uint _Encode;  // 1: source is an sRGB texture (sampled linear), encode to sRGB first
+
+float3 LinToSrgb(float3 c)
+{
+    return c <= 0.0031308 ? c * 12.92 : 1.055 * pow(c, 1.0 / 2.4) - 0.055;
+}
+
+float3 Fetch(uint x, uint row)
+{
+    uint sy = _Flip != 0 ? (_H - 1 - row) : row;
+    float3 c = saturate(_Src.Load(int3(x, sy, 0)).rgb);
+    return _Encode != 0 ? LinToSrgb(c) : c;
+}
+
+uint LumaByte(float3 s)
+{
+    float y = 16.0 + 219.0 * dot(s, float3(0.2126, 0.7152, 0.0722));
+    return (uint)clamp(round(y), 16.0, 235.0);
+}
+
+[numthreads(8, 8, 1)]
+void CSY(uint3 id : SV_DispatchThreadID)
+{
+    uint x0 = id.x * 4;
+    if (x0 >= _W || id.y >= _H) return;
+    uint v = 0;
+    [unroll] for (uint i = 0; i < 4; i++)
+        v |= LumaByte(Fetch(x0 + i, id.y)) << (8 * i);
+    _Dst.Store(id.y * _W + x0, v);
+}
+
+uint2 ChromaBytes(uint x, uint row)
+{
+    float3 s = 0.25 * (Fetch(x, row) + Fetch(x + 1, row) + Fetch(x, row + 1) + Fetch(x + 1, row + 1));
+    float y = dot(s, float3(0.2126, 0.7152, 0.0722));
+    float cb = (s.b - y) / 1.8556;
+    float cr = (s.r - y) / 1.5748;
+    uint u = (uint)clamp(round(128.0 + 224.0 * cb), 16.0, 240.0);
+    uint v = (uint)clamp(round(128.0 + 224.0 * cr), 16.0, 240.0);
+    return uint2(u, v);
+}
+
+[numthreads(8, 8, 1)]
+void CSUV(uint3 id : SV_DispatchThreadID)
+{
+    uint x0 = id.x * 4;
+    uint row = id.y * 2;
+    if (x0 >= _W || row >= _H) return;
+    uint2 a = ChromaBytes(x0, row);
+    uint2 b = ChromaBytes(x0 + 2, row);
+    uint v = a.x | (a.y << 8) | (b.x << 16) | (b.y << 24);
+    _Dst.Store(_W * _H + id.y * _W + x0, v);
+}

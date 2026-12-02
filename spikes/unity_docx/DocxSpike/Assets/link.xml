@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="DocumentFormat.OpenXml" preserve="all"/>
+  <assembly fullname="DocumentFormat.OpenXml.Framework" preserve="all"/>
+  <assembly fullname="System.IO.Packaging" preserve="all"/>
+</linker>

@@ -1,0 +1,452 @@
+# Maize crop template (schema v0.3), transcribed from RESEARCH_PLAN.md v0.3 section 2.5 (+ 2.2 options, 3.6, 4, 7).
+# Flags: M = read in mapped paper (src = map id, rows = source_id:page), L = located (src = registry key), E = estimate,
+#        "?" = gap (v null), D = design decision. Ranges without a default in the plan: v = midpoint (stated in note).
+# Lines the plan states without a flag are transcribed as E with the note "plan states no flag".
+schema_version: "0.3"
+crop:
+  id: maize
+  label: {en: "Maize", hu: "Kukorica"}
+  common_name: {v: maize, conf: D, note: "label of the crop, declared by the plan"}
+  scientific_name: {v: Zea mays L., conf: D, note: "taxonomic identity declared by the plan"}
+  family: {v: Poaceae, conf: D, note: "declared by the plan"}
+  clade: {v: monocot, conf: D, note: "declared by the plan"}
+  photosynthesis: {v: C4, conf: D, note: "declared by the plan"}
+variant:
+  type_or_cultivar: {v: "temperate dent hybrid, single ear", conf: E}
+  growth_habit: {v: determinate, conf: E, note: "plan states no flag"}
+  genotype_class: {v: hybrid, conf: D, note: "default of the genotype-class option (plan 2.2)"}
+scenario:
+  plant_context: {v: in_stand, conf: D, note: "default of the plant-context option (plan 2.2)"}
+propagule:
+  type: {v: "caryopsis (kernel, a true seed with fused fruit coat)", conf: E, note: "plan states no flag"}
+  germination: {v: hypogeal, conf: L, src: [Purdue], note: "order is radicle, then coleoptile with plumule, then 3-4 lateral seminal roots"}
+  mesocotyl:
+    function: {v: "elongates to lift the coleoptile to the surface", conf: L, src: [Purdue]}
+    crown_depth: {v: 1.6, min: 1.3, max: 1.9, unit: cm, conf: L, src: [Purdue], note: "crown settles about 1.3-1.9 cm below the surface; v = midpoint, no default in plan"}
+  emergence_thermal_time:
+    original: {v: 110, min: 100, max: 120, unit: degF_day, base_temp: {v: 50, unit: degF}, conf: L, src: [Purdue, OSU], note: "GDD in degF, base 50 degF; v = midpoint, no default in plan"}
+    converted: {v: 61.5, min: 56, max: 67, unit: degC_day, base_temp: {v: 10, unit: degC}, conf: L, src: [Purdue, OSU], note: "100-120 GDD (degF) = 56-67 degC_day base 10 degC; v = midpoint, no default in plan"}
+axes:
+  - id: culm
+    role: {v: main, conf: D, note: "axis class"}
+    arises_from: {v: embryonic, conf: E, note: "plumule of the embryo; plan states no flag"}
+    growth: {v: monopodial, conf: L, src: [Bortiri07]}
+    determinate: {v: true, conf: L, src: [Bortiri07]}
+    terminates_in: {v: inflorescence, conf: L, src: [Bortiri07], note: "tassel"}
+    phytomer_count: {v: 19, min: 16, max: 22, unit: count, conf: E, note: "leaves; v = midpoint, no default in plan"}
+    leaves_above_ear:
+      v: 5.4
+      min: 5.1
+      max: 5.7
+      unit: count
+      conf: M
+      src: [maize-021]
+      rows: ["maize-021:p4", "maize-021:p8"]
+      note: "hybrids 5.1-5.7 (default genotype class); v = midpoint, no default in plan"
+    leaves_above_ear_inbred_panel:
+      v: 5.29
+      unit: count
+      pm: {v: 0.81, unit: count, note: "'+-' as written in the plan; SD or SE not stated"}
+      conf: M
+      src: [maize-020]
+      rows: ["maize-020:p5"]
+      note: "inbred panel"
+    leaves_above_ear_treatment_means:
+      v: 5.35
+      min: 4.5
+      max: 6.2
+      unit: count
+      conf: M
+      src: [maize-021]
+      rows: ["maize-021:p4", "maize-021:p8"]
+      note: "treatment means; v = midpoint, no default in plan"
+    leaves_above_ear_confirmed_range:
+      v: 5.5
+      min: 4
+      max: 7
+      unit: count
+      conf: M
+      src: [maize-020, maize-021]
+      rows: ["maize-020:p5", "maize-021:p4"]
+      note: "the v0.1 range 4-7 is confirmed by the two papers (plan 2.5); v = midpoint, no default in plan"
+    phyllotaxis:
+      type: {v: distichous, conf: L, src: [scoping_snippet], note: "weak, review snippet; Sharman42 to confirm"}
+      divergence_deg: {v: 180, unit: deg, conf: L, src: [scoping_snippet], note: "weak, review snippet; Sharman42 to confirm"}
+    internode: {profile: {v: "basal internodes short and below ground, bearing crown roots; upper ones elongate in sequence", conf: L, src: [Fournier00]}}
+    height: {v: 2.5, min: 2, max: 3, unit: m, conf: E, note: "v = midpoint, no default in plan"}
+  - id: tiller
+    role: {v: tiller, conf: D, note: "axis class"}
+    arises_from: {v: "axillary(culm, basal)", conf: E, note: "basal nodes; plan states no flag"}
+    suppressed: {v: true, conf: E, note: "usually suppressed in hybrids grown in stands"}
+  - id: ear_shank
+    role: {v: branch, conf: D, note: "axis class; carries the ear"}
+    arises_from: {v: "axillary(culm, mid)", conf: E, note: "mid-stem nodes; plan states no flag"}
+    ear_shoots_started: {v: 2.5, min: 2, max: 3, unit: count, conf: L, src: [scoping_snippet], note: "2-3 ear shoots start; weak, review snippet; v = midpoint, no default in plan"}
+    ear_shoots_developing: {v: 1, unit: count, conf: L, src: [scoping_snippet], note: "normally one develops; weak, review snippet"}
+    structure: {v: "short internodes, husk leaves", conf: E, note: "plan states no flag"}
+    terminates_in: {v: inflorescence, conf: E, note: "ear; plan states no flag"}
+leaves:
+  type: {v: simple, conf: E, note: "plan states no flag"}
+  parts: {v: [sheath, ligule, auricles, blade, midrib], conf: L, src: [Ritchie-Hanway]}
+  venation: {v: parallel, conf: L, src: [Ritchie-Hanway]}
+  leaf1_tip: {v: rounded, conf: L, src: [Ritchie-Hanway], note: "leaf 1 has a rounded tip"}
+  shape_model: {v: "width as a function of distance from tip", conf: L, src: [Prevot91, Stewart99]}
+  size_by_rank: {v: "bell-shaped area profile", conf: L, src: [Dwyer86]}
+  appearance:
+    model: {v: bilinear, conf: M, src: [maize-017], rows: ["maize-017:p1", "maize-017:p4"], note: "98 datasets of modern hybrids"}
+    phyllochron_phase1: {v: 57.9, unit: degC_day, pm: {v: 7.5, unit: degC_day, note: "'+-' as written in the plan"}, base_temp: {v: 8, unit: degC}, conf: M, src: [maize-017], rows: ["maize-017:p1", "maize-017:p4"], note: "per leaf, up to the switch leaf; 98 datasets of modern hybrids"}
+    phyllochron_phase2: {v: 30.9, unit: degC_day, pm: {v: 5.7, unit: degC_day, note: "'+-' as written in the plan"}, base_temp: {v: 8, unit: degC}, conf: M, src: [maize-017], rows: ["maize-017:p1", "maize-017:p4"], note: "per leaf, after the switch leaf"}
+    switch_leaf: {v: 9.8, unit: count, pm: {v: 1.2, unit: count, note: "'+-' as written in the plan"}, conf: M, src: [maize-017], rows: ["maize-017:p1", "maize-017:p4"], note: "leaf at which the phyllochron changes"}
+    cited_alternative:
+      phyllochron_phase1: {v: 52, unit: degC_day, conf: L, src: [maize-017], note: "cited alternative; plan gives no separate tag, verify page in maize-017"}
+      phyllochron_phase2: {v: 36, unit: degC_day, conf: L, src: [maize-017], note: "cited alternative; plan gives no separate tag, verify page in maize-017"}
+    apsim_default:
+      phyllochron_phase1: {v: 65, unit: degC_day, conf: L, src: [maize-017], note: "APSIM default as cited; plan gives no separate tag, verify page in maize-017"}
+      phyllochron_phase2: {v: 35, unit: degC_day, conf: L, src: [maize-017], note: "APSIM default as cited; plan gives no separate tag, verify page in maize-017"}
+roots:
+  classes:
+    - id: primary
+      label: {en: "Primary root", hu: "Elsődleges gyökér"}
+      origin: {v: embryonic, conf: E, note: "plan states no flag"}
+      count: {v: 1, unit: count, conf: E, note: "plan states no flag"}
+    - id: seminal
+      label: {en: "Seminal roots", hu: "Szeminális gyökerek"}
+      origin: {v: embryonic, conf: L, src: [Purdue, Hochholdinger04], note: "scutellar node"}
+      count: {v: 3.5, min: 3, max: 4, unit: count, conf: L, src: [Purdue, Hochholdinger04], note: "variable by genotype; v = midpoint, no default in plan"}
+    - id: crown
+      label: {en: "Crown roots", hu: "Koronagyökerek"}
+      origin: {v: "node_whorl(culm, below_ground)", conf: L, src: [Hochholdinger04]}
+      whorls: {v: 6, unit: count, conf: L, src: [Hochholdinger04], note: "about 6; Hochholdinger04 citing Hoppe86"}
+    - id: brace
+      label: {en: "Brace roots", hu: "Támasztógyökerek"}
+      origin: {v: "node_whorl(culm, lowest_above_ground)", conf: L, src: [Hochholdinger04]}
+      whorls: {v: 2.5, min: 2, max: 3, unit: count, conf: L, src: [Hochholdinger04], note: "same source as crown; v = midpoint, no default in plan"}
+  shoot_borne_total: {v: 70, min: 5, max: 70, unit: count, conf: L, src: [Hochholdinger04, Hochholdinger18], note: "about 70 roots per plant, range 5 to 70+ by genotype"}
+  onset: {v: "crown whorls from 3-4 weeks after germination; more roots per whorl at higher nodes", conf: L, src: [scoping_snippet]}
+  max_depth: {v: 138.5, min: 120, max: 157, unit: cm, conf: L, src: [Ordonez18], note: "Iowa, limited by water table; v = midpoint, no default in plan"}
+  root_front_velocity_phase1: {v: 0.62, unit: "cm per day", conf: L, src: [Ordonez18], note: "to V5"}
+  root_front_velocity_phase2: {v: 3.12, unit: "cm per day", conf: L, src: [Ordonez18], note: "from V5 to about V18 (860 degC_day after planting)"}
+storage_organs: []
+inflorescences:
+  - id: tassel
+    sex: {v: male, conf: E, note: "plan states no flag"}
+    position: {v: "terminal(culm)", conf: L, src: [Bortiri07], note: "culm terminates in the tassel"}
+    structure: {v: "central spike plus long lateral branches at the base; paired spikelets, two florets each", conf: L, src: [Bortiri07]}
+    branch_number: {v: 17.5, min: 5, max: 30, unit: count, conf: E, note: "v = midpoint, no default in plan"}
+  - id: ear
+    sex: {v: female, conf: E, note: "plan states no flag"}
+    position: {v: "axillary(culm, 12..14)", conf: L, src: [scoping_snippet], note: "about node 12-14 from the base; weak snippet"}
+    leaves_below_tassel: {v: 5.5, min: 4, max: 7, unit: count, conf: L, src: [Cui17], note: "4-7 leaves below the tassel; v = midpoint, no default in plan"}
+    structure: {v: "thick axis (cob) with paired spikelets, one floret each", conf: L, src: [Bortiri07]}
+    kernel_rows: {v: 14, min: 8, max: 20, unit: count, conf: L, src: [scoping_snippet], note: "even in number; weak, scoping snippets; v = midpoint, no default in plan"}
+    kernels_per_row: {v: 37.5, min: 30, max: 45, unit: count, conf: E, note: "v = midpoint, no default in plan"}
+    silks: {v: "one style per ovule, emerging at the husk tip", conf: L, src: [scoping_snippet]}
+fruits_seeds:
+  - id: kernel
+    type: {v: caryopsis, conf: E, note: "kernel on the ear; plan states no flag"}
+    borne_on: {v: ear, conf: D, note: "kernel lattice on the cob"}
+yield:
+  organ: {v: kernel on the ear, conf: D, note: "yield organ of maize (hard anchor, CLAUDE.md rule 4)"}
+  location:
+    above_ground: {v: true, conf: D, note: "hard anchor"}
+    borne_on: {v: ear_shank, conf: D, note: "hard anchor: ear in a mid-stem leaf axil, ~5 leaves below the tassel (CLAUDE.md rule 4)"}
+    position: {v: "axillary(culm, mid)", conf: D, note: "hard anchor"}
+  requires_pollination: {v: true, conf: D, note: "wind pollination, tassel to silk"}
+  inflorescence: {v: ear, conf: D, note: "obligatory flower to yield coupling (plan 2.7)"}
+  number_per_plant: {v: 550, min: 400, max: 700, unit: count, conf: E, note: "kernels on one ear; v = midpoint, no default in plan", ears: {v: 1, unit: count, note: "one ear"}}
+  kernel_set: {v: full, conf: D, note: "default of the kernel-set option (plan 2.2)"}
+  kernel_type: {v: yellow_dent, conf: D, note: "default of the kernel-type option (plan 2.2)"}
+phenology:
+  master_scale: {v: BBCH maize, conf: L, src: [Lancashire91, Meier18]}
+  alias_scales: {v: [V/R leaf-collar staging, Ritchie-Hanway], conf: L, src: [Ritchie-Hanway], note: "VE, V1..Vn, VT, R1 silking .. R6 black layer"}
+  bbch_codes_note: {v: "BBCH maize codes recalled for orientation, to be checked against Meier (2018)", conf: E}
+  milestones:
+    r1_vt: {v: 790, unit: degC_day, base_temp: {v: 10, unit: degC}, conf: L, src: [OSU, Wisconsin], note: "R1 about 1420 GDD degF = 790 degC_day"}
+    r1_vt_original: {v: 1420, unit: degF_day, base_temp: {v: 50, unit: degF}, conf: L, src: [OSU, Wisconsin]}
+    r2_r5: {v: null, conf: "?", unit: degC_day, note: "R2-R5 blister, milk, dough, dent lie between R1 and R6; no value in plan"}
+    r6: {v: 1385, min: 1300, max: 1470, unit: degC_day, base_temp: {v: 10, unit: degC}, conf: L, src: [OSU, Wisconsin], note: "R6 about 2350-2650 GDD degF = 1300-1470 degC_day; hybrid dependent; v = midpoint, no default in plan"}
+    r6_original: {v: 2500, min: 2350, max: 2650, unit: degF_day, base_temp: {v: 50, unit: degF}, conf: L, src: [OSU, Wisconsin], note: "v = midpoint, no default in plan"}
+    r6_after_r1: {v: 60, min: 55, max: 65, unit: d, conf: L, src: [OSU, Wisconsin], note: "hybrid dependent; v = midpoint, no default in plan"}
+  stages:
+    - {id: dry_seed, bbch: "00", scale: BBCH, label: {en: Dry seed, hu: Száraz mag}, note: {v: "BBCH code recalled, to be checked against Meier (2018)", conf: E}}
+    - {id: radicle, bbch: "05", scale: BBCH, label: {en: Radicle emerged, hu: Gyököcske megjelent}, note: {v: "BBCH code recalled, to be checked against Meier (2018)", conf: E}}
+    - {id: coleoptile, bbch: "07", scale: BBCH, label: {en: Coleoptile emerged, hu: Coleoptile megjelent}, note: {v: "BBCH code recalled, to be checked against Meier (2018)", conf: E}}
+    - {id: emergence, bbch: "09", scale: "V/R VE", label: {en: Emergence (VE), hu: Kelés (VE)}, timing: {v: 61.5, min: 56, max: 67, unit: degC_day, base_temp: {v: 10, unit: degC}, conf: L, src: [Purdue], note: "converted from degF; v = midpoint, no default in plan"}}
+    - {id: leaf_development, bbch: "10-19", scale: "V/R V1..Vn", label: {en: Leaf development (V1..Vn), hu: Levélfejlődés (V1..Vn)}, timing: {v: "57.9 degC_day per leaf up to leaf 9.8, then 30.9 (base 8 degC)", conf: M, src: [maize-017], rows: ["maize-017:p1"], note: "values in leaves.appearance; these use base 8 degC, not 10"}}
+    - {id: stem_elongation, bbch: "30-39", scale: BBCH, label: {en: Stem elongation, hu: Szárnyúlás}, note: {v: "BBCH code recalled, to be checked against Meier (2018)", conf: E}}
+    - {id: tassel_emergence, bbch: "51-59", scale: "V/R VT", label: {en: Tassel emergence (VT), hu: Bugavirágzat megjelenése (VT)}, timing: {v: "about 790 degC_day (R1 milestone)", conf: L, src: [OSU], note: "VT tasselling and R1 silking, BBCH 59-65 approximate"}}
+    - {id: flowering, bbch: "61-69", scale: "V/R R1", label: {en: Flowering and silking (R1), hu: Virágzás és szálasodás (R1)}, timing: {v: "about 790 degC_day", conf: L, src: [OSU], note: "male: pollen shed; female: stigmata visible"}}
+    - {id: kernel_development, bbch: "71-79", scale: "V/R R2-R5", label: {en: Kernel development (R2-R5), hu: Szemfejlődés (R2-R5)}, timing: {v: null, conf: "?", note: "between R1 and R6"}}
+    - {id: ripening, bbch: "83-89", scale: "V/R R6", label: {en: "Ripening, physiological maturity (R6, BBCH 87)", hu: "Érés, élettani érettség (R6, BBCH 87)"}, timing: {v: "1300-1470 degC_day; 55-65 days after R1", conf: L, src: [OSU, Wisconsin], note: "hybrid dependent; see phenology.milestones"}}
+    - {id: senescence, bbch: "97-99", scale: BBCH, label: {en: Senescence, hu: Öregedés}, note: {v: "BBCH code recalled, to be checked against Meier (2018)", conf: E}}
+  triggers:
+    - id: tassel_on
+      stage: {v: tassel_emergence, conf: D}
+      trigger: {v: "leaf number reaches final leaf number", conf: D, note: "plan section 4 scheduling table"}
+      effect: {v: "tassel (BBCH 5x, VT)", conf: D}
+    - id: silking
+      stage: {v: flowering, conf: D}
+      trigger: {v: "thermal time to silking", conf: D}
+      effect: {v: "ear silks emerge base to tip (R1); kernel module on after pollination event", conf: D}
+    - id: kernel_fill
+      stage: {v: ripening, conf: D}
+      trigger: {v: "thermal time from R1", conf: D}
+      effect: {v: "kernel fill, black layer (R6, BBCH 87), senescence", conf: D}
+clocks:
+  - id: leaf_appearance_base8
+    process: leaf_appearance
+    form: linear
+    role: default
+    label: {en: "Leaf appearance, base 8 degC (bilinear phyllochron)", hu: "Levélmegjelenés, 8 degC alaphőmérséklet (kétszakaszos filokron)"}
+    parameters:
+      base: {v: 8, unit: degC, conf: M, src: [maize-017], rows: ["maize-017:p1", "maize-017:p4"]}
+    note: {v: "bilinear phyllochron; phase values, switch leaf and ranges are in leaves.appearance", conf: M, src: [maize-017]}
+  - id: milestones_base10
+    process: emergence_and_reproductive_milestones
+    form: linear
+    role: default
+    label: {en: "Emergence and reproductive milestones, base 10 degC", hu: "Kelés és generatív mérföldkövek, 10 degC alaphőmérséklet"}
+    parameters:
+      base: {v: 10, unit: degC, conf: L, src: [Purdue, OSU], note: "milestones from extension sources keep their own clock, not the base 8 of leaf appearance"}
+biomass:
+  leaf:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+    specific_leaf_area: {v: null, conf: "?", unit: cm2_per_g, note: "no value in plan; see evidence report"}
+  stem:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+  root:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+  kernel:
+    tissue_density: {v: null, conf: "?", unit: g_cm3, note: "no value in plan; see evidence report"}
+    dry_matter_fraction: {v: null, conf: "?", unit: g_per_g, note: "no value in plan; see evidence report"}
+optics:
+  organ_classes:
+    leaf: &optics_unknown
+      reflectance:
+        "532": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+        "905": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+        "1064": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+        "1550": {v: null, conf: "?", unit: "1", note: "no value in plan"}
+    stem: *optics_unknown
+    fruit: *optics_unknown
+    inflorescence: *optics_unknown
+    soil: *optics_unknown
+physiology:
+  radiation_use_efficiency: {v: null, conf: "?", note: "variant S placeholder; candidate source shared-050 (GreenLab, with a maize set)"}
+  maintenance_respiration: {v: null, conf: "?", note: "variant S placeholder"}
+  partitioning: {v: null, conf: "?", note: "variant S placeholder"}
+stress_response:
+  water_stress: {v: null, conf: "?", note: "multiplier from a weather file's optional stress index; no value in plan"}
+  nitrogen_stress: {v: null, conf: "?", note: "multiplier from a weather file's optional stress index; no value in plan"}
+management_events: []
+scenario_options:
+  - id: genotype_class
+    label: {en: "Genotype class", hu: "Genotípus-osztály"}
+    kind: choice
+    default: hybrid
+    values:
+      - id: hybrid
+        label: {en: "hybrid", hu: "hibrid"}
+      - id: inbred
+        label: {en: "inbred", hu: "beltenyésztett vonal"}
+        overrides:
+          "variant.genotype_class": {v: inbred, conf: D}
+          "axes[culm].leaves_above_ear": {v: 5.29, unit: count, pm: {v: 0.81, unit: count, note: "'+-' as written in the plan"}, conf: M, src: [maize-020], rows: ["maize-020:p5"], note: "inbred panel"}
+          "axes[culm].phytomer_count": {v: null, conf: "?", unit: count, note: "no inbred leaf-number value in plan"}
+          "axes[culm].height": {v: null, conf: "?", unit: m, note: "no inbred height in plan"}
+          "yield.number_per_plant": {v: null, conf: "?", note: "no inbred ear and kernel numbers in plan"}
+  - id: tillers
+    label: {en: "Tillers", hu: "Bokrosodás"}
+    kind: choice
+    default: "off"
+    note: "branching and tillering probabilities have no template values yet"
+    values:
+      - id: "off"
+        label: {en: "off", hu: "kikapcsolva"}
+        overrides:
+          "axes[tiller].suppressed": {v: true, conf: D}
+      - id: "on"
+        label: {en: "on", hu: "bekapcsolva"}
+        overrides:
+          "axes[tiller].suppressed": {v: false, conf: D}
+  - id: ears
+    label: {en: "Ears", hu: "Csövek"}
+    kind: choice
+    default: one
+    values:
+      - id: one
+        label: {en: "one", hu: "egy"}
+        overrides:
+          "axes[ear_shank].ear_shoots_developing": {v: 1, unit: count, conf: D}
+      - id: two
+        label: {en: "two", hu: "kettő"}
+        overrides:
+          "axes[ear_shank].ear_shoots_developing": {v: 2, unit: count, conf: D}
+  - id: kernel_set
+    label: {en: "Kernel set", hu: "Szemkötődés"}
+    kind: choice
+    default: full
+    values:
+      - id: full
+        label: {en: "full", hu: "teljes"}
+        overrides:
+          "yield.kernel_set": {v: full, conf: D}
+      - id: tip_abortion
+        label: {en: "tip abortion", hu: "csúcsi szemelhalás"}
+        overrides:
+          "yield.kernel_set": {v: tip_abortion, conf: D}
+  - id: kernel_type
+    label: {en: "Kernel type", hu: "Szemtípus"}
+    kind: choice
+    default: yellow_dent
+    values:
+      - id: yellow_dent
+        label: {en: "yellow dent", hu: "sárga fogazott"}
+        overrides:
+          "yield.kernel_type": {v: yellow_dent, conf: D}
+      - id: white_dent
+        label: {en: "white dent", hu: "fehér fogazott"}
+        overrides:
+          "yield.kernel_type": {v: white_dent, conf: D}
+      - id: flint
+        label: {en: "flint", hu: "kovás"}
+        overrides:
+          "yield.kernel_type": {v: flint, conf: D}
+  - id: paramset
+    label: {en: "Parameter set", hu: "Paraméterkészlet"}
+    kind: choice
+    default: generic
+    values:
+      - id: generic
+        label: {en: "generic", hu: "általános"}
+      - id: modern_hybrid
+        label: {en: "modern hybrid", hu: "modern hibrid"}
+        paramset: modern_hybrid
+  - id: environment
+    label: {en: "Environment", hu: "Környezet"}
+    kind: runtime
+    default: null
+    values:
+      - id: chamber_preset
+        label: {en: "constant chamber preset", hu: "állandó klímakamra-előbeállítás"}
+      - id: synthetic_season
+        label: {en: "synthetic season for a site and sowing date", hu: "szintetikus évjárat helyszínre és vetési napra"}
+      - id: weather_file
+        label: {en: "daily weather file", hu: "napi időjárásfájl"}
+  - id: plant_context
+    label: {en: "Plant context", hu: "Növényi környezet"}
+    kind: choice
+    default: in_stand
+    note: "branching and tillering probabilities have no template values yet"
+    values:
+      - id: in_stand
+        label: {en: "in-stand phenotype", hu: "állományban nevelt fenotípus"}
+        overrides:
+          "scenario.plant_context": {v: in_stand, conf: D}
+      - id: isolated
+        label: {en: "isolated plant", hu: "egyedül álló növény"}
+        overrides:
+          "scenario.plant_context": {v: isolated, conf: D}
+  - id: random_seed
+    label: {en: "Random seed", hu: "Véletlenszám-mag"}
+    kind: runtime
+    default: null
+  - id: ensemble_size
+    label: {en: "Ensemble size", hu: "Ensemble-méret"}
+    kind: runtime
+    default: null
+    note: "30 seeds for statistics"
+  - id: run_length
+    label: {en: "Run length", hu: "Futtatási hossz"}
+    kind: runtime
+    default: null
+    note: "to full senescence"
+paramsets: [modern_hybrid]
+model_variants:
+  - {id: F, name: strict_fractal, status: planned, derived_file: maize.variants.yaml, fractal_modes: [anchored, free], note: {v: "the culm is a chain and the ear a lattice; variant F reports the trivial dimension instead of inventing recursion (plan 3.6)", conf: D}}
+  - {id: B, name: botanical, status: planned, recommended: true, derived_file: maize.variants.yaml}
+  - {id: S, name: functional, status: planned, derived_file: maize.variants.yaml}
+validation_ranges:
+  - id: final_leaf_number
+    metric: final leaf number
+    label: {en: "Final leaf number", hu: "Végleges levélszám"}
+    range: {v: 19, min: 16, max: 22, unit: count, conf: E, note: "v = midpoint, no default in plan"}
+  - id: leaves_above_ear_inbred
+    metric: leaves above the primary ear, inbreds
+    label: {en: "Leaves above the ear (inbreds)", hu: "Levelek száma a cső felett (beltenyésztett)"}
+    range: {v: 5.29, unit: count, pm: {v: 0.81, unit: count, note: "'+-' as written in the plan; SD or SE not stated"}, conf: M, src: [maize-020], rows: ["maize-020:p5"], note: "inbred panel"}
+  - id: leaves_above_ear_hybrid
+    metric: leaves above the primary ear, hybrids
+    label: {en: "Leaves above the ear (hybrids)", hu: "Levelek száma a cső felett (hibridek)"}
+    range: {v: 5.4, min: 5.1, max: 5.7, unit: count, conf: M, src: [maize-021], rows: ["maize-021:p4"], note: "v = midpoint, no default in plan"}
+  - id: phyllochron_phase1
+    metric: phyllochron before the switch leaf (base 8 degC)
+    label: {en: "Phyllochron, first phase", hu: "Filokron, első szakasz"}
+    range: {v: 57.9, unit: degC_day, conf: M, src: [maize-017], rows: ["maize-017:p1", "maize-017:p4"], base_temp: {v: 8, unit: degC}}
+  - id: phyllochron_phase2
+    metric: phyllochron after the switch leaf (base 8 degC)
+    label: {en: "Phyllochron, second phase", hu: "Filokron, második szakasz"}
+    range: {v: 30.9, unit: degC_day, conf: M, src: [maize-017], rows: ["maize-017:p1", "maize-017:p4"], base_temp: {v: 8, unit: degC}}
+  - id: shoot_box_dimension_2d
+    metric: 2-D box-counting dimension of the whole shoot
+    label: {en: "Shoot box-counting dimension (2-D)", hu: "Hajtás box-counting dimenziója (2D)"}
+    range: {v: 1.165, min: 1.07, max: 1.26, unit: "1", conf: M, src: [shared-063], rows: ["shared-063:p131-139"], note: "4-5 leaf stage to tasselling; figure read-offs; v = midpoint, no default in plan"}
+  - id: crown_whorls
+    metric: crown whorls
+    label: {en: "Crown whorls", hu: "Koronagyökér-gyűrűk"}
+    range: {v: 6, unit: count, conf: L, src: [Hochholdinger04], note: "about 6"}
+  - id: brace_whorls
+    metric: brace whorls
+    label: {en: "Brace whorls", hu: "Támasztógyökér-gyűrűk"}
+    range: {v: 2.5, min: 2, max: 3, unit: count, conf: L, src: [Hochholdinger04], note: "v = midpoint, no default in plan"}
+  - id: max_root_depth
+    metric: maximum root depth
+    label: {en: "Maximum root depth", hu: "Maximális gyökérmélység"}
+    range: {v: 138.5, min: 120, max: 157, unit: cm, conf: L, src: [Ordonez18], note: "v = midpoint, no default in plan"}
+  - id: kernel_rows
+    metric: kernel rows (even)
+    label: {en: "Kernel rows (even)", hu: "Szemsorok száma (páros)"}
+    range: {v: 14, min: 8, max: 20, unit: count, conf: L, src: [scoping_snippet], note: "v = midpoint, no default in plan"}
+  - id: peak_lai
+    metric: peak LAI at 7-9 plants per m2
+    label: {en: "Peak LAI (7-9 plants per m2)", hu: "Maximális LAI (7-9 növény/m2)"}
+    range: {v: 5, min: 4, max: 6, unit: "1", conf: E, note: "v = midpoint, no default in plan"}
+fractal_descriptors_expected:
+  shoot:
+    box_counting_2d: {v: 1.165, min: 1.07, max: 1.26, unit: "1", conf: M, src: [shared-063], rows: ["shared-063:p131-139"], note: "2-D box-counting dimension, 4-5 leaf stage to tasselling, one hybrid, mostly figure read-offs; v = midpoint, no default in plan"}
+  roots:
+    box_counting: {v: null, conf: "?", unit: "1", note: "no value in hand"}
+render_hints:
+  palette: {v: null, conf: "?", note: "no value in plan"}
+  hero_stage: {v: null, conf: "?", note: "no value in plan"}
+  cutaway: {v: null, conf: "?", note: "no value in plan"}
+open_questions:
+  - "Maize architecture models (ADEL-maize, Espana 1999, Prevot 1991, GRAAL, Pages 1989) are not in hand; tillers, prolificacy, kernel rows and kernel counts are almost uncovered (plan 5.8, gap 2)."
+  - "BBCH maize codes are recalled and must be checked against Meier (2018) (plan 2.5)."
+  - "Root fractal dimension: no value in hand (plan 5.8, gap 1)."
+  - "R2-R5 thermal-time milestones between R1 and R6 are not in the plan."
+  - "Inbred leaf number, height, ear and kernel numbers have no values (only maize-020 gives inbred leaves above the ear)."
+sources:
+  - Bortiri07
+  - Cui17
+  - Dwyer86
+  - Fournier00
+  - Hochholdinger04
+  - Hochholdinger18
+  - Lancashire91
+  - Meier18
+  - OSU
+  - Ordonez18
+  - Prevot91
+  - Purdue
+  - Ritchie-Hanway
+  - Stewart99
+  - Wisconsin
+  - maize-017
+  - maize-020
+  - maize-021
+  - scoping_snippet
+  - shared-063

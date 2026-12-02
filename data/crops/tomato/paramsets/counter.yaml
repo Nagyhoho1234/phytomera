@@ -1,0 +1,7 @@
+# Named tomato parameter set 'Counter' (stub). The plan names the cultivar pair 'Counter' and 'Calypso' with the maps
+# tomato-056 and tomato-072; which of the two maps holds which cultivar is not stated in the plan.
+schema_version: "0.3"
+paramset: {id: counter, crop: tomato, status: stub, note: "no overrides yet; the plan names none for this set"}
+label: {en: Counter, hu: Counter}
+maps: [tomato-056, tomato-072]
+overrides: {}

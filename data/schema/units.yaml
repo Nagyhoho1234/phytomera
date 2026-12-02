@@ -1,0 +1,74 @@
+# Unit table for crop templates (WP-02, schema v0.3). YAML 1.2, UTF-8.
+#
+# symbol -> {dimension, si_unit, factor, offset}
+#   SI value = value * factor + offset      (offset only for temperature scales)
+# `canonical` names the unit a value is normalised to before it enters the core
+# (step 6 of the load pipeline, design 4.3). Original values stay in the provenance record.
+# Thermal time is kept in degC_day (not K s): that is the unit of every mapped source; the SI factor
+# is given for completeness (1 degC_day = 86400 K s).
+#
+# `degF_day` converts to `degC_day` by division by 1.8 (RESEARCH_PLAN section 4, "unit trap").
+version: 1
+dimensions:
+  length:             {si_unit: m,        canonical: m}
+  time:               {si_unit: s,        canonical: d}
+  thermal_time:       {si_unit: K s,      canonical: degC_day}
+  temperature:        {si_unit: K,        canonical: degC}
+  count:              {si_unit: "1",      canonical: count}
+  angle:              {si_unit: rad,      canonical: deg}
+  ratio:              {si_unit: "1",      canonical: "1"}
+  area:               {si_unit: m2,       canonical: m2}
+  mass:               {si_unit: kg,       canonical: g}
+  density:            {si_unit: kg m-3,   canonical: g_cm3}
+  rate:               {si_unit: s-1,      canonical: per_day}
+  length_per_thermal_time: {si_unit: m K-1 s-1, canonical: "mm per degC_day"}
+  length_per_time:    {si_unit: m s-1,    canonical: "cm per day"}
+  length_density:     {si_unit: m m-2,    canonical: "km per m2"}
+  area_per_mass:      {si_unit: m2 kg-1,  canonical: cm2_per_g}
+  mass_fraction:      {si_unit: "1",      canonical: g_per_g}
+units:
+  # length
+  mm:   {dimension: length, si_unit: m, factor: 0.001, offset: 0}
+  cm:   {dimension: length, si_unit: m, factor: 0.01, offset: 0}
+  m:    {dimension: length, si_unit: m, factor: 1.0, offset: 0}
+  km:   {dimension: length, si_unit: m, factor: 1000.0, offset: 0}
+  # area
+  mm2:  {dimension: area, si_unit: m2, factor: 1.0e-6, offset: 0}
+  cm2:  {dimension: area, si_unit: m2, factor: 1.0e-4, offset: 0}
+  m2:   {dimension: area, si_unit: m2, factor: 1.0, offset: 0}
+  # time
+  s:    {dimension: time, si_unit: s, factor: 1.0, offset: 0}
+  h:    {dimension: time, si_unit: s, factor: 3600.0, offset: 0}
+  d:    {dimension: time, si_unit: s, factor: 86400.0, offset: 0}
+  week: {dimension: time, si_unit: s, factor: 604800.0, offset: 0}
+  # thermal time
+  degC_day: {dimension: thermal_time, si_unit: K s, factor: 86400.0, offset: 0}
+  degF_day: {dimension: thermal_time, si_unit: K s, factor: 48000.0, offset: 0, to: degC_day, divisor: 1.8}
+  # temperature
+  degC: {dimension: temperature, si_unit: K, factor: 1.0, offset: 273.15}
+  degF: {dimension: temperature, si_unit: K, factor: 0.5555555555555556, offset: 255.3722222222222}
+  K:    {dimension: temperature, si_unit: K, factor: 1.0, offset: 0}
+  # angle
+  deg:  {dimension: angle, si_unit: rad, factor: 0.017453292519943295, offset: 0}
+  rad:  {dimension: angle, si_unit: rad, factor: 1.0, offset: 0}
+  # counts and ratios
+  count:  {dimension: count, si_unit: "1", factor: 1.0, offset: 0}
+  "1":    {dimension: ratio, si_unit: "1", factor: 1.0, offset: 0}
+  percent: {dimension: ratio, si_unit: "1", factor: 0.01, offset: 0}
+  # mass and density
+  g:    {dimension: mass, si_unit: kg, factor: 0.001, offset: 0}
+  kg:   {dimension: mass, si_unit: kg, factor: 1.0, offset: 0}
+  mg:   {dimension: mass, si_unit: kg, factor: 1.0e-6, offset: 0}
+  g_cm3: {dimension: density, si_unit: kg m-3, factor: 1000.0, offset: 0}
+  g_per_g: {dimension: mass_fraction, si_unit: "1", factor: 1.0, offset: 0}
+  cm2_per_g: {dimension: area_per_mass, si_unit: m2 kg-1, factor: 0.1, offset: 0}
+  # rates
+  per_day: {dimension: rate, si_unit: s-1, factor: 1.1574074074074073e-5, offset: 0}
+  "trusses per day": {dimension: rate, si_unit: s-1, factor: 1.1574074074074073e-5, offset: 0}
+  "leaves per day":  {dimension: rate, si_unit: s-1, factor: 1.1574074074074073e-5, offset: 0}
+  per_degC_day:    {dimension: rate, si_unit: K-1 s-1, factor: 1.1574074074074073e-5, offset: 0}
+  "mm per degC_day": {dimension: length_per_thermal_time, si_unit: m K-1 s-1, factor: 1.1574074074074073e-8, offset: 0}
+  "cm per day":      {dimension: length_per_time, si_unit: m s-1, factor: 1.1574074074074073e-7, offset: 0}
+  "mm per day":      {dimension: length_per_time, si_unit: m s-1, factor: 1.1574074074074073e-8, offset: 0}
+  "km per m2":       {dimension: length_density, si_unit: m m-2, factor: 1000.0, offset: 0}
+aliases: {}

@@ -1,0 +1,11 @@
+{
+  "name": "CropSim.Spikes",
+  "rootNamespace": "CropSim.Spikes",
+  "references": [ "CropSim.Native", "Unity.Collections" ],
+  "includePlatforms": [ "Editor", "WindowsStandalone64" ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true,
+  "overrideReferences": false,
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

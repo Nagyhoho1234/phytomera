@@ -1,0 +1,12 @@
+{
+  "name": "CropSim.Native",
+  "rootNamespace": "CropSim.Native",
+  "references": [ "Unity.Collections" ],
+  "includePlatforms": [ "Editor", "WindowsStandalone64" ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true,
+  "overrideReferences": false,
+  "autoReferenced": true,
+  "noEngineReferences": false,
+  "versionDefines": [ { "name": "Unity", "expression": "6000.0", "define": "CROPSIM_UNMANAGED_CALLERS_ONLY" } ]
+}
