@@ -1,5 +1,8 @@
 # Work packages
 
+Current Project 1 follow-up: [single-plant structure and SP work packages](docs/SINGLE_PLANT_PLAN.md). Its two-project sequence and new SP packages govern upcoming work; the original design/WP records below remain preserved. This pointer does not mean their original intended modules all exist or that old acceptance tasks must be repeated.
+
+
 Version 1.0, 2026-12-02. For Sonnet programmer agents. Read `SOFTWARE_DESIGN.md` (cited as "design §n") and `DECISIONS.md` (ADR-nn) before starting. RESEARCH_PLAN.md v0.3 is the domain reference (cited as "plan §n"). Phase P0 of the plan is covered by waves 1 and 2; later waves are the start of P4 onward.
 
 ---

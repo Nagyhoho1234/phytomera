@@ -1,5 +1,8 @@
 # CropSim software design
 
+Current Project 1 follow-up: [single-plant structure and SP work packages](docs/SINGLE_PLANT_PLAN.md). Its two-project sequence and new SP packages govern upcoming work; the original design/WP records below remain preserved. This pointer does not mean their original intended modules all exist or that old acceptance tasks must be repeated.
+
+
 Version 1.0, 2026-12-02. Applies to RESEARCH_PLAN.md v0.3 (final). Companion files: `WORK_PACKAGES.md` (P0 and later waves), `DECISIONS.md` (ADRs, cited here as ADR-nn).
 
 This document fixes the architecture, toolchain, interfaces and conventions that the programmer agents work against. Where it departs from the research plan, the ADR says why. Items marked **[spike]** are design intentions that a Phase 0 spike must prove before production code relies on them.
