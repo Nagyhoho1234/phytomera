@@ -1,6 +1,6 @@
-# Single-plant run contract v1 candidate
+# Single-plant run contract v1
 
-SP-01 defines an opt-in input contract for the existing daily simulator. The contract is a candidate until coordinator review freezes it. The [run specification schema](../data/schema/run_spec.schema.json) and [curated model profile schema](../data/schema/model_profile.schema.json) are Draft 7 JSON Schemas.
+SP-01 defines the frozen opt-in v1 input contract for the daily simulator. The [run specification schema](../data/schema/run_spec.schema.json) and [curated model profile schema](../data/schema/model_profile.schema.json) are Draft 7 JSON Schemas.
 
 ## Input and resolution
 
@@ -20,7 +20,7 @@ Write v1 run specifications as UTF-8 JSON with `run_spec_version` set to integer
 | `memory_budget_bytes` | Integer bytes, at least 1024. The native default is 512 MiB, and the C ABI can cap the budget through its context. |
 | `scenario_info` | Optional scenario ID, label, and evidence entries. These identify and explain inputs. |
 
-Use ordinary decimal integer tokens for versions, calendar day/count fields, hash bytes, seed, and memory budget. For example, `1.0` is a floating-point spelling and fails the integer check. The candidate uses `template` and an inline `environment`. Unversioned inputs retain `template_path`, a path-valued environment, legacy numeric wrappers, explicit temperature cycling, weather path aliases, and the existing handling of other legacy keys.
+Use ordinary decimal integer tokens for versions, calendar day/count fields, hash bytes, seed, and memory budget. For example, `1.0` is a floating-point spelling and fails the integer check. V1 uses `template` and an inline `environment`. Unversioned inputs retain `template_path`, a path-valued environment, legacy numeric wrappers, explicit temperature cycling, weather path aliases, and the existing handling of other legacy keys.
 
 New scenario evidence entries use a JSON Pointer `path` to a supplied scenario input, `note`, and `conf` in M/E/D/?. The effective execution memory budget is recorded separately in the manifest and cannot be a scenario evidence target. A mapped entry also requires `src`, positive `physical_page`, `scope`, and `unit`. For a mapped crop-template override, retain the crop record format with `conf: "M"`, `src` IDs, physical page references in `rows` such as `source-id:p7`, `unit`, and `scope: {"v":"applicability"}`. Each page's source ID must appear in `src`. Existing template and parameter evidence stays in the resolved crop template. Exploratory inputs in the examples carry D evidence and their intended purpose.
 
@@ -72,9 +72,9 @@ python -m cropsim_tools.run_spec tests/data/single_plant/contracts/rx958-reduced
 cropsim run tests/data/single_plant/contracts/rx958-reduced-weather.json --days 3 --out out/contract-run.json
 ```
 
-## Proposed event order for SP-03
+## Historical SP-03 event-order proposal
 
-The v1 candidate rejects `management.events`. The following [D] ordering is proposed for a future execution contract. It describes the intended scheduler behavior once the actions and their accounting exist.
+V1 rejects `management.events`. SP-03 implemented scheduled tomato management in a separate v2 contract. The original [D] proposal below records the design order that informed it. [Versioned management events](SINGLE_PLANT_EVENTS.md)
 
 1. Sort by increasing calendar day, then start-of-day before end-of-day. Require a unique stable event ID and a typed organ or axis target.
 2. Resolve and validate start-of-day targets against the opening committed graph. Apply topping before pruning on distinct compatible targets. Compute source from the remaining opening tissue and continue through development, allocation, and realized growth.
@@ -82,4 +82,4 @@ The v1 candidate rejects `management.events`. The following [D] ordering is prop
 4. Reject duplicate IDs, competing changes to the same target, and actions whose removal invalidates another same-day target. Validate dependencies on affected descendant targets as well. A topping stops the relevant axis and preserves fruit eligibility. Event bookkeeping includes removed or exported mass and never reuses organ IDs.
 5. Resolve lifecycle termination after management and validate the candidate state before a daily commit. Failure rolls back the whole step. A resumed run applies each committed event exactly once.
 
-SP-01 changes the input contract and its diagnostics. The existing daily model and its current harvest and topping order continue as implemented.
+V1 continues to use the existing daily model and its original automatic harvest and topping order.
