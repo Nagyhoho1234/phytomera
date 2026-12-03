@@ -4,7 +4,6 @@ using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using Newtonsoft.Json;
@@ -15,42 +14,46 @@ namespace CropSim.Core
 {
     public static class ResearchRunImporter
     {
-        public const int MaximumBytes = 32 * 1024 * 1024;
+        public const long MaximumGzipBytes = 512L * 1024 * 1024;
+        public const long MaximumDecodedBytes = 3L * 1024 * 1024 * 1024;
         public const int MaximumDays = 4096;
         public const string PlantFormat = "cropsim-w4-plant-run-1";
         public const string ControlledFormat = "cropsim-w4-controlled-run-1";
 
         public static ResearchRun Load(string path, CancellationToken cancellationToken = default)
+            => Load(path, cancellationToken, null);
+
+        internal static ResearchRun Load(string path, CancellationToken cancellationToken, Action<JObject> validateScenario)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read,
+                64 * 1024, FileOptions.SequentialScan);
             if (file.Length == 0) throw new InvalidDataException("The selected research file is empty.");
-            if (file.Length > MaximumBytes) throw ByteLimit("stored");
-            using var sha = SHA256.Create();
-            string fileHash = HashStoredFile(file, sha, cancellationToken);
-            file.Position = 0;
             bool gzip = file.ReadByte() == 0x1f && file.ReadByte() == 0x8b;
             file.Position = 0;
+            if (file.Length > (gzip ? MaximumGzipBytes : MaximumDecodedBytes))
+                throw ResearchPayloadStream.ByteLimit("stored", gzip ? MaximumGzipBytes : MaximumDecodedBytes);
+
             try
             {
-                if (!gzip) return Read(file, fileHash, fileHash, cancellationToken);
+                if (!gzip)
+                {
+                    using var raw = new ResearchPayloadStream(file, MaximumDecodedBytes, "decoded", false, cancellationToken);
+                    return Read(raw, null, null, cancellationToken, validateScenario);
+                }
 
-                using var payload = new MemoryStream();
-                using (var stream = new GZipStream(file, CompressionMode.Decompress, leaveOpen: true))
+                var trailer = ReadGzipTrailer(file);
+                string fileHash;
+                using (var stored = new ResearchPayloadStream(file, MaximumGzipBytes, "stored", false, cancellationToken))
                 {
                     var buffer = new byte[64 * 1024];
-                    int count;
-                    while ((count = stream.Read(buffer, 0, buffer.Length)) != 0)
-                    {
-                        cancellationToken.ThrowIfCancellationRequested();
-                        if (payload.Length + count > MaximumBytes) throw ByteLimit("decoded");
-                        payload.Write(buffer, 0, count);
-                    }
+                    while (stored.Read(buffer, 0, buffer.Length) != 0) { }
+                    fileHash = stored.CompleteHash();
                 }
-                VerifyGzipTrailer(file, payload, cancellationToken);
-                string payloadHash = Hex(sha.ComputeHash(payload));
-                payload.Position = 0;
-                return Read(payload, fileHash, payloadHash, cancellationToken);
+                file.Position = 0;
+                using var decompressor = new GZipStream(file, CompressionMode.Decompress, leaveOpen: true);
+                using var payload = new ResearchPayloadStream(decompressor, MaximumDecodedBytes, "decoded", true, cancellationToken);
+                return Read(payload, fileHash, trailer, cancellationToken, validateScenario);
             }
             catch (JsonException ex)
             {
@@ -62,10 +65,11 @@ namespace CropSim.Core
             }
         }
 
-        static ResearchRun Read(Stream payload, string fileHash, string payloadHash, CancellationToken cancellationToken)
+        static ResearchRun Read(ResearchPayloadStream payload, string fileHash, (uint crc, uint size)? trailer,
+            CancellationToken cancellationToken, Action<JObject> validateScenario)
         {
             using var text = new StreamReader(payload, new UTF8Encoding(false, true),
-                detectEncodingFromByteOrderMarks: false);
+                detectEncodingFromByteOrderMarks: false, bufferSize: 64 * 1024, leaveOpen: true);
             using var json = new ResearchJson(new ResearchJsonText(text, cancellationToken), cancellationToken);
             Require(json.Read(), "Expected a native research run object.");
             var envelope = new JObject();
@@ -102,7 +106,8 @@ namespace CropSim.Core
                             }
 
                             var forcing = new JArray();
-                            json.ArrayItems(MaximumDays, index => forcing.Add(json.Record("intervals")));
+                            json.ArrayItems(MaximumDays, index =>
+                                forcing.Add(validateScenario == null ? json.Record("intervals") : json.Record()));
                             scenario.Add("days", forcing);
                         });
                         break;
@@ -116,7 +121,13 @@ namespace CropSim.Core
             });
             Require(!json.Read(), "Unexpected data after the research run object.");
 
-            var metadata = Metadata(envelope, scenario, fileHash, payloadHash);
+            if (trailer.HasValue)
+            {
+                Require(trailer.Value.size == payload.BytesRead, "The gzip trailer does not match the decoded bundle size.");
+                Require(trailer.Value.crc == payload.Crc32, "The gzip trailer does not match the decoded bundle checksum.");
+            }
+            string payloadHash = payload.CompleteHash();
+            var metadata = Metadata(envelope, scenario, fileHash ?? payloadHash, payloadHash);
             Require(snapshots.Count == metadata.CommittedDay + 1 && diagnostics.Count == metadata.CommittedDay,
                 "The committed day, snapshots and daily ledgers have different lengths.");
             Require(closingState != null && JToken.DeepEquals(lastSnapshot, closingState),
@@ -136,6 +147,9 @@ namespace CropSim.Core
                 days[day] = new ResearchDay(day, hashes?[day], current.Age, current.Reserve,
                     current.Organs, events, observed?.Flux, current.AttachedMass);
             }
+            cancellationToken.ThrowIfCancellationRequested();
+            validateScenario?.Invoke(scenario);
+            cancellationToken.ThrowIfCancellationRequested();
             return new ResearchRun(metadata, days);
         }
 
@@ -234,43 +248,13 @@ namespace CropSim.Core
             return result;
         }
 
-        static InvalidDataException ByteLimit(string kind)
-            => new InvalidDataException($"The {kind} W4 bundle exceeds the 32 MiB import limit. Select a smaller committed run prefix.");
-
-        static string HashStoredFile(Stream file, HashAlgorithm sha, CancellationToken cancellationToken)
-        {
-            var buffer = new byte[64 * 1024];
-            long storedBytes = 0;
-            int count;
-            while ((count = file.Read(buffer, 0, buffer.Length)) != 0)
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                storedBytes += count;
-                if (storedBytes > MaximumBytes) throw ByteLimit("stored");
-                sha.TransformBlock(buffer, 0, count, buffer, 0);
-            }
-            sha.TransformFinalBlock(buffer, 0, 0);
-            string hash = Hex(sha.Hash);
-            sha.Initialize();
-            return hash;
-        }
-
-        static void VerifyGzipTrailer(Stream file, MemoryStream payload, CancellationToken cancellationToken)
+        static (uint crc, uint size) ReadGzipTrailer(Stream file)
         {
             Require(file.Length >= 18, "The gzip bundle is truncated.");
             file.Seek(-8, SeekOrigin.End);
-            uint expectedCrc = ReadUInt32(file);
-            uint expectedSize = ReadUInt32(file);
-            Require(expectedSize == payload.Length, "The gzip trailer does not match the decoded bundle size.");
-            var bytes = payload.GetBuffer();
-            uint crc = uint.MaxValue;
-            for (int i = 0; i < payload.Length; ++i)
-            {
-                if ((i & 0xffff) == 0) cancellationToken.ThrowIfCancellationRequested();
-                crc = CrcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >> 8);
-            }
-            Require((crc ^ uint.MaxValue) == expectedCrc, "The gzip trailer does not match the decoded bundle checksum.");
-            payload.Position = 0;
+            var trailer = (ReadUInt32(file), ReadUInt32(file));
+            file.Position = 0;
+            return trailer;
         }
 
         static uint ReadUInt32(Stream stream)
@@ -285,53 +269,111 @@ namespace CropSim.Core
             return result;
         }
 
-        static readonly uint[] CrcTable = Enumerable.Range(0, 256).Select(index =>
-        {
-            uint crc = (uint)index;
-            for (int bit = 0; bit < 8; ++bit)
-                crc = (crc & 1) != 0 ? 0xedb88320u ^ (crc >> 1) : crc >> 1;
-            return crc;
-        }).ToArray();
     }
 
     sealed class ResearchJson : JsonTextReader
     {
+        const int MaximumDepth = 32;
         const int MaximumRecordTokens = 100_000;
-        const int MaximumString = 16_384;
+        const int MaximumRetainedTokens = 2_000_000;
+        const int MaximumRetainedStringCharacters = 8 * 1024 * 1024;
+        internal const int MaximumString = 16_384;
+        internal const int MaximumArrayItems = 1_048_576;
+        const int MaximumObjectProperties = 4_096;
+        const int MaximumActiveKeyCharacters = 512 * 1024;
         readonly CancellationToken cancellationToken;
-        readonly Stack<HashSet<string>> objectKeys = new Stack<HashSet<string>>();
-        int tokens;
-        int? limit;
+        readonly HashSet<string>[] objectKeys = new HashSet<string>[MaximumDepth + 1];
+        readonly int[] arrayCounts = Enumerable.Repeat(-1, MaximumDepth + 1).ToArray();
+        readonly int[] objectKeyCharacters = new int[MaximumDepth + 1];
+        int tokensUntilCancel = 512;
+        int activeKeyCharacters;
+        int retainedTokens;
+        int retainedStringCharacters;
+        int recordStart = -1;
 
         internal ResearchJson(TextReader input, CancellationToken cancellationToken) : base(input)
         {
             this.cancellationToken = cancellationToken;
             DateParseHandling = DateParseHandling.None;
             Culture = CultureInfo.InvariantCulture;
-            MaxDepth = 32;
+            MaxDepth = MaximumDepth;
+            // Only fixed native names enter this table. Arbitrary names stay scoped to their object.
+            var names = new DefaultJsonNameTable();
+            foreach (string name in new[] {
+                "leaf_id", "patch_id", "facet_id", "child_path", "active_area_m2", "absorbed_par_umol_photons_m2_s",
+                "potential_umol_co2_m2_s", "adjusted_umol_co2_m2_s", "assimilated_co2_umol", "assimilated_co2_mg",
+                "gross_ch2o_mg" })
+                names.Add(name);
+            PropertyNameTable = names;
         }
 
         public override bool Read()
         {
-            bool hasToken = base.Read();
-            if ((++tokens & 0x1ff) == 0) cancellationToken.ThrowIfCancellationRequested();
-            Require(!limit.HasValue || tokens <= limit, "A retained research JSON record exceeds the import budget.");
-            if (!hasToken) return false;
+            if (--tokensUntilCancel == 0)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                tokensUntilCancel = 512;
+            }
+            if (!base.Read()) return false;
+            CheckRetainedToken();
+            var type = TokenType;
+            int depth = Depth;
+            if (type == JsonToken.Comment || type == JsonToken.Undefined || type == JsonToken.StartConstructor)
+                throw new InvalidDataException($"Unsupported JSON token at {Path}.");
+            if (type == JsonToken.Float && Value is double amount && !Finite(amount))
+                throw new InvalidDataException($"Nonfinite amount at {Path}.");
+            if (Value is string text && (text.Length > MaximumString || QuoteChar != '"'))
+                throw new InvalidDataException($"Unsupported string or property name at {Path}.");
 
-            Require(TokenType != JsonToken.Comment && TokenType != JsonToken.Undefined &&
-                TokenType != JsonToken.StartConstructor, $"Unsupported JSON token at {Path}.");
-            if (TokenType == JsonToken.Float && Value is double amount)
-                Require(Finite(amount), $"Nonfinite amount at {Path}.");
-            if (TokenType == JsonToken.StartObject)
-                objectKeys.Push(new HashSet<string>(StringComparer.Ordinal));
-            else if (TokenType == JsonToken.EndObject)
-                objectKeys.Pop();
-            else if (TokenType == JsonToken.PropertyName)
-                Require(objectKeys.Peek().Add((string)Value), $"Duplicate property at {Path}.");
-            if (Value is string text)
-                Require(text.Length <= MaximumString && QuoteChar == '"',
-                    $"Unsupported string or property name at {Path}.");
+            if (depth > 0 && arrayCounts[depth - 1] >= 0 &&
+                type != JsonToken.EndArray && type != JsonToken.EndObject && type != JsonToken.PropertyName &&
+                ++arrayCounts[depth - 1] > MaximumArrayItems)
+                throw new InvalidDataException("A research JSON array exceeds the import item limit.");
+
+            switch (type)
+            {
+                case JsonToken.StartArray:
+                    arrayCounts[depth] = 0;
+                    break;
+                case JsonToken.EndArray:
+                    arrayCounts[depth] = -1;
+                    break;
+                case JsonToken.StartObject:
+                    if (objectKeys[depth] == null) objectKeys[depth] = new HashSet<string>(StringComparer.Ordinal);
+                    break;
+                case JsonToken.EndObject:
+                    objectKeys[depth].Clear();
+                    activeKeyCharacters -= objectKeyCharacters[depth];
+                    objectKeyCharacters[depth] = 0;
+                    break;
+                case JsonToken.PropertyName:
+                    int parent = depth - 1;
+                    string key = (string)Value;
+                    var keys = objectKeys[parent];
+                    if (!keys.Add(key))
+                        throw new InvalidDataException($"Duplicate property at {Path}.");
+                    if (keys.Count > MaximumObjectProperties)
+                        throw new InvalidDataException("A research JSON object exceeds the import property limit.");
+                    activeKeyCharacters += key.Length;
+                    if (activeKeyCharacters > MaximumActiveKeyCharacters)
+                        throw new InvalidDataException("Research JSON keys exceed the active object character budget.");
+                    objectKeyCharacters[parent] += key.Length;
+                    break;
+            }
             return true;
+        }
+
+        void CheckRetainedToken()
+        {
+            if (recordStart < 0) return;
+            if (++retainedTokens > MaximumRetainedTokens || retainedTokens - recordStart > MaximumRecordTokens)
+                throw new InvalidDataException("A retained research JSON record exceeds the import token budget.");
+            if (Value is string text)
+            {
+                retainedStringCharacters += text.Length;
+                if (retainedStringCharacters > MaximumRetainedStringCharacters)
+                    throw new InvalidDataException("Retained research JSON text exceeds the import character budget.");
+            }
         }
 
         internal void ObjectProperties(Action<string> item)
@@ -380,9 +422,10 @@ namespace CropSim.Core
 
         internal JToken Token()
         {
-            limit = tokens + MaximumRecordTokens;
+            recordStart = retainedTokens;
             try
             {
+                CheckRetainedToken();
                 return JToken.ReadFrom(this, new JsonLoadSettings
                 {
                     DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error
@@ -390,7 +433,7 @@ namespace CropSim.Core
             }
             finally
             {
-                limit = null;
+                recordStart = -1;
             }
         }
 
