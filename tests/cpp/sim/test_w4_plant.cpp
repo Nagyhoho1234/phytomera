@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <fstream>
 #include <limits>
+#include <numbers>
 #include <ranges>
 #include <stdexcept>
 #include <string>
@@ -358,6 +359,42 @@ TEST_CASE("W4 plant restores five maintenance rates and pays only from gross lea
   CHECK(result.diagnostics.maintenance_unpaid_ch2o_mg == result.diagnostics.maintenance_requested_ch2o_mg);
   CHECK(result.diagnostics.total_allocation_ch2o_mg > 0);
   close(result.closing_state.reserve_ch2o_mg + result.diagnostics.total_allocation_ch2o_mg, 10);
+}
+
+TEST_CASE("W4 plant uses opening structural capacity and intrinsic one-sided lamina area", "[w4-plant]") {
+  const auto scenario = dark_calendar(1);
+  for (const auto& pair : std::array{std::pair{0.0, 1.0}, std::pair{14.0, 1.0}, std::pair{20.0, .5},
+                                     std::pair{26.0, 0.0}, std::pair{30.0, 0.0}}) {
+    const auto opening = removal_control(scenario, pair.first);
+    const auto result = advance_day(scenario.config, opening, {1, 5.7, {}, {}});
+    close(result.diagnostics.capacity_ch2o_mg, 20);
+    close(result.diagnostics.remaining_photosynthesis_fraction, pair.second);
+    CHECK(result.closing_state.reserve_ch2o_mg == pair.first);
+  }
+  const double just_below = std::nextafter(26.0, 0.0);
+  const auto near_cutoff =
+      advance_day(scenario.config, removal_control(scenario, just_below), {1, 5.7, {}, {}});
+  close(near_cutoff.diagnostics.remaining_photosynthesis_fraction / ((26 - just_below) / 12), 1);
+
+  const auto lit = IntervalInput{0, 1, {{{0, 0, 1}, 230}}, {}};
+  for (const std::uint32_t leaf_id : {6U, 9U}) {
+    CAPTURE(leaf_id);
+    auto opening = removal_control(scenario, 0);
+    opening.organs.at(5).structural_dm_mg = 0;
+    opening.organs.at(6).structural_dm_mg = 0;
+    opening.organs.at(leaf_id - 1).structural_dm_mg = 50;
+    const auto result = advance_day(scenario.config, opening, {1, 5.7, {}, {lit}});
+    close(result.diagnostics.opening_lamina_area_m2 / (50 * sla), 1);
+    REQUIRE(result.diagnostics.intervals.size() == 1);
+    const auto& patches = result.diagnostics.intervals.at(0).patches;
+    REQUIRE(patches.size() == 8);
+    const double incidence = leaf_id == 6 ? 1 : std::sin(70 * std::numbers::pi / 180);
+    for (const auto& patch : patches) {
+      CHECK(patch.leaf_id == leaf_id);
+      close(patch.active_area_m2 / (50 * sla / 8), 1);
+      close(patch.absorbed_par_umol_photons_m2_s, 230 * incidence);
+    }
+  }
 }
 
 TEST_CASE("W4 plant batches opening removal without exporting reserve twice", "[w4-plant]") {
