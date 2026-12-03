@@ -331,6 +331,13 @@ TEST_CASE("A2-012 fruit accepts isolated zero but rejects depletion before the n
   CHECK_THROWS(integrateConditionalFruit(request));
 
   request = control(0, 1);
+  request.opening.*carbon = 1;
+  set(request.tissue.maintenance_umol_c_per_min, 1);
+  CHECK(integrateConditionalFruit(request).records.back().inventory.*carbon == 0);
+  request.opening.*carbon = std::nextafter(1.0, 0.0);
+  CHECK_THROWS(integrateConditionalFruit(request));
+
+  request = control(0, 1);
   request.parameters.active_b = .9799;
   request.opening.*carbon = .02;
   knots(request.tissue.maintenance_umol_c_per_min, {{0, .4}, {.25, 0}, {1, 0}});
@@ -387,6 +394,11 @@ TEST_CASE("A2-012 fruit rejects a smooth interior carbon minimum despite feasibl
 TEST_CASE("A2-012 fruit enforces the joint physical mass bound throughout forcing changes", "[a2-012-fruit]") {
   auto request = control(0, 1);
   request.opening.*water = .999;
+  CHECK_THROWS(integrateConditionalFruit(request));
+
+  request.opening = {1, 0};
+  CHECK_NOTHROW(integrateConditionalFruit(request));
+  request.opening.*carbon = 1e-12;
   CHECK_THROWS(integrateConditionalFruit(request));
 
   request = control(0, 1);
