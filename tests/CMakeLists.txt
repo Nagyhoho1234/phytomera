@@ -39,6 +39,9 @@ if(_py AND EXISTS "${_py}")
   add_test(NAME cli.w4_profile COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/w4_profile_cli.py"
     "$<TARGET_FILE:cropsim>" "${CMAKE_CURRENT_SOURCE_DIR}/data/single_plant/w4_profile")
   set_tests_properties(cli.w4_profile PROPERTIES LABELS "unit")
+  add_test(NAME cli.w4_light_geometry COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/w4_light_geometry_cli.py"
+    "$<TARGET_FILE:cropsim>" "${CMAKE_CURRENT_SOURCE_DIR}/data/single_plant/wave4/light_geometry")
+  set_tests_properties(cli.w4_light_geometry PROPERTIES LABELS "unit")
 endif()
 
 # CLI smoke tests.
