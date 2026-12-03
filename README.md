@@ -3,6 +3,8 @@
 C++20 simulation core, C ABI DLL (`cropsim_native.dll`), CLI (`cropsim.exe`), Unity 6 front end, Python tools.
 Architecture: `SOFTWARE_DESIGN.md`; work packages: `WORK_PACKAGES.md`; decisions: `DECISIONS.md`.
 
+Use the [single-plant guide](docs/SINGLE_PLANT_GUIDE.md) to open the verified Windows x64 Mono or IL2CPP package, run tomato, maize or potato, and compare, inspect and save replayable results. The guide links six reproducible RX958 scenarios and gives commands for the verified CLI. [Implementation status](docs/IMPLEMENTATION_STATUS.md) · [Roadmap](docs/roadmap.html)
+
 The repository root is `E:\Paradicsom_fejlődés\software`. Always work through the ASCII junction `E:\cropsim`
 (ADR-02): `cmd /c mklink /J E:\cropsim "E:\Paradicsom_fejlődés\software"` if it does not exist.
 

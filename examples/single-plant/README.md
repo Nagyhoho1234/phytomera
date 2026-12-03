@@ -17,14 +17,15 @@ Day 0 is sowing. The RX958 template resolves a managed termination on day 211 an
 
 ## Run and resume
 
-Run these commands from the software repository root with the installed `cropsim` on PATH. The CLI resolves each template relative to its input JSON. Saved bundles carry the resolved crop and forcing and can be reopened after relocation.
+Run these commands from `E:\cropsim` with the verified native CLI at the explicit path below. The CLI resolves each template relative to its input JSON. Saved bundles carry the resolved crop and forcing and can be reopened after relocation. [Packaged player and native build](../../docs/SINGLE_PLANT_GUIDE.md#reproduce-from-powershell)
 
 ```powershell
+$native = 'E:/cropsim_wt/sp-w3-native-gate/out/install/msvc/Release/bin/cropsim.exe'
 New-Item -ItemType Directory -Force out/single-plant | Out-Null
-cropsim run examples/single-plant/baseline.json --out out/single-plant/baseline.csim.json --hash-every-day
-cropsim run examples/single-plant/baseline.json --days 42 --out out/single-plant/baseline-partial.csim.json --hash-every-day
-cropsim run examples/single-plant/topped.json --days 42 --out out/single-plant/topped-partial.csim.json --hash-every-day
-cropsim run out/single-plant/topped-partial.csim.json --out out/single-plant/topped.csim.json --hash-every-day
+& $native run examples/single-plant/baseline.json --out out/single-plant/baseline.csim.json --hash-every-day
+& $native run examples/single-plant/baseline.json --days 42 --out out/single-plant/baseline-partial.csim.json --hash-every-day
+& $native run examples/single-plant/topped.json --days 42 --out out/single-plant/topped-partial.csim.json --hash-every-day
+& $native run out/single-plant/topped-partial.csim.json --out out/single-plant/topped.csim.json --hash-every-day
 ```
 
 Use the full baseline and the day-42 baseline prefix to check unequal comparison horizons with identical forcing. Day 42 is a caller-selected partial run. Its saved lifecycle stays nonterminal and retains the template endpoint and safety limit. A warmer/cooler pair also exercises comparison by days since emergence because emergence occurs on different calendar days.
