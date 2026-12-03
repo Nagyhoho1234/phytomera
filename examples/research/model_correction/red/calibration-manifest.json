@@ -1,0 +1,1554 @@
+{
+  "archive": {
+    "path": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Data_dwarftomato.7z",
+    "root": "project",
+    "sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+    "size_bytes": 89112
+  },
+  "assessment_exposure": "All seven Red folders were already exposed under W4-72.",
+  "assessment_label": "previously exposed retrospective assessment",
+  "calibrations": {
+    "Monday": {
+      "all_calibration": {
+        "fits": {
+          "cohort_weighted_mean": {
+            "disposition": "not_selected",
+            "parameter_exact_pct": "159299/14400",
+            "parameter_pct": 11.062430555555556
+          },
+          "cohort_weighted_median": {
+            "disposition": "selected",
+            "parameter_exact_pct": "1093/100",
+            "parameter_pct": 10.93
+          }
+        },
+        "inner_folds": [
+          {
+            "calibration_folder_held_out": "1",
+            "fits": {
+              "cohort_weighted_mean": {
+                "metrics": {
+                  "bias_pp": -0.17564814814814814,
+                  "mae_pp": 0.37416666666666665,
+                  "n": 6,
+                  "rmse_pp": 0.5545320046400352
+                },
+                "parameter_exact_pct": "595/54",
+                "parameter_pct": 11.018518518518519
+              },
+              "cohort_weighted_median": {
+                "metrics": {
+                  "bias_pp": -0.2941666666666667,
+                  "mae_pp": 0.42083333333333334,
+                  "n": 6,
+                  "rmse_pp": 0.6026503961667992
+                },
+                "parameter_exact_pct": "109/10",
+                "parameter_pct": 10.9
+              }
+            },
+            "testing_weeks": 6,
+            "training_folders": {
+              "2": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "calibration_folder_held_out": "2",
+            "fits": {
+              "cohort_weighted_mean": {
+                "metrics": {
+                  "bias_pp": 0.26101851851851854,
+                  "mae_pp": 0.3184567901234568,
+                  "n": 6,
+                  "rmse_pp": 0.37016152676701974
+                },
+                "parameter_exact_pct": "120179/10800",
+                "parameter_pct": 11.127685185185186
+              },
+              "cohort_weighted_median": {
+                "metrics": {
+                  "bias_pp": 0.14333333333333334,
+                  "mae_pp": 0.24,
+                  "n": 6,
+                  "rmse_pp": 0.2990540642314251
+                },
+                "parameter_exact_pct": "1101/100",
+                "parameter_pct": 11.01
+              }
+            },
+            "testing_weeks": 6,
+            "training_folders": {
+              "1": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "calibration_folder_held_out": "3",
+            "fits": {
+              "cohort_weighted_mean": {
+                "metrics": {
+                  "bias_pp": -1.5463888888888888,
+                  "mae_pp": 1.8467592592592592,
+                  "n": 9,
+                  "rmse_pp": 1.9742065330621275
+                },
+                "parameter_exact_pct": "12811/1200",
+                "parameter_pct": 10.675833333333333
+              },
+              "cohort_weighted_median": {
+                "metrics": {
+                  "bias_pp": -1.3222222222222222,
+                  "mae_pp": 1.7222222222222223,
+                  "n": 9,
+                  "rmse_pp": 1.8040078836979743
+                },
+                "parameter_exact_pct": "109/10",
+                "parameter_pct": 10.9
+              }
+            },
+            "testing_weeks": 9,
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "4": 6
+            }
+          },
+          {
+            "calibration_folder_held_out": "4",
+            "fits": {
+              "cohort_weighted_mean": {
+                "metrics": {
+                  "bias_pp": 1.4610185185185185,
+                  "mae_pp": 1.4610185185185185,
+                  "n": 6,
+                  "rmse_pp": 1.5819388948406328
+                },
+                "parameter_exact_pct": "123419/10800",
+                "parameter_pct": 11.427685185185185
+              },
+              "cohort_weighted_median": {
+                "metrics": {
+                  "bias_pp": 1.0433333333333332,
+                  "mae_pp": 1.1233333333333333,
+                  "n": 6,
+                  "rmse_pp": 1.2068554180182478
+                },
+                "parameter_exact_pct": "1101/100",
+                "parameter_pct": 11.01
+              }
+            },
+            "testing_weeks": 6,
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "3": 9
+            }
+          }
+        ],
+        "inner_mean_folder_mae_pp": {
+          "cohort_weighted_mean": 1.0001003086419753,
+          "cohort_weighted_median": 0.8765972222222222
+        },
+        "selected_estimator": "cohort_weighted_median",
+        "selection_rule": "lower inner mean folder MAE with median preferred within 1e-12 pp",
+        "training_folders": {
+          "1": 6,
+          "2": 6,
+          "3": 9,
+          "4": 6
+        }
+      },
+      "family_deletions": {
+        "1": {
+          "fits": {
+            "cohort_weighted_mean": {
+              "disposition": "selected",
+              "parameter_exact_pct": "595/54",
+              "parameter_pct": 11.018518518518519
+            },
+            "cohort_weighted_median": {
+              "disposition": "not_selected",
+              "parameter_exact_pct": "109/10",
+              "parameter_pct": 10.9
+            }
+          },
+          "inner_folds": [
+            {
+              "calibration_folder_held_out": "2",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 0.22777777777777777,
+                    "mae_pp": 0.2962962962962963,
+                    "n": 6,
+                    "rmse_pp": 0.34752209273407586
+                  },
+                  "parameter_exact_pct": "1997/180",
+                  "parameter_pct": 11.094444444444445
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -0.8566666666666667,
+                    "mae_pp": 0.8566666666666667,
+                    "n": 6,
+                    "rmse_pp": 0.8959724698151538
+                  },
+                  "parameter_exact_pct": "1001/100",
+                  "parameter_pct": 10.01
+                }
+              },
+              "testing_weeks": 6,
+              "training_folders": {
+                "3": 9,
+                "4": 6
+              }
+            },
+            {
+              "calibration_folder_held_out": "3",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -1.8055555555555556,
+                    "mae_pp": 1.9907407407407407,
+                    "n": 9,
+                    "rmse_pp": 2.183163691458729
+                  },
+                  "parameter_exact_pct": "125/12",
+                  "parameter_pct": 10.416666666666666
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -1.6722222222222223,
+                    "mae_pp": 1.9166666666666667,
+                    "n": 9,
+                    "rmse_pp": 2.074246851269154
+                  },
+                  "parameter_exact_pct": "211/20",
+                  "parameter_pct": 10.55
+                }
+              },
+              "testing_weeks": 9,
+              "training_folders": {
+                "2": 6,
+                "4": 6
+              }
+            },
+            {
+              "calibration_folder_held_out": "4",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 1.5777777777777777,
+                    "mae_pp": 1.5777777777777777,
+                    "n": 6,
+                    "rmse_pp": 1.6903663128461057
+                  },
+                  "parameter_exact_pct": "1039/90",
+                  "parameter_pct": 11.544444444444444
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": 1.0333333333333334,
+                    "mae_pp": 1.1166666666666667,
+                    "n": 6,
+                    "rmse_pp": 1.1982209033952518
+                  },
+                  "parameter_exact_pct": "11",
+                  "parameter_pct": 11.0
+                }
+              },
+              "testing_weeks": 6,
+              "training_folders": {
+                "2": 6,
+                "3": 9
+              }
+            }
+          ],
+          "inner_mean_folder_mae_pp": {
+            "cohort_weighted_mean": 1.2882716049382716,
+            "cohort_weighted_median": 1.2966666666666666
+          },
+          "selected_estimator": "cohort_weighted_mean",
+          "selection_rule": "lower inner mean folder MAE with median preferred within 1e-12 pp",
+          "training_folders": {
+            "2": 6,
+            "3": 9,
+            "4": 6
+          }
+        },
+        "2": {
+          "fits": {
+            "cohort_weighted_mean": {
+              "disposition": "selected",
+              "parameter_exact_pct": "120179/10800",
+              "parameter_pct": 11.127685185185186
+            },
+            "cohort_weighted_median": {
+              "disposition": "not_selected",
+              "parameter_exact_pct": "1101/100",
+              "parameter_pct": 11.01
+            }
+          },
+          "inner_folds": [
+            {
+              "calibration_folder_held_out": "1",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -0.09972222222222223,
+                    "mae_pp": 0.3789814814814815,
+                    "n": 6,
+                    "rmse_pp": 0.535348478868821
+                  },
+                  "parameter_exact_pct": "1997/180",
+                  "parameter_pct": 11.094444444444445
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -1.1841666666666666,
+                    "mae_pp": 1.1841666666666666,
+                    "n": 6,
+                    "rmse_pp": 1.295725343838989
+                  },
+                  "parameter_exact_pct": "1001/100",
+                  "parameter_pct": 10.01
+                }
+              },
+              "testing_weeks": 6,
+              "training_folders": {
+                "3": 9,
+                "4": 6
+              }
+            },
+            {
+              "calibration_folder_held_out": "3",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -1.6418055555555555,
+                    "mae_pp": 1.8997685185185185,
+                    "n": 9,
+                    "rmse_pp": 2.0498044593958857
+                  },
+                  "parameter_exact_pct": "25393/2400",
+                  "parameter_pct": 10.580416666666666
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -1.4972222222222222,
+                    "mae_pp": 1.8194444444444444,
+                    "n": 9,
+                    "rmse_pp": 1.9359357484746806
+                  },
+                  "parameter_exact_pct": "429/40",
+                  "parameter_pct": 10.725
+                }
+              },
+              "testing_weeks": 9,
+              "training_folders": {
+                "1": 6,
+                "4": 6
+              }
+            },
+            {
+              "calibration_folder_held_out": "4",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 1.7415277777777778,
+                    "mae_pp": 1.7415277777777778,
+                    "n": 6,
+                    "rmse_pp": 1.8441460235911797
+                  },
+                  "parameter_exact_pct": "84299/7200",
+                  "parameter_pct": 11.708194444444445
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": 1.4433333333333334,
+                    "mae_pp": 1.4433333333333334,
+                    "n": 6,
+                    "rmse_pp": 1.5656202178902348
+                  },
+                  "parameter_exact_pct": "1141/100",
+                  "parameter_pct": 11.41
+                }
+              },
+              "testing_weeks": 6,
+              "training_folders": {
+                "1": 6,
+                "3": 9
+              }
+            }
+          ],
+          "inner_mean_folder_mae_pp": {
+            "cohort_weighted_mean": 1.3400925925925926,
+            "cohort_weighted_median": 1.4823148148148149
+          },
+          "selected_estimator": "cohort_weighted_mean",
+          "selection_rule": "lower inner mean folder MAE with median preferred within 1e-12 pp",
+          "training_folders": {
+            "1": 6,
+            "3": 9,
+            "4": 6
+          }
+        },
+        "3": {
+          "fits": {
+            "cohort_weighted_mean": {
+              "disposition": "not_selected",
+              "parameter_exact_pct": "12811/1200",
+              "parameter_pct": 10.675833333333333
+            },
+            "cohort_weighted_median": {
+              "disposition": "selected",
+              "parameter_exact_pct": "109/10",
+              "parameter_pct": 10.9
+            }
+          },
+          "inner_folds": [
+            {
+              "calibration_folder_held_out": "1",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -0.7775,
+                    "mae_pp": 0.7775,
+                    "n": 6,
+                    "rmse_pp": 0.9387010824656709
+                  },
+                  "parameter_exact_pct": "125/12",
+                  "parameter_pct": 10.416666666666666
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -0.6441666666666667,
+                    "mae_pp": 0.6541666666666667,
+                    "n": 6,
+                    "rmse_pp": 0.831627420583681
+                  },
+                  "parameter_exact_pct": "211/20",
+                  "parameter_pct": 10.55
+                }
+              },
+              "testing_weeks": 6,
+              "training_folders": {
+                "2": 6,
+                "4": 6
+              }
+            },
+            {
+              "calibration_folder_held_out": "2",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -0.28625,
+                    "mae_pp": 0.31305555555555553,
+                    "n": 6,
+                    "rmse_pp": 0.3883657443556124
+                  },
+                  "parameter_exact_pct": "25393/2400",
+                  "parameter_pct": 10.580416666666666
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -0.14166666666666666,
+                    "mae_pp": 0.25833333333333336,
+                    "n": 6,
+                    "rmse_pp": 0.29825883613622134
+                  },
+                  "parameter_exact_pct": "429/40",
+                  "parameter_pct": 10.725
+                }
+              },
+              "testing_weeks": 6,
+              "training_folders": {
+                "1": 6,
+                "4": 6
+              }
+            },
+            {
+              "calibration_folder_held_out": "4",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 1.06375,
+                    "mae_pp": 1.1369444444444445,
+                    "n": 6,
+                    "rmse_pp": 1.2245487405797923
+                  },
+                  "parameter_exact_pct": "26473/2400",
+                  "parameter_pct": 11.030416666666667
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": 0.9983333333333333,
+                    "mae_pp": 1.0933333333333333,
+                    "n": 6,
+                    "rmse_pp": 1.1681716483462523
+                  },
+                  "parameter_exact_pct": "2193/200",
+                  "parameter_pct": 10.965
+                }
+              },
+              "testing_weeks": 6,
+              "training_folders": {
+                "1": 6,
+                "2": 6
+              }
+            }
+          ],
+          "inner_mean_folder_mae_pp": {
+            "cohort_weighted_mean": 0.7425,
+            "cohort_weighted_median": 0.6686111111111112
+          },
+          "selected_estimator": "cohort_weighted_median",
+          "selection_rule": "lower inner mean folder MAE with median preferred within 1e-12 pp",
+          "training_folders": {
+            "1": 6,
+            "2": 6,
+            "4": 6
+          }
+        },
+        "4": {
+          "fits": {
+            "cohort_weighted_mean": {
+              "disposition": "not_selected",
+              "parameter_exact_pct": "123419/10800",
+              "parameter_pct": 11.427685185185185
+            },
+            "cohort_weighted_median": {
+              "disposition": "selected",
+              "parameter_exact_pct": "1101/100",
+              "parameter_pct": 11.01
+            }
+          },
+          "inner_folds": [
+            {
+              "calibration_folder_held_out": "1",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 0.3502777777777778,
+                    "mae_pp": 0.5737962962962962,
+                    "n": 6,
+                    "rmse_pp": 0.6319398656732779
+                  },
+                  "parameter_exact_pct": "1039/90",
+                  "parameter_pct": 11.544444444444444
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -0.19416666666666665,
+                    "mae_pp": 0.3775,
+                    "n": 6,
+                    "rmse_pp": 0.5606729587439246
+                  },
+                  "parameter_exact_pct": "11",
+                  "parameter_pct": 11.0
+                }
+              },
+              "testing_weeks": 6,
+              "training_folders": {
+                "2": 6,
+                "3": 9
+              }
+            },
+            {
+              "calibration_folder_held_out": "2",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 0.8415277777777778,
+                    "mae_pp": 0.8415277777777778,
+                    "n": 6,
+                    "rmse_pp": 0.881508871004991
+                  },
+                  "parameter_exact_pct": "84299/7200",
+                  "parameter_pct": 11.708194444444445
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": 0.5433333333333333,
+                    "mae_pp": 0.5433333333333333,
+                    "n": 6,
+                    "rmse_pp": 0.6034069936618236
+                  },
+                  "parameter_exact_pct": "1141/100",
+                  "parameter_pct": 11.41
+                }
+              },
+              "testing_weeks": 6,
+              "training_folders": {
+                "1": 6,
+                "3": 9
+              }
+            },
+            {
+              "calibration_folder_held_out": "3",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -1.1918055555555556,
+                    "mae_pp": 1.6497685185185185,
+                    "n": 9,
+                    "rmse_pp": 1.7107230406349414
+                  },
+                  "parameter_exact_pct": "26473/2400",
+                  "parameter_pct": 11.030416666666667
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -1.2572222222222222,
+                    "mae_pp": 1.6861111111111111,
+                    "n": 9,
+                    "rmse_pp": 1.7569236054978472
+                  },
+                  "parameter_exact_pct": "2193/200",
+                  "parameter_pct": 10.965
+                }
+              },
+              "testing_weeks": 9,
+              "training_folders": {
+                "1": 6,
+                "2": 6
+              }
+            }
+          ],
+          "inner_mean_folder_mae_pp": {
+            "cohort_weighted_mean": 1.0216975308641976,
+            "cohort_weighted_median": 0.8689814814814815
+          },
+          "selected_estimator": "cohort_weighted_median",
+          "selection_rule": "lower inner mean folder MAE with median preferred within 1e-12 pp",
+          "training_folders": {
+            "1": 6,
+            "2": 6,
+            "3": 9
+          }
+        }
+      }
+    },
+    "Thursday": {
+      "all_calibration": {
+        "fits": {
+          "cohort_weighted_mean": {
+            "disposition": "not_selected",
+            "parameter_exact_pct": "124337/11200",
+            "parameter_pct": 11.101517857142857
+          },
+          "cohort_weighted_median": {
+            "disposition": "selected",
+            "parameter_exact_pct": "1097/100",
+            "parameter_pct": 10.97
+          }
+        },
+        "inner_folds": [
+          {
+            "calibration_folder_held_out": "1",
+            "fits": {
+              "cohort_weighted_mean": {
+                "metrics": {
+                  "bias_pp": -0.11988095238095238,
+                  "mae_pp": 0.41307823129251703,
+                  "n": 7,
+                  "rmse_pp": 0.5226287692988841
+                },
+                "parameter_exact_pct": "93001/8400",
+                "parameter_pct": 11.07154761904762
+              },
+              "cohort_weighted_median": {
+                "metrics": {
+                  "bias_pp": -0.24142857142857144,
+                  "mae_pp": 0.42857142857142855,
+                  "n": 7,
+                  "rmse_pp": 0.5630782741832105
+                },
+                "parameter_exact_pct": "219/20",
+                "parameter_pct": 10.95
+              }
+            },
+            "testing_weeks": 7,
+            "training_folders": {
+              "2": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "calibration_folder_held_out": "2",
+            "fits": {
+              "cohort_weighted_mean": {
+                "metrics": {
+                  "bias_pp": 0.2972619047619048,
+                  "mae_pp": 0.3327380952380952,
+                  "n": 7,
+                  "rmse_pp": 0.39148767439901505
+                },
+                "parameter_exact_pct": "13411/1200",
+                "parameter_pct": 11.175833333333333
+              },
+              "cohort_weighted_median": {
+                "metrics": {
+                  "bias_pp": 0.12142857142857143,
+                  "mae_pp": 0.2357142857142857,
+                  "n": 7,
+                  "rmse_pp": 0.28221066093054875
+                },
+                "parameter_exact_pct": "11",
+                "parameter_pct": 11.0
+              }
+            },
+            "testing_weeks": 7,
+            "training_folders": {
+              "1": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "calibration_folder_held_out": "3",
+            "fits": {
+              "cohort_weighted_mean": {
+                "metrics": {
+                  "bias_pp": -1.614642857142857,
+                  "mae_pp": 1.7891071428571428,
+                  "n": 8,
+                  "rmse_pp": 1.9469630982949957
+                },
+                "parameter_exact_pct": "14977/1400",
+                "parameter_pct": 10.697857142857142
+              },
+              "cohort_weighted_median": {
+                "metrics": {
+                  "bias_pp": -1.5875,
+                  "mae_pp": 1.76875,
+                  "n": 8,
+                  "rmse_pp": 1.924512925391773
+                },
+                "parameter_exact_pct": "429/40",
+                "parameter_pct": 10.725
+              }
+            },
+            "testing_weeks": 8,
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "4": 7
+            }
+          },
+          {
+            "calibration_folder_held_out": "4",
+            "fits": {
+              "cohort_weighted_mean": {
+                "metrics": {
+                  "bias_pp": 1.4372619047619049,
+                  "mae_pp": 1.4372619047619049,
+                  "n": 7,
+                  "rmse_pp": 1.5526032606305562
+                },
+                "parameter_exact_pct": "13753/1200",
+                "parameter_pct": 11.460833333333333
+              },
+              "cohort_weighted_median": {
+                "metrics": {
+                  "bias_pp": 1.0214285714285714,
+                  "mae_pp": 1.08,
+                  "n": 7,
+                  "rmse_pp": 1.1782068700238633
+                },
+                "parameter_exact_pct": "2209/200",
+                "parameter_pct": 11.045
+              }
+            },
+            "testing_weeks": 7,
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "3": 8
+            }
+          }
+        ],
+        "inner_mean_folder_mae_pp": {
+          "cohort_weighted_mean": 0.9930463435374149,
+          "cohort_weighted_median": 0.8782589285714286
+        },
+        "selected_estimator": "cohort_weighted_median",
+        "selection_rule": "lower inner mean folder MAE with median preferred within 1e-12 pp",
+        "training_folders": {
+          "1": 7,
+          "2": 7,
+          "3": 8,
+          "4": 7
+        }
+      },
+      "family_deletions": {
+        "1": {
+          "fits": {
+            "cohort_weighted_mean": {
+              "disposition": "not_selected",
+              "parameter_exact_pct": "93001/8400",
+              "parameter_pct": 11.07154761904762
+            },
+            "cohort_weighted_median": {
+              "disposition": "selected",
+              "parameter_exact_pct": "219/20",
+              "parameter_pct": 10.95
+            }
+          },
+          "inner_folds": [
+            {
+              "calibration_folder_held_out": "2",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 0.28946428571428573,
+                    "mae_pp": 0.32716836734693877,
+                    "n": 7,
+                    "rmse_pp": 0.3856002228834355
+                  },
+                  "parameter_exact_pct": "62541/5600",
+                  "parameter_pct": 11.168035714285715
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": 0.12142857142857143,
+                    "mae_pp": 0.2357142857142857,
+                    "n": 7,
+                    "rmse_pp": 0.28221066093054875
+                  },
+                  "parameter_exact_pct": "11",
+                  "parameter_pct": 11.0
+                }
+              },
+              "testing_weeks": 7,
+              "training_folders": {
+                "3": 8,
+                "4": 7
+              }
+            },
+            {
+              "calibration_folder_held_out": "3",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -1.8614285714285714,
+                    "mae_pp": 1.9741964285714286,
+                    "n": 8,
+                    "rmse_pp": 2.1560403698749733
+                  },
+                  "parameter_exact_pct": "29263/2800",
+                  "parameter_pct": 10.451071428571428
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -1.7375,
+                    "mae_pp": 1.88125,
+                    "n": 8,
+                    "rmse_pp": 2.05
+                  },
+                  "parameter_exact_pct": "423/40",
+                  "parameter_pct": 10.575
+                }
+              },
+              "testing_weeks": 8,
+              "training_folders": {
+                "2": 7,
+                "4": 7
+              }
+            },
+            {
+              "calibration_folder_held_out": "4",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 1.5719642857142857,
+                    "mae_pp": 1.5719642857142857,
+                    "n": 7,
+                    "rmse_pp": 1.6780723517184952
+                  },
+                  "parameter_exact_pct": "12987/1120",
+                  "parameter_pct": 11.595535714285715
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": 1.0764285714285715,
+                    "mae_pp": 1.1192857142857142,
+                    "n": 7,
+                    "rmse_pp": 1.2261947526508876
+                  },
+                  "parameter_exact_pct": "111/10",
+                  "parameter_pct": 11.1
+                }
+              },
+              "testing_weeks": 7,
+              "training_folders": {
+                "2": 7,
+                "3": 8
+              }
+            }
+          ],
+          "inner_mean_folder_mae_pp": {
+            "cohort_weighted_mean": 1.291109693877551,
+            "cohort_weighted_median": 1.07875
+          },
+          "selected_estimator": "cohort_weighted_median",
+          "selection_rule": "lower inner mean folder MAE with median preferred within 1e-12 pp",
+          "training_folders": {
+            "2": 7,
+            "3": 8,
+            "4": 7
+          }
+        },
+        "2": {
+          "fits": {
+            "cohort_weighted_mean": {
+              "disposition": "selected",
+              "parameter_exact_pct": "13411/1200",
+              "parameter_pct": 11.175833333333333
+            },
+            "cohort_weighted_median": {
+              "disposition": "not_selected",
+              "parameter_exact_pct": "11",
+              "parameter_pct": 11.0
+            }
+          },
+          "inner_folds": [
+            {
+              "calibration_folder_held_out": "1",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -0.023392857142857142,
+                    "mae_pp": 0.4268622448979592,
+                    "n": 7,
+                    "rmse_pp": 0.5092313948691776
+                  },
+                  "parameter_exact_pct": "62541/5600",
+                  "parameter_pct": 11.168035714285715
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -0.19142857142857142,
+                    "mae_pp": 0.4157142857142857,
+                    "n": 7,
+                    "rmse_pp": 0.5435202716682108
+                  },
+                  "parameter_exact_pct": "11",
+                  "parameter_pct": 11.0
+                }
+              },
+              "testing_weeks": 7,
+              "training_folders": {
+                "3": 8,
+                "4": 7
+              }
+            },
+            {
+              "calibration_folder_held_out": "3",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -1.705,
+                    "mae_pp": 1.856875,
+                    "n": 8,
+                    "rmse_pp": 2.022527811922496
+                  },
+                  "parameter_exact_pct": "4243/400",
+                  "parameter_pct": 10.6075
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -1.69,
+                    "mae_pp": 1.845625,
+                    "n": 8,
+                    "rmse_pp": 2.009898940245504
+                  },
+                  "parameter_exact_pct": "4249/400",
+                  "parameter_pct": 10.6225
+                }
+              },
+              "testing_weeks": 8,
+              "training_folders": {
+                "1": 7,
+                "4": 7
+              }
+            },
+            {
+              "calibration_folder_held_out": "4",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 1.728392857142857,
+                    "mae_pp": 1.728392857142857,
+                    "n": 7,
+                    "rmse_pp": 1.8254306260888868
+                  },
+                  "parameter_exact_pct": "65811/5600",
+                  "parameter_pct": 11.751964285714285
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": 1.8064285714285715,
+                    "mae_pp": 1.8064285714285715,
+                    "n": 7,
+                    "rmse_pp": 1.8994839524761156
+                  },
+                  "parameter_exact_pct": "1183/100",
+                  "parameter_pct": 11.83
+                }
+              },
+              "testing_weeks": 7,
+              "training_folders": {
+                "1": 7,
+                "3": 8
+              }
+            }
+          ],
+          "inner_mean_folder_mae_pp": {
+            "cohort_weighted_mean": 1.3373767006802721,
+            "cohort_weighted_median": 1.355922619047619
+          },
+          "selected_estimator": "cohort_weighted_mean",
+          "selection_rule": "lower inner mean folder MAE with median preferred within 1e-12 pp",
+          "training_folders": {
+            "1": 7,
+            "3": 8,
+            "4": 7
+          }
+        },
+        "3": {
+          "fits": {
+            "cohort_weighted_mean": {
+              "disposition": "not_selected",
+              "parameter_exact_pct": "14977/1400",
+              "parameter_pct": 10.697857142857142
+            },
+            "cohort_weighted_median": {
+              "disposition": "selected",
+              "parameter_exact_pct": "429/40",
+              "parameter_pct": 10.725
+            }
+          },
+          "inner_folds": [
+            {
+              "calibration_folder_held_out": "1",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -0.7403571428571428,
+                    "mae_pp": 0.7403571428571428,
+                    "n": 7,
+                    "rmse_pp": 0.898275061846144
+                  },
+                  "parameter_exact_pct": "29263/2800",
+                  "parameter_pct": 10.451071428571428
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -0.6164285714285714,
+                    "mae_pp": 0.6321428571428571,
+                    "n": 7,
+                    "rmse_pp": 0.7992206024800483
+                  },
+                  "parameter_exact_pct": "423/40",
+                  "parameter_pct": 10.575
+                }
+              },
+              "testing_weeks": 7,
+              "training_folders": {
+                "2": 7,
+                "4": 7
+              }
+            },
+            {
+              "calibration_folder_held_out": "2",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -0.2710714285714286,
+                    "mae_pp": 0.28964285714285715,
+                    "n": 7,
+                    "rmse_pp": 0.37199150335918774
+                  },
+                  "parameter_exact_pct": "4243/400",
+                  "parameter_pct": 10.6075
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -0.25607142857142856,
+                    "mae_pp": 0.2832142857142857,
+                    "n": 7,
+                    "rmse_pp": 0.3612070537991828
+                  },
+                  "parameter_exact_pct": "4249/400",
+                  "parameter_pct": 10.6225
+                }
+              },
+              "testing_weeks": 7,
+              "training_folders": {
+                "1": 7,
+                "4": 7
+              }
+            },
+            {
+              "calibration_folder_held_out": "4",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 1.0114285714285713,
+                    "mae_pp": 1.072857142857143,
+                    "n": 7,
+                    "rmse_pp": 1.1695481422937908
+                  },
+                  "parameter_exact_pct": "2207/200",
+                  "parameter_pct": 11.035
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": 0.9364285714285714,
+                    "mae_pp": 1.0192857142857144,
+                    "n": 7,
+                    "rmse_pp": 1.105329621166723
+                  },
+                  "parameter_exact_pct": "274/25",
+                  "parameter_pct": 10.96
+                }
+              },
+              "testing_weeks": 7,
+              "training_folders": {
+                "1": 7,
+                "2": 7
+              }
+            }
+          ],
+          "inner_mean_folder_mae_pp": {
+            "cohort_weighted_mean": 0.700952380952381,
+            "cohort_weighted_median": 0.6448809523809523
+          },
+          "selected_estimator": "cohort_weighted_median",
+          "selection_rule": "lower inner mean folder MAE with median preferred within 1e-12 pp",
+          "training_folders": {
+            "1": 7,
+            "2": 7,
+            "4": 7
+          }
+        },
+        "4": {
+          "fits": {
+            "cohort_weighted_mean": {
+              "disposition": "not_selected",
+              "parameter_exact_pct": "13753/1200",
+              "parameter_pct": 11.460833333333333
+            },
+            "cohort_weighted_median": {
+              "disposition": "selected",
+              "parameter_exact_pct": "2209/200",
+              "parameter_pct": 11.045
+            }
+          },
+          "inner_folds": [
+            {
+              "calibration_folder_held_out": "1",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 0.40410714285714283,
+                    "mae_pp": 0.5880867346938775,
+                    "n": 7,
+                    "rmse_pp": 0.6496706632311985
+                  },
+                  "parameter_exact_pct": "12987/1120",
+                  "parameter_pct": 11.595535714285715
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -0.09142857142857143,
+                    "mae_pp": 0.41714285714285715,
+                    "n": 7,
+                    "rmse_pp": 0.5168448233547197
+                  },
+                  "parameter_exact_pct": "111/10",
+                  "parameter_pct": 11.1
+                }
+              },
+              "testing_weeks": 7,
+              "training_folders": {
+                "2": 7,
+                "3": 8
+              }
+            },
+            {
+              "calibration_folder_held_out": "2",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": 0.8733928571428572,
+                    "mae_pp": 0.8733928571428572,
+                    "n": 7,
+                    "rmse_pp": 0.9097873609211312
+                  },
+                  "parameter_exact_pct": "65811/5600",
+                  "parameter_pct": 11.751964285714285
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": 0.9514285714285714,
+                    "mae_pp": 0.9514285714285714,
+                    "n": 7,
+                    "rmse_pp": 0.9849437982515986
+                  },
+                  "parameter_exact_pct": "1183/100",
+                  "parameter_pct": 11.83
+                }
+              },
+              "testing_weeks": 7,
+              "training_folders": {
+                "1": 7,
+                "3": 8
+              }
+            },
+            {
+              "calibration_folder_held_out": "3",
+              "fits": {
+                "cohort_weighted_mean": {
+                  "metrics": {
+                    "bias_pp": -1.2775,
+                    "mae_pp": 1.545,
+                    "n": 8,
+                    "rmse_pp": 1.6779749700159414
+                  },
+                  "parameter_exact_pct": "2207/200",
+                  "parameter_pct": 11.035
+                },
+                "cohort_weighted_median": {
+                  "metrics": {
+                    "bias_pp": -1.3525,
+                    "mae_pp": 1.5925,
+                    "n": 8,
+                    "rmse_pp": 1.7357563193029142
+                  },
+                  "parameter_exact_pct": "274/25",
+                  "parameter_pct": 10.96
+                }
+              },
+              "testing_weeks": 8,
+              "training_folders": {
+                "1": 7,
+                "2": 7
+              }
+            }
+          ],
+          "inner_mean_folder_mae_pp": {
+            "cohort_weighted_mean": 1.0021598639455782,
+            "cohort_weighted_median": 0.9870238095238095
+          },
+          "selected_estimator": "cohort_weighted_median",
+          "selection_rule": "lower inner mean folder MAE with median preferred within 1e-12 pp",
+          "training_folders": {
+            "1": 7,
+            "2": 7,
+            "3": 8
+          }
+        }
+      }
+    }
+  },
+  "candidate_code_revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+  "code_files": [
+    {
+      "path": "research/wave4/model_correction/red/__main__.py",
+      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "sha256": "b915830792fe717da26bda00edf9e9b6dee230ff191c20d4bd2ec418cc50b3ed",
+      "size_bytes": 7378
+    },
+    {
+      "path": "research/wave4/model_correction/red/source.py",
+      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "sha256": "b4858ab45ddbccd65b20682e1ca4d69d8ad9e0e983df333b2acf9c4fa77d6cf6",
+      "size_bytes": 10392
+    },
+    {
+      "path": "research/wave4/model_correction/red/protocol.py",
+      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "sha256": "af80c6469a63448e17a87cad3b5fd46a2bb7e071472209d707a9e8074428430b",
+      "size_bytes": 11449
+    },
+    {
+      "path": "research/wave4/model_correction/red/test_red.py",
+      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "sha256": "252caeec02389e5a0cd410b264e4e0c6a7e379e52e58d940accfbe0d922fc7d3",
+      "size_bytes": 12282
+    },
+    {
+      "path": "research/wave4/public_validation/dwarf/extract.py",
+      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "sha256": "23104651f991c916ee5a187c55b059f7d452d7a7816b6277e680dcdfdff4e1ef",
+      "size_bytes": 21693
+    },
+    {
+      "path": "research/wave4/public_validation/custody.py",
+      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "sha256": "367e8c0686ead560a65910fbe8c2653d75323a9bd6464b6a2e75a263eaa9877f",
+      "size_bytes": 4670
+    },
+    {
+      "path": "research/wave4/public_validation/native_witness.py",
+      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "sha256": "111e2baf018e41ec761597f49416c65ee849d0ed0720ff9f2701318990a8d5e7",
+      "size_bytes": 12138
+    },
+    {
+      "path": "research/wave4/public_validation/manifests.py",
+      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "sha256": "2755ab9de57f2e6a7b873d6a77904e7ca442d4b955fe50f32876e3ed5a8098e5",
+      "size_bytes": 1278
+    }
+  ],
+  "cultivar": "F12414 Red",
+  "dataset_doi": "10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c.v1",
+  "endpoint_id": "dwarf_red_ripe_fruit_dmc",
+  "fit_exposure": "W4-74 selection and fitting use low-DLI training weeks exclusively, by calendar and split.",
+  "historical_reference": "examples/research/public_validation/dwarf/details.json",
+  "outputs": {
+    "observations.json": {
+      "sha256": "4b17f09c39c22f0ca4e9af0a6d57c79ac5ffc6e6ce5fbf3c44c5dadcca5a1513",
+      "size_bytes": 137398
+    },
+    "residuals.csv": {
+      "sha256": "722a306df6a7b1a44107d18f8f8350850b449dcd5ab946a67e5299bd429d2d5c",
+      "size_bytes": 248657
+    },
+    "scores.json": {
+      "sha256": "44d3be2a4b09d6b36286b89face6459b8b95c1d2c23f80070012fbb340874837",
+      "size_bytes": 93233
+    }
+  },
+  "pinned_git_inputs": {
+    "contract": {
+      "path": "research/wave4/model_correction/contracts/endpoints-v1.json",
+      "revision": "8278e9da4caadf89fe118a058cbb890250c021ef",
+      "sha256": "487bb747a3e784ca3e5d8d52d0cee218df951b0b6d7b17842d29b1b1f6ef2711",
+      "size_bytes": 24544
+    },
+    "exposure": {
+      "path": "research/wave4/model_correction/contracts/exposure-v1.json",
+      "revision": "6ebe4f21470c215f928dbd5b2b2b70553876df88",
+      "sha256": "87ad0e8e6dff0389d55b470ac754783fbea21be22b3fca9c03502b6bb13b7068",
+      "size_bytes": 61411
+    },
+    "independent_review": {
+      "path": "docs/science/W4_MODEL_CORRECTION_HIGH_REVIEW.md",
+      "revision": "8a1b09142e440faba029737ace24309932587722",
+      "sha256": "97d684bda6bd416a85e296fe049e8d558ad3654b387418724a79276d93242a7e",
+      "size_bytes": 10953
+    },
+    "source_manifest": {
+      "path": "examples/research/public_validation/dwarf/source_manifest.json",
+      "revision": "167f613967c06b4df087bd5f10f008f77acd404e",
+      "sha256": "9d2051671785352684f3a11029418ed90954751cf9a3ad7b35f7a0bb3aac93e5",
+      "size_bytes": 33561
+    }
+  },
+  "production_members": {
+    "1": {
+      "archive_rows": 12,
+      "blank_rows": 14,
+      "cohort": "Dataset1_Red",
+      "eligible_rows": 12,
+      "header_row_lines": [
+        1
+      ],
+      "member": "Dataset1_Red/Production_Exp2022_2219_348_red.csv",
+      "sha256": "a271f450e8c6ec6e4777675956e3b3b504937024d553ddd51dd7590ccad8c1c2",
+      "size_bytes": 876
+    },
+    "1a": {
+      "archive_rows": 13,
+      "blank_rows": 3,
+      "cohort": "Dataset1a_Red",
+      "eligible_rows": 12,
+      "header_row_lines": [
+        1
+      ],
+      "member": "Dataset1a_Red/Production_Exp2022_2219_697_red.csv",
+      "sha256": "cb7d4b362d2de533feda541a7e414e99761521649432d06876774892576923b2",
+      "size_bytes": 878
+    },
+    "2": {
+      "archive_rows": 19,
+      "blank_rows": 0,
+      "cohort": "Dataset2_Red",
+      "eligible_rows": 12,
+      "header_row_lines": [
+        1
+      ],
+      "member": "Dataset2_Red/Production_Exp2022_2724_348_red.csv",
+      "sha256": "b7fede591261f69f38a775f02e15dafae038c3cae7827f6e9bc708136f650133",
+      "size_bytes": 994
+    },
+    "2a": {
+      "archive_rows": 19,
+      "blank_rows": 0,
+      "cohort": "Dataset2a_Red",
+      "eligible_rows": 12,
+      "header_row_lines": [
+        1
+      ],
+      "member": "Dataset2a_Red/Production_Exp2022_2724_697_red.csv",
+      "sha256": "38d8d2ba8d95887ca40a6d6b62ab795828bb00c09034f1e1aaead4af46810e2d",
+      "size_bytes": 1121
+    },
+    "3": {
+      "archive_rows": 16,
+      "blank_rows": 0,
+      "cohort": "Dataset3_Red",
+      "eligible_rows": 16,
+      "header_row_lines": [
+        1
+      ],
+      "member": "Dataset3_Red/Production_Exp2021_3225_348_red.csv",
+      "sha256": "669618f6dcf174d69bf9588c3fbf1ede673d73860e65a3cebf45039fd1336aaf",
+      "size_bytes": 856
+    },
+    "3a": {
+      "archive_rows": 16,
+      "blank_rows": 0,
+      "cohort": "Dataset3a_Red",
+      "eligible_rows": 15,
+      "header_row_lines": [
+        1
+      ],
+      "member": "Dataset3a_Red/Production_Exp2021_3225_697_red.csv",
+      "sha256": "806cfbd5605dac232f2e2b729ca53d24c9e531e6c5cefa4d4e934d511509d08e",
+      "size_bytes": 914
+    },
+    "4": {
+      "archive_rows": 13,
+      "blank_rows": 0,
+      "cohort": "Dataset4_Red",
+      "eligible_rows": 12,
+      "header_row_lines": [
+        1
+      ],
+      "member": "Dataset4_Red/Production_Exp2021_1815_488_red.csv",
+      "sha256": "a975a43373540335bb33e27d76acae18d11516c254e659b9927481850a443869",
+      "size_bytes": 862
+    }
+  },
+  "prospective_cohort_ids": [],
+  "protocol": {
+    "analysis_units": "Within cultivar and folder, aggregate each Monday-Sunday week by median of distinct eligible DMC values, counting duplicates and multivalue weeks. Repeat the complete protocol independently with Thursday-Wednesday bins. No fruit-level assay IDs or within-week replications are recoverable.",
+    "calendar_week_starts": [
+      "Monday",
+      "Thursday"
+    ],
+    "calibration_folders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "candidates": [
+      {
+        "fit": "Each training folder has total weight 1; each of its weeks receives weight 1/n. Take the midpoint of the weighted-median minimizer interval if non-unique.",
+        "id": "cohort_weighted_median",
+        "parameter": "One constant pct for this cultivar, 0 < pct <= 100"
+      },
+      {
+        "fit": "Mean of training-folder means, each week weighted equally within its folder.",
+        "id": "cohort_weighted_mean",
+        "parameter": "One constant pct for this cultivar, 0 < pct <= 100"
+      }
+    ],
+    "challenge_folders": [
+      "1a",
+      "2a",
+      "3a"
+    ],
+    "domain": "Fully ripe fruit in the named cultivar, archived cultivar-specific chamber trial regimes and two nominal DLI roles above. No size, temperature, growth stage, chronological phenology, cross-cultivar or intermediate-regime response is specified. The high-DLI application requires passing the endpoint gate.",
+    "eligibility": "Positive reported harvest FW and fruit count, and finite 0 < DMC fraction <= 1. Divide percent-marked tokens by 100. Preserve raw tokens, source locators, deposited cohort and dates.",
+    "exclusions": "No destructive fruit-class DW, derived dry yield, individual mass, seedling rows, or inferred DMC. No imputed missing data or harvest-count weights.",
+    "exposure": "Authors' adaptation and validation roles are preserved. W4-72 showed low-DLI diagnostics and high-DLI trial and weekly residuals; both roles are exposed. A low/high pair shares chamber/year, and cultivar files share forcing within a treatment.",
+    "families": [
+      {
+        "calibration": "1",
+        "challenge": "1a",
+        "chamber": 1,
+        "id": "1",
+        "nominal_temperature_c": 20.8,
+        "year": 2022
+      },
+      {
+        "calibration": "2",
+        "challenge": "2a",
+        "chamber": 2,
+        "id": "2",
+        "nominal_temperature_c": 25.7,
+        "year": 2022
+      },
+      {
+        "calibration": "3",
+        "challenge": "3a",
+        "chamber": 1,
+        "id": "3",
+        "nominal_temperature_c": 29.1,
+        "year": 2021
+      },
+      {
+        "calibration": "4",
+        "challenge": null,
+        "chamber": 2,
+        "id": "4",
+        "nominal_temperature_c": 16.3,
+        "year": 2021
+      }
+    ],
+    "gate": {
+      "apply_to": [
+        "published_role_challenge",
+        "family_excluded_challenge"
+      ],
+      "fit_delivery": "Lock the Monday fit using all four calibration folders if the gate is met. If not, report a retrospective candidate and failed scope; no native admission under v1.",
+      "max_mae_pp_per_high_dli_folder": 1,
+      "required_high_dli_folders": 3,
+      "required_week_starts": [
+        "Monday",
+        "Thursday"
+      ]
+    },
+    "identifiability": "One constant per cultivar is estimable from grouped observed assays. No independently replicated treatment environments identify a temperature/DLI effect or cultivar-by-environment interaction. Preserve selection changes under family deletion and week origin. Group-deletion spread is descriptive.",
+    "metrics": [
+      "per-week signed error",
+      "folder signed bias",
+      "folder MAE",
+      "folder RMSE",
+      "equal-folder summary and between-folder range",
+      "selected model and individual candidate training diagnostics",
+      "family-deletion parameter/prediction range"
+    ],
+    "native_candidate": "Only after gate and review, a standalone ripe cultivar/source-scoped empirical DMC fraction of fresh weight. No individual-fruit assay, inferred mass, or structural-pool conversion.",
+    "nominal_dli_mol_par_m2_d": {
+      "calibration": 17.5,
+      "challenge": 35.1
+    },
+    "selection": {
+      "family_excluded_challenge": "Reuse the corresponding nested calibration outer fold fit without its low-DLI sibling to score each high-DLI folder. No high-DLI outcome enters selection, fitting or fallback.",
+      "loss": "Mean of held-out inner folder MAEs (percentage points), with equal folder weights.",
+      "nested_calibration": "Outer leave one of four chamber/year families out, testing that low-DLI folder. On the remaining three low-DLI folders, inner leave one family out, train on the other two, and select. Refit selected estimator using the three outer training folders. Keep all weeks of a folder together.",
+      "published_role_challenge": "Use inner leave-one-family-out over the four low-DLI folders, refit on all four, then score each high-DLI folder separately. Report shared chamber/year with low-DLI training.",
+      "rule": "Choose the lower inner score. Within 1e-12 pp choose cohort_weighted_median. Fixed prior and endpoints do not enter candidate selection. Selection is run independently by cultivar and calendar."
+    },
+    "source": "dwarf",
+    "target": "Whole ripe fruit dry matter content from production DMC, percent of fresh mass, scored in percentage points"
+  },
+  "reproduction": "python -m research.wave4.model_correction.red --project-root \"<project root>\" --code-revision f4e03be2e60a7bb38fdf228cd5a31069d6b97262 --output examples/research/model_correction/red",
+  "retrospective_only_evidence": true,
+  "schema_version": 1,
+  "source": "Righini 4TU dwarf tomato v1",
+  "source_roles": "Published calibration and challenge roles preserved; siblings share a chamber/year.",
+  "summary_gate": "retrospective_only"
+}
