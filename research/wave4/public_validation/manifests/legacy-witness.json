@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "source_revision": "93eee1d7aa49cd5258d836703181a02275f51895",
+  "days": 160,
+  "inputs": [
+    {
+      "source_path": "data/crops/tomato/tomato.yaml",
+      "path": "inputs/tomato/tomato.yaml",
+      "sha256": "ae0d9cdfbfb6d9ec2fa64dfb16476f9d90b19ad18f1b4b6cada58614f09b8c07",
+      "size_bytes": 41022
+    },
+    {
+      "source_path": "data/crops/tomato/paramsets/rx958_managed_reference.yaml",
+      "path": "inputs/tomato/paramsets/rx958_managed_reference.yaml",
+      "sha256": "508610b07bf74c9037496df63a93c80572ad7b630d2b56415290966eab278a11",
+      "size_bytes": 3437
+    }
+  ],
+  "scenario": {
+    "template": "inputs/tomato/tomato.yaml",
+    "paramset": "rx958_managed_reference",
+    "seed": 18446744073709551615,
+    "scenario": {
+      "harvest": "remove_ripe",
+      "leaf_removal": false
+    },
+    "environment": {
+      "mode": "chamber",
+      "temperature": 20,
+      "par_mj_m2_day": 6,
+      "water_stress": 1,
+      "nitrogen_stress": 1
+    }
+  }
+}
