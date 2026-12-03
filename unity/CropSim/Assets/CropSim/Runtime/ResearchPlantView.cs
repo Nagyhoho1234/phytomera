@@ -51,13 +51,13 @@ namespace CropSim.Runtime
             _legend.style.bottom = 12;
             _legend.style.left = 14;
             _legend.style.right = 14;
-            _legend.style.color = new Color32(199, 224, 211, 255);
+            _legend.style.color = (Color)new Color32(199, 224, 211, 255);
             _legend.style.whiteSpace = WhiteSpace.Normal;
             _status = new Label { name = "research-plant-status", pickingMode = PickingMode.Ignore };
             Fill(_status);
             _status.style.unityTextAlign = TextAnchor.MiddleCenter;
             _status.style.whiteSpace = WhiteSpace.Normal;
-            _status.style.color = new Color32(199, 224, 211, 255);
+            _status.style.color = (Color)new Color32(199, 224, 211, 255);
             _reset = new Button(ResetView) { name = "research-plant-reset", text = "Reset view" };
             _reset.style.position = Position.Absolute;
             _reset.style.top = 12;
