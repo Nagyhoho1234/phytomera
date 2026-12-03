@@ -346,9 +346,24 @@ TEST_CASE("A2-008 distinguishes true overflow from large finite potential and al
   organ = OrganInput{0, 5, 0, 0, 1, 1023, 1024, 1e308};
   CHECK_THROWS_AS(advance_day(496.7, 0, 1, std::array{organ}), std::overflow_error);
 
-  // A 1 mg allocation to an existing 2^54 mg structure cannot be booked into the closing state.
+  // Both endpoint masses round to the smallest positive double, and a quarter of that mass rounds to zero.
+  organ = OrganInput{0, 5, 1, 0, std::numeric_limits<double>::denorm_min(), 0, 2, 1};
+  CHECK_THROWS_AS(advance_day(6.7, 0, 1, std::array{organ}), std::overflow_error);
+
+  // An allocation to an existing 2^54 mg structure cannot be booked when the added mass rounds away.
   organ = OrganInput{0, 5, 0, 0x1p54, 0x1p55, 0, 2, 1};
   CHECK_THROWS_AS(advance_day(6.7, 0, 1, std::array{organ}), std::overflow_error);
+  CHECK_THROWS_AS(advance_day(6.7, 0, 1e-14, std::array{organ}), std::overflow_error);
+
+  // The unrounded quadratic deficit at the last double before te is 2^106 * (2^-53)^2 = 1 mg.
+  // The reported endpoint masses round together, while the separate interval increment remains representable.
+  organ = OrganInput{0, 5, std::nextafter(2.0, 0.0), 0, 0x1p106, 0, 2, 1};
+  const auto endpoint = advance_day(6.7, 0, 2, std::array{organ});
+  const auto& maturing = endpoint.organs.at(0);
+  CHECK(maturing.opening_potential_dm_mg == maturing.closing_potential_dm_mg);
+  near(maturing.potential_increment_dm_mg, 1);
+  near(maturing.structural_dm_mg, 1);
+  near(endpoint.closing_reserve_ch2o_mg, 1);
 
   organ = quadratic;
   organ.maximum_structural_dm_mg = max_double;
