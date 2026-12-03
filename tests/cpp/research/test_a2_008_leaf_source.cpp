@@ -195,9 +195,13 @@ TEST_CASE("A2-008 leaf source keeps representable extreme rates and rounds each 
   near(above_midpoint.assimilated_co2_umol, 1800 * 0x1p-74);
 
   // When x=s=2^-1074, positive theta puts the potential strictly above half the minimum double.
-  const auto convex = evaluate_day(LeafInput{smallest, 0x1p1000, 1, 1, 1, 0x1p-54, smallest});
-  CHECK(convex.potential_umol_co2_m2_s == smallest);
-  near(convex.assimilated_co2_umol, 1800 * 0x1p-74);
+  for (double theta : {0x1p-54, smallest}) {
+    CAPTURE(theta);
+    const auto convex = evaluate_day(LeafInput{smallest, 0x1p1000, 1, 1, 1, theta, smallest});
+    CHECK(convex.potential_umol_co2_m2_s == smallest);
+    near(convex.assimilated_co2_umol, 1800 * 0x1p-74);
+  }
+  CHECK_THROWS_AS(evaluate_day(LeafInput{smallest, 0x1p1000, 1, 1, 1, 0, smallest}), std::overflow_error);
   const auto above_even = evaluate_day(LeafInput{5 * smallest, 0x1p1000, 1, 1, 1, 0x1p-54, 5 * smallest});
   CHECK(above_even.potential_umol_co2_m2_s == 3 * smallest);
   near(above_even.assimilated_co2_umol, 9000 * 0x1p-74);
