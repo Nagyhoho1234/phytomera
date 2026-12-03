@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T05:26:12.5667258+01:00",
-    "source_revision":  "b8fa660 (admitted controlled demand stage and accepted numerical reliability)",
+    "updated_at":  "2026-12-03T05:28:22.2988014+01:00",
+    "source_revision":  "eb453cd (accepted portable native research package)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Conditional fruit transport C++ implementation is active. The portable package now includes the reviewed depth4 reliability scenario and is undergoing independent tests after a junction-path fix. A separate controlled twelve-case comparison contract is being frozen from declared initialization and analytic source scaling; no parameter fitting is required for these software experiments.",
+    "current_summary":  "The portable native research package is accepted and downloadable, including depth1 regression and reviewed depth4 reliability controls. Fruittransport C++ implementation and independenttests areactive. Thecontrolled12casecomparison contract isbeingfrozen usingdeclaredinitialization andanalyticsourcescaling; empiricalBIOclaims remainseparate.",
     "current_gates":  [
-                          "Complete and independently verify the admitted conditional fruit transport implementation (W4-44).",
-                          "Accept the corrected portable artifact after independent relocation, integrity and failure tests (W4-42).",
-                          "Freeze and review the controlled whole-plant12case contract, including analytic source units and per-treatment spatial refinement, before native implementation (W4-45)."
+                          "Complete the admitted conditionalfruittransport implementation and independentnumericalverification (W4-44).",
+                          "Freeze and review thecontrolledwhole-plant12casecontract, then implementits selectors andexecuteper-cellrefinement (W4-45).",
+                          "Keep author-runreproduction, empiricalvalidation andconditionalUnitypromotion separatelytracked; theydo notblock admittedcontrolledreliabilitytests."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -785,6 +785,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 05:28 +01:00",
+                           "title":  "Portable native research package accepted",
+                           "summary":  "W4-42 acceptedeb453cd after12independentchecks, exact44-fileinventory, byte-identical rebuilds, relocatedreplay anddepth4control. W4-44implementation/testing andW4-45controlledcontractcontinue."
+                       },
                        {
                            "date":  "2026-12-03 05:12 +01:00",
                            "title":  "Remaining W4 implementation and qualification started",
@@ -2107,14 +2112,28 @@
                          "id":  "W4-42",
                          "wave":  "wave-4",
                          "title":  "Package accepted native research profiles for portable use",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "owner":  "w4_research_package - Sol medium",
                          "depends_on":  [
                                             "W4-37",
                                             "W4-38"
                                         ],
-                         "summary":  "Corrected producer2ffd3f9 packages44payloadfiles includingdepth4reliabilitycontrol, exactbinaries/data/examples andmanifest. Junctioncontainmentfix471e099 isincluded. Independentverifierdfcf235 nowexecutes12packagingtests, relocation andbothdepthcontrols. Canonicalinstallation remains unchanged.",
-                         "gate":  "Independent checks verify exact binary/input identities, runtime dependencies, relocated execution, replay and failure behavior without modifying the shared installation."
+                         "summary":  "Producer2ffd3f9 and independentverifier191acf2 integratedeb453cd. All12tests passed withoutskips; two independentrebuilds matched the delivered2,106,860-byteZIP and44payloadhashes. Relocated depth1whole/resume anddepth4control matchedacceptedoutputs. Bothjunctiondirections, tampering andno-clobber failures passed. Thisnativepackage isavailable; conditionalUnityreleaseW4-35remains separate.",
+                         "gate":  "Independent checks verify exact binary/input identities, runtime dependencies, relocated execution, replay and failure behavior without modifying the shared installation.",
+                         "links":  [
+                                       {
+                                           "label":  "Download verified native research ZIP",
+                                           "href":  "file:///E:/cropsim_wt/sp-w4-research-package/out/W4%20Native%20Research%20And%20Reliability/cropsim-w4-research.zip"
+                                       },
+                                       {
+                                           "label":  "Portable commands and scope",
+                                           "href":  "../examples/research/package/README.md"
+                                       },
+                                       {
+                                           "label":  "Independent package verification",
+                                           "href":  "handoffs/W4_RESEARCH_PACKAGE_TESTS.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-43",
@@ -2144,11 +2163,11 @@
                          "wave":  "wave-4",
                          "title":  "Implement and independently verify conditional fruit transport",
                          "status":  "active",
-                         "owner":  "w4_fruit_native - Sol medium",
+                         "owner":  "w4_fruit_native - Sol medium implementation; w4_kernel_tests - Sol medium independent tests",
                          "depends_on":  [
                                             "W4-41"
                                         ],
-                         "summary":  "Native source owner implements the admitted pure exchange evaluator, driven integrator, strictresearchCLI and runnableexample. Full-history clocks, cap consistency, carbon-origin ledger, water/carbon/FW feasibility between samples and numerical convergence follow normativeHIGH6cd4734. Independenttests follow the frozenheader.",
+                         "summary":  "Typedheader and example74a4453 arefrozen. Source implements exchange, integration andstrictIO; independentverifier builds analytic andfailurecontrols againstthatseam. Full-history clocks, cap consistency, retainedcarbonledger andphysicalfeasibilitybetweensamples followHIGH6cd4734. Nativebuildslot belongs tosource untilcandidatehandoff.",
                          "gate":  "Exact implementation passes independent numeric, compiler, sanitizer and compatibility checks plus high review; no full fruit-growth or empirical prediction claim."
                      },
                      {
