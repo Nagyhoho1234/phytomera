@@ -30,6 +30,10 @@ Stage an exact verified x64 Release CLI and adjacent DLL from the accepted joint
 
 ## W4-90 — Single-fruit authoring and execution
 
+Neither new lab's native result embeds a complete request and verified producer identity. Bind both families to exact request/result/runtime hashes in the host receipt. An arbitrary imported receipt's producer claims do not establish provenance: accept them only through a verified local committed bundle or independently verified replay, and label other imports by their actual evidence status.
+
+Keep authoritative numeric values separate from rounded display text. Parser/editor/save/export must preserve binary64 round trips, including representable subnormals, and reject nonzero underflow consistently with the native contract. UI selection and TSV need stable row ordinals because timestamps can repeat. Include `late_unrepresentable_water.json` in actual IL2CPP checks: expected numerical exit 3 retains the `5e-324` g checkpoint as failure evidence rather than publishing a completed run.
+
 Assign disjoint fruit Core and UI owners. Use `cropsim derived-fruit --input REQUEST --output NEW_RESULT` and the admitted `derived-fruit/1` contract. Provide immutable bundled synthetic presets with provenance, new/open/edit/save/reopen for custom requests, and native validation before publishing runs. Cover opening pools, rate parameters, ordered piecewise forcing and output times. Preserve literal saved bytes on an untouched run and keep an explicit provenance distinction between canonical rows and authored edits. Show field units, signed solvent semantics and native diagnostics. Use native model limits and measured app resource limits. Display minute/hour time faithfully without the whole-plant DAT 0–80 bound.
 
 ## W4-91 — Single-fruit inspection, export and independent acceptance
