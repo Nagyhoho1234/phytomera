@@ -1,6 +1,6 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:27:57.6895639+01:00",
+    "updated_at":  "2026-12-03T02:31:01.3608656+01:00",
     "source_revision":  "d6cb45d (validated Wave 4 evidence integration); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
@@ -10,7 +10,7 @@
                           "Obtain source-matched organ mass/dimension or age/mass reference data and resolve coefficient units.",
                           "Resolve thermal edge cases, growth/respiration basis and daily stock/flux traces before coupled implementation."
                       ],
-    "delivery":  "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
+    "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
                          "Astra high coordination and integration review. One coordinator assigns exact file ownership, integrates reviewed changes and maintains the ledger.",
                          "Current user override: start each Wave 4 worker at medium reasoning. Use high validation when ambiguity, disagreement or proposed scientific contract changes require it. Root remains orchestration-only.",
@@ -686,6 +686,17 @@
     "milestones":  [
                        {
                            "date":  "2026-12-03",
+                           "title":  "Unity and C++ architecture reaffirmed",
+                           "summary":  "User confirmed the production stack. GroIMP source is reference evidence only; paper platform2.1.7 is identified for static semantics checks. Scientific holds and baseline runtime remain unchanged.",
+                           "links":  [
+                                         {
+                                             "label":  "Architecture and reference task",
+                                             "href":  "#W4-12"
+                                         }
+                                     ]
+                       },
+                       {
+                           "date":  "2026-12-03",
                            "title":  "Live repository matches the reviewed archive",
                            "summary":  "Checked the user-linked upstream repository: HEAD/main and both version tags point to2d727a3, exactly the source already examined. Existing evidence holds are unchanged.",
                            "links":  [
@@ -1030,7 +1041,7 @@
                                         ],
                          "gate":  "Scientific contract frozen; no unresolved required source inputs or duplicate flux ownership.",
                          "status":  "held",
-                         "summary":  "Implement only an evidence-cleared mechanism with explicit versions and resource ownership. Retain the reduced S comparator."
+                         "summary":  "Implement an evidence-cleared mechanism in separately versioned native C++ modules with explicit resource ownership. Retain the reduced S comparator and existing Unity application."
                      },
                      {
                          "id":  "W4-07",
@@ -1108,6 +1119,24 @@
                                        {
                                            "label":  "Validated source findings",
                                            "href":  "handoffs/W4_VALIDATION.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-12",
+                         "wave":  "wave-4",
+                         "title":  "Identify GroIMP reference platform and preserve stack",
+                         "status":  "accepted",
+                         "owner":  "Orchestrator — read-only source review",
+                         "depends_on":  [
+                                            "User-supplied GroIMP links"
+                                        ],
+                         "summary":  "The paper names GroIMP2.1.7; its source tag is pinned at02703273. Platform documentation/source can support interpretation. User confirmed production stays Unity plus C++.",
+                         "gate":  "Reference identity and architecture boundary recorded. No GroIMP installation, runtime integration or native physiology promotion.",
+                         "links":  [
+                                       {
+                                           "label":  "Reference and architecture record",
+                                           "href":  "SINGLE_PLANT_EXECUTION_LEDGER.md"
                                        }
                                    ]
                      }
