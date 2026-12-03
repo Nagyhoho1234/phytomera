@@ -5,13 +5,15 @@ import csv
 import json
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from fractions import Fraction
 from pathlib import Path
 
 from . import protocol, source
-from .__main__ import artifacts, residual_csv
+from .__main__ import artifacts, output_directory, residual_csv
 
 
 def week(value, folder="1", sample=1):
@@ -118,6 +120,54 @@ class DesignTests(unittest.TestCase):
         self.assertEqual(Fraction(rows[0]["dmc_fraction"]), Fraction("0.1"))
         self.assertEqual(rows[0]["raw"][source.historical.DRY_MATTER], "10%")
         self.assertFalse(rows[1]["eligible"])
+
+
+class OutputGuardTests(unittest.TestCase):
+    def test_existing_bytes_preserved_and_check_is_read_only(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            project = Path(temporary)
+            output = project / "other-study"
+            output.mkdir()
+            existing = output / "scores.json"
+            existing.write_bytes(b"untouched evidence")
+            command = [sys.executable, "-m", "research.wave4.model_correction.red",
+                       "--project-root", str(project), "--code-revision", "HEAD", "--output", str(output)]
+            result = subprocess.run(command, capture_output=True, check=False)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(b"fresh output directory", result.stderr)
+            check = subprocess.run([*command, "--check"], capture_output=True, check=False)
+            self.assertEqual(check.returncode, 2)
+            self.assertIn(b"full lowercase Git commit", check.stderr)
+            self.assertEqual(list(output.iterdir()), [existing])
+            self.assertEqual(existing.read_bytes(), b"untouched evidence")
+
+    def test_rejects_redirected_parent_and_existing_sentinel_is_intact(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            project = Path(temporary)
+            real = project / "private-results"
+            real.mkdir()
+            sentinel = real / "scores.json"
+            sentinel.write_bytes(b"preserve")
+            redirect = project / "redirect"
+            if os.name == "nt":
+                script = "New-Item -ItemType Junction -Path '%s' -Target '%s' | Out-Null"
+                paths = tuple(str(path).replace("'", "''") for path in (redirect, real))
+                subprocess.run(["powershell", "-NoProfile", "-Command", script % paths],
+                               check=True, capture_output=True)
+            else:
+                redirect.symlink_to(real, target_is_directory=True)
+            for check in (False, True):
+                with self.assertRaisesRegex(ValueError, "redirected output path"):
+                    output_directory(redirect / "new-results", project, check=check)
+            self.assertFalse((real / "new-results").exists())
+            self.assertEqual(sentinel.read_bytes(), b"preserve")
+
+    def test_rejects_retained_input_and_historical_output_directories(self):
+        project = Path.cwd()
+        for path in (project / "literature" / "new-results",
+                     source.REPO / "examples/research/public_validation/new-results"):
+            with self.assertRaisesRegex(ValueError, "outside retained input"):
+                output_directory(path, project, check=False)
 
 
 class RetainedSourceTests(unittest.TestCase):
