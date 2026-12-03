@@ -319,6 +319,26 @@ TEST_CASE("W4 controlled Beer source still sheds leaves observed at low absorbed
   budget(opening, result.plant.closing_state, result.plant.diagnostics);
 }
 
+TEST_CASE("W4 controlled nonlinear leaf route preserves the shared initial slope and saturation", "[w4-controlled]") {
+  const auto base = plant::parse_scenario(base_document());
+  const auto opening = plant::initialize(base);
+  const auto probe = plant::advance_day(base.config, opening, {1, 5.7, {}, {}});
+  auto config = base.config;
+  config.light_mode = plant::LightMode::prescribed_absorbed;
+  const std::array dose{0.};
+  const double multiplier = value(expected().at("spectrum"), "seedling_area") * 3600 * chl_conversion;
+  for (const double intensity : {1e-8, 1e12}) {
+    plant::IntervalInput interval{0, 1, {}, {}};
+    for (const auto& patch : probe.diagnostics.opening_patches)
+      interval.patches.push_back({patch.leaf_id, patch.patch_id, patch.facet_id, patch.child_path,
+                                  patch.active_area_m2, intensity});
+    const auto result = advance_day(config, opening, {1, 5.7, {}, {interval}}, {demand1, source1}, dose);
+    CHECK(result.source.beer_model_gross_ch2o_mg == 0);
+    const double target = intensity < 1 ? .06 * intensity : 27;
+    close(result.plant.diagnostics.gross_ch2o_mg / multiplier, target, 0, 1e-8);
+  }
+}
+
 TEST_CASE("W4 controlled absolute demand retains unfunded cold and expired headroom", "[w4-controlled]") {
   const auto base = plant::parse_scenario(base_document());
   auto opening = plant::initialize(base);
@@ -367,7 +387,8 @@ TEST_CASE("W4 controlled keeps all frozen identities and canonical parsed input 
           const auto scenario = parse_scenario(document);
           CAPTURE(scenario.case_id(), depth);
           CHECK(scenario.document().dump() == document.dump());
-          CHECK(scenario.case_sha256() == expected().at("case_sha256").at(scenario.case_id()).at(std::to_string(depth)));
+          const auto digest = expected().at("case_sha256").at(scenario.case_id()).at(std::to_string(depth));
+          CHECK(scenario.case_sha256() == digest.get<std::string>());
           CHECK(scenario.plant_scenario().config.subdivision_depth == depth);
           CHECK(scenario.plant_scenario().days.size() == 80);
           CHECK(scenario.operators().demand == (d == 0 ? demand0 : demand1));
