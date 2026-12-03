@@ -132,6 +132,7 @@ namespace CropSim.Runtime
             _mesh = new Mesh { name = "Daily native plant", indexFormat = IndexFormat.UInt32 }; _filter.sharedMesh = _mesh; _renderer.sharedMaterial = PlantMaterial;
             SetupUi();
             if (HasArg("-researchA") || HasArg("-researchB") || HasArg("-researchDay")
+                || HasArg("-researchScenario") || HasArg("-researchRunDays")
                 || HasArg("-researchExport") || HasArg("-quitAfterResearch"))
             {
                 yield return RunResearchArguments();
@@ -203,11 +204,18 @@ namespace CropSim.Runtime
 
         IEnumerator RunResearchArguments()
         {
-            string pathA = Option("-researchA", required: true);
+            string scenario = Option("-researchScenario");
+            string runDays = Option("-researchRunDays", required: scenario != null);
+            if (scenario != null && HasArg("-researchA"))
+                throw new ArgumentException("Choose one Research Run A source: -researchScenario or -researchA.");
+            if (runDays != null && scenario == null)
+                throw new ArgumentException("-researchRunDays requires -researchScenario.");
+            string pathA = Option("-researchA", required: scenario == null);
             string pathB = Option("-researchB");
             string day = Option("-researchDay");
             SetResearchVisible(true);
-            var importedA = _researchPanel.ImportAsync(0, pathA);
+            var importedA = scenario == null ? _researchPanel.ImportAsync(0, pathA)
+                : _researchPanel.ExecuteScenarioAsync(scenario, runDays);
             while (!importedA.IsCompleted) yield return null;
             if (!importedA.GetAwaiter().GetResult()) throw new InvalidDataException(_researchPanel.Status);
             var exports = new JArray();
@@ -256,7 +264,7 @@ namespace CropSim.Runtime
                     ["state_hash"] = run.Days[_researchPanel.Day].StateHash
                 };
             }
-            File.WriteAllText(Path.Combine(OutputDirectory, "research_selftest.json"), new JObject
+            var result = new JObject
             {
                 ["ok"] = true,
                 ["displayed_dat"] = _researchPanel.Day,
@@ -264,7 +272,13 @@ namespace CropSim.Runtime
                 ["adapter"] = SystemInfo.graphicsDeviceName,
                 ["runs"] = runs,
                 ["exports"] = exports
-            }.ToString());
+            };
+            if (scenario != null)
+            {
+                result["executed_scenario_sha256"] = _researchPanel.ExecutedScenarioHashFor(0);
+                result["committed_bundle"] = _researchPanel.PathFor(0);
+            }
+            File.WriteAllText(Path.Combine(OutputDirectory, "research_selftest.json"), result.ToString());
         }
 
         IEnumerator RunComparisonArguments()
