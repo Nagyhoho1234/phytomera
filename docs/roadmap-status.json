@@ -1,6 +1,6 @@
 {
     "title":  "CropSim 1.0 roadmap",
-    "updated_at":  "2026-12-03T23:30:00+01:00",
+    "updated_at":  "2026-12-03T23:59:00+01:00",
     "source_revision":  "Product plan 1.0 draft",
     "overview":  "CropSim 1.0 is tracked as four parallel tracks (A synthetic LiDAR dataset, B the app, C yield model Y, D methods paper) with four acceptance demos. The earlier Wave 0-5 engineering record, Wave 4 task cards and scientific holds are preserved below under Engineering history.",
     "product":  {
@@ -25,16 +25,10 @@
                     {
                         "id": "A1",
                         "title": "cropsim dataset CONFIG sweep",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "One command sweeps crop x variant x scenario x seed x day x scanner set into PLY/LAZ with per-point class, organ ID and day, JSON ground truth, manifest, hashes and deterministic splits.",
                         "depends_on": [],
-                        "blockers": [
-                            {
-                                "text": "Awaiting user approval to launch the four tracks",
-                                "kind": "user",
-                                "since": "2026-12-03"
-                            }
-                        ],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -104,16 +98,10 @@
                     {
                         "id": "B1",
                         "title": "Research mode merged into main shell",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "One crop/model/scenario picker; Research mode is a model profile; Y variant slot ready for Track C.",
                         "depends_on": [],
-                        "blockers": [
-                            {
-                                "text": "Awaiting user approval to launch the four tracks",
-                                "kind": "user",
-                                "since": "2026-12-03"
-                            }
-                        ],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -188,16 +176,10 @@
                     {
                         "id": "C1",
                         "title": "Model choice memo (Opus)",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "Short memo naming the published model(s) and the published simulation results to reproduce (Fink 2023, TOMGRO, TOMSIM).",
                         "depends_on": [],
-                        "blockers": [
-                            {
-                                "text": "Awaiting user approval to launch the four tracks",
-                                "kind": "user",
-                                "since": "2026-12-03"
-                            }
-                        ],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -261,16 +243,10 @@
                     {
                         "id": "D1",
                         "title": "Framing, outline, methods",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "Target journal chosen; framing, outline and methods text for provenance system, F/B/S architecture and scanner.",
                         "depends_on": [],
-                        "blockers": [
-                            {
-                                "text": "Awaiting user approval to launch the four tracks",
-                                "kind": "user",
-                                "since": "2026-12-03"
-                            }
-                        ],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
