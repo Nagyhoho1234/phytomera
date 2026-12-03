@@ -243,11 +243,19 @@
                     {
                         "id": "D1",
                         "title": "Framing, outline, methods",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Target journal chosen; framing, outline and methods text for provenance system, F/B/S architecture and scanner.",
                         "depends_on": [],
                         "blockers": [],
                         "links": [
+                            {
+                                "label": "Manuscript draft (D1)",
+                                "href": "file:///E:/Paradicsom_fejl%C5%91d%C3%A9s/paper/manuscript.md"
+                            },
+                            {
+                                "label": "Framing and journal choice",
+                                "href": "file:///E:/Paradicsom_fejl%C5%91d%C3%A9s/paper/FRAMING.md"
+                            },
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
