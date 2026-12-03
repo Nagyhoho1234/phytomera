@@ -41,7 +41,7 @@ class FruitCLI(unittest.TestCase):
         return subprocess.run(
             [str(EXE), "research", "fruit-transport", "--input", str(self.source),
              "--output", str(output if output is not None else self.output)],
-            cwd=self.directory, capture_output=True, encoding="utf-8", timeout=60,
+            cwd=self.directory, capture_output=True, encoding="utf-8", errors="replace", timeout=60,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
 
@@ -163,6 +163,7 @@ class FruitCLI(unittest.TestCase):
             CONTROL_BYTES.replace(b'"provenance": "[D] Controlled opening inventories"', b'"provenance": ""'),
             CONTROL_BYTES[:-5],
             CONTROL_BYTES.replace(b'Controlled opening inventories', b'\xff'),
+            CONTROL_BYTES + b"\x00",
         ]
         for i, contents in enumerate(attempts):
             with self.subTest(case=i):

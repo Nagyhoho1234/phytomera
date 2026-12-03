@@ -109,7 +109,7 @@ void check_result(const Request& request, const Result& result) {
   for (const auto& day : result.daily_and_partial_balances) {
     CHECK(day.start_minute == end);
     CHECK(day.end_minute > day.start_minute);
-    CHECK(day.end_minute % 1440 == 0 || day.end_minute == request.end_minute);
+    CHECK((day.end_minute % 1440 == 0 || day.end_minute == request.end_minute));
     end = day.end_minute;
     check_balance(day.opening, day.closing, day.transfers, day.residual);
     for (const auto& [name, field] : transfer_fields) {
