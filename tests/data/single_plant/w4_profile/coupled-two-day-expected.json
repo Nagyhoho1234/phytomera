@@ -1,0 +1,31 @@
+{
+  "days": [
+    {
+      "remaining_photosynthesis_fraction": 1,
+      "gross_ch2o_mg": 1.08053352,
+      "maintenance_paid_ch2o_mg": 0.08053352,
+      "maintenance_unpaid_ch2o_mg": 0,
+      "net_input_ch2o_mg": 1,
+      "total_demand_ch2o_mg": 6,
+      "total_allocation_ch2o_mg": 3,
+      "closing_reserve_ch2o_mg": 0,
+      "deactivated_area_m2": 0
+    },
+    {
+      "remaining_photosynthesis_fraction": 1,
+      "gross_ch2o_mg": 0,
+      "maintenance_paid_ch2o_mg": 0,
+      "maintenance_unpaid_ch2o_mg": 1,
+      "net_input_ch2o_mg": 0,
+      "total_demand_ch2o_mg": 2,
+      "total_allocation_ch2o_mg": 0,
+      "closing_reserve_ch2o_mg": 0,
+      "deactivated_area_m2": 0.01
+    }
+  ],
+  "closing": {
+    "day": 2,
+    "age_degree_days": 4,
+    "structural_dm_mg": 3
+  }
+}

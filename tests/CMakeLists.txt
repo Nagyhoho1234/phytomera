@@ -1,4 +1,4 @@
-﻿# C++ unit tests: one executable, tests per module directory (tests/cpp/<module>/*.cpp).
+# C++ unit tests: one executable, tests per module directory (tests/cpp/<module>/*.cpp).
 file(GLOB_RECURSE _unit_srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/*.cpp")
 add_executable(cropsim_tests ${_unit_srcs})
 cropsim_apply_warnings(cropsim_tests)
@@ -32,6 +32,13 @@ if(_py AND EXISTS "${_py}" AND NOT CROPSIM_ASAN)  # an ASan DLL cannot be loaded
   set_tests_properties(capi.smoke_ctypes PROPERTIES LABELS "capi")
   add_test(NAME cli.unicode_paths COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/cli_unicode.py" "$<TARGET_FILE:cropsim>" "${CMAKE_SOURCE_DIR}/data/crops/tomato/tomato.yaml")
   set_tests_properties(cli.unicode_paths PROPERTIES LABELS "capi")
+endif()
+
+# The Python harness drives a separate CLI process and can also exercise the ASan executable.
+if(_py AND EXISTS "${_py}")
+  add_test(NAME cli.w4_profile COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/w4_profile_cli.py"
+    "$<TARGET_FILE:cropsim>" "${CMAKE_CURRENT_SOURCE_DIR}/data/single_plant/w4_profile")
+  set_tests_properties(cli.w4_profile PROPERTIES LABELS "unit")
 endif()
 
 # CLI smoke tests.
