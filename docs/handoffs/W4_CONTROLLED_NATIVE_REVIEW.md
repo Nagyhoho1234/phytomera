@@ -1,5 +1,11 @@
 ﻿# W4 controlled whole-plant native implementation review
 
+## Corrected source decision
+
+**ACCEPT source `9cb7428faf2f7dcd650ae3a15b62262e75ee8545` for independent integrated verification.** The scaled product now decomposes PPFD, horizontal projection, interval hours and the .0036 conversion independently. Only the complete product is rescaled. An exactly zero factor still returns zero. This change retains the original Beer energy and source definitions.
+
+I reran the source owner's compiled typed reproducer on its zero-foliage opening. Independent 100-digit decimal arithmetic from the three spectral bands and exact SI constants gave 3.70997345471955174348×10⁻²⁶ MJ/m² for the anomalous beam and interval. The new implementation returned 3.7099734547195515×10⁻²⁶ MJ/m², with exactly zero active area, interception, Beer gross and used gross. This closes the reported source defect. The permanent verifier's typed and normal-CLI matrix and broad regressions still govern final native acceptance. No depth-refinement conclusion follows from this source decision.
+
 ## Initial decision
 
 **REVISE** controlled source `eeb1dbabd994830be60079fb1f7cfce6bb44dd84`, also present in integrated candidate `b66b1a276aabf16dd15d6d47d9dda1cda3334eb6`. The standard 16-hour scenarios gave the expected results. One positive, representable incident photon dose can become an exact zero on the public typed geometry seam. This is a local numerical error in degree-independent energy accounting. [Frozen contract](../science/W4_CONTROLLED_COMPARISON_CONTRACT.md) · [Scientific admission](W4_CONTROLLED_COMPARISON_ADMISSION.md)
