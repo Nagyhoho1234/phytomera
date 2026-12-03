@@ -15,7 +15,8 @@ from .parity import SCHEMA, canonical_json, run_suite
 FROZEN = "5f0646a15581b8eef928852712d9427682b85fd4"
 FROZEN_ROOT = "examples/research/derived_fruit/reference_evidence"
 NATIVE_FILES = ("CMakeLists.txt", "core/CMakeLists.txt", "cli/CMakeLists.txt", "cli/src/main.cpp",
-                "tests/CMakeLists.txt")
+                "tests/CMakeLists.txt", "CMakePresets.json", "cmake/Version.cmake", "cmake/version.hpp.in",
+                "vcpkg.json", "vcpkg-configuration.json")
 
 
 def binary_hash(path):
@@ -69,7 +70,9 @@ def source_pin(revision):
 
 def confirm_build(record, version):
     git_hash = version["git_hash"]
-    if not git_hash or not record["source_revision"].startswith(git_hash) or version.get("git_dirty"):
+    match = re.search(r"(?:^|-g)([0-9a-f]{12,40})$", git_hash)
+    same = bool(match and record["source_revision"].startswith(match[1]))
+    if not same or version.get("git_dirty"):
         raise ValueError(f"Native version does not match the clean build record source: {version}")
     if version["compiler"] != record["compiler"] or version["build_type"] != record["configuration"]:
         raise ValueError(f"Native version differs from its declared build toolchain: {version}")
