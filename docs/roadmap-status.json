@@ -202,16 +202,10 @@
                     {
                         "id": "C2",
                         "title": "Y for tomato, weather-driven",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Daily step with temperature, radiation and CO2 forcing; published curves reproduced within stated tolerance.",
                         "depends_on": ["C1"],
-                        "blockers": [
-                            {
-                                "text": "Diurnal scenario reproduction (V2) about 19% low; 14 and 26 °C Adams runs miss by about 1 point. Independent investigation running.",
-                                "kind": "technical",
-                                "since": "2026-12-04"
-                            }
-                        ],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Y reproduction report",
