@@ -1,13 +1,13 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T15:37:51.8661417+01:00",
+    "updated_at":  "2026-12-03T15:39:33.3825983+01:00",
     "source_revision":  "Research candidate ac736cc; independent managed 91/91 at Core-identical9d56d2d; producer93eee1d; prior playera18507a retained",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
     "current_summary":  "W4-64 draft/catalog is independently accepted at source and native DAT0 gates. W4-65 UI and W4-66 continuation are integrated candidates after 91/91 managed checks. W4-67 now verifies actual Unity controls, packaged IL2CPP behavior, retained fine replay and exact artifact identities. No new player or BIO release accepted yet.",
     "current_gates":  [
                           "Controlled campaign W4-47/51/52 is complete. Retain the 141 sensitivity flags and changed shedding histories; a local endpoint pass does not establish a stable contrast or whole trajectory. No automatic finer-grid campaign or BIO promotion.",
-                          "Public-data route: W4-70 inventory is accepted. W4-71 freezes cultivar/material mappings and independent evaluation groups before W4-72 implements and runs benchmarks.",
+                          "Public-data W4-71/72 bounded component evaluation accepted: seven outcomes, five failed transfers, one inconclusive screen, one no-incompatibility capacity screen. No whole-plant/BIO validation pass; original empirical gates remain.",
                           "Application route: W4-64 draft/catalog interfaces precede W4-65 editing and W4-66 continuation; W4-67 verifies the integrated player. Original BIO W4-68/69 remains conditional."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
@@ -2972,30 +2972,52 @@
                          "id":  "W4-71",
                          "wave":  "wave-4",
                          "title":  "Qualify public datasets for independent model benchmarks",
-                         "status":  "planned",
-                         "owner":  "Scientific contract owner and independent reviewer — queued",
+                         "status":  "accepted",
+                         "owner":  "Public dataset track — independently admitted Astra high and engineering review",
                          "depends_on":  [
                                             "W4-70"
                                         ],
-                         "summary":  "Prioritize Mendeley paired leaf area/dry weight and fruit diameter/dry weight, then 4TU dwarf growth/yield trajectories and measured AGC fruit quality. Define cultivar profiles, fresh/dry/structural mass mapping, sampling groups, forcing and initialization, data-quality exclusions, calibration use and held-out comparisons before fitting or model scoring.",
+                         "summary":  "Four public sources independently admitted with frozen material/units, source roles, exclusions, uncertainty, numerical criteria and immutable manifests. Full-trajectory, ranked internode and unsupported quality endpoints remain held in the admission register.",
                          "gate":  "Independently reviewed endpoint-specific contract, immutable data manifest, declared uncertainty and frozen split/metrics. Do not equate total dry mass with structural dry mass or count calibration observations as independent validation.",
                          "links":  [
-
+                                       {
+                                           "href":  "science/W4_PUBLIC_DATASET_ADMISSION.md",
+                                           "label":  "Admission and independently reviewed scope"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_PUBLIC_DATASET_ADMISSION_REVIEW.md",
+                                           "label":  "Independent admission review"
+                                       }
                                    ]
                      },
                      {
                          "id":  "W4-72",
                          "wave":  "wave-4",
                          "title":  "Implement and run admitted public-data benchmarks",
-                         "status":  "planned",
-                         "owner":  "Native benchmark implementation and independent validation — queued",
+                         "status":  "accepted",
+                         "owner":  "Public dataset track — scientific and engineering acceptance",
                          "depends_on":  [
                                             "W4-71"
                                         ],
-                         "summary":  "Implement reproducible data adapters and separate cultivar/component cases in the C++ research workflow. Compare predictions with held-out measured organ traits and qualified growth/yield endpoints, retaining residuals, uncertainty, source provenance and failure cases. Keep existing defaults and controlled experiments intact.",
+                         "summary":  "Seven fixed component transfers completed: five failed transfers, Leuven inconclusive, dwarf foliage no detected incompatibility. Exact report973835a/evidencef4cb7b1 and650common residuals independently reconstructed;47/47tests passed without skips. Accepted bounded evaluation, not positive whole-plant validation or BIO promotion.",
                          "gate":  "Exact-version reproducible results and independent review for each admitted endpoint. Record supported, failed or inconclusive comparisons separately; no automatic original BIO promotion.",
                          "links":  [
-
+                                       {
+                                           "href":  "../examples/research/public_validation/report/index.html",
+                                           "label":  "Results and residual report"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_PUBLIC_DATASET_VALIDATION.md",
+                                           "label":  "Delivery, reproduction and precise limitations"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_PUBLIC_DATASET_SCIENCE_REVIEW.md",
+                                           "label":  "Independent science review"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_PUBLIC_DATASET_ENGINEERING_REVIEW.md",
+                                           "label":  "Independent engineering review"
+                                       }
                                    ]
                      }
                  ]
