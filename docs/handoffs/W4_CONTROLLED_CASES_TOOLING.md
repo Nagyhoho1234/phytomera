@@ -38,3 +38,25 @@ The check compares the embedded scenario to the original input with strict JSON 
 ```
 
 Seven tests passed, including independent checks of all fields for all 36 inputs, all 80 forcing days, ancestry, deterministic bytes, invalid selections, base tampering and pre-existing destinations. The CLI smoke generated all 36 inputs, and the depth-4 REF-D1S1 input matched the staged example as a parsed JSON document with numeric types preserved. The identity tests used synthetic serialization and bundle fixtures, including numeric type and signed-zero negatives. Ruff passed. Checks against a host-verified native executable remain pending.
+
+## Runner cross-review
+
+The staged `w4_controlled_io.cpp` writes each daily biology hash as the `hash128` result, an array of 16 unsigned bytes. The staged `w4_plant.hpp` and `w4_plant_io.cpp` define and write patch `child_path` as a single unsigned integer. The review identified the multiline hash-array requirement and verified the corrected streamed parser on a native-shaped synthetic fixture. It retained the hash bytes and scalar patch path, recovered the raw embedded scenario digest, and rejected truncation, trailing data and an invalid array delimiter.
+
+The synthetic CLI smoke used the actual generated manifest and selected LOD-D1S1 at depth 4. It exposed a parity validation defect where the plant-v1 projection omitted the controlled case ID and the runner rejected the scheduled fruit-34 export. The corrected runner identifies the planned removal from the input forcing and the runner regression suite exercises this projection. The repeated CLI smoke validated all 20 synthetic receipts, including the matched REF DAT-27 preflight and plant-v1 parity. Explicit resume retained every receipt path and created no attempt history. A Windows dry run rejected an existing output junction and preserved its target file.
+
+From the integrated worktree, point `$caseRoot` to the generated case directory:
+
+```powershell
+& $python -B -m unittest research/wave4/controlled_tests/test_runner.py -v
+& $python -B research/wave4/controlled_runner.py --input-root $caseRoot --out out/w4-cross-review-plan --cases CTRLPLANT-LOD-D1S1 --depths 4 --dry-run
+$runArgs = @('--input-root', $caseRoot, '--out', 'out/w4-cross-review-synthetic',
+    '--cases', 'CTRLPLANT-LOD-D1S1', '--depths', '4',
+    '--exe', 'research/wave4/controlled_tests/fixtures_b/fake_cropsim.py',
+    '--source-revision', '123456789abc0000000000000000000000000000',
+    '--compiler', 'msvc fake', '--synthetic')
+& $python -B research/wave4/controlled_runner.py @runArgs
+& $python -B research/wave4/controlled_runner.py @runArgs --resume
+```
+
+All 13 runner tests passed independently, including process failures, preflight and replay faults, tampered receipts and artifacts, and safe destination checks. The full-plan API check on the generated manifest scheduled 12 REF preflights first, 36 direct runs, 36 repeats, 36 DAT-27 to DAT-80 continuations, nine matched plant-v1 comparisons and 36 optional cross-compiler runs, plus the other boundary checkpoints and resumes.
