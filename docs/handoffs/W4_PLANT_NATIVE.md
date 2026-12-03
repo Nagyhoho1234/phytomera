@@ -6,7 +6,23 @@ The plant owns append-only organ identities, main and branch rank cursors, issue
 
 The day builds one opening optical scene from realized stem poses and intrinsic one-sided lamina area after management. It integrates each patch once through the accepted leaf source, pays maintenance from gross and uses a shared proportional pool for all eligible organs. Common beta and pool functions were extracted privately from the admitted standalone internode implementation. The root requests one ninth of shoot vegetative potential gain, excluding reproductive support and fruit. The strict-deficit diagnostic precedes closing shedding. The day and complete accepted prefix check carbohydrate balances, structural classes and per-organ cumulative structure. Resuming verifies the stored state, ledger and optional hashes against native replay. Both typed W4 run families use the existing atomic output writer.
 
-## Developer verification
+## Final acceptance
+
+The accepted W4-37 source is `eacdaa2788df10fcd69fe3d8251fa84eaa64422b`, independently tested at `503500591124280a19e5a4fe34ea9bf4d273f5d0`. Production source, crop data and build definitions match between the source and verifier revisions. The independent acceptance is `802ee91594a3fbb14787a2d653c6aa8127d4c36a`, integrated on main at `819999c8962cb6469f49abc65545c1bfcb90f2eb` after source and tests. The corrected typed boundary rejects inconsistent issued ranks, attachments, predecessors and sibling positions before an opening event can commit. [Independent matrix](W4_PLANT_TESTS.md) · [Final native review](W4_PLANT_NATIVE_REVIEW.md)
+
+| Verification | Result |
+|---|---|
+| MSVC Release and clang-cl Release | 168/168 in each compiler, with warnings as errors |
+| Targeted MSVC AddressSanitizer Debug | 59/59, no sanitizer findings |
+| Full Python | 420/420, zero skips |
+| Focused W4 and standalone checks | 92,494 assertions in 44 cases per native configuration |
+| W4-38 software-control matrix | All 12 CTL cases passed, 4,870 assertions per native configuration |
+| Baseline and compatibility | All 1,572 frozen legacy daily hashes and 93 DLL export names and ordinals matched. Tomato F, B and S legacy mesh and scanner PLY bytes matched. Both fixed W4 light modes retained their biological state, daily diagnostics and hashes. |
+| Full-plant replay | Complete and resumed bundles matched at cuts 0, 25, 64 and 80. The prescribed replay reproduced all daily ledgers, canonical snapshots and biological hashes. |
+
+The verified isolated MSVC Release CLI is `E:/cropsim_wt/sp-w4-plant-tests/out/install/msvc/Release/bin/cropsim.exe`, SHA-256 `ceb605f70acedb3e2f9135f93af14fa4c1a3fa34e56f450bc52570a76e8bc1cc`. The installed DLL SHA-256 is `e50a90a58e2f80f6dabd22d84514c81dffd106ac7025d1881b7d7001bdb66ae4`. The controlled 80-day bundle SHA-256 is `52a5535b105547b87d6420fd4985820874b5b521563c3383ce2d10ba034c6857`. The [usage guide](../science/W4_PLANT_USAGE.md) uses these verified inputs and executable. Biological comparison qualification and exact published-run reproduction remain separate gates.
+
+## Historical developer verification
 
 PowerShell ran with profiles disabled and the repository developer shell applied process-local crash-dialog suppression. The isolated worktree compiled MSVC Release with warnings as errors using the existing vcpkg prefix and manifest installation disabled. No install or deployment ran.
 
@@ -25,7 +41,7 @@ cmake --build out/build/msvc --config Release --target cropsim --parallel 8
 
 Worktree evidence is under `out/logs/`, including `configure-msvc.log`, `build-core-msvc.log`, `build-msvc.log`, `rebuild-msvc.log` and `plant-smoke.log`. `plant-smoke.py` reproduces the developer example, crossover, removal, replay and compatibility checks. The independent verifier owns the separate exact candidate matrix and full historical hashes. This experiment supplies a leaf-only source with equivalent laminae and a complete represented structural inventory. Whole-plant optical calibration, predictive fresh yield and biological comparison have separate evidence gates.
 
-## Typed graph integrity
+## Historical typed graph integrity correction
 
 High review of `d78157a` found that a typed caller could present a cursor or parent link inconsistent with the issued graph. The corrected step checks the contiguous rank inventory and each stem predecessor and branch insertion at both boundaries. Non-stem organs inherit the parent axis and rank and must occupy their declared leaf, support or fruit positions. Issued slots remain in the graph even when their organs have zero standing mass. Cumulative ledger entries must be finite and nonnegative. Root-only typed controls retain their root and an empty source census.
 
