@@ -1,6 +1,6 @@
 # Single-plant model structure and follow-up work
 
-Version 1.7, 3 December 2026. Adds the public measurement dataset route alongside the conditional Unity plan. [Previous v1.6](plan_history/SINGLE_PLANT_PLAN_v1.6_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
+Version 1.8, 3 December 2026. Accepts the complete controlled depth-5 campaign with its scoped sensitivity outcomes. [Previous v1.7](plan_history/SINGLE_PLANT_PLAN_v1.7_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
 
 ## 0. Current status and next execution sequence
 
@@ -10,13 +10,10 @@ The Research application now runs local whole-plant and controlled scenario JSON
 
 The actual depth-1 experiment is accepted at external f7724f1 with host reviews c3d4c94 and 5194010 (W4-48/49/50). All twelve cases and 235 receipts passed. The complete depth-4 delivery 54070d1 is accepted through host review 63d3c35 (W4-60): twelve cases, 239 physical jobs, 235 canonical receipts and 4.87 GB sampled peak. One LOD source contrast at daily-increment demand changed from +89.242011 to -695.753454 mg attached-plus-removed fruit structural DM per plant between depths 1 and 4. This demonstrates sensitivity; it does not establish depth-4/5 convergence.
 
-**Depth 5 is running externally**, per the user and cd01df4 handoff. Its owner uses native RAM working storage; final evidence must be verified and retained durably before host acceptance. The host does not alter the external jobs or launch a duplicate campaign. All 1,645 prescribed refinement decisions await their complete audited operands. No parameter or threshold fitting is authorized.
+**The complete depth-5 campaign is accepted**, external delivery 60b4e19 with host custody, tooling and scientific reviews. All twelve cases reached DAT80 with 239 physical / 235 canonical receipts. All 1,645 matched depth-4/5 quantities are classified: 1,504 locally agree and 141 are resolution-sensitive (138 contrasts and three cells). All twelve final attached-plus-removed fruit structural-DM totals pass, maximum change 0.416178%; ten of their 23 contrasts remain sensitive. Eight cases change leaf-shedding histories. W4-47/51/52 are complete for this finite campaign. No general convergence, empirical validity or BIO promotion follows. [Scientific review](handoffs/W4_CONTROLLED_DEPTH5_SCIENCE_REVIEW.md) · [Custody](handoffs/W4_CONTROLLED_DEPTH5_CUSTODY_REVIEW.md) · [Tooling correction and acceptance](handoffs/W4_CONTROLLED_DEPTH5_TOOLING_ACCEPTANCE.md)
 
 | Remaining step | Status and dependency | Completion boundary |
 |---|---|---|
-| W4-51: final depth-5 resource and custody plan | Active external execution; host plan review pending | Named complete operands, pinned runtime, bounded resource ownership and verified transfer from volatile working storage. |
-| W4-52: matched depth-4/5 review | Active; depth 4 accepted, depth 5 pending delivery | Audit complete cells, signed contrasts, event histories and original thresholds. Keep invalid, resolution-sensitive and inconclusive outcomes distinct. |
-| W4-47: parent controlled experiment | Active until its complete required coverage and review exist | Tooling, a coarse pilot or partial fine coverage cannot close the parent. |
 | W4-05/29, W4-33, remaining W4-34 and related source holds | Held only for their named evidence gaps | Exact publication traces, paired empirical allometry, full-fruit inputs and A2-014 supporting data close independently when recovered. |
 | W4-30/08/31 empirical evaluation | Held by named empirical inputs and evaluation gates | Controlled numerical consistency and viewer acceptance are not independent biological validation. |
 | W4-32/35 original BIO promotion and release | Conditional on W4-31 and their original dependencies | The separate research application is delivered; it does not silently promote the research model into baseline F/B/S. |
@@ -50,7 +47,7 @@ Use the measured level of aggregation. Whole-fruit or leaf total dry mass is not
 
 W4-64–67 can proceed independently of empirical BIO promotion when implementation is assigned. W4-68/69 stay conditional. A supported no-promotion decision is a valid outcome for W4-31 and keeps the accepted Research application available. Original exact publication reproduction has its own W4-29 scope. Existing F/B/S defaults, saved runs, prior packages and scientific holds remain preserved.
 
-Next experiment work is independent review of the external depth-5 delivery. The current Research UI runs existing scenario files through DAT 0–80 within their forcing horizon and provides immutable playback, comparison and exports. A dedicated research scenario editor and in-app checkpoint continuation are now planned under W4-64–67; native CLI continuation remains available. They are not yet implemented. Keep the original scientific holds and all earlier packages intact.
+The prescribed controlled experiment is complete. If an interpretation needs one of the sensitive effects, inspect its exact retained daily operands and shedding events first; any additional numerical experiment needs a named target and prospective criteria. The next empirical route is W4-71 public-data admission followed by W4-72 benchmarks. The current Research UI runs existing scenario files through DAT 0–80 within their forcing horizon and provides immutable playback, comparison and exports. A dedicated research scenario editor and in-app checkpoint continuation are now planned under W4-64–67; native CLI continuation remains available. They are not yet implemented. Keep the original scientific holds and all earlier packages intact.
 
 ## 1. Deliverable and completion boundary
 

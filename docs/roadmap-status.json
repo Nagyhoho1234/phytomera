@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T09:52:43.2159316+01:00",
-    "source_revision":  "Accepted Research release a18507a; public measurement inventory cfe23ce / a8a64cb / 5c28bfb; benchmark admission planned",
+    "updated_at":  "2026-12-03T14:49:26.1034971+01:00",
+    "source_revision":  "Depth-5 delivery 60b4e19; supervisor correction 301a6d3; host reviews integrated through 03f2c49; accepted Research player a18507a",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Public measurement datasets have been recovered and are being reviewed across whole-plant growth, paired organ traits and fruit quality. W4-70 records verified inventory; W4-71/72 qualify and implement independent benchmarks. Exact publication replay remains a separate source-specific claim. The accepted Research release is unchanged; W4-64–67 application improvements remain planned and depth 5 continues externally.",
+    "current_summary":  "The complete controlled depth-1/4/5 campaign is accepted. All 12 depth-5 cases and 239 receipts passed custody/replay review; 1,504 of 1,645 paired quantities agree locally and 141 remain resolution-sensitive. All 12 fruit totals pass, but 10 of their 23 contrasts remain sensitive. Public-data benchmark admission and Research scenario authoring/continuation are the next planned work.",
     "current_gates":  [
-                          "Public-data route: verify archived payloads and endpoint definitions (W4-70), then freeze cultivar, material mapping, calibration/held-out split and metrics (W4-71) before implementing benchmarks (W4-72).",
-                          "Ready application plan: W4-64 draft/catalog interfaces precede W4-65 editing and W4-66 continuation; W4-67 verifies the integrated player. Original BIO W4-68/69 remains conditional on its scoped admission.",
-                          "External W4-47/51/52 depth-5 completion, durable custody and matched refinement remain separate. Exact-run files and private author measurements are not universal prerequisites for public-data validation."
+                          "Controlled campaign W4-47/51/52 is complete. Retain the 141 sensitivity flags and changed shedding histories; a local endpoint pass does not establish a stable contrast or whole trajectory. No automatic finer-grid campaign or BIO promotion.",
+                          "Public-data route: W4-70 inventory is accepted. W4-71 freezes cultivar/material mappings and independent evaluation groups before W4-72 implements and runs benchmarks.",
+                          "Application route: W4-64 draft/catalog interfaces precede W4-65 editing and W4-66 continuation; W4-67 verifies the integrated player. Original BIO W4-68/69 remains conditional."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -17,6 +17,10 @@
                          "At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner."
                      ],
     "references":  [
+                       {
+                           "label":  "Accepted depth-5 results and refinement",
+                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth5-native-ram-20261203/refinement-report/index.html"
+                       },
                        {
                            "label":  "Verified public measurement datasets",
                            "href":  "science/W4_WHOLEPLANT_DATASET_CANDIDATES.md"
@@ -2342,23 +2346,31 @@
                          "id":  "W4-47",
                          "wave":  "wave-4",
                          "title":  "Execute and report the twelve controlled comparison cases",
-                         "status":  "active",
-                         "owner":  "External experiment coordinator; host independent review and acceptance",
+                         "status":  "accepted",
+                         "owner":  "External experiment delivery; independent host custody, tooling and science reviews",
                          "depends_on":  [
                                             "W4-43",
                                             "W4-45",
                                             "W4-46"
                                         ],
-                         "summary":  "Depth 1 and all twelve depth-4 cases are accepted. External depth-5 execution is active per user and cd01df4 handoff. The depth-1 to depth-4 LOD contrast reverses sign; complete matched depth-4/5 conclusions remain pending.",
+                         "summary":  "Complete controlled campaign accepted: depths 1, 4 and 5 retain all twelve cases. Depth 5 has 239 valid physical receipts / 235 canonical selections through DAT 80, all replay and compiler controls, verified durable archives and released RAM storage. All 1,645 fine-grid comparisons are classified; numerical sensitivity is retained rather than treated as missing execution.",
                          "gate":  "Accepted exact tooling and actual audited cases/contrasts, with complete original depth-4/5 operand coverage for any all-case refinement claim. Resource-limited or untested operands stay inconclusive; empirical/Unity promotion remains separate.",
                          "links":  [
                                        {
-                                           "label":  "Execution assignment",
-                                           "href":  "W4_CONTROLLED_EXECUTION_AGENT_PROMPT.md"
+                                           "label":  "Depth-5 and matched refinement results",
+                                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth5-native-ram-20261203/refinement-report/index.html"
                                        },
                                        {
-                                           "label":  "Current plan and sequence",
-                                           "href":  "SINGLE_PLANT_PLAN.md#0-current-status-and-next-execution-sequence"
+                                           "label":  "Scientific interpretation",
+                                           "href":  "handoffs/W4_CONTROLLED_DEPTH5_SCIENCE_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Durable evidence custody",
+                                           "href":  "handoffs/W4_CONTROLLED_DEPTH5_CUSTODY_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Corrected tooling and independent acceptance",
+                                           "href":  "handoffs/W4_CONTROLLED_DEPTH5_TOOLING_ACCEPTANCE.md"
                                        }
                                    ]
                      },
@@ -2457,25 +2469,61 @@
                          "id":  "W4-51",
                          "wave":  "wave-4",
                          "title":  "Plan the remaining matched depth-5 validation",
-                         "status":  "active",
-                         "owner":  "Experiment planner and host reviewer",
+                         "status":  "accepted",
+                         "owner":  "External experiment delivery; independent host custody, tooling and science reviews",
                          "depends_on":  [
                                             "W4-60"
                                         ],
-                         "summary":  "External team has selected native Windows RAM-disk execution and started a single-case depth-5 pilot using accepted binaries under a monitored 10 GiB working budget. Review final matrix coverage, resource controls and verified durable evidence transfer before closing this planning gate.",
-                         "gate":  "Named depth5 inputs and complete required operands, pinned runtime, bounded resource plan and evidence ownership before execution; no parameter or tolerance tuning."
+                         "summary":  "Matched depth-5 inputs and frozen tolerances verified. Execution used a 32 GiB RAM allocation with a 28 GiB working-file limit and separate 10 GiB persistent limit. Sampled working peak was 21.39 GiB; retained campaign 2.57 GiB. The 1,024-file durable-copy record and remaining E: evidence were independently checked after RAM release.",
+                         "gate":  "Named depth5 inputs and complete required operands, pinned runtime, bounded resource plan and evidence ownership before execution; no parameter or tolerance tuning.",
+                         "links":  [
+                                       {
+                                           "label":  "Depth-5 and matched refinement results",
+                                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth5-native-ram-20261203/refinement-report/index.html"
+                                       },
+                                       {
+                                           "label":  "Scientific interpretation",
+                                           "href":  "handoffs/W4_CONTROLLED_DEPTH5_SCIENCE_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Durable evidence custody",
+                                           "href":  "handoffs/W4_CONTROLLED_DEPTH5_CUSTODY_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Corrected tooling and independent acceptance",
+                                           "href":  "handoffs/W4_CONTROLLED_DEPTH5_TOOLING_ACCEPTANCE.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-52",
                          "wave":  "wave-4",
                          "title":  "Complete and review matched depth-4/5 refinement",
-                         "status":  "active",
-                         "owner":  "External experiment coordinator; host evidence acceptance pending",
+                         "status":  "accepted",
+                         "owner":  "External experiment delivery; independent host custody, tooling and science reviews",
                          "depends_on":  [
                                             "W4-51"
                                         ],
-                         "summary":  "Depth 4 is host-accepted at W4-60. Depth 5 is running externally on native RAM storage, as reported by the user and cd01df4 handoff. No completed depth-5 matrix or convergence claim is accepted yet. All 1,645 prescribed refinement decisions await their complete audited operands.",
-                         "gate":  "Actual complete matched operands support only their named conclusions; invalid, resolution-sensitive and inconclusive outcomes remain distinct."
+                         "summary":  "Accepted independent recomputation: 561/564 cells and 943/1,081 contrasts agree locally; 141 quantities remain resolution-sensitive. All 12 final attached-plus-removed fruit structural-DM totals pass (maximum 0.416178% change), while 10/23 fruit contrasts fail. Eight cases change leaf-shedding histories. These are complete finite-grid classifications, not general convergence or empirical validation.",
+                         "gate":  "Actual complete matched operands support only their named conclusions; invalid, resolution-sensitive and inconclusive outcomes remain distinct.",
+                         "links":  [
+                                       {
+                                           "label":  "Depth-5 and matched refinement results",
+                                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth5-native-ram-20261203/refinement-report/index.html"
+                                       },
+                                       {
+                                           "label":  "Scientific interpretation",
+                                           "href":  "handoffs/W4_CONTROLLED_DEPTH5_SCIENCE_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Durable evidence custody",
+                                           "href":  "handoffs/W4_CONTROLLED_DEPTH5_CUSTODY_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Corrected tooling and independent acceptance",
+                                           "href":  "handoffs/W4_CONTROLLED_DEPTH5_TOOLING_ACCEPTANCE.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-53",
