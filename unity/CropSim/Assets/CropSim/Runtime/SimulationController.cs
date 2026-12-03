@@ -47,6 +47,7 @@ namespace CropSim.Runtime
         VisualElement _root;
         ScrollView _simulationSidebar;
         ResearchPanel _researchPanel;
+        ResearchPlantView _researchPlant;
         bool _researchVisible;
         Label _status, _day;
         SliderInt _slider;
@@ -89,6 +90,8 @@ namespace CropSim.Runtime
             return fallback;
         }
         public static bool HasArg(string name) => Environment.GetCommandLineArgs().Contains(name);
+        static bool HasSimulationArguments => HasArg("-selftest") || HasArg("-runSpec") || HasArg("-bundle")
+            || HasArg("-comparisonA") || HasArg("-comparisonB") || HasArg("-capture") || HasArg("-scan");
         public static string DataDirectory
         {
             get
@@ -137,6 +140,12 @@ namespace CropSim.Runtime
                     Application.Quit(0);
                     yield break;
                 }
+            }
+            else if (!Application.isEditor && !Application.isBatchMode && !HasSimulationArguments
+                && File.Exists(ResearchPanel.BundledExamplePath()))
+            {
+                SetResearchVisible(true);
+                _ = _researchPanel.LoadExampleAsync();
             }
             try
             {
@@ -374,7 +383,12 @@ namespace CropSim.Runtime
             _simulationSidebar.style.display = visible ? DisplayStyle.None : DisplayStyle.Flex;
             if (visible)
             {
-                _researchPanel ??= new ResearchPanel(() => SetResearchVisible(false), OutputDirectory);
+                if (_researchPanel == null)
+                {
+                    _researchPanel = new ResearchPanel(() => SetResearchVisible(false), OutputDirectory);
+                    _researchPlant = new ResearchPlantView(_researchPanel.Viewport);
+                    _researchPanel.DisplayedDayChanged += _researchPlant.SetDay;
+                }
                 if (_researchPanel.parent != _root) _root.Add(_researchPanel);
             }
             if (_researchPanel != null)
@@ -1083,7 +1097,10 @@ namespace CropSim.Runtime
         void Fail(Exception error) { Debug.LogError("[CropSim] " + error); if (_status != null) _status.text = error.Message; if (Application.isBatchMode) Application.Quit(20); }
         void OnDestroy()
         {
+            if (_researchPanel != null && _researchPlant != null)
+                _researchPanel.DisplayedDayChanged -= _researchPlant.SetDay;
             _researchPanel?.Dispose();
+            _researchPlant?.Dispose();
             _activeJob?.Dispose(); ResetScan(); _runB.Dispose(); _runA.Dispose(); _context?.Dispose(); _core?.Dispose();
             void Release(UnityEngine.Object value) { if (value != null) { if (Application.isPlaying) Destroy(value); else DestroyImmediate(value); } }
             Release(_mesh); Release(_peerMesh); Release(_peerRenderer == null ? null : _peerRenderer.gameObject);

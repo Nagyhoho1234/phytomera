@@ -180,7 +180,7 @@ namespace CropSim.Runtime
             _controls.style.display = DisplayStyle.None;
         }
 
-        static string BundledExamplePath()
+        internal static string BundledExamplePath()
         {
 #if UNITY_EDITOR
             return Path.Combine(NativePaths.RepoRoot, "tests", "data", "single_plant", "research", ExampleFilename);
