@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T04:51:35.4695917+01:00",
-    "source_revision":  "7d170c9 (reviewed publication evidence integrated; accepted native optics retained)",
+    "updated_at":  "2026-12-03T04:58:29.6169789+01:00",
+    "source_revision":  "819999c (accepted full-plant profile, software controls and high review)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Reviewed publication evidence is integrated and A2-012 supplement acquisition is accepted. Exact published-run inputs, fruit numerical admission and A2-014 supporting data remain open. Corrected full-plant source eacdaa2 is in final combined verification and high review alongside the twelve software controls.",
+    "current_summary":  "The full native structural-inventory profile and all twelve software controls are accepted and integrated. Final verification passed MSVC168, clang168, ASan59 and Python420 with legacy behavior preserved. A2-012 supplement acquisition is also accepted. Biological comparison qualification, exact publication-run inputs, fruit numerical admission and conditional Unity promotion remain unfinished.",
     "current_gates":  [
-                          "Complete final independent verification and high rereview of topology-corrected full-plant source eacdaa2 (W4-37).",
-                          "Finish high review and integrated verification of the twelve software controls W4-38; biological comparison qualification remains separate.",
-                          "Use accepted evidence to pursue source-specific gaps: W4-29 matched run inputs; W4-34 numerical/forcing admission, independent fruit validation and A2-014 Method S1/data."
+                          "Qualify the biological comparison: supported old-source substrate mapping and independent reference/fruit-load inputs remain missing (W4-30/31).",
+                          "Keep exact published-run recovery and separate fruit-model numerical/data requirements explicit (W4-29/34).",
+                          "Promote into Unity and package a revised optional release only after its comparison and promotion decision (W4-32/35)."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -18,12 +18,12 @@
                      ],
     "references":  [
                        {
-                           "href":  "science/W4_LIGHT_USAGE.md",
-                           "label":  "Accepted geometry-driven lighting guide"
+                           "label":  "Accepted full-plant run/save/resume",
+                           "href":  "science/W4_PLANT_USAGE.md"
                        },
                        {
-                           "href":  "#W4-37",
-                           "label":  "Active: full-plant implementation"
+                           "label":  "Remaining biological comparison inputs",
+                           "href":  "#W4-30"
                        },
                        {
                            "href":  "science/W4_PROFILE_USAGE.md",
@@ -153,7 +153,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Accepted internode, leaf-source, prescribed multi-day and geometry-driven components. Full-plant candidate and twelve software controls are in independent verification and high review. Publication recovery is separately reviewed; biological validation and Unity promotion remain open.",
+                      "summary":  "Native full-plant structural inventory and twelve software controls are accepted, alongside source/demand and optical components. A2-012 supplement acquisition is accepted. Biological comparison qualification, exact-run evidence, remaining fruit-model admission and conditional Unity promotion are still open.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -165,20 +165,20 @@
                       "gate":  "Complete each admitted profile through its own reference, accounting, compatibility and comparison gates. Resolved A2-008 growth/reserve units no longer block native work. Missing fruit-model evidence does not block unrelated A2-008 mechanisms.",
                       "links":  [
                                     {
-                                        "href":  "science/W4_LIGHT_USAGE.md",
-                                        "label":  "Accepted lighting guide"
+                                        "label":  "Accepted full-plant guide",
+                                        "href":  "science/W4_PLANT_USAGE.md"
                                     },
                                     {
-                                        "href":  "handoffs/W4_LIGHT_NATIVE_REVIEW.md",
-                                        "label":  "Latest lighting acceptance"
+                                        "label":  "Final native high review",
+                                        "href":  "handoffs/W4_PLANT_NATIVE_REVIEW.md"
                                     },
                                     {
-                                        "href":  "#W4-37",
-                                        "label":  "Active full-plant implementation"
+                                        "label":  "Accepted evidence recovery",
+                                        "href":  "handoffs/W4_PUBLICATION_INPUTS_REVIEW.md"
                                     },
                                     {
-                                        "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
-                                        "label":  "Independent evidence-agent prompt"
+                                        "label":  "Focused remaining run-input prompt",
+                                        "href":  "W4_PUBLISHED_RUN_AGENT_PROMPT.txt"
                                     }
                                 ]
                   },
@@ -540,7 +540,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "Native source/demand, multi-day coordinator and geometry-driven light are accepted. Full-plant topology correction and final verification are active. A2-012 document acquisition is accepted after high review; fruit numerical admission, biological comparisons and Unity promotion remain unfinished.",
+                         "summary":  "The declared native full-plant research profile, source/demand/optical components and twelve software controls are accepted. A2-012 acquisition is accepted separately. Biological input qualification, empirical validation and conditional Unity promotion remain open.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -637,6 +637,25 @@
                                                             {
                                                                 "label":  "Independent source review",
                                                                 "href":  "handoffs/W4_PUBLICATION_INPUTS_REVIEW.md"
+                                                            }
+                                                        ]
+                                          },
+                                          {
+                                              "label":  "Full-plant structural inventory and twelve software controls accepted",
+                                              "revision":  "Source eacdaa2; tested5035005; verifier870d535; high802ee91; integrated819999c",
+                                              "result":  "MSVC168/clang168/ASan59/Python420, no skips/findings. Eighty-day rational calendar, resource ledgers, malformed topology, management and exact replay passed. Legacy1572hashes and93exports preserved. CTL12 software-only results are distinct from BIO qualification.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "Usage",
+                                                                "href":  "science/W4_PLANT_USAGE.md"
+                                                            },
+                                                            {
+                                                                "label":  "Independent tests",
+                                                                "href":  "handoffs/W4_PLANT_TESTS.md"
+                                                            },
+                                                            {
+                                                                "label":  "High review",
+                                                                "href":  "handoffs/W4_PLANT_NATIVE_REVIEW.md"
                                                             }
                                                         ]
                                           }
@@ -766,6 +785,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 04:58 +01:00",
+                           "title":  "Full-plant native profile and twelve software controls accepted",
+                           "summary":  "W4-06/07/37/38 native gates accepted at819999c after corrected topology, independent full matrix and high review. Biological cases remain held on input qualification; Unity promotion and release packaging are conditional."
+                       },
                        {
                            "date":  "2026-12-03 04:51 +01:00",
                            "title":  "A2-012 supplement acquisition accepted after independent review",
@@ -1241,7 +1265,7 @@
                      },
                      {
                          "id":  "W4-06",
-                         "owner":  "w4_kernel — Sol medium; coordinator assigns next profile owner",
+                         "owner":  "w4_kernel - Sol medium; independent verification and high review complete",
                          "wave":  "wave-4",
                          "title":  "Implement one separately named compatible profile",
                          "depends_on":  [
@@ -1250,8 +1274,8 @@
                                             "W4-20"
                                         ],
                          "gate":  "Scientific contract frozen; no unresolved required source inputs or duplicate flux ownership.",
-                         "status":  "active",
-                         "summary":  "Internode, leaf-source, multi-day prescribed and geometry-driven lighting implementations are accepted. Full-plant implementation W4-37 is active under the accepted W4-36 contract. Conditional Unity promotion W4-32 still requires the comparison and profile gates.",
+                         "status":  "accepted",
+                         "summary":  "The separately named native full-plant structural inventory is implemented and accepted under W4-36/37, in addition to the earlier source, demand and optical components. This native implementation gate is closed. Conditional Unity exposure remains the separate W4-32 task after comparison and promotion qualification.",
                          "links":  [
                                        {
                                            "href":  "#W4-16",
@@ -1289,7 +1313,7 @@
                      },
                      {
                          "id":  "W4-07",
-                         "owner":  "w4_kernel_tests — Sol medium; w4_validation — Astra high",
+                         "owner":  "w4_kernel_tests - Sol medium; w4_plant_review - Astra high",
                          "wave":  "wave-4",
                          "title":  "Verify conservation, stability and compatibility",
                          "depends_on":  [
@@ -1298,8 +1322,8 @@
                                             "W4-25"
                                         ],
                          "gate":  "Independent reference and numerical checks pass with stated tolerances.",
-                         "status":  "active",
-                         "summary":  "Component, multi-day profile and optical verification are accepted, including geometric boundary corrections, exact replay and legacy mesh/scan compatibility. Independent full-plant tests now run under W4-37. Integrated release verification W4-35 remains queued.",
+                         "status":  "accepted",
+                         "summary":  "Native component and combined full-plant reference, conservation, topology, replay and compatibility checks are accepted: MSVC168/clang168/ASan59/Python420; all1572 legacy hashes and93 exports preserved. Packaging a future promoted Unity release remains the separate W4-35 gate.",
                          "links":  [
                                        {
                                            "href":  "#W4-17",
@@ -1330,8 +1354,8 @@
                                             "W4-30"
                                         ],
                          "gate":  "One compatible cultivar/profile and parameter vector; evaluated improvement before promotion.",
-                         "status":  "active",
-                         "summary":  "Comparison design is reviewed. The biological matrix still requires W4-36/37 full-plant qualification and implementation before W4-31 can run. W4-38 separately executes the admitted software controls; those results do not close the biological comparison or justify promotion.",
+                         "status":  "held",
+                         "summary":  "All twelve software-control cases are accepted under W4-38. The full structural runtime is now verified. Biological evaluation still needs a supported old-source substrate mapping and qualified cultivar/reference/fruit-load inputs before the distinct BIO matrix can run or justify promotion.",
                          "links":  [
                                        {
                                            "href":  "#W4-30",
@@ -1801,7 +1825,7 @@
                                             "W4-24",
                                             "W4-27"
                                         ],
-                         "summary":  "Design9c7e4dd and scopedhighreviewb0dc6bf merged5832375. All12 software-control endpoints independently verified; implementation is admissible. Biological12-case design is documented but its full qualification gate remains open: compatible whole-plant inventory, supported old-source substrate mapping and qualified fruit-load protocol. This task is not claimed fully accepted.",
+                         "summary":  "Design9c7e4dd and scoped high reviewb0dc6bf define the twelve software controls and separate BIO matrix. Software execution is accepted and the full-plant runtime is available. BIO qualification remains open for compatible old-source substrate mapping and independently supported reference/fruit-load inputs; this broader design gate is not fully accepted.",
                          "gate":  "Twelve fully specified deterministic inputs, metrics and acceptance interpretation; no unsupported cultivar transfer or fabricated empirical baseline.",
                          "links":  [
                                        {
@@ -1822,7 +1846,7 @@
                          "id":  "W4-31",
                          "wave":  "wave-4",
                          "title":  "Follow-up: run and review all 12 demand/source cases",
-                         "status":  "planned",
+                         "status":  "held",
                          "owner":  "Independent experiment runner and reviewer — queued",
                          "depends_on":  [
                                             "W4-26",
@@ -1830,7 +1854,7 @@
                                             "W4-30",
                                             "W4-37"
                                         ],
-                         "summary":  "Parent W4-08. Run the fixed 2-by-2-by-3 matrix, retain manifests and daily outputs, compare source/demand contributions and account for all material differences. Next action: execute the frozen design once the combined runtime is verified.",
+                         "summary":  "The required combined native runtime is accepted. Before executing the biological2-by-2-by-3 matrix, resolve the supported old-source carbohydrate mapping and qualified reference/fruit-load inputs from W4-30. Retain manifests, daily ledgers and independent evaluation interpretation. The completed CTL software matrix cannot substitute for these inputs.",
                          "gate":  "Reproducible result table, closure/replay checks and a supported improvement or no-promotion decision; synthetic sensitivity is labelled separately from empirical validation."
                      },
                      {
@@ -1930,23 +1954,27 @@
                          "id":  "W4-37",
                          "wave":  "wave-4",
                          "title":  "Follow-up: implement and verify the admitted full-plant profile",
-                         "status":  "candidate",
-                         "owner":  "w4_kernel_tests - Sol medium verification; w4_plant_review - Astra high review",
+                         "status":  "accepted",
+                         "owner":  "w4_kernel implementation; w4_kernel_tests verification; w4_plant_review high acceptance",
                          "depends_on":  [
                                             "W4-26",
                                             "W4-28",
                                             "W4-36"
                                         ],
-                         "summary":  "Corrected source eacdaa2 validates typed graph cursor, attachment, contiguous ranks and canonical sibling slots. Nine owner rejection controls and unchanged 80-day bundle passed. Independent regressions are integrated at verifier 5035005; final compiler/sanitizer/Python/legacy matrix and high rereview are active. Earlier d78157a results remain preliminary.",
+                         "summary":  "Corrected source eacdaa2 accepted on exact tested5035005 and integrated819999c. MSVC168/clang168/ASan59/Python420 passed, with six independent malformed-topology controls,81 calendar snapshots,121 IDs/64 fruits/17 ripe, exact four-cut replay and prescribed crossover. This is the declared structural-inventory research profile; empirical yield and published-run claims remain separate.",
                          "gate":  "Whole represented inventory and event semantics pass conservation, reference, topology, replay and compatibility checks. This is required before cultivar-level experiment execution and Unity profile promotion.",
                          "links":  [
                                        {
-                                           "href":  "science/W4_FULL_PLANT_CONTRACT.md",
-                                           "label":  "Frozen full-plant scope"
+                                           "label":  "Full-plant run/save/resume guide",
+                                           "href":  "science/W4_PLANT_USAGE.md"
                                        },
                                        {
-                                           "href":  "handoffs/W4_FULL_PLANT_ADMISSION.md",
-                                           "label":  "Normative high admission"
+                                           "label":  "Independent verification",
+                                           "href":  "handoffs/W4_PLANT_TESTS.md"
+                                       },
+                                       {
+                                           "label":  "Final high verdict",
+                                           "href":  "handoffs/W4_PLANT_NATIVE_REVIEW.md"
                                        }
                                    ]
                      },
@@ -1954,13 +1982,13 @@
                          "id":  "W4-38",
                          "wave":  "wave-4",
                          "title":  "Follow-up: execute the separate 12-case software controls",
-                         "status":  "candidate",
-                         "owner":  "w4_light_contract - Sol medium author; w4_kernel_tests - independent execution; w4_plant_review - high review",
+                         "status":  "accepted",
+                         "owner":  "w4_light_contract author; w4_kernel_tests execution; w4_plant_review high acceptance",
                          "depends_on":  [
                                             "W4-26",
                                             "W4-30 software-control admission"
                                         ],
-                         "summary":  "All twelve CTL cases are implemented in candidate 34d0943. The actual integrated Catch harness passed 4,870 assertions after a fixture-path correction, with fixed oracle values. Full matrix and independent review remain active. These normalized software controls do not establish biological improvement or close the twelve BIO cases.",
+                         "summary":  "All twelve CTL cases passed actual native/test seams on all three native configurations:4,870 assertions per configuration. Independent endpoint, daily-ledger, normalized legacy-source, treatment-contrast and replay checks passed; high review802ee91 accepted. These software results do not close BIO qualification or establish empirical improvement.",
                          "gate":  "All three-day endpoints, daily material ledgers, treatment deltas and replay controls agree with independent references. Keep CTL results separate from the twelve BIO cases and any empirical improvement claim.",
                          "links":  [
                                        {
@@ -1970,6 +1998,14 @@
                                        {
                                            "label":  "Scoped independent admission",
                                            "href":  "handoffs/W4_ABLATION_ADMISSION.md"
+                                       },
+                                       {
+                                           "label":  "Executed controls and final matrix",
+                                           "href":  "handoffs/W4_PLANT_TESTS.md"
+                                       },
+                                       {
+                                           "label":  "High acceptance",
+                                           "href":  "handoffs/W4_PLANT_NATIVE_REVIEW.md"
                                        }
                                    ]
                      },
