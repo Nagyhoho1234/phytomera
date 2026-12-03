@@ -2,13 +2,14 @@
 
 `a2_008_leaf_source_v1` calculates gross carbohydrate equivalent in mg CH₂O for one day for a supplied leaf or leaf surface patch. Use absorbed photosynthetically active radiation (PAR) and active area that refer to the same surface. The command treats both as constant over the supplied light hours. [Scientific contract](W4_LEAF_SOURCE_CONTRACT.md)
 
-Run the checked-in controlled-light example from the repository root with a built `cropsim` CLI on your path.
+Run the checked-in controlled-light example from the repository root. Set the executable to your build's path. The path below selects the tested MSVC Release binary on this machine.
 
 ```powershell
-cropsim research-a2-008-leaf-source examples/research/a2_008_leaf_source_v1.json
+$cropsim = 'E:/cropsim_wt/sp-w4-leaf-tests/out/install/msvc/Release/bin/cropsim.exe'
+& $cropsim research-a2-008-leaf-source examples/research/a2_008_leaf_source_v1.json
 ```
 
-The [example](../../examples/research/a2_008_leaf_source_v1.json) applies the published Twiggy Red response parameters [M] to prescribed light, area, time and a remaining fraction of 1 [D]. It produces about 5,852.58 µmol CO₂, 257.57 mg CO₂ and 175.66 mg CH₂O over the light interval. [Independent arithmetic fixture](../../research/wave4/leaf_source_reference.json)
+The [example](../../examples/research/a2_008_leaf_source_v1.json) applies the published Twiggy Red response parameters [M] to prescribed light, area, time and a remaining fraction of 1 [D]. It produces about 5,852.58 µmol CO₂, 257.57 mg CO₂ and 175.66 mg CH₂O over the light interval. [Independent arithmetic fixture](../../research/wave4/leaf_source_reference.json) · [Native verification](../handoffs/W4_LEAF_TESTS.md)
 
 ## Input and output
 
@@ -41,5 +42,7 @@ Exit codes are 0 for success, 1 for command usage errors, 2 for invalid JSON, in
 ## Native entry point
 
 Include `cropsim/research/a2_008_leaf_source.hpp` and call `cropsim::research::a2_008_leaf_source_v1::evaluate_day` from a target linked to `cropsim_core`. It validates every field before evaluating the light response. Invalid inputs throw `std::invalid_argument`. Overflow and a positive reported value rounded to zero throw `std::overflow_error`. Representable subnormal results are supported.
+
+Positive subnormal outputs near an exact rounding midpoint can differ by one minimum-subnormal unit from an arbitrary-precision evaluation. With light-limited rate three units, saturation rate 15 units and convexity one unit, the reported potential is two units. The exact potential is just above 2.5 units and rounds to three. The interval calculation preserves the scaled rate separately.
 
 Whole-plant coupling requires time-resolved absorbed light and matching active area, plant maintenance and reserve accounting, and independent stock and flux evidence. [Integration acceptance](W4_LEAF_SOURCE_CONTRACT.md#acceptance-before-any-integration)

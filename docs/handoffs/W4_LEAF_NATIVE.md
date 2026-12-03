@@ -23,3 +23,13 @@ cmake --build out/build/msvc --config Release --target cropsim --parallel 8
 - Invalid light response parameters, invalid JSON, overflow and unavoidable underflow returned exit status 2, empty stdout and a stderr diagnostic.
 
 Evidence in `E:/cropsim_wt/sp-w4-leaf-native/out/logs/` includes `configure-msvc.log`, `build-msvc.log`, `rebuild-msvc.log`, `source-example.json` and `leaf-smoke.log`. `leaf-smoke.py` reproduces the developer checks against the worktree executable using the project Python environment. Independent acceptance and comparator verification run separately.
+
+## Denominator correction from independent testing
+
+The developer evidence above covers `7597cd7`. Independent testing found two further cases where the rounded denominator could hide a representable minimum-subnormal potential. With equal light-limited and saturation rates at the minimum subnormal, a positive convexity makes the exact response strictly greater than half that minimum. With zero convexity, a light-limited rate just above saturation also makes the response strictly greater than half. Both cases previously reported an underflow.
+
+Commit `46e4592` retains the residual of the normalized rate ratio and computes the denominator as `1+r` minus the rationalized convexity correction. If the known positive curvature effect falls below the retained precision, its sign resolves an exact subnormal rounding midpoint. The correction leaves a true half-minimum tie at zero convexity subject to the contract's underflow rejection.
+
+Independent testing observed one unit of rounding error for a positive result at a higher subnormal midpoint. With light-limited rate `3 × denorm_min`, saturation rate `15 × denorm_min`, and convexity `denorm_min`, the reported potential was `2 × denorm_min`. The exact potential is just above `2.5 × denorm_min` and rounds to `3 × denorm_min`. The interval amounts in this control remain normal because the calculation carries the scaled rate through integration. High review accepted this finite precision limit and kept the two required first-midpoint regression checks.
+
+The corrected independent build `f073972` passed 135 native tests each under MSVC and clang Release, 15 targeted AddressSanitizer tests and 112 selected Python tests. The installed Release CLI at `E:/cropsim_wt/sp-w4-leaf-tests/out/install/msvc/Release/bin/cropsim.exe` reports a clean `f0739721c994` and reproduces the controlled-light example. The example output read back from that install is `out/logs/tested-install-example.json` in the developer worktree. [Independent verification and artifact hashes](W4_LEAF_TESTS.md) · [Native review](W4_LEAF_NATIVE_REVIEW.md)
