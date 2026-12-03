@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:19:21.0978422+01:00",
+    "updated_at":  "2026-12-03T02:22:09.1835529+01:00",
     "source_revision":  "6701f4f (Wave 4 subtask dashboard); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Baseline release remains accepted. Two medium-reasoning workers are finishing the A2-008 source/unit audit and isolated potential reproduction. Astra high validation is now active because unresolved units and source-version discrepancies require independent review. Eight Wave 4 subtasks are tracked below; production physiology remains held.",
+    "current_summary":  "The initial medium-reasoning audit and potential reproduction passed high validation. The user has now supplied the matching diaf024 supplementary PDF. Audit and allometry evidence checks are reopened against its 18 pages, with independent high validation. Baseline release remains accepted; production physiology remains gated.",
     "current_gates":  [
-                          "Complete the local A2-008 equation/unit audit and independent isolated reproduction.",
-                          "Validate at high reasoning when findings or proposed contract decisions require it.",
-                          "Admit production work only after evidence, units, reference inputs and resource ownership clear."
+                          "Check the supplied supplement tables, initialization and allometry against the paper and archive.",
+                          "Reproduce any newly supported isolated numerical cases and validate revised findings at high reasoning.",
+                          "Keep unresolved source-run, thermal, respiration and coupling requirements explicit."
                       ],
     "delivery":  "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
     "coordination":  [
@@ -647,6 +647,17 @@
     "milestones":  [
                        {
                            "date":  "2026-12-03",
+                           "title":  "User supplied A2-008 supplementary evidence",
+                           "summary":  "The 18-page diaf024 supplement is present (SHA256e8d4132b…). Initial potential arithmetic is accepted. Medium audit/reproduction workers now reassess the supplement, followed by high validation.",
+                           "links":  [
+                                         {
+                                             "label":  "Supplement tasks",
+                                             "href":  "#W4-09"
+                                         }
+                                     ]
+                       },
+                       {
+                           "date":  "2026-12-03",
                            "title":  "W4-01 source audit accepted after high validation",
                            "summary":  "Audit75cc402 completed. Independent source check confirms the contract findings and preserves production holds. The potential reproduction and its final validation remain in progress.",
                            "links":  [
@@ -864,8 +875,8 @@
                                             "Accepted baseline"
                                         ],
                          "gate":  "Evidence audit accepted; daily demand, growth respiration and reserve integration remain held for missing source-matched reference evidence.",
-                         "status":  "accepted",
-                         "summary":  "Source audit completed and independently checked at high reasoning. Confirmed equation/unit conflicts, unpublished run revision and reversed fruit/root ASR values in one candidate archive input.",
+                         "status":  "active",
+                         "summary":  "Initial audit75cc402 passed high validation. Reassessing its missing-input and contract findings against the newly supplied diaf024 supplement.",
                          "links":  [
                                        {
                                            "label":  "Source contract and holds",
@@ -886,8 +897,14 @@
                                             "Cleared isolated Eq. 12 domain"
                                         ],
                          "gate":  "Reproducible script and reference output; arithmetic consistency distinguished from empirical validation.",
-                         "status":  "active",
-                         "summary":  "Reproduce the internode curve with independent endpoints, derivatives and increments, preserving mg and thermal-age units."
+                         "status":  "accepted",
+                         "summary":  "Independent reproduction525d69a passed high validation and merged rerun: 4,105 thermal ages, nine mass/slope pairs and five increments. Arithmetic is verified; empirical validation remains separate.",
+                         "links":  [
+                                       {
+                                           "label":  "Potential reproduction",
+                                           "href":  "science/W4_POTENTIAL_REPRODUCTION.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-03",
@@ -899,7 +916,7 @@
                                         ],
                          "gate":  "Every necessary input is cited or explicitly missing; no borrowed high-wire defaults.",
                          "status":  "active",
-                         "summary":  "Inventory measured mass–dimension pairs, coefficients and units required to map realized organ mass to geometry."
+                         "summary":  "Initial allometry evidence inventory completed. Rechecking rank/dimension mappings, coefficients and measured pairs in newly supplied supplementary tables."
                      },
                      {
                          "id":  "W4-04",
@@ -913,7 +930,7 @@
                                         ],
                          "gate":  "Independent verdict on proposed contract and unresolved holds before production admission.",
                          "status":  "active",
-                         "summary":  "High validation triggered by paper equation/unit inconsistencies and candidate archive parameter discrepancies. Review committed audit/reproduction evidence independently before accepting conclusions."
+                         "summary":  "Initial audit and reproduction passed independent high validation. Extend the review to revised supplement-based evidence and any isolated allometry checks."
                      },
                      {
                          "id":  "W4-05",
@@ -925,7 +942,7 @@
                                         ],
                          "gate":  "Matching reference inputs and source outputs available; any retrieval uses the authorized NOW suite.",
                          "status":  "held",
-                         "summary":  "Optical/LED and boundary inputs, A2-012 fruit supplements and A2-014 supporting method remain future evidence tasks."
+                         "summary":  "A2-008 supplementary PDF is now available and being audited under W4-09. Source-scene reference inputs and unrelated A2-012/A2-014 supplements retain their separate evidence gates."
                      },
                      {
                          "id":  "W4-06",
@@ -966,6 +983,31 @@
                          "gate":  "One compatible cultivar/profile and parameter vector; evaluated improvement before promotion.",
                          "status":  "held",
                          "summary":  "Run the planned 12 deterministic cases: old/new demand crossed with old/new source under reference, shading and a documented load contrast."
+                     },
+                     {
+                         "id":  "W4-09",
+                         "wave":  "wave-4",
+                         "title":  "Audit user-supplied diaf024 supplement",
+                         "status":  "active",
+                         "owner":  "w4_audit — Astra medium",
+                         "depends_on":  [
+                                            "User-supplied 18-page PDF"
+                                        ],
+                         "summary":  "Verify file identity and visually inspect supplemental equations/tables, parameters, initial plant and sampling data. Determine exactly which prior holds change.",
+                         "gate":  "Physical-page citations, file hash, updated evidence inventory and independently reviewed gate decisions."
+                     },
+                     {
+                         "id":  "W4-10",
+                         "wave":  "wave-4",
+                         "title":  "Reproduce newly supported allometry cases",
+                         "status":  "active",
+                         "owner":  "w4_reproduction — Sol medium",
+                         "depends_on":  [
+                                            "User-supplied supplement",
+                                            "W4-03"
+                                        ],
+                         "summary":  "Assess published coefficients, rank mappings and reference observations. Add bounded isolated numerical checks only where sufficient inputs exist.",
+                         "gate":  "Independent checks with explicit units and source scope, or a documented missing-data hold. No fabricated measured pairs."
                      }
                  ]
 }
