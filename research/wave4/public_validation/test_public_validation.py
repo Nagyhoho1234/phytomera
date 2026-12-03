@@ -2,6 +2,7 @@
 
 import copy
 import hashlib
+import os
 import subprocess
 import tempfile
 import unittest
@@ -62,18 +63,24 @@ class CustodyTests(unittest.TestCase):
                 with self.subTest(unsafe=unsafe), self.assertRaises(ValueError):
                     evidence_path(root, unsafe)
 
-    def test_symlink_to_outside_root_is_rejected_if_platform_allows_creation(self):
+    def test_filesystem_alias_to_outside_root_is_rejected(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work) / "root"
             root.mkdir()
-            external = Path(work) / "outside.txt"
-            external.write_bytes(b"external")
-            try:
-                (root / "shortcut").symlink_to(external)
-            except OSError as error:
-                self.skipTest(f"symlink unavailable: {error}")
+            external = Path(work) / "outside"
+            external.mkdir()
+            link = root / "shortcut"
+            if os.name == "nt":
+                env = {**os.environ, "W4_FIXTURE_JUNCTION": str(link), "W4_FIXTURE_TARGET": str(external)}
+                subprocess.run(
+                    ["powershell", "-NoProfile", "-NonInteractive", "-Command",
+                     "New-Item -ItemType Junction -Path $env:W4_FIXTURE_JUNCTION "
+                     "-Target $env:W4_FIXTURE_TARGET -ErrorAction Stop | Out-Null"],
+                    env=env, check=True, capture_output=True, timeout=15)
+            else:
+                link.symlink_to(external, target_is_directory=True)
             with self.assertRaisesRegex(ValueError, "escapes"):
-                evidence_path(root, "shortcut")
+                evidence_path(root, "shortcut/raw.txt")
 
     def test_duplicate_keys_and_invalid_constants_are_rejected(self):
         with tempfile.TemporaryDirectory() as work:
@@ -125,7 +132,7 @@ class ReportTests(unittest.TestCase):
 
     def _git(self, *args):
         return subprocess.check_output(
-            ["git", "-C", str(self.root), "-c", "user.name=Public test",
+            ["git", "-C", str(self.root), "-c", "core.autocrlf=false", "-c", "user.name=Public test",
              "-c", "user.email=fixture@example.invalid", *args], text=True, timeout=15).strip()
 
     def test_build_report_with_evidence_links_and_no_overwrite(self):
@@ -154,6 +161,14 @@ class ReportTests(unittest.TestCase):
         self.result["contract"]["sha256"] = file_identity(self.contract_path)["sha256"]
         with self.assertRaisesRegex(ValueError, "frozen source commit"):
             results.verify_result(self.result, self.root, self.root, self.gates)
+
+    def test_report_revision_must_contain_exact_bytes(self):
+        revision = self.result["contract"]["source_commit"]
+        record = {"path": "contract.json", **file_identity(self.contract_path)}
+        results._verify_revision_records(self.root, revision, [record])
+        record["size_bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "Git result snapshot differs"):
+            results._verify_revision_records(self.root, revision, [record])
 
     def test_unrelated_review_revision_fails(self):
         self.result["contract"]["review_commit"] = self.result["contract"]["source_commit"]

@@ -25,6 +25,9 @@ def main():
     report.add_argument("--repo", type=Path, default=REPO)
     report.add_argument("--evidence-root", type=Path)
     report.add_argument("--output", type=Path, required=True)
+    report.add_argument("--checked-revision", help="require result and evidence bytes to match this Git commit")
+    report.add_argument("--tool-revision", help="require tool and manifest bytes to match this Git commit")
+    report.add_argument("--link-dir", type=Path, help="directory where the generated report will be placed")
     args = parser.parse_args()
     try:
         if args.command == "verify-inputs":
@@ -43,7 +46,9 @@ def main():
             discovered = [examples / endpoint / relative for endpoint in ENDPOINTS
                           for relative in ("result.json", "results/result.json")]
             paths = args.result_files or [path for path in discovered if path.is_file()]
-            payload = build_report(paths, args.output, repo=args.repo, evidence_root=args.evidence_root)
+            payload = build_report(paths, args.output, repo=args.repo, evidence_root=args.evidence_root,
+                                   checked_revision=args.checked_revision, tool_revision=args.tool_revision,
+                                   link_dir=args.link_dir)
             print(f'Reported {len(payload["endpoints"])} endpoints in {args.output}.')
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, BadZipFile) as error:
         parser.exit(1, f"Public validation error: {error}\n")

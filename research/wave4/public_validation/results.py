@@ -17,6 +17,9 @@ ENDPOINTS = ("leaf", "fruit", "dwarf", "agc")
 LABELS = {"leaf": "Leaf area and mass", "fruit": "Fruit diameter and mass",
           "dwarf": "Dwarf growth and yield", "agc": "AGC fruit quality"}
 VERDICTS = ("pass", "fail", "inconclusive", "blocked")
+FROZEN_TOOL_FILES = ("__main__.py", "custody.py", "manifests.py", "native_witness.py",
+                     "results.py", "result.schema.json", "manifests/admission.json",
+                     "manifests/inputs.json", "manifests/builds.json", "manifests/legacy-witness.json")
 
 
 def _fields(obj, required, optional=(), *, label):
@@ -221,10 +224,10 @@ def render(results, links=None):
                   for result in results)
     coverage = ", ".join(LABELS[key] for key in ENDPOINTS
                          if not any(result["endpoint"] == key for result in results))
-    missing = f"<p>Results supplied for {len(results)} of 4 endpoints. Pending files: {coverage}.</p>" if coverage else ""
+    missing = f"<p>Results supplied for {len(results)} of 4 endpoints. Awaiting {coverage}.</p>" if coverage else ""
     section_html = "\n".join(_section(result, links) for result in results)
     return f"""<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CropSim public dataset validation</title>
 <style>
 :root {{color-scheme: light; color:#172d2a; background:#edf2ef; font: 16px/1.5 system-ui,sans-serif}}
@@ -242,18 +245,36 @@ th,td {{padding:.4rem .55rem; border-bottom:1px solid #d5e0dc; overflow-wrap:any
 th {{background:#edf4f1}}
 summary {{cursor:pointer; font-weight:650; margin:.6rem 0}}
 code {{overflow-wrap:anywhere; white-space:pre-wrap}}
-</style>
+</style></head>
 <body><header><h1>CropSim public dataset validation</h1>
 <p>W4-72 endpoint results. The signed residual is predicted minus observed, in the reported unit.</p>
-{missing}<nav aria-label="Endpoints">{nav}</nav><p><a href="results.json">Machine-readable results</a></p></header>
+{missing}<nav aria-label="Endpoints">{nav}</nav><p><a href="results.json">Machine-readable results</a> &middot; <a href="report-manifest.json">Report manifest</a></p></header>
 <main>{section_html}</main></body></html>
 """
 
 
-def build_report(paths, output, *, repo=REPO, evidence_root=None):
+def _verify_revision_records(repo, revision, records):
+    for record in records:
+        raw = git_blob(repo, revision, record["path"])
+        if len(raw) != record["size_bytes"] or hashlib.sha256(raw).hexdigest() != record["sha256"]:
+            raise ValueError(f"Git result snapshot differs from checked bytes: {record['path']}")
+
+
+def build_report(paths, output, *, repo=REPO, evidence_root=None, checked_revision=None,
+                 tool_revision=None, link_dir=None):
     repo = Path(repo).resolve()
     evidence_root = Path(evidence_root or repo).resolve()
     output = Path(output).resolve()
+    link_dir = Path(link_dir).resolve() if link_dir else output
+    if checked_revision is not None:
+        _matching(checked_revision, REVISION, "report Git revision")
+        _require_commit(repo, checked_revision)
+        if evidence_root != repo:
+            raise ValueError("revision checking requires repository-relative evidence")
+    tool_revision = tool_revision or checked_revision
+    if tool_revision is not None:
+        _matching(tool_revision, REVISION, "report tool Git revision")
+        _require_commit(repo, tool_revision)
     if output.exists():
         raise ValueError(f"report output already exists: {output}")
     gates = read_json(MANIFESTS / "admission.json")
@@ -273,15 +294,31 @@ def build_report(paths, output, *, repo=REPO, evidence_root=None):
         for artifact in result["artifacts"]:
             relative = artifact["path"]
             artifact_path = evidence_path(evidence_root, relative)
-            links[relative] = quote(Path(os.path.relpath(artifact_path, output)).as_posix())
+            links[relative] = quote(Path(os.path.relpath(artifact_path, link_dir)).as_posix())
         evidence[endpoint] = {"result_file": source, "result": result}
     if not evidence:
         raise ValueError("no endpoint result files supplied")
     ordered = [evidence[key] for key in ENDPOINTS if key in evidence]
     payload = {"schema_version": 1, "endpoints": ordered,
                "missing_endpoints": [key for key in ENDPOINTS if key not in evidence]}
+    tool_dir = Path(__file__).parent
+    tool_files = [{"path": f"research/wave4/public_validation/{name}", **file_identity(tool_dir / name)}
+                  for name in FROZEN_TOOL_FILES]
+    snapshot_records = [entry["result_file"] for entry in ordered]
+    for entry in ordered:
+        snapshot_records.extend(entry["result"]["artifacts"])
+    if checked_revision is not None:
+        _verify_revision_records(repo, checked_revision, snapshot_records)
+    if tool_revision is not None:
+        _verify_revision_records(repo, tool_revision, tool_files)
+
     page = render([entry["result"] for entry in ordered], links)
     output.mkdir(parents=True)
     write_json(output / "results.json", payload)
     write_text(output / "index.html", page)
+    outputs = [{"path": name, **file_identity(output / name)} for name in ("index.html", "results.json")]
+    write_json(output / "report-manifest.json",
+               {"schema_version": 1, "checked_revision": checked_revision, "tool_revision": tool_revision,
+                "tool_files": tool_files,
+                "result_files": [entry["result_file"] for entry in ordered], "outputs": outputs})
     return payload

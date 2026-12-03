@@ -11,7 +11,8 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-from .custody import evidence_path, file_identity, read_json, verify_bytes, verify_file, write_json
+from .custody import (decode_json, evidence_path, file_identity, read_json, verified_bytes,
+                      verify_bytes, verify_file, write_json)
 from .manifests import MANIFESTS, verify_build
 
 
@@ -205,20 +206,24 @@ def verify_witness(output, variant):
             or receipt["recipe_sha256"] != recipe_digest or receipt["build"] != build
             or receipt["inputs"] != recipe["inputs"]):
         raise ValueError("unrecognized saved native witness identity")
-    records = [*recipe["inputs"], receipt["version_stdout"], receipt["version_stderr"]]
-    records.extend(receipt["runs"][variant][key] for key in ("scenario", "bundle", "stdout", "stderr"))
+    records = [*recipe["inputs"], receipt["version_stderr"]]
+    records.extend(receipt["runs"][variant][key] for key in ("stdout", "stderr"))
     for record in records:
         verify_file(evidence_path(output, record["path"]), sha256=record["sha256"],
                     size_bytes=record["size_bytes"])
 
-    scenario = read_json(evidence_path(output, receipt["runs"][variant]["scenario"]["path"]))
+    def read_record(record):
+        return decode_json(verified_bytes(evidence_path(output, record["path"]),
+                                          sha256=record["sha256"], size_bytes=record["size_bytes"]))
+
+    scenario = read_record(receipt["runs"][variant]["scenario"])
     if scenario != {**recipe["scenario"], "variant": variant}:
         raise ValueError(f"saved native scenario differs from witness recipe ({variant})")
-    version = read_json(evidence_path(output, receipt["version_stdout"]["path"]))
+    version = read_record(receipt["version_stdout"])
     _verify_native_version(version, build)
     if version != receipt["native_version"]:
         raise ValueError("native version record differs from receipt")
-    bundle = read_json(evidence_path(output, receipt["runs"][variant]["bundle"]["path"]))
+    bundle = read_record(receipt["runs"][variant]["bundle"])
     for key in ("paramset", "scenario", "environment"):
         if bundle["run_spec"][key] != scenario[key]:
             raise ValueError(f"native bundle does not retain the witness scenario {key}")
