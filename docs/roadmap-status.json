@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:15:04.6263321+01:00",
-    "source_revision":  "6c39570 (release integration); runtime 97f1308 / native 1fa4dd8",
+    "updated_at":  "2026-12-03T02:17:36.1844611+01:00",
+    "source_revision":  "6701f4f (Wave 4 subtask dashboard); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Project 1 baseline remains accepted. Wave 4 evidence work has started with two medium-reasoning workers: A2-008 source/unit audit and independent potential-growth reproduction. High-reasoning validation is reserved for ambiguity, disagreement or a proposed scientific gate-clearing decision. Production physiology remains held pending evidence.",
+    "current_summary":  "Baseline release remains accepted. Two medium-reasoning workers are finishing the A2-008 source/unit audit and isolated potential reproduction. Astra high validation is now active because unresolved units and source-version discrepancies require independent review. Eight Wave 4 subtasks are tracked below; production physiology remains held.",
     "current_gates":  [
                           "Complete the local A2-008 equation/unit audit and independent isolated reproduction.",
                           "Validate at high reasoning when findings or proposed contract decisions require it.",
@@ -882,7 +882,7 @@
                      },
                      {
                          "id":  "W4-04",
-                         "owner":  "High-reasoning validator — assigned if needed",
+                         "owner":  "w4_validation — Astra high",
                          "wave":  "wave-4",
                          "title":  "Validate scientific findings at high reasoning",
                          "depends_on":  [
@@ -891,8 +891,8 @@
                                             "W4-03"
                                         ],
                          "gate":  "Independent verdict on proposed contract and unresolved holds before production admission.",
-                         "status":  "planned",
-                         "summary":  "Trigger on ambiguity, disagreement, or a proposed decision that clears a scientific integration gate."
+                         "status":  "active",
+                         "summary":  "High validation triggered by paper equation/unit inconsistencies and candidate archive parameter discrepancies. Review committed audit/reproduction evidence independently before accepting conclusions."
                      },
                      {
                          "id":  "W4-05",
