@@ -205,6 +205,9 @@ def adverse_fixtures(fixtures, stored_limit, decoded_limit):
     unsupported = load(original)
     unsupported["implementation"]["build"]["git_hash"] = "000000000000"
     write(plant / "day2-unsupported-build.csrun", unsupported)
+    unknown_format = load(original)
+    unknown_format["format"] = "cropsim-w4-unknown-run-1"
+    write(plant / "day2-unsupported-format.csrun", unknown_format)
     tampered = load(original)
     tampered["days"][0]["opening_patches"][0]["active_area_m2"] *= 1.01
     write(plant / "day2-hidden-tamper.csrun", tampered)
@@ -245,6 +248,8 @@ def player_paths(output):
 
 
 def receipt_for(bundle, expected):
+    marker = bundle.parent / "COMMITTED"
+    require(marker.is_file() and marker.stat().st_size == 0, f"{bundle}: missing the atomic publication marker")
     receipt = load(bundle.parent / "receipt.json")
     fields = {
         "bundle_sha256": sha(bundle),
@@ -263,7 +268,7 @@ def verify_player_continuation(output, path, source_dir, gzip_source):
     payload = source_dir / "day2.csrun"
     direct = source_dir / "day3.csrun"
     require(path.parent.parent == output / "research" / "native-runs", f"Unexpected publication path: {path}")
-    files = {"run.csrun", "receipt.json", "checkpoint.csrun.gz" if gzip_source else "checkpoint.csrun"}
+    files = {"run.csrun", "receipt.json", "COMMITTED", "checkpoint.csrun.gz" if gzip_source else "checkpoint.csrun"}
     require({item.name for item in path.parent.iterdir()} == files, f"Unexpected checkpoint custody files: {path}")
     archived = path.parent / ("checkpoint.csrun.gz" if gzip_source else "checkpoint.csrun")
     require(sha(archived) == sha(parent), f"Player changed archived checkpoint bytes: {path}")
@@ -346,7 +351,8 @@ def player_journey(package, fixtures, output):
     checks["edited-forcing"] = verify_player_draft(paths, fixtures)
     checks["management"] = verify_player_management(paths, fixtures)
     jobs = output / "research" / "native-runs"
-    require(not any(job.name.endswith(".pending") for job in jobs.iterdir()), "Uncommitted player jobs were left behind")
+    require(all((job / "COMMITTED").is_file() and not job.name.endswith(".pending") for job in jobs.iterdir()),
+            "Uncommitted player jobs were left behind")
     write(output / "workflow-verdict.json", {"status": "passed", "player": metrics, "checks": checks})
     print(f"Verified the packaged-player workflow in {output}")
 
