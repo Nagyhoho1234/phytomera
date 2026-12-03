@@ -48,7 +48,7 @@ namespace CropSim.Runtime
             _image = new Image { name = "research-plant-image", scaleMode = ScaleMode.StretchToFill };
             Fill(_image);
             _image.tooltip = "Drag to rotate. Scroll to zoom. Double-click to reset.";
-            _legend = new Label("Planar leaves · Fruit, trusses and roots illustrated") { name = "research-plant-legend",
+            _legend = new Label("Planar leaves · Fruit size illustrates dry mass · Trusses and roots illustrated") { name = "research-plant-legend",
                 pickingMode = PickingMode.Ignore };
             _legend.style.position = Position.Absolute;
             _legend.style.bottom = 12;
