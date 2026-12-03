@@ -1,10 +1,31 @@
 ﻿# W4 controlled whole-plant native implementation review
 
+## Final HIGH decision
+
+**ACCEPT the controlled whole-plant native implementation.** Both recorded defects are closed. The final independent handoff is `40333cdb68a2aae6ccbda58fab859440fd6cd994`. Full Python compatibility passed 432/432 in 200.12 seconds, including the 1,572 frozen legacy hashes across nine trajectories. The sanitizer reported no findings. The signoff covers the native runtime, canonical CLI and validated software regression scope below. [Independent verification](W4_CONTROLLED_TESTS.md)
+
+## Integrated verification
+
+The final production candidate is `1ebefa5b59a7a69f8a863a74ece26a0d591f7b5e`. I checked the tree difference to clean verifier `93eee1d7aa49cd5258d836703181a02275f51895`. The latter adds test sources, a fixture, CTest registration and the CLI test handoff. Its production sources match the candidate. The Release executable SHA-256 values were `7c78d635b801a94f26dadc693c38de38ea228300a7a8782e74e92ce472e37508` for MSVC and `de28e00cc114cfc196b2e7700c226f900e2dfcd5344747861552369895012d88` for clang-cl.
+
+- The independent typed suite passed 3,712 assertions across eight cases on each Release compiler. It exercises absolute headroom versus daily increment on cold, underfunded, endpoint-straddling, plateau and ripe states. With Wmax 10 mg, stock 2 mg and an age step of 1→3 across a curve ending at 2, D0 requested 8 mg and D1 requested 2.5 mg. D1 requested zero after the endpoint. Parent/root allocation, one gross owner, q dependence, light-driven shedding and a positive representable dose at extreme interval length have separate controls.
+- I recomputed all 36 canonical parsed-case digests for the twelve case IDs and three depths, starting from the pinned base bytes. CLI checks distinguish reordered members and whitespace from genuinely different numeric JSON representations. Altered build metadata, selectors, dose, terminal day, history, hashes, snapshots and even uncommitted forcing in day-zero saves were rejected.
+- In all twelve depth-1 cells, whole, repeated and DAT-27 resumed trajectories agreed byte for byte within a build. The suite also exercised day-zero, set, immediately post-removal, ripening and horizon continuations on representative cases. It audited daily and every-prefix material conservation, including five structural classes, reason-specific exports and selected-source-only reserve fluxes. The LOD gates compare matching REF prefixes through DAT 27 and require positive green fruit 34, its actual export at opening DAT 28 and zero subsequent growth. All three D1S1 treatments match their plant-v1 projections through DAT 80 at depth 1 and through DAT 2 at depths 4 and 5.
+- The Release CTest totals were 187/187 for MSVC and 187/187 for clang-cl. Targeted MSVC AddressSanitizer Debug passed 56/56. For all twelve depth-1 trajectories, the cross-compiler comparison found zero difference in 2,007,332 finite values, matched 1,670,956 discrete values exactly and matched 972/972 daily biological hashes. The installed DLL retained all 93 export names and ordinals, including 45 `cs_` symbols.
+
+The bounded native tests exercise depth-4/5 identity and short parity controls. Long-run baseline and refinement comparisons and contrast classification require the separate experiment evidence. Empirical validation requires observed plant data.
+
 ## Corrected source decision
 
 **ACCEPT source `9cb7428faf2f7dcd650ae3a15b62262e75ee8545` for independent integrated verification.** The scaled product now decomposes PPFD, horizontal projection, interval hours and the .0036 conversion independently. Only the complete product is rescaled. An exactly zero factor still returns zero. This change retains the original Beer energy and source definitions.
 
 I reran the source owner's compiled typed reproducer on its zero-foliage opening. Independent 100-digit decimal arithmetic from the three spectral bands and exact SI constants gave 3.70997345471955174348×10⁻²⁶ MJ/m² for the anomalous beam and interval. The new implementation returned 3.7099734547195515×10⁻²⁶ MJ/m², with exactly zero active area, interception, Beer gross and used gross. This closes the reported source defect. The permanent verifier's typed and normal-CLI matrix and broad regressions still govern final native acceptance. No depth-refinement conclusion follows from this source decision.
+
+## Strict-input correction
+
+The independent CLI suite exposed a second defect after the initial source signoff. On `9cb7428`, a complete W4 scenario followed by a literal NUL and additional bytes could pass the JSON parser and replace an existing output. Source `1ebefa5b59a7a69f8a863a74ece26a0d591f7b5e` checks the original input bytes once the reader recognizes W4. Recognition precedes dispatch to the controlled, plant or fixed-profile native path. Existing legacy fallback and duplicate-member checks retain their scope.
+
+I ran the corrected executable against an actual scenario and a saved day-zero bundle. Appending a bare NUL, NUL plus junk, or legal whitespace followed by NUL made every input fail with validation exit 2 and preserved the sentinel destination. Legal trailing whitespace succeeded. An escaped U+0000 in the case ID reached case-ID validation. Interior raw NUL after the format tag failed validation. Inserting NUL before any tag still failed atomically through the existing generic reader, with exit 5. This closes the strict-input finding for recognized W4 documents.
 
 ## Initial decision
 
