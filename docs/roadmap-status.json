@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T21:02:59+01:00",
-    "source_revision":  "W4-81 reviewed contracts integrated c4b62ef; W4-82 execution active",
+    "updated_at":  "2026-12-03T21:05:10+01:00",
+    "source_revision":  "W4-81 integrated c4b62ef; W4-85 integrated4132def; exact executable gates active",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "W4-81 derived fruit contract admitted by independent high science and engineering reviews and integrated at c4b62ef. W4-82 executable reference and independent oracle now active. Agent B reports W4-85 contract admission and W4-86 reference work active; A integration of B reviewed commits remains pending. Earlier scientific holds remain unchanged.",
+    "current_summary":  "W4-81 derived fruit and W4-85 prescribed architecture contracts are independently admitted and integrated. W4-82 and W4-86 executable references and independent checks are active. Native ports remain gated behind exact reference acceptance. Earlier scientific holds and accepted releases remain unchanged.",
     "current_gates":  [
                           "Agent A: independently admit a reduced authored material contract, execute and freeze its reference, then port to isolated C++. Numerical acceptance is separate from predictive biology and original A2-012 reconstruction.",
                           "Agent B: independently admit finite prescribed topology/events, execute reference and native inventory/replay. Unknown cultivar histories are not guessed; input schedules cannot validate their own timing.",
@@ -3284,9 +3284,9 @@
                          "id":  "W4-85",
                          "title":  "Admit prescribed architecture and lifecycle semantics",
                          "wave":  "wave-4",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Agent B — prescribed architecture",
-                         "summary":  "Freeze finite explicit shoot/node/truss/position identities, opening inventory and dated set/ripening/exit events. Distinguish potential capacity, legacy issued IDs, actual set, standing counts and cumulative exits. Inputs remain prescribed, not inferred cultivar phenology.",
+                         "summary":  "Finite prescribed inventory/event contract357fa67 admitted by independent high science c3dab47 and engineering b8a98d7 with corrected receiptaaaedf1; B milestone3c5d8b8 clean-integrated4132def. Retained evidence audit independently rerun. No reference/native/predictive claim yet.",
                          "depends_on":  [
                                             "W4-73",
                                             "W4-74",
@@ -3297,6 +3297,14 @@
                                        {
                                            "label":  "Agent B launch prompt",
                                            "href":  "prompts/PRESCRIBED_ARCHITECTURE_START.md"
+                                       },
+                                       {
+                                           "label":  "Scientific admission",
+                                           "href":  "science/W4_DEVELOPMENT_TOPOLOGY_SCIENCE_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Engineering admission",
+                                           "href":  "science/W4_DEVELOPMENT_TOPOLOGY_ENGINEERING_REVIEW.md"
                                        }
                                    ]
                      },
