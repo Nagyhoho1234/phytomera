@@ -66,7 +66,7 @@ namespace CropSim.Editor
 
             string scenario = Path.Combine(fixtures, "controlled-valid.json");
             Start(scenario);
-            Require(JobDirectories().All(path => path.EndsWith(".pending", StringComparison.Ordinal)),
+            Require(JobDirectories().All(path => !File.Exists(Path.Combine(path, "COMMITTED"))),
                 "A run became visible before the UI could publish a validated result.");
             foreach (var frame in Until(() => run.enabledInHierarchy, "first native run")) yield return frame;
             Require(status.text.Contains("committed DAT 1 of 80") && status.text.Contains("Saved") &&
@@ -74,7 +74,7 @@ namespace CropSim.Editor
                 "The native run did not open as A while retaining B. " + status.text);
             string previousA = summaryA.text;
             var previous = JobDirectories();
-            Require(previous.Length == 1 && !previous[0].EndsWith(".pending", StringComparison.Ordinal),
+            Require(previous.Length == 1 && File.Exists(Path.Combine(previous[0], "COMMITTED")),
                 "Expected one atomically published result.");
             string bundle = Path.Combine(previous[0], "run.csrun");
             string bundleHash = Digest(bundle);

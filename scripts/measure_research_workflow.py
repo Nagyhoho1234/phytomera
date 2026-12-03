@@ -156,7 +156,7 @@ def close_owned_window(pid):
     prior.require(user.PostMessageW(windows[0], 0x0010, 0, 0), "Could not send WM_CLOSE to the owned Unity player")
 
 
-def run_player(package, fixtures, output, case, evidence=None):
+def run_player(package, fixtures, output, case, evidence=None, saved_draft=None):
     prior.require(not output.is_relative_to(package), "Keep acceptance evidence outside the release package")
     execution.verify_layout(package)
     execution.verify_catalog(package)
@@ -169,6 +169,11 @@ def run_player(package, fixtures, output, case, evidence=None):
     if retained:
         command += ["-researchWorkflowFineCheckpoint", retained["checkpoint"]["path"]]
         prior.write_json(output / "retained-custody.json", retained)
+    saved_identity = None
+    if saved_draft:
+        lineage = saved_draft.parent / "lineage.json"
+        saved_identity = {str(path): prior.file_sha256(path) for path in (saved_draft, lineage)}
+        command += ["-researchWorkflowSavedDraft", str(saved_draft)]
     env = {key: value for key, value in os.environ.items() if not key.startswith("CROPSIM_")}
     startup = subprocess.STARTUPINFO()
     startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
@@ -233,6 +238,12 @@ def run_player(package, fixtures, output, case, evidence=None):
                           child_pid=native.child.pid if native.child else None, child_exe=str(expected_child),
                           seconds=round(time.monotonic() - start, 3))
             prior.require(player.returncode == 0, f"Player exited {player.returncode}. See {output / 'player.log'}")
+            if case == "reopen":
+                prior.require(saved_identity and (output / "workflow-pass.txt").is_file() and
+                              all(prior.file_sha256(Path(path)) == digest for path, digest in saved_identity.items()),
+                              "Fresh player did not preserve the persisted scenario and lineage")
+                result.update(saved_draft=saved_identity, **{"pass": True})
+                return result
             prior.require(result["child_sample_count"] > 0, "No verified native child was observed")
             prior.require(result["child_exit"] == (0 if retained else 1), "Unexpected owned native process exit")
             if retained:
@@ -246,6 +257,7 @@ def run_player(package, fixtures, output, case, evidence=None):
                 prior_receipt = prior_bundle.parent / "receipt.json"
                 expected_receipt = (output / "workflow-interrupt-ready.txt").read_text(encoding="utf-8").strip().replace("-", "").lower()
                 prior.require(signalled and entries == [prior_bundle.parent.name] and prior_bundle.parent.parent == jobs and
+                              (prior_bundle.parent / "COMMITTED").stat().st_size == 0 and
                               prior.file_sha256(prior_bundle) == prior.file_sha256(fixtures / "controlled/day3.csrun") and
                               prior.file_sha256(prior_receipt) == expected_receipt,
                               "Interruption changed the prior committed bytes, produced a new job, or missed the requested action")
@@ -268,6 +280,7 @@ def verify_fine(output, retained):
     bundle = artifacts["fine-gzip"]
     checkpoint = bundle.parent / "checkpoint.csrun.gz"
     receipt = prior.read_json(bundle.parent / "receipt.json")
+    prior.require((bundle.parent / "COMMITTED").stat().st_size == 0, "Invalid fine publication marker")
     direct = retained["direct"]["identity"]
     source = retained["checkpoint"]["identity"]
     prior.require(bundle.stat().st_size == direct["raw_size_bytes"] and prior.file_sha256(bundle) == direct["raw_sha256"],
@@ -289,13 +302,16 @@ def verify_fine(output, retained):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=("fine", "cancel", "back", "close"))
-    for option in ("package", "fixtures", "output", "evidence"):
-        parser.add_argument(f"--{option}", required=option != "evidence", type=lambda value: Path(value).resolve())
+    parser.add_argument("case", choices=("fine", "cancel", "back", "close", "reopen"))
+    for option in ("package", "fixtures", "output", "evidence", "saved-draft"):
+        parser.add_argument(f"--{option}", required=option in ("package", "fixtures", "output"),
+                            type=lambda value: Path(value).resolve())
     args = parser.parse_args()
     if args.case == "fine" and args.evidence is None:
         parser.error("The fine case requires --evidence with the retained depth-4 campaign root")
-    result = run_player(args.package, args.fixtures, args.output, args.case, args.evidence)
+    if args.case == "reopen" and args.saved_draft is None:
+        parser.error("The reopen case requires --saved-draft from the earlier journey")
+    result = run_player(args.package, args.fixtures, args.output, args.case, args.evidence, args.saved_draft)
     print(f"{args.case} passed in {result['seconds']} seconds. {args.output / 'measurement.json'}")
 
 

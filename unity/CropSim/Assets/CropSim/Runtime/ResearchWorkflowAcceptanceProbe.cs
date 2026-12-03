@@ -36,7 +36,8 @@ namespace CropSim.Runtime
             }
             Directory.CreateDirectory(output);
             using var run = Exercise(SimulationController.Arg("-researchWorkflowCase"), output,
-                SimulationController.Arg("-researchWorkflowFixtures"), SimulationController.Arg("-researchWorkflowFineCheckpoint"));
+                SimulationController.Arg("-researchWorkflowFixtures"), SimulationController.Arg("-researchWorkflowFineCheckpoint"),
+                savedDraft: SimulationController.Arg("-researchWorkflowSavedDraft"));
             while (true)
             {
                 bool more = false;
@@ -59,7 +60,7 @@ namespace CropSim.Runtime
 
         // The hardware Editor gate calls the same journey against its production Play Mode scene.
         public static IEnumerator<object> Exercise(string task, string output, string fixtures, string fineCheckpoint = null,
-            bool requireBundledStartup = true)
+            bool requireBundledStartup = true, string savedDraft = null)
         {
             Directory.CreateDirectory(output);
             Require(SystemInfo.supportsAsyncGPUReadback && SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null &&
@@ -84,6 +85,7 @@ namespace CropSim.Runtime
             {
                 "journey" => ui.Run(),
                 "fine" => ui.Fine(fineCheckpoint),
+                "reopen" => ui.Reopen(savedDraft),
                 "cancel" or "back" or "close" => ui.Interrupt(task),
                 _ => throw new ArgumentException($"Unknown Research workflow acceptance case: {task}")
             };
@@ -111,10 +113,10 @@ namespace CropSim.Runtime
                 File.WriteAllText(_paths, "case\tbundle\n");
             }
 
-            public VisualElement Viewer => Query<VisualElement>(_document.rootVisualElement, "research-panel");
+            public ResearchPanel Viewer => Query<ResearchPanel>(_document.rootVisualElement, "research-panel");
             SliderInt Timeline => Get<SliderInt>("research-day");
-            string A => Get<Label>("research-summary-A").text;
-            string B => Get<Label>("research-summary-B").text;
+            string A => Identity(0);
+            string B => Identity(1);
             string Status => Get<Label>("research-status").text;
             Button Continue => Get<Button>("research-continue-native");
             Button CancelContinuation => Get<Button>("research-cancel-continuation");
@@ -126,6 +128,21 @@ namespace CropSim.Runtime
             T Get<T>(string name) where T : VisualElement => Query<T>(Viewer, name);
             string Fixture(params string[] relative) => Path.Combine(new[] { _fixtures }.Concat(relative).ToArray());
             string[] Jobs() => Directory.Exists(_jobs) ? Directory.GetDirectories(_jobs).OrderBy(p => p).ToArray() : Array.Empty<string>();
+
+            string Identity(int slot)
+            {
+                var run = Viewer.RunFor(slot);
+                if (run == null) return "Empty";
+                int dat = Math.Min(Timeline.value, run.Metadata.CommittedDay);
+                return $"{SlotInput(slot)} | DAT {dat} {run.Days[dat].StateHash}";
+            }
+
+            string SlotInput(int slot)
+            {
+                var run = Viewer.RunFor(slot);
+                return run == null ? "Empty" :
+                    $"{Viewer.PathFor(slot)} | stored {run.Metadata.FileSha256} | decoded {run.Metadata.PayloadSha256}";
+            }
 
             public void Record(string phase) => File.AppendAllText(_ledger,
                 $"{Cell(phase)}\t{Cell(Status)}\t{Cell(A)}\t{Cell(B)}\t{Timeline.value}\n");
@@ -139,7 +156,7 @@ namespace CropSim.Runtime
                     Click(Query<Button>(_document.rootVisualElement, "open-research"));
             }
 
-            IEnumerable Load(string slot, string path, bool succeed = true)
+            IEnumerable Load(string slot, string path, string expectedRejection = null)
             {
                 string a = A, b = B;
                 int day = Timeline.value;
@@ -149,8 +166,13 @@ namespace CropSim.Runtime
                 Button load = ByText<Button>(Viewer, "Load run " + slot);
                 Click(load);
                 foreach (var frame in Until(() => load.enabledInHierarchy, "import " + path)) yield return frame;
-                Require(succeed ? string.IsNullOrEmpty(Status) : Includes(Status, "load failed"), "Import outcome: " + Status);
-                if (!succeed) Unchanged(a, b, previous, day);
+                if (expectedRejection == null)
+                    Require(string.IsNullOrEmpty(Status), "Unexpected import rejection: " + Status);
+                else
+                {
+                    Require(Includes(Status, "load failed") && Includes(Status, expectedRejection), "Import outcome: " + Status);
+                    Unchanged(a, b, previous, day);
+                }
                 Record("Load run " + slot + " | " + Path.GetFileName(path));
             }
 
@@ -167,7 +189,8 @@ namespace CropSim.Runtime
                 Require(added.Length == 1 && !added[0].EndsWith(".pending", StringComparison.Ordinal),
                     "Expected one new committed job and zero pending jobs for " + key);
                 string path = Path.Combine(added[0], "run.csrun");
-                Require(File.Exists(path) && File.Exists(Path.Combine(added[0], "receipt.json")), "Incomplete job " + added[0]);
+                Require(File.Exists(path) && File.Exists(Path.Combine(added[0], "receipt.json")) &&
+                        File.Exists(Path.Combine(added[0], "COMMITTED")), "Incomplete job " + added[0]);
                 Artifact(key, path);
                 return path;
             }
@@ -201,7 +224,7 @@ namespace CropSim.Runtime
                     {
                         string suffix = compressed ? ".csrun.gz" : ".csrun";
                         foreach (var frame in Load("A", Fixture(family, "day2" + suffix))) yield return frame;
-                        string oldB = B;
+                        string oldB = SlotInput(1);
                         var prior = Jobs();
                         SelectCheckpoint("A", 3);
                         Click(Continue);
@@ -209,7 +232,7 @@ namespace CropSim.Runtime
                             yield return frame;
                         string key = family + (compressed ? "-gzip" : "-raw");
                         NewBundle(prior, key);
-                        Require(Timeline.value == 3 && B == oldB, "Continuation did not open DAT 3 and preserve Run B.");
+                        Require(Timeline.value == 3 && SlotInput(1) == oldB, "Continuation did not open DAT 3 and preserve Run B.");
                         Record("research-continue-native | " + key);
                     }
                 }
@@ -220,7 +243,7 @@ namespace CropSim.Runtime
             IEnumerable Author()
             {
                 foreach (var frame in Load("B", Fixture("plant", "day2.csrun"))) yield return frame;
-                string oldB = B;
+                string oldB = SlotInput(1);
                 Execution.value = true;
                 Click(Get<Button>("research-draft-new"));
                 Get<DropdownField>("research-draft-dat").value = "1";
@@ -241,7 +264,7 @@ namespace CropSim.Runtime
                 Click(Get<Button>("research-draft-run"));
                 foreach (var frame in WaitRun("edited saved draft")) yield return frame;
                 string bundle = NewBundle(prior, "edited-forcing");
-                Require(Hash(Path.Combine(Path.GetDirectoryName(bundle), "scenario.json")) == Hash(saved) && B == oldB,
+                Require(Hash(Path.Combine(Path.GetDirectoryName(bundle), "scenario.json")) == Hash(saved) && SlotInput(1) == oldB,
                     "The draft did not run its saved bytes or changed Run B.");
                 Artifact("edited-forcing-saved", saved);
                 var view = Get<DropdownField>("research-view");
@@ -251,9 +274,9 @@ namespace CropSim.Runtime
                 view.value = "Run A";
                 Timeline.value = 1;
                 Record("research-draft-new | edit 230 to 143.5 | save | reopen | run | compare | export");
-                foreach (var frame in Capture("edited-draft")) yield return frame;
+                foreach (var frame in Capture("edited-draft", "research-draft-interval-0-beam-0-par")) yield return frame;
 
-                string oldA = A, originalHash = Hash(saved);
+                string oldA = A, originalB = B, originalHash = Hash(saved);
                 var originalBytes = File.ReadAllBytes(saved);
                 prior = Jobs();
                 File.AppendAllText(saved, "\n");
@@ -262,7 +285,7 @@ namespace CropSim.Runtime
                     Click(Get<Button>("research-draft-run"));
                     foreach (var frame in WaitRun("saved draft mutation")) yield return frame;
                     Require(Includes(Status, "saved scenario changed"), "Saved-draft digest rejection: " + Status);
-                    Unchanged(oldA, oldB, prior, 1);
+                    Unchanged(oldA, originalB, prior, 1);
                     Record("saved draft changed on disk | staging rejected | unchanged pair and jobs");
                 }
                 finally { File.WriteAllBytes(saved, originalBytes); }
@@ -288,6 +311,27 @@ namespace CropSim.Runtime
                 return after[0];
             }
 
+            public IEnumerable Reopen(string saved)
+            {
+                Require(File.Exists(saved), "Pass the persisted draft from the earlier packaged process.");
+                string lineage = Path.Combine(Path.GetDirectoryName(saved), "lineage.json");
+                string scenarioBefore = Hash(saved), lineageBefore = Hash(lineage);
+                Execution.value = true;
+                RawPath.value = saved;
+                Click(Get<Button>("research-draft-open"));
+                Get<DropdownField>("research-draft-dat").value = "1";
+                Get<Foldout>("research-draft-provenance").value = true;
+                yield return null;
+                Require(Get<TextField>("research-draft-interval-0-beam-0-par").value == "143.5" &&
+                        Get<Button>("research-draft-run").enabledInHierarchy &&
+                        Includes(Get<Label>("research-draft-saved").text, scenarioBefore.Replace("-", "")) &&
+                        Get<Foldout>("research-draft-provenance").Query<Label>().ToList().Any(label =>
+                            Includes(label.text, "Changed from 230 to 143.5.")) &&
+                        Hash(saved) == scenarioBefore && Hash(lineage) == lineageBefore,
+                    "Fresh player did not reopen the saved value, snapshot and lineage intact.");
+                Record("restarted player reopened the same saved bytes and lineage | " + saved + " | " + scenarioBefore);
+            }
+
             IEnumerable WaitRun(string detail)
             {
                 foreach (var frame in Until(() => !Get<Button>("research-cancel-native").enabledInHierarchy, detail))
@@ -311,12 +355,12 @@ namespace CropSim.Runtime
                 Click(Get<Button>("research-draft-apply-events"));
                 SaveDraft("acceptance-eligible-management");
                 var prior = Jobs();
-                string oldB = B;
+                string oldB = SlotInput(1);
                 RunTarget.value = "1";
                 Click(Get<Button>("research-draft-run"));
                 foreach (var frame in WaitRun("eligible opening management")) yield return frame;
                 NewBundle(prior, "management");
-                Require(B == oldB, "Opening management changed Run B.");
+                Require(SlotInput(1) == oldB, "Opening management changed Run B.");
                 Export("Save displayed DAT TSV", "management-export");
                 Export("Save organ and event TSV", "management-records");
                 Record("attached leaves 7 then 6 | native execution | displayed records and daily export");
@@ -330,14 +374,14 @@ namespace CropSim.Runtime
                 Click(Get<Button>("research-draft-discard"));
                 Record("earlier forcing edit returned opening preview to pending");
 
-                string oldA = A;
+                string oldA = A, oldDisplayedB = B;
                 int day = Timeline.value;
                 prior = Jobs();
                 RawPath.value = Fixture("management", "ineligible.json");
                 Click(Get<Button>("research-start-native"));
                 foreach (var frame in WaitRun("native management rejection")) yield return frame;
                 Require(Includes(Status, "invalid or duplicate removal target"), "Expected native management rejection: " + Status);
-                Unchanged(oldA, oldB, prior, day);
+                Unchanged(oldA, oldDisplayedB, prior, day);
                 Record("ineligible native event preserved both displayed runs");
 
                 foreach (var frame in Load("A", Fixture("controlled", "day2.csrun"))) yield return frame;
@@ -361,18 +405,22 @@ namespace CropSim.Runtime
                     Unchanged(a, b, prior, day);
                     Record("checkpoint target rejected | " + target);
                 }
-                foreach (string filename in new[] { "day2-tampered-trailer.csrun.gz", "oversize-stored.csrun.gz" })
-                    foreach (var frame in Load("A", Fixture("plant", filename), succeed: false)) yield return frame;
-                foreach (string filename in new[] { "day2-unsupported-build.csrun", "day2-hidden-tamper.csrun", "oversize-decoded.csrun.gz" })
-                {
-                    foreach (var frame in Load("A", Fixture("plant", filename))) yield return frame;
-                    foreach (var frame in RejectLoaded(filename)) yield return frame;
-                }
+                foreach (var (filename, diagnostic) in new[] { ("day2-tampered-trailer.csrun.gz", "gzip"),
+                             ("oversize-stored.csrun.gz", "512 MiB"), ("day2-unsupported-format.csrun", "format") })
+                    foreach (var frame in Load("A", Fixture("plant", filename), expectedRejection: diagnostic)) yield return frame;
+                foreach (var frame in Load("A", Fixture("plant", "day2-unsupported-build.csrun"))) yield return frame;
+                foreach (var frame in RejectLoaded("unsupported build", "unexpected native research build", false)) yield return frame;
+                foreach (var frame in Load("A", Fixture("plant", "day2-hidden-tamper.csrun"))) yield return frame;
+                foreach (var frame in RejectLoaded("tampered stored record", "stored record differs from canonical W4 plant replay",
+                             true, nativeFailure: true)) yield return frame;
+                foreach (var frame in Load("A", Fixture("plant", "oversize-decoded.csrun.gz"))) yield return frame;
+                foreach (var frame in RejectLoaded("decoded oversize", "continuation byte limits", false)) yield return frame;
                 string changed = Path.Combine(_output, "changed-after-load.csrun");
                 File.Copy(Fixture("plant", "day2.csrun"), changed);
                 foreach (var frame in Load("A", changed)) yield return frame;
                 File.AppendAllText(changed, "\n");
-                foreach (var frame in RejectLoaded("source changed after display import")) yield return frame;
+                foreach (var frame in RejectLoaded("source changed after display import", "source changed after import",
+                             launches: true)) yield return frame;
 
                 Execution.value = true;
                 RawPath.value = Fixture("controlled", "invalid-forcing.json");
@@ -387,16 +435,25 @@ namespace CropSim.Runtime
                 Record("invalid pasted controlled input reached native validation and preserved A/B");
             }
 
-            IEnumerable RejectLoaded(string detail)
+            IEnumerable RejectLoaded(string detail, string diagnostic, bool launches, bool nativeFailure = false)
             {
                 string a = A, b = B;
                 int day = Timeline.value;
                 var prior = Jobs();
                 SelectCheckpoint("A", 3);
-                if (Continue.enabledInHierarchy) Click(Continue);
-                foreach (var frame in Until(() => !CancelContinuation.enabledInHierarchy, detail)) yield return frame;
+                var admission = Get<Label>("research-checkpoint-admission");
+                if (launches)
+                {
+                    Require(Continue.enabledInHierarchy, "The form never attempted the checkpoint integrity gate: " + detail);
+                    Click(Continue);
+                    foreach (var frame in Until(() => !CancelContinuation.enabledInHierarchy, detail)) yield return frame;
+                    Require(Includes(Status, diagnostic) && (!nativeFailure || Includes(Status, "exited with code")),
+                        "Wrong checkpoint integrity diagnostic: " + Status);
+                }
+                else Require(!Continue.enabledInHierarchy && Includes(admission.text, diagnostic),
+                    "Wrong resource or build admission reason: " + admission.text);
                 Unchanged(a, b, prior, day);
-                Record("checkpoint rejected | " + detail + " | " + Get<Label>("research-checkpoint-admission").text);
+                Record("checkpoint rejected | " + detail + " | " + admission.text);
             }
 
             IEnumerable CancelPrepared()
@@ -414,7 +471,8 @@ namespace CropSim.Runtime
                 while (timer.Elapsed < TimeSpan.FromSeconds(30))
                 {
                     pending = Jobs().SingleOrDefault(p => p.EndsWith(".pending", StringComparison.Ordinal) &&
-                        File.Exists(Path.Combine(p, "receipt.json")) && File.Exists(Path.Combine(p, "run.csrun")));
+                        File.Exists(Path.Combine(p, "receipt.json")) && File.Exists(Path.Combine(p, "run.csrun")) &&
+                        !File.Exists(Path.Combine(p, "COMMITTED")));
                     if (pending != null) break;
                     Thread.Sleep(10);
                 }
@@ -430,7 +488,7 @@ namespace CropSim.Runtime
             {
                 Require(File.Exists(checkpoint), "Fine continuation requires the retained checkpoint path.");
                 foreach (var frame in Load("B", Fixture("controlled", "day2.csrun"))) yield return frame;
-                string oldB = B;
+                string oldB = SlotInput(1);
                 foreach (var frame in Load("A", checkpoint)) yield return frame;
                 var jobs = Jobs();
                 SelectCheckpoint("A", 80);
@@ -439,7 +497,7 @@ namespace CropSim.Runtime
                 foreach (var frame in Until(() => !CancelContinuation.enabledInHierarchy, "retained fine continuation", 600))
                     yield return frame;
                 NewBundle(jobs, "fine-gzip");
-                Require(B == oldB && Timeline.value == 80, "Fine continuation did not open DAT 80 and retain B.");
+                Require(SlotInput(1) == oldB && Timeline.value == 80, "Fine continuation did not open DAT 80 and retain B.");
                 foreach (int dat in new[] { 80, 28, 27 })
                 {
                     Timeline.value = dat;
@@ -487,17 +545,27 @@ namespace CropSim.Runtime
                 Record(action + " | owned native child cancelled and prior views preserved");
             }
 
-            IEnumerable Capture(string name)
+            IEnumerable Capture(string name, string focus = null)
             {
                 var image = Get<Image>("research-plant-image");
                 var panelSettings = _document.panelSettings;
                 var previous = panelSettings.targetTexture;
+                bool previousClear = panelSettings.clearColor;
                 var target = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
                 try
                 {
                     target.Create();
+                    panelSettings.clearColor = true;
                     panelSettings.targetTexture = target;
                     for (int i = 0; i < 8; ++i) yield return null;
+                    if (focus != null)
+                    {
+                        var field = Get<VisualElement>(focus);
+                        ExpandParents(field);
+                        field.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(field);
+                        for (int i = 0; i < 4; ++i) yield return null;
+                        Require(field.worldBound.width > 0 && field.worldBound.height > 0, "The edited input has no visible layout.");
+                    }
                     Require(image.image is RenderTexture && image.worldBound.width > 0 && image.worldBound.height > 0,
                         "No offscreen plant camera image is visible for " + name);
                     SaveTarget(Path.Combine(_output, name + ".png"), target);
@@ -507,6 +575,7 @@ namespace CropSim.Runtime
                 finally
                 {
                     panelSettings.targetTexture = previous;
+                    panelSettings.clearColor = previousClear;
                     target.Release();
                     Object.Destroy(target);
                 }
@@ -528,11 +597,24 @@ namespace CropSim.Runtime
 
         static void Click(Button button)
         {
-            Require(button.enabledInHierarchy, "Cannot activate disabled control " + button.name + " (" + button.text + ").");
+            ExpandParents(button);
+            Require(button.panel != null && button.enabledInHierarchy,
+                "Cannot activate detached or disabled control " + button.name + " (" + button.text + ").");
+            for (VisualElement element = button; element != null; element = element.parent)
+                Require(element.visible && element.style.display.value != DisplayStyle.None,
+                    "Cannot activate hidden control " + button.name + " in " + element.name);
+            if (button.worldBound.width > 0 && button.worldBound.height > 0)
+                button.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(button);
             using var evt = NavigationSubmitEvent.GetPooled();
             evt.target = button;
             button.SendEvent(evt);
             Debug.Log("[ResearchWorkflow] Activated " + button.name + " | " + button.text);
+        }
+
+        static void ExpandParents(VisualElement control)
+        {
+            for (VisualElement element = control.parent; element != null; element = element.parent)
+                if (element is Foldout foldout) foldout.value = true;
         }
 
         static IEnumerable Until(Func<bool> ready, string condition, float seconds = 90)

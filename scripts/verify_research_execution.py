@@ -341,13 +341,17 @@ def compare_scenario(submitted, embedded):
                       f"Submitted scenario value {submitted!r} changed to {embedded!r}")
 
 
-def verify_execution(folder, scenario, day):
+def verify_execution(folder, scenario, day, marked=False):
     marker = prior.read_json(folder / "research_selftest.json")
     bundle = Path(marker["committed_bundle"])
     root = folder / "research" / "native-runs"
     prior.require(bundle.parent.parent == root and list(root.iterdir()) == [bundle.parent],
                   "Expected one atomically published result and no pending job")
-    prior.require(sorted(p.name for p in bundle.parent.iterdir()) == ["receipt.json", "run.csrun", "scenario.json"],
+    expected_names = ["receipt.json", "run.csrun", "scenario.json"]
+    if marked:
+        expected_names.insert(0, "COMMITTED")
+        prior.require((bundle.parent / "COMMITTED").stat().st_size == 0, "Invalid publication marker")
+    prior.require(sorted(p.name for p in bundle.parent.iterdir()) == expected_names,
                   "Committed result is incomplete")
     prior.require((bundle.parent / "scenario.json").read_bytes() == scenario.read_bytes(),
                   "Committed scenario did not preserve submitted bytes")
@@ -406,7 +410,7 @@ def verify(package, fixtures, output):
         ("plant-changed-forcing", fixtures / "changed-plant-forcing.json", 1),
     ):
         def verify_run(folder):
-            evidence, runs[name] = verify_execution(folder, scenario, day)
+            evidence, runs[name] = verify_execution(folder, scenario, day, marked=(package / CATALOG).is_dir())
             return evidence
 
         run(name, ["-researchScenario", scenario, "-researchRunDays", day,

@@ -15,6 +15,20 @@ Keep the Windows executable beside its data, `examples` and `research-native` di
 
 The execution form accepts scenario JSON up to 32 MiB. The native CLI validates the model inputs, resolves declared defaults and performs the daily transitions. Outputs are modeled structural research. Publication reproduction, empirical validation and fine-depth stability require their respective evidence checks. [Verified runtime](handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md) · [Whole-plant producer](science/W4_PLANT_USAGE.md) · [Controlled producer](science/W4_CONTROLLED_USAGE.md)
 
+## Author and reopen a draft
+
+1. In **Run a research scenario**, select **New whole-plant draft** to start with the bundled whole-plant inputs. To inspect an existing file, paste its path and select **Open scenario JSON**. The editor shows the native profile, version, transplant origin, forcing horizon and per-input provenance.
+2. Select the forcing DAT. Change the daily temperature or the light intervals and beams, then apply those inputs to the indicated DAT range. Beam PAR uses µmol photons m⁻² s⁻¹. The form shows the affected rows and keeps the units and origin with recorded edits.
+3. Use **Ordered opening management** to enter the event kind and organ ID and set event order. Candidate eligibility comes from the matching committed close immediately before the opening event. The preview shows its source run and digest. An incompatible run or earlier schedule edit returns eligibility to pending. Native execution checks attachment, organ type and ripeness at the opening event.
+4. Enter a draft name and select **Save as new draft**. Reopen it from **Reopen a saved draft** and use **Run saved snapshot** to run its saved bytes. The draft folder contains `scenario.json` and its provenance lineage. The native job keeps that submitted scenario and a separate receipt. A failure or cancellation leaves the saved draft and the current A/B pair available.
+5. In **Controlled case**, select the named case and optical depth 1, 4 or 5. The preset's prescribed inputs are read-only. Use **Transfer selected inputs to a whole-plant draft** to start an editable research scenario with the selected inputs and their recorded origin. The 36 included presets are the twelve controlled cases at three depths. Native-valid imported input may use depths 0 through 8, subject to the operation's limits. [Controlled recipe and interpretation](science/W4_CONTROLLED_COMPARISON_CONTRACT.md)
+
+## Continue an imported checkpoint
+
+1. Import an eligible raw `.csrun` or gzip `.csrun.gz` into A or B. Open **Continue a checkpoint** and choose its slot. The form shows the source SHA-256, committed DAT, forcing horizon, optical depth, available staging space and the continuation limits.
+2. Enter a later DAT within the shown range. The private verified CLI replays the embedded scenario from transplant and extends the committed record. The app archives the complete source and checks its stored and decoded digests, the producer identity, the replayed prefix and the new result before opening it in Run A. To change the forcing or management, save a whole-plant draft and run it from transplant.
+3. A completed continuation job has a new `run.csrun`, `receipt.json` and archived `checkpoint.csrun` or `checkpoint.csrun.gz`. The receipt identifies the source and result by SHA-256 and records the source and target DAT, build and case. Run B, the source file and earlier jobs remain available. **Cancel continuation** and **Back to simulation** cancel an active continuation.
+
 ## Open and play a run
 
 1. Open the packaged Windows player. The example plant opens at DAT 80. From the simulation sidebar, choose **Open Research runs**. If the example is available and the welcome screen is showing, select **Open 80-day tomato example**.
@@ -32,8 +46,10 @@ Expand **Import runs and inspect provenance**, load a second bundle into **Run B
 
 B − A is a descriptive difference at the displayed DAT. Both operands retain their case, demand and source settings, subdivision depth, build and data identities in **Run provenance**. The two operand columns and their difference use the same physical unit. Structural stocks and gains use mg structural dry matter per plant. Carbohydrate stock and daily ledger transfers use mg CH₂O per plant. Organ rows and recorded exports use per-organ amounts. The fruit rows report attached fruit dry matter and the separate counts of attached and ripe attached fruit. [Controlled comparison interpretation](science/W4_CONTROLLED_COMPARISON_CONTRACT.md)
 
+The accepted controlled depth 4 and 5 comparison classified 1,645 quantities and contrasts under the prescribed cases. It found 141 sensitive, including 10 of 23 contrasts in attached plus removed fruit structural dry mass. The displayed depth and case define the scope of each comparison. Fresh yield and empirical morphology require their own evidence. [Depth-5 scientific review](handoffs/W4_CONTROLLED_DEPTH5_SCIENCE_REVIEW.md)
+
 ## Export the displayed day
 
 Expand **Export this day**. **Copy displayed DAT TSV** copies the selected daily or comparison table. **Save displayed DAT TSV** writes it under the application output directory's `research` folder. **Save organ and event TSV** writes the detailed records for the selected run and DAT. Each save uses a new filename. The default application output directory is `runs` under the application's persistent data directory, or the directory supplied with `-output`.
 
-The tables label the selected DAT and units. They carry the format and profile, the producer's declared scenario, build and state identities, and computed SHA-256 digests of the source file and decoded JSON. If the file contains raw JSON, the two computed digests match. A blank DAT 0 flux cell means a daily ledger is unavailable at transplant. The selected native bundle remains the input for continuation in the CLI. [Provenance and export contract](science/W4_RESEARCH_UI_CONTRACT.md#trust-comparison-and-export)
+The tables label the selected DAT and units. They carry the format and profile, the producer's declared scenario, build and state identities, and computed SHA-256 digests of the source file and decoded JSON. If the file contains raw JSON, the two computed digests match. A blank DAT 0 flux cell means a daily ledger is unavailable at transplant. Retain the native bundle to reopen its trajectory or continue its checkpoint. [Provenance and export contract](science/W4_RESEARCH_UI_CONTRACT.md#trust-comparison-and-export)
