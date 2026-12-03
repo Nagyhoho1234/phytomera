@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T04:20:52.9050746+01:00",
-    "source_revision":  "c73ad7f (accepted multi-day native profile and verification)",
+    "updated_at":  "2026-12-03T04:27:16.5544940+01:00",
+    "source_revision":  "c46c8d2 (accepted corrected geometry-driven native profile)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Corrected lighting source 892618b passes independent MSVC 156/156, clang 156/156, targeted ASan 47/47 and the geometric counterexamples from high review. Full Python is finishing before final acceptance. The implementation worker has started the admitted full-plant graph and accounting stage (W4-37) while optical verification completes.",
+    "current_summary":  "Geometry-driven lighting is accepted and merged. The full-plant structural inventory implementation and independent tests are now active under W4-37, while a third worker finalizes the accepted lighting guide. Publication-input recovery can proceed independently using the supplied agent prompt. Biological comparison qualification and Unity promotion remain separate gates.",
     "current_gates":  [
-                          "Implement and verify the admitted geometry-resolved direct-light mode, preserving scanner and existing profile behavior (W4-28).",
-                          "Define a supported full-plant inventory, clocks and compatible parameter vector with high admission review (W4-36).",
-                          "Complete the admitted full-plant continuation and qualified comparisons before Unity promotion (W4-37, W4-30/31, W4-32)."
+                          "Complete the admitted full-plant graph, all-tissue accounting, dynamic geometry and new run/save/resume path (W4-37).",
+                          "Independently verify the 80-day developmental reference, material ledgers, management, optics and replay before accepting that profile.",
+                          "Qualify the biological comparison inputs and execute the admitted software controls without conflating their claims (W4-30/31 and W4-38)."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -18,8 +18,8 @@
                      ],
     "references":  [
                        {
-                           "href":  "#W4-28",
-                           "label":  "Active: geometry-driven lighting"
+                           "href":  "science/W4_LIGHT_USAGE.md",
+                           "label":  "Accepted geometry-driven lighting guide"
                        },
                        {
                            "href":  "#W4-37",
@@ -153,7 +153,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Multi-day native prescribed profile and independent verification accepted. Geometry-driven lighting implementation/testing and full-plant contract work now run in parallel. Whole-plant integration, biological comparison and promotion remain unfinished.",
+                      "summary":  "Native source/demand, multi-day coordinator and corrected geometry-driven light are accepted. Full-plant implementation and independent tests now run in parallel. Biological comparison qualification and Unity promotion remain unfinished.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -165,24 +165,20 @@
                       "gate":  "Complete each admitted profile through its own reference, accounting, compatibility and comparison gates. Resolved A2-008 growth/reserve units no longer block native work. Missing fruit-model evidence does not block unrelated A2-008 mechanisms.",
                       "links":  [
                                     {
-                                        "href":  "science/W4_PROFILE_USAGE.md",
-                                        "label":  "Accepted multi-day profile guide"
+                                        "href":  "science/W4_LIGHT_USAGE.md",
+                                        "label":  "Accepted lighting guide"
                                     },
                                     {
-                                        "href":  "handoffs/W4_PROFILE_NATIVE_REVIEW.md",
-                                        "label":  "Latest native acceptance"
-                                    },
-                                    {
-                                        "href":  "#W4-28",
-                                        "label":  "Active geometry implementation"
+                                        "href":  "handoffs/W4_LIGHT_NATIVE_REVIEW.md",
+                                        "label":  "Latest lighting acceptance"
                                     },
                                     {
                                         "href":  "#W4-37",
                                         "label":  "Active full-plant implementation"
                                     },
                                     {
-                                        "href":  "science/W4_EVIDENCE_RECOVERY.md",
-                                        "label":  "Source and supplement evidence"
+                                        "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
+                                        "label":  "Independent evidence-agent prompt"
                                     }
                                 ]
                   },
@@ -544,7 +540,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "Multi-day native prescribed profile and independent verification accepted. Geometry-driven lighting implementation/testing and full-plant contract work now run in parallel. Whole-plant integration, biological comparison and promotion remain unfinished.",
+                         "summary":  "Native source/demand, multi-day coordinator and corrected geometry-driven light are accepted. Full-plant implementation and independent tests now run in parallel. Biological comparison qualification and Unity promotion remain unfinished.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -617,6 +613,21 @@
                                                                 "label":  "Independent high verdict"
                                                             }
                                                         ]
+                                          },
+                                          {
+                                              "label":  "Corrected geometry-driven source accepted",
+                                              "revision":  "Source 892618b; tested 56ad198; verifier f80c56f; high 6868a2f; merged c46c8d2",
+                                              "result":  "156 MSVC / 156 clang / 47 targeted ASan / 420 Python, no skips/findings. Exact resolved-light crossover and replay; 1572 legacy hashes, 93 exports and legacy mesh/scan bytes preserved. Fixed-scene direct-light scope explicit.",
+                                              "links":  [
+                                                            {
+                                                                "href":  "science/W4_LIGHT_USAGE.md",
+                                                                "label":  "Usage"
+                                                            },
+                                                            {
+                                                                "href":  "handoffs/W4_LIGHT_TESTS.md",
+                                                                "label":  "Verification"
+                                                            }
+                                                        ]
                                           }
                                       ]
                      },
@@ -687,12 +698,12 @@
                                       ]
                      }
                  ],
-    "science_summary":  "The supplied follow-up and primary lineage resolve growth conversion and reserve-stock conventions. Native internode, leaf-source and multi-day prescribed-profile implementations are accepted. Geometry-driven light and a compatible full-plant continuation are being developed under explicit contracts; empirical calibration and exact published-run reproduction retain separate evidence gates.",
+    "science_summary":  "Growth conversion, reserve-stock conventions and a complete native structural-inventory contract are resolved. Internode, leaf-source, multi-day prescribed and fixed-scene direct-light implementations are accepted. Full-plant implementation is underway. Exact published-run evidence, empirical calibration and the qualified biological comparison retain separate requirements.",
     "scientific_holds":  [
                              {
                                  "id":  "A2-008",
                                  "title":  "Growth and respiration",
-                                 "reason":  "Resolved: intended structural conversion A/ASR and persistent carbohydrate reserve units. Remaining: publication-specific run inputs, empirical allometry/CO2 validation, and an explicit whole-plant coupling contract. Native v1 thermal boundary and geometry conventions are declared design choices."
+                                 "reason":  "Resolved: intended structural conversion A/ASR, persistent carbohydrate reserve units, and an admitted whole structural-inventory coupling contract. Remaining: publication-matched scene/initial-state and stock/flux traces, empirical allometry/calibration, and a compatible material/inventory basis for the biological comparison. Explicit research conventions remain labelled."
                              },
                              {
                                  "id":  "A2-012",
@@ -744,6 +755,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 04:27 +01:00",
+                           "title":  "Corrected geometry-driven lighting accepted",
+                           "summary":  "W4-28 merged c46c8d2 after all independent numerical corrections and the final matrix. W4-37 implementation and tests are active; the full-plant contract and external evidence-recovery assignment are linked."
+                       },
                        {
                            "date":  "2026-12-03 03:50 +01:00",
                            "title":  "Multi-day profile accepted; geometry and full-plant follow-ups active",
@@ -1215,7 +1231,7 @@
                                         ],
                          "gate":  "Scientific contract frozen; no unresolved required source inputs or duplicate flux ownership.",
                          "status":  "active",
-                         "summary":  "Internode, leaf-source and multi-day prescribed-profile implementations are accepted. Geometry-driven lighting W4-28 and full-plant coverage contract W4-36 are now active. Full-plant implementation W4-37 and conditional Unity promotion W4-32 remain. This parent is not complete.",
+                         "summary":  "Internode, leaf-source, multi-day prescribed and geometry-driven lighting implementations are accepted. Full-plant implementation W4-37 is active under the accepted W4-36 contract. Conditional Unity promotion W4-32 still requires the comparison and profile gates.",
                          "links":  [
                                        {
                                            "href":  "#W4-16",
@@ -1263,7 +1279,7 @@
                                         ],
                          "gate":  "Independent reference and numerical checks pass with stated tolerances.",
                          "status":  "active",
-                         "summary":  "Independent component and multi-day profile verification are accepted, including save/resume, accounting and compatibility. Optical/profile verification now runs under W4-28. Full-plant and integrated release checks remain W4-37 and W4-35.",
+                         "summary":  "Component, multi-day profile and optical verification are accepted, including geometric boundary corrections, exact replay and legacy mesh/scan compatibility. Independent full-plant tests now run under W4-37. Integrated release verification W4-35 remains queued.",
                          "links":  [
                                        {
                                            "href":  "#W4-17",
@@ -1706,14 +1722,28 @@
                          "id":  "W4-28",
                          "wave":  "wave-4",
                          "title":  "Follow-up: implement and verify the geometry-resolved source",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "owner":  "w4_kernel — Sol medium source; w4_kernel_tests — Sol medium tests; w4_light_review — Astra high review",
                          "depends_on":  [
                                             "W4-27",
                                             "W4-25"
                                         ],
-                         "summary":  "Corrected source 892618b tested at 56ad198 passes MSVC 156/156, clang 156/156 and targeted ASan 47/47 with 17049 focused assertions. High review now passes varying-angle, exact-rational visibility, collinear, tangent, edge/grazing, finite-range and many-beam controls. Full Python and signed final handoff remain before acceptance.",
-                         "gate":  "Known-light and occlusion controls, area/energy conventions, stability and deterministic replay verified before comparison use."
+                         "summary":  "Source 892618b, tested combined 56ad198, final verifier f80c56f and high review 6868a2f merged at c46c8d2. MSVC 156/156, clang 156/156, targeted ASan 47/47 and full Python 420/420; no skips/findings. All reported numerical defects are corrected, exact prescribed replay and legacy mesh/scan/hash/export identities are preserved.",
+                         "gate":  "Known-light and occlusion controls, area/energy conventions, stability and deterministic replay verified before comparison use.",
+                         "links":  [
+                                       {
+                                           "href":  "science/W4_LIGHT_USAGE.md",
+                                           "label":  "Lighting usage guide"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_LIGHT_TESTS.md",
+                                           "label":  "Independent verification"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_LIGHT_NATIVE_REVIEW.md",
+                                           "label":  "High acceptance and numeric scope"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-29",
@@ -1865,13 +1895,13 @@
                          "wave":  "wave-4",
                          "title":  "Follow-up: implement and verify the admitted full-plant profile",
                          "status":  "active",
-                         "owner":  "w4_kernel — Sol medium staged implementation; independent verification follows",
+                         "owner":  "w4_kernel — Sol medium implementation; w4_kernel_tests — Sol medium verification",
                          "depends_on":  [
                                             "W4-26",
                                             "W4-28",
                                             "W4-36"
                                         ],
-                         "summary":  "Parents W4-06/07. Implementing the high-admitted whole structural inventory in a separate native scenario family: persistent organ graph, development, all tissue competitors, maintenance and exports under one budget. Public header and pure graph/ledger land first; changing opening geometry, run/save/resume and the 80-day reference follow. Integration requires accepted W4-28 and independent full-plant checks.",
+                         "summary":  "Implementing the admitted whole structural inventory in a separate native scenario family. Header 7f2f5b4 is frozen for independent tests. Work covers persistent topology, organ development, root/leaf/stem/truss/fruit competition, maintenance and exports, daily changing geometry, strict new IO and the 80-day reference with verified checkpoint replay. The accepted W4-28 provider is the integration base.",
                          "gate":  "Whole represented inventory and event semantics pass conservation, reference, topology, replay and compatibility checks. This is required before cultivar-level experiment execution and Unity profile promotion.",
                          "links":  [
                                        {
