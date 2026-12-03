@@ -368,7 +368,8 @@ void check_endpoint_contrasts(const std::map<std::string, Json>& endpoints, cons
       near(y11 - y10 - y01 + y00, number(row, "interaction"));
     }
     for (const auto* treatment : {"SHA", "LOD"}) {
-      for (const auto& [cell, value] : expected.at(std::string(treatment) + "_minus_REF").items()) {
+      const auto& contrast = expected.at("between_treatment").at(std::string(treatment) + "_minus_REF");
+      for (const auto& [cell, value] : contrast.items()) {
         CAPTURE(field, treatment, cell);
         near(endpoint(treatment, cell) - endpoint("REF", cell), value.get<double>());
       }
