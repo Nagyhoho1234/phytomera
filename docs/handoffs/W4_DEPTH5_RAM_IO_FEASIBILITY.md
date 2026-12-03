@@ -1,5 +1,65 @@
 # Depth-5 RAM-I/O feasibility
 
+## Native Windows execution update
+
+The WSL investigation below was the wrong implementation of the requested native
+RAM I/O. Its NVMe recommendation is superseded by the user's explicit native RAM
+requirement. Neither WSL nor NVMe is used for the current depth-5 working output.
+
+PassMark OSFMount 3.3.1000 was downloaded from the official site, checked against
+SHA-256 `5986bebd3f4954580b5ec910749712e533438a5ef4589c17562f6b07f386cb76`,
+and its valid PassMark Authenticode signature was verified before installation.
+The elevated installer completed without requiring a restart. A 32 GiB native
+RAM disk is mounted as `R:` with NTFS and label `CROPSIM_RAM`.
+Physical GPT emulation is used because Python's strict path resolution failed on
+OSFMount's logical emulation. The empty logical disk was identity-checked and
+replaced before any native experiment output was written.
+
+Setup scripts, installer log, volume identity and mount transcripts are retained
+under `out/native-ram-setup-20261203/`. Canonical depth-5 inputs are under
+`out/w4-depth5-native-ram-20261203/inputs/`. The actual REF-D1S1 pilot recipe is
+running at `R:/w4-depth5-native-ram-20261203/pilot-case/`, using the previously
+accepted MSVC and clang binaries. Its per-case monitor enforces a 10 GiB working
+budget. The separate `pilot/manifest.json` is an unexecuted full-matrix plan:
+its provisional estimate exceeded 10 GiB, so the pilot was launched as a single
+case recipe instead. No estimate was presented as measured storage.
+
+The 80-day pilot direct trajectory passed the runner's validation. Eight additional
+case workers are running on the native RAM disk, with 6 GiB per-case limits, a
+28 GiB global RAM working limit and a 20 GiB available-memory launch gate. The
+durable evidence copy has a separate 10 GiB limit. These limits distinguish RAM
+scratch from retained HDD evidence; the depth-5 campaign is not represented as a
+10 GiB total working-space experiment.
+
+A Windows sharing violation during atomic supervisor-status replacement stopped
+the first parallel invocation. The supervisor now retries transient sharing
+violations and supports resuming existing case receipts. Before resuming, eight
+uncommitted scratch files (14,147,169,842 raw bytes) were losslessly archived to E:,
+fully decompressed and hash-checked, then removed from their original RAM scratch
+paths. They remain explicitly excluded from completed experimental evidence.
+The original supervisor record and logs are preserved. No completed receipt was
+changed or discarded.
+
+The native RAM 128 MiB filesystem-pattern sample measured 954.85 MiB/s for
+write/flush/hash and 1171.15 MiB/s for warm read/hash. This includes hashing and is
+not a prediction of campaign runtime. The benchmark record is
+`out/w4-depth5-native-ram-20261203/native-ram-benchmark.json`.
+
+Verified immutable archives are being copied to E: while execution continues;
+completed case roots are copied with original receipts and validator source.
+`backup-status.json` records measured durable bytes. The finishing script waits
+for all twelve completed case roots and the completed supervisor, verifies the
+final RAM-to-HDD copy, merges the original receipts, runs the depth-5 report and
+the separate equation audit, combines the hash-pinned depth-1/4/5 reports, and
+checks the prospective refinement arithmetic separately. A per-case independent
+evidence audit also checks all physical source receipts, including duplicate
+REF preflights. No full-matrix result or convergence decision is claimed until
+these actual checks finish.
+
+Official CLI documentation: https://www.osforensics.com/tools/OSFMount-Users-Guide.pdf
+
+## Earlier feasibility investigation (superseded placement recommendation)
+
 The machine has 127.24 GiB physical memory; 90.68 GiB was free during inspection.
 E: is the 10 TB external USB HDD and C: is the 4 TB NVMe SSD, with about 342 GiB
 free. No general-purpose Windows RAM-disk driver was installed. An existing Ubuntu

@@ -1042,7 +1042,7 @@ def audit_aggregate(path, manifest, base, wire_reader, pilot_path, reference_pat
 
 
 def audit(manifest_path, base_path, wire_reader, depth, pilot_path=None, evidence_root=None,
-          reference_path=None, reference_root=None, workers=1):
+          reference_path=None, reference_root=None, workers=1, budget_gib=10):
     manifest_path = manifest_path.resolve(strict=True)
     manifest = document(manifest_path.read_bytes())
     check(file_hash(base_path) == BASE_SHA, "reference base SHA-256 differs from frozen contract")
@@ -1063,7 +1063,8 @@ def audit(manifest_path, base_path, wire_reader, depth, pilot_path=None, evidenc
     reused = None if pilot_path is None else verify_pilot(
         pilot_path, manifest["pilot"], plan, source["run_paths"], manifest["receipt_sha256"], depth,
     )
-    storage = verify_telemetry(manifest, source["attempts"], custody, evidence_root is None, 10 * 1024**3)
+    check(budget_gib == 10 or depth == 5 and budget_gib == 6, "unsupported execution budget")
+    storage = verify_telemetry(manifest, source["attempts"], custody, evidence_root is None, budget_gib * 1024**3)
     comparison = None
     if reference_path is not None:
         check(depth == 4, "reference-manifest comparison is for new depth-4 evidence")
@@ -1087,7 +1088,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--base", type=Path, required=True)
-    parser.add_argument("--depth", type=int, choices=(1, 4), default=1)
+    parser.add_argument("--depth", type=int, choices=(1, 4, 5), default=1)
+    parser.add_argument("--budget-gib", type=int, choices=(6, 10), default=10)
     parser.add_argument("--wire-reader", type=Path, default=Path(__file__).resolve().parents[2] / "controlled_runner.py",
                         help="trusted tooling source supplying the bounded native JSON wire reader")
     parser.add_argument("--evidence-root", type=Path, help="experiment root when auditing a saved stopped pilot")
@@ -1106,7 +1108,7 @@ def main():
             reference_root = reference_root.resolve(strict=True)
         evidence_root = args.evidence_root.resolve(strict=True) if args.evidence_root is not None else None
         result = audit(args.manifest, args.base, wire_reader, args.depth, args.pilot_manifest, evidence_root,
-                       args.reference_manifest, reference_root, args.workers)
+                       args.reference_manifest, reference_root, args.workers, args.budget_gib)
         if args.require_matrix:
             check(set(result["valid_direct_cases"]) == set(CASE_IDS) and result["valid_receipt_count"] == 235
                   and result["run_count_planned"] == 235 and not result["receipt_exclusions"]

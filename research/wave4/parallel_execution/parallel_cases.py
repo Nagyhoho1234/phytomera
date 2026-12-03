@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supervise disjoint depth-4 case roots using the unchanged controlled runner."""
+"""Supervise disjoint controlled case roots using the unchanged runner."""
 
 import argparse
 import ctypes
@@ -11,6 +11,7 @@ import stat
 import subprocess
 import sys
 import time
+import uuid
 from pathlib import Path
 
 GIB = 1024 ** 3
@@ -106,7 +107,15 @@ def directory_bytes(root):
 def write_status(path, data):
     temporary = path.with_suffix(".pending")
     temporary.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    os.replace(temporary, path)
+    deadline = time.monotonic() + 5
+    while True:
+        try:
+            os.replace(temporary, path)
+            break
+        except PermissionError:
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(.025)
 
 
 def get_cpu_sampler():
@@ -124,12 +133,14 @@ def spawn_case(args, job, case_id, root, logs):
     command = [
         sys.executable, "-u", "-c", BOOTSTRAP, str(gate), str(args.runner),
         "--input-root", str(args.input_root), "--out", str(output),
-        "--cases", case_id, "--depths", "4", "--max-disk-gb", "1.5",
+        "--cases", case_id, "--depths", str(args.depth), "--max-disk-gb", str(args.per_case_gib),
         "--exe", str(args.exe), "--exe-sha256", args.exe_sha256,
         "--source-revision", args.source_revision, "--compiler", args.compiler,
         "--cross-exe", str(args.cross_exe), "--cross-exe-sha256", args.cross_exe_sha256,
         "--cross-source-revision", args.cross_source_revision, "--cross-compiler", args.cross_compiler,
     ]
+    if args.resume and output.exists():
+        command.append("--resume")
     with (logs / f"{case_id}.stdout.txt").open("xb") as stdout, (logs / f"{case_id}.stderr.txt").open("xb") as stderr:
         child = subprocess.Popen(
             command, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
@@ -171,17 +182,20 @@ def run(args):
     if args.input_root == artifact_root or artifact_root.is_relative_to(args.input_root):
         raise ValueError("artifact root must be outside the canonical input root")
     out = artifact_root / "parallel-cases"
-    out.mkdir()
-    logs = out / "supervisor-logs"
+    out.mkdir(exist_ok=args.resume)
+    logs = out / (f"supervisor-logs-resume-{uuid.uuid4().hex}" if args.resume else "supervisor-logs")
     logs.mkdir()
     manifest_path = out / "supervisor.json"
+    if args.resume and manifest_path.exists():
+        (logs / "previous-supervisor.json").write_bytes(manifest_path.read_bytes())
     begun = time.monotonic()
     cpu = get_cpu_sampler()
     cpu_sum = 0.0
     status = {
-        "schema_version": "controlled-parallel-cases-1", "status": "running", "depth": 4,
+        "schema_version": "controlled-parallel-cases-1", "status": "running", "depth": args.depth,
         "pilot_excluded": PILOT, "max_parallel": args.max_parallel,
-        "per_case_budget_bytes": int(1.5 * GIB), "global_budget_bytes": LIMIT,
+        "per_case_budget_bytes": int(args.per_case_gib * GIB), "global_budget_bytes": int(args.global_gib * GIB),
+        "minimum_free_memory_bytes": int(args.minimum_free_memory_gib * GIB),
         "global_headroom_bytes": HEADROOM, "poll_seconds": POLL_SECONDS,
         "peak_sampled_global_bytes": 0, "storage_samples": 0, "peak_active_workers": 0,
         "elapsed_seconds": 0.0, "host_cpu_samples": 0, "mean_host_cpu_percent": None,
@@ -199,7 +213,7 @@ def run(args):
             free = shutil.disk_usage(artifact_root).free
             status["storage_samples"] += 1
             status["peak_sampled_global_bytes"] = max(status["peak_sampled_global_bytes"], used)
-            if used >= LIMIT - HEADROOM or free < HEADROOM:
+            if used >= args.global_gib * GIB - HEADROOM or free < HEADROOM:
                 status["stop_reason"] = f"global disk watchdog stopped at {used} bytes used and {free} bytes free"
                 break
             if cpu:
@@ -216,6 +230,13 @@ def run(args):
                                        exit_code=code, elapsed_seconds=now - started)
                     del active[case]
             while pending and len(active) < args.max_parallel:
+                if args.minimum_free_memory_gib:
+                    import psutil
+
+                    if psutil.virtual_memory().available < args.minimum_free_memory_gib * GIB:
+                        if not active:
+                            raise ValueError("insufficient free memory to launch a case")
+                        break
                 case = pending.pop(0)
                 process = spawn_case(args, job, case, out, logs)
                 active[case] = process, time.monotonic()
@@ -262,6 +283,11 @@ def main(argv=None):
     parser.add_argument("--input-root", required=True, type=Path)
     parser.add_argument("--runner", required=True, type=Path)
     parser.add_argument("--max-parallel", type=int, default=10, choices=range(1, 11))
+    parser.add_argument("--depth", type=int, default=4, choices=(1, 4, 5))
+    parser.add_argument("--per-case-gib", type=float, default=1.5)
+    parser.add_argument("--global-gib", type=float, default=10)
+    parser.add_argument("--minimum-free-memory-gib", type=float, default=0)
+    parser.add_argument("--resume", action="store_true", help="reuse completed receipts in existing case roots")
     for prefix in ("", "cross-"):
         parser.add_argument(f"--{prefix}exe", type=Path, required=True)
         for field in ("exe-sha256", "source-revision", "compiler"):

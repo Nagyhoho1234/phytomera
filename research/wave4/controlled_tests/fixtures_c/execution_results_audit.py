@@ -1,4 +1,4 @@
-"""Independent read-only audit of actual W4 depth-1 or depth-4 results."""
+"""Independent read-only audit of actual W4 controlled results."""
 
 import argparse
 import csv
@@ -15,7 +15,7 @@ from functools import lru_cache
 from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from controlled_runner import iter_bundle  # noqa: E402
+from controlled_runner import iter_bundle
 
 HORIZON = 80
 REVISION = "93eee1d7aa49cd5258d836703181a02275f51895"
@@ -599,10 +599,11 @@ def check_tables(report, rows_by_case, wanted, depth):
     require(len(report["refinement"]) == 35 * 47, "depth-4/5 refinement coverage differs")
     for row in report["refinement"]:
         expected = None
-        if depth == 4:
+        if depth in (4, 5):
             lookup_key = (row["quantity"], row["metric"]) if row["kind"] == "cell" else (row["metric"], row["quantity"])
             expected = (ends if row["kind"] == "cell" else effects)[lookup_key]["value"]
-        require(row["depth4"] == expected and row["depth5"] is None
+        require(row["depth4"] == (expected if depth == 4 else None)
+                and row["depth5"] == (expected if depth == 5 else None)
                 and row["status"] == "inconclusive" and row["magnitude_pass"] is None
                 and row["direction_pass"] is None and row["signed_change_4_minus_5"] is None,
                 "missing finer pair classified as tested")
@@ -802,7 +803,7 @@ def main():
     parser.add_argument("--artifact-root", type=Path, help="override artifact root for an archived manifest copy")
     parser.add_argument("--out", type=Path, required=True, help="new audit JSON destination")
     parser.add_argument("--pilot", action="store_true", help="audit only the initial complete REF-D1S1 recipe")
-    parser.add_argument("--depth", type=int, choices=(1, 4), default=1)
+    parser.add_argument("--depth", type=int, choices=(1, 4, 5), default=1)
     parser.add_argument("--coarse-report", type=Path, help="archived depth-1 report.json")
     parser.add_argument("--workers", type=int, default=1, help="parallel read-only case audits")
     args = parser.parse_args()
