@@ -2,9 +2,12 @@
 using System.Collections;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using CropSim.Native;
 using CropSim.Runtime;
 using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
@@ -83,9 +86,24 @@ namespace CropSim.Tests
         public IEnumerator InvalidOrCancelledReplacementPreservesCommittedRunAndSelection()
         {
             string invalid = Path.GetTempFileName();
-            using var viewer = new ResearchPanel(() => { }, Path.GetTempPath());
+            string output = Path.Combine(Path.GetTempPath(), "cropsim-research-mode-" + Guid.NewGuid().ToString("N"));
+            var host = new GameObject("Research mode test");
             try
             {
+                var controller = host.AddComponent<SimulationController>();
+                controller.Panel = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/CropSim/Settings/RuntimePanel.asset");
+                const BindingFlags instance = BindingFlags.Instance | BindingFlags.NonPublic;
+                var type = typeof(SimulationController);
+                type.GetProperty(nameof(SimulationController.OutputDirectory)).SetValue(controller, output);
+                type.GetMethod("SetupUi", instance).Invoke(controller, null);
+                var root = host.GetComponent<UIDocument>().rootVisualElement;
+                var legacy = root.Q<Button>("open-research").parent;
+                Assert.That(legacy.style.display.value, Is.EqualTo(DisplayStyle.Flex));
+                var selectMode = type.GetMethod("SetResearchVisible", instance);
+                selectMode.Invoke(controller, new object[] { true });
+                Assert.That(legacy.style.display.value, Is.EqualTo(DisplayStyle.None));
+                var viewer = root.Q<ResearchPanel>("research-panel");
+
                 File.WriteAllText(invalid, "{\"format\":\"wrong-family\"}");
                 var initial = viewer.ImportAsync(0, Fixture);
                 while (!initial.IsCompleted) yield return null;
@@ -108,13 +126,24 @@ namespace CropSim.Tests
                 Assert.That(viewer.RunFor(0), Is.SameAs(run));
                 Assert.That(viewer.Day, Is.Zero);
 
+                selectMode.Invoke(controller, new object[] { false });
+                Assert.That(legacy.style.display.value, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(viewer.style.display.value, Is.EqualTo(DisplayStyle.None));
+                selectMode.Invoke(controller, new object[] { true });
+                Assert.That(root.Q<ResearchPanel>("research-panel"), Is.SameAs(viewer));
+
                 // A successful retry still uses the user's selected DAT.
                 var retry = viewer.ImportAsync(0, Fixture);
                 while (!retry.IsCompleted) yield return null;
                 Assert.That(retry.GetAwaiter().GetResult(), Is.True, viewer.Status);
                 Assert.That(viewer.Day, Is.Zero);
             }
-            finally { File.Delete(invalid); }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(host);
+                File.Delete(invalid);
+                if (Directory.Exists(output)) Directory.Delete(output, recursive: true);
+            }
         }
     }
 }
