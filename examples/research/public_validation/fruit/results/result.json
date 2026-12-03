@@ -1,0 +1,3595 @@
+{
+  "artifacts": [
+    {
+      "path": "fruit/results/observations.json",
+      "sha256": "6fb99974e154b79a0ba29830ea45cdc00b71e675baf4868b6e0b142341e808ae",
+      "size_bytes": 213447
+    },
+    {
+      "path": "fruit/results/details.json",
+      "sha256": "694b527359454df4977aca986630f60b995129a0d747e819552c49f6c227041b",
+      "size_bytes": 75946
+    }
+  ],
+  "contract": {
+    "path": "research/wave4/public_validation/contracts/fruit.json",
+    "review_commit": "a4d6f2574790c7fa4cadf73da748cec0f9c72c96",
+    "sha256": "a44343a68f11817db015dc024318a54dcdc65a08ba460bf8f020d2a781015066",
+    "source_commit": "593be81ec118ffc5fea70c8109933df3d4782d71"
+  },
+  "counts": [
+    {
+      "count": 429,
+      "label": "Worksheet rows"
+    },
+    {
+      "count": 166,
+      "label": "Complete destructive fruit pairs"
+    },
+    {
+      "count": 263,
+      "label": "Excluded worksheet rows"
+    },
+    {
+      "count": 84,
+      "label": "Holdout complete observations"
+    },
+    {
+      "count": 7,
+      "label": "Holdout sampled dates with pairs"
+    },
+    {
+      "count": 62,
+      "label": "Holdout fruit above 75 g"
+    },
+    {
+      "count": 82,
+      "label": "Reference complete observations"
+    },
+    {
+      "count": 7,
+      "label": "Reference sampled dates with pairs"
+    },
+    {
+      "count": 70,
+      "label": "Reference fruit above 75 g"
+    }
+  ],
+  "endpoint": "fruit",
+  "findings": [
+    "There is one reference wave and one held-out wave, each with seven paired dates. Date and zone summaries and leave-one-date-out ranges describe this greenhouse collection.",
+    "S diameter compares a spherical component with measured maximum diameter. Above-cap fruit contribute to the full capped diagnostic and failure of coverage when applicable.",
+    "F and B share one empirical dry fraction. Sensitivity runs at 0.047 and 0.065 use unchanged observations, and dry conversion above 75 g is flagged as scalar extrapolation.",
+    "Native parity used conventional synthetic F, B and S runs. The S witness covered positive fruit masses from 9.73853e-05 to 8.60968 g. Measured fresh weight conditions each reported operator value.",
+    "The public cohorts lack a confirmed cultivar, measurement variances and longitudinal fruit identity.",
+    "diameter_mm_given_fw held-out verdict fail. date_balanced_mae 7.8219 (<= 5: fail), absolute_date_balanced_bias 7.35127 (<= 3: fail), attainable_mass_fraction 0.261905 (>= 0.8: fail).",
+    "total_dry_weight_g_given_fw held-out verdict fail. date_balanced_mae 0.899695 (<= 0.5: fail), absolute_date_balanced_bias 0.330759 (<= 0.3: fail)."
+  ],
+  "metrics": [
+    {
+      "group": "holdout, all",
+      "n": 84,
+      "name": "diameter_mm_given_fw date_balanced_bias",
+      "unit": "mm",
+      "value": -7.351270338497384
+    },
+    {
+      "group": "holdout, all",
+      "n": 84,
+      "name": "diameter_mm_given_fw date_balanced_mae",
+      "unit": "mm",
+      "value": 7.8219009078922666
+    },
+    {
+      "group": "holdout, all",
+      "n": 84,
+      "name": "diameter_mm_given_fw row_pooled_rmse",
+      "unit": "mm",
+      "value": 10.304941573372078
+    },
+    {
+      "group": "holdout, within 75 g",
+      "n": 22,
+      "name": "diameter_mm_given_fw date_balanced_bias",
+      "unit": "mm",
+      "value": 0.7190421400556134
+    },
+    {
+      "group": "holdout, within 75 g",
+      "n": 22,
+      "name": "diameter_mm_given_fw date_balanced_mae",
+      "unit": "mm",
+      "value": 1.186854781165023
+    },
+    {
+      "group": "holdout, within 75 g",
+      "n": 22,
+      "name": "diameter_mm_given_fw row_pooled_rmse",
+      "unit": "mm",
+      "value": 1.2943100965277925
+    },
+    {
+      "group": "reference, all",
+      "n": 82,
+      "name": "diameter_mm_given_fw date_balanced_bias",
+      "unit": "mm",
+      "value": -9.0191604468464
+    },
+    {
+      "group": "reference, all",
+      "n": 82,
+      "name": "diameter_mm_given_fw date_balanced_mae",
+      "unit": "mm",
+      "value": 9.295956508806336
+    },
+    {
+      "group": "reference, all",
+      "n": 82,
+      "name": "diameter_mm_given_fw row_pooled_rmse",
+      "unit": "mm",
+      "value": 10.918189728398623
+    },
+    {
+      "group": "reference, within 75 g",
+      "n": 12,
+      "name": "diameter_mm_given_fw date_balanced_bias",
+      "unit": "mm",
+      "value": -0.8419067369108653
+    },
+    {
+      "group": "reference, within 75 g",
+      "n": 12,
+      "name": "diameter_mm_given_fw date_balanced_mae",
+      "unit": "mm",
+      "value": 0.9876735189397132
+    },
+    {
+      "group": "reference, within 75 g",
+      "n": 12,
+      "name": "diameter_mm_given_fw row_pooled_rmse",
+      "unit": "mm",
+      "value": 0.7226449978698695
+    },
+    {
+      "group": "holdout, all",
+      "n": 84,
+      "name": "total_dry_weight_g_given_fw date_balanced_bias",
+      "unit": "g",
+      "value": 0.330759285714286
+    },
+    {
+      "group": "holdout, all",
+      "n": 84,
+      "name": "total_dry_weight_g_given_fw date_balanced_mae",
+      "unit": "g",
+      "value": 0.8996950000000001
+    },
+    {
+      "group": "holdout, all",
+      "n": 84,
+      "name": "total_dry_weight_g_given_fw row_pooled_rmse",
+      "unit": "g",
+      "value": 1.4899518636471833
+    },
+    {
+      "group": "holdout, within 75 g",
+      "n": 22,
+      "name": "total_dry_weight_g_given_fw date_balanced_bias",
+      "unit": "g",
+      "value": -0.13824809523809514
+    },
+    {
+      "group": "holdout, within 75 g",
+      "n": 22,
+      "name": "total_dry_weight_g_given_fw date_balanced_mae",
+      "unit": "g",
+      "value": 0.33302714285714285
+    },
+    {
+      "group": "holdout, within 75 g",
+      "n": 22,
+      "name": "total_dry_weight_g_given_fw row_pooled_rmse",
+      "unit": "g",
+      "value": 0.4240220675861104
+    },
+    {
+      "group": "reference, all",
+      "n": 82,
+      "name": "total_dry_weight_g_given_fw date_balanced_bias",
+      "unit": "g",
+      "value": 0.920238380952381
+    },
+    {
+      "group": "reference, all",
+      "n": 82,
+      "name": "total_dry_weight_g_given_fw date_balanced_mae",
+      "unit": "g",
+      "value": 1.1333802857142858
+    },
+    {
+      "group": "reference, all",
+      "n": 82,
+      "name": "total_dry_weight_g_given_fw row_pooled_rmse",
+      "unit": "g",
+      "value": 1.5197433336634956
+    },
+    {
+      "group": "reference, within 75 g",
+      "n": 12,
+      "name": "total_dry_weight_g_given_fw date_balanced_bias",
+      "unit": "g",
+      "value": 0.08597454545454529
+    },
+    {
+      "group": "reference, within 75 g",
+      "n": 12,
+      "name": "total_dry_weight_g_given_fw date_balanced_mae",
+      "unit": "g",
+      "value": 0.3274654545454543
+    },
+    {
+      "group": "reference, within 75 g",
+      "n": 12,
+      "name": "total_dry_weight_g_given_fw row_pooled_rmse",
+      "unit": "g",
+      "value": 0.27100066322182054
+    },
+    {
+      "group": "holdout",
+      "n": 84,
+      "name": "Fraction of fruit within native mass support",
+      "unit": "fraction",
+      "value": 0.2619047619047619
+    },
+    {
+      "group": "holdout",
+      "n": 84,
+      "name": "Largest positive fresh-weight excess over 75 g",
+      "unit": "g",
+      "value": 126.36000000000001
+    },
+    {
+      "group": "reference",
+      "n": 82,
+      "name": "Fraction of fruit within native mass support",
+      "unit": "fraction",
+      "value": 0.14634146341463414
+    },
+    {
+      "group": "reference",
+      "n": 82,
+      "name": "Largest positive fresh-weight excess over 75 g",
+      "unit": "g",
+      "value": 131.52
+    }
+  ],
+  "reproduction": [
+    "python -m research.wave4.public_validation.native_witness --build-root <verified-native-bin> --out <new-native-output>",
+    "python -m research.wave4.public_validation.fruit.score --archive <pinned-Mendeley-zip> --witness-root <native-output> --evidence-root <evidence-root> --out <fruit-output>"
+  ],
+  "residuals": [
+    {
+      "group": "summer/2020-06-29",
+      "observed": 46.0,
+      "predicted": 46.2295636487221,
+      "residual": 0.2295636487220989,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/b/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 47.2,
+      "predicted": 47.259129826602674,
+      "residual": 0.05912982660267119,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/b/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 48.7,
+      "predicted": 49.115882145742496,
+      "residual": 0.4158821457424935,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/b/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 41.8,
+      "predicted": 41.779777514392514,
+      "residual": -0.02022248560748352,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/d/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 43.6,
+      "predicted": 43.064504593997675,
+      "residual": -0.535495406002326,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/d/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 45.5,
+      "predicted": 44.998186593591136,
+      "residual": -0.5018134064088642,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/d/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 53.4,
+      "predicted": 52.0,
+      "residual": -1.3999999999999986,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/b/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 46.7,
+      "predicted": 45.4564481220527,
+      "residual": -1.2435518779473043,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/b/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 49.6,
+      "predicted": 49.141773495896636,
+      "residual": -0.4582265041033651,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/b/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 49.2,
+      "predicted": 48.45952499915714,
+      "residual": -0.7404750008428636,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/d/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 40.7,
+      "predicted": 40.21851961119144,
+      "residual": -0.4814803888085635,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/d/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 43.6,
+      "predicted": 44.498858981250066,
+      "residual": 0.8988589812500649,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/d/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 55.9,
+      "predicted": 52.0,
+      "residual": -3.8999999999999986,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 56.24,
+      "predicted": 52.0,
+      "residual": -4.240000000000002,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 60.4,
+      "predicted": 52.0,
+      "residual": -8.399999999999999,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 56.26,
+      "predicted": 52.0,
+      "residual": -4.259999999999998,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 55.31,
+      "predicted": 52.0,
+      "residual": -3.3100000000000023,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 58.79,
+      "predicted": 52.0,
+      "residual": -6.789999999999999,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 60.5,
+      "predicted": 52.0,
+      "residual": -8.5,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 60.9,
+      "predicted": 52.0,
+      "residual": -8.899999999999999,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 59.3,
+      "predicted": 52.0,
+      "residual": -7.299999999999997,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 57.6,
+      "predicted": 52.0,
+      "residual": -5.600000000000001,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 60.8,
+      "predicted": 52.0,
+      "residual": -8.799999999999997,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 59.2,
+      "predicted": 52.0,
+      "residual": -7.200000000000003,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 53.92,
+      "predicted": 52.0,
+      "residual": -1.9200000000000017,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 52.94,
+      "predicted": 51.47235293230585,
+      "residual": -1.4676470676941449,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 57.87,
+      "predicted": 52.0,
+      "residual": -5.869999999999997,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 56.64,
+      "predicted": 52.0,
+      "residual": -4.640000000000001,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 68.78,
+      "predicted": 52.0,
+      "residual": -16.78,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 59.14,
+      "predicted": 52.0,
+      "residual": -7.140000000000001,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 60.87,
+      "predicted": 52.0,
+      "residual": -8.869999999999997,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 58.03,
+      "predicted": 52.0,
+      "residual": -6.030000000000001,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 57.4,
+      "predicted": 52.0,
+      "residual": -5.399999999999999,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 59.04,
+      "predicted": 52.0,
+      "residual": -7.039999999999999,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 62.57,
+      "predicted": 52.0,
+      "residual": -10.57,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 66.7,
+      "predicted": 52.0,
+      "residual": -14.700000000000003,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 64.86,
+      "predicted": 52.0,
+      "residual": -12.86,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 66.41,
+      "predicted": 52.0,
+      "residual": -14.409999999999997,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 65.64,
+      "predicted": 52.0,
+      "residual": -13.64,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 58.42,
+      "predicted": 52.0,
+      "residual": -6.420000000000002,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 62.17,
+      "predicted": 52.0,
+      "residual": -10.170000000000002,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 59.71,
+      "predicted": 52.0,
+      "residual": -7.710000000000001,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 63.23,
+      "predicted": 52.0,
+      "residual": -11.229999999999997,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 65.68,
+      "predicted": 52.0,
+      "residual": -13.680000000000007,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 58.61,
+      "predicted": 52.0,
+      "residual": -6.609999999999999,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 60.58,
+      "predicted": 52.0,
+      "residual": -8.579999999999998,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 63.98,
+      "predicted": 52.0,
+      "residual": -11.979999999999997,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 57.0,
+      "predicted": 52.0,
+      "residual": -5.0,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 64.07,
+      "predicted": 52.0,
+      "residual": -12.069999999999993,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 73.79,
+      "predicted": 52.0,
+      "residual": -21.790000000000006,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 63.92,
+      "predicted": 52.0,
+      "residual": -11.920000000000002,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 63.33,
+      "predicted": 52.0,
+      "residual": -11.329999999999998,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 42.11,
+      "predicted": 52.0,
+      "residual": 9.89,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 64.26,
+      "predicted": 52.0,
+      "residual": -12.260000000000005,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 68.92,
+      "predicted": 52.0,
+      "residual": -16.92,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 59.97,
+      "predicted": 52.0,
+      "residual": -7.969999999999999,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 62.72,
+      "predicted": 52.0,
+      "residual": -10.719999999999999,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 65.67,
+      "predicted": 52.0,
+      "residual": -13.670000000000002,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 61.61,
+      "predicted": 52.0,
+      "residual": -9.61,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 63.93,
+      "predicted": 52.0,
+      "residual": -11.93,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 66.66,
+      "predicted": 52.0,
+      "residual": -14.659999999999997,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 57.27,
+      "predicted": 52.0,
+      "residual": -5.270000000000003,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 74.72,
+      "predicted": 52.0,
+      "residual": -22.72,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 66.55,
+      "predicted": 52.0,
+      "residual": -14.549999999999997,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 66.35,
+      "predicted": 52.0,
+      "residual": -14.349999999999994,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 66.19,
+      "predicted": 52.0,
+      "residual": -14.189999999999998,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 72.66,
+      "predicted": 52.0,
+      "residual": -20.659999999999997,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 70.4,
+      "predicted": 52.0,
+      "residual": -18.400000000000006,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 68.03,
+      "predicted": 52.0,
+      "residual": -16.03,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 63.61,
+      "predicted": 52.0,
+      "residual": -11.61,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 68.86,
+      "predicted": 52.0,
+      "residual": -16.86,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 66.35,
+      "predicted": 52.0,
+      "residual": -14.349999999999994,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 67.53,
+      "predicted": 52.0,
+      "residual": -15.530000000000001,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 65.05,
+      "predicted": 52.0,
+      "residual": -13.049999999999997,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 69.45,
+      "predicted": 52.0,
+      "residual": -17.450000000000003,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 62.36,
+      "predicted": 52.0,
+      "residual": -10.36,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 71.35,
+      "predicted": 52.0,
+      "residual": -19.349999999999994,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 56.87,
+      "predicted": 52.0,
+      "residual": -4.869999999999997,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 68.56,
+      "predicted": 52.0,
+      "residual": -16.560000000000002,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 68.26,
+      "predicted": 52.0,
+      "residual": -16.260000000000005,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 51.89,
+      "predicted": 52.0,
+      "residual": 0.10999999999999943,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 63.65,
+      "predicted": 52.0,
+      "residual": -11.649999999999999,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 41.86,
+      "predicted": 40.84239772261753,
+      "residual": -1.0176022773824727,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 39.89,
+      "predicted": 39.606556975203766,
+      "residual": -0.2834430247962345,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 42.65,
+      "predicted": 43.325751562429716,
+      "residual": 0.675751562429717,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 37.8,
+      "predicted": 39.6304451335738,
+      "residual": 1.8304451335738037,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 40.16,
+      "predicted": 41.23938295966315,
+      "residual": 1.0793829596631568,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 40.29,
+      "predicted": 40.81240513042999,
+      "residual": 0.5224051304299877,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 45.3,
+      "predicted": 45.15197516636523,
+      "residual": -0.14802483363476426,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 39.98,
+      "predicted": 42.87156977659907,
+      "residual": 2.89156977659907,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 41.26,
+      "predicted": 41.28343039817572,
+      "residual": 0.023430398175719347,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 37.46,
+      "predicted": 38.445445808565374,
+      "residual": 0.9854458085653732,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 47.5,
+      "predicted": 47.81770858135771,
+      "residual": 0.3177085813577065,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 46.44,
+      "predicted": 46.06228705569386,
+      "residual": -0.3777129443061398,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 51.06,
+      "predicted": 52.0,
+      "residual": 0.9399999999999977,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 55.25,
+      "predicted": 52.0,
+      "residual": -3.25,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 52.81,
+      "predicted": 52.0,
+      "residual": -0.8100000000000023,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 46.57,
+      "predicted": 48.555137594961494,
+      "residual": 1.9851375949614933,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 45.31,
+      "predicted": 44.649831669548135,
+      "residual": -0.6601683304518673,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 45.31,
+      "predicted": 45.976713103032026,
+      "residual": 0.6667131030320235,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 49.67,
+      "predicted": 48.93648316922293,
+      "residual": -0.7335168307770701,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 52.52,
+      "predicted": 51.128038010163955,
+      "residual": -1.391961989836048,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 49.1,
+      "predicted": 48.89208091310193,
+      "residual": -0.20791908689807315,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 47.64,
+      "predicted": 46.787156969717365,
+      "residual": -0.8528430302826351,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 51.32,
+      "predicted": 52.0,
+      "residual": 0.6799999999999997,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 63.39,
+      "predicted": 52.0,
+      "residual": -11.39,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 60.12,
+      "predicted": 52.0,
+      "residual": -8.119999999999997,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 55.5,
+      "predicted": 52.0,
+      "residual": -3.5,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 57.55,
+      "predicted": 52.0,
+      "residual": -5.549999999999997,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 54.38,
+      "predicted": 52.0,
+      "residual": -2.3800000000000026,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 51.38,
+      "predicted": 52.0,
+      "residual": 0.6199999999999974,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 53.73,
+      "predicted": 52.0,
+      "residual": -1.7299999999999969,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 58.8,
+      "predicted": 52.0,
+      "residual": -6.799999999999997,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 57.01,
+      "predicted": 52.0,
+      "residual": -5.009999999999998,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 63.82,
+      "predicted": 52.0,
+      "residual": -11.82,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 70.08,
+      "predicted": 52.0,
+      "residual": -18.08,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 62.16,
+      "predicted": 52.0,
+      "residual": -10.159999999999997,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 58.28,
+      "predicted": 52.0,
+      "residual": -6.280000000000001,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 58.17,
+      "predicted": 52.0,
+      "residual": -6.170000000000002,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 44.71,
+      "predicted": 47.90500719338113,
+      "residual": 3.19500719338113,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 56.32,
+      "predicted": 52.0,
+      "residual": -4.32,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 57.0,
+      "predicted": 52.0,
+      "residual": -5.0,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 47.74,
+      "predicted": 49.19605670469292,
+      "residual": 1.4560567046929194,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 57.62,
+      "predicted": 52.0,
+      "residual": -5.619999999999997,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 42.86,
+      "predicted": 43.56742996772296,
+      "residual": 0.707429967722959,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 59.4,
+      "predicted": 52.0,
+      "residual": -7.399999999999999,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 59.89,
+      "predicted": 52.0,
+      "residual": -7.890000000000001,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 60.57,
+      "predicted": 52.0,
+      "residual": -8.57,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 61.33,
+      "predicted": 52.0,
+      "residual": -9.329999999999998,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 60.4,
+      "predicted": 52.0,
+      "residual": -8.399999999999999,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 52.27,
+      "predicted": 52.0,
+      "residual": -0.2700000000000031,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 50.81,
+      "predicted": 52.0,
+      "residual": 1.1899999999999977,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 63.77,
+      "predicted": 52.0,
+      "residual": -11.770000000000003,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 65.76,
+      "predicted": 52.0,
+      "residual": -13.760000000000005,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 54.73,
+      "predicted": 52.0,
+      "residual": -2.729999999999997,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 56.84,
+      "predicted": 52.0,
+      "residual": -4.840000000000003,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 65.67,
+      "predicted": 52.0,
+      "residual": -13.670000000000002,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 66.03,
+      "predicted": 52.0,
+      "residual": -14.030000000000001,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 65.11,
+      "predicted": 52.0,
+      "residual": -13.11,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 73.3,
+      "predicted": 52.0,
+      "residual": -21.299999999999997,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 62.23,
+      "predicted": 52.0,
+      "residual": -10.229999999999997,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 65.11,
+      "predicted": 52.0,
+      "residual": -13.11,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 67.33,
+      "predicted": 52.0,
+      "residual": -15.329999999999998,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 76.61,
+      "predicted": 52.0,
+      "residual": -24.61,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 66.54,
+      "predicted": 52.0,
+      "residual": -14.540000000000006,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 66.6,
+      "predicted": 52.0,
+      "residual": -14.599999999999994,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 53.54,
+      "predicted": 52.0,
+      "residual": -1.5399999999999991,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 55.84,
+      "predicted": 52.0,
+      "residual": -3.8400000000000034,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 62.84,
+      "predicted": 52.0,
+      "residual": -10.840000000000003,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 70.54,
+      "predicted": 52.0,
+      "residual": -18.540000000000006,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 63.44,
+      "predicted": 52.0,
+      "residual": -11.439999999999998,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 71.9,
+      "predicted": 52.0,
+      "residual": -19.900000000000006,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 74.43,
+      "predicted": 52.0,
+      "residual": -22.430000000000007,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 68.22,
+      "predicted": 52.0,
+      "residual": -16.22,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 68.34,
+      "predicted": 52.0,
+      "residual": -16.340000000000003,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 67.95,
+      "predicted": 52.0,
+      "residual": -15.950000000000003,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 69.34,
+      "predicted": 52.0,
+      "residual": -17.340000000000003,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 70.26,
+      "predicted": 52.0,
+      "residual": -18.260000000000005,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 66.36,
+      "predicted": 52.0,
+      "residual": -14.36,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 66.28,
+      "predicted": 52.0,
+      "residual": -14.280000000000001,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 68.9,
+      "predicted": 52.0,
+      "residual": -16.900000000000006,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/a/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 64.67,
+      "predicted": 52.0,
+      "residual": -12.670000000000002,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/c/1",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 69.56,
+      "predicted": 52.0,
+      "residual": -17.560000000000002,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/a/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 63.43,
+      "predicted": 52.0,
+      "residual": -11.43,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/c/2",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 64.1,
+      "predicted": 52.0,
+      "residual": -12.099999999999994,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/a/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 66.18,
+      "predicted": 52.0,
+      "residual": -14.180000000000007,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/c/3",
+      "target": "diameter_mm_given_fw",
+      "unit": "mm"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 3.17,
+      "predicted": 2.9512,
+      "residual": -0.21879999999999988,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/b/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 3.42,
+      "predicted": 3.1528,
+      "residual": -0.2671999999999999,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/b/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 3.97,
+      "predicted": 3.5392,
+      "residual": -0.43080000000000007,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/b/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 2.31,
+      "predicted": 2.1784,
+      "residual": -0.13160000000000016,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/d/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 2.57,
+      "predicted": 2.3856,
+      "residual": -0.18439999999999968,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/d/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 2.97,
+      "predicted": 2.7216,
+      "residual": -0.24840000000000018,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone2/d/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 5.28,
+      "predicted": 4.5472,
+      "residual": -0.7328000000000001,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/b/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 3.05,
+      "predicted": 2.8056,
+      "residual": -0.24439999999999973,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/b/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 3.81,
+      "predicted": 3.5448,
+      "residual": -0.2652000000000001,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/b/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 3.72,
+      "predicted": 3.3992000000000004,
+      "residual": -0.32079999999999975,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/d/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 2.11,
+      "predicted": 1.9432000000000003,
+      "residual": -0.16679999999999962,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/d/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-06-29",
+      "observed": 2.81,
+      "predicted": 2.632,
+      "residual": -0.17799999999999994,
+      "role": "reference",
+      "sample_id": "2020-06-29/DAA21/zone1/d/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 4.17,
+      "predicted": 4.8384,
+      "residual": 0.6684000000000001,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 5.03,
+      "predicted": 5.28416,
+      "residual": 0.2541599999999997,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 5.92,
+      "predicted": 5.30656,
+      "residual": -0.6134399999999998,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 4.941,
+      "predicted": 4.54272,
+      "residual": -0.39827999999999975,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 5.08,
+      "predicted": 5.25112,
+      "residual": 0.17112000000000016,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 3.69,
+      "predicted": 4.47216,
+      "residual": 0.7821599999999997,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 8.35,
+      "predicted": 5.96232,
+      "residual": -2.3876799999999996,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 6.28,
+      "predicted": 6.48032,
+      "residual": 0.2003199999999996,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 4.84,
+      "predicted": 4.8871199999999995,
+      "residual": 0.04711999999999961,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 5.51,
+      "predicted": 5.4768,
+      "residual": -0.033199999999999896,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 6.05,
+      "predicted": 6.34648,
+      "residual": 0.29647999999999985,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-06",
+      "observed": 4.73,
+      "predicted": 4.6844,
+      "residual": -0.04560000000000031,
+      "role": "reference",
+      "sample_id": "2020-07-06/DAA28/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 4.216,
+      "predicted": 4.36576,
+      "residual": 0.14975999999999967,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 3.66,
+      "predicted": 4.07344,
+      "residual": 0.4134399999999996,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 4.892,
+      "predicted": 5.4264,
+      "residual": 0.5343999999999998,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 5.216,
+      "predicted": 5.527200000000001,
+      "residual": 0.31120000000000037,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 8.22,
+      "predicted": 8.753919999999999,
+      "residual": 0.5339199999999984,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 5.008,
+      "predicted": 5.54512,
+      "residual": 0.5371199999999998,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 6.982,
+      "predicted": 7.706720000000001,
+      "residual": 0.7247200000000005,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 5.942,
+      "predicted": 6.38176,
+      "residual": 0.4397599999999997,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 5.772,
+      "predicted": 6.21936,
+      "residual": 0.44735999999999976,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 5.724,
+      "predicted": 6.229439999999999,
+      "residual": 0.5054399999999992,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 6.392,
+      "predicted": 7.07392,
+      "residual": 0.6819199999999999,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-13",
+      "observed": 6.908,
+      "predicted": 7.6708799999999995,
+      "residual": 0.7628799999999991,
+      "role": "reference",
+      "sample_id": "2020-07-13/DAA35/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 7.04,
+      "predicted": 7.48104,
+      "residual": 0.4410400000000001,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 7.68,
+      "predicted": 8.4224,
+      "residual": 0.7424,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 6.32,
+      "predicted": 8.18328,
+      "residual": 1.8632799999999996,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 4.3,
+      "predicted": 4.58136,
+      "residual": 0.2813600000000003,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 6.42,
+      "predicted": 6.74408,
+      "residual": 0.32408000000000037,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 8.58,
+      "predicted": 6.495439999999999,
+      "residual": -2.0845600000000006,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 6.76,
+      "predicted": 6.9636,
+      "residual": 0.20359999999999978,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 7.78,
+      "predicted": 8.88496,
+      "residual": 1.1049599999999993,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 5.44,
+      "predicted": 6.368880000000001,
+      "residual": 0.9288800000000004,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 6.78,
+      "predicted": 6.89024,
+      "residual": 0.11024000000000012,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 7.44,
+      "predicted": 8.06064,
+      "residual": 0.620639999999999,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-07-20",
+      "observed": 5.94,
+      "predicted": 5.9813600000000005,
+      "residual": 0.04136000000000006,
+      "role": "reference",
+      "sample_id": "2020-07-20/DAA42/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 5.66,
+      "predicted": 7.32032,
+      "residual": 1.6603199999999996,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 6.61,
+      "predicted": 11.56512,
+      "residual": 4.95512,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 5.34,
+      "predicted": 7.562800000000001,
+      "residual": 2.222800000000001,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 6.6,
+      "predicted": 7.2553600000000005,
+      "residual": 0.6553600000000008,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 4.66,
+      "predicted": 5.432,
+      "residual": 0.7720000000000002,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 5.94,
+      "predicted": 7.279440000000001,
+      "residual": 1.3394400000000006,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 5.7,
+      "predicted": 9.121839999999999,
+      "residual": 3.4218399999999987,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 4.6,
+      "predicted": 6.437200000000001,
+      "residual": 1.837200000000001,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 6.18,
+      "predicted": 7.06496,
+      "residual": 0.8849600000000004,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 5.5,
+      "predicted": 8.45096,
+      "residual": 2.9509600000000002,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 4.23,
+      "predicted": 6.61528,
+      "residual": 2.38528,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-03",
+      "observed": 5.72,
+      "predicted": 7.732480000000001,
+      "residual": 2.012480000000001,
+      "role": "reference",
+      "sample_id": "2020-08-03/DAA56/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 6.82,
+      "predicted": 9.17952,
+      "residual": 2.35952,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 4.12,
+      "predicted": 6.1208,
+      "residual": 2.0008,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 8.16,
+      "predicted": 11.2196,
+      "residual": 3.0595999999999997,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 7.32,
+      "predicted": 9.3156,
+      "residual": 1.9955999999999996,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 6.89,
+      "predicted": 8.80152,
+      "residual": 1.9115200000000003,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 6.72,
+      "predicted": 8.48624,
+      "residual": 1.7662400000000007,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 7.16,
+      "predicted": 10.35272,
+      "residual": 3.1927199999999996,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 8.37,
+      "predicted": 10.752559999999999,
+      "residual": 2.38256,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 6.2,
+      "predicted": 9.1532,
+      "residual": 2.9532,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 5.43,
+      "predicted": 7.84,
+      "residual": 2.41,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 7.11,
+      "predicted": 9.587760000000001,
+      "residual": 2.477760000000001,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-10",
+      "observed": 5.46,
+      "predicted": 8.20288,
+      "residual": 2.7428800000000004,
+      "role": "reference",
+      "sample_id": "2020-08-10/DAA63/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 6.8,
+      "predicted": 8.628480000000001,
+      "residual": 1.8284800000000017,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 7.02,
+      "predicted": 7.7951999999999995,
+      "residual": 0.7751999999999999,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 6.3,
+      "predicted": 8.56296,
+      "residual": 2.2629600000000005,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 6.53,
+      "predicted": 7.268800000000001,
+      "residual": 0.7388000000000003,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 8.09,
+      "predicted": 9.563120000000001,
+      "residual": 1.4731200000000015,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 4.22,
+      "predicted": 5.6504,
+      "residual": 1.4304000000000006,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 7.76,
+      "predicted": 9.18568,
+      "residual": 1.4256799999999998,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 6.8,
+      "predicted": 9.141440000000001,
+      "residual": 2.3414400000000013,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 3.8,
+      "predicted": 4.502400000000001,
+      "residual": 0.7024000000000008,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "summer/2020-08-17",
+      "observed": 6.64,
+      "predicted": 7.643440000000001,
+      "residual": 1.0034400000000012,
+      "role": "reference",
+      "sample_id": "2020-08-17/DAA70/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 2.2238,
+      "predicted": 2.0350400000000004,
+      "residual": -0.18875999999999982,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 2.0326,
+      "predicted": 1.8558400000000002,
+      "residual": -0.1767599999999998,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 2.7155,
+      "predicted": 2.4292800000000003,
+      "residual": -0.2862199999999997,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 2.0967,
+      "predicted": 1.8592000000000002,
+      "residual": -0.2374999999999996,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 2.2832,
+      "predicted": 2.09496,
+      "residual": -0.18823999999999996,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 2.2077,
+      "predicted": 2.03056,
+      "residual": -0.17714000000000008,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 2.9815,
+      "predicted": 2.7496,
+      "residual": -0.2319,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 2.6939,
+      "predicted": 2.35368,
+      "residual": -0.34021999999999997,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 2.3027,
+      "predicted": 2.10168,
+      "residual": -0.2010200000000002,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 1.8733,
+      "predicted": 1.69736,
+      "residual": -0.17593999999999999,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 3.5446,
+      "predicted": 3.26592,
+      "residual": -0.27868000000000004,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-18",
+      "observed": 3.0903,
+      "predicted": 2.91928,
+      "residual": -0.17101999999999995,
+      "role": "holdout",
+      "sample_id": "2020-09-18/DAA17/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 5.2902,
+      "predicted": 4.48168,
+      "residual": -0.8085199999999997,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 5.8991,
+      "predicted": 4.81768,
+      "residual": -1.0814199999999996,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 5.6948,
+      "predicted": 4.63848,
+      "residual": -1.0563199999999995,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 4.146,
+      "predicted": 3.41936,
+      "residual": -0.7266399999999997,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 3.0074,
+      "predicted": 2.65888,
+      "residual": -0.34852000000000016,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 3.387,
+      "predicted": 2.9030400000000003,
+      "residual": -0.4839599999999997,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 4.0113,
+      "predicted": 3.50056,
+      "residual": -0.5107400000000002,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 4.7147,
+      "predicted": 3.9922400000000002,
+      "residual": -0.7224599999999994,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 2.5945,
+      "predicted": 3.4910400000000004,
+      "residual": 0.8965400000000003,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 2.1597,
+      "predicted": 3.05928,
+      "residual": 0.8995800000000003,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 4.8752,
+      "predicted": 4.219040000000001,
+      "residual": -0.6561599999999999,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-25",
+      "observed": 10.3047,
+      "predicted": 7.96208,
+      "residual": -2.34262,
+      "role": "holdout",
+      "sample_id": "2020-09-25/DAA24/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 7.7397,
+      "predicted": 6.347040000000001,
+      "residual": -1.3926599999999993,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 5.766,
+      "predicted": 4.7404,
+      "residual": -1.0255999999999998,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 5.7733,
+      "predicted": 5.55464,
+      "residual": -0.21865999999999985,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 5.353,
+      "predicted": 4.692240000000001,
+      "residual": -0.6607599999999989,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 5.0461,
+      "predicted": 4.63288,
+      "residual": -0.4132199999999999,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 5.654,
+      "predicted": 5.1021600000000005,
+      "residual": -0.5518399999999994,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 5.7514,
+      "predicted": 5.47456,
+      "residual": -0.27684,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 6.3303,
+      "predicted": 5.49416,
+      "residual": -0.8361400000000003,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 8.9333,
+      "predicted": 7.83776,
+      "residual": -1.0955399999999988,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 8.9879,
+      "predicted": 7.7672,
+      "residual": -1.2207,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 8.2344,
+      "predicted": 7.12768,
+      "residual": -1.106720000000001,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-09-29",
+      "observed": 6.9937,
+      "predicted": 6.04408,
+      "residual": -0.9496199999999995,
+      "role": "holdout",
+      "sample_id": "2020-09-29/DAA28/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 5.4809,
+      "predicted": 5.54232,
+      "residual": 0.06142000000000003,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 3.1771,
+      "predicted": 3.28384,
+      "residual": 0.10674000000000028,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 5.8825,
+      "predicted": 5.62128,
+      "residual": -0.2612200000000007,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 6.03,
+      "predicted": 5.70416,
+      "residual": -0.32584000000000035,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 3.6135,
+      "predicted": 3.55656,
+      "residual": -0.05693999999999999,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 6.1217,
+      "predicted": 6.21208,
+      "residual": 0.09038000000000057,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 2.6739,
+      "predicted": 2.47016,
+      "residual": -0.20374000000000025,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 6.3255,
+      "predicted": 6.1348,
+      "residual": -0.19069999999999965,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 6.2641,
+      "predicted": 6.51616,
+      "residual": 0.2520600000000002,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 6.7474,
+      "predicted": 6.84992,
+      "residual": 0.10252000000000017,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 6.8301,
+      "predicted": 6.82136,
+      "residual": -0.008739999999999526,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-05",
+      "observed": 6.3158,
+      "predicted": 6.27704,
+      "residual": -0.038759999999999906,
+      "role": "holdout",
+      "sample_id": "2020-10-05/DAA34/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 4.3412,
+      "predicted": 4.4744,
+      "residual": 0.13320000000000043,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 4.2884,
+      "predicted": 4.393759999999999,
+      "residual": 0.10535999999999923,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 7.7983,
+      "predicted": 7.52192,
+      "residual": -0.2763800000000005,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 8.3055,
+      "predicted": 7.938,
+      "residual": -0.3675000000000006,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 5.3304,
+      "predicted": 5.5955200000000005,
+      "residual": 0.26512000000000047,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 5.7927,
+      "predicted": 5.6683200000000005,
+      "residual": -0.12437999999999949,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 8.8292,
+      "predicted": 8.79536,
+      "residual": -0.03383999999999965,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 9.2004,
+      "predicted": 9.143120000000001,
+      "residual": -0.057279999999998665,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 7.7852,
+      "predicted": 8.0136,
+      "residual": 0.2284000000000006,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 9.9549,
+      "predicted": 9.84088,
+      "residual": -0.11402000000000001,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 7.9499,
+      "predicted": 7.6636,
+      "residual": -0.28630000000000067,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-15",
+      "observed": 8.4084,
+      "predicted": 8.205680000000001,
+      "residual": -0.20271999999999935,
+      "role": "holdout",
+      "sample_id": "2020-10-15/DAA44/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 8.1758,
+      "predicted": 8.81888,
+      "residual": 0.6430799999999994,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 9.9038,
+      "predicted": 11.22688,
+      "residual": 1.3230799999999991,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 3.8118,
+      "predicted": 8.39944,
+      "residual": 4.58764,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 7.6466,
+      "predicted": 8.60552,
+      "residual": 0.95892,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 4.0446,
+      "predicted": 4.67656,
+      "residual": 0.6319600000000003,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 2.1369,
+      "predicted": 5.634720000000001,
+      "residual": 3.497820000000001,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 2.9118,
+      "predicted": 7.44632,
+      "residual": 4.5345200000000006,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 7.8464,
+      "predicted": 9.49816,
+      "residual": 1.6517600000000003,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 5.7288,
+      "predicted": 7.3578399999999995,
+      "residual": 1.6290399999999998,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 3.6969,
+      "predicted": 9.4416,
+      "residual": 5.7447,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 9.8014,
+      "predicted": 11.27616,
+      "residual": 1.4747600000000016,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-22",
+      "observed": 4.7066,
+      "predicted": 10.574480000000001,
+      "residual": 5.867880000000001,
+      "role": "holdout",
+      "sample_id": "2020-10-22/DAA51/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 7.9556,
+      "predicted": 8.411760000000001,
+      "residual": 0.45616000000000145,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 7.9224,
+      "predicted": 8.774080000000001,
+      "residual": 0.8516800000000018,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 8.5354,
+      "predicted": 10.08224,
+      "residual": 1.5468400000000013,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 9.3824,
+      "predicted": 10.68872,
+      "residual": 1.3063199999999995,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 7.9314,
+      "predicted": 8.97344,
+      "residual": 1.04204,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 6.7004,
+      "predicted": 8.39216,
+      "residual": 1.6917600000000004,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone2/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 7.5368,
+      "predicted": 10.07944,
+      "residual": 2.5426399999999996,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/a/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 6.4174,
+      "predicted": 7.8260000000000005,
+      "residual": 1.4086000000000007,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/c/1",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 5.6354,
+      "predicted": 8.81888,
+      "residual": 3.1834800000000003,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/a/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 6.6854,
+      "predicted": 6.47752,
+      "residual": -0.2078799999999994,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/c/2",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 6.0832,
+      "predicted": 7.916720000000001,
+      "residual": 1.833520000000001,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/a/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    },
+    {
+      "group": "fall/2020-10-29",
+      "observed": 8.1366,
+      "predicted": 8.266160000000001,
+      "residual": 0.12956000000000145,
+      "role": "holdout",
+      "sample_id": "2020-10-29/DAA58/zone1/c/3",
+      "target": "total_dry_weight_g_given_fw",
+      "unit": "g"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Conditional transfer of generic tomato component operators to measured whole fruits; reference cultivar unknown in retained source tables.",
+  "verdict": "fail"
+}
