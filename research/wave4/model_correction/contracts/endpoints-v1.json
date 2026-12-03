@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "contract_id": "w4-model-correction-endpoints-v1",
+  "basis_revision": "167f613967c06b4df087bd5f10f008f77acd404e",
+  "historical_evidence_revision": "f4cb7b19d05a590cc260dca00467e3e0cfae6884",
+  "authorization": "Proposed pre-fit freeze. Each endpoint needs independent acceptance of this revision and the exposure register before any fitting. Historical W4-71/72 contracts, thresholds, operands and verdicts are immutable.",
+  "exposure": {
+    "assessment_label": "previously exposed retrospective assessment",
+    "fresh_independent_cohorts": [],
+    "fresh_rule": "Prospective assessment requires a versioned candidate freeze preceding first outcome access and documented biological/time/site or trial disjointness. No such cohort is admitted in v1.",
+    "fitting_rule": "An outer test outcome must not influence fitting, bounds, weights, feature engineering, imputation, model selection or fallback. Freeze splits, candidates, selection and failure rules here. Inspecting prior historical residuals is already exposure. Preserve source roles and show historical fixed scores separately.",
+    "register": "research/wave4/model_correction/contracts/exposure-v1.json",
+    "register_source_revision": "6ebe4f21470c215f928dbd5b2b2b70553876df88",
+    "diagnosis_source_revision": "a59ad814fdcbc1c1b09f803a3a3c282c2d93e2da"
+  },
+  "sources": {
+    "dwarf": {
+      "doi": "10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c.v1",
+      "archive": "Data_dwarftomato.7z",
+      "sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "historical_contract": "research/wave4/public_validation/contracts/dwarf.json",
+      "members": "Production CSV of each cultivar and trial. Use immutable source manifest, member hashes and approved named-column parser."
+    },
+    "belgian": {
+      "doi": "10.17632/9hyv69sm82.1",
+      "archive": "Mendeley_9hyv69sm82-1.zip",
+      "sha256": "2cbe3ab35aea801321aa00d999addb8bb7b7343436e02c76fc982ec3b63ee332",
+      "historical_contract": "research/wave4/public_validation/contracts/fruit.json",
+      "member": "Plant/2020/Fruit_2020.xlsx / Data",
+      "member_sha256": "ecaa11bf575de436bffa23e2a3393e90f6c736ea2b562b691a0fe1a82062d129",
+      "dictionary_sha256": "6ab5814e062477c73833ad4fc1e70d5d21d807f89619f0b7def333a5a2b62020"
+    },
+    "agc": {
+      "doi": "10.4121/uuid:88d22c60-21b3-4ea8-90db-20249a5be2a7",
+      "source_version": 2,
+      "archive": "AutonomousGreenhouseChallenge_edition2.7z",
+      "sha256": "b889e9ab1663fe3b8a90a3dab71d4340a6ecd49492532c43784cc82d799708ca",
+      "historical_contract": "research/wave4/public_validation/contracts/agc.json",
+      "member": "Reference/TomQuality.csv"
+    }
+  },
+  "native_gate": {
+    "status": "deferred pending W4-74 candidate admission and explicit W4-75 review",
+    "surface": "Standalone versioned opt-in research observation operator or witness with caller-supplied assay context and independently measured inputs where required.",
+    "material": "Measured total whole-fruit DW and empirical DMC are observation outputs. Native structural DM, retained carbon, water and conserved pools are ineligible substitutes or destinations. No inversion into FW, process coupling, feedback, default or public ABI change.",
+    "validation": "Require exact context, explicit units, finite positive measured inputs where relevant, source/assay and supported-domain rejection without clamping, deterministic parity to independent fixtures, preserved default outputs and negative tests. Numerical parity and empirical evidence have separate decisions."
+  },
+  "common_reporting": {
+    "residual": "predicted minus observed unless the inherited capacity screen explicitly reports observed minus bound",
+    "fixed_ratio_baselines_fraction": [
+      0.056,
+      0.047,
+      0.065
+    ],
+    "baseline_roles": "0.056 fixed comparison and 0.047/0.065 separate unselected prior sensitivities",
+    "tie_tolerance_original_units": 1e-12,
+    "uncertainty": "Show row/source locators, exact fit groups, date/week groups, denominators, omitted groups, residual distributions and group-deletion spread. Report model/assay assumptions and identifiability. No biological confidence intervals, fruit-level p-values, precision claim or effective sample inflation from repeated dates.",
+    "failure": "Reject unexpected source hashes/schema/keys; log missing/out-of-domain rows and reasons without imputation. Missing required score groups or unresolved fit failures preclude a positive verdict. Keep failed/rejected candidates visible.",
+    "reconstruction": "Pin contract/reviewer revisions, source and member digests, raw locators, exact cohort/fold membership, training-only domains and parameters, code/reproduction command and per-group/unit metrics. Candidate selection and scoring must be independently reconstructed."
+  },
+  "dwarf_dmc_protocol": {
+    "source": "dwarf",
+    "target": "Whole ripe fruit dry matter content from production DMC, percent of fresh mass, scored in percentage points",
+    "eligibility": "Positive reported harvest FW and fruit count, and finite 0 < DMC fraction <= 1. Divide percent-marked tokens by 100. Preserve raw tokens, source locators, deposited cohort and dates.",
+    "exclusions": "No destructive fruit-class DW, derived dry yield, individual mass, seedling rows, or inferred DMC. No imputed missing data or harvest-count weights.",
+    "analysis_units": "Within cultivar and folder, aggregate each Monday-Sunday week by median of distinct eligible DMC values, counting duplicates and multivalue weeks. Repeat the complete protocol independently with Thursday-Wednesday bins. No fruit-level assay IDs or within-week replications are recoverable.",
+    "calendar_week_starts": [
+      "Monday",
+      "Thursday"
+    ],
+    "calibration_folders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "challenge_folders": [
+      "1a",
+      "2a",
+      "3a"
+    ],
+    "families": [
+      {
+        "id": "1",
+        "year": 2022,
+        "chamber": 1,
+        "calibration": "1",
+        "challenge": "1a",
+        "nominal_temperature_c": 20.8
+      },
+      {
+        "id": "2",
+        "year": 2022,
+        "chamber": 2,
+        "calibration": "2",
+        "challenge": "2a",
+        "nominal_temperature_c": 25.7
+      },
+      {
+        "id": "3",
+        "year": 2021,
+        "chamber": 1,
+        "calibration": "3",
+        "challenge": "3a",
+        "nominal_temperature_c": 29.1
+      },
+      {
+        "id": "4",
+        "year": 2021,
+        "chamber": 2,
+        "calibration": "4",
+        "challenge": null,
+        "nominal_temperature_c": 16.3
+      }
+    ],
+    "nominal_dli_mol_par_m2_d": {
+      "calibration": 17.5,
+      "challenge": 35.1
+    },
+    "domain": "Fully ripe fruit in the named cultivar, archived cultivar-specific chamber trial regimes and two nominal DLI roles above. No size, temperature, growth stage, chronological phenology, cross-cultivar or intermediate-regime response is specified. The high-DLI application requires passing the endpoint gate.",
+    "exposure": "Authors' adaptation and validation roles are preserved. W4-72 showed low-DLI diagnostics and high-DLI trial and weekly residuals; both roles are exposed. A low/high pair shares chamber/year, and cultivar files share forcing within a treatment.",
+    "candidates": [
+      {
+        "id": "cohort_weighted_median",
+        "parameter": "One constant pct for this cultivar, 0 < pct <= 100",
+        "fit": "Each training folder has total weight 1; each of its weeks receives weight 1/n. Take the midpoint of the weighted-median minimizer interval if non-unique."
+      },
+      {
+        "id": "cohort_weighted_mean",
+        "parameter": "One constant pct for this cultivar, 0 < pct <= 100",
+        "fit": "Mean of training-folder means, each week weighted equally within its folder."
+      }
+    ],
+    "selection": {
+      "loss": "Mean of held-out inner folder MAEs (percentage points), with equal folder weights.",
+      "rule": "Choose the lower inner score. Within 1e-12 pp choose cohort_weighted_median. Fixed prior and endpoints do not enter candidate selection. Selection is run independently by cultivar and calendar.",
+      "nested_calibration": "Outer leave one of four chamber/year families out, testing that low-DLI folder. On the remaining three low-DLI folders, inner leave one family out, train on the other two, and select. Refit selected estimator using the three outer training folders. Keep all weeks of a folder together.",
+      "published_role_challenge": "Use inner leave-one-family-out over the four low-DLI folders, refit on all four, then score each high-DLI folder separately. Report shared chamber/year with low-DLI training.",
+      "family_excluded_challenge": "Reuse the corresponding nested calibration outer fold fit without its low-DLI sibling to score each high-DLI folder. No high-DLI outcome enters selection, fitting or fallback."
+    },
+    "metrics": [
+      "per-week signed error",
+      "folder signed bias",
+      "folder MAE",
+      "folder RMSE",
+      "equal-folder summary and between-folder range",
+      "selected model and individual candidate training diagnostics",
+      "family-deletion parameter/prediction range"
+    ],
+    "gate": {
+      "max_mae_pp_per_high_dli_folder": 1,
+      "required_high_dli_folders": 3,
+      "apply_to": [
+        "published_role_challenge",
+        "family_excluded_challenge"
+      ],
+      "required_week_starts": [
+        "Monday",
+        "Thursday"
+      ],
+      "fit_delivery": "Lock the Monday fit using all four calibration folders if the gate is met. If not, report a retrospective candidate and failed scope; no native admission under v1."
+    },
+    "identifiability": "One constant per cultivar is estimable from grouped observed assays. No independently replicated treatment environments identify a temperature/DLI effect or cultivar-by-environment interaction. Preserve selection changes under family deletion and week origin. Group-deletion spread is descriptive.",
+    "native_candidate": "Only after gate and review, a standalone ripe cultivar/source-scoped empirical DMC fraction of fresh weight. No individual-fruit assay, inferred mass, or structural-pool conversion."
+  },
+  "endpoints": [
+    {
+      "id": "dwarf_red_ripe_fruit_dmc",
+      "source": "dwarf",
+      "protocol": "dwarf_dmc_protocol",
+      "cultivar": "F12414 Red",
+      "cohort": "Righini 4TU determinate plum dwarf, 2021–2022, seven named trial folders for Red",
+      "pre_fit_disposition": "fit_only_if_independently_accepted"
+    },
+    {
+      "id": "dwarf_orange_ripe_fruit_dmc",
+      "source": "dwarf",
+      "protocol": "dwarf_dmc_protocol",
+      "cultivar": "F13469B Orange",
+      "cohort": "Righini 4TU determinate cherry dwarf, 2021–2022, seven named trial folders for Orange",
+      "pre_fit_disposition": "fit_only_if_independently_accepted"
+    },
+    {
+      "id": "hoogstraten_total_dw_given_measured_fw",
+      "source": "belgian",
+      "pre_fit_disposition": "fit_only_if_independently_accepted",
+      "cohort": "Hoogstraten 2020 greenhouse, cultivar unknown. Summer anthesis wave 2020-06-08, 82 complete triplets on 7 dates, ages 21 to 70 DAA, is training. Fall wave 2020-09-01, 84 complete triplets on 7 dates, ages 17 to 58 DAA, is exposed retrospective challenge. Both waves share the site/season.",
+      "assay": "Reported directly paired whole-fruit total Dry weight in g per fruit. No drying conditions or persistent plant identity supplied.",
+      "input": "Measured same-fruit Fresh weight g. Maximum Diameter mm is retained for complete-triplet source eligibility and diagnostics only.",
+      "rows": "Use positive complete 166 triplets with distinct frozen date/DAA/zone/position/sampling-number keys; preserve raw Excel source row and reported decimals. DW must be <= FW. Maintain 199 missing-DW and 64 missing-all records as excluded. Avoid duplicated CSVs, supplemental percentage columns, and chronology/zone/DAA as fitted predictors.",
+      "exposure": "Historical report includes diagnostics and outcomes in both waves; fall challenge exposed, with unknown cross-date plant reuse. No wave, plant or site independence is asserted.",
+      "grouping": "Keep all fruits and both zones on each date together. Date-balanced fit and score. Date/DAA/zone/position retained for diagnostics, with no inference about zone treatment or individual maturation.",
+      "candidates": [
+        {
+          "id": "fw_proportional",
+          "parameters": 1,
+          "prediction": "FW * c, 0 < c < 1",
+          "domain": "Training FW interval [min,max], inclusive. The complete-triplet source cohort fixes fit/scoring eligibility even though this formula uses only FW."
+        }
+      ],
+      "fit": "Fit the single proportional candidate by date-balanced squared gram errors, weighting rows 1/n_date within each training date. The exact coefficient is sum(w*FW*DW)/sum(w*FW^2). Require at least 3 training dates, finite nonzero denominator and 0 < c < 1. No model selection, clipping, fallback repair, trim or transformation selected from outcomes.",
+      "assessment": {
+        "summer_date_deletion": "Leave each summer date out in turn. Estimate c and FW support from the other six complete dates and score supported rows only. At least one row per held-out date and full denominators/reasons are required. No competing families or inner selection. Predictor overlap is 70/82 across the seven deletions, including 1/12 on June 29 and 11/12 on August 3.",
+        "challenge": "Fit and lock c on all seven summer dates. Score only the summer-domain-supported fall rows. Compare fixed 0.056*FW, 0.047*FW and 0.065*FW on identical rows. Publish historical full-wave fixed scores and all unsupported rows separately. No switching after fall errors. Before outcomes, the summer interval 34.7 to 206.52 g covers 81/84 fall rows, with support on every eligible date.",
+        "domain_behavior": "Nonfinite/nonpositive inputs fail. Outside training-domain or wrong source/assay context returns out-of-domain. No clamp, predicted value or extrapolated candidate score. Publish training domain/ranges with actual support and rejected fraction."
+      },
+      "metrics": [
+        "date-balanced signed bias",
+        "date-balanced MAE",
+        "row RMSE",
+        "date/zone and size/source residuals",
+        "leave-one-date-out score and parameter/sensitivity ranges",
+        "in-domain coverage by date and overall"
+      ],
+      "gate": {
+        "max_mae_g": 0.5,
+        "max_absolute_bias_g": 0.3,
+        "required_fall_dates_with_any_supported_row": 7,
+        "min_supported_fall_fraction": 0.8,
+        "relative_requirement": "Strictly lower fall date-balanced MAE than fixed 0.056 on identical support by more than 1e-12 g. All required summer date-deletion fits must be reconstructible and score at least one row. The original full-wave verdict remains unchanged."
+      },
+      "identifiability": "A single proportional coefficient is identifiable under the registered loss. Show coefficient/prediction and metric ranges across summer date deletions. The initial low-size date has only one supported validation row when left out and is weakly informed. No independent greenhouse/wave replicate, cultivar identity, or developmental/sugar/allocation inference.",
+      "native_candidate": "Only after review and gate, conditional measured-input whole-fruit DW in g in the locked training domain. A 75 g cap is only historical diameter-model support; it does not define the new conditional DW domain. Measured FW may not be replaced by native predictions.",
+      "deferred_candidate": "A measured FW plus maximum-diameter compactness proxy requires an additional assay input and a different joint support population. Register a separately justified augmented-input endpoint before any future fitting. Do not fit or select it in v1.",
+      "assay_context": "Scope to sampled whole-fruit ages and source/site, without adding DAA as a predictor or using the training age range to filter the fall challenge. Any apparent age dependence remains unresolved."
+    },
+    {
+      "id": "agc_reference_fruit_dmc",
+      "source": "agc",
+      "pre_fit_disposition": "fit_one_offline_within_crop_constant_only_if_independently_accepted",
+      "cohort": "Axiany grafted on Maxifort, Bleiswijk AGC edition 2 grower-managed Reference compartment, one crop in the 2019–2020 campaign.",
+      "assay": "Laboratory DMC_fruit summary of harvested quality fruit, percent of fresh weight. Individual ripeness, grade, sample counts/weights and drying procedure unresolved. Output describes the source's aggregate assay only.",
+      "dates_excel": [
+        43908,
+        43922,
+        43936,
+        43950,
+        43964,
+        43980
+      ],
+      "eligibility": "Six fixed complete Reference dates. Preserve archive and original Excel date, compartment, source row and exact merged header exception. Exclude first two missing Reference DMCs, all other compartments, all production/grade and Weight data as predictors/weights, and published aggregate DMC or modeled yields.",
+      "exposure": "Six Reference residuals public in W4-72, all six compartments' raw assays visible. Crop-yield model reuse in published KASPRO–INTKAM and TheAutomators production use by Fink do not provide independent fruit assays.",
+      "grouping": "One site-season compartment/crop, repeated dates with equal date weights. Keep sample grade/ripeness unresolved. No pooling with team-grown lots or lab versus registered-harvest samples.",
+      "candidate": {
+        "id": "reference_date_median",
+        "parameters": 1,
+        "fit": "Equal-date median of observed percentage, midpoint for even n, valid if 0 < pct <= 100. No other fitted families, time terms, genotype, management or Weight covariates."
+      },
+      "assessment": "All-date fit is descriptive adequacy. Six leave-one-date-out predictions, using the other five dates, give within-crop retrospective sensitivity only. Also delete consecutive pairs (43908,43922), (43936,43950), (43964,43980); score their six predictions as blocked sensitivity. Fit anew per split. No model selection, independent outer crop or held-out date extrapolation claim.",
+      "metrics": [
+        "six individual residuals",
+        "equal-date signed bias",
+        "MAE",
+        "RMSE",
+        "maximum absolute error",
+        "parameter range across deletions"
+      ],
+      "gate": {
+        "required_dates": 6,
+        "max_mae_pp": 1,
+        "max_absolute_error_pp": 2,
+        "apply_to": [
+          "all_date_fit",
+          "leave_one_date_out"
+        ],
+        "sensitivity": "Report whether blocked sensitivity would change threshold disposition.",
+        "scope": "Fitted and date-deletion adequacy within this Reference crop only."
+      },
+      "domain": "Named archive and Reference compartment, six dated laboratory summaries with archived assay context. No individual-fruit or unknown-grading conversion and no forecast to new dates, teams, crops or seasons.",
+      "identifiability": "One empirical level plus date-to-date variation; season, ripeness, grade and management effects confounded within one crop. No biological replicate variance or separation from date effects.",
+      "native_candidate": "Hold as offline within-crop summary. No native input maps to the lab batch/grade/ripeness boundary. A standalone output keyed to these six already observed dates offers no admitted native predictive scope."
+    },
+    {
+      "id": "hoogstraten_maximum_diameter_given_fw",
+      "source": "belgian",
+      "pre_fit_disposition": "hold",
+      "cohort": "Same 82 summer and 84 fall complete triplets, cultivar unknown",
+      "assay": "Measured maximum diameter mm at measured whole-fruit FW g",
+      "grouping": "All fruit/positions/zones nested in dates within the two exposed waves",
+      "domain": "Legacy operator supports 0 < FW <= 75 g; 22/84 fall in range",
+      "exclusions": "No incomplete triplets, duplicate CSVs, positive-domain expansion or chart-based calibration",
+      "exposure": "Both waves evaluated or reported as diagnostic in W4-72",
+      "parameters": [],
+      "historical_rule": "Date-balanced MAE <= 5 mm, |bias| <= 3 mm and >=80% fall mass support. Preserve date/zone residual, RMSE and descriptive date-deletion spread.",
+      "hold_reason": "Poor legacy support and incompatible maximum versus spherical diameter semantics. No new diameter prediction is fitted by this contract. Maximum diameter as an external predictor of reported total DW is a different endpoint."
+    },
+    {
+      "id": "leuven_leaf_area_capacity",
+      "source": "belgian",
+      "pre_fit_disposition": "no_admissible_change",
+      "cohort": "Leuven Heverlee 2021, cultivar unresolved, LA_2021.xlsx, 51 leaves of 13 plant/date groups across DAP 46,57,71,85, one greenhouse",
+      "assay": "Measured leaf area m2 conditional on paired total leaf DW g, with unresolved tissue and surface conventions",
+      "grouping": "Complete leaf rows by plant/DAP with repeat excluding DAP 71",
+      "domain": "Positive paired complete records, capacity bound only",
+      "exclusions": "No duplicates from Leaves_2021.xlsx; DAP 71 link ambiguity retained in main and removed in prespecified repeat",
+      "exposure": "All 51 evaluated in W4-72",
+      "parameters": [],
+      "historical_contract": "research/wave4/public_validation/contracts/leaf.json",
+      "historical_rule": "Observe excess above 1e-12 m2 in at least two plants and two dates in the two-surface, 0.75-blade share stressed branch, also excluding DAP 71. Use signed and positive excess, counts and equal plant-group summary.",
+      "hold_reason": "Total DW and uncertain tissue/surface do not identify structural mass or a replacement allometric coefficient."
+    },
+    {
+      "id": "dwarf_foliage_area_capacity",
+      "source": "dwarf",
+      "pre_fit_disposition": "no_admissible_change",
+      "cohort": "Separate Righini Red and Orange, eligible post-I pairs, primary high-DLI 1a–3a",
+      "assay": "One-sided meter area cm2 per plant paired to measured leaf DW g per plant",
+      "grouping": "Cultivar/folder/date, plants as subsamples",
+      "domain": "Positive same-row post-I pairs; static terminal records are allowed if eligible",
+      "exclusions": "Exclude all Stage I, unpaired/nonpositive values and invalid leaf measurements; flag total discrepancies and retain prespecified flagged-row sensitivity",
+      "exposure": "Both source roles described/evaluated, and high-DLI 132 plants/22 groups had a W4-72 capacity screen",
+      "parameters": [],
+      "historical_rule": "Observed/bound for 217.2114 cm2/g total DW and 0.75-blade share sensitivity. A group with n>=3 and median conservative ratio >1.05 fails. Report counts, median/range, exact bound crossings and tissue sensitivity.",
+      "hold_reason": "The inferred upper bound only screens capacity under tissue assumptions and cannot estimate actual structural mass/area response."
+    },
+    {
+      "id": "dwarf_standing_fruit_capacity",
+      "source": "dwarf",
+      "pre_fit_disposition": "no_admissible_change",
+      "cohort": "Separate Righini Red and Orange, post-I dates with covered forcing, primary high-DLI 1a–3a",
+      "assay": "Standing ripe+green fruit count per plant; count all native issued slots as upper bound",
+      "grouping": "Cultivar/folder/date, plants as subsamples; chamber/year linking original source roles",
+      "domain": "No chronological evaluation after reliable consecutive 24-hour temperature forcing ends. Use frozen development path and transplant state.",
+      "exclusions": "All Stage I and terminal-without-forcing observations, no harvest/damaged additions, no mismatched reported totals except documented component-only sensitivity",
+      "exposure": "W4-72 scored both source roles as historical diagnostics/transfer with three primary high-DLI groups exceeding even late capacity",
+      "parameters": [],
+      "historical_rule": "Any group with n>=3 median >= next-day capacity +1 fruit is incompatible under fixed transplant, clock and topology; report observed-minus-capacity residual, counts, median/range and ±1 day sensitivity.",
+      "hold_reason": "Standing count alone cannot separate initial condition, developmental clock, topology, set/abortion and harvest history. No slot inflation or replacement clock fitting."
+    }
+  ]
+}
