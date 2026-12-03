@@ -32,6 +32,7 @@ namespace CropSim.Core
             PayloadSha256 = payloadSha256;
             Provenance = provenance;
             ResolvedParameters = resolvedParameters;
+            HasNativePoseConvention = ResearchGeometry.HasNativePoseConvention(resolvedParameters);
             ResolvedSourceParameters = resolvedSourceParameters;
             BaseRevision = baseRevision;
             BaseFileSha256 = baseFileSha256;
@@ -55,6 +56,7 @@ namespace CropSim.Core
         public string PayloadSha256 { get; }
         public string Provenance { get; }
         public string ResolvedParameters { get; }
+        internal bool HasNativePoseConvention { get; }
         public string ResolvedSourceParameters { get; }
         public string BaseRevision { get; }
         public string BaseFileSha256 { get; }

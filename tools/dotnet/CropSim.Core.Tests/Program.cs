@@ -41,4 +41,5 @@ ScenarioTests.Register(Check);
 OrganInspectionTests.Register(Check);
 ComparisonTests.Register(Check);
 ResearchRunTests.Register(Check);
+ResearchGeometryTests.Register(Check);
 Console.WriteLine($"All {passed} C# functional checks passed.");

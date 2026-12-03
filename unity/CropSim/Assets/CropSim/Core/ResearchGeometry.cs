@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using Newtonsoft.Json.Linq;
 
 namespace CropSim.Core
 {
@@ -47,6 +48,27 @@ namespace CropSim.Core
         const double Radians = Math.PI / 180;
         const int Phyllotaxis = 137;
         const int FirstAzimuth = 90;
+        const int BranchTilt = 30;
+        const int OtherLaminaTilt = 70;
+
+        internal static bool HasNativePoseConvention(string resolved)
+        {
+            if (string.IsNullOrEmpty(resolved)) return false;
+            if (!(JObject.Parse(resolved)["equivalent_leaf_geometry"] is JObject pose)) return false;
+
+            return JToken.DeepEquals(pose["main_first_azimuth_deg"], new JValue(FirstAzimuth)) &&
+                JToken.DeepEquals(pose["phyllotaxis_deg"], new JValue(Phyllotaxis)) &&
+                JToken.DeepEquals(pose["branch_inclination_to_vertical_deg"], new JValue(BranchTilt)) &&
+                JToken.DeepEquals(pose["cotyledon_azimuth_deg"], new JArray(0, 180)) &&
+                JToken.DeepEquals(pose["foliage_inclination_to_vertical_deg"], new JArray(90, 90, OtherLaminaTilt)) &&
+                JToken.DeepEquals(pose["rectangle_aspect"], new JArray(5, 1, 2)) &&
+                JToken.DeepEquals(pose["class_order"], new JArray("cotyledon", "main rank 1", "other"));
+        }
+
+        public static bool Supports(ResearchRunMetadata metadata) =>
+            metadata != null && metadata.ProfileVersion == 1 && metadata.ParameterSet == "twiggy35-inventory-v1" &&
+            (metadata.ModelProfile == "twiggy-red-determinate-inventory" ||
+             metadata.ModelProfile == "twiggy-red-controlled-comparison") && metadata.HasNativePoseConvention;
 
         // The sizes and attachment IDs come from the selected committed inventory. The frozen pose
         // convention matches w4_plant_geometry.cpp. Root, support and fruit dimensions below are [D].
@@ -54,10 +76,7 @@ namespace CropSim.Core
         {
             if (day == null) throw new ArgumentNullException(nameof(day));
             if (metadata == null) throw new ArgumentNullException(nameof(metadata));
-            if (metadata.ProfileVersion != 1 || metadata.ParameterSet != "twiggy35-inventory-v1" ||
-                (metadata.ModelProfile != "twiggy-red-determinate-inventory" &&
-                 metadata.ModelProfile != "twiggy-red-controlled-comparison"))
-                throw new ArgumentException("Unsupported W4 geometry profile.", nameof(metadata));
+            if (!Supports(metadata)) return null;
 
             var indexed = new ResearchOrganGeometry[day.Organs.Count + 1];
             var attached = new List<ResearchOrganGeometry>(day.Organs.Count);
@@ -129,7 +148,7 @@ namespace CropSim.Core
                 : MainAzimuth(organ.AxisId) + (organ.Rank - 1) * Phyllotaxis;
             var horizontal = Horizontal(angle);
             var along = cotyledon || rankOne ? horizontal
-                : horizontal * Math.Sin(70 * Radians) + new ResearchGeometryPoint(0, Math.Cos(70 * Radians), 0);
+                : horizontal * Math.Sin(OtherLaminaTilt * Radians) + new ResearchGeometryPoint(0, Math.Cos(OtherLaminaTilt * Radians), 0);
             double length = Math.Sqrt(area) * Math.Sqrt(aspect);
             var across = new ResearchGeometryPoint(-horizontal.Z, 0, horizontal.X);
             return new ResearchOrganGeometry(organ, origin, origin + along * length, 0, across * (area / length * 0.5));
