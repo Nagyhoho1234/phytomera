@@ -2,6 +2,14 @@
 
 Updated 3 December 2026. [Single-plant guide](SINGLE_PLANT_GUIDE.md) · [Roadmap](roadmap.html)
 
+**Verified native research feature.** The C++ CLI command `research-a2-008-internode` advances the supplied main-stem internodes one day. It reports structural growth, dimensions, substrate allocation and closing reserve. To run the checked-in example using the verified MSVC Release binary on this machine:
+
+```powershell
+& 'E:/cropsim_wt/sp-w4-kernel-tests/out/install/msvc/Release/bin/cropsim.exe' research-a2-008-internode 'E:/cropsim/examples/research/a2_008_internode_v1.json'
+```
+
+This standalone experiment uses prescribed post-maintenance carbohydrate input. The production Unity workflow continues to use its existing crop profiles. Published whole-plant run reproduction, empirical geometry calibration and high-wire transfer remain separate work. [Example input](../examples/research/a2_008_internode_v1.json) · [CLI and units](science/W4_KERNEL_USAGE.md) · [Verification](handoffs/W4_KERNEL_REVIEW.md)
+
 The repository baseline was committed as `72e4d48`. Subsequent implementation, source-data and audit changes are committed separately. Three explicitly configured GPT-6.2 Sol high mappers completed the available corpus outside this software repository: 198 core and 70 addendum map/CSV pairs. The two master tables contain 25,851 and 7,436 rows, respectively, and default evidence queries include both. The corpus audit is `../literature/work/completion_2026-12-02/mapping_corpus_audit.json`. Original Opus prose was preserved while 40 legacy addendum CSV companions were recovered.
 
 Two core records have no quantitative rows: the one-page `shared-051` conference abstract and `maize-090`, a review of the CERES-Maize book rather than the intended book itself. Addendum E12 covers selected thesis sections. These limitations are retained explicitly; record counts do not imply independent studies or complete model calibration.
