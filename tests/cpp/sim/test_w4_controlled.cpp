@@ -363,6 +363,24 @@ TEST_CASE("W4 controlled absolute demand retains unfunded cold and expired headr
   CHECK(growth_for(expired.plant.diagnostics, 6).eligible_gain_dm_mg == 0);
   CHECK(expired.plant.closing_state.organs.at(5).structural_dm_mg == 2);
 
+  auto crossing = opening;
+  crossing.organs.at(5).age_degree_days = 1;
+  crossing.reserve_ch2o_mg = 10000;
+  const auto absolute_crossing = advance_day(base.config, crossing, {1, 7.7, {}, {}}, {demand0, source0});
+  const auto incremental_crossing = advance_day(base.config, crossing, {1, 7.7, {}, {}}, {demand1, source0});
+  const auto& crossed = growth_for(incremental_crossing.plant.diagnostics, 6);
+  close(crossed.opening_potential_dm_mg, 7.5);
+  close(crossed.closing_potential_dm_mg, 10);
+  close(crossed.eligible_gain_dm_mg, 2.5);
+  close(growth_for(absolute_crossing.plant.diagnostics, 6).eligible_gain_dm_mg, 8);
+  close(absolute_crossing.plant.closing_state.organs.at(5).structural_dm_mg, 10);
+  close(incremental_crossing.plant.closing_state.organs.at(5).structural_dm_mg, 4.5);
+  close(incremental_crossing.plant.closing_state.organs.at(5).age_degree_days, 3);
+  const auto after_crossing = advance_day(base.config, incremental_crossing.plant.closing_state,
+                                          {2, 0, {}, {}}, {demand1, source0});
+  CHECK(growth_for(after_crossing.plant.diagnostics, 6).eligible_gain_dm_mg == 0);
+  close(after_crossing.plant.closing_state.organs.at(5).structural_dm_mg, 4.5);
+
   auto aged = plant::run_to(base, 65).snapshots.back();
   auto& fruit = aged.organs.at(33);
   REQUIRE(fruit.id == 34);
