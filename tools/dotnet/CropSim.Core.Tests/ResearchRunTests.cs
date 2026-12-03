@@ -307,6 +307,16 @@ static class ResearchRunTests
             }
         });
 
+        check("W4 retained record limits include property names across separately parsed forcing days", () =>
+        {
+            var fixture = Controlled(0, 4);
+            string[] keys = Enumerable.Range(0, 16).Select(i => new string('x', 16_000) + i).ToArray();
+            foreach (var day in fixture["scenario"]["days"].Take(33).Cast<JObject>())
+                foreach (string key in keys)
+                    day.Add(key, 0);
+            Reject<InvalidDataException>(() => Import(fixture));
+        });
+
         if (Environment.GetEnvironmentVariable("CROPSIM_W4_DEPTH4_LOD_FIXTURE") is string finePath)
             check("W4 complete accepted depth-4 LOD archive retains playback, geometry and trusted input digests", () =>
             {
