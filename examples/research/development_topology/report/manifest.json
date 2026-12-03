@@ -1,0 +1,17 @@
+{
+  "outputs": {
+    "index.html": {
+      "sha256": "1399e70d8a6226a357634bdc625b3c8cb84f40a47978586996cca36960e0b6c2",
+      "size_bytes": 46421
+    }
+  },
+  "publication_inputs": {
+    "sha256": "7ead2bbac03fd9de4f2f41241eed32c24ba7b057d28dc267bb18953bf7e0e2dc",
+    "size_bytes": 16316
+  },
+  "report_program": {
+    "sha256": "bb86ca164fc31f5a8d0e5570c2d0ab3d53f56405f831649b35318dc85c0854f6",
+    "size_bytes": 34684
+  },
+  "schema_version": 1
+}

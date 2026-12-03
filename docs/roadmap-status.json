@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T21:10:12+01:00",
-    "source_revision":  "W4-81c4b62ef; W4-85 4132def; W4-86 1a5702b; fruit execution and B native gates active",
+    "updated_at":  "2026-12-03T22:15:55+01:00",
+    "source_revision":  "Accepted joint native source9fb08061/evidence077ca2a integrated1f2a246; final W4-84 report publication remains",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Derived fruit W4-81 and prescribed architecture W4-85/86 are independently accepted and integrated. W4-82 fruit executable verification is active; B W4-87 isolated native work is active. Shared registration is delegated to one exclusive owner and awaits reviewed harness/native integration. Earlier scientific holds remain unchanged.",
+    "current_summary":  "W4-81/82/83 and W4-85/86/87/88 are accepted for their declared numerical/prescribed scope. The joint native implementation, exact three-build evidence and independent reviews are integrated. W4-84 final derived-fruit HTML publication and review remain active. All earlier scientific holds and accepted releases are preserved.",
     "current_gates":  [
-                          "Agent A: independently admit a reduced authored material contract, execute and freeze its reference, then port to isolated C++. Numerical acceptance is separate from predictive biology and original A2-012 reconstruction.",
-                          "Agent B: independently admit finite prescribed topology/events, execute reference and native inventory/replay. Unknown cultivar histories are not guessed; input schedules cannot validate their own timing.",
-                          "Both new teams may dispatch up to 12 active Sol subagents including reviewers/descendants, subject to runtime capacity. Medium starts; high review for consequential questions. Agent A alone integrates shared main, roadmap and registration. Existing scientific holds remain specific."
+                          "Publish the final derived-fruit HTML and frozen report manifest from accepted reference/native evidence, then independently verify exact presentation, metrics, links, claims and reproducibility.",
+                          "Complete the final handoff, roadmap/master status and clean-main verification, retaining original author/tested/evidence commit ancestry.",
+                          "Empirical validation and the original full-fruit, BIO, A2-014, Twiggy and exact-publication-run holds remain separate. No coupled module or default/Unity promotion is earned."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -3229,9 +3229,9 @@
                          "id":  "W4-82",
                          "title":  "Execute and verify the derived fruit reference",
                          "wave":  "wave-4",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Agent A — derived fruit",
-                         "summary":  "Run independent reference trajectories and analytic fixtures for hydrolysis, construction, open-gas oxidation, feeding, drying, starvation and exhaustion. Check independently derived carbon/water/total-mass budgets, refinement and output-grid independence.",
+                         "summary":  "Exactreference76eed9a/oracle749d6fd/evidence5f0646a accepted by independent high numerics420a412 and engineering2628d80; integrated7dbc8bd. All18trajectories,100rows,99budgetwindows,8grid/6subdivision checks,11focused tests and34pins; three evidence artifacts independently byte-reproduced.",
                          "depends_on":  [
                                             "W4-81"
                                         ],
@@ -3240,6 +3240,14 @@
                                        {
                                            "label":  "Agent A launch prompt",
                                            "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                                       },
+                                       {
+                                           "label":  "Numerical acceptance",
+                                           "href":  "science/W4_DERIVED_FRUIT_REFERENCE_NUMERICAL_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Frozen reference evidence",
+                                           "href":  "../examples/research/derived_fruit/reference_evidence/manifest.json"
                                        }
                                    ]
                      },
@@ -3247,9 +3255,9 @@
                          "id":  "W4-83",
                          "title":  "Implement the opt-in derived fruit C++ module",
                          "wave":  "wave-4",
-                         "status":  "planned",
+                         "status":  "accepted",
                          "owner":  "Agent A — derived fruit",
-                         "summary":  "Port the frozen reduced model into isolated research C++ and a CLI entry. Match states, accepted/cumulative fluxes, budgets, events and failures while preserving accepted native physiology, ABI, defaults, saved runs and Unity.",
+                         "summary":  "Exact native9fb08061 and three-build evidence077ca2a accepted by high numerics2c0c008 and engineering79f10fa. Joint MSVC209/clang209/ASan22 passed, 93exports and1572legacyhashes preserved;18native outputs byte-identical across3. Integrated with original ancestry.",
                          "depends_on":  [
                                             "W4-82"
                                         ],
@@ -3258,6 +3266,14 @@
                                        {
                                            "label":  "Agent A launch prompt",
                                            "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                                       },
+                                       {
+                                           "label":  "Native numerical acceptance",
+                                           "href":  "science/W4_DERIVED_FRUIT_NATIVE_NUMERICAL_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Native engineering acceptance",
+                                           "href":  "science/W4_DERIVED_FRUIT_NATIVE_ENGINEERING_REVIEW.md"
                                        }
                                    ]
                      },
@@ -3265,7 +3281,7 @@
                          "id":  "W4-84",
                          "title":  "Accept derived fruit numerics and publish claim limits",
                          "wave":  "wave-4",
-                         "status":  "planned",
+                         "status":  "active",
                          "owner":  "Agent A — derived fruit",
                          "summary":  "Publish actual trajectories, independent material budgets, native parity, failure cases and reproducible evidence for the reduced model. Label authored assumptions and modeled mass scope; empirical comparison requires its own admission.",
                          "depends_on":  [
@@ -3334,9 +3350,9 @@
                          "id":  "W4-87",
                          "title":  "Implement the isolated architecture C++ research entry",
                          "wave":  "wave-4",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Agent B — prescribed architecture",
-                         "summary":  "Add a separately versioned inventory-only native module, canonical snapshots and replay, preserving legacy physiology, ABI and saved runs. Verify exact reference parity and invalid-event handling; submit shared registration to Agent A.",
+                         "summary":  "B revised native05bb46b and registration42ac2c1 integrated and independently accepted. A joint9fb08061 matrix passed209MSVC/209clang/22targetedASan including both research CLIs; B source unchanged and93exports preserved. Prescribed inventory-only scope.",
                          "depends_on":  [
                                             "W4-86"
                                         ],
@@ -3345,6 +3361,10 @@
                                        {
                                            "label":  "Agent B launch prompt",
                                            "href":  "prompts/PRESCRIBED_ARCHITECTURE_START.md"
+                                       },
+                                       {
+                                           "label":  "Native handoff",
+                                           "href":  "handoffs/W4_DEVELOPMENT_TOPOLOGY.md"
                                        }
                                    ]
                      },
@@ -3352,9 +3372,9 @@
                          "id":  "W4-88",
                          "title":  "Audit architecture capacity and publish conditional results",
                          "wave":  "wave-4",
-                         "status":  "planned",
+                         "status":  "accepted",
                          "owner":  "Agent B — prescribed architecture",
-                         "summary":  "Reconstruct the original eventual 64-position limit and next-midnight 48/61/52 issued counts with 27/80/19 median shortfalls. Publish new prescribed-scenario traces and count identities with preserved exposed-data/exclusion boundaries.",
+                         "summary":  "Actual conditional lifecycle reportd165c3e and retained capacity audit accepted by science90a21f4/engineering6df979a; integratedb9969fd. Root11tests+5subtests/reportbytecheck passed. Prescribed replay and retrospective capacity only;23exposed/0blind.",
                          "depends_on":  [
                                             "W4-86",
                                             "W4-87 private native results; shared registration reported separately"
@@ -3364,6 +3384,10 @@
                                        {
                                            "label":  "Agent B launch prompt",
                                            "href":  "prompts/PRESCRIBED_ARCHITECTURE_START.md"
+                                       },
+                                       {
+                                           "label":  "Conditional results",
+                                           "href":  "../examples/research/development_topology/report/index.html"
                                        }
                                    ]
                      }
