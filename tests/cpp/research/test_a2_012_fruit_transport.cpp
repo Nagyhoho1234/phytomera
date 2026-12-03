@@ -431,6 +431,13 @@ TEST_CASE("A2-012 fruit enforces the joint physical mass bound throughout forcin
   CHECK(headroom.whole_window.transfers.respiratory_water_g == tiny_return);
 
   request = control(0, 1);
+  set(request.tissue.prescribed_fresh_mass_g, carbon_mass);
+  request.opening = {0, 1};
+  CHECK_NOTHROW(integrateConditionalFruit(request));
+  request.opening.*water = std::ldexp(1.0, -71);
+  CHECK_THROWS(integrateConditionalFruit(request));
+
+  request = control(0, 1);
   knots(request.tissue.prescribed_fresh_mass_g, {{0, 1}, {.25, .75}, {.75, 1}, {1, 1}});
   CHECK_THROWS(integrateConditionalFruit(request));
 
