@@ -23,7 +23,7 @@ The public Python module is `research.wave4.derived_fruit.reference`.
 | `load_request(path)` or `parse_request(bytes)` | A validated immutable request |
 | `simulate(request)` | A trace of accepted intervals and state boundaries before output sampling |
 | `trace.to_dict()` | A JSON-compatible trace using the request's sample times |
-| `trace.to_dict(sample_minutes)` | A read-only resampling of the same accepted advancement |
+| `trace.to_dict(sample_minutes)` | A read-only resampling using an ordered iterable of built-in `int` or `float` times, strictly increasing in binary64 within the requested horizon, with at most 16384 entries |
 | `trace.intervals` | Read-only intervals with Decimal `start_min` and `end_min`, `mode`, and `hydrolysis_per_min` |
 | `interval.rates(time_min)` | Rate dictionary on that interval's own incoming or outgoing side |
 | `NumericalFailure.to_dict()` | Failure diagnostic with prior accepted checkpoint |
