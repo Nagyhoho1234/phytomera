@@ -64,19 +64,6 @@ namespace CropSim.Core
         internal static long ScratchBytes(ResearchRun checkpoint) => checkpoint.FileBytes
             + (checkpoint.IsGzip ? checkpoint.PayloadBytes : 0L) + ResearchRunImporter.MaximumDecodedBytes;
 
-        internal static long? AvailableBytes(string directory)
-        {
-            try
-            {
-                return new DriveInfo(Path.GetPathRoot(Path.GetFullPath(directory))).AvailableFreeSpace;
-            }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException
-                || error is ArgumentException || error is NotSupportedException)
-            {
-                return null;
-            }
-        }
-
         internal static ResearchCheckpoint Stage(string path, string directory, ResearchRun checkpoint,
             CancellationToken token)
         {

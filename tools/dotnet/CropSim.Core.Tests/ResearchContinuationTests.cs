@@ -11,6 +11,24 @@ static class ResearchContinuationTests
 
     internal static void Register(Action<string, Action> check)
     {
+        check("research disk space resolves existing and prospective Windows staging paths", () => WithFiles(directory =>
+        {
+            if (!OperatingSystem.IsWindows()) return;
+            string existing = Path.Combine(directory, "existing \u0151 folder");
+            Directory.CreateDirectory(existing);
+            string prospective = Path.Combine(existing, "future", "native-runs");
+            Assert(ResearchExecution.AvailableStagingBytes(existing) is long disk && disk >= 0,
+                "the Windows query could not measure a Unicode directory");
+            Assert(ResearchExecution.AvailableStagingBytes(prospective) is long nearest && nearest >= 0,
+                "the Windows query could not measure a prospective directory");
+            Assert(!Directory.Exists(prospective), "the free-space query created a staging directory");
+
+            string file = Path.Combine(existing, "file");
+            File.WriteAllText(file, "fixture");
+            foreach (string invalid in new[] { null, " ", "invalid\0path", file, Path.Combine(file, "child") })
+                Assert(ResearchExecution.AvailableStagingBytes(invalid) == null, "an invalid staging path returned a disk estimate");
+        }));
+
         check("checkpoint stages exact gzip and raw inputs by magic and cleans its decode", () => WithFiles(directory =>
         {
             byte[] compressed = File.ReadAllBytes(Fixture);

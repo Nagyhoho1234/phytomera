@@ -44,7 +44,7 @@ namespace CropSim.Core
         public static string ContinuationIssue(ResearchRun checkpoint) => ResearchCheckpoint.EligibilityIssue(checkpoint);
         public static int MaximumContinuationDay(ResearchRun checkpoint) => ResearchCheckpoint.MaximumTarget(checkpoint);
         public static long ContinuationScratchBytes(ResearchRun checkpoint) => ResearchCheckpoint.ScratchBytes(checkpoint);
-        public static long? AvailableStagingBytes(string outputDirectory) => ResearchCheckpoint.AvailableBytes(outputDirectory);
+        public static long? AvailableStagingBytes(string outputDirectory) => ResearchDiskSpace.AvailableStagingBytes(outputDirectory);
 
         /// <summary>Call on a worker thread. The caller must commit or dispose the returned job.</summary>
         public static ResearchExecution Prepare(string runtimeDirectory, string scenarioPath, int requestedDay,
@@ -109,7 +109,7 @@ namespace CropSim.Core
             string source = Path.GetFullPath(checkpointPath.Trim().Trim('"'));
             string runtime = RuntimePath(runtimeDirectory);
             long requiredScratch = ResearchCheckpoint.ScratchBytes(checkpoint);
-            if (ResearchCheckpoint.AvailableBytes(outputDirectory) is long free && free < requiredScratch)
+            if (AvailableStagingBytes(outputDirectory) is long free && free < requiredScratch)
                 throw new IOException($"Checkpoint continuation requires {requiredScratch:N0} bytes of available staging space.");
 
             var job = NewJob(outputDirectory);
@@ -174,10 +174,12 @@ namespace CropSim.Core
 
         static ResearchExecution NewJob(string outputDirectory)
         {
-            string directory = Path.GetFullPath(Path.Combine(outputDirectory, "research", "native-runs"));
-            string destination = Path.Combine(directory, Guid.NewGuid().ToString("N"));
+            string destination = Path.Combine(RunDirectory(outputDirectory), Guid.NewGuid().ToString("N"));
             return new ResearchExecution(destination + ".pending", destination);
         }
+
+        internal static string RunDirectory(string outputDirectory) =>
+            Path.GetFullPath(Path.Combine(outputDirectory, "research", "native-runs"));
 
         static string RunNative(string runtime, string staging, int requestedDay, string inputName, CancellationToken token)
         {
