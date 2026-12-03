@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "study": "W4-74",
+  "base_revision": "167f613967c06b4df087bd5f10f008f77acd404e",
+  "native_producer_revision": "93eee1d7aa49cd5258d836703181a02275f51895",
+  "contract": {
+    "path": "research/wave4/model_correction/contracts/endpoints-v1.json",
+    "revision": "8278e9da4caadf89fe118a058cbb890250c021ef",
+    "sha256": "487bb747a3e784ca3e5d8d52d0cee218df951b0b6d7b17842d29b1b1f6ef2711",
+    "independent_review_revisions": ["7b2cfb3bc2074aca351a7d991fa9aa5d97741b92", "8a1b09142e440faba029737ace24309932587722"]
+  },
+  "fitted_parameters": [],
+  "new_native_runs": 0,
+  "sources": {
+    "leuven": {
+      "doi": "10.17632/9hyv69sm82.1",
+      "archive_name": "Mendeley_9hyv69sm82-1.zip",
+      "archive_sha256": "2cbe3ab35aea801321aa00d999addb8bb7b7343436e02c76fc982ec3b63ee332",
+      "workbook_sha256": {
+        "Plant/2021/LA_2021.xlsx": "2324018abb816f911314b0c198eced9755d4b8cad7a1423f61121a25a50b56ed",
+        "Plant/2021/Leaves_2021.xlsx": "a3740019cd8e409f75d2313f653c2f14ab4013742829e2a4432cd1624faccaae",
+        "Plant/2021/Info.xlsx": "e762ef90576847fcacd7e6cd073187f7a3099177118fd88ced6769edc4179e1b"
+      },
+      "frozen_artifacts": {
+        "examples/research/public_validation/leaf/observations.json": "9ec3fc45f081c1d6a401fde7b2d7cd50863fc9378ae69ec3910c454e30e5906a",
+        "examples/research/public_validation/leaf/sensitivity.json": "b6c74db3c8b50bca20340af787b6e381410ba44024c5a17f1e723f52920a9d9b",
+        "examples/research/public_validation/leaf/native_readback.json": "efc0a3a017f3da162217b769548c73607c56627132177318483fee566c28e7ca"
+      },
+      "native_bundle_sha256": {
+        "msvc": "3caf6803da1dbde469360033c8b357b70b8ff4920921f3439894dd66700b1d5a",
+        "clang": "455310afc702952249469e2c96da9220f8ed4f28db5729e44c22ca74b0782aeb"
+      }
+    },
+    "dwarf": {
+      "doi": "10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c.v1",
+      "archive_name": "Data_dwarftomato.7z",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "readme_sha256": "27086e742775e64518f5e102d20501038a6e3dfde2ce9cb461afbd0576c29ae8",
+      "paper_sha256": "ef6d5df0b517fa9f58717e48632e3458b3bd6d029fd3546f029bd2ab024aada5",
+      "datacite_sha256": "f913c1f252d2ff941fb5dac28c0f37bc7a1eec3e531a0aaf2a153fd758526499",
+      "verified_csv_members": 42,
+      "raw_crop_readback": {"paired_foliage_observations": 299, "standing_count_observations_including_component_only_restorations": 216},
+      "frozen_artifacts": {
+        "examples/research/public_validation/dwarf/source_manifest.json": "9d2051671785352684f3a11029418ed90954751cf9a3ad7b35f7a0bb3aac93e5",
+        "examples/research/public_validation/dwarf/source_audit.json": "80484add3be1cd2bb159f9286129e91516c1f6362c5d9346b6c488ff2947fe56",
+        "examples/research/public_validation/dwarf/details.json": "7b58c262771ff5823c6e3eed0f4f9536d5f293828c0c8c464bd0335465c5eae6",
+        "examples/research/public_validation/dwarf/thermal_receipt.json": "9d5c0763069c7f6bb7d1fec95df87b3f4af8dfd0831eac44143cce5e34bc86a9"
+      },
+      "cultivars": ["F12414 Red", "F13469B Orange"],
+      "source_calibration_reference_folders": ["1", "2", "3", "4"],
+      "source_challenge_folders": ["1a", "2a", "3a"],
+      "exposure": "Both source roles were examined in W4-72 and remain exposed.",
+      "exclusions_and_ambiguities": {
+        "stage_i_rows_initialization_only": 165,
+        "stage_i_distinct_exact_signatures": 82,
+        "stage_i_exact_signatures_shared_between_source_roles": 36,
+        "post_stage_i_rows": 300,
+        "terminal_rows_excluded_from_chronology": 84,
+        "terminal_cultivar_trial_groups_excluded_from_chronology": 14,
+        "terminal_rule": "No chronological analysis beyond complete observed 24-hour temperature coverage. Static direct foliage pairs can remain eligible.",
+        "complete_aboveground_dw_components_and_total_rows": 282,
+        "absolute_component_sum_total_discrepancies_over_0_6_g": 25,
+        "maximum_absolute_discrepancy_g": 14.95,
+        "class_dw_above_paired_fw_counts": {"csv_header_mapping": 48, "readme_swapped_mapping": 22},
+        "class_dw_disposition": "Both class assignments are contradictory. Preserve raw fields and reported totals, and withhold class-specific fruit DW."
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "id": "leuven_leaf_area_capacity",
+      "disposition": "no_admissible_change",
+      "historical_verdict": "inconclusive",
+      "predictive_validation_established": false,
+      "source": "leuven",
+      "cohort": "Heverlee greenhouse, 2021, cultivar unresolved, one site-season",
+      "assay": {"area_unit": "m2/leaf", "input_unit": "g total DW/leaf", "tissue_and_surface_conventions": "unresolved"},
+      "exposure": "All 51 paired observations were evaluated in W4-72.",
+      "counts": {"leaves": 51, "plant_date_groups": 13, "dap": [46, 57, 71, 85], "companion_exact_links": 39, "companion_dap71_ambiguous_links": 12},
+      "historical_rule": {
+        "structural_area_coefficient_m2_per_mg": 0.00002172114,
+        "permissive_native_blade_share": 0.75,
+        "permissive_surface_factor": 2,
+        "permissive_adverse_stress_fraction": 0.1,
+        "decimal_rounding_sensitivity": true,
+        "excess_strictly_greater_than_m2": 1e-12,
+        "minimum_distinct_plants_with_excess": 2,
+        "minimum_distinct_dap_with_excess": 2,
+        "must_hold_with_and_without_dap71": true
+      },
+      "result": {
+        "raw_one_surface_whole_leaf_exceedances": 50,
+        "most_permissive_stressed": {"leaves": 51, "plant_date_groups": 13, "exceedances": 9, "plants_with_excess": 3, "dap_with_excess": [46]},
+        "most_permissive_stressed_without_dap71": {"leaves": 39, "plant_date_groups": 10, "exceedances": 9, "plants_with_excess": 3, "dap_with_excess": [46]}
+      },
+      "identifiability": "Matched total dry matter may bound structural mass, subject to weighed-tissue coverage and the assumed surface convention. Area divided by total dry mass cannot separate the structural fraction from the structural area coefficient.",
+      "missing_observations": [
+        "Cultivar identity, leaf rank and stage for independently sampled plants and dates",
+        "Paired one-sided area and dried mass of the same measured tissue with recorded blade/axis dissection and area method",
+        "Direct structural mass or an independently supported structural fraction under that tissue boundary"
+      ]
+    },
+    {
+      "id": "dwarf_foliage_area_capacity",
+      "disposition": "no_admissible_change",
+      "historical_verdict": "no_detected_incompatibility",
+      "predictive_validation_established": false,
+      "source": "dwarf",
+      "assay": {"area_unit": "cm2/plant", "input_unit": "g total leaf DW/plant", "surfaces": 1, "drying_temperature_c": 105},
+      "grouping": "Cultivar, source folder and destructive sampling date. Plants within a group are subsamples.",
+      "counts": {"post_i_pairs_across_source_roles": 299, "groups_across_source_roles": 50, "invalid_post_i_pairs": 1, "challenge_pairs": 132, "challenge_groups": 22, "challenge_stage_v_pairs": 36, "challenge_discrepant_aboveground_totals": 6},
+      "historical_rule": {"whole_leaf_capacity_cm2_per_g_dw": 217.2114, "permissive_native_blade_share": 0.75, "minimum_group_size": 3, "group_median_conservative_ratio_strictly_greater_than": 1.05},
+      "result": {
+        "largest_challenge_group_median_ratio_whole_leaf": 0.8389640986323105,
+        "largest_challenge_group_median_ratio_blade_only": 0.6292230739742328,
+        "largest_median_group": "Dataset1a_Orange/2022-05-03/IV",
+        "challenge_individual_excesses_whole_leaf": 5,
+        "challenge_individual_excesses_blade_only": 0,
+        "incompatible_challenge_groups": 0,
+        "incompatible_challenge_groups_excluding_discrepant_totals": 0
+      },
+      "identifiability": "Assigning all paired total leaf DW to structural mass gives an upper area bound when the same tissue, including any cotyledons, contributes to both measurements. Neither the structural fraction nor an area response is identified. The source SLA field is ineligible as a substitute for direct area/DW pairing.",
+      "missing_observations": [
+        "Cultivar-specific same-plant one-sided area and separate blade, axis and cotyledon measurement boundaries",
+        "Structural foliage mass or independently supported structural tissue partitions and stage-specific plant replicates",
+        "Matched initialization, forcing, density, light and management histories for any proposed chronological area prediction"
+      ]
+    },
+    {
+      "id": "dwarf_standing_fruit_capacity",
+      "disposition": "no_admissible_change",
+      "historical_verdict": "incompatible_under_fixed_transplant_clock_and_topology",
+      "predictive_validation_established": false,
+      "source": "dwarf",
+      "assay": "Observed standing ripe plus green fruit per destructive plant versus all lifetime native fruit IDs issued through the snapshot, including zero-mass or removed fruit.",
+      "grouping": "Cultivar, source folder and covered destructive sampling date. Plants within a group are subsamples.",
+      "counts": {"primary_plants_across_source_roles": 197, "primary_groups_across_source_roles": 34, "challenge_primary_plants": 88, "challenge_primary_groups": 15, "post_i_primary_exclusions": 103, "incomplete_temperature_history": 84, "reported_total_count_disagreements": 19, "challenge_reported_total_count_disagreements": 8},
+      "historical_rule": {
+        "minimum_group_size": 3,
+        "minimum_median_observed_minus_next_midnight_issued_count": 1,
+        "clock_sensitivity_days": [-1, 0, 1],
+        "transplant_thermal_age_degree_days": 390,
+        "maximum_slots_per_truss": 8,
+        "primary_eligibility": "Use nonnegative integer ripe and green counts with agreement to any present reported total. Exclude harvested or damaged additions and withhold cases beyond complete hourly temperature."
+      },
+      "result": {
+        "primary_challenge_incompatible_groups": 3,
+        "component_only_challenge_incompatible_groups": 4,
+        "counts_by_group": [
+          {"group": "Dataset1a_Orange/2022-05-03/IV", "primary_n": 5, "primary_median_standing": 75, "issued_previous_sampling_next_midnight": [48, 48, 48], "primary_median_excess_next_midnight": 27, "component_only_n": 6, "component_only_median_excess_next_midnight": 24},
+          {"group": "Dataset1a_Red/2022-05-12/IV", "primary_n": 5, "primary_median_standing": 141, "issued_previous_sampling_next_midnight": [58, 58, 61], "primary_median_excess_next_midnight": 80, "component_only_n": 6, "component_only_median_excess_next_midnight": 85.5},
+          {"group": "Dataset2a_Orange/2022-04-21/IV", "primary_n": 6, "primary_median_standing": 71, "issued_previous_sampling_next_midnight": [48, 51, 52], "primary_median_excess_next_midnight": 19, "component_only_n": 6, "component_only_median_excess_next_midnight": 19},
+          {"group": "Dataset2a_Red/2022-04-21/IV", "primary_n": 0, "primary_median_standing": null, "issued_previous_sampling_next_midnight": [48, 51, 52], "primary_median_excess_next_midnight": null, "component_only_n": 6, "component_only_median_excess_next_midnight": 39.5}
+        ],
+        "saved_native_runs_checked": 8,
+        "saved_native_snapshots_with_issued_count_equality": 539,
+        "trial_2a_dark_lit_snapshot_pairs_with_plant_age_and_count_equality": 53,
+        "trial_2a_dark_lit_gross_input_mg_ch2o": [0, 54799.07101701611],
+        "primary_crossings_fixed_inventory_sensitivity": {
+          "initiated_native_trusses_at_each_clock_boundary": 8,
+          "maximum_issued_with_all_existing_slots_filled": 64,
+          "primary_group_standing_medians_above_that_ceiling": [75, 141, 71],
+          "interpretation": "Earlier set alone under the fixed truss inventory and slot maximum cannot reproduce these standing medians."
+        },
+        "primary_1a_red_raw_aggregate_context": {
+          "reported_truss_count_range": [13, 26],
+          "reported_average_fruits_per_truss_range": [9, 11],
+          "interpretation": "Aggregate snapshot fields have no individual truss IDs or documented common denominator with the eligible standing-count fields."
+        }
+      },
+      "identifiability": "Standing count bounds the required issued inventory by sampling date. It cannot separate initial age, node and truss development, fruit set per truss, abortion or management removal. No replacement clock or fruit-slot change is admitted.",
+      "missing_observations": [
+        "Cultivar-specific sowing, emergence, transplant date and measured initial leaf, node and shoot state with continuous measured temperature through evaluation",
+        "Dated node and truss appearance, anthesis, set and ripening for identified plants and trusses",
+        "Observed branching, per-truss fruit positions and linked standing, aborted, shed, removed and harvested counts"
+      ]
+    }
+  ]
+}
