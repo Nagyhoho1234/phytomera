@@ -1,0 +1,36 @@
+﻿# Host review of the W4 controlled depth-4 campaign
+
+**Accept the depth-4 campaign, its tooling delivery and its descriptive results at `54070d1f8eaf9328b921066bf33ee54e1ca3b3ed`. W4-52 remains partial.** All twelve prescribed cases reached DAT 80 at depth 4. Depth 5 has zero executed cases. All 564 cell and 1,081 contrast refinement decisions remain inconclusive. The accepted depth-1 tooling and results reviews are `c3d4c94` and `5194010`. [Frozen comparison contract](../science/W4_CONTROLLED_COMPARISON_CONTRACT.md) · [Actual campaign report](<E:/cropsim_wt/w4-controlled-tooling/out/w4-depth4-execution-20261203/report/index.html>)
+
+## Execution and custody
+
+I reviewed the production runner, supervisor, aggregator and report changes from `f7724f1`. The runner schedules the full pilot recipe at the selected single depth. The Windows supervisor gates process startup until assignment to its kill-on-close job and uses disjoint case roots. Nine case workers were simultaneously active, eleven completed and the separate pilot supplied the remaining case. The user authorized external CPU concurrency. Eight workers were used for post-run readback. The campaign-wide disk watchdog sampled the original pilot, parallel roots and other files in the campaign directory. The peak across 10,699 samples was **4,868,490,051 bytes** (4.87 GB, 4.53 GiB), with a 10 GiB budget, 512 MiB headroom and 1.5 GiB per-case guards. This measures file lengths at sample times. Peak RAM and between-sample disk maxima remain unknown. The reported CPU mean of 28.50% and peak of 100% cover the whole host. [Execution handoff](W4_CONTROLLED_DEPTH4_EXECUTION.md)
+
+The aggregator validates each original manifest's receipt bytes and recipe, binds the receipt to its original artifact directory, verifies archive identities and preserves extra preflights. The reporting changes handle original roots and independently identified coarse-report bytes, parallelize read-only checks, and publish signed differences and changed events. The delivered test log records 75 passes and 78 passing subtests. My readback used one process and launched zero native experiments, builds or render jobs. The tested native revision and main `7e962b6` have identical Git trees under core, cli and capi. This review concerns the research experiment and carries no change to the 53 runtime baseline cases.
+
+| Identity | Host SHA-256 verification |
+|---|---|
+| MSVC 19.51.36263.0 executable, tested revision `93eee1d7aa49cd5258d836703181a02275f51895` | `7c78d635b801a94f26dadc693c38de38ea228300a7a8782e74e92ce472e37508` |
+| clang-cl 23.1.7 executable, same revision | `de28e00cc114cfc196b2e7700c226f900e2dfcd5344747861552369895012d88` |
+| Executed runner archived in each of twelve source roots | `8d6a0915a02081ecb547b568804e2021d64239dc1a99aeb05ce8ac42d51efede` |
+| Executed parallel supervisor, also compared with delivery by Python syntax tree | `1113e417986743a774a8d6d12dbe2f48c9df9323c5457b2154fd43ee81f0d37f` |
+| Aggregate manifest linking the twelve source manifests | `bf618ea9a4f02ff33a414ac09cdf4e65d1a06efe5960b57acd95cd5f8126ac43` |
+
+I hashed all twelve source manifests, all 239 executed receipt files, and all 636 distinct receipt artifact paths, checking each referenced length and hash. These include all 139 physical gzip files totaling 694,438,273 stored bytes. The original source roots contain 713,119,987 bytes of retained evidence plus 418,288 bytes of source manifests. Both execution summaries' artifact lists match the actual report, aggregate manifest and independent audit files. The delivery custody audit additionally expanded every physical archive, verifying 25,678,159,302 bytes and 135 distinct original bundle digests. The separate results audit read 138 canonical archive paths. My bounded raw-trajectory check covered four selected direct archives across depths 1 and 4. [Custody audit](W4_CONTROLLED_DEPTH4_EVIDENCE_AUDIT.md) · [Independent results audit](W4_CONTROLLED_DEPTH4_RESULTS_AUDIT.md)
+
+The 21 executed pilot receipts plus 218 in the eleven parallel roots give **239 physical executions**. Four separately executed REF DAT-27 preflights in LOD roots match the selected preflights on input, build and raw bundle identity. The aggregate retains all four and selects **235 scientific receipts** comprising 4 preflights, 12 directs, 12 repeats, 60 checkpoints, 72 no-ops, 60 continuations, 3 plant-v1 comparisons and 12 cross-compiler comparisons. Every physical receipt records a successful exit, valid verification and the intended committed horizon. The twelve cross-compiler/direct pairs have identical daily-record and snapshot digest vectors and all 972 recorded biological hash digests match.
+
+## Material accounting and interpretation
+
+From the reported daily tables I checked selected source gross, paid and unpaid maintenance, substrate balance, total structural closure, attached tissue sums and attached-plus-exported fruit on all 960 simulated days. There are also twelve DAT-0 inventories. I checked every DAT-80 endpoint against its day row, recomputed all 1,081 signed contrasts from their weighted operands and compared all 1,645 descriptive changes with the accepted depth-1 and current depth-4 tables. The retained independent numerical audit additionally derives source, allocation and tissue balances from native records and verifies 2,431 ordered event rows. Its four matched REF/LOD prefixes agree through DAT 27. At opening DAT 28 fruit 34 was removed once, exporting 1.861482, 1.456093, 16.591801 and 13.767899 mg structural DM per plant in D0S0, D0S1, D1S0 and D1S1 respectively. Each reserve export was zero mg CH₂O.
+
+The reported **“LOD S at D1”** measures S1 minus S0 at fixed daily-increment demand under fruit thinning. The DAT-80 quantity is attached **plus removed fruit structural dry mass**, in mg per plant. I independently summed attached fruit stocks and the detached fruit's single exported stock from the four native DAT-80 snapshots.
+
+| Grid depth | LOD-D1S0 | LOD-D1S1 | S1 minus S0 |
+|---|---:|---:|---:|
+| 1 | 9,160.731562 | 9,249.973573 | **+89.242011** |
+| 4 | 9,294.756559 | 8,599.003105 | **−695.753454** |
+
+The source operators differ in interception, local light response and subsequent plant feedback. The contrast concerns structural DM, with fresh mass and marketable yield outside its estimand. All twelve cases changed discrete event history across depths 1 and 4, with 65 changed identities or dates. The reversal precludes a common direction for this contrast on these two grids. Whole-trajectory stability, continuum convergence and direction stability at finer depth remain open.
+
+The source-specific evidence gates remain in force. W4-29 diaf024 needs run-linked initialization, forcing/scene, model outputs and observations. W4-29 diag030 needs the run-linked workflows, vectors, initial scene and daily trajectories. W4-33 empirical allometry needs paired same-organ dimensions and mass with held-out data. A2-012's bounded water and retained-carbon transport admission leaves full coupled growth/composition, named-run agreement and independent load/shading evaluation open. A2-014 still needs Method S1 and version-matched forcing, initialization and evaluation inputs. This deterministic matrix provides no empirical observations for those decisions.

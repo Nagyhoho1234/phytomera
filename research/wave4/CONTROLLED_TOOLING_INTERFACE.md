@@ -38,6 +38,30 @@ exclude the mutable manifest and run lock. Sample peaks include completed-output
 and compression/restore boundary observations and preserve prior maxima on resume;
 they do not guarantee capture of every transient native write.
 
+## Depth-4 execution extension
+
+The user authorizes depth 4 as the finer, nonmaximum resolution; no depth-5 native
+job is authorized by this extension. Preserve the 10 GiB budget, accepted binaries,
+canonical plant density and all scientific tolerances. B may generalize resumable
+pilot ordering to a full matrix at one canonical depth. C owns descriptive 1-to-4
+comparisons and visible measured-depth tables in its report; missing depth 5 still
+makes every prospective 4/5 decision inconclusive. A and C retain their audit-source
+ownership and additionally own docs/handoffs/W4_CONTROLLED_DEPTH4_EVIDENCE_AUDIT.md
+and docs/handoffs/W4_CONTROLLED_DEPTH4_RESULTS_AUDIT.md respectively. Coordinator
+owns docs/handoffs/W4_CONTROLLED_DEPTH4_EXECUTION.md and fresh ignored artifacts at
+out/w4-depth4-execution-20261203. Auditors may use the low-level streaming parser
+as a wire reader while keeping independent identity and numerical equations.
+
+The user's subsequent CPU-utilization instruction authorizes concurrent independent
+native cases, superseding the earlier one-process execution policy for this depth-4
+campaign. B additionally owns parallel_execution/parallel_cases.py and its tests;
+C owns parallel_execution/merge_reports.py and its tests, both under research/wave4.
+The supervisor enforces one global monitored 10 GiB campaign budget with headroom,
+and each case retains its own immutable receipts and archives. Aggregation records
+original manifest/receipt hashes and per-receipt artifact roots; it must not rewrite
+the original evidence or hide redundant REF preflights. The existing REF-D1S1 pilot
+is retained and reused. No depth-5 execution is authorized.
+
 ## Case manifest (controlled-cases-1)
 
 Generator emits manifest.json with schema_version="controlled-cases-1", base_file_sha256,

@@ -1,4 +1,4 @@
-"""Independent read-only audit of the actual W4 depth-1 execution and report."""
+"""Independent read-only audit of actual W4 depth-1 or depth-4 results."""
 
 import argparse
 import csv
@@ -6,10 +6,16 @@ import gzip
 import hashlib
 import json
 import math
+import sys
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from controlled_runner import iter_bundle  # noqa: E402
 
 HORIZON = 80
 REVISION = "93eee1d7aa49cd5258d836703181a02275f51895"
@@ -71,7 +77,7 @@ def identity(build):
     return build["compiler"], build["executable_sha256"]
 
 
-def load_receipts(root, manifest):
+def load_receipts(root, manifest, depth):
     receipts, planned = {}, 0
     for designed, reference in zip(manifest["plan"], manifest["runs"], strict=True):
         if isinstance(reference, dict):
@@ -85,10 +91,21 @@ def load_receipts(root, manifest):
         require(key == designed["run_id"] and key not in receipts and run["synthetic"] is False
                 and run["schema_version"] == "controlled-run-receipt-1", f"wrong receipt identity for {reference}")
         require(all(run[field] == designed[field] for field in ("case_id", "depth", "mode", "depends_on"))
-                and run["depth"] == 1, f"invalid run design {key}")
+                and run["depth"] == depth, f"invalid run design {key}")
         actual = identity(run["build"])
         expected = manifest["cross_build"] if run["mode"] == "cross-compiler" else manifest["build"]
         require(actual == identity(expected), f"run uses unpinned compiler {key}")
+        relative_root = manifest.get("receipt_artifact_roots", {}).get(reference)
+        require("aggregate" not in manifest or relative_root is not None, "aggregate receipt root is missing")
+        if relative_root is not None:
+            prefix = PurePosixPath(relative_root)
+            require(prefix.as_posix() == relative_root and not prefix.is_absolute()
+                    and ".." not in prefix.parts and ":" not in relative_root and chr(92) not in relative_root,
+                    "unsafe aggregate artifact root")
+            original = root.joinpath(*prefix.parts)
+            require(original.resolve() == original and original.is_dir() and path.is_relative_to(original),
+                    "aggregate receipt is outside its original artifact directory")
+            run["_original_artifact_root"] = original
         receipts[key] = run
     return receipts, planned
 
@@ -98,26 +115,46 @@ class Archives:
         self.root = root
         self.verified = {}
 
-    def bytes(self, artifact):
-        path = safe_path(self.root, artifact["path"])
+    def verified_path(self, artifact, root=None):
+        path = safe_path(root or self.root, artifact["path"])
         require(path.stat().st_size == artifact["size_bytes"], f"stored size mismatch for {path.name}")
         require(artifact.get("compression") == "gzip" and
                 path.name == f"{artifact['raw_sha256']}.csrun.gz", f"archive layout mismatch for {path.name}")
-        require(artifact["raw_size_bytes"] <= 128 * 1024**2, "bundle exceeds the explicit depth-1 audit size ceiling")
         if path not in self.verified:
             require(file_hash(path) == artifact["sha256"], f"stored digest mismatch for {path.name}")
+            digest, size = hashlib.sha256(), 0
             with gzip.open(path, "rb") as stream:
-                raw = stream.read(artifact["raw_size_bytes"] + 1)
-            require(len(raw) == artifact["raw_size_bytes"] and hashlib.sha256(raw).hexdigest() == artifact["raw_sha256"],
+                while block := stream.read(1024 * 1024):
+                    size += len(block)
+                    require(size <= artifact["raw_size_bytes"], f"archive exceeds recorded raw size for {path.name}")
+                    digest.update(block)
+            require(size == artifact["raw_size_bytes"] and digest.hexdigest() == artifact["raw_sha256"],
                     f"decompressed identity differs for {path.name}")
             self.verified[path] = artifact.copy()
-            return raw
-        require(self.verified[path] == artifact, f"conflicting archive metadata for {path.name}")
-        with gzip.open(path, "rb") as stream:
-            return stream.read(artifact["raw_size_bytes"])
+        else:
+            require(self.verified[path] == artifact, f"conflicting archive metadata for {path.name}")
+        return path
 
     def records(self, run):
-        return json.loads(self.bytes(run["artifacts"]["bundle"]))
+        """Keep small snapshots and byte fingerprints. Release each large day record."""
+        path = self.verified_path(run["artifacts"]["bundle"], run.get("_original_artifact_root"))
+        envelope = {"snapshots": [], "daily_hashes": [], "day_digests": []}
+        for field, index, value in iter_bundle(path, raw_fields={"days"}):
+            if index is None:
+                envelope[field] = value
+            elif field == "days":
+                envelope["day_digests"].append(hashlib.sha256(value).digest())
+            else:
+                envelope[field].append(value)
+            del value
+        return envelope
+
+    def days(self, run):
+        path = self.verified_path(run["artifacts"]["bundle"], run.get("_original_artifact_root"))
+        for field, index, value in iter_bundle(path, raw_fields={"days"}):
+            if field == "days":
+                yield index, value
+            del value
 
 
 def group(organ):
@@ -284,12 +321,12 @@ def build_row(snapshot, totals, flux, diagnostics):
             {f"cumulative_{field}": value for field, value in totals.items()} | flux | diagnostics)
 
 
-def trajectory(bundle, receipt):
+def trajectory(bundle, receipt, raw_days):
     identifier = receipt["case_id"]
-    scenario, snapshots, days = bundle["scenario"], bundle["snapshots"], bundle["days"]
+    scenario, snapshots = bundle["scenario"], bundle["snapshots"]
     require(scenario["case_id"] == identifier and bundle["case_id"] == identifier
             and bundle["case_sha256"] == receipt["case_sha256"] and bundle["committed_day"] == HORIZON
-            and bundle["subdivision_depth"] == 1 and bundle["forcing_horizon"] == HORIZON
+            and bundle["subdivision_depth"] == receipt["depth"] and bundle["forcing_horizon"] == HORIZON
             and bundle["closing_state"] == snapshots[-1] and len(snapshots) == len(bundle["daily_hashes"]) == HORIZON + 1,
             "direct bundle identity or complete horizon mismatch")
     source = "linear-beer-quantum-slope" if identifier.endswith("S0") else "patch-leaf-response"
@@ -318,14 +355,18 @@ def trajectory(bundle, receipt):
         "leaf_model_gross_ch2o_mg": 0, "maintenance_requested_ch2o_mg": 0, "scheduled_delivery_count": 0}, 0)
     total_flux = dict(zero_flux)
     opening_total = math.fsum(opening.values())
-    require(len(days) == HORIZON and len(scenario["days"]) == HORIZON, "incomplete daily diagnostics")
+    require(len(bundle["day_digests"]) == HORIZON and len(scenario["days"]) == HORIZON,
+            "incomplete daily diagnostics")
     rows = [build_row(initial, total_flux, zero_flux, {"opening_reserve_ch2o_mg": initial["reserve_ch2o_mg"],
           "post_management_reserve_ch2o_mg": initial["reserve_ch2o_mg"],
           "opening_structure_dm_mg": opening_total, "opening_lamina_area_m2": opening["leaf"] * 21.72114e-6})]
     exports = set(REASONS.values())
-    for dat, (before, day, after, forced) in enumerate(zip(snapshots[:-1], days, snapshots[1:], scenario["days"],
-                                                           strict=True), 1):
-        require((before["day"], day["day"], after["day"], forced["day"]) == (dat - 1, dat, dat, dat),
+    event_days = []
+    for dat, (before, (index, raw_day), after, forced) in enumerate(
+        zip(snapshots[:-1], raw_days, snapshots[1:], scenario["days"], strict=True), 1
+    ):
+        day = json.loads(raw_day)
+        require((before["day"], index, day["day"], after["day"], forced["day"]) == (dat - 1, dat - 1, dat, dat, dat),
                 "uncommitted, unordered or duplicate daily record")
         flux, diagnostics = audit_day(day, before, after, forced, bundle["source_rule"])
         for field in total_flux:
@@ -342,7 +383,9 @@ def trajectory(bundle, receipt):
         close(after["reserve_ch2o_mg"] + charge, initial["reserve_ch2o_mg"] + total_flux["selected_gross_ch2o_mg"],
               f"DAT {dat} carbohydrate prefix")
         rows.append(build_row(after, total_flux, flux, diagnostics))
-    return rows
+        event_days.append(day["events"])
+        del day, raw_day
+    return rows, event_days
 
 
 
@@ -380,36 +423,47 @@ def check_controls(bundle, direct, related, archives, receipts):
             prefix = archives.records(run)
             require(prefix["snapshots"] == bundle["snapshots"][:target + 1]
                     and prefix["daily_hashes"] == bundle["daily_hashes"][:target + 1]
-                    and prefix["days"] == bundle["days"][:target]
+                    and prefix["day_digests"] == bundle["day_digests"][:target]
                     and prefix["closing_state"] == bundle["snapshots"][target], "same-build prefix differs")
         elif mode == "plant-v1":
             prior = archives.records(run)
             require(prior["snapshots"] == bundle["snapshots"] and prior["daily_hashes"] == bundle["daily_hashes"],
                     "plant-v1 snapshots or hashes differ")
-            require(prior["days"] == [{k: v for k, v in day.items() if k not in TOOLING_ONLY}
-                    for day in bundle["days"]], "plant-v1 diagnostics differ from the controlled projection")
+            for (p_index, p_day), (c_index, c_day) in zip(archives.days(run), archives.days(direct), strict=True):
+                require(p_index == c_index and json.loads(p_day) == {
+                    k: v for k, v in json.loads(c_day).items() if k not in TOOLING_ONLY
+                }, "plant-v1 diagnostics differ from the controlled projection")
+                del p_day, c_day
             require(prior["implementation"]["resolved_parameters"] == bundle["implementation"]["resolved_parameters"],
                     "plant-v1 resolved plant vector differs")
         elif mode == "cross-compiler":
             cross = archives.records(run)
-            for field in ("snapshots", "days", "closing_state", "daily_hashes"):
+            for field in ("snapshots", "closing_state", "daily_hashes"):
                 match_numerics(cross[field], bundle[field], field)
+            if cross["day_digests"] != bundle["day_digests"]:
+                for (a_index, a_day), (b_index, b_day) in zip(archives.days(run), archives.days(direct), strict=True):
+                    require(a_index == b_index, "cross-compiler day position differs")
+                    if a_day != b_day:
+                        match_numerics(json.loads(a_day), json.loads(b_day), f"DAT {a_index + 1}")
+                    del a_day, b_day
             require(cross["scenario"] == bundle["scenario"] and cross["case_sha256"] == bundle["case_sha256"],
                     "cross-compiler input identity differs")
         else:
             raise ValueError(f"{CONTEXT}: unknown control mode {mode}")
         if mode == "noop" or mode == "repeat" or (mode == "continuation" and target == HORIZON):
-            archives.bytes(run["artifacts"]["bundle"])
+            archives.verified_path(run["artifacts"]["bundle"], run.get("_original_artifact_root"))
         day_count[mode] += 1
     return day_count
 
 
 def prefix_fingerprints(bundle, horizon):
-    return {field: hashlib.sha256(json.dumps(bundle[field][:length], sort_keys=True).encode()).hexdigest()
-            for field, length in (("snapshots", horizon + 1), ("daily_hashes", horizon + 1), ("days", horizon))}
+    fingerprint = {field: hashlib.sha256(json.dumps(bundle[field][:horizon + 1], sort_keys=True).encode()).hexdigest()
+                   for field in ("snapshots", "daily_hashes")}
+    fingerprint["days"] = hashlib.sha256(b"".join(bundle["day_digests"][:horizon])).hexdigest()
+    return fingerprint
 
 
-def preflight(bundle, receipt, archives):
+def preflight(bundle, receipt, archives, event_days):
     archive = archives.records(receipt)
     require(archive["committed_day"] == 27 and archive["case_sha256"] == bundle["case_sha256"]
             and archive["scenario"] == bundle["scenario"]
@@ -424,15 +478,15 @@ def preflight(bundle, receipt, archives):
             and (truss["kind"], truss["parent_id"], truss["attached"]) == ("truss_support", 16, True)
             and (stem["kind"], stem["axis_id"], stem["rank"], stem["attached"]) == ("internode", 0, 6, True),
             "fruit 34 fails the DAT-27 lineage or positive-stock gate")
-    require([(day["day"], e["organ_id"]) for day in archive["days"] for e in day["events"]
+    require([(dat, e["organ_id"]) for dat, events in enumerate(event_days[:27], 1) for e in events
              if e["kind"] == "fruit_set" and e["organ_id"] == 34] == [(25, 34)], "fruit 34 set timing differs")
     return {"prefix": prefix_fingerprints(archive, 27), "fruit_dm_mg": target["structural_dm_mg"],
             "reserve_ch2o_mg": opening["reserve_ch2o_mg"]}
 
 
-def load_export(bundle, reference):
+def load_export(bundle, reference, event_days):
     require(prefix_fingerprints(bundle, 27) == reference["prefix"], "LOD and matched REF DAT 0-27 prefixes differ")
-    removals = [(day["day"], event) for day in bundle["days"] for event in day["events"]
+    removals = [(dat, event) for dat, events in enumerate(event_days, 1) for event in events
                 if event["kind"] == "thin_fruit"]
     require(len(removals) == 1 and removals[0][0] == 28 and removals[0][1]["organ_id"] == 34,
             "fruit 34 was not thinned once at DAT 28")
@@ -450,16 +504,16 @@ def load_export(bundle, reference):
     return {"fruit_dm_mg": event["exported_structural_dm_mg"], "reserve_ch2o_mg": event["exported_reserve_ch2o_mg"]}
 
 
-def check_events(report_rows, bundle, case_id):
+def check_events(report_rows, bundle, case_id, depth, event_days):
     projected = []
-    for day, after in zip(bundle["days"], bundle["snapshots"][1:], strict=True):
+    for dat, (events, after) in enumerate(zip(event_days, bundle["snapshots"][1:], strict=True), 1):
         organs = {o["id"]: o for o in after["organs"]}
-        for event in day["events"]:
+        for event in events:
             organ = organs[event["organ_id"]]
-            projected.append({"dat": day["day"], "organ_kind": organ["kind"], **event,
+            projected.append({"dat": dat, "organ_kind": organ["kind"], **event,
                               **{key: organ[key] for key in ("parent_id", "axis_id", "rank", "slot")}})
     actual = [{k: v for k, v in row.items() if k not in ("case_id", "depth", "status", "synthetic")}
-              for row in report_rows if row["case_id"] == case_id and row["depth"] == 1]
+              for row in report_rows if row["case_id"] == case_id and row["depth"] == depth]
     match_numerics(actual, projected, "ordered report event history")
     return len(projected)
 
@@ -484,9 +538,9 @@ def contrast_expectations(endpoint, field):
     return values, design
 
 
-def check_tables(report, rows_by_case, depth1_cases):
-    day_rows = {(row["case_id"], row["dat"]): row for row in report["days"] if row["depth"] == 1}
-    ends = {(row["case_id"], row["metric"]): row for row in report["dat80_endpoints"] if row["depth"] == 1}
+def check_tables(report, rows_by_case, wanted, depth):
+    day_rows = {(row["case_id"], row["dat"]): row for row in report["days"] if row["depth"] == depth}
+    ends = {(row["case_id"], row["metric"]): row for row in report["dat80_endpoints"] if row["depth"] == depth}
     endpoints = {key: values[-1] for key, values in rows_by_case.items()}
     keys = set(next(iter(endpoints.values())))
     metrics = {key for key in keys if key.startswith(("attached_", "ripe_attached_", "cumulative_", "closing_reserve"))}
@@ -497,11 +551,11 @@ def check_tables(report, rows_by_case, depth1_cases):
                   "mj_per_plant": "MJ PAR per plant"}
         unit, = [name for ending, name in symbol.items() if field.endswith(ending)]
         require(report["estimand_units"][field] == unit, f"incorrect units for {field}")
-    require(len(day_rows) == len(report["days"]) == len(depth1_cases) * 81,
+    require(len(day_rows) == len(report["days"]) == len(wanted) * 81,
             "daily row coverage differs from verified cases")
-    require(len(ends) == 12 * 47, "depth-1 endpoint matrix is incomplete or duplicated")
+    require(len(ends) == 12 * 47, "endpoint matrix is incomplete or duplicated")
     for case_id in CASES:
-        if case_id not in depth1_cases:
+        if case_id not in wanted:
             require(all(ends[case_id, metric]["value"] is None and ends[case_id, metric]["status"] == "inconclusive"
                         for metric in metrics), "missing coarse endpoint appears measured")
             continue
@@ -517,8 +571,8 @@ def check_tables(report, rows_by_case, depth1_cases):
             require(observed["status"] == "valid" and observed["unit"] == report["estimand_units"][field],
                     "endpoint validation or units differ")
             close(observed["value"], endpoints[case_id][field], f"{case_id} DAT 80 {field}")
-    effects = {(row["metric"], row["contrast"]): row for row in report["contrasts"] if row["depth"] == 1}
-    require(len(effects) == 47 * 23, "depth-1 effect matrix is incomplete or duplicated")
+    effects = {(row["metric"], row["contrast"]): row for row in report["contrasts"] if row["depth"] == depth}
+    require(len(effects) == 47 * 23, "effect matrix is incomplete or duplicated")
     valid_effects = 0
     for field in sorted(metrics):
         expected, design = contrast_expectations(endpoints, field)
@@ -539,38 +593,141 @@ def check_tables(report, rows_by_case, depth1_cases):
                 close(row["interaction_via_source_effects"], source, "interaction via source effects")
                 close(row["interaction_via_demand_effects"], demand, "interaction via demand effects")
             valid_effects += 1
-    finer = [row for table in ("contrasts", "dat80_endpoints") for row in report[table] if row["depth"] in (4, 5)]
+    finer = [row for table in ("contrasts", "dat80_endpoints") for row in report[table] if row["depth"] != depth]
     require(len(finer) == 2 * (12 + 23) * 47 and
             all(r["status"] == "inconclusive" and r["value"] is None for r in finer), "missing finer estimates report values")
-    require(len(report["refinement"]) == 35 * 47 and all(row["status"] == "inconclusive"
-            and row["depth4"] is None and row["depth5"] is None and row["magnitude_pass"] is None
-            and row["direction_pass"] is None for row in report["refinement"]), "missing finer pair classified as tested")
+    require(len(report["refinement"]) == 35 * 47, "depth-4/5 refinement coverage differs")
+    for row in report["refinement"]:
+        expected = None
+        if depth == 4:
+            lookup_key = (row["quantity"], row["metric"]) if row["kind"] == "cell" else (row["metric"], row["quantity"])
+            expected = (ends if row["kind"] == "cell" else effects)[lookup_key]["value"]
+        require(row["depth4"] == expected and row["depth5"] is None
+                and row["status"] == "inconclusive" and row["magnitude_pass"] is None
+                and row["direction_pass"] is None and row["signed_change_4_minus_5"] is None,
+                "missing finer pair classified as tested")
     return valid_effects
 
 
-def check_exports(report_root, report):
+def check_csv(path, expected):
+    with path.open(encoding="utf-8", newline="") as stream:
+        records = list(csv.DictReader(stream))
+    require(len(records) == len(expected), f"CSV output row count differs in {path.name}")
+    for got, known in zip(records, expected, strict=True):
+        for field in got:
+            value = known.get(field)
+            rendered = json.dumps(value, ensure_ascii=False, sort_keys=True) if isinstance(value, (dict, list)) else (
+                "" if value is None else str(value)
+            )
+            require(got[field] == rendered, f"CSV output differs from verified JSON in {path.name}:{field}")
+
+
+def check_exports(report_root, report, depth):
     for filename, key in (("days.csv", "days"), ("endpoints.csv", "dat80_endpoints"),
                           ("contrasts.csv", "contrasts"), ("refinement.csv", "refinement"), ("events.csv", "events")):
-        with (report_root / filename).open(encoding="utf-8", newline="") as stream:
-            records = list(csv.DictReader(stream))
-        require(len(records) == len(report[key]), f"CSV output row count differs in {filename}")
-        for got, known in zip(records, report[key], strict=True):
-            for field in got:
-                value = known.get(field)
-                rendered = json.dumps(value, ensure_ascii=False, sort_keys=True) if isinstance(value, (dict, list)) else (
-                    "" if value is None else str(value)
-                )
-                require(got[field] == rendered, f"CSV output differs from verified JSON in {filename}:{field}")
+        check_csv(report_root / filename, report[key])
     html = (report_root / "index.html").read_text(encoding="utf-8")
-    require("Archived experiment evidence" in html and "Depth 1 exploration and regression" in html
+    title = "Depth 1 exploration and regression" if depth == 1 else "Depth 4 endpoints and signed effects"
+    require("Archived experiment evidence" in html and title in html
             and "whole-trajectory agreement require separate evidence" in html, "HTML coverage or scope missing")
     for row in report["dat80_endpoints"] + report["contrasts"]:
-        if row["depth"] == 1 and row["value"] is not None:
+        if row["depth"] == depth and row["value"] is not None:
             value = format(row["value"], ".12g") if isinstance(row["value"], float) else str(row["value"])
-            require(f"<td>{value}</td>" in html, "HTML lacks a measured coarse endpoint or contrast")
+            require(f"<td>{value}</td>" in html, "HTML lacks a measured endpoint or contrast")
 
 
-def execute(manifest_path, report_root, pilot, artifact_root=None):
+def check_descriptive_comparison(coarse_path, report_root, report):
+    prior = read_json(coarse_path)
+    require(prior["synthetic"] is False and identity(prior["build"]) == identity(report["build"]),
+            "depth-1 comparison baseline uses unverified evidence")
+    summary = report["depth1_vs_depth4"]
+    require(file_hash(coarse_path) == summary["coarse_report_sha256"], "depth-1 baseline hash differs")
+    baseline_states = Counter(cell["status"] for cell in prior["cells"] if cell["depth"] == 1)
+    expected_coverage = {state: baseline_states[state] for state in ("valid", "inconclusive", "invalid")}
+    require(summary.get("baseline_depth1_coverage", expected_coverage) == expected_coverage,
+            "archived depth-1 coverage differs from the baseline")
+    rows = {(row["kind"], row["quantity"], row["metric"]): row for row in summary["comparison"]}
+    require(len(rows) == len(summary["comparison"]) == 1645, "descriptive comparison coverage differs")
+    matched = 0
+    for kind, table, column in (("cell", "dat80_endpoints", "case_id"),
+                                ("contrast", "contrasts", "contrast")):
+        baseline = {(row[column], row["metric"]): row for row in prior[table] if row["depth"] == 1}
+        for fine in report[table]:
+            if fine["depth"] != 4:
+                continue
+            original = baseline[fine[column], fine["metric"]]
+            measured = rows[kind, fine[column], fine["metric"]]
+            require(measured["depth1"] == original["value"] and measured["depth4"] == fine["value"]
+                    and measured["unit"] == original["unit"] == fine["unit"], "descriptive operand or unit differs")
+            if original["status"] == fine["status"] == "valid":
+                change = fine["value"] - original["value"]
+                close(measured["signed_change_4_minus_1"], change, "descriptive signed depth difference")
+                close(measured["abs_change"], abs(change), "descriptive absolute depth difference")
+                require(measured["status"] == "valid", "available descriptive comparison status differs")
+                matched += 1
+            else:
+                require(measured["signed_change_4_minus_1"] is None and measured["status"] == "inconclusive",
+                        "missing comparison has a numerical difference")
+            require("magnitude_pass" not in measured and "direction_pass" not in measured,
+                    "depth-1/depth-4 comparison claims prospective acceptance")
+
+    dimensions = ("kind", "organ_id", "organ_kind", "parent_id", "axis_id", "rank", "slot")
+    changes = Counter()
+    for history in summary["event_histories"]:
+        case = history["case_id"]
+        old = [(tuple(row[field] for field in dimensions), row["dat"]) for row in prior["events"]
+               if row["case_id"] == case and row["depth"] == 1]
+        new = [(tuple(row[field] for field in dimensions), row["dat"]) for row in report["events"]
+               if row["case_id"] == case and row["depth"] == 4]
+        if not new:
+            require(history["status"] == "inconclusive" and history["changed_events"] is None,
+                    "missing case received a descriptive event verdict")
+            continue
+        require(history["status"] == "valid" and history["ordered_history_equal"] == (old == new),
+                "event sequence agreement flag differs")
+        old, new = dict(old), dict(new)
+        expected = {(key, old.get(key), new.get(key)) for key in old.keys() | new.keys()
+                    if old.get(key) != new.get(key)}
+        actual = {(tuple(row[field] for field in dimensions), row["dat1"], row["dat4"])
+                  for row in history["changed_events"]}
+        require(actual == expected and len(actual) == len(history["changed_events"]), "event timing changes differ")
+        changes[case] = len(actual)
+    require({item["case_id"] for item in summary["event_histories"]} == CASES, "event comparison case coverage differs")
+    check_csv(report_root / "depth1-vs-depth4.csv", summary["comparison"])
+    check_csv(report_root / "depth1-vs-depth4-events.csv", [
+        {"case_id": entry["case_id"], "status": entry["status"], **event}
+        for entry in summary["event_histories"] for event in entry["changed_events"] or []
+    ])
+    return {"matched_endpoint_and_contrast_changes": matched, "event_changes_by_case": dict(changes)}
+
+
+def audit_case(root, case_id, run_group, report_events, depth, reference=None):
+    global CONTEXT
+    CONTEXT = case_id
+    archives = Archives(root)
+    require(all(run["status"] == "completed" and run["validation"]["status"] == "valid"
+                and run["committed_day"] == run["target_day"] and run["process"]["exit_code"] == 0 for run in run_group),
+            "case receipt failed or remained unavailable")
+    direct, = [run for run in run_group if run["mode"] == "direct"]
+    scenario = direct["artifacts"]["scenario"]
+    ar = safe_path(direct.get("_original_artifact_root", root), scenario["path"])
+    require(file_hash(ar) == scenario["sha256"] == direct["input_raw_sha256"],
+            "direct original input differs from archived input")
+    bundle = archives.records(direct)
+    require(read_json(ar) == bundle["scenario"], "embedded native input differs from archived input")
+    daily, event_days = trajectory(bundle, direct, archives.days(direct))
+    count = check_events(report_events, bundle, case_id, depth, event_days)
+    controls = check_controls(bundle, direct, run_group, archives, {run["run_id"]: run for run in run_group})
+    ref_result, removal = None, None
+    if "-REF-" in case_id:
+        ref, = [run for run in run_group if run["mode"] == "preflight"]
+        ref_result = preflight(bundle, ref, archives, event_days)
+    elif "-LOD-" in case_id:
+        removal = load_export(bundle, reference, event_days)
+    return daily, count, controls, ref_result, removal, set(archives.verified)
+
+
+def execute(manifest_path, report_root, pilot, artifact_root=None, depth=1, coarse_report=None, workers=1):
     global CONTEXT
     root = artifact_root.resolve() if artifact_root else manifest_path.resolve().parent
     CONTEXT = str(root)
@@ -581,55 +738,61 @@ def execute(manifest_path, report_root, pilot, artifact_root=None):
     require(report["schema_version"] == "controlled-report-1" and report["synthetic"] is False,
             "expected actual controlled report")
     require(identity(report["build"]) == identity(manifest["build"]), "report primary build identity differs")
+    if "aggregate" in manifest:
+        aggregate = manifest["aggregate"]
+        require(report["aggregate_provenance"] == aggregate, "report aggregate source custody differs")
+        require(aggregate["active_source_receipts"] ==
+                aggregate["unique_active_receipts"] + len(aggregate["extra_preflights"]),
+                "aggregate source receipt and duplicate counts do not reconcile")
     for build in (manifest["build"], manifest["cross_build"]):
         if build is not None:
             compiler, sha = identity(build)
             require(file_hash(Path(build["executable_path"])) == sha, f"verified {compiler} executable bytes differ")
-    receipts, planned = load_receipts(root, manifest)
+    receipts, planned = load_receipts(root, manifest, depth)
     wanted = {PILOT} if pilot else CASES
     measured = {rec["case_id"] for rec in receipts.values()
                 if rec["status"] == "completed" and rec["validation"]["status"] == "valid" and rec["mode"] == "direct"}
     require(measured == wanted, f"direct case coverage differs: {sorted(measured)}")
     if not pilot:
-        require(planned == 0, "depth-1 matrix still includes planned receipts")
-    archives = Archives(root)
+        require(planned == 0, "matrix still includes planned receipts")
+    verified_archives = set()
     event_count, days_by_case, refs, removals, controls = 0, {}, {}, {}, Counter()
-    for case_id in sorted(wanted, key=lambda identifier: ("-LOD-" in identifier, identifier)):
-        CONTEXT = case_id
-        run_group = [run for run in receipts.values() if run["case_id"] == case_id]
-        require(all(run["status"] == "completed" and run["validation"]["status"] == "valid"
-                    and run["committed_day"] == run["target_day"] and run["process"]["exit_code"] == 0 for run in run_group),
-                "case receipt failed or remained unavailable")
-        direct, = [run for run in run_group if run["mode"] == "direct"]
-        scenario = direct["artifacts"]["scenario"]
-        ar = safe_path(root, scenario["path"])
-        require(file_hash(ar) == scenario["sha256"] == direct["input_raw_sha256"],
-                "direct original input differs from archived input")
-        bundle = archives.records(direct)
-        require(read_json(ar) == bundle["scenario"], "embedded native input differs from archived input")
-        days_by_case[case_id] = trajectory(bundle, direct)
-        event_count += check_events(report["events"], bundle, case_id)
-        crossed = check_controls(bundle, direct, run_group, archives, receipts)
-        controls.update(crossed)
-        if "-REF-" in case_id:
-            ref, = [run for run in run_group if run["mode"] == "preflight"]
-            refs[case_id] = preflight(bundle, ref, archives)
-        elif "-LOD-" in case_id:
-            removals[case_id] = load_export(bundle, refs[case_id.replace("-LOD-", "-REF-")])
-        del bundle
+    groups = [{case_id: [run for run in receipts.values() if run["case_id"] == case_id]
+               for case_id in sorted(wanted) if ("-LOD-" in case_id) == loads} for loads in (False, True)]
+    with ProcessPoolExecutor(max_workers=workers) if workers > 1 else nullcontext() as pool:
+        for group in groups:
+            pending = {}
+            for case_id, runs in group.items():
+                reference = refs.get(case_id.replace("-LOD-", "-REF-"))
+                require("-LOD-" not in case_id or reference is not None, "corresponding REF preflight is absent")
+                events = [row for row in report["events"] if row["case_id"] == case_id and row["depth"] == depth]
+                args = (root, case_id, runs, events, depth, reference)
+                pending[case_id] = pool.submit(audit_case, *args) if pool else audit_case(*args)
+            for case_id, result in pending.items():
+                daily, count, checks, preflight_record, removal, archives = result.result() if pool else result
+                days_by_case[case_id] = daily
+                event_count += count
+                controls.update(checks)
+                verified_archives.update(archives)
+                if preflight_record is not None:
+                    refs[case_id] = preflight_record
+                if removal is not None:
+                    removals[case_id] = removal
     CONTEXT = "actual report artifacts"
     require(controls["plant-v1"] == (1 if pilot else 3), "matched D1S1 plant-v1 parity is incomplete")
     if manifest["cross_build"] is not None:
         require(controls["cross-compiler"] == len(wanted), "requested cross-compiler evidence is incomplete")
-    effect_count = check_tables(report, days_by_case, wanted)
-    check_exports(report_root, report)
-    return {"synthetic": False, "cases": sorted(wanted), "daily_rows": sum(map(len, days_by_case.values())),
+    effect_count = check_tables(report, days_by_case, wanted, depth)
+    check_exports(report_root, report, depth)
+    descriptive = check_descriptive_comparison(coarse_report, report_root, report) if coarse_report else None
+    return {"synthetic": False, "depth": depth, "cases": sorted(wanted), "daily_rows": sum(map(len, days_by_case.values())),
             "event_rows": event_count, "endpoint_checks": 47 * len(wanted), "signed_contrast_checks": effect_count,
             "receipt_counts": dict(Counter(run["mode"] for run in receipts.values())), "planned_receipts": planned,
-            "same_build_plant_and_cross_checks": dict(controls), "unique_verified_archives": len(archives.verified),
+            "same_build_plant_and_cross_checks": dict(controls), "unique_verified_archives": len(verified_archives),
             "preflights": {key: {k: v for k, v in record.items() if k != "prefix"} for key, record in refs.items()},
             "thinning": removals, "unresolved_depth45_pairs": len(report["refinement"]),
-            "scope": "Actual depth-1 controlled exploration and regression evidence"}
+            "descriptive_depth1_to_depth4": descriptive,
+            "scope": f"Actual depth-{depth} controlled results, with depth-4/5 refinement unverified"}
 
 
 def main():
@@ -639,9 +802,14 @@ def main():
     parser.add_argument("--artifact-root", type=Path, help="override artifact root for an archived manifest copy")
     parser.add_argument("--out", type=Path, required=True, help="new audit JSON destination")
     parser.add_argument("--pilot", action="store_true", help="audit only the initial complete REF-D1S1 recipe")
+    parser.add_argument("--depth", type=int, choices=(1, 4), default=1)
+    parser.add_argument("--coarse-report", type=Path, help="archived depth-1 report.json")
+    parser.add_argument("--workers", type=int, default=1, help="parallel read-only case audits")
     args = parser.parse_args()
+    require(1 <= args.workers <= 61, "audit worker count must be between 1 and 61")
     require(not args.out.exists(), "audit output already exists")
-    findings = execute(args.manifest, args.report, args.pilot, args.artifact_root)
+    findings = execute(args.manifest, args.report, args.pilot, args.artifact_root, args.depth,
+                       args.coarse_report, args.workers)
     with args.out.open("x", encoding="utf-8") as file:
         json.dump(findings, file, indent=2, allow_nan=False)
         file.write("\n")

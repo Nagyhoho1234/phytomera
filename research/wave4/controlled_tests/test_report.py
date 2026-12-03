@@ -493,3 +493,110 @@ def test_failed_finer_receipts_classify_coverage(tmp_path, code, process, expect
     scenario.write_bytes(b"synthetic TAMPERED scenario fixture")
     with pytest.raises(report.EvidenceError, match="artifact (size|hash) mismatch"):
         report.validate_receipt(receipt, manifest, descriptors, root)
+
+
+def test_descriptive_coarse_comparison_and_depth4_html(tmp_path):
+    case_id = "CTRLPLANT-REF-D1S1"
+    metric = "attached_structure_dm_mg"
+    root = tmp_path.resolve()
+    reports = {}
+    manifest = root / "manifest.json"
+    manifest.write_text(json.dumps({"schema_version": "controlled-experiment-1", "synthetic": True,
+                                    "build": None, "cases": [], "runs": []}), encoding="utf-8")
+    for depth, endpoint, effect, dat in ((1, 120, -5, 28), (4, 115, -8, 29)):
+        data = report.build_report(manifest, root / f"report{depth}")
+        cell = next(row for row in data["cells"] if row["case_id"] == case_id and row["depth"] == depth)
+        cell["status"] = "valid"
+        row = next(row for row in data["dat80_endpoints"]
+                   if row["case_id"] == case_id and row["depth"] == depth and row["metric"] == metric)
+        row.update(value=endpoint, status="valid")
+        change = next(row for row in data["contrasts"]
+                      if row["depth"] == depth and row["metric"] == metric and row["contrast"] == "REF S at D1")
+        change.update(value=effect, status="valid")
+        data["events"] = [{"case_id": case_id, "depth": depth, "dat": dat, "kind": "natural_shedding",
+                           "organ_id": 17, "organ_kind": "leaf", "parent_id": 16, "rank": 6, "axis_id": 0, "slot": 1}]
+        reports[depth] = data
+    depth4 = reports[4]
+    depth4["depth1_vs_depth4"] = report.compare_coarse_reports(reports[1], depth4, "a" * 64)
+    comparison = depth4["depth1_vs_depth4"]
+    observed = [row for row in comparison["comparison"] if row["status"] == "valid"]
+    assert len(observed) == 2 and len(comparison["comparison"]) == 35 * 47
+    assert comparison["baseline_depth1_coverage"] == {"valid": 1, "inconclusive": 11, "invalid": 0}
+    assert {row["kind"]: row["signed_change_4_minus_1"] for row in observed} == {"cell": -5, "contrast": -3}
+    assert all("magnitude_pass" not in row for row in observed)
+    histories = [item for item in comparison["event_histories"] if item["status"] == "valid"]
+    assert len(histories) == 1 and not histories[0]["ordered_history_equal"]
+    event, = histories[0]["changed_events"]
+    assert (event["organ_id"], event["dat1"], event["dat4"]) == (17, 28, 29)
+    assert all(row["status"] == "inconclusive" for row in depth4["refinement"])
+    report.publish_report(depth4, root, root / "compared")
+    rendered = (root / "compared/index.html").read_text(encoding="utf-8")
+    assert "Depth 4 endpoints and signed effects" in rendered and "<td>115</td>" in rendered
+    assert "Descriptive depth 1 to 4 change" in rendered and "<td>-3</td>" in rendered
+    assert "archived depth-1 report supplies 1 valid baseline cell " in rendered
+    assert (root / "compared/depth1-vs-depth4.csv").is_file()
+    assert (root / "compared/depth1-vs-depth4-events.csv").is_file()
+
+
+def test_parallel_manifest_keeps_origin_and_detects_conflicting_preflight(tmp_path):
+    sys.path.insert(0, str(WAVE4 / "parallel_execution"))
+    from merge_reports import aggregate_manifests
+
+    pytest.importorskip("controlled_runner")
+    camp = tmp_path.resolve()
+    case_id = "CTRLPLANT-REF-D1S1"
+    build = {"executable_sha256": "a" * 64, "source_revision": "a" * 40, "compiler": "test fixture"}
+    preflight = {"run_id": "ref-preflight", "case_id": case_id, "depth": 4, "mode": "preflight",
+                 "target_day": 27, "status": "planned", "depends_on": []}
+    pending = {**preflight, "run_id": "ref-direct", "mode": "direct", "target_day": 80}
+
+    def artifacts(source, bundle_data):
+        (source / "archives").mkdir(parents=True)
+        for file in ("scenario.json", "stdout.txt", "stderr.txt"):
+            (source / file).write_text(file, encoding="utf-8")
+        raw_sha = hashlib.sha256(bundle_data).hexdigest()
+        archive = source / f"archives/{raw_sha}.csrun.gz"
+        archive.write_bytes(gzip.compress(bundle_data, mtime=0))
+        data = {"bundle": archive, "scenario": source / "scenario.json",
+                "stdout": source / "stdout.txt", "stderr": source / "stderr.txt"}
+        records = {role: {"path": path.relative_to(source).as_posix(), "sha256": report.digest_file(path),
+                          "size_bytes": path.stat().st_size} for role, path in data.items()}
+        records["bundle"].update(compression="gzip", raw_sha256=raw_sha, raw_size_bytes=len(bundle_data))
+        return records
+
+    def write_source(source, plan, bundle_payload):
+        stored = artifacts(source, bundle_payload)
+        input_hash = stored["scenario"]["sha256"]
+        descriptor = {"case_id": case_id, "depth": 4, "input_raw_sha256": input_hash}
+        receipt = {**preflight, "synthetic": True, "status": "completed", "committed_day": 27,
+                   "schema_version": "controlled-run-receipt-1", "input_raw_sha256": input_hash,
+                   "case_sha256": "d" * 64, "build": build, "validation": {"status": "valid", "checks": []},
+                   "process": {"exit_code": 0}, "errors": [], "artifacts": stored}
+        receipt_path = source / "receipt.json"
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        manifest = {"schema_version": "controlled-experiment-1", "synthetic": True,
+                    "base_revision": "b8fa660", "base_file_sha256": "f" * 64,
+                    "build": build, "cross_build": None, "cases": [descriptor], "plan": plan,
+                    "runs": ["receipt.json", *plan[1:]], "receipt_sha256": {"receipt.json": report.digest_file(receipt_path)}}
+        source_path = source / "manifest.json"
+        source_path.write_text(json.dumps(manifest), encoding="utf-8")
+        return source_path
+
+    first = write_source(camp / "pilot", [preflight, pending], b"synthetic immutable bundle")
+    second = write_source(camp / "case-ref", [preflight], b"synthetic immutable bundle")
+    conflicting = write_source(camp / "case-lod", [preflight], b"different synthetic native bytes")
+    result = aggregate_manifests([first, second], camp / "aggregate.json", artifact_workers=2)
+    assert result["execution_status"] == "inconclusive"
+    assert result["runs"] == ["pilot/receipt.json", pending]
+    assert result["receipt_artifact_roots"] == {"pilot/receipt.json": "pilot"}
+    origin = result["aggregate"]
+    assert origin["active_source_receipts"] == 2 and origin["unique_active_receipts"] == 1
+    duplicate, = origin["extra_preflights"]
+    assert duplicate["retained"]["path"] == "pilot/receipt.json"
+    assert duplicate["duplicate"]["path"] == "case-ref/receipt.json"
+    assert (camp / duplicate["duplicate"]["path"]).is_file()
+    assert not (camp / "archives").exists()
+
+    with pytest.raises(report.EvidenceError, match="duplicate receipt conflicts"):
+        aggregate_manifests([first, conflicting], camp / "conflicting.json")
+    assert not (camp / "conflicting.json").exists()

@@ -12,6 +12,8 @@ import os
 import re
 import zlib
 from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from contextlib import nullcontext
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
@@ -148,7 +150,7 @@ def receipt_path(root, relative):
     return candidate
 
 
-def checked_artifacts(root, receipt, verified_archives=None):
+def checked_artifacts(root, receipt, verified_archives=None, archive_executor=None, archive_checks=None):
     if verified_archives is None:
         verified_archives = {}
     paths = {}
@@ -172,10 +174,20 @@ def checked_artifacts(root, receipt, verified_archives=None):
             need(record["path"] == f"archives/{raw_sha}.csrun.gz", f"noncanonical path for {role} archive")
             fingerprint = stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino, stat.st_size
             identity = json.dumps(record, sort_keys=True, allow_nan=False)
-            if verified_archives.get(path) != (fingerprint, identity):
+            cached = verified_archives.get(path)
+            if cached is None or cached[:2] != (fingerprint, identity):
                 from controlled_runner import verify_bundle_archive
-                verify_bundle_archive(path, record)
-                verified_archives[path] = fingerprint, identity
+                future = None
+                if archive_executor:
+                    future = archive_executor.submit(verify_bundle_archive, path, record)
+                else:
+                    verify_bundle_archive(path, record)
+                cached = verified_archives[path] = fingerprint, identity, future
+            if cached[2] is not None:
+                if archive_checks is None:
+                    cached[2].result()
+                else:
+                    archive_checks.append(cached[2])
         else:
             need("raw_sha256" not in record and "raw_size_bytes" not in record,
                  f"unexpected archived raw identity for {role} artifact")
@@ -791,7 +803,8 @@ def effective_status(receipt):
     return "inconclusive"
 
 
-def validate_receipt(receipt, manifest, descriptors, root, verified_archives=None):
+def validate_receipt(receipt, manifest, descriptors, root, verified_archives=None, archive_executor=None,
+                     archive_checks=None):
     status = effective_status(receipt)
     need(receipt["schema_version"] == "controlled-run-receipt-1", "unknown receipt schema")
     need(type(receipt["synthetic"]) is bool and receipt["synthetic"] == manifest["synthetic"],
@@ -802,7 +815,7 @@ def validate_receipt(receipt, manifest, descriptors, root, verified_archives=Non
          "receipt case/input identity mismatch")
     build = manifest.get("cross_build") if receipt["mode"] == "cross-compiler" else manifest.get("build")
     need(build_identity(receipt["build"]) == build_identity(build), "receipt build differs from experiment")
-    paths = checked_artifacts(root, receipt, verified_archives)
+    paths = checked_artifacts(root, receipt, verified_archives, archive_executor, archive_checks)
     if status == "valid":
         need(receipt["mode"] in ("direct", "preflight", "repeat", "checkpoint", "continuation", "noop",
                                  "plant-v1", "cross-compiler"), "unknown run mode")
@@ -837,14 +850,30 @@ def same_plan(actual, expected):
             need(actual.get(key) == expected[key], f"receipt differs from its plan: {key}")
 
 
-def receipt_index(manifest, descriptors, root):
+def audit_receipt_bundle(receipt, bundle_path, scenario_path):
+    scenario = load_small(scenario_path)
+    audit = audit_bundle(bundle_path, receipt, scenario, scenario_path=scenario_path)
+    if receipt["mode"] == "preflight":
+        need(audit["load_preflight"]["valid"], "preflight fruit 34 lineage or stock failed")
+    return audit
+
+
+def receipt_index(manifest, descriptors, root, audit_workers=1):
     """Report each planned run, including missing and malformed receipts."""
+    need(type(audit_workers) is int and 1 <= audit_workers <= 61, "audit worker count must be between 1 and 61")
+    with ThreadPoolExecutor(max_workers=audit_workers) if audit_workers > 1 else nullcontext() as archive_pool:
+        return index_receipts(manifest, descriptors, root, audit_workers, archive_pool)
+
+
+def index_receipts(manifest, descriptors, root, audit_workers, archive_pool):
     plan = manifest.get("plan", [])
     expected = {item["run_id"]: item for item in plan}
     need(len(expected) == len(plan), "duplicate run ID in plan")
     results = {}
     unmatched = []
     verified_archives = {}
+    archive_checkpoints = {}
+    bundle_jobs = {}
     for index, entry in enumerate(manifest["runs"]):
         fallback = plan[index] if index < len(plan) else {}
         run = dict(entry) if isinstance(entry, dict) else dict(fallback)
@@ -866,15 +895,23 @@ def receipt_index(manifest, descriptors, root):
                 if expected:
                     need(bool(fallback), "receipt appears outside the experiment plan")
                     same_plan(receipt, fallback)
-                status, paths = validate_receipt(receipt, manifest, descriptors, root, verified_archives)
+                artifact_root = root
+                relative_root = manifest.get("receipt_artifact_roots", {}).get(entry)
+                need("aggregate" not in manifest or relative_root is not None,
+                     "aggregate receipt is missing its original artifact root")
+                if relative_root is not None:
+                    artifact_root = receipt_path(root, relative_root)
+                    need(artifact_root.is_dir() and path.is_relative_to(artifact_root),
+                         "aggregate receipt lies outside its original artifact root")
+                    run["artifact_root"] = relative_root
+                checks = []
+                archive_checkpoints.setdefault(receipt["run_id"], []).append(checks)
+                status, paths = validate_receipt(receipt, manifest, descriptors, artifact_root, verified_archives,
+                                                 archive_pool, checks)
                 run["audit_status"] = status
+                run["audit_scope"] = "receipt and artifacts"
                 if status == "valid" and receipt["mode"] in ("direct", "preflight"):
-                    scenario = load_small(paths["scenario"])
-                    run["bundle_audit"] = audit_bundle(paths["bundle"], receipt, scenario,
-                                                       scenario_path=paths["scenario"])
-                    if receipt["mode"] == "preflight":
-                        need(run["bundle_audit"]["load_preflight"]["valid"], "preflight fruit 34 lineage or stock failed")
-                run["audit_scope"] = "bundle accounting and artifacts" if "bundle_audit" in run else "receipt and artifacts"
+                    bundle_jobs[receipt["run_id"]] = (receipt, paths["bundle"], paths["scenario"])
             else:
                 need(isinstance(entry, dict) and entry["status"] == "planned", "unexpected planned run entry")
                 if expected:
@@ -901,6 +938,26 @@ def receipt_index(manifest, descriptors, root):
     for run_id, descriptor in expected.items():
         results.setdefault(run_id, dict(descriptor, receipt_path=None, audit_error=None,
                                         audit_status="inconclusive"))
+    for run_id, checkpoint_groups in archive_checkpoints.items():
+        run = results.get(run_id)
+        if run is None:
+            continue
+        try:
+            for checks in checkpoint_groups:
+                for future in checks:
+                    future.result()
+        except (EOFError, OSError, KeyError, TypeError, ValueError, OverflowError, zlib.error) as error:
+            run.update(audit_status="invalid", audit_error=str(error))
+    audits = {run_id: job for run_id, job in bundle_jobs.items() if results[run_id]["audit_status"] == "valid"}
+    with ProcessPoolExecutor(max_workers=audit_workers) if audit_workers > 1 and audits else nullcontext() as pool:
+        pending = {run_id: pool.submit(audit_receipt_bundle, *job) for run_id, job in audits.items()} if pool else {}
+        for run_id, job in audits.items():
+            run = results[run_id]
+            try:
+                run["bundle_audit"] = pending[run_id].result() if pool else audit_receipt_bundle(*job)
+                run["audit_scope"] = "bundle accounting and artifacts"
+            except (EOFError, OSError, KeyError, TypeError, ValueError, OverflowError, zlib.error) as error:
+                run.update(audit_status="invalid", audit_error=str(error))
     check_exact_replays(results)
     return results, unmatched
 
@@ -1139,6 +1196,64 @@ def refinement_rows(cells, contrasts, synthetic):
     return rows
 
 
+def compare_discrete_events(events_low, events_high, low_depth, high_depth):
+    fields = ("kind", "organ_id", "organ_kind", "parent_id", "axis_id", "rank", "slot")
+    low = [(tuple(row[field] for field in fields), row["dat"]) for row in events_low]
+    high = [(tuple(row[field] for field in fields), row["dat"]) for row in events_high]
+    by_low, by_high = dict(low), dict(high)
+    return low == high, [
+        {**dict(zip(fields, key, strict=True)), f"dat{low_depth}": by_low.get(key),
+         f"dat{high_depth}": by_high.get(key)}
+        for key in sorted(by_low.keys() | by_high.keys()) if by_low.get(key) != by_high.get(key)
+    ]
+
+
+def compare_coarse_reports(coarse, current, coarse_digest):
+    need(coarse["schema_version"] == "controlled-report-1" and coarse["synthetic"] == current["synthetic"],
+         "coarse report schema or evidence type differs")
+    if not current["synthetic"]:
+        need(build_identity(coarse["build"]) == build_identity(current["build"]), "coarse report primary build differs")
+        need(coarse.get("cross_build") is None or current.get("cross_build") is None or
+             build_identity(coarse["cross_build"]) == build_identity(current["cross_build"]),
+             "coarse report cross build differs")
+    need(coarse["estimand_units"] == current["estimand_units"], "coarse report estimand units differ")
+    comparisons = []
+    for kind, table, column in (("cell", "dat80_endpoints", "case_id"),
+                                ("contrast", "contrasts", "contrast")):
+        baseline = {(row[column], row["metric"]): row for row in coarse[table] if row["depth"] == 1}
+        for row in current[table]:
+            if row["depth"] != 4:
+                continue
+            original = baseline.get((row[column], row["metric"]), {})
+            x1, x4 = original.get("value"), row["value"]
+            state1, state4 = original.get("status", "inconclusive"), row["status"]
+            status = evidence_status([state1, state4])
+            if status == "valid" and (x1 is None or x4 is None):
+                status = "inconclusive"
+            difference = x4 - x1 if status == "valid" else None
+            if difference is not None:
+                need(math.isfinite(difference), "nonfinite depth-1 versus depth-4 comparison")
+            comparisons.append({"kind": kind, "quantity": row[column], "metric": row["metric"], "unit": row["unit"],
+                                "depth1": x1, "depth4": x4, "depth1_status": state1, "depth4_status": state4,
+                                "signed_change_4_minus_1": difference, "abs_change": abs(difference)
+                                if difference is not None else None, "status": status, "synthetic": current["synthetic"]})
+    index1 = {cell["case_id"]: cell["status"] for cell in coarse["cells"] if cell["depth"] == 1}
+    index4 = {cell["case_id"]: cell["status"] for cell in current["cells"] if cell["depth"] == 4}
+    histories = []
+    for case_id in CASE_IDS:
+        state = evidence_status([index1.get(case_id, "inconclusive"), index4.get(case_id, "inconclusive")])
+        history = {"case_id": case_id, "status": state, "ordered_history_equal": None, "changed_events": None}
+        if state == "valid":
+            old = [row for row in coarse["events"] if row["depth"] == 1 and row["case_id"] == case_id]
+            now = [row for row in current["events"] if row["depth"] == 4 and row["case_id"] == case_id]
+            history["ordered_history_equal"], history["changed_events"] = compare_discrete_events(old, now, 1, 4)
+        histories.append(history)
+    baseline_counts = Counter(index1.values())
+    baseline_coverage = {state: baseline_counts[state] for state in ("valid", "inconclusive", "invalid")}
+    return {"coarse_report_sha256": coarse_digest, "baseline_depth1_coverage": baseline_coverage,
+            "comparison": comparisons, "event_histories": histories}
+
+
 def compare_histories(cells, synthetic):
     comparisons = []
     daily = []
@@ -1151,17 +1266,9 @@ def compare_histories(cells, synthetic):
         comparisons.append(row)
         if not a or not b:
             continue
-        def signature(event):
-            return tuple(event[key] for key in ("kind", "organ_id", "organ_kind", "parent_id", "axis_id", "rank", "slot"))
-        events4 = {signature(event): event["dat"] for event in a["events"]}
-        events5 = {signature(event): event["dat"] for event in b["events"]}
-        row["ordered_history_equal"] = [(signature(e), e["dat"]) for e in a["events"]] == [
-            (signature(e), e["dat"]) for e in b["events"]]
-        row["changed_events"] = [
-            {"kind": key[0], "organ_id": key[1], "organ_kind": key[2], "parent_id": key[3],
-             "axis_id": key[4], "rank": key[5], "slot": key[6], "dat4": events4.get(key), "dat5": events5.get(key)}
-            for key in sorted(events4.keys() | events5.keys()) if events4.get(key) != events5.get(key)
-        ]
+        row["ordered_history_equal"], row["changed_events"] = compare_discrete_events(
+            a["events"], b["events"], 4, 5
+        )
         for metric, unit in DAY_UNITS.items():
             measured = [(u[metric] - v[metric], u["dat"]) for u, v in zip(a["days"], b["days"], strict=False)
                         if u.get(metric) is not None and v.get(metric) is not None]
@@ -1283,19 +1390,33 @@ summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
     '<h2 id="results">DAT-80 endpoints and signed contrasts</h2>',
     "<p>Magnitude uses the larger of the prespecified absolute and relative allowances. "
     "A direction-class change fails agreement even when magnitude passes.</p>"]
+    if "depth1_vs_depth4" in report:
+        baseline = report["depth1_vs_depth4"]["baseline_depth1_coverage"]
+        noun = "cell" if baseline["valid"] == 1 else "cells"
+        scope = ("<p>The coverage table counts only receipts in this experiment manifest. "
+                 f"The archived depth-1 report supplies {baseline['valid']} valid baseline {noun} "
+                 "for the descriptive depth-1 to depth-4 comparison.</p>")
+        parts.insert(-2, scope)
     for metric, unit in report["estimand_units"].items():
         rows = [r for r in report["refinement"] if r["metric"] == metric]
         parts.append(f'<details><summary>{html.escape(metric.replace("_", " "))} · {html.escape(unit)}</summary>')
-        coarse = [
-            {"kind": "cell", "quantity": row["case_id"], "value": row["value"], "status": row["status"]}
-            for row in report["dat80_endpoints"] if row["depth"] == 1 and row["metric"] == metric
-        ] + [
-            {"kind": "contrast", "quantity": row["contrast"], "value": row["value"], "status": row["status"]}
-            for row in report["contrasts"] if row["depth"] == 1 and row["metric"] == metric
-        ]
-        if any(row["value"] is not None for row in coarse):
-            parts.append('<h3>Depth 1 exploration and regression</h3><div class="scroll">')
-            parts.append(table(("kind", "quantity", "value", "status"), coarse))
+        for depth, title in ((1, "Depth 1 exploration and regression"), (4, "Depth 4 endpoints and signed effects")):
+            measured = [
+                {"kind": "cell", "quantity": row["case_id"], "value": row["value"], "status": row["status"]}
+                for row in report["dat80_endpoints"] if row["depth"] == depth and row["metric"] == metric
+            ] + [
+                {"kind": "contrast", "quantity": row["contrast"], "value": row["value"], "status": row["status"]}
+                for row in report["contrasts"] if row["depth"] == depth and row["metric"] == metric
+            ]
+            if any(row["value"] is not None for row in measured):
+                parts.append(f'<h3>{title}</h3><div class="scroll">')
+                parts.append(table(("kind", "quantity", "value", "status"), measured))
+                parts.append("</div>")
+        if "depth1_vs_depth4" in report:
+            pairs = [row for row in report["depth1_vs_depth4"]["comparison"] if row["metric"] == metric]
+            parts.append('<h3>Descriptive depth 1 to 4 change</h3><div class="scroll">')
+            parts.append(table(("kind", "quantity", "depth1", "depth4", "signed_change_4_minus_1",
+                                "abs_change", "status"), pairs))
             parts.append("</div>")
         parts.append('<h3>Depth 4 and 5 refinement</h3><div class="scroll">')
         parts.append(table(("kind", "quantity", "depth4", "depth5", "signed_change_4_minus_5",
@@ -1309,6 +1430,19 @@ summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
         histories.append({**row, "changed_count": len(row["changed_events"])
                           if row["changed_events"] is not None else None})
         changes.extend({"case_id": row["case_id"], **event} for event in row["changed_events"] or [])
+    if "depth1_vs_depth4" in report:
+        coarse_histories = report["depth1_vs_depth4"]["event_histories"]
+        differences = [{"case_id": row["case_id"], **event}
+                       for row in coarse_histories for event in row["changed_events"] or []]
+        parts.extend(('<h2>Descriptive depth 1 to 4 comparison</h2>',
+                      '<p>Signed differences use depth 4 minus depth 1. The depth-4/5 acceptance '
+                      'tolerances apply only to depths 4 and 5.</p>',
+                      '<p><a href="depth1-vs-depth4.csv">Endpoint and contrast changes</a> ? '
+                      '<a href="depth1-vs-depth4-events.csv">Event changes</a></p><div class="scroll">',
+                      table(("case_id", "status", "ordered_history_equal"), coarse_histories),
+                      '</div><details><summary>Changed event identities or days</summary><div class="scroll">',
+                      table(("case_id", "kind", "organ_id", "organ_kind", "parent_id", "axis_id",
+                             "rank", "slot", "dat1", "dat4"), differences), "</div></details>"))
     parts.extend(('<h2 id="events">Discrete histories at depths 4 and 5</h2><div class="scroll">',
                   table(("case_id", "status", "ordered_history_equal", "changed_count"), histories),
                   '</div><details><summary>Changed event identities or days</summary><div class="scroll">',
@@ -1319,9 +1453,23 @@ summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
                   f'<p>Cross build <code>{html.escape(json.dumps(report["cross_build"], ensure_ascii=False))}</code></p>',
                   '<div class="scroll">',
                   table(("run_id", "mode", "target_day", "committed_day", "audit_status", "audit_error",
-                         "input_raw_sha256", "case_sha256", "receipt_path", "artifacts"),
+                         "input_raw_sha256", "case_sha256", "receipt_path", "artifact_root", "artifacts"),
                         report["evidence_receipts"], links),
-                  "</div></main></html>"))
+                  "</div>"))
+    if "aggregate_provenance" in report:
+        provenance = report["aggregate_provenance"]
+        parts.extend((
+            "<h3>Original case evidence</h3>",
+            f'<p>{provenance["active_source_receipts"]} source receipts and '
+            f'{provenance["unique_active_receipts"]} unique active receipt IDs.</p>',
+            '<div class="scroll">',
+            table(("path", "sha256", "counts"), provenance["sources"]),
+            "</div><details><summary>Byte-identical duplicate preflight evidence</summary>",
+            '<div class="scroll">',
+            table(("run_id", "raw_sha256", "raw_size_bytes", "retained", "duplicate"), provenance["extra_preflights"]),
+            "</div></details>",
+        ))
+    parts.append("</main></html>")
     return "\n".join(parts)
 
 
@@ -1370,13 +1518,21 @@ def publish_report(report, root, output):
         write_csv(staged / "refinement.csv", report["refinement"], tuple(report["refinement"][0]))
         write_csv(staged / "daily-discrepancies.csv", report["largest_daily_discrepancies"], (
             "case_id", "metric", "unit", "dat", "signed_change_4_minus_5", "absolute_change", "status", "synthetic"))
+        if "depth1_vs_depth4" in report:
+            descriptive = report["depth1_vs_depth4"]
+            write_csv(staged / "depth1-vs-depth4.csv", descriptive["comparison"], tuple(descriptive["comparison"][0]))
+            write_csv(staged / "depth1-vs-depth4-events.csv",
+                      [{"case_id": row["case_id"], "status": row["status"], **event}
+                       for row in descriptive["event_histories"] for event in row["changed_events"] or []],
+                      ("case_id", "status", "kind", "organ_id", "organ_kind", "parent_id",
+                       "axis_id", "rank", "slot", "dat1", "dat4"))
         # Reserve the destination atomically before publishing individual files.
         output.mkdir(exist_ok=False)
         for path in staged.iterdir():
             path.rename(output / path.name)
 
 
-def build_report(manifest_path, output):
+def build_report(manifest_path, output, coarse_report_path=None, audit_workers=1):
     path = Path(manifest_path).resolve(strict=True)
     manifest = load_small(path)
     need(manifest["schema_version"] == "controlled-experiment-1" and type(manifest["synthetic"]) is bool,
@@ -1392,10 +1548,15 @@ def build_report(manifest_path, output):
     root = path.parent
     output = Path(output)
     need(not output.exists() and not output.is_symlink(), "report output root already exists")
-    runs, unmatched = receipt_index(manifest, descriptors, root)
+    runs, unmatched = receipt_index(manifest, descriptors, root, audit_workers)
     synthetic = manifest["synthetic"]
     cells = cell_index(runs, descriptors, synthetic)
     report = assemble_report(cells, runs, synthetic, manifest.get("build"), manifest.get("cross_build"), unmatched)
+    if "aggregate" in manifest:
+        report["aggregate_provenance"] = manifest["aggregate"]
+    if coarse_report_path is not None:
+        coarse_path = Path(coarse_report_path).resolve(strict=True)
+        report["depth1_vs_depth4"] = compare_coarse_reports(load_small(coarse_path), report, digest_file(coarse_path))
     publish_report(report, root, output)
     return report
 
@@ -1404,9 +1565,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True, help="controlled experiment manifest")
     parser.add_argument("--out", type=Path, required=True, help="new report directory")
+    parser.add_argument("--coarse-report", type=Path, help="depth-1 report.json for descriptive depth comparison")
+    parser.add_argument("--audit-workers", type=int, default=1, help="parallel archive checks and bundle audits")
     args = parser.parse_args(argv)
     try:
-        report = build_report(args.manifest, args.out)
+        report = build_report(args.manifest, args.out, args.coarse_report, args.audit_workers)
     except (EvidenceError, OSError, KeyError, TypeError, ValueError, OverflowError) as error:
         parser.error(str(error))
     label = "experiment evidence report" if has_completed_bundle(report) else "coverage report"

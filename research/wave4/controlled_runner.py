@@ -40,9 +40,8 @@ NATIVE_WRITE_MARGIN = 32 * BLOCK_BYTES
 FULL_RAW_ESTIMATE = {1: 64_000_000, 4: 600_000_000, 5: 2_000_000_000}
 ARCHIVE_FRACTION_ESTIMATE = 0.05
 PILOT_CASE = "CTRLPLANT-REF-D1S1"
-PILOT_DEPTH = 1
-DEPTH_ONE_CASES = {
-    (f"CTRLPLANT-{treatment}-D{demand}S{source}", 1)
+CANONICAL_CASE_IDS = {
+    f"CTRLPLANT-{treatment}-D{demand}S{source}"
     for treatment in ("REF", "SHA", "LOD") for demand in range(2) for source in range(2)
 }
 DAY_EXTRAS = {
@@ -408,11 +407,14 @@ def plan_experiment(input_root, cases=None, depths=None, *, cross=False, synthet
     recipe = _recipe(selected, preflights, cross)
     pilot = None
     if pilot_first:
-        require(DEPTH_ONE_CASES <= set(selected), "--pilot-first requires all twelve depth-1 cases")
-        pilot_runs = [run for run in recipe if (run["case_id"], run["depth"]) == (PILOT_CASE, PILOT_DEPTH)]
+        selected_depths = {depth for _, depth in selected}
+        require(len(selected_depths) == 1 and {case_id for case_id, _ in selected} == CANONICAL_CASE_IDS,
+                "--pilot-first requires all twelve canonical cases at a single depth")
+        pilot_depth = next(iter(selected_depths))
+        pilot_runs = [run for run in recipe if (run["case_id"], run["depth"]) == (PILOT_CASE, pilot_depth)]
         pilot_ids = [run["run_id"] for run in pilot_runs]
         recipe = pilot_runs + [run for run in recipe if run["run_id"] not in pilot_ids]
-        pilot = {"case_id": PILOT_CASE, "depth": PILOT_DEPTH, "run_ids": pilot_ids}
+        pilot = {"case_id": PILOT_CASE, "depth": pilot_depth, "run_ids": pilot_ids}
     return {
         "schema_version": "controlled-experiment-1", "synthetic": synthetic,
         "build": None, "cross_build": None,
@@ -1518,7 +1520,7 @@ def main(argv=None):
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--plan-cross", action="store_true", help="include the optional cross-compiler recipe in a dry run")
     parser.add_argument("--resume", action="store_true")
-    parser.add_argument("--pilot-first", action="store_true", help="schedule the complete REF-D1S1 depth-1 pilot first")
+    parser.add_argument("--pilot-first", action="store_true", help="schedule the REF-D1S1 pilot on a full single-depth matrix")
     parser.add_argument("--stop-after-pilot", action="store_true", help="pause after the pilot and retain the full plan")
     parser.add_argument("--synthetic", action="store_true", help="permanently label all receipts as test evidence")
     parser.add_argument("--timeout", type=float, help="per-process timeout in seconds")

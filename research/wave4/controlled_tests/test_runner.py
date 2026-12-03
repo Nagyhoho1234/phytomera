@@ -30,7 +30,7 @@ class RunnerTest(unittest.TestCase):
         self.inputs.mkdir()
         self.output = self.folder / "output"
         cases = []
-        extra_cases = sorted(case for case, _ in runner.DEPTH_ONE_CASES if case not in {REF, LOD, SHA})
+        extra_cases = sorted(runner.CANONICAL_CASE_IDS - {REF, LOD, SHA})
         for case in (REF, LOD, SHA, *extra_cases):
             demand = "daily-increment" if case[-3] == "1" else "absolute-headroom"
             source = "patch-leaf-response" if case.endswith("S1") else "linear-beer-quantum-slope"
@@ -57,6 +57,19 @@ class RunnerTest(unittest.TestCase):
         options = {"cases": [case], "depths": [1], "executable": FIXTURE, "source_revision": REV,
                    "compiler": "msvc fake", "synthetic": True, **kwargs}
         return runner.run_experiment(self.inputs, self.output, **options)
+
+    def add_depth(self, depth):
+        manifest_path = self.inputs / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for descriptor in [item for item in manifest["cases"] if item["depth"] == 1]:
+            value = json.loads((self.inputs / descriptor["input_path"]).read_text(encoding="utf-8"))
+            value["initial"]["subdivision_depth"] = depth
+            raw = json.dumps(value).encode()
+            name = f"{descriptor['case_id']}-{depth}.json"
+            (self.inputs / name).write_bytes(raw)
+            manifest["cases"].append({**descriptor, "depth": depth, "input_path": name,
+                                      "input_raw_sha256": hashlib.sha256(raw).hexdigest()})
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
 
     def receipt(self, manifest, mode, *, boundary=None):
         for path, plan in zip(manifest["runs"], manifest["plan"], strict=True):
@@ -126,14 +139,17 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(resumed["history"], [])
 
     def test_pilot_pause_reuses_complete_cross_recipe_in_full_plan(self):
+        self.add_depth(4)
         secondary = self.folder / "fake_cross.py"
         secondary.write_bytes(FIXTURE.read_bytes() + b"\n# distinct synthetic executable identity\n")
-        flags = {"cases": None, "pilot_first": True, "cross_executable": secondary,
+        flags = {"cases": None, "depths": [4], "pilot_first": True, "cross_executable": secondary,
                  "cross_source_revision": REV, "cross_compiler": "clang fake"}
         paused = self.run_recipe(**flags, stop_after_pilot=True)
         pilot = paused["pilot"]
         count = len(pilot["run_ids"])
         self.assertEqual(len(paused["selected_cases"]), 12)
+        self.assertEqual(pilot["depth"], 4)
+        self.assertEqual({run["depth"] for run in paused["plan"]}, {4})
         self.assertEqual(paused["plan"][0]["mode"], "preflight")
         self.assertEqual(paused["plan"][count - 1]["mode"], "cross-compiler")
         self.assertEqual(paused["plan"][count]["mode"], "preflight")
@@ -181,11 +197,14 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(manifest["execution_status"], "invalid")
         self.assertEqual(manifest["runs"][count:], manifest["plan"][count:])
 
-    def test_pilot_requires_all_depth_one_cases(self):
+    def test_pilot_requires_all_canonical_cases_at_one_depth(self):
         with self.assertRaisesRegex(runner.EvidenceError, "all twelve"):
             self.run_recipe(REF, pilot_first=True)
         with self.assertRaisesRegex(runner.EvidenceError, "requires --pilot-first execution"):
             self.run_recipe(REF, stop_after_pilot=True)
+        self.add_depth(4)
+        with self.assertRaisesRegex(runner.EvidenceError, "single depth"):
+            self.run_recipe(cases=None, depths=[1, 4], pilot_first=True)
 
     def test_nonzero_timeout_and_missing_or_bad_bundle(self):
         faults = {
@@ -417,18 +436,8 @@ class RunnerTest(unittest.TestCase):
                          storage["retained_archive_estimate_bytes"] + storage["temporary_scratch_estimate_bytes"])
 
     def test_insufficient_preflight_budget_prevents_every_launch(self):
-        path = self.inputs / "manifest.json"
-        manifest = json.loads(path.read_text(encoding="utf-8"))
-        for descriptor in list(manifest["cases"]):
-            value = json.loads((self.inputs / descriptor["input_path"]).read_text(encoding="utf-8"))
-            for depth in (4, 5):
-                value["initial"]["subdivision_depth"] = depth
-                raw = json.dumps(value).encode()
-                name = f"{descriptor['case_id']}-{depth}.json"
-                (self.inputs / name).write_bytes(raw)
-                manifest["cases"].append({**descriptor, "depth": depth, "input_path": name,
-                                          "input_raw_sha256": hashlib.sha256(raw).hexdigest()})
-        path.write_text(json.dumps(manifest), encoding="utf-8")
+        self.add_depth(4)
+        self.add_depth(5)
         with patch.object(runner, "_invoke", side_effect=AssertionError("budget-blocked plan tried to launch")):
             result = self.run_recipe(LOD, depths=[1, 4, 5], synthetic=False, executable=sys.executable, max_disk_gb=1)
         self.assertEqual(result["execution_status"], "inconclusive")

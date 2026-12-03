@@ -28,7 +28,7 @@ Use the same selection and binary identity with `--resume` to continue an existi
 
 The runner schedules the matched REF prefixes before the selected cells. It checks fruit 34's actual day-25 set, lineage, attachment, non-ripe state, structural stock and opening reserve. LOD validation requires matching day-0 through day-27 biology, then one day-28 export with the measured stock and proportional reserve. It verifies the post-thinning maintenance basis, exclusion from source and growth, and that the tombstone persists without reusing the slot. The runner schedules forward runs, repeats and checkpoint continuations and no-ops around day 0, fruit set, before and after the removal boundary, observed first ripening, and a horizon no-op. Every cell has a day-27 to day-80 split. D1S1 gets a plant-v1 input projected from the same treatment and depth, with exact comparisons over shared day diagnostics, snapshots and biology hashes. The optional second toolchain compares exact discrete fields and the prescribed continuous tolerance. Missing observed ripening is inconclusive for that restart boundary.
 
-For staged execution within one manifest, use `--depths 1 --pilot-first --max-disk-gb 10` in the dry plan, pilot invocation and resume. This requires all twelve depth-1 cases. The immutable `pilot` record identifies REF-D1S1 depth 1 and the leading ordered run IDs, including its preflight and optional cross compiler. Add `--stop-after-pilot` on the first execution only. A successful pilot stop exits 0 and records `pilot_status=valid` and `stop_reason=pilot-complete`. The matrix remains inconclusive with unexecuted entries still planned. Audit the pilot independently, then resume with the same plan and build arguments, adding `--resume` and omitting `--stop-after-pilot`. Resume verifies and reuses the valid pilot receipts in place. A failed or incomplete pilot blocks execution of the other cells.
+For staged execution within one manifest, use `--pilot-first --max-disk-gb 10` in the dry plan, pilot invocation and resume. Select one depth with `--depths 1` or `--depths 4`, for example, and include all twelve canonical cases at that depth. The immutable `pilot` record identifies REF-D1S1 at the selected depth and the leading ordered run IDs, including its preflight and optional cross compiler. Add `--stop-after-pilot` on the first execution only. A successful pilot stop exits 0 and records `pilot_status=valid` and `stop_reason=pilot-complete`. The matrix remains inconclusive with unexecuted entries still planned. Audit the pilot independently, then resume with the same plan and build arguments, adding `--resume` and omitting `--stop-after-pilot`. Resume verifies and reuses the valid pilot receipts in place. A failed or incomplete pilot blocks execution of the other cells.
 
 ## Evidence custody
 
@@ -59,3 +59,27 @@ $python = 'E:/Paradicsom_fejlődés/.venv/Scripts/python.exe'
 ```
 
 All 23 synthetic tests and Ruff checks passed. The tests exercise complete REF, SHA and LOD D1S1 recipes with applicable preflights, exact replay, no-ops, plant-v1 parity, a second fake compiler, lossless compressed retrieval, deduplication and resume. They also check the pilot stop and reuse, pilot failure gating, and telemetry across invocations. Faults exercise nonzero exit, timeout, interruption, missing and truncated bundles, wrong case/digest/horizon/build, missing or repeated export, failed preflight, replay divergence, archive corruption, insufficient budget, monitor failure and Windows junction aliases. Synthetic runs are explicitly labeled in the experiment manifest and every receipt. The independent canonical-input LOD smoke produced 20 synthetic receipts and 12 distinct gzip archives. It independently verified 64,196 stored archive bytes against 1,574,082 unique raw bytes, then reused every receipt on resume.
+
+## Parallel depth-4 case execution
+
+The supervisor in `research/wave4/parallel_execution/parallel_cases.py` starts the eleven depth-4 cells outside the separately retained REF-D1S1 pilot. Each subprocess uses the same pinned runner and verified primary and cross-compiler executables. It passes both executable hashes, the full tested revision and compiler strings through to each serial per-case recipe. The supervisor creates a fresh `parallel-cases` child of the existing depth-4 artifact root and refuses an existing path.
+
+```powershell
+& $python research/wave4/parallel_execution/parallel_cases.py `
+  --artifact-root $depth4Root --input-root $inputRoot --runner $frozenRunner `
+  --exe $verifiedExecutable --exe-sha256 $verifiedSHA256 --source-revision $verifiedFullGitRevision `
+  --compiler $exactNativeCompilerString `
+  --cross-exe $verifiedCrossExecutable --cross-exe-sha256 $verifiedCrossSHA256 `
+  --cross-source-revision $verifiedFullGitRevision --cross-compiler $exactCrossCompilerString `
+  --max-parallel 10
+```
+
+The supervisor keeps at most ten case runners active and uses 1.5 GiB per case with a shared monitored 10 GiB budget. Select `--max-parallel 9` when the separately supervised pilot still uses a slot. The supervisor samples the entire depth-4 artifact root, including the pilot, at 0.1-second polling intervals and stops its worker trees at the 512 MiB headroom threshold. The disk monitor is sampled and write bursts can cross the threshold between checks. Workers belong to a Windows Job Object, or independent POSIX process groups. Completed receipts and partial files stay in place if the monitor stops a case. `parallel-cases/supervisor.json` records case manifest paths, status, per-case wall times, observed high-water storage and optional sampled host CPU utilization from the installed `psutil`. The latter measures system-wide CPU use. The pilot has separate process custody.
+
+Per-case manifests remain original runner evidence. Their LOD recipes include matching REF preflights, so collecting this evidence requires validating repeated REF receipts before associating them with the same case identity. The supervisor neither merges nor changes receipts.
+
+```powershell
+& $python -m unittest discover -s research/wave4/parallel_execution -p test_parallel_cases.py -v
+```
+
+Three synthetic supervisor checks passed. They exercised eleven disjoint roots under a concurrency cap, existing-path protection, and a forced disk stop that preserved partial files and stopped the worker's descendant.
