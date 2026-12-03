@@ -1,0 +1,21 @@
+﻿# Independent scientific review of the Unity Research workflow
+
+Baseline reviewed at `0a547c6d2e95be4ea408cf3a23ab2fdb4bd7aac9`. This record distinguishes the interface review from acceptance of a particular executable.
+
+## Interface review
+
+The proposed authoring interface separates editable whole-plant scenarios, immutable controlled case/depth selection and explicit transfer of selected inputs into a whole-plant draft. Nullable initialization fields preserve native omission. The native whole-plant defaults are zero mg CH₂O reserve, five chronological zero day⁻¹ rates, geometry-resolved direct light, depth 1 and absorptance 1.0. Test omissions alongside explicit values equal to each default. Native serialization resolves the omitted values and records default provenance. Exact saved input bytes therefore carry information beyond the resolved trajectory. [Native definitions](../../core/include/cropsim/sim/w4_plant.hpp) · [Native serialization](../../core/src/sim/w4_plant_io.cpp)
+
+| Decision | Required evidence before acceptance |
+|---|---|
+| Saved forcing and provenance | A saved and reopened 230 → 143.5 µmol photons m⁻² s⁻¹ beam edit uses irradiance on the perpendicular plane. Native DAT 0 agrees with the original and DAT 1 differs. Saved input digest, scenario/provenance and comparison export identify the change. Row reorder, insertion, deletion and DAT range application retain valid effective provenance for unaffected values and mark edited values [D]. Lineage retains source digest, pointer and units. |
+| Management preview | For an event at DAT d use the committed snapshot at d−1 from the same model/profile, resolved initialization and complete ordered forcing and management prefix. Edits before d can change eligibility. Events at d are applied in opening order. Candidate display and the native decision are distinguishable. Verify an accepted event, its stable ID, tombstone and one-time structural/CH₂O exports; verify invalid event and cancellation preserve both displayed runs and the draft. |
+| Canonical catalog | Match the exact frozen generator output and byte digests for all 36 REF/SHA/LOD × D0/D1 × S0/S1 × depth 1/4/5 inputs. Verify each on the pinned producer at DAT 0. Controlled cases retain their 80-day forcing, selectors and provenance. The custom whole-plant scenario identifies its own native family and operators. |
+| Replay identity | Both families preserve supplied checkpoint bytes, decoded digest, embedded scenario and build. Check source/target DAT, effective depth, case/digest and all supplied prefix hashes. Direct and continued DAT-3 bundles must match byte for byte. Verify raw/gzip replay and malformed input, changed source, cancellation and rollback. Record actual retained depth-4 → DAT-80 peak native and player memory, scratch and direct receipt parity before declaring supported limits. |
+| Scientific interpretation | DAT 0 is the named transplant and DAT 80 the interactive workload limit. Distinguish organ/plant structural DM, carbohydrate stocks and transfers, and attached versus previously exported stock. Restrict truss, fruit and root shapes to the illustrative geometry convention. The 1,645 classified depth-4/5 comparisons include 141 sensitive quantities and ten sensitive contrasts among 23 attached-plus-removed fruit structural-DM contrasts. Report depth per run. |
+
+The W4-68/69 BIO gate requires the independently reviewed positive decision on the original W4-31 scope, admitted native profile and application contract. The original qualification includes fixed conversion to gross substrate on the matched Twiggy Red basis, shared initialization, reference forcing and verified common load intervention. W4-31 requires all twelve cases, prospective independent observations, comparison metrics, uncertainty and practical improvement criterion. The public dataset team's initial status records endpoint-specific contract work. No scoped W4-31 promotion decision was presented at this review. [Scope and dependencies](../W4_UNITY_PROMOTION_RELEASE_PLAN.md) · [Finite-grid review](W4_CONTROLLED_DEPTH5_SCIENCE_REVIEW.md) · [Geometry scope](../science/W4_RESEARCH_GEOMETRY_CONTRACT.md)
+
+## Acceptance status
+
+Implementation commits, independent exact-player evidence and the package identity await review.
