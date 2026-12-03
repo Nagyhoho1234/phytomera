@@ -125,7 +125,7 @@ def normalize(name, kind, rows):
     year, chamber, dli, ppfd, photoperiod = TREATMENTS[trial]
     cultivar = {"Orange": "F13469B", "Red": "F12414"}[color]
     source_role = "calibration_adaptation" if dli == 17.5 else "validation"
-    trial_meta = {"folder": folder, "trial": trial, "cultivar": cultivar,
+    trial_meta = {"folder": folder, "trial": trial, "cultivar": cultivar, "year": year,
                   "chamber_year": f"{year}-chamber-{chamber}", "source_model_role": source_role,
                   "nominal_dli_mol_m2_d": dli, "nominal_ppfd_umol_m2_s": ppfd,
                   "nominal_photoperiod_h": photoperiod}
@@ -163,18 +163,20 @@ def locator(row):
 
 def seedling_groups(crop):
     grouped = defaultdict(list)
+    numeric_signatures = set()
     for row in crop:
         if row["stage"] != "I":
             continue
         raw = row["raw"]
         # Compare recorded sample fields independently of folder-specific environment/exposure fields.
-        observations = tuple(number(raw[label]) for label in raw if label not in (
+        observations = tuple((label, raw[label]) for label in raw if label not in (
             "Date", "DAS", "Stage ", "Cultivar ", "Plant density (p/m2)", "Avg 24h_Tair (C)",
             "PPFD (\N{MICRO SIGN}mol/m2 s)", "Photoperiod (h)", "Cum PAR (mol/plant)", "Sample n. ",
         ))
         key = (row["date"], row["days_after_sowing_as_reported"], row["cultivar"],
                row["source_sample_number"], observations)
         grouped[key].append(row)
+        numeric_signatures.add((*key[:-1], tuple((label, number(value)) for label, value in observations)))
     results = []
     for members in grouped.values():
         first = members[0]
@@ -184,7 +186,7 @@ def seedling_groups(crop):
         results.append({"id": group_id, "date": first["date"], "cultivar": first["cultivar"],
                         "rows": [locator(row) for row in members],
                         "source_roles": sorted({row["source_model_role"] for row in members})})
-    return results
+    return results, len(numeric_signatures)
 
 
 def climate_values(raw):
@@ -289,6 +291,9 @@ def production_audit(production):
             previous, previous_row = value, row
     date_counts = Counter(row["date"] for row in production)
     return {"cumulative_dry_declines": alerts,
+            "positive_count_zero_fresh_yield": [locator(row) for row in production
+                                                if number(row["raw"][FRESH_YIELD]) == 0 and
+                                                (number(row["raw"]["Number of fruits (#/m2)"]) or 0) > 0],
             "duplicate_dates": {day: count for day, count in sorted(date_counts.items()) if count > 1},
             "dm_source_encodings": dict(sorted(Counter(
                 "percent_literal" if row["raw"][DRY_MATTER].endswith("%") else
@@ -304,6 +309,9 @@ def extract(source_dir, manifest, archive_tool):
         kind = spec["kind"]
         rows = csv_rows(name, spec, data)
         metadata = normalize(name, kind, rows)
+        for row in rows:
+            row["archive_sha256"] = manifest["retained_files"][ARCHIVE]["sha256"]
+            row["member_sha256"] = spec["sha256"]
         folder = metadata["folder"]
         trials[folder] = metadata
         if tables[folder][kind]:
@@ -313,12 +321,13 @@ def extract(source_dir, manifest, archive_tool):
             climate_copies[spec["sha256"]].append(name)
 
     all_crop = [row for folder in tables.values() for row in folder["crop"]]
-    seed_groups = seedling_groups(all_crop)
+    seed_groups, numeric_seed_count = seedling_groups(all_crop)
     audit = {"schema_version": 1, "dataset_doi": manifest["dataset_doi"],
              "counts": {"csv_members": len(manifest["members"]), "cultivar_trial_series": len(tables),
                         "unique_climate_bytes": len(climate_copies), "crop_rows": len(all_crop),
                         "seedling_rows": sum(len(group["rows"]) for group in seed_groups),
                         "seedling_exact_groups": len(seed_groups),
+                        "seedling_numeric_groups": numeric_seed_count,
                         "post_seedling_rows": sum(row["stage"] != "I" for row in all_crop),
                         "post_seedling_cohorts": len({row["sampling_cohort"] for row in all_crop if row["stage"] != "I"})},
              "climate_byte_groups": list(climate_copies.values()), "trial_audits": {},

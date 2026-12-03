@@ -8,6 +8,7 @@
     "crop_rows": 465,
     "seedling_rows": 165,
     "seedling_exact_groups": 82,
+    "seedling_numeric_groups": 82,
     "post_seedling_rows": 300,
     "post_seedling_cohorts": 50,
     "production_rows": 200,
@@ -49,6 +50,7 @@
         "folder": "Dataset1_Orange",
         "trial": "1",
         "cultivar": "F13469B",
+        "year": 2022,
         "chamber_year": "2022-chamber-1",
         "source_model_role": "calibration_adaptation",
         "nominal_dli_mol_m2_d": 17.5,
@@ -243,6 +245,9 @@
             "change_kg_m2": "-0.03"
           }
         ],
+        "positive_count_zero_fresh_yield": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:14"
+        ],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "percent_literal": 13
@@ -254,6 +259,7 @@
         "folder": "Dataset1_Red",
         "trial": "1",
         "cultivar": "F12414",
+        "year": 2022,
         "chamber_year": "2022-chamber-1",
         "source_model_role": "calibration_adaptation",
         "nominal_dli_mol_m2_d": 17.5,
@@ -433,6 +439,7 @@
       ],
       "production_audit": {
         "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 12
@@ -444,6 +451,7 @@
         "folder": "Dataset1a_Orange",
         "trial": "1a",
         "cultivar": "F13469B",
+        "year": 2022,
         "chamber_year": "2022-chamber-1",
         "source_model_role": "validation",
         "nominal_dli_mol_m2_d": 35.1,
@@ -638,6 +646,11 @@
             "change_kg_m2": "-0.08"
           }
         ],
+        "positive_count_zero_fresh_yield": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:14",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:15",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:16"
+        ],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 15
@@ -649,6 +662,7 @@
         "folder": "Dataset1a_Red",
         "trial": "1a",
         "cultivar": "F12414",
+        "year": 2022,
         "chamber_year": "2022-chamber-1",
         "source_model_role": "validation",
         "nominal_dli_mol_m2_d": 35.1,
@@ -828,6 +842,9 @@
       ],
       "production_audit": {
         "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [
+          "Dataset1a_Red/Production_Exp2022_2219_697_red.csv:14"
+        ],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 13
@@ -839,6 +856,7 @@
         "folder": "Dataset2_Orange",
         "trial": "2",
         "cultivar": "F13469B",
+        "year": 2022,
         "chamber_year": "2022-chamber-2",
         "source_model_role": "calibration_adaptation",
         "nominal_dli_mol_m2_d": 17.5,
@@ -1026,6 +1044,7 @@
             "change_kg_m2": "-0.009"
           }
         ],
+        "positive_count_zero_fresh_yield": [],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 12
@@ -1037,6 +1056,7 @@
         "folder": "Dataset2_Red",
         "trial": "2",
         "cultivar": "F12414",
+        "year": 2022,
         "chamber_year": "2022-chamber-2",
         "source_model_role": "calibration_adaptation",
         "nominal_dli_mol_m2_d": 17.5,
@@ -1222,6 +1242,12 @@
       ],
       "production_audit": {
         "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [
+          "Dataset2_Red/Production_Exp2022_2724_348_red.csv:15",
+          "Dataset2_Red/Production_Exp2022_2724_348_red.csv:16",
+          "Dataset2_Red/Production_Exp2022_2724_348_red.csv:17",
+          "Dataset2_Red/Production_Exp2022_2724_348_red.csv:18"
+        ],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 1,
@@ -1234,6 +1260,7 @@
         "folder": "Dataset2a_Orange",
         "trial": "2a",
         "cultivar": "F13469B",
+        "year": 2022,
         "chamber_year": "2022-chamber-2",
         "source_model_role": "validation",
         "nominal_dli_mol_m2_d": 35.1,
@@ -1416,6 +1443,7 @@
       ],
       "production_audit": {
         "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 16
@@ -1427,6 +1455,7 @@
         "folder": "Dataset2a_Red",
         "trial": "2a",
         "cultivar": "F12414",
+        "year": 2022,
         "chamber_year": "2022-chamber-2",
         "source_model_role": "validation",
         "nominal_dli_mol_m2_d": 35.1,
@@ -1620,6 +1649,7 @@
             "change_kg_m2": "-0.02"
           }
         ],
+        "positive_count_zero_fresh_yield": [],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 19
@@ -1631,6 +1661,7 @@
         "folder": "Dataset3_Orange",
         "trial": "3",
         "cultivar": "F13469B",
+        "year": 2021,
         "chamber_year": "2021-chamber-1",
         "source_model_role": "calibration_adaptation",
         "nominal_dli_mol_m2_d": 17.5,
@@ -1796,6 +1827,7 @@
             "change_kg_m2": "-0.018493"
           }
         ],
+        "positive_count_zero_fresh_yield": [],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 13
@@ -1807,6 +1839,7 @@
         "folder": "Dataset3_Red",
         "trial": "3",
         "cultivar": "F12414",
+        "year": 2021,
         "chamber_year": "2021-chamber-1",
         "source_model_role": "calibration_adaptation",
         "nominal_dli_mol_m2_d": 17.5,
@@ -1958,6 +1991,7 @@
       ],
       "production_audit": {
         "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 16
@@ -1969,6 +2003,7 @@
         "folder": "Dataset3a_Orange",
         "trial": "3a",
         "cultivar": "F13469B",
+        "year": 2021,
         "chamber_year": "2021-chamber-1",
         "source_model_role": "validation",
         "nominal_dli_mol_m2_d": 35.1,
@@ -2119,6 +2154,7 @@
       "production_dates_outside_timestamp_span": [],
       "production_audit": {
         "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 7
@@ -2130,6 +2166,7 @@
         "folder": "Dataset3a_Red",
         "trial": "3a",
         "cultivar": "F12414",
+        "year": 2021,
         "chamber_year": "2021-chamber-1",
         "source_model_role": "validation",
         "nominal_dli_mol_m2_d": 35.1,
@@ -2289,6 +2326,9 @@
             "change_kg_m2": "-0.01"
           }
         ],
+        "positive_count_zero_fresh_yield": [
+          "Dataset3a_Red/Production_Exp2021_3225_697_red.csv:10"
+        ],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 16
@@ -2300,6 +2340,7 @@
         "folder": "Dataset4_Orange",
         "trial": "4",
         "cultivar": "F13469B",
+        "year": 2021,
         "chamber_year": "2021-chamber-2",
         "source_model_role": "calibration_adaptation",
         "nominal_dli_mol_m2_d": 17.5,
@@ -2452,6 +2493,7 @@
       ],
       "production_audit": {
         "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 16
@@ -2463,6 +2505,7 @@
         "folder": "Dataset4_Red",
         "trial": "4",
         "cultivar": "F12414",
+        "year": 2021,
         "chamber_year": "2021-chamber-2",
         "source_model_role": "calibration_adaptation",
         "nominal_dli_mol_m2_d": 17.5,
@@ -2614,6 +2657,7 @@
       ],
       "production_audit": {
         "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
         "duplicate_dates": {},
         "dm_source_encodings": {
           "bare_fraction": 13

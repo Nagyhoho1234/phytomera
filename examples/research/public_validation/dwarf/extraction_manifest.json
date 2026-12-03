@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "files": {
+    "audit.json": {
+      "size_bytes": 135635,
+      "sha256": "80484add3be1cd2bb159f9286129e91516c1f6362c5d9346b6c488ff2947fe56"
+    },
+    "climate.jsonl": {
+      "size_bytes": 24900051,
+      "sha256": "0fcd2649d21f5b9554faf567d670edeafa58008270f3c4c2a95db2553583b749"
+    },
+    "crop.jsonl": {
+      "size_bytes": 893701,
+      "sha256": "eac32df865fe47d58c891ed7f1497d5afbba7e0ed89290141a8946cb5e82b6d4"
+    },
+    "daily_forcing.json": {
+      "size_bytes": 305272,
+      "sha256": "fb16f8411b302c4e945a9681dfc485064e56024f5d7c7c3f212c705bf97fcdb1"
+    },
+    "production.jsonl": {
+      "size_bytes": 216708,
+      "sha256": "a50ee3c9bf77e9d34405f59a336634cad96b00fdf7a4e555b8b50f7d9efaf80d"
+    }
+  }
+}
