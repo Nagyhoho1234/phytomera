@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using CropSim.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -51,13 +51,13 @@ namespace CropSim.Runtime
             _legend.style.bottom = 12;
             _legend.style.left = 14;
             _legend.style.right = 14;
-            _legend.style.color = new Color32(199, 224, 211, 255);
+            _legend.style.color = (Color)new Color32(199, 224, 211, 255);
             _legend.style.whiteSpace = WhiteSpace.Normal;
             _status = new Label { name = "research-plant-status", pickingMode = PickingMode.Ignore };
             Fill(_status);
             _status.style.unityTextAlign = TextAnchor.MiddleCenter;
             _status.style.whiteSpace = WhiteSpace.Normal;
-            _status.style.color = new Color32(199, 224, 211, 255);
+            _status.style.color = (Color)new Color32(199, 224, 211, 255);
             _reset = new Button(ResetView) { name = "research-plant-reset", text = "Reset view" };
             _reset.style.position = Position.Absolute;
             _reset.style.top = 12;
@@ -99,18 +99,20 @@ namespace CropSim.Runtime
             _metadata = metadata;
             if (day == null)
             {
-                _dirty = false;
-                ReleaseTarget();
-                Show(false, null);
+                Clear(null);
+                return;
+            }
+
+            if (!ResearchGeometry.Supports(metadata))
+            {
+                Clear("This run has no supported geometry convention.");
                 return;
             }
 
             var geometry = ResearchGeometry.Create(day, metadata);
             if (geometry == null)
             {
-                _dirty = false;
-                ReleaseTarget();
-                Show(false, "This run has no committed geometry dimensions.");
+                Clear("This day has incomplete committed geometry dimensions.");
                 return;
             }
 
@@ -123,9 +125,7 @@ namespace CropSim.Runtime
             _builder.Write(_mesh, geometry);
             if (_mesh.vertexCount == 0 || !float.IsFinite(_mesh.bounds.size.sqrMagnitude))
             {
-                _dirty = false;
-                ReleaseTarget();
-                Show(false, "This day has no displayable plant geometry.");
+                Clear("This day has no displayable plant geometry.");
                 return;
             }
 
@@ -232,11 +232,13 @@ namespace CropSim.Runtime
         static float ProjectionExtent(Vector3 extents, Vector3 axis) =>
             extents.x * Mathf.Abs(axis.x) + extents.y * Mathf.Abs(axis.y) + extents.z * Mathf.Abs(axis.z);
 
-        void RenderUnavailable()
+        void RenderUnavailable() => Clear("Research plant rendering is unavailable.");
+
+        void Clear(string message)
         {
             _dirty = false;
             ReleaseTarget();
-            Show(false, "Research plant rendering is unavailable.");
+            Show(false, message);
         }
 
         internal void ResetView()
