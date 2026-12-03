@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T15:15:10.3519992+01:00",
-    "source_revision":  "Research workflow assignment from clean 0a547c6; producer remains 93eee1d; prior accepted player a18507a retained",
+    "updated_at":  "2026-12-03T15:37:51.8661417+01:00",
+    "source_revision":  "Research candidate ac736cc; independent managed 91/91 at Core-identical9d56d2d; producer93eee1d; prior playera18507a retained",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "W4-64–67 Research authoring, canonical catalog, checkpoint continuation and independent release are now assigned. Draft/save/UI interfaces are frozen; implementation proceeds in isolated worktrees. Public dataset qualification proceeds independently. No new player or BIO profile is accepted yet.",
+    "current_summary":  "W4-64 draft/catalog is independently accepted at source and native DAT0 gates. W4-65 UI and W4-66 continuation are integrated candidates after 91/91 managed checks. W4-67 now verifies actual Unity controls, packaged IL2CPP behavior, retained fine replay and exact artifact identities. No new player or BIO release accepted yet.",
     "current_gates":  [
                           "Controlled campaign W4-47/51/52 is complete. Retain the 141 sensitivity flags and changed shedding histories; a local endpoint pass does not establish a stable contrast or whole trajectory. No automatic finer-grid campaign or BIO promotion.",
                           "Public-data route: W4-70 inventory is accepted. W4-71 freezes cultivar/material mappings and independent evaluation groups before W4-72 implements and runs benchmarks.",
@@ -2808,12 +2808,12 @@
                          "id":  "W4-64",
                          "wave":  "wave-4",
                          "title":  "Research: scenario drafts and canonical case catalog",
-                         "status":  "active",
+                         "status":  "accepted",
                          "depends_on":  [
                                             "W4-63"
                                         ],
                          "owner":  "draft_catalog — Sol medium",
-                         "summary":  "Draft/save/catalog API frozen with UI and execution owners; implementation in feature/unity-draft-catalog. Awaiting independent round-trip, provenance and 36-preset DAT0 acceptance.",
+                         "summary":  "Accepted draft/catalog c6615b0 with explicit row identity and native provenance. Seven owned draft checks and independent integrated91/91 passed; all36canonical preset bytes match frozen archive and passed pinned nativeDAT0. Separate lineage and strict native snapshot preserve defaults, untouched bytes and immutable controlled cases.",
                          "gate":  "Native-valid draft round-trip, explicit/default provenance, unchanged canonical presets, same-scenario management preview invalidation and independent catalog validation.",
                          "links":  [
                                        {
@@ -2830,12 +2830,12 @@
                          "id":  "W4-65",
                          "wave":  "wave-4",
                          "title":  "Research: edit scenarios in Unity",
-                         "status":  "active",
+                         "status":  "candidate",
                          "depends_on":  [
                                             "W4-64"
                                         ],
                          "owner":  "ui_authoring — Sol medium",
-                         "summary":  "Authoring API frozen; isolated UI implementation underway with exact saved-input launch and both committed-run prefix candidates. Actual UI/player verification remains pending.",
+                         "summary":  "Integrated UI2f8ecbc+7d300fb passed scientific/custody source review and Roslyn compilation of4newUnitytests. Actual UI and player authoring/save/reopen/management/provenance/contrast gate remains W4-67.",
                          "gate":  "Actual UI saves/reopens a changed-forcing scenario; native output and exports reflect it. Invalid input/cancellation preserves drafts and both loaded runs.",
                          "links":  [
                                        {
@@ -2852,13 +2852,13 @@
                          "id":  "W4-66",
                          "wave":  "wave-4",
                          "title":  "Research: continue native checkpoints",
-                         "status":  "active",
+                         "status":  "candidate",
                          "depends_on":  [
                                             "W4-63",
                                             "W4-64"
                                         ],
                          "owner":  "continuation — Sol medium",
-                         "summary":  "Immutable checkpoint staging, full prefix/build/scenario verification and cancellation implementation underway; sole shared Research panel/controller owner. Fine continuation qualification remains pending.",
+                         "summary":  "Integrated continuationf958f80 passed source reviews and independent91/91managed gate (Core-identical9d56d2d). Both families raw/gzipDAT2→3 parity, exact prefix/build, expected draft digest, cancellation and COMMITTED-file custody passed. Actual fine replay and player resource qualification remain open.",
                          "gate":  "Same-build resumed and direct results match; retained depth-4 continuation agrees with its accepted direct result. Cancellation, changed input and unsupported combinations fail without altering the source or prior results.",
                          "links":  [
                                        {
@@ -2875,14 +2875,14 @@
                          "id":  "W4-67",
                          "wave":  "wave-4",
                          "title":  "Research: verify and package the authoring workflow",
-                         "status":  "planned",
+                         "status":  "active",
                          "depends_on":  [
                                             "W4-64",
                                             "W4-65",
                                             "W4-66"
                                         ],
                          "owner":  "release_verifier / workflow_tests — Sol medium, independent science review Astra medium",
-                         "summary":  "Acceptance harness and packaging preparation active; exact build and packaged-player gates wait for reviewed W4-64–66 integration. No new artifact accepted.",
+                         "summary":  "Exact build candidateac736cc now assigned sole Unity/GPU/build and native slot. Independent91/91managed checks passed; actual Editor/player controls, retained depth4DAT68→80 measurement, compatibility and relocatedZIP still await acceptance.",
                          "gate":  "Independent user-workflow, native parity, cancellation, baseline and package checks pass at the exact released source; supported limits and guide agree.",
                          "links":  [
                                        {
