@@ -194,6 +194,20 @@ TEST_CASE("A2-008 leaf source keeps representable extreme rates and rounds each 
   CHECK(above_midpoint.potential_umol_co2_m2_s == smallest);
   near(above_midpoint.assimilated_co2_umol, 1800 * 0x1p-74);
 
+  // When x=s=2^-1074, positive theta puts the potential strictly above half the minimum double.
+  const auto convex = evaluate_day(LeafInput{smallest, 0x1p1000, 1, 1, 1, 0x1p-54, smallest});
+  CHECK(convex.potential_umol_co2_m2_s == smallest);
+  near(convex.assimilated_co2_umol, 1800 * 0x1p-74);
+  const auto above_even = evaluate_day(LeafInput{5 * smallest, 0x1p1000, 1, 1, 1, 0x1p-54, 5 * smallest});
+  CHECK(above_even.potential_umol_co2_m2_s == 3 * smallest);
+  near(above_even.assimilated_co2_umol, 9000 * 0x1p-74);
+
+  // For theta=0 and x>s, the harmonic response is above s/2 even when x and s round together.
+  const auto harmonic =
+      evaluate_day(LeafInput{3 * smallest, 0x1p1000, 1, 1, 0x1.5555555555556p-2, 0, smallest});
+  CHECK(harmonic.potential_umol_co2_m2_s == smallest);
+  near(harmonic.assimilated_co2_umol, 1800 * 0x1p-74);
+
   // Each number is derived directly at P=1/4 and S=2^-1074. In units of S, U=15975/128,
   // C=5.4926... and G=3.7460.... Converting the rounded U or rounded C gives different answers.
   const auto tiny = evaluate_day(LeafInput{0.25, smallest, 142.0 / 1024, 1, 1, 1, 2});
