@@ -37,12 +37,18 @@ double representable_positive(double value, const char* message) {
   return value;
 }
 
+struct Compensated {
+  double rounded;
+  double residual;
+};
+
 // Keep positive values normalized until each output is rounded. A subnormal
 // rate can have low precision in the result while still driving a normal amount.
 struct ScaledPositive {
   int exponent = 0;
   double mantissa;
   double residual = 0.0;
+  bool positive_residual_rounded_away = false;
 
   explicit ScaledPositive(double factor) : mantissa(std::frexp(factor, &exponent)) {}
 
@@ -52,8 +58,10 @@ struct ScaledPositive {
     return residual < other.residual;
   }
 
-  double ratio_to(const ScaledPositive& other) const {
-    return std::scalbn(mantissa / other.mantissa, exponent - other.exponent);
+  Compensated ratio_to(const ScaledPositive& other) const {
+    const auto ratio = divide_mantissas({other.mantissa, other.residual});
+    const int shift = exponent - other.exponent;
+    return {std::scalbn(ratio.rounded, shift), std::scalbn(ratio.residual, shift)};
   }
 
   void multiply(double factor) {
@@ -64,9 +72,16 @@ struct ScaledPositive {
     normalize(product, std::fma(mantissa, factor_mantissa, -product) + residual * factor_mantissa);
   }
 
-  void divide(double divisor) {
-    const double quotient = mantissa / divisor;
-    normalize(quotient, (std::fma(-quotient, divisor, mantissa) + residual) / divisor);
+  void divide(Compensated divisor, bool curvature_rounded_away) {
+    const auto quotient = divide_mantissas(divisor);
+    // A tiny negative denominator correction increases the exact quotient.
+    // Preserve its direction if it is too small to keep as a mantissa residual.
+    if (quotient.residual == 0.0) {
+      const double numerator_error = std::fma(-quotient.rounded, divisor.rounded, mantissa) + residual;
+      positive_residual_rounded_away =
+          curvature_rounded_away || (divisor.residual < 0.0 && numerator_error == 0.0);
+    }
+    normalize(quotient.rounded, quotient.residual);
   }
 
   double value(const char* message) const {
@@ -79,12 +94,21 @@ struct ScaledPositive {
     constexpr int subnormal_unit_exponent = min_normal_exponent - std::numeric_limits<double>::digits;
     const double units = std::scalbn(mantissa, exponent - subnormal_unit_exponent);
     double rounded = std::nearbyint(units);
-    if (std::abs(units - rounded) == 0.5 && residual != 0.0)
-      rounded = residual > 0.0 ? std::ceil(units) : std::floor(units);
+    if (std::abs(units - rounded) == 0.5) {
+      if (residual > 0.0 || (residual == 0.0 && positive_residual_rounded_away)) rounded = std::ceil(units);
+      if (residual < 0.0) rounded = std::floor(units);
+    }
     return representable_positive(std::scalbn(rounded, subnormal_unit_exponent), message);
   }
 
  private:
+  Compensated divide_mantissas(Compensated divisor) const {
+    const double quotient = mantissa / divisor.rounded;
+    const double error =
+        std::fma(-quotient, divisor.rounded, mantissa) + residual - quotient * divisor.residual;
+    return {quotient, error / divisor.rounded};
+  }
+
   void normalize(double fraction, double error) {
     const double rounded = fraction + error;
     int adjustment;
@@ -101,13 +125,21 @@ ScaledPositive potential_rate(const ScaledPositive& photon_limited_rate, double 
   if (convexity == 1.0) return lo;
 
   const auto& hi = std::max(photon_limited_rate, saturation);
-  const double ratio = lo.ratio_to(hi);
-  double denominator = 1.0 + ratio;
-  if (convexity != 0.0) {
-    const double root = std::hypot(1.0 - ratio, 2.0 * std::sqrt((1.0 - convexity) * ratio));
-    denominator = (denominator + root) * 0.5;
+  const auto ratio = lo.ratio_to(hi);
+  const double sum = 1.0 + ratio.rounded;
+  const double sum_error = ((1.0 - sum) + ratio.rounded) + ratio.residual;
+  const double root = std::hypot(1.0 - ratio.rounded, 2.0 * std::sqrt((1.0 - convexity) * ratio.rounded));
+
+  // Equivalently, the denominator is (1 + r) minus this rationalized
+  // correction. Retain the correction when it is below the denominator's ulp.
+  const double correction = convexity * ((2.0 * ratio.rounded) / (sum + root));
+  const double denominator = sum - correction;
+  const double denominator_error = ((sum - denominator) - correction) + sum_error;
+  if (denominator > 1.0 || (denominator == 1.0 && denominator_error > 0.0)) {
+    const bool curvature_rounded_away =
+        convexity > 0.0 && ratio.rounded > 0.0 && correction == 0.0 && denominator_error == 0.0;
+    lo.divide({denominator, denominator_error}, curvature_rounded_away);
   }
-  lo.divide(std::max(1.0, denominator));
   return lo;
 }
 
