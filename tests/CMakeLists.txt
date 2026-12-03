@@ -2,7 +2,7 @@
 file(GLOB_RECURSE _unit_srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/*.cpp")
 add_executable(cropsim_tests ${_unit_srcs})
 cropsim_apply_warnings(cropsim_tests)
-target_link_libraries(cropsim_tests PRIVATE cropsim_core Catch2::Catch2WithMain)
+target_link_libraries(cropsim_tests PRIVATE cropsim_core Catch2::Catch2WithMain Boost::multiprecision)
 target_include_directories(cropsim_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/cpp")
 target_compile_definitions(cropsim_tests PRIVATE
   "CROPSIM_GOLDEN_DIR=\"${CMAKE_SOURCE_DIR}/tests/golden\""

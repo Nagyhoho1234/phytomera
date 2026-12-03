@@ -14,7 +14,9 @@ target_link_libraries(cropsim_core
     fmt::fmt
     tl::expected
     nlohmann_json::nlohmann_json
-    glm::glm)
+    glm::glm
+  PRIVATE
+    Boost::multiprecision)
 
 target_compile_definitions(cropsim_core PUBLIC
   "CROPSIM_BUILD_CONFIG=\"$<CONFIG>\""
