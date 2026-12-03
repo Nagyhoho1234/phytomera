@@ -33,6 +33,7 @@ namespace CropSim.Runtime
         ResearchDay _day;
         ResearchRunMetadata _metadata;
         bool _dirty;
+        bool _renderedRun;
         bool _hasFitBounds;
         Bounds _fitBounds;
         float _yaw = DefaultYaw;
@@ -99,7 +100,11 @@ namespace CropSim.Runtime
             bool newRun = !ReferenceEquals(metadata, _metadata);
             _day = day;
             _metadata = metadata;
-            if (newRun) _hasFitBounds = false;
+            if (newRun)
+            {
+                _hasFitBounds = false;
+                _renderedRun = false;
+            }
             if (day == null)
             {
                 Clear(null);
@@ -211,6 +216,11 @@ namespace CropSim.Runtime
             {
                 RenderPipeline.SubmitRenderRequest(_camera, request);
                 _image.image = _target;
+                if (!_renderedRun)
+                {
+                    _renderedRun = true;
+                    Debug.Log($"[ResearchGeometry] Off-screen viewport rendered DAT {_day.Day} at {width}x{height} on {SystemInfo.graphicsDeviceName}.");
+                }
             }
             finally
             {
