@@ -1,5 +1,7 @@
 # W4-38 twelve-case method controls
 
+Final coordinator disposition: **accepted** at main819999c after actual integrated execution on tested5035005. All twelve CTL cases passed 4,870 assertions in each of MSVC Release, clang Release and AddressSanitizer Debug. The fixture-path correction changed no oracle values. [Final verification](W4_PLANT_TESTS.md) and [independent high acceptance](W4_PLANT_NATIVE_REVIEW.md) supersede the pending-execution status in the original author checkpoint below. BIO qualification remains separate.
+
 The [fixture](../../tests/data/single_plant/w4_ablation/method_control_v1.json) and [native Catch2 harness](../../tests/cpp/sim/test_w4_ablation_control.cpp) implement the twelve CTL cases from design `9c7e4dd02295e67f6b54c5adb188e8d691a37bb7` as admitted at `b0dc6bf53ea55a143fe024a99942bacf5030336a`. One shared synthetic scenario supplies the coefficient vector and opening stocks. The SHA expansion halves photon flux. LOD adds the one identical-demand internode with its own ID and rank. The fixture records every day's inputs, analytical source amounts, per-organ budgets, endpoints and contrast tables. CTL supports software verification. The twelve BIO cases await qualified biological inputs. [Design](../science/W4_ABLATION_DESIGN.md) · [Scope of admission](W4_ABLATION_ADMISSION.md)
 
 ## Raw legacy source and operator seams

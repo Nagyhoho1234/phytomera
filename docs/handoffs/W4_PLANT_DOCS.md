@@ -4,7 +4,7 @@ The [usage guide](../science/W4_PLANT_USAGE.md) covers the tagged native scenari
 
 ## Documentation smoke check
 
-On docs base `b8f22b8`, source `eacdaa2788df10fcd69fe3d8251fa84eaa64422b` merged with main context `58f836354b5f9cc12ce484515873de63126bf6e9), I executed the exact usage-guide commands. The CLI at `E:/cropsim_wt/sp-w4-plant-tests/out/install/msvc/Release/bin/cropsim.exe` reported clean `503500591124`, MSVC 19.51.36263.0 Release, CropSim 0.1.0 and ABI 0.1.
+On docs base `b8f22b8`, source `eacdaa2788df10fcd69fe3d8251fa84eaa64422b` merged with main context `58f836354b5f9cc12ce484515873de63126bf6e9`, I executed the exact usage-guide commands. The CLI at `E:/cropsim_wt/sp-w4-plant-tests/out/install/msvc/Release/bin/cropsim.exe` reported clean `503500591124`, MSVC 19.51.36263.0 Release, CropSim 0.1.0 and ABI 0.1.
 
 | Artifact | SHA-256 |
 |---|---|
