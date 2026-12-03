@@ -97,6 +97,7 @@
     "oxygen_opening_umol": 30,
     "carbon_dioxide_opening_umol": 3
   },
+  "required_numerical_failure": "late_unrepresentable_water.json",
   "rate_scales": [
     0.0009765625,
     1024
