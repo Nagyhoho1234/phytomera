@@ -27,6 +27,14 @@
                         "title": "cropsim dataset CONFIG sweep",
                         "status": "planned",
                         "accept": "One command sweeps crop x variant x scenario x seed x day x scanner set into PLY/LAZ with per-point class, organ ID and day, JSON ground truth, manifest, hashes and deterministic splits.",
+                        "depends_on": [],
+                        "blockers": [
+                            {
+                                "text": "Awaiting user approval to launch the four tracks",
+                                "kind": "user",
+                                "since": "2026-12-03"
+                            }
+                        ],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -43,6 +51,8 @@
                         "title": "Scanner realism",
                         "status": "planned",
                         "accept": "Multi-view TLS plus laser-triangulation profile matching the Pheno4D sensor, with noise, dropout, density and mixed-pixel models from the sensing corpus.",
+                        "depends_on": ["A1"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -55,6 +65,8 @@
                         "title": "Realism check vs Pheno4D and TomatoWUR",
                         "status": "planned",
                         "accept": "Domain-gap report page: point density, organ size and per-day trait distributions against the two real datasets.",
+                        "depends_on": ["A1", "A2"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -67,6 +79,8 @@
                         "title": "Sim-to-real baseline",
                         "status": "planned",
                         "accept": "Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.",
+                        "depends_on": ["A3"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -92,6 +106,14 @@
                         "title": "Research mode merged into main shell",
                         "status": "planned",
                         "accept": "One crop/model/scenario picker; Research mode is a model profile; Y variant slot ready for Track C.",
+                        "depends_on": [],
+                        "blockers": [
+                            {
+                                "text": "Awaiting user approval to launch the four tracks",
+                                "kind": "user",
+                                "since": "2026-12-03"
+                            }
+                        ],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -108,6 +130,8 @@
                         "title": "Guided lessons",
                         "status": "planned",
                         "accept": "6-8 preset contrasts (temperature, light, water/N, pruning/topping, determinate vs indeterminate, crop comparison) with explanation panel and fixed camera paths.",
+                        "depends_on": ["B1"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -124,6 +148,8 @@
                         "title": "Presentation",
                         "status": "planned",
                         "accept": "Yield and fruit panel (from Y), complete HU translation, one-click sci-fi video per lesson, advanced controls behind Expert.",
+                        "depends_on": ["B2", "C3"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -135,7 +161,9 @@
                         "id": "B4",
                         "title": "Release",
                         "status": "planned",
-                        "accept": "Single ZIP/installer, first-run welcome, acceptance demo D1 automated in batch mode.",
+                        "accept": "Single ZIP/installer, first-run welcome, acceptance gate G1 automated in batch mode.",
+                        "depends_on": ["B3"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -162,6 +190,14 @@
                         "title": "Model choice memo (Opus)",
                         "status": "planned",
                         "accept": "Short memo naming the published model(s) and the published simulation results to reproduce (Fink 2023, TOMGRO, TOMSIM).",
+                        "depends_on": [],
+                        "blockers": [
+                            {
+                                "text": "Awaiting user approval to launch the four tracks",
+                                "kind": "user",
+                                "since": "2026-12-03"
+                            }
+                        ],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -174,6 +210,8 @@
                         "title": "Y for tomato, weather-driven",
                         "status": "planned",
                         "accept": "Daily step with temperature, radiation and CO2 forcing; published curves reproduced within stated tolerance.",
+                        "depends_on": ["C1"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -186,6 +224,8 @@
                         "title": "Y coupled to architecture",
                         "status": "planned",
                         "accept": "Y supplies daily partitioning and fruit growth; truss and fruit sizes in the 3D view follow it, flower/yield anchors preserved.",
+                        "depends_on": ["C2"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -198,6 +238,8 @@
                         "title": "Calibration and scenario library",
                         "status": "planned",
                         "accept": "Calibrate on part of the public tomato data, report held-out error; real-weather scenarios; potato/maize Y after tomato.",
+                        "depends_on": ["C3"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -221,6 +263,14 @@
                         "title": "Framing, outline, methods",
                         "status": "planned",
                         "accept": "Target journal chosen; framing, outline and methods text for provenance system, F/B/S architecture and scanner.",
+                        "depends_on": [],
+                        "blockers": [
+                            {
+                                "text": "Awaiting user approval to launch the four tracks",
+                                "kind": "user",
+                                "since": "2026-12-03"
+                            }
+                        ],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -233,6 +283,8 @@
                         "title": "Reproducible figures and tables",
                         "status": "planned",
                         "accept": "Figures/tables generated by scripts from A3/A4 and C2/C4 outputs.",
+                        "depends_on": ["A3", "A4", "C2", "C4"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -245,6 +297,8 @@
                         "title": "Full draft and submission package",
                         "status": "planned",
                         "accept": "Draft passes citation, placeholder and statistics gates; all numbers traceable to artifacts.",
+                        "depends_on": ["D2"],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -257,10 +311,12 @@
         ],
         "acceptance": [
             {
-                "id": "D1",
+                "id": "G1",
                 "title": "App demo",
                 "status": "planned",
                 "accept": "Unzip, launch, pick tomato, scenario \"greenhouse spring\", model Y+B, run to season end, see trusses/fruit and cumulative yield, compare with a cooler scenario, export HU DOCX and video; same for maize and potato; unattended in -batchmode.",
+                "depends_on": ["B4", "C3"],
+                "blockers": [],
                 "links": [
                     {
                         "label": "Product plan: acceptance",
@@ -269,10 +325,12 @@
                 ]
             },
             {
-                "id": "D2",
+                "id": "G2",
                 "title": "Dataset",
                 "status": "planned",
                 "accept": "cropsim dataset examples/dataset/v1.json produces the published dataset; the domain-gap and sim-to-real report reproduces.",
+                "depends_on": ["A4"],
+                "blockers": [],
                 "links": [
                     {
                         "label": "Product plan: acceptance",
@@ -281,10 +339,12 @@
                 ]
             },
             {
-                "id": "D3",
+                "id": "G3",
                 "title": "Yield",
                 "status": "planned",
                 "accept": "Y reproduces the chosen published simulation results; held-out public-data error is reported, not hidden.",
+                "depends_on": ["C2", "C4"],
+                "blockers": [],
                 "links": [
                     {
                         "label": "Product plan: acceptance",
@@ -293,10 +353,12 @@
                 ]
             },
             {
-                "id": "D4",
+                "id": "G4",
                 "title": "Paper",
                 "status": "planned",
                 "accept": "Submission-ready manuscript referencing the D2 and D3 artifacts.",
+                "depends_on": ["D3"],
+                "blockers": [],
                 "links": [
                     {
                         "label": "Product plan: acceptance",

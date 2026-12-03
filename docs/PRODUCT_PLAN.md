@@ -70,7 +70,7 @@ Owns: `unity/**`, player build scripts, release packaging.
 - B3 Presentation: yield & fruit panel (from Y), complete HU translation, one-click sci-fi video per lesson, advanced
   controls collapsed behind "Expert".
 - B4 Release: single ZIP/installer, first-run welcome, the product acceptance demo (§4) automated in batch mode.
-- **Accept:** §4 demo D1 runs unattended and passes.
+- **Accept:** §4 gate G1 runs unattended and passes.
 
 ### Track C — Yield model Y (native C++ + Python verification)
 Owns: `core/models/yield/**`, `data/params/yield/**`, `research/yield/**`, `examples/yield/**`.
@@ -96,13 +96,13 @@ Unity builds: only Track B. Native heavy builds: at most one per track, ≤4 com
 
 ## 4. Product acceptance (what "done" means for 1.0)
 
-- **D1 App demo:** unzip → launch → pick tomato, scenario "greenhouse spring", model Y+B → run to season end →
+- **G1 App demo:** unzip → launch → pick tomato, scenario "greenhouse spring", model Y+B → run to season end →
   see plant with trusses/fruit and cumulative yield curve → compare with a cooler scenario → export HU DOCX + video.
   Same flow for maize and potato (architecture models; Y where available). Automated in `-batchmode`, unattended.
-- **D2 Dataset:** `cropsim dataset examples/dataset/v1.json` produces the published dataset; domain-gap + sim-to-real
+- **G2 Dataset:** `cropsim dataset examples/dataset/v1.json` produces the published dataset; domain-gap + sim-to-real
   report reproduces.
-- **D3 Yield:** Y reproduces the chosen published simulation results; held-out public-data error is reported, not hidden.
-- **D4 Paper:** submission-ready manuscript referencing D2/D3 artifacts.
+- **G3 Yield:** Y reproduces the chosen published simulation results; held-out public-data error is reported, not hidden.
+- **G4 Paper:** submission-ready manuscript referencing G2/G3 artifacts.
 
 ## 5. Honesty rules carried forward
 Labels [M]/[E]/[D]/[?] plus new [C] calibrated. App, dataset cards and paper state: architecture is literature-derived
