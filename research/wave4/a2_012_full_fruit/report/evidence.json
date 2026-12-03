@@ -1,0 +1,1961 @@
+{
+  "baseline_revision": "167f613967c06b4df087bd5f10f008f77acd404e",
+  "budget_definitions": [
+    {
+      "channel": "tracked_carbohydrate_carbon",
+      "definition": "C_cb = sum_i(a_i * N_i), C_cb_prime = sum_j(F * v_j * sum_i(a_i * nu_ij))",
+      "scope": "Prescribed donor-feasible extents, prescribed finite positive synthetic F and compartment volumes, with only closed_fixture_enabled columns active. FBP may be inert. No kinetic or hydraulic solver is specified.",
+      "status": "bookkeeping_definition_only",
+      "unit": "µmol C/fruit"
+    },
+    {
+      "channel": "whole_fruit_carbohydrate_origin_carbon",
+      "definition": "C_total_prime = 12*(U_m + U_d + B) + C_other_import - R_m_C - R_g_C - C_other_export, provided all terms and downstream stocks are independently closed",
+      "held_terms": [
+        "V27 fate",
+        "V20 downstream inventory and fates",
+        "realized maintenance",
+        "realized growth respiration"
+      ],
+      "status": "held",
+      "unit": "µmol C/fruit"
+    },
+    {
+      "channel": "whole_fruit_water",
+      "definition": "W_prime = P + X - E + Rw + Jchem + Jother, in g water/fruit/min, provided all terms are independently closed",
+      "held_terms": [
+        "realized vascular exchange",
+        "respiratory and chemical water",
+        "physical opening inventory"
+      ],
+      "status": "held",
+      "unit": "g water/fruit"
+    },
+    {
+      "channel": "whole_fruit_fresh_and_dry_mass",
+      "definition": "F = W + D on one physically matched wet/dry basis, with W + 12e-6*C_total <= F as a necessary condition",
+      "held_terms": [
+        "physical constituent dry-mass mapping",
+        "water and dry-mass opening inventories",
+        "matched tissue basis"
+      ],
+      "status": "held",
+      "unit": "g/fruit"
+    }
+  ],
+  "claims": [
+    {
+      "basis": "Prescribed-tissue water and carbohydrate-origin carbon ledger.",
+      "claim": "W4-41/44",
+      "status": "previously accepted conditional exchange"
+    },
+    {
+      "basis": "Two calibrated temperatures at supported sample ages. Tissue mapping still required.",
+      "claim": "Cappricia",
+      "status": "within-fit targets only"
+    },
+    {
+      "basis": "Cp was fitted to low-load final FW.",
+      "claim": "Moneyberg low load",
+      "status": "calibration-exposed FW"
+    },
+    {
+      "basis": "Predecessor Cp estimated. The 25% and 23% descriptions differ and matched inputs are absent.",
+      "claim": "Moneymaker shade",
+      "status": "reported contrast only"
+    },
+    {
+      "basis": "A matched, independently admitted forcing and endpoint study is needed.",
+      "claim": "Independent dynamic prediction",
+      "status": "none admitted"
+    },
+    {
+      "basis": "Published listing and example data do not establish the executed run identity.",
+      "claim": "Exact original named runs",
+      "status": "unsupported"
+    },
+    {
+      "basis": "Supporting Method S1, nine equations, and matched drivers are unavailable.",
+      "claim": "A2-014",
+      "status": "separate source hold"
+    }
+  ],
+  "contract_inputs": [
+    {
+      "bytes": 48301,
+      "path": "research/wave4/a2_012_full_fruit/contracts/source_map.json",
+      "sha256": "f82e65477fdb86588e0122705d9912808f256473f5a032a466e131d74e455218"
+    },
+    {
+      "bytes": 29390,
+      "path": "research/wave4/a2_012_full_fruit/contracts/material_contract.json",
+      "sha256": "ca1c57edf123a7d483bc6f357169f694d5e065c4f60758c9fee29f20136ad1ab"
+    },
+    {
+      "bytes": 28710,
+      "path": "research/wave4/a2_012_full_fruit/contracts/forcing_manifest.json",
+      "sha256": "0d1ed3fca3ee5ec897d4ad8bb2600a2b104719882b0fd863a97e0aa355a51a15"
+    },
+    {
+      "bytes": 13504,
+      "path": "docs/science/W4_FULL_FRUIT_SOURCE_MAP.md",
+      "sha256": "07a1d7300e56fdd50c098674901081631268f438df83e6ad3e7793ecac04ce4d"
+    },
+    {
+      "bytes": 31857,
+      "path": "docs/science/W4_FULL_FRUIT_MATERIAL_CONTRACT.md",
+      "sha256": "6c020754cc695351b021745793a2112b3fec821474540b134c2e8816a64053e1"
+    },
+    {
+      "bytes": 18111,
+      "path": "docs/science/W4_FULL_FRUIT_FORCING.md",
+      "sha256": "d5f78f68e8a1b02c1f34c6bf1e255d7df44b124313c5dfbe6b5715f4ca4b9048"
+    },
+    {
+      "bytes": 9119,
+      "path": "docs/science/W4_FULL_FRUIT_CLAIMS.md",
+      "sha256": "dfa0422cb0b0cd5946751eac797ad1f13e1219d6a4ab23463a2c8d248ff84a2e"
+    },
+    {
+      "bytes": 26131,
+      "path": "docs/science/W4_FULL_FRUIT_REFERENCE_DESIGN.md",
+      "sha256": "b6c43e55cb34cee39f0cecc69506c49c6697d19cd4765e0f1799c0a5d72c7ce0"
+    }
+  ],
+  "coverage": {
+    "material_extent_count": 30,
+    "printed_fluxes": [
+      {
+        "conflict": "Table divides summed mass flow and diffusion by 342.3 × 10^6 and by FW. Listing multiplies by 10^6/342.3 and divides by current FW, capping advection before adding passive flow.",
+        "context_refs": [
+          "S:6:7",
+          "S:9:73",
+          "S:21:15-27"
+        ],
+        "id": "V0",
+        "kind": "external_import",
+        "label": "symplasmic sucrose uptake",
+        "listing_refs": [
+          "S:31:46-48",
+          "S:32:1-3",
+          "S:32:42-43",
+          "S:33:16"
+        ],
+        "listing_symbols": "V0_umolSUC",
+        "rate_refs": [
+          "S:2:3-6"
+        ],
+        "source_effect": "Imported sucrose enters slot 1."
+      },
+      {
+        "conflict": "S1 divides by 342.3 × 2 × 10^6 and S2 table injects V1/2 per hexose. Listing variable V1 is separately the uncapped whole-fruit sugar sum at S:32:34, expressed in g SUC equivalents/fruit/min.",
+        "context_refs": [
+          "S:6:3-5",
+          "S:9:75",
+          "S:21:29-49"
+        ],
+        "id": "V1",
+        "kind": "external_import",
+        "label": "apoplasmic hexose uptake",
+        "listing_refs": [
+          "S:32:5-27",
+          "S:32:42-44",
+          "S:33:17-19"
+        ],
+        "listing_symbols": "actflS_umolSUC",
+        "rate_refs": [
+          "S:2:8-11"
+        ],
+        "source_effect": "One mole each of glucose (slot 2) and fructose (slot 3) per listing sucrose equivalent."
+      },
+      {
+        "context_refs": [
+          "S:6:5",
+          "S:6:17",
+          "S:12:25-33",
+          "S:17:4"
+        ],
+        "id": "V2",
+        "kind": "reaction",
+        "label": "glucokinase",
+        "listing_refs": [
+          "S:27:28",
+          "S:28:10-12",
+          "S:34:36-41"
+        ],
+        "listing_symbols": "V2",
+        "rate_refs": [
+          "S:2:13-20"
+        ],
+        "source_effect": "cyt glucose (2) to cyt G6P (4); ATP is prescribed."
+      },
+      {
+        "context_refs": [
+          "S:6:3",
+          "S:6:23",
+          "S:12:35-37",
+          "S:17:6"
+        ],
+        "id": "V3",
+        "kind": "reaction",
+        "label": "fructokinase",
+        "listing_refs": [
+          "S:27:29",
+          "S:28:13",
+          "S:34:42-44"
+        ],
+        "listing_symbols": "V3",
+        "rate_refs": [
+          "S:2:22-26"
+        ],
+        "source_effect": "cyt fructose (3) to cyt F6P (6); ATP is prescribed."
+      },
+      {
+        "conflict": "Table S1 T1 uses Km4S6P and Km4UDP in the last two terms, listing uses KmFRU6P_SPS and KmUDPGLC_SPS. S4a ratio and Km4S6P differ from S2 constants (1.923 vs 1.9; 0.1 vs 1).",
+        "context_refs": [
+          "S:6:15",
+          "S:6:23-25",
+          "S:12:39-47",
+          "S:13:1-9",
+          "S:17:8"
+        ],
+        "id": "V4",
+        "kind": "reversible_reaction",
+        "label": "sucrose-6-phosphate synthase",
+        "listing_refs": [
+          "S:27:30",
+          "S:28:14-19",
+          "S:34:45-48",
+          "S:35:1-8"
+        ],
+        "listing_symbols": "V4",
+        "rate_refs": [
+          "S:2:28-45"
+        ],
+        "source_effect": "F6P (6) + UDP-glucose (7) to S6P (8) plus UDP in the written chemistry."
+      },
+      {
+        "context_refs": [
+          "S:6:7",
+          "S:6:15",
+          "S:13:11-13"
+        ],
+        "id": "V5",
+        "kind": "reaction",
+        "label": "sucrose-6-phosphatase",
+        "listing_refs": [
+          "S:28:20",
+          "S:35:9-11"
+        ],
+        "listing_symbols": "V5",
+        "rate_refs": [
+          "S:2:49-52"
+        ],
+        "source_effect": "S6P (8) to cyt sucrose (1), with phosphate not integrated."
+      },
+      {
+        "conflict": "Signed rate includes leading negative. Only Susy capacity among the polynomials is floored at zero in the listing.",
+        "context_refs": [
+          "S:6:3",
+          "S:6:7",
+          "S:6:25",
+          "S:13:15-31",
+          "S:17:10"
+        ],
+        "id": "V6",
+        "kind": "reversible_reaction",
+        "label": "sucrose synthase",
+        "listing_refs": [
+          "S:27:31",
+          "S:28:21-24",
+          "S:35:12-21"
+        ],
+        "listing_symbols": "V6",
+        "rate_refs": [
+          "S:2:54-68"
+        ],
+        "source_effect": "Positive listing V6 consumes cyt fructose (3) and UDP-glucose (7) and forms cyt sucrose (1); negative is cleavage."
+      },
+      {
+        "context_refs": [
+          "S:6:3-7",
+          "S:13:33-37",
+          "S:17:12"
+        ],
+        "id": "V7",
+        "kind": "reaction",
+        "label": "neutral invertase",
+        "listing_refs": [
+          "S:27:33",
+          "S:28:25",
+          "S:35:22-25"
+        ],
+        "listing_symbols": "V7",
+        "rate_refs": [
+          "S:3:1-7"
+        ],
+        "source_effect": "One cyt sucrose (1) gives one glucose (2) and one fructose (3). Hydrolysis water has no separate listing debit."
+      },
+      {
+        "conflict": "Listing floors denominator to 0.01. Hill exponent 2.3 requires valid substrate domains. Its sigma is a kinetic parameter, distinct from membrane reflection sigma reused later.",
+        "context_refs": [
+          "S:6:23",
+          "S:6:27",
+          "S:13:39-47",
+          "S:17:14"
+        ],
+        "id": "V8",
+        "kind": "reaction",
+        "label": "ATP-dependent phosphofructokinase",
+        "listing_refs": [
+          "S:27:32",
+          "S:28:26-31",
+          "S:35:26-31"
+        ],
+        "listing_symbols": "V8",
+        "rate_refs": [
+          "S:3:9-23"
+        ],
+        "source_effect": "cyt F6P (6) to FBP (12), driven by prescribed ATP."
+      },
+      {
+        "context_refs": [
+          "S:6:23",
+          "S:6:27",
+          "S:14:1-9",
+          "S:17:16",
+          "S:18:18-25"
+        ],
+        "id": "V9",
+        "kind": "reversible_reaction",
+        "label": "PPi-dependent phosphofructokinase",
+        "listing_refs": [
+          "S:27:35",
+          "S:28:32-33",
+          "S:35:32-37",
+          "S:36:20"
+        ],
+        "listing_symbols": "V9",
+        "rate_refs": [
+          "S:3:25-29"
+        ],
+        "source_effect": "cyt F6P (6) to FBP (12) in the positive direction; Pi and PPi are not integrated."
+      },
+      {
+        "conflict": "The derivative uses equal opposing sucrose entries. General listing comments refer to hexose equivalents, but its stoichiometric use is sucrose.",
+        "context_refs": [
+          "S:6:7",
+          "S:6:13",
+          "S:14:11-13",
+          "S:15:19-25",
+          "S:18:20-24"
+        ],
+        "id": "V10",
+        "kind": "reversible_transport",
+        "label": "vacuolar sucrose carrier",
+        "listing_refs": [
+          "S:27:42-44",
+          "S:28:34-36",
+          "S:35:38-39"
+        ],
+        "listing_symbols": "V10",
+        "rate_refs": [
+          "S:3:32-35"
+        ],
+        "source_effect": "Sucrose from cytosol (1) to vacuole (9) in the positive direction."
+      },
+      {
+        "context_refs": [
+          "S:6:9-13",
+          "S:14:15-19",
+          "S:17:18"
+        ],
+        "id": "V11",
+        "kind": "reaction",
+        "label": "vacuolar acid invertase",
+        "listing_refs": [
+          "S:27:34",
+          "S:28:37-38",
+          "S:35:40-43"
+        ],
+        "listing_symbols": "V11",
+        "rate_refs": [
+          "S:3:37-40"
+        ],
+        "source_effect": "One vacuolar sucrose (9) gives one glucose (10) and one fructose (11). Hydrolysis water has no separate listing debit."
+      },
+      {
+        "conflict": "Listing uses max(0,c × RGR). Table describes storage from normalized FW growth. S3b layout accidentally attaches glucose wording to V12.",
+        "context_refs": [
+          "S:6:13",
+          "S:10:21"
+        ],
+        "id": "V12",
+        "kind": "normalization",
+        "label": "vacuolar sucrose dilution",
+        "listing_refs": [
+          "S:32:46-48",
+          "S:33:5-10",
+          "S:33:25"
+        ],
+        "listing_symbols": "V12",
+        "rate_refs": [
+          "S:3:42-45"
+        ],
+        "source_effect": "Subtracts a vacuolar sucrose concentration term (9)."
+      },
+      {
+        "conflict": "Listing uses max(0,c × RGR). S3b puts fructose on the V13 line. Table S1, Table S2 and listing agree on glucose.",
+        "context_refs": [
+          "S:6:11",
+          "S:10:21-23"
+        ],
+        "id": "V13",
+        "kind": "normalization",
+        "label": "vacuolar glucose dilution",
+        "listing_refs": [
+          "S:32:46-48",
+          "S:33:8",
+          "S:33:26"
+        ],
+        "listing_symbols": "V13",
+        "rate_refs": [
+          "S:3:47-50"
+        ],
+        "source_effect": "Subtracts a vacuolar glucose concentration term (10)."
+      },
+      {
+        "conflict": "Listing uses max(0,c × RGR). Table S3b skips the V14 label.",
+        "context_refs": [
+          "S:6:9",
+          "S:10:21-25"
+        ],
+        "id": "V14",
+        "kind": "normalization",
+        "label": "vacuolar fructose dilution",
+        "listing_refs": [
+          "S:32:46-48",
+          "S:33:9",
+          "S:33:27"
+        ],
+        "listing_symbols": "V14",
+        "rate_refs": [
+          "S:3:52-55"
+        ],
+        "source_effect": "Subtracts a vacuolar fructose concentration term (11)."
+      },
+      {
+        "conflict": "Shares capacity and Km name with V16 in listing. S4a carrier exponent coefficient 0.0018744 vs listing 0.001874.",
+        "context_refs": [
+          "S:6:5",
+          "S:6:11",
+          "S:14:21-23",
+          "S:15:27-29"
+        ],
+        "id": "V15",
+        "kind": "reversible_transport",
+        "label": "vacuolar glucose carrier",
+        "listing_refs": [
+          "S:27:44",
+          "S:28:39-41",
+          "S:35:44-45"
+        ],
+        "listing_symbols": "V15",
+        "rate_refs": [
+          "S:3:57-61"
+        ],
+        "source_effect": "Glucose from cytosol (2) to vacuole (10) in the positive direction."
+      },
+      {
+        "conflict": "Printed V16 numerator has irregular parentheses and abbreviated subscripts. Listing gives the mirrored glucose/fructose form.",
+        "context_refs": [
+          "S:6:3",
+          "S:6:9",
+          "S:14:25-27",
+          "S:15:27-29"
+        ],
+        "id": "V16",
+        "kind": "reversible_transport",
+        "label": "vacuolar fructose carrier",
+        "listing_refs": [
+          "S:27:44",
+          "S:28:39-43",
+          "S:35:44-45"
+        ],
+        "listing_symbols": "V16",
+        "rate_refs": [
+          "S:4:1-4"
+        ],
+        "source_effect": "Fructose from cytosol (3) to vacuole (11) in the positive direction."
+      },
+      {
+        "context_refs": [
+          "S:6:17",
+          "S:6:23",
+          "S:14:29-33",
+          "S:17:20"
+        ],
+        "id": "V17",
+        "kind": "reversible_reaction",
+        "label": "phosphoglucose isomerase",
+        "listing_refs": [
+          "S:27:36",
+          "S:28:44-45",
+          "S:35:46-48",
+          "S:36:1"
+        ],
+        "listing_symbols": "V17",
+        "rate_refs": [
+          "S:4:6-11"
+        ],
+        "source_effect": "cyt G6P (4) to F6P (6) in the positive direction."
+      },
+      {
+        "context_refs": [
+          "S:6:17",
+          "S:6:21",
+          "S:14:35-39",
+          "S:17:22"
+        ],
+        "id": "V18",
+        "kind": "reversible_reaction",
+        "label": "phosphoglucomutase",
+        "listing_refs": [
+          "S:27:37",
+          "S:28:46-47",
+          "S:36:2-5"
+        ],
+        "listing_symbols": "V18",
+        "rate_refs": [
+          "S:4:13-18"
+        ],
+        "source_effect": "cyt G6P (4) to G1P (13) in the positive direction."
+      },
+      {
+        "conflict": "S4a ratio 0.409 versus listing 0.4. Any carbon accounting based on glucose-moiety carbon excludes the prescribed uridine carrier explicitly.",
+        "context_refs": [
+          "S:6:21",
+          "S:6:25",
+          "S:14:41-47",
+          "S:15:1",
+          "S:17:24"
+        ],
+        "id": "V19",
+        "kind": "reversible_reaction",
+        "label": "UDP-glucopyrophosphorylase",
+        "listing_refs": [
+          "S:27:38",
+          "S:28:48",
+          "S:29:1-2",
+          "S:36:6-11"
+        ],
+        "listing_symbols": "V19",
+        "rate_refs": [
+          "S:4:19-24"
+        ],
+        "source_effect": "G1P (13) and UTP form UDP-glucose (7) and PPi in the positive direction."
+      },
+      {
+        "conflict": "Can identify the disappearance rate and residual diagnostic, but the destination pool/respiration split and basis need their own evidence.",
+        "context_refs": [
+          "S:6:27",
+          "S:10:35",
+          "S:15:3",
+          "S:17:26",
+          "M1:5:55-67"
+        ],
+        "id": "V20",
+        "kind": "unpaired_reaction_outflow",
+        "label": "aldolase",
+        "listing_refs": [
+          "S:27:39",
+          "S:29:3",
+          "S:33:29",
+          "S:33:36-39"
+        ],
+        "listing_symbols": "V20_2",
+        "rate_refs": [
+          "S:4:26-29"
+        ],
+        "source_effect": "Consumes FBP (12). There is no tracked triose product among the 25 slots."
+      },
+      {
+        "context_refs": [
+          "S:6:31",
+          "S:10:37"
+        ],
+        "id": "V21",
+        "kind": "normalization",
+        "label": "starch dilution",
+        "listing_refs": [
+          "S:32:46-48",
+          "S:33:11",
+          "S:33:31",
+          "S:33:39"
+        ],
+        "listing_symbols": "V21",
+        "rate_refs": [
+          "S:4:31-34"
+        ],
+        "source_effect": "Subtracts RGR × starch concentration (16), without the vacuolar max floor."
+      },
+      {
+        "context_refs": [
+          "S:6:29",
+          "S:10:39"
+        ],
+        "id": "V22",
+        "kind": "normalization",
+        "label": "cell wall dilution",
+        "listing_refs": [
+          "S:32:46-48",
+          "S:33:12",
+          "S:33:30",
+          "S:33:39"
+        ],
+        "listing_symbols": "V222",
+        "rate_refs": [
+          "S:4:36-39"
+        ],
+        "source_effect": "Subtracts RGR × cell-wall concentration (15), without the vacuolar max floor."
+      },
+      {
+        "context_refs": [
+          "S:6:17-19",
+          "S:15:5-15",
+          "S:18:18-25"
+        ],
+        "id": "V23",
+        "kind": "reversible_transport",
+        "label": "G6P/phosphate translocase",
+        "listing_refs": [
+          "S:27:40",
+          "S:29:4-6",
+          "S:36:14-20"
+        ],
+        "listing_symbols": "V23",
+        "rate_refs": [
+          "S:4:41-48"
+        ],
+        "source_effect": "Cytosolic G6P (4) to plastid G6P (5) in the positive direction, exchanging phosphate without a phosphate inventory."
+      },
+      {
+        "context_refs": [
+          "S:6:23",
+          "S:6:27",
+          "S:15:17",
+          "S:17:28"
+        ],
+        "id": "V24",
+        "kind": "reaction",
+        "label": "fructose-1,6-bisphosphatase",
+        "listing_refs": [
+          "S:27:41",
+          "S:29:7",
+          "S:36:21-22"
+        ],
+        "listing_symbols": "V24",
+        "rate_refs": [
+          "S:4:50-53"
+        ],
+        "source_effect": "FBP (12) to cyt F6P (6), without an inorganic phosphate state."
+      },
+      {
+        "branches": [
+          {
+            "id": "V25s",
+            "listing_rate_refs": [
+              "S:29:13-17"
+            ],
+            "listing_symbol": "V25",
+            "product_slot": 16,
+            "reactant_slot": 5,
+            "table_balance_refs": [
+              "S:6:19",
+              "S:6:31"
+            ],
+            "table_rate_refs": [
+              "S:4:55-58"
+            ]
+          },
+          {
+            "id": "V25d",
+            "listing_rate_refs": [
+              "S:29:18-19"
+            ],
+            "listing_symbol": "V25d",
+            "product_slot": 13,
+            "reactant_slot": 16,
+            "table_balance_refs": [
+              "S:6:21",
+              "S:6:31"
+            ],
+            "table_rate_refs": [
+              "S:4:60-61"
+            ]
+          }
+        ],
+        "conflict": "Listing synthesis uses coefficient 5 × 2.386, explicit t/60 and hourly-to-minute division; S4b says 5 × 2.36. Degradation multiplies by Arrh in S2.",
+        "context_refs": [
+          "S:6:19-21",
+          "S:6:31",
+          "S:10:45-47",
+          "S:15:31-37",
+          "S:16:29-30"
+        ],
+        "id": "V25",
+        "kind": "polymer_exchange",
+        "label": "starch synthesis and degradation",
+        "listing_refs": [
+          "S:29:13-19",
+          "S:33:21",
+          "S:33:28",
+          "S:33:31"
+        ],
+        "listing_symbols": [
+          "V25",
+          "V25d"
+        ],
+        "rate_refs": [
+          "S:4:55-61"
+        ],
+        "source_effect": "V25s: plastid G6P (5) to starch (16). V25d: starch (16) to cyt G1P (13), as printed."
+      },
+      {
+        "branches": [
+          {
+            "id": "V26s",
+            "listing_rate_refs": [
+              "S:29:21-23"
+            ],
+            "listing_symbol": "V26",
+            "product_slot": 15,
+            "reactant_slot": 7,
+            "table_balance_refs": [
+              "S:6:25",
+              "S:6:29"
+            ],
+            "table_rate_refs": [
+              "S:4:63-66"
+            ]
+          },
+          {
+            "id": "V26d",
+            "listing_rate_refs": [
+              "S:29:24-25"
+            ],
+            "listing_symbol": "V26d",
+            "product_slot": 7,
+            "reactant_slot": 15,
+            "table_balance_refs": [
+              "S:6:25",
+              "S:6:29"
+            ],
+            "table_rate_refs": [
+              "S:5:1-2"
+            ]
+          }
+        ],
+        "conflict": "Listing multiplies synthesis by Arrh, not degradation. Separate nucleotide or water stoichiometry is not supplied.",
+        "context_refs": [
+          "S:6:25",
+          "S:6:29",
+          "S:10:49-51",
+          "S:15:39-45"
+        ],
+        "id": "V26",
+        "kind": "polymer_exchange",
+        "label": "wall synthesis and degradation",
+        "listing_refs": [
+          "S:29:21-25",
+          "S:33:23",
+          "S:33:30"
+        ],
+        "listing_symbols": [
+          "V26",
+          "V26d"
+        ],
+        "rate_refs": [
+          "S:4:63-66",
+          "S:5:1-2"
+        ],
+        "source_effect": "V26s: UDP-glucose (7) to cell wall (15). V26d: cell wall (15) to UDP-glucose (7), as printed."
+      },
+      {
+        "conflict": "Table S1 ends at V26d, S3b supplies Vrest without identifying it as V27, and S2 implements dFBP without V27. No rate law, product, or proof of a zero/typo is supplied.",
+        "context_refs": [
+          "S:6:27"
+        ],
+        "id": "V27",
+        "kind": "unresolved",
+        "label": "unidentified FBP term",
+        "listing_refs": [],
+        "listing_symbols": null,
+        "rate_refs": [],
+        "source_effect": "Table S2 subtracts V27 in FBP (12).",
+        "unresolved": {
+          "can_set_zero_from_source": false,
+          "destination": null,
+          "disappearance_pool_slot": 12,
+          "only_table_appearance": "S:6:27",
+          "rate_law": null
+        }
+      }
+    ],
+    "printed_slots": [
+      {
+        "compartment": "cyt",
+        "derivative_refs": [
+          "S:33:16"
+        ],
+        "index": 1,
+        "key": "cyt_sucrose",
+        "listing_terms": "V0_umolSUC - V10 + V5 + V6 - V7",
+        "opening": 0.9,
+        "opening_ref": "S:23:7",
+        "pack_ref": "S:33:42",
+        "read": "SUC",
+        "read_refs": [
+          "S:27:6"
+        ],
+        "rhs": "dSUC",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:7",
+          "S:7:66"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "cyt",
+        "derivative_refs": [
+          "S:33:18"
+        ],
+        "index": 2,
+        "key": "cyt_glucose",
+        "listing_terms": "actflS_umolSUC + V7 - V2 - V15",
+        "opening": 0.0425,
+        "opening_ref": "S:23:8",
+        "pack_ref": "S:33:42",
+        "read": "GLCcyt",
+        "read_refs": [
+          "S:27:7"
+        ],
+        "rhs": "dGLCcyt",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:5",
+          "S:7:62"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "cyt",
+        "derivative_refs": [
+          "S:33:19"
+        ],
+        "index": 3,
+        "key": "cyt_fructose",
+        "listing_terms": "actflS_umolSUC + V7 - V3 - V6 - V16",
+        "opening": 0.0425,
+        "opening_ref": "S:23:9",
+        "pack_ref": "S:33:42",
+        "read": "FRUcyt",
+        "read_refs": [
+          "S:27:8"
+        ],
+        "rhs": "dFRUcyt",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:3",
+          "S:7:58"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "cyt",
+        "derivative_refs": [
+          "S:33:20"
+        ],
+        "index": 4,
+        "key": "cyt_g6p",
+        "listing_terms": "V2 - V18 - V17 - V23",
+        "opening": 0.05,
+        "opening_ref": "S:23:10",
+        "pack_ref": "S:33:42",
+        "read": "GLC6P",
+        "read_refs": [
+          "S:27:9"
+        ],
+        "rhs": "dGLC6P",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:17",
+          "S:7:72"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "plast",
+        "derivative_refs": [
+          "S:33:21"
+        ],
+        "index": 5,
+        "key": "plastid_g6p",
+        "listing_terms": "V23 - V25",
+        "opening": 0.001,
+        "opening_ref": "S:23:11",
+        "pack_ref": "S:33:42",
+        "read": "GLC6P_plast",
+        "read_refs": [
+          "S:27:10"
+        ],
+        "rhs": "dGLC6P_plast",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:19",
+          "S:7:74"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "cyt",
+        "derivative_refs": [
+          "S:33:22"
+        ],
+        "index": 6,
+        "key": "cyt_f6p",
+        "listing_terms": "V3 + V17 + V24 - V4 - V8 - V9",
+        "opening": 0.01,
+        "opening_ref": "S:23:12",
+        "pack_ref": "S:33:42",
+        "read": "FRU6P",
+        "read_refs": [
+          "S:27:11"
+        ],
+        "rhs": "dFRU6P",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:23",
+          "S:7:76"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "cyt",
+        "derivative_refs": [
+          "S:33:23"
+        ],
+        "index": 7,
+        "key": "cyt_udp_glucose",
+        "listing_terms": "V19 - V6 - V4 - V26 + V26d",
+        "opening": 0.01,
+        "opening_ref": "S:23:13",
+        "pack_ref": "S:33:42",
+        "read": "UDPGLC",
+        "read_refs": [
+          "S:27:12"
+        ],
+        "rhs": "dUDPGLC",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:25",
+          "S:8:1"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "cyt",
+        "derivative_refs": [
+          "S:33:24"
+        ],
+        "index": 8,
+        "key": "cyt_sucrose_6p",
+        "listing_terms": "V4 - V5",
+        "opening": 0.01,
+        "opening_ref": "S:23:14",
+        "pack_ref": "S:33:42",
+        "read": "S6P",
+        "read_refs": [
+          "S:27:13"
+        ],
+        "rhs": "dS6P",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:15",
+          "S:7:70"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "vac",
+        "derivative_refs": [
+          "S:33:25"
+        ],
+        "index": 9,
+        "key": "vac_sucrose",
+        "listing_terms": "V10 - V11 - V12",
+        "opening": 3,
+        "opening_ref": "S:23:15",
+        "pack_ref": "S:33:42",
+        "read": "SUCvac",
+        "read_refs": [
+          "S:27:14"
+        ],
+        "rhs": "dSUCvac",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:13",
+          "S:7:68"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "vac",
+        "derivative_refs": [
+          "S:33:26"
+        ],
+        "index": 10,
+        "key": "vac_glucose",
+        "listing_terms": "V15 + V11 - V13",
+        "opening": 40,
+        "opening_ref": "S:23:16",
+        "pack_ref": "S:33:43",
+        "read": "GLCvac",
+        "read_refs": [
+          "S:27:15"
+        ],
+        "rhs": "dGLCvac",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:11",
+          "S:7:64"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "vac",
+        "derivative_refs": [
+          "S:33:27"
+        ],
+        "index": 11,
+        "key": "vac_fructose",
+        "listing_terms": "V16 + V11 - V14",
+        "opening": 22,
+        "opening_ref": "S:23:17",
+        "pack_ref": "S:33:43",
+        "read": "FRUvac",
+        "read_refs": [
+          "S:27:16"
+        ],
+        "rhs": "dFRUvac",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:9",
+          "S:7:60"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "cyt",
+        "derivative_refs": [
+          "S:33:29"
+        ],
+        "difference": "Table S2 subtracts undefined V27. Printed derivative omits it.",
+        "index": 12,
+        "key": "cyt_fbp",
+        "listing_terms": "V8 + V9 - V24 - V20_2",
+        "negative_exit_with_unresolved_rate": "V27",
+        "opening": 0,
+        "opening_ref": "S:23:18",
+        "pack_ref": "S:33:43",
+        "read": "FBP",
+        "read_refs": [
+          "S:27:17"
+        ],
+        "rhs": "dFBP",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:27",
+          "S:8:3"
+        ],
+        "table_terms": "V8 + V9 - V24 - V20 - V27",
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "compartment": "cyt",
+        "derivative_refs": [
+          "S:33:28"
+        ],
+        "index": 13,
+        "key": "cyt_g1p",
+        "listing_terms": "V18 - V19 + V25d",
+        "opening": 0.1,
+        "opening_ref": "S:23:19",
+        "pack_ref": "S:33:43",
+        "read": "G1P",
+        "read_refs": [
+          "S:27:18"
+        ],
+        "rhs": "dG1P",
+        "role": "feedback_metabolite_concentration",
+        "table_refs": [
+          "S:6:21",
+          "S:7:78"
+        ],
+        "unit": "umol species/g whole-fruit FW"
+      },
+      {
+        "derivative_refs": [
+          "S:33:32",
+          "S:33:38-39"
+        ],
+        "index": 14,
+        "interpretation": "Sum mixes sucrose and hexose equivalents and selected storage corrections. No amount identity.",
+        "key": "combined_sink_integral",
+        "opening": 0,
+        "opening_ref": "S:23:20",
+        "pack_ref": "S:33:43",
+        "read_refs": [
+          "S:33:43"
+        ],
+        "rhs": "dSinkAll",
+        "role": "diagnostic_no_feedback",
+        "table_refs": [],
+        "unit": "integrated mixed concentration-basis rates"
+      },
+      {
+        "derivative_refs": [
+          "S:33:12",
+          "S:33:30"
+        ],
+        "index": 15,
+        "interpretation": "V26 - V26d - V222. Wall degradation goes to UDP-glucose in listing and Table S2.",
+        "key": "cell_wall",
+        "opening": 80,
+        "opening_ref": "S:23:21",
+        "pack_ref": "S:33:43",
+        "read_refs": [
+          "S:27:20",
+          "S:29:21-25",
+          "S:30:33"
+        ],
+        "rhs": "dCellwall",
+        "role": "feedback_polymer_concentration",
+        "table_refs": [
+          "S:6:29",
+          "S:8:7"
+        ],
+        "unit": "umol glucose equivalents/g whole-fruit FW"
+      },
+      {
+        "derivative_refs": [
+          "S:33:11",
+          "S:33:31"
+        ],
+        "index": 16,
+        "interpretation": "V25 - V25d - V21. Starch degradation goes to cytosolic G1P in listing and Table S2.",
+        "key": "starch",
+        "opening": 12,
+        "opening_ref": "S:23:22",
+        "pack_ref": "S:33:43",
+        "read_refs": [
+          "S:27:21",
+          "S:29:14-19",
+          "S:30:33"
+        ],
+        "rhs": "dStarch",
+        "role": "feedback_polymer_concentration",
+        "table_refs": [
+          "S:6:31",
+          "S:8:5"
+        ],
+        "unit": "umol glucose equivalents/g whole-fruit FW"
+      },
+      {
+        "derivative_refs": [
+          "S:32:29-48"
+        ],
+        "index": 17,
+        "interpretation": "Dw + Ds. There are no separate printed W and S state slots. FDW and Fvol are recomputed from concentration-derived DM and current FW.",
+        "key": "actual_fw",
+        "opening": 0.95,
+        "opening_ref": "S:23:23",
+        "pack_ref": "S:33:43",
+        "read_refs": [
+          "S:27:23",
+          "S:31:8-17",
+          "S:31:27-32",
+          "S:32:2-3",
+          "S:32:27"
+        ],
+        "rhs": "dFFW_FG_V1",
+        "role": "feedback_whole_fruit_state",
+        "table_refs": [
+          "S:6:33-39",
+          "S:7:50-52"
+        ],
+        "unit": "g FW/fruit"
+      },
+      {
+        "derivative_refs": [
+          "S:33:34-35"
+        ],
+        "index": 18,
+        "interpretation": "Fixed derivative -0.001 per min. Feeds dry fraction and fruit osmotic pressure. S3a OrgRest is a wider tissue category, and S2 does not debit its substrate.",
+        "key": "fat_protein_proxy",
+        "opening": 140,
+        "opening_ref": "S:23:24",
+        "pack_ref": "S:33:43",
+        "read_refs": [
+          "S:27:24-25",
+          "S:30:24-33",
+          "S:31:24"
+        ],
+        "rhs": "dFatProteins",
+        "role": "feedback_prescribed_concentration_trend",
+        "table_refs": [
+          "S:8:9-11"
+        ],
+        "unit": "umol hexose equivalents/g whole-fruit FW"
+      },
+      {
+        "derivative_refs": [
+          "S:30:1-8"
+        ],
+        "index": 19,
+        "interpretation": "Potential cell count evolved as a real ODE coordinate.",
+        "key": "cell_number",
+        "opening": 2044000,
+        "opening_ref": "S:23:25",
+        "pack_ref": "S:33:44",
+        "read_refs": [
+          "S:29:43",
+          "S:30:10-13",
+          "S:31:37"
+        ],
+        "rhs": "Increase_cellnr2",
+        "role": "feedback_potential_cell_state",
+        "table_refs": [
+          "S:7:42",
+          "S:7:54",
+          "S:9:43-45",
+          "S:22:25-37"
+        ],
+        "unit": "cells/fruit"
+      },
+      {
+        "derivative_refs": [
+          "S:29:30-47"
+        ],
+        "index": 20,
+        "interpretation": "Potential mean mass, with a separate new-cell mass constant in the listing.",
+        "key": "potential_mean_cell_fw",
+        "opening": 7.65e-08,
+        "opening_ref": "S:23:26",
+        "pack_ref": "S:33:44",
+        "read_refs": [
+          "S:29:44-47",
+          "S:30:10-13",
+          "S:31:26-29"
+        ],
+        "rhs": "Increase_cell2",
+        "role": "feedback_potential_cell_state",
+        "table_refs": [
+          "S:7:44",
+          "S:7:56",
+          "S:9:47-49",
+          "S:22:25-37"
+        ],
+        "unit": "g potential FW/cell"
+      },
+      {
+        "derivative_refs": [
+          "S:30:10-13"
+        ],
+        "index": 21,
+        "interpretation": "Integral from zero of clipped one-minute product increments evaluated as rates. It does not initialize at the opening N × cell mass.",
+        "key": "potential_fw_increment_integral",
+        "opening": 0,
+        "opening_ref": "S:23:27",
+        "pack_ref": "S:33:44",
+        "read_refs": [
+          "S:25:25-29"
+        ],
+        "rhs": "dFFW_FG_pot",
+        "role": "diagnostic_no_feedback",
+        "table_refs": [
+          "S:22:35-43"
+        ],
+        "unit": "g/fruit"
+      },
+      {
+        "derivative_refs": [
+          "S:31:16-23"
+        ],
+        "index": 22,
+        "interpretation": "Cumulative water loss. The plotting label in S2 p25 says g/g FW, but the RHS and daily difference are whole-fruit.",
+        "key": "transpiration_integral",
+        "opening": 0,
+        "opening_ref": "S:23:28",
+        "pack_ref": "S:33:44",
+        "read_refs": [
+          "S:24:4-10",
+          "S:25:37-46"
+        ],
+        "rhs": "Tpf",
+        "role": "diagnostic_no_feedback",
+        "table_refs": [
+          "S:9:25",
+          "S:20:27-29",
+          "S:6:35-39"
+        ],
+        "unit": "g water/fruit"
+      },
+      {
+        "derivative_refs": [
+          "S:32:1-15",
+          "S:32:42-44",
+          "S:33:44"
+        ],
+        "index": 23,
+        "interpretation": "Reported rate units on plot do not change the integrated variable's basis. This is not a per-fruit amount.",
+        "key": "normalized_sugar_uptake_integral",
+        "opening": 0,
+        "opening_ref": "S:23:29",
+        "pack_ref": "S:33:44",
+        "read_refs": [
+          "S:25:31-35"
+        ],
+        "rhs": "V0_umolSUC + activS_umol",
+        "role": "diagnostic_no_feedback",
+        "table_refs": [
+          "S:9:31-35",
+          "S:9:73-75"
+        ],
+        "unit": "integrated umol SUC equivalents/g FW rate"
+      },
+      {
+        "derivative_refs": [
+          "S:33:32",
+          "S:33:38-39",
+          "S:33:45"
+        ],
+        "index": 24,
+        "interpretation": "Given equal zero initials, exactly half slot 14 under the printed ODE.",
+        "key": "half_combined_sink_integral",
+        "opening": 0,
+        "opening_ref": "S:23:30",
+        "pack_ref": "S:33:45",
+        "read_refs": [
+          "S:25:31-35"
+        ],
+        "rhs": "dSinkAll/2",
+        "role": "diagnostic_no_feedback",
+        "table_refs": [],
+        "unit": "integrated half mixed concentration-basis rates"
+      },
+      {
+        "derivative_refs": [
+          "S:33:1-3",
+          "S:33:36-37",
+          "S:33:45"
+        ],
+        "index": 25,
+        "interpretation": "V20_2 less two normalized respiration terms, then halved. No feedback into FBP, organics or whole-fruit FW.",
+        "key": "half_glycolytic_residual_integral",
+        "opening": 0,
+        "opening_ref": "S:23:31",
+        "pack_ref": "S:33:45",
+        "read_refs": [
+          "S:25:31-35"
+        ],
+        "rhs": "CH2Orest/2",
+        "role": "diagnostic_no_feedback",
+        "table_refs": [
+          "S:10:53",
+          "M1:5:55-67"
+        ],
+        "unit": "integrated half nominal hexose-equivalent rate/g FW"
+      }
+    ]
+  },
+  "evidence_checks": {
+    "scope": "Documentary carbon-weighted column sums, with no integrated fluxes or material budget results.",
+    "zero_sum_closed_columns": [
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V10",
+      "V11",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V23",
+      "V25s",
+      "V25d",
+      "V26s",
+      "V26d"
+    ]
+  },
+  "execution": {
+    "budget_results": [],
+    "flux_traces": [],
+    "reason": "Full material closure and initial conditions are not independently admitted. No dynamic run was executed.",
+    "state_traces": [],
+    "status": "not_executed"
+  },
+  "format": "cropsim-w4-full-fruit-evidence/1",
+  "gates": [
+    {
+      "basis": "Printed coverage and material definitions with essential holds.",
+      "status": "bounded partial",
+      "work_package": "W4-77"
+    },
+    {
+      "basis": "Executable reference depends on independently admitted material closure.",
+      "status": "held",
+      "work_package": "W4-78"
+    },
+    {
+      "basis": "Native implementation depends on an independently frozen reference.",
+      "status": "held",
+      "work_package": "W4-79"
+    },
+    {
+      "basis": "Documentary eligibility and exclusions; no replay or prediction.",
+      "status": "bounded eligibility audit",
+      "work_package": "W4-80"
+    }
+  ],
+  "input_revision": "f4340fa40c25f95612d2b60e77a3c8e69607b4f5",
+  "material_holds": [
+    {
+      "condition": "Identify the rate law, sign, units and destination for V27, or justify omission as a separate derived model.",
+      "evidence": "S 6:27, S 10:43–53, S 33:29",
+      "id": "fbp_v27"
+    },
+    {
+      "condition": "Specify V20 downstream amount stocks, non-carbohydrate composition and rates/fates of glycolytic carbon, with compatible cofactors and carbon exports.",
+      "evidence": "A pp. 5, 14, S 8:9–11, S 29:3, S 33:34–45",
+      "id": "glycolysis_partition"
+    },
+    {
+      "condition": "Choose a substantiated carbon-basis maintenance/construction and donor-sufficiency convention. Resolve oxygen and chemical-water boundary semantics and realized respiratory water.",
+      "evidence": "A p. 5, S 6:33–39, S 11:7–11,43, S 21:53–63, S 32:29–48, S 33:1–3",
+      "id": "respiration_and_water"
+    },
+    {
+      "condition": "Establish whole-fruit versus modeled pericarp correspondence, physical DM/W opening and composition, water/dry density and one consistent compartment and hydraulic volume basis.",
+      "evidence": "A p. 4, S 12:9–19, S 18:4–25, S 20:9–17, S 24:12–24, S 26:39–48, S 30:24–33, S 31:7–24",
+      "id": "dry_mass_and_volumes"
+    },
+    {
+      "condition": "Resolve realized turgor/expansion, vessel direction and allocation to new cells, plus osmotic pressure and receiving sucrose on a matched concentration basis.",
+      "evidence": "S 20:3–29, S 22:25–45, S 30:10–33, S 31:23–48, S 32:37–48",
+      "id": "realized_hydraulics_and_cells"
+    },
+    {
+      "condition": "Freeze kinetic law variants and valid capacities, cultivar/time/forcing and full initialization for any executable coupled claim, with source and design provenance.",
+      "evidence": "S 12–18, S 23:7–47, S 26:12–48, S 27:27–48, S 28:1–43, S 29:13–46, S 34–36",
+      "id": "kinetic_and_forcing_version"
+    }
+  ],
+  "other_claim_evidence": {
+    "heated_hexose_main_table_report": {
+      "assigned_day_after_anthesis": null,
+      "eligible": false,
+      "modelled_umol_glucose_plus_fructose_per_g_fw": 144,
+      "observed_umol_glucose_plus_fructose_per_g_fw": 130,
+      "source": "M p. 7 Table 2 lines 402-406"
+    },
+    "moneyberg_low_load": {
+      "control_lp_fitted_to": "control fruit fresh weight",
+      "independent_fw_prediction_eligible": false,
+      "input_fitted_to": "low-load final fruit fresh weight",
+      "model_cp_increase_fraction": 0.19,
+      "source": "M pp. 6-7, 9-10 lines 319-331, 380-385, 523-532; Fig. 7A"
+    },
+    "moneymaker_shade": {
+      "chen_cp_is_estimated": true,
+      "independent_dynamic_prediction_eligible": false,
+      "matched_forcing_and_opening_available": false,
+      "reported_approximate_shade_start_day_m_p10": 30,
+      "reported_cp_decrease_m_p10_fraction": 0.23,
+      "reported_cp_decrease_m_p6_fraction": 0.25,
+      "reported_par_decrease_m_p6_fraction": 0.6,
+      "source": "M pp. 6, 10-11 lines 350-357, 569-575; C pp. 4, 6 Fig. 2"
+    }
+  },
+  "source_artifacts": [
+    {
+      "bytes": 16929,
+      "id": "recovery_manifest",
+      "path": "literature/work/w4_publication_inputs_20261203_040256_831/source-manifest.json",
+      "sha256": "806c14422af9143ee98b0bb616e3526aa2d06078bc00ed1d5a7b2e4c1a2db55b"
+    },
+    {
+      "bytes": 1734839,
+      "doi": "10.1093/jxb/erag331",
+      "id": "M1",
+      "pages": 16,
+      "path": "literature/addendum-2/accepted/A2-012.pdf",
+      "sha256": "4b5d77017b92d5925918ecd52d93196a2f4301b5cb5fafa70ea31b1f882d2148",
+      "source_url": "https://edepot.wur.nl/724943"
+    },
+    {
+      "bytes": 106530,
+      "id": "M1_layout",
+      "path": "literature/work/w4_publication_inputs_20261203_040256_831/a2012.txt",
+      "sha256": "764d6938025315312c04e1c399d25d8b57aca6088c8bbd4ca1a405286d3b0a2c"
+    },
+    {
+      "accession": "S-EPMC13672990",
+      "bytes": 736801,
+      "id": "S",
+      "pages": 39,
+      "path": "literature/work/w4_publication_inputs_20261203_040256_831/downloads/eb993b0ab87a - A2-012 supplementary tables and protocols via BioStudies.pdf",
+      "sha256": "622ddec15fb5bc76aadfd9b63e72980de4df28e52031cd136b727cce74a8e867",
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC13672990/erag331_supplementary_data.pdf"
+    },
+    {
+      "bytes": 89098,
+      "id": "S_layout",
+      "path": "literature/work/w4_publication_inputs_20261203_040256_831/a2012-supp.txt",
+      "sha256": "455e2b0bdf3c14f7cbfda448f9181c0767a837c31a51ee6cbd0fbc9c4f75273b"
+    },
+    {
+      "bytes": 1450183,
+      "id": "C",
+      "pages": 14,
+      "path": "New Phytologist - 2021 - Chen - Modelling predicts tomatoes can be bigger and sweeter if biophysical factors and.pdf",
+      "sha256": "29a7e9834684477700a6bf2b00745a212e12d0ad4769ba66aff898a3441e6089",
+      "source_url": "https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.17260"
+    },
+    {
+      "bytes": 4455926,
+      "id": "Z",
+      "pages": 13,
+      "path": "literature/addendum-2/accepted/A2-014.pdf",
+      "sha256": "273f898c1b9926aad95d222f2f04b990b8933e2ce2685e255d1196c156bac318",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0378377424005584"
+    },
+    {
+      "bytes": 139788,
+      "id": "C_layout",
+      "path": "literature/work/w4_publication_inputs_20261203_040256_831/chen.txt",
+      "sha256": "cac309a7cbe7da4fa91a8ddb58c6b4878d0686f5a9e2d1c6a04d3997e8c82c68"
+    }
+  ],
+  "source_conflicts": [
+    {
+      "disposition": "No rate, products, or independent evidence for omission, synonymy or zero value.",
+      "id": "ungauged_fbp_outlet",
+      "listing": "V20_2 is the only aldolase drain. Vrest-like CH2Orest is a diagnostic after subtracting both respiration rates and is not V27 by any stated identity.",
+      "published": "S2 table includes V20 and V27 as separate FBP sinks. Main describes glycolytic downstream respiration and organic material; it also discusses omitted acid/sink metabolism.",
+      "refs": [
+        "S:4:26-29",
+        "S:5:1-9",
+        "S:6:27",
+        "S:10:35-53",
+        "S:29:3",
+        "S:33:29",
+        "S:33:34-45",
+        "M1:5:55-67",
+        "M1:14:54-61"
+      ],
+      "status": "essential_unresolved"
+    },
+    {
+      "disposition": "Opening W and dry/carbon constituent masses are not uniquely recovered from the printed vector. Neither concentration proxy, fixed fraction nor residual accumulator provides stoichiometric closure.",
+      "id": "organic_dry_mass_and_water",
+      "listing": "Only FW is integrated. RHS DM adds 0.02 and converts all listed biochemical quantities with hexose molar mass, even sucrose and S6P. The harvest DM calculation treats sucrose/S6P differently and omits the fixed 0.02. The dynamic organic proxy is a prescribed linear concentration trend.",
+      "published": "S and W are separate in S2 table. OrgRest includes fats, proteins and organic/amino acids.",
+      "refs": [
+        "S:6:33-39",
+        "S:8:9-11",
+        "S:24:12-24",
+        "S:30:24-33",
+        "S:31:9-12",
+        "S:33:1-3",
+        "S:33:34-45",
+        "M1:5:55-67"
+      ],
+      "status": "essential_unresolved"
+    },
+    {
+      "disposition": "A reconstructed run needs a shared external sugar boundary on a declared solvent/sap basis. This map records both printed paths.",
+      "id": "sugar_boundary",
+      "listing": "V0_umolSUC uses capped normalized advection. The uncapped whole-fruit raw mass flow contributes to the separate variable V1 used for Ds. Diffusion is clipped one-way with constant permeability. The printed gradient compares Cp against a mass-scaled local cytosolic concentration, not a separately validated receiving-side mass fraction.",
+      "published": "Eq. 8 prints max while its prose and the main article say upper threshold. Table S1 prints division by 10^6 and differs from the active hexose normalization in the listing.",
+      "refs": [
+        "S:2:3-11",
+        "S:6:3-7",
+        "S:21:15-27",
+        "S:31:46-48",
+        "S:32:1-3",
+        "S:32:27-44",
+        "S:33:16-19",
+        "M1:6:56-59"
+      ],
+      "status": "conflicting_formulations"
+    },
+    {
+      "disposition": "Source does not select a pressure solution satisfying the original equation after clamps or justify net water appearing at the lower floor. Keep the floor correction explicit if reporting the listing.",
+      "id": "hydraulics_and_pressure",
+      "listing": "Solves with unclipped conductances, floors turgor at zero, floors each inflow, then floors net water gain after maintenance-derived water and transpiration. Uses V = FW - 0.5 FDW, spherical surface, 0.7/0.5 MPa offsets and 1.059 multiplier. Printed R annotation is inconsistent with numerical 8.3144 and the Pa-to-MPa conversion. Td2svp call uses Pa, in agreement with p39 examples and in conflict with p38 warm-branch comment.",
+      "published": "Protocol S1 couples volume balance and Lockhart growth for Pf ≥ Y. Eq. 5 prints ambiguous adjacency between Vn and Dw Vf Φ Y and drops the net-solute volume contribution shown in Eq. 3. S4a and S4b contain different fruit osmotic offsets and vapour coefficients.",
+      "refs": [
+        "S:11:25-43",
+        "S:12:9-19",
+        "S:16:21-35",
+        "S:20:3-59",
+        "S:30:24-33",
+        "S:31:9-44",
+        "S:32:37-40",
+        "S:34:12-26",
+        "S:36:27-36",
+        "S:37:44-48",
+        "S:38:1-43",
+        "S:39:6-29"
+      ],
+      "status": "conflicting_formulations"
+    },
+    {
+      "disposition": "A common mass/carbon basis and unique debit/source pools require an explicit [D] closure or tighter evidence. The reported gross sugar and glycolysis calculations cannot independently spend the same carbohydrate.",
+      "id": "respiratory_accounting",
+      "listing": "Subtracts maintenance estimated from FDW and divides by 1+qg, mixing sucrose mass with CH2O mass. Also subtracts the two estimated respiration terms from V20_2 after normalizing with a trial incremented FW. Respiratory water is generated using maintenance only.",
+      "published": "Table S2 adds Rf. Protocol S1 treats loss by subtraction, uses gross uptake in the Rm expression and writes (qg - 1) for the growth factor. Main describes construction charge and maintenance relative to biomass carbon.",
+      "refs": [
+        "S:6:33-39",
+        "S:11:7-11",
+        "S:11:43",
+        "S:21:53-63",
+        "S:32:27-40",
+        "S:32:46-48",
+        "S:33:1-3",
+        "S:33:34-39",
+        "M1:5:55-67"
+      ],
+      "status": "essential_unresolved"
+    },
+    {
+      "disposition": "Potential cell product at opening is 0.156366 g, distinct from actual FW 0.95 g. The trial product increment has no demonstrated event/step equivalence to S1 or actual tissue growth.",
+      "id": "growth_and_cells",
+      "listing": "DVS uses elapsed minute × current (T−3)/1440/992, offset −0.1 and upper cap 1. Evaluates a one-minute product difference including a cross term each RHS call. Pressure receives expansion-based extensibility, scaled 1.8, and a separate division-water term with new-cell mass. The applied DVS division multiplier is one. Source_effect_div is assigned one but is not used in the listed derivative.",
+      "published": "S1 uses temperature exposure and continuous product derivative. S4b labels a_div in g FW though it is fitted to count.",
+      "refs": [
+        "S:16:10-22",
+        "S:22:13-45",
+        "S:23:23-27",
+        "S:29:29-47",
+        "S:30:1-13",
+        "S:31:26-39",
+        "M1:4:23-36"
+      ],
+      "status": "conflicting_formulations"
+    },
+    {
+      "disposition": "No extra factor 60 can be inserted into a literal listing. Reconstructed exposure, nucleotide/Pi activities and conversion bases are contract choices. Dilution in S2 table and listing is selective, limited to slots 9–11 and 15–16.",
+      "id": "kinetic_bases",
+      "listing": "Uses t = tt × Arrh (minutes) for polynomial age, t/60 for selected carriers and growth coefficients, and t/1440 for ΔpH. Uses ATP and the ADP-like UDP curve with Arrh, and uses 4.7 Pi directly as a kinetic concentration. Compartment volumes use time-varying rho/Fraction rather than S6 division by Fvol evaluated elsewhere in the listing.",
+      "published": "S5 reports Moneymaker-derived capacity functions and a minute-labeled modified time with 60t terms. S6 interprets modified time in hours, defines UDP = ADP/3, and labels Pi on whole-FW basis.",
+      "refs": [
+        "S:5:4-9",
+        "S:17:1-31",
+        "S:18:4-25",
+        "S:26:39-48",
+        "S:27:1-48",
+        "S:28:1-8",
+        "S:29:10-25",
+        "S:35:8",
+        "S:36:19-20"
+      ],
+      "status": "conflicting_formulations"
+    },
+    {
+      "disposition": "The source is an example, with 21/25 °C horizons 55/46 DAA. The heated 50 DAA hexose point lies outside support, and 129 vs 130 is unresolved. Original treatment traces, GA history and full named-run initialization remain unverified.",
+      "id": "forcing_and_calibration_identity",
+      "listing": "Day 4 starts absolute minute 5760, nominal heated 25 °C active and control 21 °C commented. Phase s=sin(2π(tt+720)/1440) drives T=nominal+s, Cp=.08+.038s and WatPot=-.3-.3s; RH is 75%. The chosen five printed numbers and Richards profiles align with Cappricia; Moneymaker means Moneymaker kinetics here, not a separate forcing/fit profile.",
+      "published": "A2-012 reports 12-hour Cp and xylem schedules and cultivar-specific fitted vectors. Table S4b marks GA cells visually. Both Cappricia temperatures entered the fit.",
+      "refs": [
+        "S:11:13-21",
+        "S:16:1-35",
+        "S:23:36-47",
+        "S:24:26-48",
+        "S:26:12-22",
+        "S:29:30-41",
+        "S:30:1-22",
+        "S:31:13",
+        "S:32:5-25",
+        "M1:5:31-35",
+        "M1:5:68-70",
+        "M1:6:4-29",
+        "M1:6:32-39",
+        "M1:6:60-65",
+        "M1:7:25-45",
+        "M1:10:33-52"
+      ],
+      "status": "example_only"
+    },
+    {
+      "disposition": "Exact sample minutes are externally checkable. Positive-pool invariance, no extrapolation, event treatment and solver/refinement rules are validation decisions, not supplied by the listing.",
+      "id": "time_grid_and_domains",
+      "listing": "Output row 1 is 5760. FFW final lookup y(imax,17) and each weekly sample select a time one minute earlier than nominal. Active branches include DVS cap, Susy floor, PFK denominator floor, pressure/inflow and water floors, advection cap and positive-only vacuolar dilution. Temperatures and compartment rates have domain limits (e.g. t^negative at t=0 and noninteger Hill powers).",
+      "published": "Printed ode23s requests output once per minute without explicit solver settings. Output grid and internal steps are distinct.",
+      "refs": [
+        "S:23:39-47",
+        "S:24:1-10",
+        "S:24:40-48",
+        "S:25:7-13",
+        "S:27:28-47",
+        "S:28:26-33",
+        "S:29:30-35",
+        "S:31:34-48",
+        "S:32:1-3",
+        "S:32:37-48",
+        "S:33:5-12",
+        "S:37:44-48",
+        "S:38:1-5"
+      ],
+      "status": "reconstruction_choice_required"
+    }
+  ],
+  "within_fit_support": [
+    {
+      "eligible": [
+        11,
+        18,
+        25,
+        32,
+        39,
+        46,
+        53
+      ],
+      "endpoint": "Whole-fruit FW",
+      "evidence": {
+        "driver": "s2-sine21",
+        "observations": [
+          {
+            "day_after_anthesis": 11,
+            "eligible": true,
+            "minute_after_anthesis": 15840,
+            "value": 3
+          },
+          {
+            "day_after_anthesis": 18,
+            "eligible": true,
+            "minute_after_anthesis": 25920,
+            "value": 16
+          },
+          {
+            "day_after_anthesis": 25,
+            "eligible": true,
+            "minute_after_anthesis": 36000,
+            "value": 31
+          },
+          {
+            "day_after_anthesis": 32,
+            "eligible": true,
+            "minute_after_anthesis": 46080,
+            "value": 45
+          },
+          {
+            "day_after_anthesis": 39,
+            "eligible": true,
+            "minute_after_anthesis": 56160,
+            "value": 58
+          },
+          {
+            "day_after_anthesis": 46,
+            "eligible": true,
+            "minute_after_anthesis": 66240,
+            "value": 67
+          },
+          {
+            "day_after_anthesis": 53,
+            "eligible": true,
+            "minute_after_anthesis": 76320,
+            "value": 75
+          }
+        ],
+        "role": "within_fit_example",
+        "source": "S p. 24 lines 1234-1246",
+        "tissue": "whole_fruit",
+        "unit": "g_fw"
+      },
+      "excluded": [],
+      "horizon_daa": 55,
+      "treatment": "21 °C control"
+    },
+    {
+      "eligible": [
+        11,
+        18,
+        25,
+        32,
+        39,
+        46
+      ],
+      "endpoint": "Whole-fruit FW",
+      "evidence": {
+        "driver": "s2-sine25",
+        "observations": [
+          {
+            "day_after_anthesis": 11,
+            "eligible": true,
+            "minute_after_anthesis": 15840,
+            "value": 2
+          },
+          {
+            "day_after_anthesis": 18,
+            "eligible": true,
+            "minute_after_anthesis": 25920,
+            "value": 26
+          },
+          {
+            "day_after_anthesis": 25,
+            "eligible": true,
+            "minute_after_anthesis": 36000,
+            "value": 44
+          },
+          {
+            "day_after_anthesis": 32,
+            "eligible": true,
+            "minute_after_anthesis": 46080,
+            "value": 58
+          },
+          {
+            "day_after_anthesis": 39,
+            "eligible": true,
+            "minute_after_anthesis": 56160,
+            "value": 63
+          },
+          {
+            "day_after_anthesis": 46,
+            "eligible": true,
+            "minute_after_anthesis": 66240,
+            "value": 66
+          }
+        ],
+        "role": "within_fit_example",
+        "source": "S p. 24 lines 1234-1246",
+        "tissue": "whole_fruit",
+        "unit": "g_fw"
+      },
+      "excluded": [],
+      "horizon_daa": 46,
+      "treatment": "25 °C heated"
+    },
+    {
+      "eligible": [
+        19,
+        25,
+        30,
+        40,
+        50
+      ],
+      "endpoint": "Glucose + fructose",
+      "evidence": {
+        "driver": "s2-sine21",
+        "observations": [
+          {
+            "day_after_anthesis": 19,
+            "eligible": true,
+            "minute_after_anthesis": 27360,
+            "value": 173
+          },
+          {
+            "day_after_anthesis": 25,
+            "eligible": true,
+            "minute_after_anthesis": 36000,
+            "value": 159
+          },
+          {
+            "day_after_anthesis": 30,
+            "eligible": true,
+            "minute_after_anthesis": 43200,
+            "value": 148
+          },
+          {
+            "day_after_anthesis": 40,
+            "eligible": true,
+            "minute_after_anthesis": 57600,
+            "value": 127
+          },
+          {
+            "day_after_anthesis": 50,
+            "eligible": true,
+            "minute_after_anthesis": 72000,
+            "value": 129
+          }
+        ],
+        "role": "within_fit_example",
+        "source": "S p. 24 lines 1234-1246",
+        "tissue": "printed_g_fw_basis_requires_pericarp_mapping",
+        "unit": "umol_glucose_plus_fructose_per_g_fw"
+      },
+      "excluded": [],
+      "horizon_daa": 55,
+      "treatment": "21 °C control"
+    },
+    {
+      "eligible": [
+        19,
+        25,
+        30,
+        40
+      ],
+      "endpoint": "Glucose + fructose",
+      "evidence": {
+        "driver": "s2-sine25",
+        "observations": [
+          {
+            "day_after_anthesis": 19,
+            "eligible": true,
+            "minute_after_anthesis": 27360,
+            "value": 173
+          },
+          {
+            "day_after_anthesis": 25,
+            "eligible": true,
+            "minute_after_anthesis": 36000,
+            "value": 167
+          },
+          {
+            "day_after_anthesis": 30,
+            "eligible": true,
+            "minute_after_anthesis": 43200,
+            "value": 155
+          },
+          {
+            "day_after_anthesis": 40,
+            "eligible": true,
+            "minute_after_anthesis": 57600,
+            "value": 130
+          },
+          {
+            "day_after_anthesis": 50,
+            "eligible": false,
+            "minute_after_anthesis": 72000,
+            "value": 129
+          }
+        ],
+        "role": "within_fit_example",
+        "source": "S p. 24 lines 1234-1246",
+        "tissue": "printed_g_fw_basis_requires_pericarp_mapping",
+        "unit": "umol_glucose_plus_fructose_per_g_fw"
+      },
+      "excluded": [
+        50
+      ],
+      "horizon_daa": 46,
+      "treatment": "25 °C heated"
+    }
+  ]
+}

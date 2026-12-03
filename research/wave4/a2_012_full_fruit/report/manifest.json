@@ -1,0 +1,124 @@
+{
+  "contract_inputs": [
+    {
+      "bytes": 48301,
+      "path": "research/wave4/a2_012_full_fruit/contracts/source_map.json",
+      "sha256": "f82e65477fdb86588e0122705d9912808f256473f5a032a466e131d74e455218"
+    },
+    {
+      "bytes": 29390,
+      "path": "research/wave4/a2_012_full_fruit/contracts/material_contract.json",
+      "sha256": "ca1c57edf123a7d483bc6f357169f694d5e065c4f60758c9fee29f20136ad1ab"
+    },
+    {
+      "bytes": 28710,
+      "path": "research/wave4/a2_012_full_fruit/contracts/forcing_manifest.json",
+      "sha256": "0d1ed3fca3ee5ec897d4ad8bb2600a2b104719882b0fd863a97e0aa355a51a15"
+    },
+    {
+      "bytes": 13504,
+      "path": "docs/science/W4_FULL_FRUIT_SOURCE_MAP.md",
+      "sha256": "07a1d7300e56fdd50c098674901081631268f438df83e6ad3e7793ecac04ce4d"
+    },
+    {
+      "bytes": 31857,
+      "path": "docs/science/W4_FULL_FRUIT_MATERIAL_CONTRACT.md",
+      "sha256": "6c020754cc695351b021745793a2112b3fec821474540b134c2e8816a64053e1"
+    },
+    {
+      "bytes": 18111,
+      "path": "docs/science/W4_FULL_FRUIT_FORCING.md",
+      "sha256": "d5f78f68e8a1b02c1f34c6bf1e255d7df44b124313c5dfbe6b5715f4ca4b9048"
+    },
+    {
+      "bytes": 9119,
+      "path": "docs/science/W4_FULL_FRUIT_CLAIMS.md",
+      "sha256": "dfa0422cb0b0cd5946751eac797ad1f13e1219d6a4ab23463a2c8d248ff84a2e"
+    },
+    {
+      "bytes": 26131,
+      "path": "docs/science/W4_FULL_FRUIT_REFERENCE_DESIGN.md",
+      "sha256": "b6c43e55cb34cee39f0cecc69506c49c6697d19cd4765e0f1799c0a5d72c7ce0"
+    }
+  ],
+  "format": "cropsim-w4-full-fruit-evidence-manifest/1",
+  "generator": {
+    "bytes": 36540,
+    "newline": "LF",
+    "path": "research/wave4/a2_012_full_fruit/evidence_report.py",
+    "sha256": "058272b6f1d5f2f1bc226024a73c1d91440798538e5b0d5e1f9f361b8a4ebd8d"
+  },
+  "input_revision": "f4340fa40c25f95612d2b60e77a3c8e69607b4f5",
+  "outputs": [
+    {
+      "bytes": 61818,
+      "path": "evidence.json",
+      "sha256": "7e82d48982b6683085793a43d12e8c5b24fd85b11f89cd1b1cb524e2567889a8"
+    },
+    {
+      "bytes": 30104,
+      "path": "index.html",
+      "sha256": "62adda877c14bb08f6efcae98fe2e6fdb21edc414ba6d3daa8d3c9b5421c27a5"
+    }
+  ],
+  "source_artifacts": [
+    {
+      "bytes": 16929,
+      "id": "recovery_manifest",
+      "path": "literature/work/w4_publication_inputs_20261203_040256_831/source-manifest.json",
+      "sha256": "806c14422af9143ee98b0bb616e3526aa2d06078bc00ed1d5a7b2e4c1a2db55b"
+    },
+    {
+      "bytes": 1734839,
+      "doi": "10.1093/jxb/erag331",
+      "id": "M1",
+      "pages": 16,
+      "path": "literature/addendum-2/accepted/A2-012.pdf",
+      "sha256": "4b5d77017b92d5925918ecd52d93196a2f4301b5cb5fafa70ea31b1f882d2148",
+      "source_url": "https://edepot.wur.nl/724943"
+    },
+    {
+      "bytes": 106530,
+      "id": "M1_layout",
+      "path": "literature/work/w4_publication_inputs_20261203_040256_831/a2012.txt",
+      "sha256": "764d6938025315312c04e1c399d25d8b57aca6088c8bbd4ca1a405286d3b0a2c"
+    },
+    {
+      "accession": "S-EPMC13672990",
+      "bytes": 736801,
+      "id": "S",
+      "pages": 39,
+      "path": "literature/work/w4_publication_inputs_20261203_040256_831/downloads/eb993b0ab87a - A2-012 supplementary tables and protocols via BioStudies.pdf",
+      "sha256": "622ddec15fb5bc76aadfd9b63e72980de4df28e52031cd136b727cce74a8e867",
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC13672990/erag331_supplementary_data.pdf"
+    },
+    {
+      "bytes": 89098,
+      "id": "S_layout",
+      "path": "literature/work/w4_publication_inputs_20261203_040256_831/a2012-supp.txt",
+      "sha256": "455e2b0bdf3c14f7cbfda448f9181c0767a837c31a51ee6cbd0fbc9c4f75273b"
+    },
+    {
+      "bytes": 1450183,
+      "id": "C",
+      "pages": 14,
+      "path": "New Phytologist - 2021 - Chen - Modelling predicts tomatoes can be bigger and sweeter if biophysical factors and.pdf",
+      "sha256": "29a7e9834684477700a6bf2b00745a212e12d0ad4769ba66aff898a3441e6089",
+      "source_url": "https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.17260"
+    },
+    {
+      "bytes": 4455926,
+      "id": "Z",
+      "pages": 13,
+      "path": "literature/addendum-2/accepted/A2-014.pdf",
+      "sha256": "273f898c1b9926aad95d222f2f04b990b8933e2ce2685e255d1196c156bac318",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0378377424005584"
+    },
+    {
+      "bytes": 139788,
+      "id": "C_layout",
+      "path": "literature/work/w4_publication_inputs_20261203_040256_831/chen.txt",
+      "sha256": "cac309a7cbe7da4fa91a8ddb58c6b4878d0686f5a9e2d1c6a04d3997e8c82c68"
+    }
+  ]
+}

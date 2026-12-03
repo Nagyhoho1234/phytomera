@@ -1,0 +1,820 @@
+{
+  "schema_version": 1,
+  "contract_id": "a2-012/reconstructed-full-fruit-material/1",
+  "status": "bounded_partial_for_review",
+  "base_git": "167f613967c06b4df087bd5f10f008f77acd404e",
+  "provenance": {
+    "M": "printed or reported source",
+    "D": "derived convention or design decision",
+    "?": "unresolved"
+  },
+  "evidence": {
+    "article": {
+      "doi": "10.1093/jxb/erag331",
+      "retained_path": "literature/addendum-2/accepted/A2-012.pdf",
+      "sha256": "4b5d77017b92d5925918ecd52d93196a2f4301b5cb5fafa70ea31b1f882d2148",
+      "pages": 16
+    },
+    "supplement": {
+      "accession": "S-EPMC13672990",
+      "sha256": "622ddec15fb5bc76aadfd9b63e72980de4df28e52031cd136b727cce74a8e867",
+      "pages": 39,
+      "bytes": 736801,
+      "retained_path": "literature/work/w4_publication_inputs_20261203_040256_831/downloads/eb993b0ab87a - A2-012 supplementary tables and protocols via BioStudies.pdf"
+    },
+    "manifest": {
+      "retained_path": "literature/work/w4_publication_inputs_20261203_040256_831/source-manifest.json",
+      "sha256": "806c14422af9143ee98b0bb616e3526aa2d06078bc00ed1d5a7b2e4c1a2db55b"
+    },
+    "citation_lines": {
+      "file": "literature/work/w4_publication_inputs_20261203_040256_831/a2012-supp.txt",
+      "sha256": "455e2b0bdf3c14f7cbfda448f9181c0767a837c31a51ee6cbd0fbc9c4f75273b",
+      "scheme": "physical PDF page and one-based line from form-feed-separated layout extraction including blank lines"
+    },
+    "opening_printed_source": "S 23:7–32. Starts 4 days after anthesis at 5760 minutes, S 23:39–44."
+  },
+  "units": {
+    "time": "min",
+    "soluble_amount": "umol_species_fruit",
+    "polymer_amount": "umol_C6eq_fruit",
+    "carbohydrate_carbon_amount": "umol_C_fruit",
+    "normalized_soluble_amount": "umol_species_g_FW",
+    "compartment_concentration": "mM = umol/mL",
+    "kinetic_flux": "umol_extent_g_FW_min",
+    "amount_flux": "umol_extent_fruit_min",
+    "fruit_water_and_dry_mass": "g_fruit",
+    "volume": "mL_fruit",
+    "pressure": "MPa",
+    "hydraulic_coefficient": "g_water_cm^-2_MPa^-1_min^-1",
+    "sucrose_molar_mass_g_mol": 342.3,
+    "hexose_molar_mass_g_mol": 180.2,
+    "pa_to_mpa": 0.000001,
+    "bar_to_mpa": 0.1
+  },
+  "slot_ledger": [
+    {
+      "slot": 1,
+      "key": "SUC_c",
+      "label": "Cytosolic sucrose",
+      "role": "amount",
+      "printed_opening": 0.9,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 12,
+      "compartment": "cytosol",
+      "source": "6:7, 27:6, 33:16",
+      "interpretation": "N_SUC_c"
+    },
+    {
+      "slot": 2,
+      "key": "GLC_c",
+      "label": "Cytosolic glucose",
+      "role": "amount",
+      "printed_opening": 0.0425,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "cytosol",
+      "source": "6:5, 27:7, 33:18",
+      "interpretation": "N_GLC_c"
+    },
+    {
+      "slot": 3,
+      "key": "FRU_c",
+      "label": "Cytosolic fructose",
+      "role": "amount",
+      "printed_opening": 0.0425,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "cytosol",
+      "source": "6:3, 27:8, 33:19",
+      "interpretation": "N_FRU_c"
+    },
+    {
+      "slot": 4,
+      "key": "G6P_c",
+      "label": "Cytosolic glucose-6-phosphate",
+      "role": "amount",
+      "printed_opening": 0.05,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "cytosol",
+      "source": "6:17, 27:9, 33:20",
+      "interpretation": "N_G6P_c"
+    },
+    {
+      "slot": 5,
+      "key": "G6P_p",
+      "label": "Plastidial glucose-6-phosphate",
+      "role": "amount",
+      "printed_opening": 0.001,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "plastid",
+      "source": "6:19, 27:10, 33:21",
+      "interpretation": "N_G6P_p"
+    },
+    {
+      "slot": 6,
+      "key": "F6P_c",
+      "label": "Cytosolic fructose-6-phosphate",
+      "role": "amount",
+      "printed_opening": 0.01,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "cytosol",
+      "source": "6:23, 27:11, 33:22",
+      "interpretation": "N_F6P_c"
+    },
+    {
+      "slot": 7,
+      "key": "UDPGlc_c",
+      "label": "Cytosolic UDP-glucose",
+      "role": "amount",
+      "printed_opening": 0.01,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "cytosol",
+      "source": "6:25, 27:12, 33:23",
+      "interpretation": "N_UDPGlc_c, glucosyl moiety only"
+    },
+    {
+      "slot": 8,
+      "key": "S6P_c",
+      "label": "Cytosolic sucrose-6-phosphate",
+      "role": "amount",
+      "printed_opening": 0.01,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 12,
+      "compartment": "cytosol",
+      "source": "6:15, 27:13, 33:24",
+      "interpretation": "N_S6P_c"
+    },
+    {
+      "slot": 9,
+      "key": "SUC_v",
+      "label": "Vacuolar sucrose",
+      "role": "amount",
+      "printed_opening": 3,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 12,
+      "compartment": "vacuole",
+      "source": "6:13, 27:14, 33:25",
+      "interpretation": "N_SUC_v"
+    },
+    {
+      "slot": 10,
+      "key": "GLC_v",
+      "label": "Vacuolar glucose",
+      "role": "amount",
+      "printed_opening": 40,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "vacuole",
+      "source": "6:11, 27:15, 33:26",
+      "interpretation": "N_GLC_v"
+    },
+    {
+      "slot": 11,
+      "key": "FRU_v",
+      "label": "Vacuolar fructose",
+      "role": "amount",
+      "printed_opening": 22,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "vacuole",
+      "source": "6:9, 27:16, 33:27",
+      "interpretation": "N_FRU_v"
+    },
+    {
+      "slot": 12,
+      "key": "FBP_c",
+      "label": "Cytosolic fructose-1,6-bisphosphate",
+      "role": "amount_held_dynamics",
+      "printed_opening": 0,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "cytosol",
+      "source": "6:27, 27:17, 33:29",
+      "interpretation": "N_FBP_c, V27 unresolved, inert in the closed fixture"
+    },
+    {
+      "slot": 13,
+      "key": "G1P_c",
+      "label": "Cytosolic glucose-1-phosphate",
+      "role": "amount",
+      "printed_opening": 0.1,
+      "printed_unit": "umol_species_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "cytosol",
+      "source": "6:21, 27:18, 33:28",
+      "interpretation": "N_G1P_c"
+    },
+    {
+      "slot": 14,
+      "key": "SinkAll",
+      "label": "Combined sink accumulator",
+      "role": "diagnostic",
+      "printed_opening": 0,
+      "printed_unit": "mixed_normalized_integral",
+      "tracked_carbon_atoms": null,
+      "compartment": null,
+      "source": "25:31–35, 33:32–45",
+      "interpretation": "dSinkAll sums normalized terms on mixed equivalents, no inventory"
+    },
+    {
+      "slot": 15,
+      "key": "Wall",
+      "label": "Cell wall",
+      "role": "amount",
+      "printed_opening": 80,
+      "printed_unit": "umol_C6eq_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "wall",
+      "source": "6:29, 27:20, 33:30",
+      "interpretation": "N_Wall as C6 residue equivalents"
+    },
+    {
+      "slot": 16,
+      "key": "Starch",
+      "label": "Starch",
+      "role": "amount",
+      "printed_opening": 12,
+      "printed_unit": "umol_C6eq_g_FW",
+      "tracked_carbon_atoms": 6,
+      "compartment": "plastid_storage",
+      "source": "6:31, 27:21, 33:31",
+      "interpretation": "N_Starch as C6 residue equivalents"
+    },
+    {
+      "slot": 17,
+      "key": "FFW",
+      "label": "Whole-fruit fresh mass",
+      "role": "printed_material_proxy_held",
+      "printed_opening": 0.95,
+      "printed_unit": "g_fruit",
+      "tracked_carbon_atoms": null,
+      "compartment": null,
+      "source": "24:9, 27:22–23, 32:37–48, 33:43",
+      "interpretation": "Printed independent F state, require physical W+D in coupled ledger"
+    },
+    {
+      "slot": 18,
+      "key": "Fat",
+      "label": "Fat/protein proxy",
+      "role": "forced_proxy_held",
+      "printed_opening": 140,
+      "printed_unit": "umol_C6eq_proxy_g_FW",
+      "tracked_carbon_atoms": null,
+      "compartment": null,
+      "source": "8:9–11, 27:24–25, 30:24–33, 33:34–45",
+      "interpretation": "Prescribed concentration derivative −.001, affects DM and OSM, no amount balance"
+    },
+    {
+      "slot": 19,
+      "key": "Cellnr",
+      "label": "Cell number",
+      "role": "development_prognostic_held",
+      "printed_opening": 2044000,
+      "printed_unit": "cells_fruit",
+      "tracked_carbon_atoms": null,
+      "compartment": null,
+      "source": "22:25–37, 29:43–44, 30:1–13, 33:44",
+      "interpretation": "Potential developmental trajectory, continuous mean"
+    },
+    {
+      "slot": 20,
+      "key": "Cellsize",
+      "label": "Mean potential cell fresh mass",
+      "role": "development_prognostic_held",
+      "printed_opening": 7.65e-8,
+      "printed_unit": "g_cell",
+      "tracked_carbon_atoms": null,
+      "compartment": null,
+      "source": "22:25–37, 29:43–47, 30:10–13, 33:44",
+      "interpretation": "Potential developmental trajectory"
+    },
+    {
+      "slot": 21,
+      "key": "PotentialGain",
+      "label": "Cumulative potential FW increment",
+      "role": "diagnostic",
+      "printed_opening": 0,
+      "printed_unit": "g_fruit",
+      "tracked_carbon_atoms": null,
+      "compartment": null,
+      "source": "25:25–29, 30:10–13, 33:44",
+      "interpretation": "Potential increment integral, opening cell product excluded"
+    },
+    {
+      "slot": 22,
+      "key": "Transpiration",
+      "label": "Cumulative transpiration",
+      "role": "boundary_diagnostic",
+      "printed_opening": 0,
+      "printed_unit": "g_water_fruit",
+      "tracked_carbon_atoms": null,
+      "compartment": null,
+      "source": "24:4–10, 25:37–46, 31:23, 33:44",
+      "interpretation": "Integral of Tpf, whole-fruit basis despite plot labeling"
+    },
+    {
+      "slot": 23,
+      "key": "Intake",
+      "label": "Cumulative normalized uptake",
+      "role": "diagnostic",
+      "printed_opening": 0,
+      "printed_unit": "umol_SUCeq_per_g_FW_normalized_integral",
+      "tracked_carbon_atoms": null,
+      "compartment": null,
+      "source": "25:31–35, 32:42–44, 33:44",
+      "interpretation": "Integral of normalized cap-accepted uptake, changing F prevents amount interpretation"
+    },
+    {
+      "slot": 24,
+      "key": "HalfSink",
+      "label": "Cumulative half combined sink",
+      "role": "diagnostic",
+      "printed_opening": 0,
+      "printed_unit": "mixed_normalized_integral",
+      "tracked_carbon_atoms": null,
+      "compartment": null,
+      "source": "25:31–35, 33:38–45",
+      "interpretation": "Half of slot 14 derivative, conversion to carbon unsupported"
+    },
+    {
+      "slot": 25,
+      "key": "HalfRest",
+      "label": "Cumulative half residual glycolysis",
+      "role": "diagnostic",
+      "printed_opening": 0,
+      "printed_unit": "umol_C6eq_per_g_FW_normalized_integral_div2",
+      "tracked_carbon_atoms": null,
+      "compartment": null,
+      "source": "25:31–35, 33:34–45",
+      "interpretation": "Integrates half of CH2Orest, a signed concentration-rate proxy"
+    }
+  ],
+  "flux_ledger": [
+    {
+      "key": "V0",
+      "label": "Advective and passive sucrose import",
+      "role": "external_import",
+      "stoichiometry": {
+        "SUC_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 12,
+      "closed_fixture_enabled": false,
+      "source": "2:3–6, 6:7, 21:15–27, 31:46–48, 32:1–3, 32:42–44, 33:16",
+      "interpretation": "Table conversion inverted. One accepted advection plus passive. extent in µmol sucrose."
+    },
+    {
+      "key": "V1",
+      "label": "Active hexose pair import",
+      "role": "external_import",
+      "stoichiometry": {
+        "GLC_c": 1,
+        "FRU_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 12,
+      "closed_fixture_enabled": false,
+      "source": "2:8–11, 6:3–5, 21:29–49, 32:5–27, 33:17–19",
+      "interpretation": "Extent B in sucrose equivalents. each product gets B. Local MATLAB V1 names gross mass instead."
+    },
+    {
+      "key": "V2",
+      "label": "Glucokinase",
+      "role": "internal_forward",
+      "stoichiometry": {
+        "GLC_c": -1,
+        "G6P_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "2:13–20, 6:5, 6:17, 12:25–33, 28:10–12, 33:18–20, 34:36–41",
+      "interpretation": "ATP and ADP outside the carbohydrate columns."
+    },
+    {
+      "key": "V3",
+      "label": "Fructokinase",
+      "role": "internal_forward",
+      "stoichiometry": {
+        "FRU_c": -1,
+        "F6P_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "2:22–26, 6:3, 6:23, 12:35–37, 28:13, 33:19–22, 34:42–44",
+      "interpretation": "ATP and ADP outside the carbohydrate columns."
+    },
+    {
+      "key": "V4",
+      "label": "Sucrose-6-phosphate synthase",
+      "role": "internal_reversible",
+      "stoichiometry": {
+        "F6P_c": -1,
+        "UDPGlc_c": -1,
+        "S6P_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "2:28–45, 6:15, 6:23–25, 12:39–47, 13:1–9, 28:14–19, 33:22–24, 34:45–48, 35:1–7",
+      "interpretation": "UDP outside the tracked glucosyl moiety. Printed rate denominator and 1.923/.1 vs 1.9/1 parameter conflict."
+    },
+    {
+      "key": "V5",
+      "label": "Sucrose-6-phosphatase",
+      "role": "internal_forward",
+      "stoichiometry": {
+        "S6P_c": -1,
+        "SUC_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "2:49–52, 6:7, 6:15, 13:11–13, 28:20, 33:16, 33:24, 35:9–11",
+      "interpretation": "Hydrolysis water and phosphate outside the carbohydrate columns."
+    },
+    {
+      "key": "V6",
+      "label": "Sucrose synthase",
+      "role": "internal_reversible",
+      "stoichiometry": {
+        "FRU_c": -1,
+        "UDPGlc_c": -1,
+        "SUC_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "2:54–68, 6:3–7, 6:25, 13:15–31, 28:21–24, 33:16–23, 35:12–21",
+      "interpretation": "Forward sign synthesizes sucrose. printed rate negates the cleavage-oriented numerator."
+    },
+    {
+      "key": "V7",
+      "label": "Neutral invertase",
+      "role": "internal_forward",
+      "stoichiometry": {
+        "SUC_c": -1,
+        "GLC_c": 1,
+        "FRU_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "3:1–7, 6:3–7, 13:33–37, 28:25, 33:16–19, 35:22–25",
+      "interpretation": "Hydrolysis water outside the carbohydrate columns."
+    },
+    {
+      "key": "V8",
+      "label": "ATP phosphofructokinase",
+      "role": "FBP_disconnected_forward",
+      "stoichiometry": {
+        "F6P_c": -1,
+        "FBP_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": false,
+      "source": "3:9–23, 6:23–27, 13:39–47, 28:26–31, 33:22–29, 35:26–31",
+      "interpretation": "ATP/ADP auxiliary. code floors denominator at .01."
+    },
+    {
+      "key": "V9",
+      "label": "PPi phosphofructokinase",
+      "role": "FBP_disconnected_reversible",
+      "stoichiometry": {
+        "F6P_c": -1,
+        "FBP_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": false,
+      "source": "3:25–29, 6:23–27, 14:1–9, 28:32–33, 33:22–29, 35:32–37",
+      "interpretation": "PPi/Pi auxiliary. signed reaction."
+    },
+    {
+      "key": "V10",
+      "label": "Tonoplast sucrose carrier",
+      "role": "internal_reversible",
+      "stoichiometry": {
+        "SUC_c": -1,
+        "SUC_v": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "3:32–35, 6:7–13, 14:11–13, 15:19–25, 27:42–43, 28:34–36, 33:16–25, 35:38–39",
+      "interpretation": "ΔpH affects affinity and no carbon transfer uses molar mass ratio."
+    },
+    {
+      "key": "V11",
+      "label": "Vacuolar acid invertase",
+      "role": "internal_forward",
+      "stoichiometry": {
+        "SUC_v": -1,
+        "GLC_v": 1,
+        "FRU_v": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "3:37–40, 6:9–13, 14:15–19, 28:37–38, 33:25–27, 35:40–43",
+      "interpretation": "Hydrolysis water outside the carbohydrate columns."
+    },
+    {
+      "key": "V12",
+      "label": "Vacuolar sucrose dilution",
+      "role": "projection",
+      "stoichiometry": {},
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": false,
+      "source": "3:42–45, 6:13, 33:5–10, 33:25",
+      "interpretation": "Printed max(0,c F′/F), canonical amount column zero."
+    },
+    {
+      "key": "V13",
+      "label": "Vacuolar glucose dilution",
+      "role": "projection",
+      "stoichiometry": {},
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": false,
+      "source": "3:47–50, 6:11, 33:5–10, 33:26",
+      "interpretation": "Printed max(0,c F′/F), canonical amount column zero. Table S3b p10 rows are misaligned."
+    },
+    {
+      "key": "V14",
+      "label": "Vacuolar fructose dilution",
+      "role": "projection",
+      "stoichiometry": {},
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": false,
+      "source": "3:52–55, 6:9, 10:21–25, 33:5–10, 33:27",
+      "interpretation": "Printed max(0,c F′/F), canonical amount column zero. Table S3b omits explicit V14 label."
+    },
+    {
+      "key": "V15",
+      "label": "Tonoplast glucose carrier",
+      "role": "internal_reversible",
+      "stoichiometry": {
+        "GLC_c": -1,
+        "GLC_v": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "3:57–61, 6:5–11, 14:21–23, 15:27–29, 27:44, 28:39–41, 33:18, 33:26, 35:44–45",
+      "interpretation": "Effective capacity shared with V16 in the listing."
+    },
+    {
+      "key": "V16",
+      "label": "Tonoplast fructose carrier",
+      "role": "internal_reversible",
+      "stoichiometry": {
+        "FRU_c": -1,
+        "FRU_v": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "4:1–4, 6:3–9, 14:25–27, 15:27–29, 27:44, 28:39–43, 33:19, 33:27, 35:44–45",
+      "interpretation": "Effective capacity and symmetric affinity shared with V15 in the listing."
+    },
+    {
+      "key": "V17",
+      "label": "Phosphoglucose isomerase",
+      "role": "internal_reversible",
+      "stoichiometry": {
+        "G6P_c": -1,
+        "F6P_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "4:6–11, 6:17, 6:23, 14:29–33, 28:44–45, 33:20–22, 35:46–48, 36:1",
+      "interpretation": "Signed C6 isomerization."
+    },
+    {
+      "key": "V18",
+      "label": "Phosphoglucomutase",
+      "role": "internal_reversible",
+      "stoichiometry": {
+        "G6P_c": -1,
+        "G1P_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "4:13–18, 6:17–21, 14:35–39, 28:46–47, 33:20, 33:28, 36:2–5",
+      "interpretation": "Signed C6 phosphate relocation."
+    },
+    {
+      "key": "V19",
+      "label": "UDP-glucopyrophosphorylase",
+      "role": "internal_reversible",
+      "stoichiometry": {
+        "G1P_c": -1,
+        "UDPGlc_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "4:19–24, 6:21, 6:25, 14:41–47, 15:1, 28:48–29:2, 33:23, 33:28, 36:6–11",
+      "interpretation": "UTP/PPi and nucleotide moiety outside the ledger. Ratio .409 vs .4."
+    },
+    {
+      "key": "V20",
+      "label": "Aldolase and downstream transfer",
+      "role": "FBP_downstream_held",
+      "stoichiometry": {
+        "FBP_c": -1
+      },
+      "tracked_carbon_delta_per_extent": -6,
+      "closed_fixture_enabled": false,
+      "source": "4:26–29, 6:27, 10:53, 15:3, 29:3, 33:29, 33:34–45, 36:12–13",
+      "interpretation": "Transfer of 6 µmol C per extent out of carbohydrate subledger. Two C3 equivalents with no resolved fate."
+    },
+    {
+      "key": "V21",
+      "label": "Starch dilution",
+      "role": "projection",
+      "stoichiometry": {},
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": false,
+      "source": "4:31–34, 6:31, 33:11, 33:31",
+      "interpretation": "Printed c F′/F, canonical amount column zero."
+    },
+    {
+      "key": "V22",
+      "label": "Cell-wall dilution",
+      "role": "projection",
+      "stoichiometry": {},
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": false,
+      "source": "4:36–39, 6:29, 33:12, 33:30",
+      "interpretation": "Printed V222 = c F′/F, canonical amount column zero."
+    },
+    {
+      "key": "V23",
+      "label": "G6P/Pi translocase",
+      "role": "internal_reversible",
+      "stoichiometry": {
+        "G6P_c": -1,
+        "G6P_p": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "4:41–48, 6:17–19, 15:5–15, 29:4–6, 33:20–21, 36:14–19",
+      "interpretation": "Countertransport of Pi outside the carbohydrate columns."
+    },
+    {
+      "key": "V24",
+      "label": "Fructose-1,6-bisphosphatase",
+      "role": "FBP_disconnected_forward",
+      "stoichiometry": {
+        "FBP_c": -1,
+        "F6P_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": false,
+      "source": "4:50–53, 6:23–27, 15:17, 29:7, 33:22–29, 36:21–22",
+      "interpretation": "Hydrolysis water and phosphate outside the carbohydrate columns."
+    },
+    {
+      "key": "V25s",
+      "label": "Starch synthesis",
+      "role": "internal_forward",
+      "stoichiometry": {
+        "G6P_p": -1,
+        "Starch": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "4:55–58, 6:19, 6:31, 15:33–37, 16:29–30, 29:10–17, 33:21, 33:31",
+      "interpretation": "Apparent coarse-grained glucosyl storage, not full reaction chemistry."
+    },
+    {
+      "key": "V25d",
+      "label": "Starch degradation",
+      "role": "internal_forward",
+      "stoichiometry": {
+        "Starch": -1,
+        "G1P_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "4:60–61, 6:21, 6:31, 15:31, 29:18–19, 33:28, 33:31",
+      "interpretation": "Apparent routing to cytosolic G1P in Table S2 and listing."
+    },
+    {
+      "key": "V26s",
+      "label": "Cell-wall synthesis",
+      "role": "internal_forward",
+      "stoichiometry": {
+        "UDPGlc_c": -1,
+        "Wall": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "4:63–66, 6:25, 6:29, 15:41–45, 29:21–23, 33:23, 33:30",
+      "interpretation": "Glucosyl residue transfer, free nucleotide/co-products outside the carbohydrate columns."
+    },
+    {
+      "key": "V26d",
+      "label": "Cell-wall degradation",
+      "role": "internal_forward",
+      "stoichiometry": {
+        "Wall": -1,
+        "UDPGlc_c": 1
+      },
+      "tracked_carbon_delta_per_extent": 0,
+      "closed_fixture_enabled": true,
+      "source": "5:1–2, 6:25, 6:29, 15:39, 29:24–25, 33:23, 33:30",
+      "interpretation": "Apparent routing to UDP-glucose, nucleotide and energy supply unassigned."
+    },
+    {
+      "key": "V27",
+      "label": "Unspecified FBP sink",
+      "role": "FBP_unknown_held",
+      "stoichiometry": {
+        "FBP_c": -1
+      },
+      "tracked_carbon_delta_per_extent": -6,
+      "closed_fixture_enabled": false,
+      "source": "6:27, 10:43–53, 33:29",
+      "interpretation": "Only the printed negative FBP entry is known. Extent law and destination unsupported, so no complete column."
+    }
+  ],
+  "balance_equations": {
+    "amount_from_whole_fw": "N_i = c_i * F",
+    "amount_dynamics": "N_i_prime = F * sum_j(nu_ij * v_j)",
+    "whole_fw_projection": "c_i_prime = (N_i_prime - c_i * F_prime) / F",
+    "local_volume_projection": "V_k = f_k * V, local_i = N_i / V_k",
+    "local_concentration_dynamics": "local_i_prime = (N_i_prime - local_i * V_k_prime) / V_k",
+    "s6_fraction_sum": 0.933,
+    "carbohydrate_subledger": "C_cb = sum_i(a_i * N_i), C_cb_prime = sum_j(F * v_j * sum_i(a_i * nu_ij))",
+    "paired_active_import": "V1 extent B adds B glucose and B fructose, carbohydrate carbon import = 12 * B",
+    "whole_fruit_carbohydrate_origin_carbon_requirement": "C_total_prime = 12*(U_m + U_d + B) + C_other_import - R_m_C - R_g_C - C_other_export, provided all terms and downstream stocks are independently closed",
+    "water_requirement": "W_prime = P + X - E + Rw + Jchem + Jother, in g water/fruit/min, provided all terms are independently closed",
+    "fresh_mass_requirement": "F = W + D on one physically matched wet/dry basis, with W + 12e-6*C_total <= F as a necessary condition",
+    "once_only_advection": "J_m = min(J_raw, M_m * F * 342.3 / 1e6), J_raw - J_m stays on the source side",
+    "source_ledger": "Each accepted fruit import debits its external source once. Whole-fruit internal transfers, cell division and concentration changes do not cross the fruit boundary."
+  },
+  "bounded_fixture": {
+    "type": "stoichiometric_carbohydrate_bookkeeping",
+    "scope": "Prescribed donor-feasible extents, prescribed finite positive synthetic F and compartment volumes, with only closed_fixture_enabled columns active. FBP may be inert. No kinetic or hydraulic solver is specified.",
+    "projection_keys": [
+      "V12",
+      "V13",
+      "V14",
+      "V21",
+      "V22"
+    ],
+    "disconnected_fbp_keys": [
+      "V8",
+      "V9",
+      "V20",
+      "V24",
+      "V27"
+    ],
+    "excluded_external_keys": [
+      "V0",
+      "V1"
+    ],
+    "reversible_extent_rule": "Negative extent is allowed only for a reversible row and reverses the donor/product roles. Require finite nonnegative amounts and feasible donor extents throughout.",
+    "identity": "Delta C_cb = 0 in a closed fixture. The equality tests apparent carbohydrate stoichiometry only.",
+    "volume_domain": "Positive finite F and compartment volumes, a nonnegative volume remainder and a consistent prescribed volume or density basis.",
+    "literal_opening_control_only": {
+      "tracked_carbon_umol_C_per_g_FW": 972.456,
+      "projected_tracked_carbon_umol_C_per_fruit": 923.8332,
+      "potential_cell_product_g": 0.156366,
+      "printed_actual_FW_g": 0.95,
+      "status": "arithmetic projection of printed carbohydrate vector, excludes unclosed non-carbohydrate stocks and makes no kinetic initialization claim"
+    }
+  },
+  "holds": [
+    {
+      "id": "fbp_v27",
+      "condition": "Identify the rate law, sign, units and destination for V27, or justify omission as a separate derived model.",
+      "evidence": "S 6:27, S 10:43–53, S 33:29"
+    },
+    {
+      "id": "glycolysis_partition",
+      "condition": "Specify V20 downstream amount stocks, non-carbohydrate composition and rates/fates of glycolytic carbon, with compatible cofactors and carbon exports.",
+      "evidence": "A pp. 5, 14, S 8:9–11, S 29:3, S 33:34–45"
+    },
+    {
+      "id": "respiration_and_water",
+      "condition": "Choose a substantiated carbon-basis maintenance/construction and donor-sufficiency convention. Resolve oxygen and chemical-water boundary semantics and realized respiratory water.",
+      "evidence": "A p. 5, S 6:33–39, S 11:7–11,43, S 21:53–63, S 32:29–48, S 33:1–3"
+    },
+    {
+      "id": "dry_mass_and_volumes",
+      "condition": "Establish whole-fruit versus modeled pericarp correspondence, physical DM/W opening and composition, water/dry density and one consistent compartment and hydraulic volume basis.",
+      "evidence": "A p. 4, S 12:9–19, S 18:4–25, S 20:9–17, S 24:12–24, S 26:39–48, S 30:24–33, S 31:7–24"
+    },
+    {
+      "id": "realized_hydraulics_and_cells",
+      "condition": "Resolve realized turgor/expansion, vessel direction and allocation to new cells, plus osmotic pressure and receiving sucrose on a matched concentration basis.",
+      "evidence": "S 20:3–29, S 22:25–45, S 30:10–33, S 31:23–48, S 32:37–48"
+    },
+    {
+      "id": "kinetic_and_forcing_version",
+      "condition": "Freeze kinetic law variants and valid capacities, cultivar/time/forcing and full initialization for any executable coupled claim, with source and design provenance.",
+      "evidence": "S 12–18, S 23:7–47, S 26:12–48, S 27:27–48, S 28:1–43, S 29:13–46, S 34–36"
+    }
+  ],
+  "gates": {
+    "W4_77_full_material": "held",
+    "W4_78_integrated_reference": "held",
+    "W4_79_integrated_native": "held",
+    "A2_014": "separate_source_hold",
+    "existing_W4_41_44": "accepted_scope_unchanged"
+  }
+}
