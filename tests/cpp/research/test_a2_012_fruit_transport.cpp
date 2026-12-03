@@ -430,12 +430,30 @@ TEST_CASE("A2-012 fruit enforces the joint physical mass bound throughout forcin
   check_result(request, headroom);
   CHECK(headroom.whole_window.transfers.respiratory_water_g == tiny_return);
 
+  set(request.tissue.prescribed_fresh_mass_g, 1);
+  knots(request.tissue.respiratory_water_g_per_min,
+        {{0, std::numeric_limits<double>::denorm_min()}, {.25, 0}, {1, 0}});
+  CHECK_THROWS(integrateConditionalFruit(request));
+
   request = control(0, 1);
   set(request.tissue.prescribed_fresh_mass_g, carbon_mass);
   request.opening = {0, 1};
   CHECK_NOTHROW(integrateConditionalFruit(request));
   request.opening.*water = std::ldexp(1.0, -71);
   CHECK_THROWS(integrateConditionalFruit(request));
+
+  request = control(0, 3);
+  request.opening = {.5, 0};
+  const auto last_rate = .5 - tiny_return;
+  knots(request.tissue.respiratory_water_g_per_min, {{0, tiny_return}, {1, 0}, {2, last_rate}, {3, 0}});
+  const auto exact_touch = integrateConditionalFruit(request);
+  check_result(request, exact_touch);
+  CHECK(exact_touch.whole_window.closing.*water == 1);
+  CHECK(exact_touch.whole_window.transfers.respiratory_water_g == .5);
+  request.tissue.respiratory_water_g_per_min.knots.at(1).value = std::ldexp(1.0, -110);
+  CHECK_THROWS(integrateConditionalFruit(request));
+  set(request.tissue.prescribed_fresh_mass_g, std::nextafter(1.0, 2.0));
+  CHECK_NOTHROW(integrateConditionalFruit(request));
 
   request = control(0, 1);
   knots(request.tissue.prescribed_fresh_mass_g, {{0, 1}, {.25, .75}, {.75, 1}, {1, 1}});

@@ -207,6 +207,19 @@ class FruitCLI(unittest.TestCase):
         feasible = self.accepted(encoded(full))["whole_window"]
         self.assertEqual(feasible["transfers"]["respiratory_water_g"], increment)
 
+        full["end_minute"] = 3
+        full["opening"]["water_g"] = .5
+        for owner in (full["climate"], full["tissue"]):
+            for series in owner.values():
+                series["knots"][-1]["minute"] = 3
+        change_series(full["tissue"], "prescribed_fresh_mass_g", [(0, 1), (3, 1)])
+        last_rate = .5 - increment
+        change_series(full["tissue"], "respiratory_water_g_per_min", [(0, increment), (1, 0), (2, last_rate), (3, 0)])
+        exact_touch = self.accepted(encoded(full))["whole_window"]
+        self.assertEqual(exact_touch["closing"]["water_g"], 1)
+        full["tissue"]["respiratory_water_g_per_min"]["knots"][1]["value"] = math.ldexp(1.0, -110)
+        self.rejected(encoded(full), 4)
+
     def test_output_path_failure_leaves_existing_directory_and_no_stage(self):
         self.output.mkdir()
         sentinel = self.output / "existing.txt"
