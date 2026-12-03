@@ -41,14 +41,14 @@ static class ResearchWorkflowAcceptanceTests
         {
             check("workflow queries Windows staging space for existing and future folders", () => WithFiles(output =>
             {
-                string existing = Path.Combine(output, "Jövőbeli kutatási eredmények");
-                Directory.CreateDirectory(existing);
-                string future = Path.Combine(existing, "research", "native-runs");
+                string existing = Path.Combine(output, "Kutatási eredmények");
+                Directory.CreateDirectory(Path.Combine(existing, "research", "native-runs"));
+                string future = Path.Combine(output, "Jövőbeli eredmények", "nested output");
                 Assert(ResearchExecution.AvailableStagingBytes(existing) is long known && known >= 0,
-                    "Windows reported an unknown byte count for an existing local directory.");
+                    "Windows reported an unknown byte count for an existing staging directory.");
                 Assert(ResearchExecution.AvailableStagingBytes(future) is long inherited && inherited >= 0,
                     "Windows failed to query the nearest existing directory for future staging.");
-                Assert(!Directory.Exists(Path.Combine(existing, "research")),
+                Assert(!Directory.Exists(Path.Combine(output, "Jövőbeli eredmények")),
                     "A free-space query created staging directories.");
             }));
             check("workflow returns unknown Windows staging space for invalid paths", () => WithFiles(output =>
@@ -59,6 +59,13 @@ static class ResearchWorkflowAcceptanceTests
                     Assert(ResearchExecution.AvailableStagingBytes(invalid) == null,
                         "A missing, invalid or file-backed directory did not return unknown.");
                 Assert(File.ReadAllText(file) == "keep", "A free-space check altered the existing file.");
+                string stagingParent = Path.Combine(output, "research");
+                Directory.CreateDirectory(stagingParent);
+                string blockedStaging = Path.Combine(stagingParent, "native-runs");
+                File.WriteAllText(blockedStaging, "keep staging obstruction");
+                Assert(ResearchExecution.AvailableStagingBytes(output) == null
+                    && File.ReadAllText(blockedStaging) == "keep staging obstruction",
+                    "A file blocking the configured staging directory was treated as available.");
             }));
         }
 
