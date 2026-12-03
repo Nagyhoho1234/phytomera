@@ -1,6 +1,6 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:17:36.1844611+01:00",
+    "updated_at":  "2026-12-03T02:19:21.0978422+01:00",
     "source_revision":  "6701f4f (Wave 4 subtask dashboard); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
@@ -647,6 +647,17 @@
     "milestones":  [
                        {
                            "date":  "2026-12-03",
+                           "title":  "W4-01 source audit accepted after high validation",
+                           "summary":  "Audit75cc402 completed. Independent source check confirms the contract findings and preserves production holds. The potential reproduction and its final validation remain in progress.",
+                           "links":  [
+                                         {
+                                             "label":  "Audit and contract",
+                                             "href":  "science/W4_A2_008_CONTRACT.md"
+                                         }
+                                     ]
+                       },
+                       {
+                           "date":  "2026-12-03",
                            "title":  "Wave 4 evidence tasks started at medium reasoning",
                            "summary":  "Astra medium audits A2-008 equations/units; Sol medium independently reproduces potential growth and inventories allometry evidence. High validation is conditional. Production physiology remains gated; baseline stays accepted.",
                            "links":  [
@@ -852,9 +863,19 @@
                          "depends_on":  [
                                             "Accepted baseline"
                                         ],
-                         "gate":  "Cited source-specific contract or explicit unresolved hold; no invented correction.",
-                         "status":  "active",
-                         "summary":  "Check publication version, Eqs. 11–18, thermal steps, carbohydrate stocks/rates and growth-respiration ownership against local sources."
+                         "gate":  "Evidence audit accepted; daily demand, growth respiration and reserve integration remain held for missing source-matched reference evidence.",
+                         "status":  "accepted",
+                         "summary":  "Source audit completed and independently checked at high reasoning. Confirmed equation/unit conflicts, unpublished run revision and reversed fruit/root ASR values in one candidate archive input.",
+                         "links":  [
+                                       {
+                                           "label":  "Source contract and holds",
+                                           "href":  "science/W4_A2_008_CONTRACT.md"
+                                       },
+                                       {
+                                           "label":  "Audit handoff",
+                                           "href":  "handoffs/W4_AUDIT.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-02",
