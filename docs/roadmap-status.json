@@ -1,13 +1,13 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:03:58.5851829+01:00",
-    "source_revision":  "97f1308",
+    "updated_at":  "2026-12-03T02:08:45.1237064+01:00",
+    "source_revision":  "6c39570 (release integration); runtime 97f1308 / native 1fa4dd8",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-5",
-    "current_summary":  "Baseline features are accepted. Final release verification passed 350 Python checks without skips, 18 Mono/IL2CPP player cases and 3,144 daily player/native matches. Four comparison workflows, portable reports/scans and the 300-frame video passed independent readback. Performance measurements are complete; final documentation and independent release review are closing. Wave 4 remains held.",
+    "current_summary":  "Project 1 baseline is complete and independently accepted. Waves 0–3 and 5, plus SP-01 through SP-06 and SP-08, passed their release gates. Both Windows packages, reproducible scenarios, comparisons, reports, scans, video, performance record and user guide are delivered. Optional Wave 4/SP-07 is unstarted and evidence-held; Project 2 remains deferred.",
     "current_gates":  [
-                          "Integrate measured performance evidence and the final reproduction guide.",
-                          "Close independent release review and mark the baseline accepted."
+                          "No open baseline release gate.",
+                          "Optional Wave 4/SP-07 awaits scientific evidence clearance and separate work; Project 2 is deferred."
                       ],
     "delivery":  "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
     "coordination":  [
@@ -16,6 +16,14 @@
                          "At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner."
                      ],
     "references":  [
+                       {
+                           "label":  "Release user guide",
+                           "href":  "SINGLE_PLANT_GUIDE.md"
+                       },
+                       {
+                           "label":  "Final release review",
+                           "href":  "handoffs/W5_REVIEW.md"
+                       },
                        {
                            "label":  "Single-plant plan",
                            "href":  "SINGLE_PLANT_PLAN.md"
@@ -147,8 +155,8 @@
                       "id":  "wave-5",
                       "label":  "Wave 5",
                       "title":  "Verify and package the baseline release",
-                      "status":  "active",
-                      "summary":  "Complete cross-toolchain and player checks, reproducible scenarios, observation and reporting workflows, performance measurements and the user guide.",
+                      "status":  "accepted",
+                      "summary":  "Integrated baseline release accepted: both Windows players, independent workflow and artifact checks, measured performance and reproduced user guide.",
                       "packages":  [
                                        "SP-03",
                                        "SP-04",
@@ -161,7 +169,17 @@
                                     "Sol high for the scenario pack and guide",
                                     "Astra high for independent release review"
                                 ],
-                      "gate":  "All runtime, packaged player and artifact checks passed. Performance measurements finished; final guide and independent release review remain."
+                      "gate":  "Accepted by independent Astra high review 4df1c9a and merged at6c39570. Runtime97f1308/native1fa4dd8 passed the recorded compiler, sanitizer, Python, managed, Unity and packaged-player gates.",
+                      "links":  [
+                                    {
+                                        "label":  "Final release review",
+                                        "href":  "handoffs/W5_REVIEW.md"
+                                    },
+                                    {
+                                        "label":  "User guide",
+                                        "href":  "SINGLE_PLANT_GUIDE.md"
+                                    }
+                                ]
                   }
               ],
     "packages":  [
@@ -513,7 +531,7 @@
                      {
                          "id":  "SP-08",
                          "title":  "Integrated acceptance and release",
-                         "status":  "active",
+                         "status":  "accepted",
                          "depends_on":  [
                                             "SP-03",
                                             "SP-04",
@@ -521,15 +539,13 @@
                                             "SP-06"
                                         ],
                          "owner":  "Independent acceptance worker and release runners · Sol high · Astra high final review",
-                         "summary":  "The six-case exploratory RX958 tomato pack is verified and merged. All 14 native workflow checks passed, including relocated replay and daily accounting. Production paired-export readback and final application release gates remain in progress.",
+                         "summary":  "Baseline release independently accepted. Six exploratory tomato scenarios, retained crop/model regressions, portable comparisons, report/scan/geometry/video readbacks, workstation measurements and guide reproduction passed.",
                          "deliverables":  [
                                               "Reproducible tomato scenario pack, lifecycle cases, scans, paired exports, verified DOCX and off-screen growth video",
                                               "Measurements for run time, state and comparison memory, rendering and scan/export time plus a user reproduction guide"
                                           ],
                          "gates":  [
-                                       "Review final native compiler and sanitizer results plus Python, C# and Unity suites.",
-                                       "Complete the 18-case Mono/IL2CPP player matrix and verify plant returns, reports and portable exports.",
-                                       "Verify unequal-endpoint comparisons, off-screen video and representative end-to-end performance. Document remaining scientific assumptions and reproduce the guide."
+                                       "All baseline release gates passed; optional physiological calibration remains separately held."
                                    ],
                          "links":  [
                                        {
@@ -542,6 +558,25 @@
                                        }
                                    ],
                          "evidence":  [
+                                          {
+                                              "label":  "Final integrated baseline release",
+                                              "revision":  "Runtime97f1308 / native1fa4dd8; review4df1c9a; integration6c39570",
+                                              "result":  "MSVC120, clang120, ASan118, Python350 without skips, managed34, Unity29 and18 player cases passed. Independent player parity matched3144 daily states; four pairs matched728 states/564 rows, eight scans and12 reports. Video decoded300 frames at720p30. Full CLI measured0.857–0.884s; paired workflows6.534–7.710s.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "Independent release review",
+                                                                "href":  "handoffs/W5_REVIEW.md"
+                                                            },
+                                                            {
+                                                                "label":  "Performance",
+                                                                "href":  "SINGLE_PLANT_PERFORMANCE.md"
+                                                            },
+                                                            {
+                                                                "label":  "Guide",
+                                                                "href":  "SINGLE_PLANT_GUIDE.md"
+                                                            }
+                                                        ]
+                                          },
                                           {
                                               "label":  "Verified six-scenario pack",
                                               "revision":  "7bcf369 / native 5031b8d",
@@ -609,6 +644,21 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Project 1 baseline complete — Wave 5 and SP-08 accepted",
+                           "summary":  "Final independent review found no open baseline defect. Verified guide03831ed, acceptance/performance53a2b1c and review4df1c9a merged at6c39570. Both Windows packages are delivered. Optional Wave4/SP07 remains unstarted and evidence-held; Project2 is preserved for later.",
+                           "links":  [
+                                         {
+                                             "label":  "Final release review",
+                                             "href":  "handoffs/W5_REVIEW.md"
+                                         },
+                                         {
+                                             "label":  "Open user guide",
+                                             "href":  "SINGLE_PLANT_GUIDE.md"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Final player and independent artifact gates passed",
