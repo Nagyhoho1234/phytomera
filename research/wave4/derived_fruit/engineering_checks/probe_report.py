@@ -265,6 +265,41 @@ def invoke(checkout, *args, succeeds=True, message=None):
     return result
 
 
+def restrictive_console(checkout, scratch, frozen):
+    require(any(ord(ch) > 127 for ch in str(checkout)), 'console probe requires a physical Unicode checkout path')
+    for kind in ('windows-default', 'strict-ascii'):
+        environment = os.environ.copy()
+        flags = ['-s', '-B', '-X', 'utf8=0']
+        if kind == 'windows-default':
+            flags.append('-E')
+        else:
+            environment['PYTHONIOENCODING'] = 'ascii:strict'
+        python = [sys.executable, *flags]
+        codec = subprocess.check_output(python + ['-c', 'import sys; print(sys.stdout.encoding)'],
+                                        cwd=checkout, env=environment).decode('ascii').strip()
+        require(codec.lower().replace('-', '') != 'utf8', f'{kind} did not exercise a restrictive stream')
+        name = scratch / f'{kind}-őrzött-果実.html'
+
+        def run(*args):
+            return subprocess.run(python + ['-m', MODULE, *map(str, args)], cwd=checkout,
+                                  env=environment, capture_output=True, timeout=90, check=False)
+
+        checked = run('--check')
+        require(checked.returncode == 0 and checked.stdout.startswith(b'Verified ') and not checked.stderr,
+                f'{kind}: default-console check failed: {checked.stderr!r}')
+        published = run('--output', name)
+        require(published.returncode == 0 and published.stdout.startswith(b'Published ') and not published.stderr,
+                f'{kind}: default-console publication failed: {published.stderr!r}')
+        require(name.read_bytes() == frozen, f'{kind}: publication differs from exact HTML')
+        ready = run('--output', name)
+        require(ready.returncode == 2 and b'Destination already exists' in ready.stderr and not ready.stdout,
+                f'{kind}: publication diagnostic failed: {ready.stderr!r}')
+        require(name.read_bytes() == frozen, f'{kind}: refusal changed the published report')
+        for stream in (checked.stdout, published.stdout, ready.stderr):
+            stream.decode(codec, errors='strict')
+            require(b'\\u0151' in stream, f'{kind}: expected an escaped Unicode path on restrictive console')
+        print(f'{kind} ({codec}) check, publication and refusal passed at the physical Unicode path')
+
 def publication(checkout, scratch):
     canonical = checkout / REPORT / 'index.html'
     manifest_path = checkout / REPORT / 'manifest.json'
@@ -335,6 +370,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('checkout', type=Path, help='disposable checkout of the exact publication')
     parser.add_argument('scratch', type=Path, help='new private probe output directory')
+    parser.add_argument('--console-replay', action='store_true', help='also test restrictive consoles at a Unicode root')
     options = parser.parse_args()
     checkout, scratch = options.checkout.resolve(strict=True), options.scratch.resolve()
     before = subprocess.check_output(['git', 'status', '--porcelain'], cwd=checkout)
@@ -342,6 +378,8 @@ def main():
     scratch.mkdir(exist_ok=False)
     frozen = publication(checkout, scratch)
     inspect_html(checkout, frozen)
+    if options.console_replay:
+        restrictive_console(checkout, scratch, frozen)
     require(subprocess.check_output(['git', 'status', '--porcelain'], cwd=checkout) == before,
             'probe checkout has changes after the review')
 
