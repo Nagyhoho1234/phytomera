@@ -6,6 +6,8 @@
 #include <stdexcept>
 #include <unordered_set>
 
+#include "a2_008_growth_detail.hpp"
+
 namespace cropsim::research::a2_008_internode_experiment_v1 {
 namespace {
 
@@ -33,6 +35,11 @@ void validate_organ(const OrganInput& organ) {
     throw std::invalid_argument("internode formation cost must be finite and positive");
 }
 
+} // namespace
+
+namespace growth_detail {
+namespace {
+
 // Evaluate log(1 + x) - x without losing its quadratic term near zero.
 double log1p_minus_x(double x) {
   if (std::abs(x) > 0.01) return std::log1p(x) - x;
@@ -55,6 +62,8 @@ double log_potential_fraction(double age, double end, double gap) {
   const double h = remaining / end;
   return log1p_minus_x(x) + exponent * log1p_minus_x(-h);
 }
+
+} // namespace
 
 double potential_mass(double maximum, double age, double end, double gap) {
   if (age == 0.0) return 0.0;
@@ -95,18 +104,17 @@ double potential_increment(double start, double stop, double end, double gap, do
 }
 
 // Neumaier summation keeps small organ amounts when a large organ dominates the pool.
-struct AmountSum {
-  double sum = 0.0;
-  double correction = 0.0;
+void AmountSum::add(double amount) {
+  const double next = finite_result(sum + amount, "internode carbohydrate total overflows");
+  correction += sum >= amount ? (sum - next) + amount : (amount - next) + sum;
+  sum = next;
+}
 
-  void add(double amount) {
-    const double next = finite_result(sum + amount, "internode carbohydrate total overflows");
-    correction += sum >= amount ? (sum - next) + amount : (amount - next) + sum;
-    sum = next;
-  }
+double AmountSum::total() const {
+  return finite_result(sum + correction, "internode carbohydrate total overflows");
+}
 
-  double total() const { return finite_result(sum + correction, "internode carbohydrate total overflows"); }
-};
+namespace {
 
 double proportional_allocation(double demand, double available, double total_demand) {
   if (demand == 0.0 || available == 0.0) return 0.0;
@@ -123,6 +131,31 @@ double proportional_allocation(double demand, double available, double total_dem
     throw std::overflow_error("internode allocation is not representable");
   return allocation;
 }
+
+} // namespace
+
+AllocationPool::AllocationPool(double opening_reserve, double net_input) {
+  supply.add(opening_reserve);
+  supply.add(net_input);
+  available = supply.total();
+}
+
+double AllocationPool::take(double demand, double total_demand) {
+  const double allocation = proportional_allocation(demand, available, total_demand);
+  withdrawal.add(allocation);
+  return allocation;
+}
+
+double AllocationPool::remaining() const {
+  const double remaining = (supply.sum - withdrawal.sum) + (supply.correction - withdrawal.correction);
+  const double roundoff = 8.0 * std::numeric_limits<double>::epsilon() * available;
+  if (remaining < -roundoff) throw std::overflow_error("internode withdrawals exceed available carbohydrate");
+  return std::max(remaining, 0.0);
+}
+
+} // namespace growth_detail
+
+namespace {
 
 void realize_growth(const OrganInput& input, OrganResult& organ) {
   const double cost = input.cost_mg_ch2o_per_mg_structural_dm;
@@ -170,13 +203,10 @@ DayResult advance_day(double mean_temperature_c, double opening_reserve_ch2o_mg,
   }
 
   const double thermal_increment = std::max(mean_temperature_c - growth_base_c, 0.0);
-  AmountSum supply;
-  supply.add(opening_reserve_ch2o_mg);
-  supply.add(net_input_ch2o_mg);
-  const double available = supply.total();
+  growth_detail::AllocationPool pool(opening_reserve_ch2o_mg, net_input_ch2o_mg);
   DayResult day{};
   day.organs.reserve(organs.size());
-  AmountSum demand;
+  growth_detail::AmountSum demand;
   for (const auto& input : organs) {
     OrganResult organ{};
     organ.id = input.id;
@@ -190,11 +220,13 @@ DayResult advance_day(double mean_temperature_c, double opening_reserve_ch2o_mg,
     const double gap = end - input.peak_age_degree_days;
     const double start = std::min(input.age_degree_days, end);
     const double stop = std::min(organ.age_degree_days, end);
-    organ.opening_potential_dm_mg = potential_mass(input.maximum_structural_dm_mg, start, end, gap);
-    organ.closing_potential_dm_mg = potential_mass(input.maximum_structural_dm_mg, stop, end, gap);
-    organ.potential_increment_dm_mg =
-        finite_result(potential_increment(start, stop, end, gap, organ.closing_potential_dm_mg),
-                      "internode potential overflows");
+    organ.opening_potential_dm_mg =
+        growth_detail::potential_mass(input.maximum_structural_dm_mg, start, end, gap);
+    organ.closing_potential_dm_mg =
+        growth_detail::potential_mass(input.maximum_structural_dm_mg, stop, end, gap);
+    organ.potential_increment_dm_mg = finite_result(
+        growth_detail::potential_increment(start, stop, end, gap, organ.closing_potential_dm_mg),
+        "internode potential overflows");
     if (organ.potential_increment_dm_mg < 0.0)
       throw std::overflow_error("internode potential decreases on a nonnegative thermal advance");
     if (start < stop && organ.potential_increment_dm_mg == 0.0)
@@ -210,19 +242,13 @@ DayResult advance_day(double mean_temperature_c, double opening_reserve_ch2o_mg,
   }
   day.total_demand_ch2o_mg = demand.total();
 
-  AmountSum withdrawal;
   for (std::size_t i = 0; i < organs.size(); ++i) {
     auto& organ = day.organs[i];
-    organ.allocation_ch2o_mg =
-        proportional_allocation(organ.demand_ch2o_mg, available, day.total_demand_ch2o_mg);
+    organ.allocation_ch2o_mg = pool.take(organ.demand_ch2o_mg, day.total_demand_ch2o_mg);
     realize_growth(organs[i], organ);
-    withdrawal.add(organ.allocation_ch2o_mg);
   }
-  day.total_allocation_ch2o_mg = withdrawal.total();
-  const double remaining = (supply.sum - withdrawal.sum) + (supply.correction - withdrawal.correction);
-  const double roundoff = 8.0 * std::numeric_limits<double>::epsilon() * available;
-  if (remaining < -roundoff) throw std::overflow_error("internode withdrawals exceed available carbohydrate");
-  day.closing_reserve_ch2o_mg = std::max(remaining, 0.0);
+  day.total_allocation_ch2o_mg = pool.withdrawal.total();
+  day.closing_reserve_ch2o_mg = pool.remaining();
   return day;
 }
 
