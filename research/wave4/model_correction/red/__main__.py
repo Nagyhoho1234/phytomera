@@ -81,7 +81,7 @@ def artifacts(project_root, revision, archive_tool):
         "assessment_exposure": "All seven Red folders were already exposed under W4-72.",
         "historical_reference": "examples/research/public_validation/dwarf/details.json",
         "reproduction": f'python -m {MODULE} --project-root "<project root>" --code-revision {revision} '
-                        f'--output {PUBLISHED.as_posix()}',
+                        f'--output {PUBLISHED.as_posix()} --check',
         "outputs": {name: {"sha256": sha256(text.encode("utf-8")).hexdigest(),
                            "size_bytes": len(text.encode("utf-8"))} for name, text in result_texts.items()},
     }
