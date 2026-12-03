@@ -64,6 +64,7 @@ endif()
 
 add_subdirectory(core)
 add_subdirectory(core/models/yield)
+add_subdirectory(core/models/coupling)
 add_subdirectory(capi)
 add_subdirectory(cli)
 

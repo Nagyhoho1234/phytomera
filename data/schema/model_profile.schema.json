@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["id", "version"],
   "properties": {
-    "id": { "enum": ["fractal-anchored", "botanical", "reduced-dm", "yield-vanthoor"] },
+    "id": { "enum": ["fractal-anchored", "botanical", "reduced-dm", "yield-vanthoor", "yield-vanthoor-botanical", "yield-vanthoor-fractal"] },
     "version": { "type": "integer", "const": 1 }
   },
   "x-cropsim-profiles": {
@@ -33,6 +33,18 @@
       "crops": ["tomato"],
       "architecture": "none (standalone stand model per m2 of ground; 3D coupling is track C3)",
       "source": "Vanthoor 2011 carbohydrate-buffer yield model with 50 fruit age classes (M02 Ch. 9)"
+    },
+    "yield-vanthoor-botanical": {
+      "variant": "B",
+      "crops": ["tomato"],
+      "architecture": "crop-specific botanical phytomers and reproductive anchors; organ masses follow Y",
+      "source": "Vanthoor 2011 yield model Y coupled to the botanical architecture (track C3, run_spec_v2 yield.coupling=architecture)"
+    },
+    "yield-vanthoor-fractal": {
+      "variant": "F",
+      "crops": ["tomato"],
+      "architecture": "bounded stochastic dimensions with crop-specific botanical anchors; organ masses follow Y",
+      "source": "Vanthoor 2011 yield model Y coupled to the fractal-anchored architecture (track C3)"
     }
   }
 }

@@ -3,6 +3,7 @@
 #include <set>
 
 #include "cropsim/foundation/build_info.hpp"
+#include "cropsim/coupling/yield_coupler.hpp"
 
 #include "simulation_detail.hpp"
 
@@ -177,6 +178,18 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
           invalid("override must retain evidence record");
         template_[p] = it.value();
       }
+    // Coupled yield profiles: fruits per truss follow Y's fruit-set coefficient (9 [M02 p. 257]) unless the run
+    // spec overrides it explicitly, so that architecture and Y fruit counts agree by construction.
+    if (versioned && spec_.contains("model_profile") &&
+        spec_.at("model_profile").at("id").get<std::string>().starts_with("yield-vanthoor-") &&
+        !(spec_.contains("overrides") && spec_.at("overrides").contains("/phenology/simulation/fruit_per_truss")))
+      apply_override(template_, "/phenology/simulation/fruit_per_truss",
+                     Json{{"v", 9},
+                          {"conf", "M"},
+                          {"unit", "count"},
+                          {"src", Json::array({"M02"})},
+                          {"note", "Vanthoor 2011 fruit-set coefficient is per 9-fruit truss [M02 p. 257]; replaces "
+                                   "the template prior for yield-coupled profiles"}});
 
     if (spec_.contains("fractal_mode") && spec_["fractal_mode"] != "anchored")
       invalid("only anchored fractal mode is implemented");
@@ -240,6 +253,7 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
     if (m.contains("first_harvest_day")) first_harvest_ = m["first_harvest_day"].get<int>();
   }
   if (management_ < 0 || maturity_ < 0 || first_harvest_ < 0) invalid("lifecycle days must be nonnegative");
+  setup_yield_coupling(embedded);
   auto env = spec_.value("environment", Json::object());
   if (env.is_string()) env = read_document(env.get<std::string>());
   if (!env.is_object()) invalid("environment must be an object or path");
@@ -314,10 +328,13 @@ bool Simulation::management_enabled(std::string_view id, bool fallback) const {
 }
 
 void Simulation::step() {
+  if (coupled_frozen_)
+    invalid("a yield-coupled bundle is replay-only: rerun the run spec to extend it");
   StepDraft draft{days_.back(), continuation_, {}, std::nullopt};
   auto& d = draft.day;
   d.day++;
   d.events = Json::array();
+  d.yield = Json();
   auto env = spec_["environment"];
   if (env.contains("daily_weather")) {
     const auto& days = env["daily_weather"];
@@ -337,16 +354,21 @@ void Simulation::step() {
       invalid("daily_temperature data exhausted; set repeat_daily_temperature explicitly to cycle");
     t = a[static_cast<size_t>(d.day - 1) % a.size()].get<double>();
   }
+  const bool yield_active = coupler_ && coupler_->active(d.day);
+  if (yield_active) t = coupler_->mean_temperature(d.day);  // hourly forcing of Y drives the architecture clocks
   d.temperature = t;
   double stress = std::min(number(env, "water_stress", 1), number(env, "nitrogen_stress", 1));
   const auto scheduled = management_due(draft);
   apply_management_events(draft, scheduled, ManagementPhase::start_of_day);
   const auto [emerge, count, firstnode] = advance_development(draft, t, stress);
   realize_resources(draft, env, stress);
+  couple_yield(draft);
   apply_management_events(draft, scheduled, ManagementPhase::end_of_day);
   bool harvest =
-      management_enabled("harvest", true) && d.day >= first_harvest_ && first_harvest_ > 0 &&
-      (harvest_interval_ == 0 ? d.day == first_harvest_ : (d.day - first_harvest_) % harvest_interval_ == 0);
+      yield_active ? management_enabled("harvest", true)  // Y picks ripe fruit every day (continuous outflow)
+                   : management_enabled("harvest", true) && d.day >= first_harvest_ && first_harvest_ > 0 &&
+                         (harvest_interval_ == 0 ? d.day == first_harvest_
+                                                 : (d.day - first_harvest_) % harvest_interval_ == 0);
   if (harvest) {
     double amount = 0, dry_amount = 0;
     for (auto& o : d.organs)
@@ -403,7 +425,9 @@ void Simulation::step() {
       d.events.push_back({{"kind", d.stop_reason}, {"day", d.day}});
   }
   if (versioned_management_) validate_managed_day(d);
+  finish_yield_day(d);
   commit_day(std::move(draft));
+  if (coupler_) coupler_->commit();
 }
 
 Json Simulation::diagnostics() const {
@@ -460,6 +484,7 @@ Json Simulation::diagnostics() const {
           {"configured_first_harvest_day", first_harvest_},
           {"harvest_interval_days", harvest_interval_}}}};
   if (versioned_management_) result["resolved_inputs"]["management_events"] = resolved_management_events();
+  if (coupled_) result["yield_coupling"] = yield_manifest_;
   return result;
 }
 } // namespace cropsim::sim
