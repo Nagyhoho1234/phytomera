@@ -30,6 +30,8 @@ EXAMPLES = {
     "w4_reliability_v1.json",
 }
 REFERENCE = "52a5535b105547b87d6420fd4985820874b5b521563c3383ce2d10ba034c6857"
+REFINED_INPUT = "b231d2afdd27663f25b7734531203e0251c3902ee1c07c761f52a600aebc69a2"
+REFINED_RESULT = "f30aa704374541d7e58a6f69e1e09e3746fca94f4e0988f8d40acea7cb2d5f35"
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows x64 package")
 
 
@@ -99,6 +101,10 @@ def verify_inventory(delivery, accepted_install, moved):
     assert manifest["native"]["tested_build_commit"] == "503500591124280a19e5a4fe34ea9bf4d273f5d0"
     assert manifest["native"]["tested_build_dirty"] is False
     assert manifest["reference"]["whole_and_resumed_sha256"] == REFERENCE
+    refined = manifest["reference"]["refined_control"]
+    assert refined["scenario"] == "examples/research/w4_reliability_v1.json"
+    assert refined["subdivision_depth"] == 4 and refined["final_day"] == 80
+    assert refined["whole_sha256"] == REFINED_RESULT
 
     records = manifest["files"]
     expected = {record["path"]: record for record in records}
@@ -213,10 +219,10 @@ def test_delivered_archive_runs_after_relocation(delivery, accepted_install, tmp
     assert sum(o["kind"] == "fruit" and o["ripe"] for o in state["organs"]) == 17
 
     refined = examples / "w4_reliability_v1.json"
-    assert sha(refined.read_bytes()) == "b231d2afdd27663f25b7734531203e0251c3902ee1c07c761f52a600aebc69a2"
+    assert sha(refined.read_bytes()) == REFINED_INPUT
     assert json.loads(refined.read_bytes())["initial"]["subdivision_depth"] == 4
     refined_out = run(refined, 80, "depth-four.csrun")
-    assert sha(refined_out.read_bytes()) == "f30aa704374541d7e58a6f69e1e09e3746fca94f4e0988f8d40acea7cb2d5f35"
+    assert sha(refined_out.read_bytes()) == REFINED_RESULT
 
     legacy = extracted / "share/cropsim/examples/single-plant/baseline.json"
     legacy_out = run(legacy, 42, "legacy.csim.json")
