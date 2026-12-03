@@ -82,6 +82,24 @@ static class ResearchExecutionTests
             Assert(args.WorkingDirectory == root && args.CreateNoWindow && !args.UseShellExecute
                 && args.RedirectStandardOutput && args.RedirectStandardError, "incorrect process isolation");
         });
+        check("research execution rejects contradictory pinned producer declarations", () =>
+        {
+            string path = Path.Combine(Repository, "tests", "data", "single_plant", "research",
+                "ctrlplant-ref-d1s1-dat1.csrun.gz");
+            var build = JObject.Parse(ResearchRunImporter.Load(path).Metadata.BuildIdentity);
+            ResearchExecution.CheckBuild(build);
+            foreach (var (field, value) in new (string, JToken)[]
+            {
+                ("git_dirty", true), ("git_dirty", "false"), ("git_dirty", null),
+                ("core_version", "9.0.0"), ("toolchain", "clang")
+            })
+            {
+                var invalid = (JObject)build.DeepClone();
+                if (value == null) invalid.Remove(field);
+                else invalid[field] = value;
+                Throws<InvalidDataException>(() => ResearchExecution.CheckBuild(invalid));
+            }
+        });
         if (OperatingSystem.IsWindows())
         {
             check("research process drains bounded diagnostics from both pipes", () => WithFiles(directory =>
