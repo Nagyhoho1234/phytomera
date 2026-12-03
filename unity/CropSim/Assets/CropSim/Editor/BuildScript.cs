@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using CropSim.Core;
 using CropSim.Native;
 
 namespace CropSim.Editor
@@ -27,6 +28,8 @@ namespace CropSim.Editor
                 string backend = Arg("-backend", "Mono");
                 string outDir = Arg("-out");
                 if (string.IsNullOrEmpty(outDir)) throw new ArgumentException("-out missing");
+                string researchNativeDir = Arg("-researchNativeDir",
+                    Environment.GetEnvironmentVariable(ResearchExecutionRuntime.EditorDirectoryVariable));
                 ProductionSetup.BuildScenes();
                 Directory.CreateDirectory(outDir);
                 bool il2cpp = string.Equals(backend, "IL2CPP", StringComparison.OrdinalIgnoreCase);
@@ -49,6 +52,7 @@ namespace CropSim.Editor
                 {
                     CopyNative(outDir);
                     CopyDirectory(Path.Combine(NativePaths.RepoRoot, "data"), Path.Combine(outDir, "data"));
+                    CopyResearch(outDir, researchNativeDir);
                     code = 0;
                 }
             }
@@ -62,6 +66,25 @@ namespace CropSim.Editor
             Directory.CreateDirectory(destination);
             foreach (string file in Directory.GetFiles(source)) File.Copy(file, Path.Combine(destination, Path.GetFileName(file)), true);
             foreach (string directory in Directory.GetDirectories(source)) CopyDirectory(directory, Path.Combine(destination, Path.GetFileName(directory)));
+        }
+
+        static void CopyResearch(string outDir, string researchNativeDir)
+        {
+            string examples = Path.Combine(outDir, "examples", "research");
+            Directory.CreateDirectory(examples);
+            foreach (string file in new[] { "w4_plant_v1.json", "w4_controlled_v1.json" })
+                File.Copy(Path.Combine(NativePaths.RepoRoot, "examples", "research", file), Path.Combine(examples, file), true);
+            const string demo = "ctrlplant-ref-d1s1-dat80-depth1.csrun.gz";
+            File.Copy(Path.Combine(NativePaths.RepoRoot, "tests", "data", "single_plant", "research", demo),
+                Path.Combine(examples, demo), true);
+            if (string.IsNullOrWhiteSpace(researchNativeDir))
+            {
+                Debug.Log("[Build] Research playback included. Set " + ResearchExecutionRuntime.EditorDirectoryVariable
+                    + " to include native research scenario execution.");
+                return;
+            }
+            ResearchExecutionRuntime.CopyVerified(researchNativeDir, Path.Combine(outDir, ResearchExecutionRuntime.DirectoryName));
+            Debug.Log("[Build] Packaged separate verified native research runtime " + ResearchExecutionRuntime.TestedRevision);
         }
 
         /// <summary>Post-process: cropsim_native.dll + .pdb into CropSim_Data\Plugins\x86_64.</summary>
