@@ -336,6 +336,14 @@ TEST_CASE("A2-008 distinguishes true overflow from large finite potential and al
   organ.age_degree_days = max_double;
   CHECK_THROWS_AS(advance_day(max_double, 0, 0, std::array{organ}), std::overflow_error);
 
+  // At age 2^54 a true 1 degree-day advance rounds away. The exact quadratic increment would be ~1 mg.
+  organ = OrganInput{0, 5, 0x1p54, 0, 0x1p55, 0, 0x1p55, 1};
+  CHECK_THROWS_AS(advance_day(6.7, 0, 5, std::array{organ}), std::overflow_error);
+
+  // A 1 mg allocation to an existing 2^54 mg structure cannot be booked into the closing state.
+  organ = OrganInput{0, 5, 0, 0x1p54, 0x1p55, 0, 2, 1};
+  CHECK_THROWS_AS(advance_day(6.7, 0, 1, std::array{organ}), std::overflow_error);
+
   organ = quadratic;
   organ.maximum_structural_dm_mg = max_double;
   organ.cost_mg_ch2o_per_mg_structural_dm = 2;
