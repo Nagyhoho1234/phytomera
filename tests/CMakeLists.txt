@@ -45,6 +45,9 @@ if(_py AND EXISTS "${_py}")
   add_test(NAME cli.w4_plant COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/w4_plant_cli.py"
     "$<TARGET_FILE:cropsim>" "${CMAKE_CURRENT_SOURCE_DIR}/data/single_plant/w4_plant")
   set_tests_properties(cli.w4_plant PROPERTIES LABELS "unit")
+  add_test(NAME cli.derived_fruit COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/derived_fruit_cli.py"
+    "$<TARGET_FILE:cropsim>" "${CMAKE_SOURCE_DIR}")
+  set_tests_properties(cli.derived_fruit PROPERTIES LABELS "unit" TIMEOUT 120)
   add_test(NAME cli.w4_fruit_transport COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/w4_fruit_transport_cli.py"
     "$<TARGET_FILE:cropsim>" "${CMAKE_CURRENT_SOURCE_DIR}/data/single_plant/w4_fruit_transport")
   set_tests_properties(cli.w4_fruit_transport PROPERTIES LABELS "unit")
