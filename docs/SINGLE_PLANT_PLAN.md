@@ -1,6 +1,6 @@
 # Single-plant model structure and follow-up work
 
-Version 1.5, 3 December 2026. Updated for accepted native scenario execution and complete fine-result display in Unity. [Previous v1.4](plan_history/SINGLE_PLANT_PLAN_v1.4_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
+Version 1.6, 3 December 2026. Adds the independently reviewed conditional Unity promotion/release plan. [Previous v1.5](plan_history/SINGLE_PLANT_PLAN_v1.5_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
 
 ## 0. Current status and next execution sequence
 
@@ -21,7 +21,22 @@ The actual depth-1 experiment is accepted at external f7724f1 with host reviews 
 | W4-30/08/31 empirical evaluation | Held by named empirical inputs and evaluation gates | Controlled numerical consistency and viewer acceptance are not independent biological validation. |
 | W4-32/35 original BIO promotion and release | Conditional on W4-31 and their original dependencies | The separate research application is delivered; it does not silently promote the research model into baseline F/B/S. |
 
-Next experiment work is independent review of the external depth-5 delivery. The current Research UI runs existing scenario files through DAT 0–80 within their forcing horizon and provides immutable playback, comparison and exports. A dedicated research parameter editor and in-app checkpoint continuation are not part of this accepted execution increment; native CLI continuation remains available. Future UI extensions require explicit scope and compatibility checks. Keep the original scientific holds and all earlier packages intact.
+### Planned application increment: conditional Unity promotion and release
+
+[Detailed implementation plan](W4_UNITY_PROMOTION_RELEASE_PLAN.md) · [Independent planning review](handoffs/W4_UNITY_PROMOTION_PLAN_REVIEW.md). Planning is complete; no application implementation was started by this planning request.
+
+| Task | Planned outcome | Gate / order |
+|---|---|---|
+| W4-64 | Whole-plant drafts, provenance and canonical controlled case catalog | Freeze field/save interfaces first; existing native profiles stay unchanged. |
+| W4-65 | Unity scenario editor and exact saved-input execution | UI work can proceed after the W4-64 interface checkpoint; native validation remains authoritative. |
+| W4-66 | Immutable checkpoint continuation with replay and new receipts | Parallel Core work after interfaces are agreed; sole owner of shared ResearchPanel/SimulationController wiring. Qualify actual retained fine-prefix continuation and resource limits. |
+| W4-67 | Independent Research workflow tests and exact Windows package | Complete W4-64–66, actual UI/player checks, native parity, compatibility, measured resources and rollback. |
+| W4-68 / W4-32 | Integrate a separately named approved BIO profile | Positive scoped W4-31 decision, W4-37 and accepted native/profile contract. |
+| W4-69 / W4-35 | Independently accept the promoted BIO release | Original W4-26/31/32 prerequisites and matching scientific/application/artifact evidence. |
+
+W4-64–67 can proceed independently of empirical BIO promotion when implementation is assigned. W4-68/69 stay conditional. A supported no-promotion decision is a valid outcome for W4-31 and keeps the accepted Research application available. Original exact publication reproduction has its own W4-29 scope. Existing F/B/S defaults, saved runs, prior packages and scientific holds remain preserved.
+
+Next experiment work is independent review of the external depth-5 delivery. The current Research UI runs existing scenario files through DAT 0–80 within their forcing horizon and provides immutable playback, comparison and exports. A dedicated research scenario editor and in-app checkpoint continuation are now planned under W4-64–67; native CLI continuation remains available. They are not yet implemented. Keep the original scientific holds and all earlier packages intact.
 
 ## 1. Deliverable and completion boundary
 

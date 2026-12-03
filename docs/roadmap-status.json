@@ -1,13 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T08:41:06.8130635+01:00",
-    "source_revision":  "Research player a18507a; acceptance 6c1c828; native producer 93eee1d; external depth-5 update cd01df4",
+    "updated_at":  "2026-12-03T09:04:59.3244954+01:00",
+    "source_revision":  "Accepted Research release a18507a; next Unity plan 6e4a6d5 / review 6b5c8aa",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Unity integration is accepted: the Research app runs native scenarios, cancels safely, saves inputs/results/receipts and opens complete fine-resolution trajectories in 3D. W4-61/62/63 are complete. Depth 1 and depth 4 experiments are accepted; depth 5 is running externally and awaits durable evidence and matched review. Original empirical promotion remains conditional.",
+    "current_summary":  "The native Research execution and complete fine-result 3D release is accepted. Its next application increment is planned: scenario authoring, canonical case selection, checkpoint continuation and independent packaging (W4-64–67). Original BIO integration/release remains conditional (W4-68/69 under W4-32/35). Depth 5 continues externally. No application implementation was started in this planning step.",
     "current_gates":  [
-                          "W4-51/52: review final depth-5 resource/custody evidence, then matched depth-4/5 magnitudes, directions and event histories. W4-47 remains active until complete required coverage is accepted.",
-                          "Named publication inputs, empirical allometry, full-fruit inputs and original BIO promotion retain their own W4-05/08/10/29/30/31/32/33/34/35 gates. Accepted research execution and display remain available independently."
+                          "Ready application planning: freeze the W4-64 draft/catalog contract, then develop W4-65 editing and W4-66 continuation with exclusive file ownership; W4-67 verifies the actual integrated player.",
+                          "W4-68/69 require a positive scope-specific W4-31 decision and an accepted native profile. A no-promotion decision is valid; Research remains available.",
+                          "External W4-47/51/52 depth-5 completion, durable custody and matched refinement remain separate from application work and empirical validation."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -16,6 +17,10 @@
                          "At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner."
                      ],
     "references":  [
+                       {
+                           "label":  "Next Unity promotion and release plan",
+                           "href":  "W4_UNITY_PROMOTION_RELEASE_PLAN.md"
+                       },
                        {
                            "href":  "file:///E:/cropsim_wt/research-execution-acceptance/out/release/CropSim-Research/CropSim.exe",
                            "label":  "Launch current Research application"
@@ -1962,7 +1967,7 @@
                                             "W4-31",
                                             "W4-37"
                                         ],
-                         "summary":  "Original BIO promotion remains dependent on W4-31. The independently admitted research viewer is delivered and accepted under W4-54/55/56: inspect committed native runs without changing existing F/B/S profiles. New research scenario authoring/execution and geometry remain separate work.",
+                         "summary":  "Original BIO profile promotion remains conditional on a positive scoped W4-31 decision and W4-37. Planned implementation is W4-68. The separate Research app already supports native execution, cancellation, 3D, complete fine-result import and export under W4-61/62/63; its independent authoring/continuation improvements are W4-64–67.",
                          "gate":  "No unsupported UI promise; profile choice and units are clear, existing saved scenarios remain valid, read-only playback and export behavior pass."
                      },
                      {
@@ -2023,7 +2028,7 @@
                                             "W4-31",
                                             "W4-32"
                                         ],
-                         "summary":  "Original promoted BIO release remains conditional on W4-31/32. The separate research-viewer Windows release is accepted at W4-56 with exact source, package identities, player tests and guide. This does not close empirical validation or all of Wave 4.",
+                         "summary":  "Original promoted BIO release remains conditional on W4-26/31/32; its exact package acceptance is planned as W4-69. The separate Research release is already accepted at W4-63. The next Research workflow release W4-67 can proceed without empirical BIO promotion.",
                          "gate":  "Reviewed artifact identities, required tests and guide agree; remaining empirical limitations are visible before Wave 4 is marked accepted.",
                          "links":  [
                                        {
@@ -2730,6 +2735,144 @@
                                        {
                                            "label":  "Acceptance and reproduction evidence",
                                            "href":  "handoffs/W4_RESEARCH_EXECUTION_ACCEPTANCE.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-64",
+                         "wave":  "wave-4",
+                         "title":  "Research: scenario drafts and canonical case catalog",
+                         "status":  "planned",
+                         "depends_on":  [
+                                            "W4-63"
+                                        ],
+                         "owner":  "Core scenario worker — Sol medium, unassigned",
+                         "summary":  "Plan editable whole-plant forcing, reserve/history, supported optics, ordered management and provenance. Keep the 36 controlled case/depth presets canonical and verified. Freeze the shared draft/save contract before parallel UI work.",
+                         "gate":  "Native-valid draft round-trip, explicit/default provenance, unchanged canonical presets, same-scenario management preview invalidation and independent catalog validation.",
+                         "links":  [
+                                       {
+                                           "label":  "Detailed promotion and release plan",
+                                           "href":  "W4_UNITY_PROMOTION_RELEASE_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Independent planning review",
+                                           "href":  "handoffs/W4_UNITY_PROMOTION_PLAN_REVIEW.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-65",
+                         "wave":  "wave-4",
+                         "title":  "Research: edit scenarios in Unity",
+                         "status":  "planned",
+                         "depends_on":  [
+                                            "W4-64"
+                                        ],
+                         "owner":  "Research UI worker — Sol medium, unassigned",
+                         "summary":  "Provide New/Open/Save draft, field and DAT-range editing, fixed controlled-case selection, eligibility-aware management and exact saved-input execution. UI construction may start after the W4-64 interface is frozen.",
+                         "gate":  "Actual UI saves/reopens a changed-forcing scenario; native output and exports reflect it. Invalid input/cancellation preserves drafts and both loaded runs.",
+                         "links":  [
+                                       {
+                                           "label":  "Detailed promotion and release plan",
+                                           "href":  "W4_UNITY_PROMOTION_RELEASE_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Independent planning review",
+                                           "href":  "handoffs/W4_UNITY_PROMOTION_PLAN_REVIEW.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-66",
+                         "wave":  "wave-4",
+                         "title":  "Research: continue native checkpoints",
+                         "status":  "planned",
+                         "depends_on":  [
+                                            "W4-63",
+                                            "W4-64"
+                                        ],
+                         "owner":  "Execution/integration worker — Sol medium, unassigned",
+                         "summary":  "Continue eligible raw/gzip checkpoints through pinned native replay, with bounded staging, exact source custody, prefix checks and new receipts. Own shared ResearchPanel/SimulationController wiring; qualify fine inputs using measured memory and scratch.",
+                         "gate":  "Same-build resumed and direct results match; retained depth-4 continuation agrees with its accepted direct result. Cancellation, changed input and unsupported combinations fail without altering the source or prior results.",
+                         "links":  [
+                                       {
+                                           "label":  "Detailed promotion and release plan",
+                                           "href":  "W4_UNITY_PROMOTION_RELEASE_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Independent planning review",
+                                           "href":  "handoffs/W4_UNITY_PROMOTION_PLAN_REVIEW.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-67",
+                         "wave":  "wave-4",
+                         "title":  "Research: verify and package the authoring workflow",
+                         "status":  "planned",
+                         "depends_on":  [
+                                            "W4-64",
+                                            "W4-65",
+                                            "W4-66"
+                                        ],
+                         "owner":  "Independent release verifier — Sol medium, unassigned",
+                         "summary":  "Verify authoring and continuation through the real Unity UI and packaged IL2CPP player, including measured fine-checkpoint resources, compatibility, relocated package identities and rollback to the accepted release.",
+                         "gate":  "Independent user-workflow, native parity, cancellation, baseline and package checks pass at the exact released source; supported limits and guide agree.",
+                         "links":  [
+                                       {
+                                           "label":  "Detailed promotion and release plan",
+                                           "href":  "W4_UNITY_PROMOTION_RELEASE_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Independent planning review",
+                                           "href":  "handoffs/W4_UNITY_PROMOTION_PLAN_REVIEW.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-68",
+                         "wave":  "wave-4",
+                         "title":  "Conditional BIO: integrate the approved profile",
+                         "status":  "planned",
+                         "depends_on":  [
+                                            "W4-31",
+                                            "W4-37"
+                                        ],
+                         "owner":  "Profile integration owner — conditional, unassigned",
+                         "summary":  "Implement W4-32 only after positive scope-specific empirical review and a native/profile contract for the actual approved model. Use an explicit optional profile and preserve F/B/S defaults and saved runs.",
+                         "gate":  "Approved profile, settings, units, claims and evidence round-trip through the app and outputs; any new native schema or physics has separate prior acceptance.",
+                         "links":  [
+                                       {
+                                           "label":  "Detailed promotion and release plan",
+                                           "href":  "W4_UNITY_PROMOTION_RELEASE_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Independent planning review",
+                                           "href":  "handoffs/W4_UNITY_PROMOTION_PLAN_REVIEW.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-69",
+                         "wave":  "wave-4",
+                         "title":  "Conditional BIO: verify and release the promoted profile",
+                         "status":  "planned",
+                         "depends_on":  [
+                                            "W4-26",
+                                            "W4-31",
+                                            "W4-32"
+                                        ],
+                         "owner":  "Independent promoted-release verifier — conditional, unassigned",
+                         "summary":  "Implement W4-35 package acceptance after scientific and application gates pass. Verify the approved fixtures, exact shipping identities, limitations and rollback; preserve the accepted Research release.",
+                         "gate":  "Scientific decision, integrated profile, tests, package and guide identify the same approved scope and revision. No promotion or inconclusive evidence leaves existing releases available.",
+                         "links":  [
+                                       {
+                                           "label":  "Detailed promotion and release plan",
+                                           "href":  "W4_UNITY_PROMOTION_RELEASE_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Independent planning review",
+                                           "href":  "handoffs/W4_UNITY_PROMOTION_PLAN_REVIEW.md"
                                        }
                                    ]
                      }
