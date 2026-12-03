@@ -28,3 +28,17 @@ The detached exact checkout passed `--check` before and after the probes. A fres
 The full release path rejected a held native gate, a real ancestor with the wrong native discriminator source, an escaped duplicate manifest key, and a same-size alteration of the native evidence. It rejected a corrupt output receipt, and read-only verification left deliberately corrupted canonical HTML untouched. Publication preserved an occupied path and a hardlink to the canonical HTML. A real Windows junction and an output path with parent traversal were refused without modifying the targets. Probe output and the transcript are retained under `E:/cropsim_wt/derived-fruit-engineering-review/out/report-engineering/`. The disposable checkout ended clean. The publication diff against `0ce6e16` is limited to the generator, its tests, report documentation and its three output files. Git whitespace validation passed.
 
 **Engineering accepts the pinned W4-84 publication for bounded numerical verification.** The report states the prescribed synthetic scope and preserves the existing empirical and full-fruit holds.
+
+## Final Unicode-console replacement
+
+This acceptance supersedes the publication pin above. The default CP1252 console in the actual `E:/cropsim` checkout failed on U+0151 in its resolved physical path. I reproduced exit 2 with the previous HTML hash preserved. The replacement CLI escapes characters that its diagnostic stream cannot represent and preserves the report's filesystem path and payload.
+
+**Engineering accepts generator `34b5d05b5d4ae95f14fd46085084299cfece0f97` and publication `2f4783b591de557c3e77b3ce417f1a4d6619c0b7`.** I verified all 37 historical pins and the three frozen artifacts. The HTML delta is limited to the generator revision and the two changed generator file digests. The data, tables, plots and existing evidence pins are identical to the earlier reviewed edition.
+
+| Final artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `index.html` | 563,686 | `a11ca63de86db39389cc65fdcefec5fb0172dee222a0c20866b17b231b5bb934` |
+| `manifest.json` | 5,917 | `67f1eab1691cd559c0b88850d317accdd008324b73f7391b55111f134ee9ce9a` |
+| `outputs.json` | 234 | `e32c2d2e801c1f7680c799c8fd0964943e16724a5bb035401b82bb3383e11cee` |
+
+I replayed the full independent report probe at a detached physical path containing `Paradicsom_fejlődés`. It reproduced the HTML byte for byte, rechecked 75 tables, 34 plots and 50 links, and passed the prior mutation and publication probes. With `--console-replay`, default-code-page CP1252 and strict ASCII streams both passed read-only verification and fresh publication to a Unicode filename, and each correctly refused an occupied destination. A separate project Python invocation with default console settings and no explicit UTF-8 mode flag also passed `--check`. This exact generator's suite passed 17 tests with one Windows symlink-creation privilege skip. The disposable checkout ended clean. The final probe transcript is `out/report-engineering/probe-transcript-2f4783b.txt` in the engineering worktree.
