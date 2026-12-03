@@ -1,5 +1,16 @@
 ﻿# W4-44 independent conditional fruit transport review
 
+## First correction review
+
+**REVISE** corrected source `8e7222dcd9cf13bc987c2b6df569e76367f28975` on clean integrated verifier `fc779f4865e5d945d6d581d10ab439a5c332db45`. Its core, CLI and C API trees match the source candidate. I reran all four single-scale cancellation cases, including empty carbon with two distinct losses. All four failed with exit 4, named interval/pool diagnostics and preserved output bytes. Each paired feasible request succeeded. The correction carries two words through net rates, product residuals, quadrature and headroom comparisons. It also forms the signed exported closure residual directly.
+
+Two further controls show where the corrected arithmetic still turns discarded information into exact zero.
+
+- Three minutes, F=1, W₀=.5, C₀=0, b=0, zero evaporation, no hydraulic flow or carbon exchange. Apply respiratory water rates **2⁻⁵⁴**, **2⁻¹¹⁰**, and **.5−2⁻⁵⁴** g/min on successive one-minute intervals. The first and last rates sum to exactly .5. The final headroom is therefore exactly −2⁻¹¹⁰ g. Cross-checking with Python fractions gives −1/1298074214633706907132624082305024. The verifier CLI accepted and replaced a sentinel file. The middle term is lost in the accumulator's update of its correction word. The paired zero-middle case is physically feasible and must succeed.
+- One minute, F=W₀=1, C₀=0, all exchanges zero except respiratory water at the smallest positive binary64 rate (2⁻¹⁰⁷⁴ g/min) on [0,.25). Water enters an already full fruit. The exact positive integral is 2⁻¹⁰⁷⁶ g. Both the rounded product and its rounded fused residual are zero, and the CLI accepted. The fixed domain test must reject an exact crossing or an unresolved sign, even if the transfer cannot be represented in the output format.
+
+Use a summation expansion that retains the relevant sign, or carry outward numerical uncertainty when the low word or a product loses information. A physical acceptance cannot rest on a known discarded term whose magnitude is sufficient to reverse headroom. Verify these cases with unchanged output on failure and the original exact-touch controls on success. The initial corrected matrix (178 native cases on each Release toolchain and 27 targeted ASan cases) predates these regressions. Independent acceptance remains pending.
+
 ## Initial decision
 
 **REVISE** source `431e209795dbe31811e4a7caf8b435598d19c1db`. It admits the prescribed exchange and stock bookkeeping on ordinary controls, but silently accepts a proven breach of a physical bound in three binary64 examples. These examples exercise the committed CLI from the independent verifier at `75d1d39559b454fac642923b01ba4415ef0b4931`, with identical production files. The [normative admission](W4_FRUIT_NUMERICAL_ADMISSION.md) explicitly requires failure for a demonstrated excursion, including excursions small compared with the reporting or closure tolerance.
