@@ -1,14 +1,13 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T01:52:14.5669368+01:00",
+    "updated_at":  "2026-12-03T02:03:58.5851829+01:00",
     "source_revision":  "97f1308",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-5",
-    "current_summary":  "Waves 0–3 and baseline feature packages SP-01 through SP-06 are accepted. Exact merged application 97f1308 passed 34 managed and 29 Unity checks. Final release verification is active: Mono/IL2CPP matrices, independent final artifact readback, off-screen video, performance measurements and the user guide. Optional physiology remains held.",
+    "current_summary":  "Baseline features are accepted. Final release verification passed 350 Python checks without skips, 18 Mono/IL2CPP player cases and 3,144 daily player/native matches. Four comparison workflows, portable reports/scans and the 300-frame video passed independent readback. Performance measurements are complete; final documentation and independent release review are closing. Wave 4 remains held.",
     "current_gates":  [
-                          "Complete final Mono and IL2CPP retained-crop and comparison player verification.",
-                          "Verify release reports, portable files, plant scans and off-screen growth video.",
-                          "Finish quiet performance measurements, guide reproduction and independent release review."
+                          "Integrate measured performance evidence and the final reproduction guide.",
+                          "Close independent release review and mark the baseline accepted."
                       ],
     "delivery":  "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
     "coordination":  [
@@ -115,7 +114,7 @@
                       "label":  "Wave 3",
                       "title":  "Compare runs and inspect organs",
                       "status":  "accepted",
-                      "summary":  "Paired comparison and the read-only inspector are reviewed and merged. Both chronological and emergence production comparisons passed independent export readback; the final merged application gate is running.",
+                      "summary":  "Paired comparison and the read-only inspector are accepted after exact merged application and independent production export verification.",
                       "packages":  [
                                        "SP-05",
                                        "SP-06",
@@ -162,7 +161,7 @@
                                     "Sol high for the scenario pack and guide",
                                     "Astra high for independent release review"
                                 ],
-                      "gate":  "Accept the exact merged release after all baseline workflow checks pass. Record scientific and performance limits with the evidence."
+                      "gate":  "All runtime, packaged player and artifact checks passed. Performance measurements finished; final guide and independent release review remain."
                   }
               ],
     "packages":  [
@@ -610,6 +609,17 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Final player and independent artifact gates passed",
+                           "summary":  "350 Python checks without skips; 18 player cases; 3,144 daily matches; four pairs with 728 hashes and 564 aligned rows; eight seeded scans and 12 reports. The off-screen video decoded all 300 frames. Quiet measurements finished. Final documentation and review are closing.",
+                           "links":  [
+                                         {
+                                             "label":  "Player evidence",
+                                             "href":  "handoffs/W5_PLAYER.md"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Wave 3 and organ/comparison packages accepted",
