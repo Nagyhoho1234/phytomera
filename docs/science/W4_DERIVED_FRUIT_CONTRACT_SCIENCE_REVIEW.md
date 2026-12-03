@@ -1,0 +1,73 @@
+# W4-81 independent scientific review of derived-fruit/1
+
+## Decision and reviewed inputs
+
+**Admit the authored single-fruit material, rate, opening, boundary and prospective verification contract `derived-fruit/1` for W4-81 scientific scope.** The amount states and declared gas/solvent boundaries close on the frozen design inputs below. This admission authorizes W4-82 reference implementation and executable verification after the independent engineering gate. Executed solver accuracy, native parity and empirical validation retain separate gates.
+
+I reviewed the exact Git inputs based on `6493201195318747bd92acf636b59203e6ad2034`. SHA-256 values refer to the committed file bytes.
+
+| Input | Exact revision | SHA-256 |
+| --- | --- | --- |
+| [Material contract](W4_DERIVED_FRUIT_MATERIAL_CONTRACT.md) | `d9135439fcfc8dbce104a6d31a00d252da16105f` | `f458d4c00216967568093ae0ad1546cb64327dd92a1443768b031a98df55c027` |
+| [Material JSON](../../research/wave4/derived_fruit/contracts/material_contract.json) | `d9135439fcfc8dbce104a6d31a00d252da16105f` | `dea29d94872579a1b97c055beb2878b70c2d5ebdef37919bd7aec440f305b38a` |
+| [Rate and boundary contract](W4_DERIVED_FRUIT_BOUNDARY_CONTRACT.md) | `2e7004c583132b5ef8280a17ef26c41be606773b` | `95927b6b61d9d91ed815d9ebabba981d1294746ffab85b98ccd952ccd4937041` |
+| [Boundary JSON](../../research/wave4/derived_fruit/contracts/boundary_contract.json) | `2e7004c583132b5ef8280a17ef26c41be606773b` | `caa6a0d98c3aed028baec4604d5fae003559afaafbaefca308acfb8355c93e5c` |
+| [Numerical verification design](W4_DERIVED_FRUIT_NUMERICAL_CONTRACT.md) | `3f674d0716cbf99621d4f97d19c606084d539d74` | `ca250cec972285f674976e5de0407b88e1151ccc9be1396bba562310177055d9` |
+
+I checked the JSON state order, units, reaction and boundary field names, directed gas and solvent signs, zero-opening conventions and transaction ownership against the prose and fixture design. An independent arithmetic check matched the six formula masses and all twelve reaction-by-element dot products in the material JSON. Git whitespace checks passed for the reviewed inputs. The findings below use algebra and independent fixture arithmetic. No model trajectory, native build or dynamics implementation was run for this contract decision.
+
+## Material and boundary identities
+
+I derived the following atom changes from the species formulas, using columns in the order S, H, R, H₂O, O₂ and CO₂. W is divided by the water formula mass in g/µmol before using this table. A transfer across an open gas boundary has the opposite sign in the exterior ledger.
+
+| Row | S | H | R | H₂O | O₂ | CO₂ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Carbon atoms per formula unit | 12 | 6 | 6 | 0 | 0 | 1 |
+| Hydrogen atoms per formula unit | 22 | 12 | 10 | 2 | 0 | 0 |
+| Oxygen atoms per formula unit | 11 | 6 | 5 | 1 | 2 | 2 |
+| Hydrolysis | −1 | +2 | 0 | −1 | 0 | 0 |
+| Construction | 0 | −1 | +1 | +1 | 0 | 0 |
+| One oxidation, either purpose | 0 | −1 | 0 | +6 | −6 | +6 |
+
+For hydrolysis, the left and right sides both carry (12, 24, 12) C, H, O atoms per turnover. For construction, both sides carry (6, 12, 6). For oxidation, both sides carry (6, 12, 18). The declared C, H and O weights give formula masses 342.297, 180.156, 162.141, 18.015, 31.998 and 44.009 g/mol in the order above. Each numeric mass also gives µg for one µmol. For one µmol sucrose hydrolysis, D gains 18.015 µg and W loses that amount. One µmol repeat construction reverses those water and dry-mass changes. Combining hydrolysis with two constructions gives two retained repeats and releases a net water molecule per sucrose. S and H need separate states even when C is constant.
+
+Hydrolysis routes both glucose and fructose into H. I admit identical access of their C₆H₁₂O₆ equivalents to the modeled sinks under the explicit effective-conversion assumption for construction. The bookkeeping resolves total free-hexose molecules. The isomer ratio, direct fructose polymerization, enzyme activities and glucose-specific storage remain outside the scope. R stores anhydroglucosyl equivalents and has no mobilization route. A chain of n such residues with ordinary linear end groups has the repeat sum plus one water equivalent per chain. The repeat-only convention is consistent because the state carries no chain counts or end groups, and each added equivalent removes one water from the parent molecular formula.
+
+Let B denote independently obtained boundary amounts over an interval and ξ denote independently obtained realized reaction extents. Let ξₒ equal maintenance plus growth oxidation and let m denote formula mass in g/µmol.
+
+```text
+ΔC  = 12 B_J − 6 ξₒ                                  [µmol of C atoms]
+ΔW  = B_P + B_X − B_E + m_W(−ξ_h + ξ_r + 6 ξₒ)       [g]
+ΔD  = m_S B_J + m_W(ξ_h − ξ_r) − m_H ξₒ              [g]
+ΔFW = m_S B_J + B_P + B_X − B_E
+      + m_O2 B_O2 − m_CO2 B_CO2                       [g]
+B_O2 = B_CO2 = 6 ξₒ                                  [µmol of gas molecules]
+```
+
+The independent endpoint quantities are C = 12 S + 6 H + 6 R, D = m_S S + m_H H + m_R R and FW = D + W. Each oxidation consumes 191.988 µg of O₂, vents 264.054 µg of CO₂, adds 108.090 µg of free water and reduces retained FW by 72.066 µg per µmol equivalent oxidized. The last number is six carbon atomic masses. Gas oxygen uptake and the oxygen part of the vented CO₂ cancel in net mass. Construction paired with γ µmol oxidation increases R by one µmol while reducing D by 18.015 + 180.156 γ µg and changing FW by −72.066 γ µg in the absence of other transfers. In this model, positive construction and negative D or FW change can coexist.
+
+The carbon ledger uses the vented CO₂ amount and can detect disagreement with independent oxidation extent. The FW ledger uses both gas masses. Hydration and condensation are internal water transfers that cancel from FW. The oxidation reaction uses external oxygen, retains its metabolic water in W and vents its CO₂. An oxidation verification with a sealed **test** boundary can include explicit outside-fruit O₂ and CO₂ stocks. Their changes are −6 ξₒ and +6 ξₒ on the gas ledger. If opening O₂ suffices and all other boundaries are closed, the sum of fruit FW and both gas masses is constant, and fruit C plus CO₂-stock carbon is constant. Such a fixture exercises v1 in the oxygen-replete regime using a larger accounting volume.
+
+P is g of phloem solvent and J is µmol of accepted sucrose per minute. Their total mass is P + m_S J. A receipt coded in g of sucrose converts by division by m_S before entering the amount ledger. At equivalent physical rates the stock and boundary budgets must coincide after changing units. Signed xylem solvent X may be inward or outward, and E is an outward-only water transfer. The modeled mass outputs are sums over the declared carbohydrate constituents and free water. Comparisons to laboratory dry matter, Brix, fresh weight or measured fruit growth require a separately admitted observation and composition basis.
+
+## Donors and analytic implications
+
+The wet-domain coefficient and both demand rates scale by 2^((T−20)/10). This is an authored instantaneous rate factor. Sucrose supply, admitted water exchange and duration retain their prescribed values in elapsed minutes. With S' = J−kS and finite nonnegative S₀, J and k, S(s) is nonnegative. At k=0 the accepted feed enters S and yields no free hexose. At k>0 the derivative of hydrolytic delivery u(s) = 2[J+(kS₀−J)exp(−ks)] has constant sign on a forcing segment. The amount identity Q_h = S₀+Js−S(s) follows from the S balance. Cancellation-safe branches or a certified precision fallback are needed for extreme inputs and small increments.
+
+For wet evolution, put b = d_m+(1+γ)d_r and let a be b while stock is available or min(b,u) at H=0. Since 0 ≤ q_m ≤ a and 0 ≤ q_r ≤ (a−q_m)/(1+γ), the sum q_m+(1+γ)q_r stays at or below a. This funds one hexose per constructed repeat plus γ additional oxidized hexose per repeat. At H=0, H' = u−q_m−(1+γ)q_r ≥ 0. Equality persists under insufficient supply because the remaining rates can use all u. With positive stock the solver must advance only to first donor contact before recomputing the right allocation. When u=0 in starvation, q_m, q_r and q_g all vanish even if R is present. Unmet request carries no oxidation, water or future debit. This allocation admits a finite unmet diagnostic without adding a balancing constituent or negating growth respiration.
+
+On each forcing segment the unconstrained stock F(s) = H₀ + 2Q_h(s) − b s has derivative u−b. Subtracting its running negative minimum gives the stock that stops at zero while requested withdrawal exceeds the replenishment stream. This term is an expression for unrealized demand, and only the realized extents enter the material ledger. For independent checks, endpoints and any interior root of u−b bound or determine the minimum. The distinct thresholds u=d_m and u=b separate supply-limited maintenance, paired construction with residual hydrolytic substrate and full allocation. On any active branch the realized rates and W' are affine in exp(−ks) or constant. Splitting at branch boundaries and any stationary points of W resolves the first water contact even when both segment endpoints are wet. Signed drying is admissible while W>0. Zero water is terminal including at opening, tangency, horizon or an interior forcing knot, with no compensating transaction. A competing right-side forcing change or hexose release has no effect after that event. At single or coincident depletion the left rates are actual incoming limits. In particular, a continuous H endpoint of zero does not authorize applying the empty-H allocation to the incoming interval.
+
+I reproduced the coupled fixture from the opening inventories, prescribed time spans and integrated requests. It exhausts the initial 2.5 µmol H at minute 1, exactly when the prescribed 20-to-30 °C and feeding change occurs. On the second span, the hydrolytic delivery is 8(1−exp(−2 ln(2)(t−1))) µmol/min. That reaches maintenance capacity 2 at t≈1.2075187496 and full withdrawal capacity 5 at t≈1.7075187496. The separately integrated total extents ξₕ, ξₘ, ξᵣ and ξ_g are approximately 1.83595744, 2.80241746, 2.14226746 and 1.07113373 µmol. Applying the independent endpoint identities gives S≈2.16404256 µmol, H≈0.15609623 µmol, R≈2.14226746 µmol and W≈0.004818741573 g. The W result includes the two prescribed signed-solvent spans, which contribute −1/1024 then +3/2048 g.
+
+The sealed hydrolysis exhaustion example has 2 µmol opening S and enough W for one µmol turnover, giving ideal S=1, H=2, W=0, C=24 µmol C and FW=0.000702609 g at the terminating root. For the exact three-way contact, 390625 µmol hexose at 6250 µmol/min is exhausted at 62.5 min. With no oxidation, condensation water is exactly 3603/512 g on the declared formula basis. Evaporation of 15.625 g removes this water and the 8.587890625 g opening W together. The endpoint therefore has H=W=0 and R=390625 µmol, with the incoming construction rate still 6250 µmol/min. The post-knot inflow is outside the committed trajectory. The exact equality here uses dyadic inputs and the fixed authored decimal formula mass. A water minimum that is only near zero requires sign certification or a numerical failure, irrespective of reporting tolerance.
+
+Order also matters if two distinct instants share a displayed binary64 minute. With H₀=1 µmol, m=1 µmol/min and r=2⁻⁵⁵ µmol/min at γ=0, the exact contact 1/(1+2⁻⁵⁵) precedes the forcing knot at minute 1. Its rounding interval includes 1, so a valid trace can carry two rows both displaying time 1 under separate marker sets and one-sided rates. I checked the order using rational inputs. The stock-backed side has construction exactly 2⁻⁵⁵ µmol/min, the empty side has zero, and its cumulative construction is positive. The mandatory successful fixture checks those properties separately from magnitude tolerance. The time comparison tolerance applies after resolving branch order and any equality witness.
+
+The numerical design derives endpoint C, D, W and FW checks from independently transcribed species weights, accepted forcing integrals, realized branch extents and separate gas integrals. The designed test boundary contains explicit O₂ and CO₂ stocks for sealed oxidation. Distinct signed boundary, species and unmet-demand checks guard against cancellation in totals. The checks also require output-grid independence, refinement, time/amount re-expression and deliberate failure with preservation of the accepted state and prior artifact. These are prospective measurements for the W4-82 executable gate.
+
+## Provenance and held claims
+
+The accepted retained A2-012 source map and recovered De Visser et al. supplement, DOI `10.1093/jxb/erag331`, supply reasons for the reduction. I read the retained language and checked the supplement extraction SHA-256 `455e2b0bdf3c14f7cbfda448f9181c0767a837c31a51ee6cbd0fbc9c4f75273b`. Table S2 on physical p. 6 includes an unresolved FBP loss V27. The printed derivative on physical p. 33 omits it and sends the post-glycolysis residual to a different integral from the separately forced decrease in the fat/protein diagnostic. These records give neither a downstream material partition nor a complete oxidation substrate rule. The retained dry-mass proxies are also separate from the formula masses used in v1. The declared mass basis, effective routing, parameters, temperature response, kinetic capacities, openings and forcings in the reviewed scope are authored. Their values carry no empirical calibration or cultivar interpretation. [Retained source map](W4_FULL_FRUIT_SOURCE_MAP.md) · [Prior independent high review](W4_FULL_FRUIT_HIGH_REVIEW.md) · [Baseline conditional exchange](W4_FRUIT_NUMERICAL_CONTRACT.md) · [Prior reference design](W4_FULL_FRUIT_REFERENCE_DESIGN.md)
+
+W4-82 must execute the time-dependent fixtures, independently check endpoint stocks against integrated extents and boundaries, and verify event, refinement and failure behavior with the exact implementation. W4-83 native parity and W4-84 numerical delivery retain their own gates. The original full A2-012 W4-77–80 holds, W4-75, A2-014, exact publication-run, independent biological validation and original BIO dispositions are unaffected. V27, downstream metabolic allocation, endogenous hydraulics and turgor, cell expansion and whole-plant coupling remain outside v1. The earlier cohort exposure audit provides no prospective holdout. [Retained full-fruit delivery](../handoffs/W4_FULL_FRUIT_COMPLETION.md) · [Retained exposure audit](../handoffs/W4_MODEL_CORRECTION.md)

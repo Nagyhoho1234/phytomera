@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "contract_id": "derived-fruit/1",
+  "role": "material",
+  "provenance": {
+    "flag": "D",
+    "class": "authored_design",
+    "applies_to": "All normative definitions and numbers in this contract.",
+    "physiological_parameter_sources": []
+  },
+  "basis": {
+    "system": "one_modeled_fruit",
+    "time_unit": "elapsed_min",
+    "opening_time_min": 0,
+    "atomic_mass_g_per_mol": {"C": 12.011, "H": 1.008, "O": 15.999},
+    "umol_per_mol": 1000000,
+    "grams_per_umol": "m_i = formula_mass_g_per_mol / umol_per_mol"
+  },
+  "species": [
+    {"id": "S", "name": "sucrose", "atoms": {"C": 12, "H": 22, "O": 11}, "formula_mass_g_per_mol": 342.297},
+    {"id": "H", "name": "aggregate_glucose_and_fructose", "atoms": {"C": 6, "H": 12, "O": 6}, "formula_mass_g_per_mol": 180.156},
+    {"id": "R", "name": "anhydroglucosyl_repeat", "atoms": {"C": 6, "H": 10, "O": 5}, "formula_mass_g_per_mol": 162.141},
+    {"id": "W", "name": "free_water", "atoms": {"C": 0, "H": 2, "O": 1}, "formula_mass_g_per_mol": 18.015},
+    {"id": "O2", "name": "oxygen", "atoms": {"C": 0, "H": 0, "O": 2}, "formula_mass_g_per_mol": 31.998},
+    {"id": "CO2", "name": "carbon_dioxide", "atoms": {"C": 1, "H": 0, "O": 2}, "formula_mass_g_per_mol": 44.009}
+  ],
+  "public_state_order": [
+    {"species": "S", "field": "sucrose_umol", "unit": "umol"},
+    {"species": "H", "field": "hexose_umol", "unit": "umol"},
+    {"species": "R", "field": "repeat_umol", "unit": "umol"},
+    {"species": "W", "field": "water_g", "unit": "g"}
+  ],
+  "representation": {
+    "H": "Each hydrolysis forms one glucose and one fructose. Each counts once in H. Both isomers are equally accessible to either sink. Repeat construction includes effective mass-neutral conversion to the glucosyl basis.",
+    "R": "Repeat-only accounting uses anhydroglucosyl residues. One H2O equivalent per finite linear chain would describe end groups. End groups and chain count are outside this model.",
+    "W": "Hydrolysis draws from W. All condensation and oxidation water enters W. Convert grams to umol with W / m_W when a molar inventory is required.",
+    "gases": "O2 uptake and CO2 venting are ideal external boundaries and the fruit stores neither gas. A sealed oxidation fixture includes adequate O2 stock and a CO2 stock inside its larger accounting boundary.",
+    "opening": "Supply all four public inventories in canonical units, finite and nonnegative. W = 0 is terminal including at opening. Carbon and masses are derived."
+  },
+  "derived_outputs": [
+    {"symbol": "C", "field": "carbon_umol", "unit": "umol_C_atoms", "expression": "12*S + 6*H + 6*R"},
+    {"symbol": "D", "field": "dry_mass_g", "unit": "g", "expression": "m_S*S + m_H*H + m_R*R"},
+    {"symbol": "FW", "field": "fresh_mass_g", "unit": "g", "expression": "D + W"}
+  ],
+  "reactions": [
+    {
+      "id": "hydrolysis",
+      "rate_symbol": "q_h",
+      "rate_field": "hydrolysis_umol_per_min",
+      "stoichiometry_umol_per_umol_extent": {"S": -1, "H": 2, "R": 0, "W": -1, "O2": 0, "CO2": 0}
+    },
+    {
+      "id": "repeat_construction",
+      "rate_symbol": "q_r",
+      "rate_field": "repeat_construction_umol_per_min",
+      "stoichiometry_umol_per_umol_extent": {"S": 0, "H": -1, "R": 1, "W": 1, "O2": 0, "CO2": 0}
+    },
+    {
+      "id": "maintenance_oxidation",
+      "rate_symbol": "q_m",
+      "rate_field": "maintenance_oxidation_umol_per_min",
+      "stoichiometry_umol_per_umol_extent": {"S": 0, "H": -1, "R": 0, "W": 6, "O2": -6, "CO2": 6}
+    },
+    {
+      "id": "growth_oxidation",
+      "rate_symbol": "q_g",
+      "rate_field": "growth_oxidation_umol_per_min",
+      "stoichiometry_umol_per_umol_extent": {"S": 0, "H": -1, "R": 0, "W": 6, "O2": -6, "CO2": 6}
+    }
+  ],
+  "transfers": [
+    {"symbol": "J", "field": "accepted_sucrose_umol_per_min", "unit": "umol_sucrose_per_min", "positive_direction": "in", "domain": "nonnegative"},
+    {"symbol": "P", "field": "phloem_solvent_g_per_min", "unit": "g_water_per_min", "positive_direction": "in", "domain": "nonnegative"},
+    {"symbol": "X", "field": "xylem_solvent_g_per_min", "unit": "g_water_per_min", "positive_direction": "in", "domain": "signed"},
+    {"symbol": "E", "field": "evaporation_g_per_min", "unit": "g_water_per_min", "positive_direction": "out", "domain": "nonnegative"},
+    {"symbol": "j_O2", "field": "oxygen_in_umol_per_min", "unit": "umol_O2_per_min", "positive_direction": "in", "domain": "nonnegative", "expression": "6*(q_m + q_g)"},
+    {"symbol": "j_CO2", "field": "carbon_dioxide_out_umol_per_min", "unit": "umol_CO2_per_min", "positive_direction": "out", "domain": "nonnegative", "expression": "6*(q_m + q_g)"}
+  ],
+  "inventory_derivatives": {
+    "S": "J - q_h",
+    "H": "2*q_h - q_r - q_m - q_g",
+    "R": "q_r",
+    "W": "P + X - E + m_W*(-q_h + q_r + 6*q_m + 6*q_g)"
+  },
+  "endpoint_audit": {
+    "method": "Recover stocks from accepted endpoint states and obtain boundary transfers and extents from independent quadrature or analytic values. Compare actual minus expected over forcing/event intervals and from opening to selected checkpoints.",
+    "notation": "B_J, B_P, B_X, B_E, B_O2 and B_CO2 integrate the respective boundary rates. xi_h, xi_r, xi_m and xi_g integrate the respective realized reaction rates.",
+    "expected_changes": {
+      "S": "B_J - xi_h",
+      "H": "2*xi_h - xi_r - xi_m - xi_g",
+      "R": "xi_r",
+      "C": "12*B_J - B_CO2",
+      "W": "B_P + B_X - B_E + m_W*(-xi_h + xi_r + 6*xi_m + 6*xi_g)",
+      "D": "m_S*B_J + m_W*(xi_h - xi_r) - m_H*(xi_m + xi_g)",
+      "FW": "m_S*B_J + B_P + B_X - B_E + m_O2*B_O2 - m_CO2*B_CO2"
+    },
+    "expected_gas_transfers": {
+      "B_O2": "6*(xi_m + xi_g)",
+      "B_CO2": "6*(xi_m + xi_g)"
+    },
+    "sealed_oxidation_invariants": [
+      "C + CO2_stock_umol",
+      "FW + m_O2*O2_stock_umol + m_CO2*CO2_stock_umol"
+    ]
+  },
+  "evidence_context": [
+    {"record": "A2-012", "doi": "10.1093/jxb/erag331", "locator": "Supplement physical page 6, Table S2 FBP row", "use": "Background evidence only, identifying an unresolved V27."},
+    {"record": "A2-012", "doi": "10.1093/jxb/erag331", "locator": "Supplement physical page 33, MATLAB glycolysis residual and state derivatives", "use": "Background evidence only, identifying the separate fat/protein derivative."}
+  ],
+  "excluded_scope": [
+    "untracked_dry_constituents_and_complete_cell_wall",
+    "isomer_specific_kinetics",
+    "downstream_biochemistry_and_V27",
+    "endogenous_hydraulics_turgor_and_cell_expansion",
+    "cultivar_inference_and_whole_plant_coupling",
+    "whole_fruit_assay_equivalence_A2_012_reconstruction_and_empirical_validation"
+  ]
+}

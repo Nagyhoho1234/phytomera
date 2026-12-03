@@ -605,3 +605,16 @@ Plan v2.3 archives v2.2. Roadmap adds planned W4-81–84 (derived carbon/water f
 New launch files: docs/prompts/DERIVED_FRUIT_MODEL_START.md and PRESCRIBED_ARCHITECTURE_START.md. Each permits 12 active Sol subagents including reviewers/descendants subject to actual capacity, medium starts and high review when warranted. A is sole shared-main/roadmap/registration integrator; B uses its own status inbox and isolated inventory module. No cross-module physiology coupling, default changes or Unity build is assigned.
 
 Verification: generated-roadmap check and Git whitespace checks passed; all original 80 subtask records equal a35ffd5, eight new task links resolve, and new lane order/counts were checked. No production change or new numerical run was required for this planning delivery.
+
+
+## Agent A derived-fruit execution launched — 3 December 2026
+
+Base main 6493201 was clean. Five isolated Sol lanes now draft W4-81 material/provenance, rate/boundary/initialization and numerical/analytic contracts, with separate high scientific and medium engineering admission. No dynamics or native implementation is admitted yet. Root remains orchestration-only and sole shared-main/roadmap/status integrator. W4-82–84 stay planned behind their exact gates; B inbox was absent at launch. No native build, Unity job, new depth campaign, baseline/default/ABI change or package replacement. Older worktrees and ignored evidence remain preserved. Live ownership: E:/cropsim_coordination/derived-fruit-status.md.
+
+## Derived-fruit W4-81 independently admitted — 3 December 2026
+
+Exact contracts material d913543, boundary 2e7004c and numerical design 3f674d0 were admitted by independent high scientific review a0f6e1c and engineering review 139f436, then clean-merged with original ancestry at c4b62ef. The five contract artifacts are SHA-256-pinned in both reviews. W4-81 accepts a closed authored four-pool chemistry with explicit solvent and gas boundaries, donor-feasible maintenance/construction and a first-water-contact terminal rule. It establishes no executed solver accuracy, native parity or empirical validity.
+
+W4-82 is now delegated to separate reference and analytic/oracle owners. Exact rational ties, chronological events sharing a rounded minute, independently reconstructed mass/carbon/water/constituent budgets, output-grid independence, refinement and failures are mandatory. Native W4-83 remains gated behind actual reviewed reference results. Agent B reports its own W4-85 admission and W4-86 implementation; A is reviewing the submitted contract/evidence milestone independently of fruit implementation. An engineering-receipt hash typo was returned for owner correction before B integration.
+
+Main additionally received external renderer-only status-border commits 99d66e5/8196bfa, which A observed and preserved. No production native, ABI, defaults, Unity or accepted package change has occurred. All older worktrees and ignored evidence remain preserved. A native heavyweight jobs: zero; shared-registration requests will receive one exclusive delegated owner.
