@@ -269,10 +269,22 @@ TEST_CASE("W4 plant pools root, reproductive and vegetative demand with one debi
   auto prescribed = scenario.config;
   prescribed.light_mode = LightMode::prescribed_absorbed;
   prescribed.subdivision_depth = 0;
+  auto geometry = prescribed;
+  geometry.light_mode = LightMode::geometry_resolved_direct;
   auto limited = existing;
   limited.reserve_ch2o_mg = 0;
   for (const unsigned day : {26U, 27U}) {
-    const auto lit = controlled_interval(limited, 1, 1);
+    // Prescribed replay requires the exact opening registry's binary64 areas.
+    // Use a discarded cold geometry probe for those inputs and check the areas analytically.
+    const auto probe = advance_day(geometry, limited, {day, 5.7, {}, {}});
+    IntervalInput lit{0, 1, {}, {}};
+    REQUIRE_FALSE(probe.diagnostics.opening_patches.empty());
+    for (const auto& patch : probe.diagnostics.opening_patches) {
+      const auto ideal_half_area = limited.organs.at(patch.leaf_id - 1).structural_dm_mg * sla / 2;
+      CHECK(std::abs(patch.active_area_m2 - ideal_half_area) <= 2e-12 * ideal_half_area);
+      lit.patches.push_back({patch.leaf_id, patch.patch_id, patch.facet_id, patch.child_path,
+                            patch.active_area_m2, 1});
+    }
     const auto next = advance_day(prescribed, limited, {day, 6.7, {}, {lit}});
     verify_budget(limited, next.closing_state, next.diagnostics);
     const auto& d = next.diagnostics;
