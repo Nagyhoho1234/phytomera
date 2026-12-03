@@ -12,7 +12,7 @@ Mean fruit fresh weight awaits an Axiany profile or justified transfer, matched 
 
 The [source pins](inputs.json) identify the CC0 archive, README and eight CSV members. [Observations](observations.json) retain the calendar serial, source line and management group for each sample. The [data manifest](data_manifest.json) pins the normalized observations. [Machine results](result.json) hold each primary residual and the three metric sets. Observed and predicted dry matter are in percent of fresh mass. Residuals and error metrics are in percentage points.
 
-Run these commands from the integrated repository root using Python 3.10 or later and 7-Zip. The commands write into a private output directory.
+Run these commands from the integrated repository root using Python 3.11 or later and 7-Zip. Replay was verified on Python 3.12. The commands write into a private output directory.
 
 ```powershell
 $archive = 'E:/Paradicsom_fejlődés/literature/work/fruit_dataset_audit/AutonomousGreenhouseChallenge_edition2.7z'
