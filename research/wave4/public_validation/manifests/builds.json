@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "upstream_handoff": "docs/handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md",
+  "builds": {
+    "msvc": {
+      "compiler": "msvc 19.51.36263.0",
+      "configuration": "Release",
+      "source_candidate": "1ebefa5b59a7a69f8a863a74ece26a0d591f7b5e",
+      "source_revision": "93eee1d7aa49cd5258d836703181a02275f51895",
+      "reported_git_hash": "93eee1d7aa49",
+      "git_dirty": false,
+      "files": [
+        {
+          "path": "cropsim.exe",
+          "sha256": "7c78d635b801a94f26dadc693c38de38ea228300a7a8782e74e92ce472e37508",
+          "size_bytes": 2978816
+        },
+        {
+          "path": "cropsim_native.dll",
+          "sha256": "17e949683bd1b9996f3f9534708b1536542f8fa32c99612f4c0c5f665b1c58fb",
+          "size_bytes": 1925120
+        }
+      ]
+    },
+    "clang": {
+      "compiler": "clang-cl 23.1.7",
+      "configuration": "Release",
+      "source_candidate": "1ebefa5b59a7a69f8a863a74ece26a0d591f7b5e",
+      "source_revision": "93eee1d7aa49cd5258d836703181a02275f51895",
+      "reported_git_hash": "93eee1d7aa49",
+      "git_dirty": false,
+      "files": [
+        {
+          "path": "cropsim.exe",
+          "sha256": "de28e00cc114cfc196b2e7700c226f900e2dfcd5344747861552369895012d88",
+          "size_bytes": 4225536
+        },
+        {
+          "path": "cropsim_native.dll",
+          "sha256": "a969c56c544fcbe3439d5f405fffe3f6f8e15891673bb4244638fe5b0ba04f43",
+          "size_bytes": 2527232
+        }
+      ]
+    }
+  }
+}
