@@ -1,6 +1,8 @@
 # Running the simulator
 
-Build native code and the application from the ASCII workspace junction:
+Use the [single-plant guide](SINGLE_PLANT_GUIDE.md) for the packaged player, two-run scenario setup, organ inspection, and portable exports. The [implementation status](IMPLEMENTATION_STATUS.md) identifies the tested binaries and release checks. [Roadmap](roadmap.html)
+
+For a separate developer build, use the ASCII workspace junction and select the intended build and output directories. This example uses the standard developer presets and a separate player output.
 
 ```powershell
 Set-Location E:\cropsim
@@ -8,7 +10,7 @@ Set-Location E:\cropsim
 ./scripts/unity/unity_build_player.ps1 -Backend Mono -Out E:\cropsim\out\players\production-mono
 ```
 
-Start `out/players/production-mono/CropSim.exe` for the application. Select crop, named parameter set, model and seed, then run. Right-drag outside the controls to orbit and use the mouse wheel to zoom. The timeline displays already stored days; it does not rerun or alter the simulation. The parameter foldout shows the evidence flags and source-page identifiers used by the native model. Saved reports reference the complete `metrics.tsv` and `provenance.json` files.
+Start `out/players/production-mono/CropSim.exe` for the example developer build. Select crop, named parameter set, model and seed, then run. Right-drag outside the controls to orbit and use the mouse wheel to zoom. The timeline displays stored days. The parameter foldout shows the evidence flags and source-page identifiers used by the native model. Saved reports reference the complete `metrics.tsv` and `provenance.json` files.
 
 The model choices are explicit scientific approximations: B uses botanical anchors, F adds bounded stochastic self-similar rewriting/variation, and S applies a reduced source/sink dry-matter budget with feedback into leaf expansion and fruit size. The application does not present outputs as measured observations or calibrated yield predictions.
 
@@ -25,12 +27,14 @@ Create a UTF8 JSON run specification, for example:
 }
 ```
 
-Save it as `out/spec.json`, then:
+Save it as `out/spec.json`. These commands use the verified native release CLI at its explicit path. The default developer install can have a different revision.
 
 ```powershell
-./out/install/msvc/Release/bin/cropsim.exe run out/spec.json --out out/run.json --hash-every-day
-./out/install/msvc/Release/bin/cropsim.exe metrics out/run.json --csv out/metrics.csv
-./out/install/msvc/Release/bin/cropsim.exe mesh out/run.json --day 106 --format gltf --out out/plant.gltf
+$native = 'E:/cropsim_wt/sp-w3-native-gate/out/install/msvc/Release/bin/cropsim.exe'
+& $native version --json
+& $native run out/spec.json --out out/run.json --hash-every-day
+& $native metrics out/run.json --csv out/metrics.csv
+& $native mesh out/run.json --day 106 --format gltf --out out/plant.gltf
 ```
 
 An omitted day limit runs to the scenario's management or safety endpoint. A shorter explicit `--days` request is a partial run. Neither means biological death. For indeterminate tomato, maturity belongs to fruit cohorts; management terminates the represented season. For maize and potato, the model also records physiological maturity separately from the scheduled management end. Exact inputs, estimates and model limitations remain in the output manifest.
@@ -52,7 +56,7 @@ The CSV requires `day,temperature_degC`, with consecutive days starting at 1. Op
 
 ## Scans and descriptors
 
-In the application, select a stored day with a developed canopy and scan it. Ordinary mode includes opaque soil. The separate see-through mode is explicitly labelled fiction. Point exports retain individual organ ids, scientific classes and days; a neighbouring JSON file records the scanner configuration, state hash, seed and class counts. A terminal harvested/senescent crop can produce very few plant returns even while the ground produces many points.
+In the application, select a stored day with a developed canopy and scan it. Ordinary mode includes opaque soil. The separate see-through mode is explicitly labelled fiction. Point exports retain individual organ IDs, scientific classes and days. The neighbouring JSON file records the scanner configuration, state hash, biological and effective observation seeds, and class counts. An explicit observation seed applies to scanner range noise and dropout. A blank entry uses the biological seed for observation. A late harvested or senescent crop can produce very few plant returns even while the ground produces many points. [Observation seed contract](OBSERVATION_SEEDS.md)
 
 For native TLS, supply a scanner JSON such as:
 
@@ -64,14 +68,15 @@ For native TLS, supply a scanner JSON such as:
   "angular_step_deg": 0.5,
   "max_range_m": 30,
   "range_noise_m": 0.001,
-  "dropout": 0
+  "dropout": 0,
+  "observation_seed": 18446744073709551615
 }
 ```
 
 Coordinates are core right-handed Z-up metres. The Unity view converts to Y-up and changes triangle winding. Native glTF also exports Y-up. Scan/export with:
 
 ```powershell
-./out/install/msvc/Release/bin/cropsim.exe scan out/run.json --day 106 --scanner out/scanner.json --format laz --out out/plant.laz
+& $native scan out/run.json --day 106 --scanner out/scanner.json --format laz --out out/plant.laz
 & 'E:\Paradicsom_fejlődés\.venv\Scripts\python.exe' -I -X utf8 -m cropsim_tools.fractal out/plant.laz --exclude-soil --out out/descriptors.json
 ```
 
@@ -94,7 +99,14 @@ Growth recording renders the camera to an off-screen texture and uses a bounded 
 ## Automated player smoke
 
 ```powershell
-./out/players/production-mono/CropSim.exe -batchmode -selftest -scan -crop tomato -output E:\cropsim\out\smoke -logFile E:\cropsim\out\logs\smoke.log
+./out/players/single-plant-release-mono/CropSim.exe -batchmode -selftest -scan -crop tomato -output E:\cropsim\out\smoke -logFile E:\cropsim\out\logs\smoke.log
 ```
 
-The scan smoke selects the stored day with maximum leaf area and requires actual plant returns. It writes `player_selftest.json`, reports, tables, scan points and scanner metadata. `-paramset`, `-variant`, `-runSpec`, `-bundle`, `-scanDay` and `-capture <mp4>` select other supported workflows. Use batch mode without `-nographics` for scan display or video. Errors are redirected to the log and return a nonzero exit code; no Windows error dialog is required.
+The scan smoke selects the stored day with maximum leaf area and requires actual plant returns. It writes `player_selftest.json`, reports, tables, scan points and scanner metadata. `-paramset`, `-variant`, `-runSpec`, `-runDay`, `-bundle`, `-scanDay` and `-capture <mp4>` select other supported workflows. The command-line `-bundle` path continues a partial bundle to its native endpoint. Use graphics-enabled batch mode for scan display or video. The player writes errors to its log and returns a nonzero exit code. For a paired smoke and its independent artifact verifier, follow the [single-plant reproduction commands](SINGLE_PLANT_GUIDE.md#reproduce-from-powershell).
+
+Run the retained crop and variant smoke cases for each packaged backend with its own output directory.
+
+```powershell
+./scripts/unity/player_matrix.ps1 -Backend Mono -PlayerDirectory E:\cropsim\out\players\single-plant-release-mono -Output E:\cropsim\out\reproduce-matrix-mono
+./scripts/unity/player_matrix.ps1 -Backend IL2CPP -PlayerDirectory E:\cropsim\out\players\single-plant-release-il2cpp -Output E:\cropsim\out\reproduce-matrix-il2cpp
+```

@@ -1,6 +1,6 @@
 # Implementation and verification status
 
-Updated 2 December 2026. This is a working implementation record, not a declaration that the entire research programme is complete.
+Updated 3 December 2026. [Single-plant guide](SINGLE_PLANT_GUIDE.md) · [Roadmap](roadmap.html)
 
 The repository baseline was committed as `72e4d48`. Subsequent implementation, source-data and audit changes are committed separately. Three explicitly configured GPT-6.2 Sol high mappers completed the available corpus outside this software repository: 198 core and 70 addendum map/CSV pairs. The two master tables contain 25,851 and 7,436 rows, respectively, and default evidence queries include both. The corpus audit is `../literature/work/completion_2026-12-02/mapping_corpus_audit.json`. Original Opus prose was preserved while 40 legacy addendum CSV companions were recovered.
 
@@ -14,7 +14,7 @@ The separate addendum-2 dossier contains 33 targeted maps, 53 candidate quantiti
 
 ## Working application
 
-The production Unity application loads the native simulator, selects tomato/maize/potato, named parameter sets, seed and F/B/S variant, runs asynchronously with cancellation, and presents stored daily states. Scrubbing does not change biological state. It provides playback, metric charts, camera orbit/zoom, parameter evidence, TSV/DOCX export, simulated TLS display/export, standalone bundle save/load, geometry/organ export and off-screen growth video.
+The production Unity application selects tomato, maize or potato, a named parameter set, an exact unsigned seed and an F, B or S model. Two independent scenario drafts can run asynchronously with slot-scoped cancellation, versioned tomato management schedules, and stored-day playback aligned by calendar day or emergence. The organ inspector reads committed topology, traits and evidence. The app provides per-run synthetic TLS with a separate observation seed, paired and individual TSV/DOCX export, portable standalone and paired replay, geometry and organ export, and selected-run off-screen video. [User workflow](SINGLE_PLANT_GUIDE.md)
 
 Native capabilities include schema/provenance validation, source-specific leaf clocks, thermal development with calendar management endpoints, crop-specific propagules and organ topology, fruit cohorts, repeated tomato harvest, bounded stochastic root rewriting, per-organ variants, a reduced conserved dry-matter budget, interpolated meshes, state/lease budgets and guarded asynchronous handles. Exports include OBJ/PLY/glTF, RSML, CSV, LAS1.4 and compressed LAZ. TLS uses a deterministic reference BVH, exact triangle intersections, labelled returns, range noise and dropout. Scientific classes are separate from individual organ identifiers. Soil has identifier zero; a soil-only scan is not evidence that the plant was scanned.
 
@@ -26,7 +26,23 @@ There is no universal 200-day crop life. The default tomato reference ends a man
 
 Maturity, first and repeated harvest, shoot cessation, canopy senescence and management termination are separate. The safety ceiling only prevents an unbounded run. The nine named sets preserve reported values, assumptions and unresolved estimates. Bintje now uses the primary paper's reported 28.2 degree-days per leaf with an assumed base of zero; that serial-axis clock is not a simultaneous whole-plant leaf-production rate. See [crop parameter decisions](CROP_PARAMETER_DECISIONS.md).
 
+## Single-plant release verification
+
+Wave 3 and SP-01 through SP-06 are accepted. The merged release source checkpoint is `97f1308`. Its native core, ABI and data match the tested native build `1fa4dd8`. The app and managed sources match `f412ea8`. The Windows x64 release packages use the verified `1fa4dd8` DLL. The baseline release gate remains open for final Python, production Mono/IL2CPP, off-screen video, performance and release audit checks.
+
+| Check and source scope | Verified result |
+|---|---|
+| Native compiler and sanitizer checks at `1fa4dd8` | MSVC Release 120/120, clang Release 120/120, ASan Debug 118/118 with no sanitizer report. Python 318/318 and engine-free .NET 30/30 at that checkpoint. All 1,572 frozen daily hashes matched. [Native gate](handoffs/W3_NATIVE_GATE.md) |
+| Final UI checkpoint `f412ea8` and merged `97f1308` | Engine-free .NET 34/34 and Unity EditMode 29/29 at each checkpoint. [Comparison handoff](handoffs/W3_COMPARISON.md) |
+| Earlier production Mono `652b9d5` with native `1fa4dd8` | Two comparison pairs verified against 364 native hashes and 282 aligned rows. Four scans and six Word reports passed independent readback. The reports rendered to 34 visually checked pages. [Independent comparison readback](handoffs/W3_WORKFLOW.md) |
+| Final merged Python and packaged player matrix at `97f1308` | Pending. |
+| Final off-screen video, measured performance and release audit | Pending. |
+
+The release workflow selects the verified CLI at `E:/cropsim_wt/sp-w3-native-gate/out/install/msvc/Release/bin/cropsim.exe`, build `1fa4dd8`. The separate developer install at `E:/cropsim/out/install/msvc/Release` currently reports `585c4c1`. The packaged player outputs are `E:/cropsim/out/players/single-plant-release-mono` and `E:/cropsim/out/players/single-plant-release-il2cpp`. [Exact reproduction commands](SINGLE_PLANT_GUIDE.md#reproduce-from-powershell)
+
 ## Verification completed at the recorded checkpoints
+
+The following checks document earlier integrated milestones and their artifact scope.
 
 | Check | Observed result |
 |---|---|
@@ -61,6 +77,6 @@ The test script selects the installed native CLI for independent crop-evidence t
 
 Mapping of the original available core and first-addendum corpus is complete; addendum-2 has a separate targeted review. Source coverage and numerical conservation do not establish crop-model calibration or validated yield forecasts. The three variants explicitly retain scientific approximation status. Detailed cultivar morphology, stress/soil coupling, fully fitted reproductive/source-sink demand, free fractal mode and alternative architectural generators remain research/implementation work. Advanced beam divergence, multiple returns, waveforms and UAV/gantry/handheld/plot scanning remain outside the working TLS reference. Full production-application performance, compressed state archives, full application translation and broader user-interface acceptance still require completion. The 50 million point result is a renderer capacity check, not an end-to-end scan benchmark of that size. See [backend scope and evidence](BACKEND_COMPLETION.md) and [renderer results](../spikes/unity_pointcloud/RESULTS.md).
 
-For Project 1, prioritize a complete prescribed-scenario workflow (presets, input schedules and plant-management events), scenario/model comparisons, and clear organ/lifecycle presentation. Source-specific plant mechanisms can be added in stages after the documented scientific gates. Full greenhouse systems, coupled soil/substrate transport, operational economics and live control belong to Project 2; retain their plans without making them release dependencies for Project 1.
+The current Project 1 release checks cover the merged prescribed-scenario, organ and comparison workflow. Optional Wave 4 and SP-07 remain held pending resolution of the `A2-008` growth/respiration and unit issues, `A2-012` fruit supplements, `A2-014` supporting method and `A2-026` mass basis. Full greenhouse systems, coupled soil/substrate transport, operational economics and live control belong to the deferred Project 2 programme. [Scientific readiness](SINGLE_PLANT_SCIENTIFIC_AUDIT.md)
 
-The next implementation queue and plant structure are specified in [Single-plant plan](SINGLE_PLANT_PLAN.md), packages SP-01 through SP-08. This is a proposed work sequence; it adds no new runtime completion or test claims.
+The plant structure and package definitions are in the [single-plant plan](SINGLE_PLANT_PLAN.md). Current package status is tracked in the [roadmap](roadmap.html) and [execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md).
