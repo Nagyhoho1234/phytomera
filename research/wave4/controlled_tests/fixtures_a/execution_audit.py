@@ -1,8 +1,9 @@
-"""Read-only independent evidence audit for the verified depth-1 execution."""
+"""Read-only independent evidence audit for the verified depth-1 or depth-4 execution."""
 
 import argparse
 import gzip
 import hashlib
+import importlib.util
 import json
 import math
 import re
@@ -43,11 +44,13 @@ CASE_IDS = {
 }
 CASE_HASH_POLICY = "sha256-nlohmann-json-compact-utf8-v1"
 BIOLOGY_HASH_POLICY = "xxh3-128-nlohmann-json-compact-le-bytes-v1"
-MAX_RAW_BUNDLE = 128 * 1024**2  # audit bound for a single depth-1 bundle
 CHUNK = 1024**2
-_SPACE = re.compile(r"[ \n\r\t]*")
+MAX_RECORD = 256 * CHUNK
 _JSON_TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|[ \n\r\t]+')
 _HEX_SHA256 = re.compile(r"[a-f0-9]{64}")
+_SOURCE_SCALAR = re.compile(rb'^  "(?:' + b"|".join(key.encode("ascii") for key in sorted(DAY_EXTRAS))
+                            + rb')": [^\n]+\n', re.MULTILINE)
+_FRUIT_LIGHT_ROW = re.compile(rb'"leaf_id": 34(?:,|\n)')
 
 
 def check(condition, message):
@@ -105,21 +108,13 @@ def scoped_size(path):
     return total
 
 
-def native_case_digest(text):
-    # Locate the scenario value within the already strict-parsed native bundle.
-    decoder = json.JSONDecoder()
-    position = _SPACE.match(text).end() + 1
-    while True:
-        key, end = decoder.raw_decode(text, _SPACE.match(text, position).end())
-        begin = _SPACE.match(text, _SPACE.match(text, end).end() + 1).end()
-        _, end = decoder.raw_decode(text, begin)
-        if key == "scenario":
-            tokens = _JSON_TOKEN.sub(lambda match: match[0] if match[0].startswith('"') else "", text[begin:end])
-            return hashlib.sha256(tokens.encode("utf-8")).hexdigest()
-        position = _SPACE.match(text, end).end() + 1
+def native_case_digest(raw_scenario):
+    text = raw_scenario.decode("utf-8")
+    tokens = _JSON_TOKEN.sub(lambda match: match[0] if match[0].startswith('"') else "", text)
+    return hashlib.sha256(tokens.encode("utf-8")).hexdigest()
 
 
-def canonical_case(base, case_id):
+def canonical_case(base, case_id, depth):
     treatment, demand, source = CASE_IDS[case_id]
     carried = {key: base["provenance"][key] for key in ("/initial", "/parameter_set")}
     changes = {key: {
@@ -133,7 +128,7 @@ def canonical_case(base, case_id):
         "model_profile": {"id": "twiggy-red-controlled-comparison", "version": 1},
         "parameter_set": "twiggy35-inventory-v1",
         "case_id": case_id, "demand_rule": demand, "source_rule": source,
-        "initial": {"subdivision_depth": 1, "light_mode": "geometry-resolved-direct",
+        "initial": {"subdivision_depth": depth, "light_mode": "geometry-resolved-direct",
                     "reserve_ch2o_mg": 0.0, "par_absorptance": 1.0, "relative_growth_rates_per_day": [0.0] * 5},
         "days": [{"day": day, "mean_temperature_c": 21.0, "intervals": [interval],
                   "events": [{"kind": "thin_fruit", "organ_id": 34}] if treatment == "LOD" and day == 28 else []}
@@ -166,8 +161,9 @@ def verify_build(build, compiler):
 
 
 class Custody:
-    def __init__(self, root):
+    def __init__(self, root, wire_reader):
         self.root = root
+        self.wire_reader = wire_reader
         self.artifacts = {}
         self.bundles = {}
 
@@ -182,8 +178,8 @@ class Custody:
         if "compression" in artifact:
             check(artifact["compression"] == "gzip" and _HEX_SHA256.fullmatch(artifact["raw_sha256"])
                   and relative == f"archives/{artifact['raw_sha256']}.csrun.gz", f"invalid archive path: {relative}")
-            check(type(artifact["raw_size_bytes"]) is int and 0 < artifact["raw_size_bytes"] <= MAX_RAW_BUNDLE,
-                  f"unexpected depth-1 raw archive size: {relative}")
+            check(type(artifact["raw_size_bytes"]) is int and artifact["raw_size_bytes"] > 0,
+                  f"invalid raw archive size: {relative}")
             digest = hashlib.sha256()
             length = 0
             with gzip.open(path, "rb") as stream:
@@ -196,68 +192,212 @@ class Custody:
         self.artifacts[relative] = artifact
         return path
 
-    def inspect(self, artifact):
+    def inspect(self, artifact, case_id, depth):
         relative = artifact["path"]
         path = self.verify(artifact)
         if relative not in self.bundles:
-            text = load_bundle(path)
-            self.bundles[relative] = inspect_bundle(text)
+            self.bundles[relative] = inspect_bundle(path, case_id, depth)
         return self.bundles[relative]
 
 
-def load_bundle(path):
+def load_wire_reader(path):
+    spec = importlib.util.spec_from_file_location("w4_runner_wire_reader", path.resolve(strict=True))
+    check(spec is not None and spec.loader is not None, f"could not import the trusted wire reader: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.iter_bundle
+
+
+class ChunkReader:
+    """Delimit indent-2 native records across compressed input chunks."""
+
+    def __init__(self, stream):
+        self.stream = stream
+        self.pending = b""
+
+    def before(self, marker, *, allow_eof=False):
+        chunks = []
+        size = 0
+        while True:
+            found = self.pending.find(marker)
+            if found >= 0:
+                check(size + found <= MAX_RECORD, "oversized native wire record")
+                chunks.append(self.pending[:found])
+                self.pending = self.pending[found + len(marker):]
+                return b"".join(chunks)
+            copied = max(0, len(self.pending) - len(marker) + 1)
+            chunks.append(self.pending[:copied])
+            self.pending = self.pending[copied:]
+            size += copied
+            check(size <= MAX_RECORD, "oversized native wire record")
+            block = self.stream.read(CHUNK)
+            if not block:
+                check(allow_eof, "truncated native wire record")
+                chunks.append(self.pending)
+                self.pending = b""
+                return b"".join(chunks)
+            self.pending += block
+
+    def line(self):
+        return self.before(b"\n", allow_eof=True)
+
+    def record(self, opener, indent):
+        closer = b"}" if opener == b"{" else b"]"
+        marker = b"\n" + indent
+        contents = self.before(marker + closer)
+        raw = opener + (b"\n" + contents).replace(marker, b"\n") + b"\n" + closer
+        delimiter = self.line()
+        check(delimiter in (b"", b","), "bad native record delimiter")
+        return raw, delimiter == b","
+
+
+def framed_native_bundle(path, fields):
     with gzip.open(path, "rb") as stream:
-        raw = stream.read(MAX_RAW_BUNDLE + 1)
-    check(len(raw) <= MAX_RAW_BUNDLE, f"depth-1 bundle exceeds audit bound: {path}")
-    return raw.decode("utf-8")
+        reader = ChunkReader(stream)
+        check(reader.line() == b"{", "expected indent-2 native bundle")
+        line = reader.line()
+        while line != b"}":
+            header = re.fullmatch(rb'  "([a-z0-9_]+)": (.+)', line)
+            check(header is not None, "malformed native root field")
+            key = header[1].decode("ascii")
+            value = header[2]
+            check(key not in fields, f"duplicate native root field: {key}")
+            fields.add(key)
+            if key in PREFIX_FIELDS and value == b"[":
+                index = 0
+                line = reader.line()
+                while line not in (b"  ]", b"  ],"):
+                    check(line in (b"    {", b"    ["), f"unexpected native array entry: {key}")
+                    record, comma = reader.record(line[4:], b"    ")
+                    yield key, index, record
+                    del record
+                    line = reader.line()
+                    check(comma == (line not in (b"  ]", b"  ],")), f"missing or extra record delimiter: {key}")
+                    index += 1
+                comma = line.endswith(b",")
+            else:
+                if value in (b"{", b"["):
+                    raw, comma = reader.record(value, b"  ")
+                else:
+                    comma = value.endswith(b",")
+                    raw = value[:-1] if comma else value
+                if key in PREFIX_FIELDS:
+                    check(raw == b"[]", f"expected native record array: {key}")
+                else:
+                    yield key, None, raw if key == "scenario" else document(raw)
+            line = reader.line()
+            check(comma == (line != b"}"), f"bad native root delimiter: {key}")
+        check(not reader.pending.strip() and not stream.read(1), "unexpected bytes after native root object")
 
 
-def inspect_bundle(text):
-    bundle = document(text)
-    target = bundle["committed_day"]
-    check(type(target) is int and 0 <= target <= 80, "invalid committed bundle horizon")
-    check([day["day"] for day in bundle["days"]] == list(range(1, target + 1))
-          and [state["day"] for state in bundle["snapshots"]] == list(range(target + 1)),
-          "out of order or incomplete native days/snapshots")
-    check(fingerprint(bundle["closing_state"]) == fingerprint(bundle["snapshots"][-1]),
-          "native closing state differs from last snapshot")
-    hashes = bundle["daily_hashes"]
-    check(len(hashes) == target + 1 and all(isinstance(row, list) and len(row) == 16
-          and all(type(value) is int and 0 <= value <= 255 for value in row) for row in hashes), "invalid biology hash array")
-    implementation = bundle["implementation"]
-    tag = bundle["format"]
+def daily_metadata(raw, removed):
+    """Read the small diagnostics without materializing either optical array."""
+    data = bytearray()
+    cursor = 0
+    for key in (b"intervals", b"opening_patches"):
+        marker = b'\n  "' + key + b'": ['
+        start = raw.find(marker, cursor)
+        check(start >= 0, f"missing native optical array: {key!r}")
+        values = start + len(marker)
+        if raw[values:values + 1] == b"]":
+            end = raw.find(b"\n", values)
+        else:
+            end_bracket = raw.find(b"\n  ]", values)
+            end = raw.find(b"\n", end_bracket + 4) if end_bracket >= 0 else -1
+        check(end > start, f"unterminated native optical array: {key!r}")
+        if removed:
+            check(_FRUIT_LIGHT_ROW.search(raw, values, end) is None, "removed fruit participated in the optical source")
+        data.extend(raw[cursor:start])
+        cursor = end
+    data.extend(raw[cursor:])
+    return document(data)
+
+
+def projected_day(raw):
+    """Hash the unchanged native diagnostics after dropping controlled source scalars."""
+    digest = hashlib.sha256()
+    view = memoryview(raw)
+    position = 0
+    for match in _SOURCE_SCALAR.finditer(raw):
+        digest.update(view[position:match.start()])
+        position = match.end()
+    digest.update(view[position:])
+    return digest.hexdigest()
+
+
+def inspect_bundle(path, case_id, depth):
+    envelope, fields = {}, set()
+    records = {field: [] for field in PREFIX_FIELDS}
+    legacy_diagnostics, events = [], []
+    opening_27 = day_28 = last_snapshot = None
+    expected_lod = "-LOD-" in case_id
+    for field, index, raw in framed_native_bundle(path, fields):
+        if index is None:
+            envelope[field] = raw
+            continue
+        records[field].append(hashlib.sha256(raw).hexdigest())
+        if field == "daily_hashes":
+            value = document(raw)
+            check(isinstance(value, list) and len(value) == 16
+                  and all(type(byte) is int and 0 <= byte <= 255 for byte in value), "invalid biology hash array")
+        elif field == "snapshots":
+            value = document(raw)
+            check(value["day"] == index, "out-of-order native snapshot")
+            last_snapshot = value
+            if index == 27:
+                opening_27 = value
+            if expected_lod and index >= 28:
+                verify_tombstone(value, opening_27)
+        else:
+            day = index + 1
+            removed = expected_lod and day >= 28
+            value = daily_metadata(raw, removed)
+            check(value["day"] == day, "out-of-order native daily record")
+            events.extend((day, event["kind"], event["organ_id"]) for event in value["events"])
+            if case_id.endswith("D1S1"):
+                legacy_diagnostics.append(projected_day(raw))
+            if removed:
+                verify_removed_daily(value)
+                if day == 28:
+                    day_28 = {key: value[key] for key in ("events", "ledger", "post_management_reserve_ch2o_mg",
+                                                         "maintenance_requested_ch2o_mg")}
+    target = envelope["committed_day"]
+    check(type(target) is int and 0 <= target <= 80 and all(key in fields for key in PREFIX_FIELDS),
+          "invalid or incomplete committed bundle")
+    check(len(records["days"]) == target and len(records["snapshots"]) == len(records["daily_hashes"]) == target + 1,
+          "incomplete native daily records")
+    closing = fingerprint(envelope["closing_state"])
+    check(closing == fingerprint(last_snapshot), "native closing state differs from last snapshot")
+    implementation = envelope["implementation"]
+    tag = envelope["format"]
     check(tag in (CONTROLLED + "-run-1", PLANT + "-run-1"), f"unexpected native format {tag}")
     controlled = tag == CONTROLLED + "-run-1"
+    scenario = document(envelope["scenario"])
     case_digest = None
     if controlled:
-        case_digest = native_case_digest(text)
-        check(case_digest == bundle["case_sha256"] and bundle["forcing_horizon"] == 80
-              and bundle["subdivision_depth"] == 1, "controlled bundle digest, forcing horizon or depth mismatch")
+        case_digest = native_case_digest(envelope["scenario"])
+        check(case_digest == envelope["case_sha256"] and envelope["forcing_horizon"] == 80
+              and envelope["subdivision_depth"] == depth, "controlled bundle digest, forcing horizon or depth mismatch")
         for key in ("case_id", "demand_rule", "source_rule"):
-            check(bundle[key] == bundle["scenario"][key], f"mismatched embedded {key}")
+            check(envelope[key] == scenario[key], f"mismatched embedded {key}")
         check(implementation["base_revision"] == BASE_REVISION and implementation["base_file_sha256"] == BASE_SHA
               and implementation["hash_policy"] == {"case": CASE_HASH_POLICY, "biology": BIOLOGY_HASH_POLICY}
               and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", implementation["build"]["nlohmann_json_version"]),
               "mismatched native base/hash policy or missing serializer pin")
-    expected_events = [event for day in bundle["scenario"]["days"] for event in day["events"]]
-    observed_events = [(day["day"], event["kind"], event["organ_id"]) for day in bundle["days"]
-                       for event in day["events"] if event["kind"] in {"thin_fruit", "prune_leaf", "harvest_ripe_fruit"}]
-    check(observed_events == ([(28, "thin_fruit", 34)] if expected_events and target >= 28 else []),
+    management_events = [row for row in events if row[1] in {"thin_fruit", "prune_leaf", "harvest_ripe_fruit"}]
+    check(management_events == ([(28, "thin_fruit", 34)] if expected_lod and target >= 28 else []),
           "native management delivery differs from the canonical schedule")
-    lod = verify_removal(bundle) if expected_events and target >= 28 else None
+    lod = verify_removal(opening_27, day_28) if expected_lod and target >= 28 else None
+    final = envelope["closing_state"]
     return {
-        "tag": tag, "day": target, "case_sha256": case_digest, "scenario": fingerprint(bundle["scenario"]),
-        "native_build": implementation["build"], "closing": fingerprint(bundle["closing_state"]),
+        "tag": tag, "day": target, "case_sha256": case_digest, "scenario": fingerprint(scenario),
+        "native_build": implementation["build"], "closing": closing,
         "parameters": fingerprint(implementation["resolved_parameters"]),
         "source_parameters": fingerprint(implementation.get("resolved_source_parameters")),
-        "records": {field: [fingerprint(value) for value in bundle[field]] for field in PREFIX_FIELDS},
-        "legacy_diagnostics": [fingerprint({key: value for key, value in day.items() if key not in DAY_EXTRAS})
-                               for day in bundle["days"]],
-        "opening_27": bundle["snapshots"][27] if target >= 27 else None, "lod": lod,
-        "set_34_days": [day["day"] for day in bundle["days"] for event in day["events"]
-                        if event["kind"] == "fruit_set" and event["organ_id"] == 34],
-        "first_ripe_day": next((day["day"] for day in bundle["days"] for event in day["events"]
-                                if event["kind"] == "ripe"), None),
+        "records": records, "legacy_diagnostics": legacy_diagnostics, "opening_27": opening_27, "lod": lod,
+        "set_34_days": [day for day, kind, organ in events if kind == "fruit_set" and organ == 34],
+        "first_ripe_day": next((day for day, kind, _ in events if kind == "ripe"), None),
+        "events": events, "endpoints": endpoints(final) if target == 80 else None,
     }
 
 
@@ -266,13 +406,11 @@ def close(actual, expected):
             and abs(actual - expected) <= 1e-10 + 1e-10 * max(abs(actual), abs(expected)))
 
 
-def verify_removal(bundle):
-    opening = bundle["snapshots"][27]
+def verify_removal(opening, day_28):
     attached = {organ["id"]: organ for organ in opening["organs"] if organ["attached"]}
     fruit = attached[34]["structural_dm_mg"]
     reserve = opening["reserve_ch2o_mg"]
     attributed = reserve * fruit / math.fsum(organ["structural_dm_mg"] for organ in attached.values())
-    day_28 = bundle["days"][27]
     exported = next(event for event in day_28["events"] if event["kind"] == "thin_fruit")
     management = day_28["ledger"]["management"]
     check(fruit > 0 and reserve >= 0 and close(exported["exported_structural_dm_mg"], fruit)
@@ -288,21 +426,46 @@ def verify_removal(bundle):
     check(close(day_28["maintenance_requested_ch2o_mg"],
                 opening_basis * (2 ** (-.4)) * (-math.expm1(-33 * daily_rate))),
           "day-28 maintenance differs from the post-thinning opening basis")
-    for snapshot, day in zip(bundle["snapshots"][28:], bundle["days"][27:], strict=True):
-        fruit_slot = [organ for organ in snapshot["organs"] if organ["parent_id"] == 18 and organ["slot"] == 1]
-        check(len(fruit_slot) == 1 and fruit_slot[0]["id"] == 34, "removed fruit slot was recycled")
-        tombstone = fruit_slot[0]
-        check(tombstone["attached"] is False and tombstone["ripe"] is False and tombstone["removal_day"] == 28
-              and tombstone["structural_dm_mg"] == 0 and close(tombstone["exported_structural_dm_mg"], fruit),
-              "removed fruit tombstone differs from the completed export")
-        for row in day["growth"]:
-            if row["organ_id"] == 34:
-                check(all(row[field] == 0 for field in ("eligible_gain_dm_mg", "demand_ch2o_mg",
-                          "allocation_ch2o_mg", "structural_gain_dm_mg")), "removed fruit received growth or demand")
-        check(all(row["leaf_id"] != 34 for row in day["opening_patches"])
-              and all(row["leaf_id"] != 34 for interval in day["intervals"] for row in interval["patches"]),
-              "removed fruit participated in the optical source")
     return {"day": 28, "organ_id": 34, "fruit_dm_mg": fruit, "reserve_ch2o_mg": attributed}
+
+
+def verify_tombstone(snapshot, opening):
+    fruit = next(organ for organ in opening["organs"] if organ["id"] == 34)["structural_dm_mg"]
+    fruit_slot = [organ for organ in snapshot["organs"] if organ["parent_id"] == 18 and organ["slot"] == 1]
+    check(len(fruit_slot) == 1 and fruit_slot[0]["id"] == 34, "removed fruit slot was recycled")
+    tombstone = fruit_slot[0]
+    check(tombstone["attached"] is False and tombstone["ripe"] is False and tombstone["removal_day"] == 28
+          and tombstone["structural_dm_mg"] == 0 and close(tombstone["exported_structural_dm_mg"], fruit),
+          "removed fruit tombstone differs from the completed export")
+
+
+def verify_removed_daily(day):
+    for row in day["growth"]:
+        if row["organ_id"] == 34:
+            check(all(row[field] == 0 for field in ("eligible_gain_dm_mg", "demand_ch2o_mg",
+                      "allocation_ch2o_mg", "structural_gain_dm_mg")), "removed fruit received growth or demand")
+
+
+def endpoints(state):
+    attached = [organ for organ in state["organs"] if organ["attached"]]
+    fruit = [organ for organ in attached if organ["kind"] == "fruit"]
+    cumulative = state["cumulative"]
+    attached_fruit_mass = math.fsum(organ["structural_dm_mg"] for organ in fruit)
+    removed_fruit_mass = math.fsum(cumulative[reason]["structure"]["fruit_dm_mg"]
+                                 for reason in ("management", "harvest", "shedding"))
+    return {
+        "attached_structure_dm_mg": math.fsum(organ["structural_dm_mg"] for organ in attached),
+        "attached_fruit_dm_mg": attached_fruit_mass,
+        "removed_fruit_dm_mg": removed_fruit_mass,
+        "attached_plus_removed_fruit_dm_mg": attached_fruit_mass + removed_fruit_mass,
+        "attached_fruit_count": len(fruit),
+        "ripe_attached_fruit_count": sum(organ["ripe"] for organ in fruit),
+        "reserve_ch2o_mg": state["reserve_ch2o_mg"],
+        "cumulative_selected_gross_ch2o_mg": cumulative["gross_ch2o_mg"],
+        "cumulative_maintenance_paid_ch2o_mg": cumulative["maintenance_paid_ch2o_mg"],
+        "cumulative_maintenance_unpaid_ch2o_mg": cumulative["maintenance_unpaid_ch2o_mg"],
+        "cumulative_allocation_ch2o_mg": cumulative["allocation_ch2o_mg"],
+    }
 
 
 def verify_preflight(summary):
@@ -329,7 +492,7 @@ def verify_preflight(summary):
             "lineage": lineage}
 
 
-def verify_case_inputs(manifest, custody, base):
+def verify_case_inputs(manifest, custody, base, expected_depth):
     check(manifest["base_revision"] == BASE_REVISION and manifest["base_file_sha256"] == BASE_SHA,
           "experiment manifest ancestry differs from the frozen contract")
     original = document(custody.verify(manifest["case_manifest_artifact"]).read_bytes())
@@ -341,12 +504,12 @@ def verify_case_inputs(manifest, custody, base):
     cases = {}
     for row in manifest["cases"]:
         case_id, depth = row["case_id"], row["depth"]
-        check(case_id in CASE_IDS and type(depth) is int and depth == 1 and case_id not in cases,
+        check(case_id in CASE_IDS and type(depth) is int and depth == expected_depth and case_id not in cases,
               f"unexpected case descriptor: {case_id}/{depth}")
-        check(source_cases[(case_id, 1)] == row, f"original and experiment case descriptors differ: {case_id}")
-        scenario_artifact = manifest["case_artifacts"][f"{case_id}-depth-1"]
+        check(source_cases[(case_id, depth)] == row, f"original and experiment case descriptors differ: {case_id}")
+        scenario_artifact = manifest["case_artifacts"][f"{case_id}-depth-{depth}"]
         scenario = document(custody.verify(scenario_artifact).read_bytes())
-        expected = canonical_case(base, case_id)
+        expected = canonical_case(base, case_id, depth)
         check(encoded(scenario) == encoded(expected)
               and (row["demand_rule"], row["source_rule"]) == (expected["demand_rule"], expected["source_rule"])
               and row["input_raw_sha256"] == scenario_artifact["sha256"],
@@ -388,7 +551,7 @@ def verify_valid_receipt(receipt, custody, cases):
     check(scenario_artifact == artifacts["scenario"] and receipt["input_raw_sha256"] == scenario_artifact["sha256"],
           f"receipt archived input mismatch: {receipt['run_id']}")
     check(artifacts["bundle"].get("compression") == "gzip", f"missing lossless bundle: {receipt['run_id']}")
-    summary = custody.inspect(artifacts["bundle"])
+    summary = custody.inspect(artifacts["bundle"], case, receipt["depth"])
     expected = scenario
     if mode == "plant-v1":
         expected = legacy_case(scenario)
@@ -397,7 +560,8 @@ def verify_valid_receipt(receipt, custody, cases):
     closing = document(custody.verify(artifacts["stdout"]).read_bytes())
     check(summary["scenario"] == fingerprint(expected) and summary["native_build"] == receipt["build"]["native_metadata"]
           and summary["case_sha256"] == receipt["case_sha256"] and summary["day"] == target
-          and summary["closing"] == fingerprint(closing) and summary["first_ripe_day"] == receipt["first_ripe_day"],
+          and summary["closing"] == fingerprint(closing) and summary["first_ripe_day"] == receipt["first_ripe_day"]
+          and summary["records"] == receipt["record_sha256"],
           f"bundle, process output or receipt identity mismatch: {receipt['run_id']}")
     check(summary["tag"] == (PLANT if mode == "plant-v1" else CONTROLLED) + "-run-1", f"incorrect bundle tag: {case}")
     return summary
@@ -421,6 +585,15 @@ def compare_tolerant(left, right, location):
             compare_tolerant(a, b, f"{location}[{i}]")
     else:
         check(close(left, right) if isinstance(left, float) else left == right, f"cross-compiler difference at {location}")
+
+
+def compare_streams(left, right, wire_reader, case):
+    fields = {"days", "snapshots"}
+    pairs = zip((row for row in wire_reader(left) if row[0] in fields),
+                (row for row in wire_reader(right) if row[0] in fields), strict=True)
+    for (field, index, left_record), (right_field, right_index, right_record) in pairs:
+        check((field, index) == (right_field, right_index), f"misaligned cross-compiler record in {case}")
+        compare_tolerant(left_record, right_record, f"{case}/{field}[{index}]")
 
 
 def verify_comparisons(verified, custody, selected):
@@ -477,10 +650,9 @@ def verify_comparisons(verified, custody, selected):
                   f"cross-compiler comparison changes the scenario or parameters: {case}")
             exact = all(summary["records"][key] == direct_summary["records"][key] for key in ("days", "snapshots"))
             if not exact:
-                left = document(load_bundle(custody.verify(receipt["artifacts"]["bundle"])))
-                right = document(load_bundle(custody.verify(direct["artifacts"]["bundle"])))
-                for key in ("days", "snapshots"):
-                    compare_tolerant(left[key], right[key], f"{case}/{key}")
+                left = custody.verify(receipt["artifacts"]["bundle"])
+                right = custody.verify(direct["artifacts"]["bundle"])
+                compare_streams(left, right, custody.wire_reader, case)
             evidence["cross"] += 1
             evidence["cross_exact_records"] += exact
             evidence["cross_equal_biology_hashes"] += summary["records"]["daily_hashes"] == direct_summary["records"]["daily_hashes"]
@@ -490,7 +662,7 @@ def verify_comparisons(verified, custody, selected):
     return complete_cases, preflights, exports, evidence
 
 
-def verify_telemetry(manifest, receipts, custody):
+def verify_telemetry(manifest, receipts, custody, live_manifest):
     telemetry = manifest["telemetry"]
     for key in ("sampled_peak_total_bytes", "sampled_peak_scratch_bytes", "sample_count"):
         check(type(telemetry[key]) is int and telemetry[key] > 0, f"invalid sampled telemetry {key}")
@@ -500,15 +672,21 @@ def verify_telemetry(manifest, receipts, custody):
         check(telemetry[key] >= max(receipt["telemetry"][key] for receipt in receipts),
               f"aggregate telemetry drops an attempt peak: {key}")
     root = custody.root
-    control = sum((root / name).stat().st_size for name in ("manifest.json", ".runner.lock"))
-    retained = scoped_size(root) - control
-    archives = scoped_size(root / "archives")
+    indexed_archives = {path for path, artifact in custody.artifacts.items() if "compression" in artifact}
+    if live_manifest:
+        control = sum((root / name).stat().st_size for name in ("manifest.json", ".runner.lock"))
+        retained = scoped_size(root) - control
+        archives = scoped_size(root / "archives")
+        actual_archives = {item.relative_to(root).as_posix() for item in (root / "archives").glob("*.csrun.gz")}
+    else:
+        evidence = custody.artifacts.keys() | manifest["receipt_sha256"].keys()
+        retained = sum(safe_path(root, relative).stat().st_size for relative in evidence)
+        archives = sum(custody.artifacts[path]["size_bytes"] for path in indexed_archives)
+        actual_archives = indexed_archives
     check(retained == telemetry["retained_evidence_bytes"] and archives == telemetry["retained_archive_bytes"],
           "measured retained bytes differ from the actual evidence directory")
     budget = manifest["storage"]["budget_bytes"]
     check(budget == 10 * 1024**3, "the archived execution used a different disk budget")
-    actual_archives = {item.relative_to(root).as_posix() for item in (root / "archives").glob("*.csrun.gz")}
-    indexed_archives = {path for path, artifact in custody.artifacts.items() if "compression" in artifact}
     return telemetry | {
         "audited_unique_archive_count": len(indexed_archives),
         "unreferenced_archives": sorted(actual_archives - indexed_archives),
@@ -519,11 +697,12 @@ def verify_telemetry(manifest, receipts, custody):
     }
 
 
-def verify_pilot(path, final_index, plan, run_paths, receipt_hashes):
+def verify_pilot(path, final_index, plan, run_paths, receipt_hashes, depth):
     pilot = document(path.read_bytes())
     ids = pilot["pilot"]["run_ids"]
     check(pilot["pilot_status"] == "valid" and pilot["stop_reason"] == "pilot-complete"
-          and pilot["pilot"] == final_index and final_index["case_id"] == "CTRLPLANT-REF-D1S1" and final_index["depth"] == 1
+          and pilot["pilot"] == final_index and final_index["case_id"] == "CTRLPLANT-REF-D1S1"
+          and final_index["depth"] == depth
           and ids == [row["run_id"] for row in plan[:len(ids)]] and pilot["plan"] == plan,
           "pilot snapshot is not the validated stopped phase")
     old_paths = {run["run_id"]: entry for run, entry in zip(plan, pilot["runs"], strict=True) if isinstance(entry, str)}
@@ -533,7 +712,7 @@ def verify_pilot(path, final_index, plan, run_paths, receipt_hashes):
     return len(old_paths)
 
 
-def verify_recipe(plan, selected, with_cross):
+def verify_recipe(plan, selected, with_cross, depth):
     boundaries = {"day-0": 0, "fruit-set": 25, "before-removal": 27, "after-removal": 28, "ripening": None, "horizon": 80}
     expected = {(case, mode, None) for case in selected for mode in ("direct", "repeat")}
     expected.update((case, mode, boundary) for case in selected for boundary in boundaries
@@ -550,11 +729,48 @@ def verify_recipe(plan, selected, with_cross):
         target = boundaries[boundary] if boundary else 27 if mode == "preflight" else 80
         if mode == "continuation" and target is not None:
             target = 80 if target == 27 else target + 1
-        check(row["depth"] == 1 and encoded(row["target_day"]) == encoded(target),
+        check(encoded(row["depth"]) == encoded(depth) and encoded(row["target_day"]) == encoded(target),
               f"incorrect target or depth for {row['run_id']}")
 
 
-def audit(manifest_path, base_path, pilot_path=None):
+def compare_prior(manifest_path, evidence_root, newer, base, wire_reader):
+    prior = document(manifest_path.read_bytes())
+    check(prior["schema_version"] == "controlled-experiment-1" and prior["synthetic"] is False
+          and prior["execution_status"] == "valid", "reference is not the completed actual depth-1 experiment")
+    verify_build(prior["build"], PRIMARY)
+    custody = Custody(evidence_root, wire_reader)
+    reference_cases = verify_case_inputs(prior, custody, base, 1)
+    descriptions = {}
+    for plan, entry in zip(prior["plan"], prior["runs"], strict=True):
+        case = plan["case_id"]
+        if plan["mode"] != "direct" or case not in newer:
+            continue
+        receipt = read_receipt(entry, prior, custody, plan)
+        check(receipt["validation"]["status"] == "valid", f"missing valid depth-1 direct reference for {case}")
+        reference = verify_valid_receipt(receipt, custody, reference_cases)
+        active = newer[case]
+        check(reference["day"] == active["day"] == 80, f"reference horizon differs for {case}")
+        differences = {}
+        for metric, before in reference["endpoints"].items():
+            after = active["endpoints"][metric]
+            differences[metric] = {"depth1": before, "depth4": after, "depth4_minus_depth1": after - before}
+        prior_events = Counter(reference["events"])
+        current_events = Counter(active["events"])
+        descriptions[case] = {
+            "endpoints": differences,
+            "exact_event_sequence": reference["events"] == active["events"],
+            "events_depth1_only": sorted((prior_events - current_events).elements()),
+            "events_depth4_only": sorted((current_events - prior_events).elements()),
+        }
+    check(descriptions.keys() == newer.keys(), "depth-1 reference lacks matching verified direct cases")
+    return {
+        "reference_manifest_sha256": file_hash(manifest_path), "comparison": "descriptive depth 1 to 4",
+        "case_comparisons": descriptions,
+    }
+
+
+def audit(manifest_path, base_path, wire_reader, depth, pilot_path=None, evidence_root=None,
+          reference_path=None, reference_root=None):
     manifest_path = manifest_path.resolve(strict=True)
     manifest = document(manifest_path.read_bytes())
     check(manifest["schema_version"] == "controlled-experiment-1" and manifest["synthetic"] is False,
@@ -566,19 +782,22 @@ def audit(manifest_path, base_path, pilot_path=None):
     verify_build(manifest["build"], PRIMARY)
     if manifest["cross_compiler_requested"]:
         verify_build(manifest["cross_build"], SECONDARY)
-    custody = Custody(manifest_path.parent)
+    if evidence_root is not None:
+        check(manifest["pilot_status"] == "valid" and manifest["stop_reason"] == "pilot-complete",
+              "explicit evidence root is only for a saved stopped-pilot manifest")
+    custody = Custody(evidence_root or manifest_path.parent, wire_reader)
     check(file_hash(custody.verify(manifest["validator_source"])) == manifest["validator_sha256"],
           "archived validator source differs from the manifest identity")
-    cases = verify_case_inputs(manifest, custody, base)
+    cases = verify_case_inputs(manifest, custody, base, depth)
     seen_paths, run_paths, verified, attempts = set(), {}, {}, []
     coverage, exclusions = Counter(), []
     plan = manifest["plan"]
     plan_by_id = {row["run_id"]: row for row in plan}
     check(len(plan_by_id) == len(plan), "duplicate planned run ID")
     selected = {row["case_id"] for row in manifest["selected_cases"]}
-    check(selected and all(type(row["depth"]) is int and row["depth"] == 1 for row in manifest["selected_cases"])
+    check(selected and all(type(row["depth"]) is int and row["depth"] == depth for row in manifest["selected_cases"])
           and selected <= cases.keys(), "unexpected selected case or depth")
-    verify_recipe(plan, selected, manifest["cross_compiler_requested"])
+    verify_recipe(plan, selected, manifest["cross_compiler_requested"], depth)
     for planned, entry in zip(plan, manifest["runs"], strict=True):
         if isinstance(entry, dict):
             check(encoded(entry) == encoded(planned), "pending descriptor differs from the plan")
@@ -613,17 +832,25 @@ def audit(manifest_path, base_path, pilot_path=None):
                   f"ripening checkpoint not tied to observed biology: {receipt['run_id']}")
     direct, preflights, exports, comparisons = verify_comparisons(verified, custody, selected)
     reused = None if pilot_path is None else verify_pilot(
-        pilot_path, manifest["pilot"], plan, run_paths, manifest["receipt_sha256"],
+        pilot_path, manifest["pilot"], plan, run_paths, manifest["receipt_sha256"], depth,
     )
-    storage = verify_telemetry(manifest, attempts, custody)
+    storage = verify_telemetry(manifest, attempts, custody, evidence_root is None)
+    comparison = None
+    if reference_path is not None:
+        check(depth == 4, "reference-manifest comparison is for new depth-4 evidence")
+        newer = {receipt["case_id"]: summary for receipt, summary in verified.values() if receipt["mode"] == "direct"}
+        comparison = compare_prior(reference_path, reference_root or reference_path.resolve(strict=True).parent,
+                                   newer, base, wire_reader)
     return {
         "manifest_sha256": file_hash(manifest_path), "base_file_sha256": BASE_SHA, "tested_build_revision": REVISION,
+        "depth": depth,
         "executables": {compiler: {"path": path, "sha256": digest} for compiler, (path, digest, _) in COMPILERS.items()},
         "canonical_cases": sorted(cases), "selected_cases": sorted(selected), "valid_direct_cases": direct,
         "valid_receipts_by_mode": dict(coverage), "receipt_exclusions": exclusions,
         "run_count_planned": len(plan), "valid_receipt_count": len(verified), "reused_pilot_receipt_count": reused,
         "pilot_manifest_sha256": None if pilot_path is None else file_hash(pilot_path),
         "preflights": preflights, "lod_exports": exports, "comparisons": comparisons, "storage": storage,
+        "descriptive_refinement": comparison,
     }
 
 
@@ -631,18 +858,31 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--base", type=Path, required=True)
+    parser.add_argument("--depth", type=int, choices=(1, 4), default=1)
+    parser.add_argument("--wire-reader", type=Path, default=Path(__file__).resolve().parents[2] / "controlled_runner.py",
+                        help="trusted tooling source supplying the bounded native JSON wire reader")
+    parser.add_argument("--evidence-root", type=Path, help="experiment root when auditing a saved stopped pilot")
     parser.add_argument("--pilot-manifest", type=Path)
-    parser.add_argument("--require-matrix", action="store_true", help="require all 235 depth-1 receipts including clang")
+    parser.add_argument("--reference-manifest", type=Path, help="completed depth-1 manifest for descriptive comparison")
+    parser.add_argument("--reference-evidence-root", type=Path, help="depth-1 evidence root if using a manifest copy")
+    parser.add_argument("--require-matrix", action="store_true", help="require all 235 same-depth receipts including clang")
     args = parser.parse_args()
     try:
-        result = audit(args.manifest, args.base, args.pilot_manifest)
+        wire_reader = load_wire_reader(args.wire_reader)
+        reference_root = args.reference_evidence_root
+        if reference_root is not None:
+            check(args.reference_manifest is not None, "reference evidence root requires a reference manifest")
+            reference_root = reference_root.resolve(strict=True)
+        evidence_root = args.evidence_root.resolve(strict=True) if args.evidence_root is not None else None
+        result = audit(args.manifest, args.base, wire_reader, args.depth, args.pilot_manifest, evidence_root,
+                       args.reference_manifest, reference_root)
         if args.require_matrix:
             check(set(result["valid_direct_cases"]) == set(CASE_IDS) and result["valid_receipt_count"] == 235
                   and result["run_count_planned"] == 235 and not result["receipt_exclusions"]
                   and len(result["preflights"]) == len(result["lod_exports"]) == 4
                   and result["comparisons"]["plant_v1"] == 3 and result["comparisons"]["cross"] == 12
                   and result["comparisons"]["split_at_27"] == 12 and not result["storage"]["unreferenced_archives"],
-                  "depth-1 coverage is incomplete")
+                  f"depth-{args.depth} coverage is incomplete")
             check(result["reused_pilot_receipt_count"] == 21, "complete audit requires the preserved pilot index")
     except (ValueError, KeyError, TypeError, OSError, EOFError) as error:
         parser.exit(2, f"execution audit: {error}\n")
