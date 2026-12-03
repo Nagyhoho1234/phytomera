@@ -48,43 +48,71 @@ namespace CropSim.Core
     public sealed class ResearchDraftInterval
     {
         public ResearchDraftInterval(double startHour, double endHour, IEnumerable<ResearchDraftBeam> beams)
+            : this(startHour, endHour, beams, null) { }
+
+        internal ResearchDraftInterval(double startHour, double endHour, IEnumerable<ResearchDraftBeam> beams,
+            JObject original)
         {
             StartHour = startHour;
             EndHour = endHour;
             Beams = System.Array.AsReadOnly(beams.ToArray());
+            Original = original;
         }
 
         public double StartHour { get; }
         public double EndHour { get; }
         public IReadOnlyList<ResearchDraftBeam> Beams { get; }
+        internal JObject Original { get; }
+
+        /// <summary>Edit this row and retain its original position within the same DAT.</summary>
+        public ResearchDraftInterval WithValues(double startHour, double endHour, IEnumerable<ResearchDraftBeam> beams) =>
+            new ResearchDraftInterval(startHour, endHour, beams, Original);
     }
 
     public sealed class ResearchDraftBeam
     {
         public ResearchDraftBeam(double x, double y, double z, double normalPar)
+            : this(x, y, z, normalPar, null) { }
+
+        internal ResearchDraftBeam(double x, double y, double z, double normalPar, JObject original)
         {
             X = x;
             Y = y;
             Z = z;
             NormalPar = normalPar;
+            Original = original;
         }
 
         public double X { get; }
         public double Y { get; }
         public double Z { get; }
         public double NormalPar { get; }
+        internal JObject Original { get; }
+
+        /// <summary>Edit this beam and retain its original row within the same DAT.</summary>
+        public ResearchDraftBeam WithValues(double x, double y, double z, double normalPar) =>
+            new ResearchDraftBeam(x, y, z, normalPar, Original);
     }
 
     public sealed class ResearchDraftEvent
     {
         public ResearchDraftEvent(string kind, long organId)
+            : this(kind, organId, null) { }
+
+        internal ResearchDraftEvent(string kind, long organId, JObject original)
         {
             Kind = kind;
             OrganId = organId;
+            Original = original;
         }
 
         public string Kind { get; }
         public long OrganId { get; }
+        internal JObject Original { get; }
+
+        /// <summary>Edit this event and retain its original row within the same DAT.</summary>
+        public ResearchDraftEvent WithValues(string kind, long organId) =>
+            new ResearchDraftEvent(kind, organId, Original);
     }
 
     public sealed class ResearchDraftProvenance
@@ -206,7 +234,7 @@ namespace CropSim.Core
 
             JObject lineage = null;
             ResearchSavedDraft saved = null;
-            if (useLineage && Path.GetFileName(path) == ScenarioName)
+            if (useLineage && string.Equals(Path.GetFileName(path), ScenarioName, StringComparison.OrdinalIgnoreCase))
             {
                 string lineagePath = Path.Combine(Path.GetDirectoryName(path), LineageName);
                 if (File.Exists(lineagePath))
@@ -325,18 +353,18 @@ namespace CropSim.Core
             return new ResearchDraftDay(dat, (double)day[Temperature],
                 ((JArray)day["intervals"]).Cast<JObject>().Select(ReadInterval),
                 ((JArray)day["events"]).Cast<JObject>().Select(item =>
-                    new ResearchDraftEvent(Text(item["kind"]), (long)item["organ_id"])));
+                    new ResearchDraftEvent(Text(item["kind"]), (long)item["organ_id"], item)));
         }
 
         static ResearchDraftInterval ReadInterval(JObject item) =>
             new ResearchDraftInterval((double)item["start_hour"], (double)item["end_hour"],
-                (item["beams"] as JArray)?.Cast<JObject>().Select(ReadBeam) ?? Enumerable.Empty<ResearchDraftBeam>());
+                (item["beams"] as JArray)?.Cast<JObject>().Select(ReadBeam) ?? Enumerable.Empty<ResearchDraftBeam>(), item);
 
         static ResearchDraftBeam ReadBeam(JObject item)
         {
             var direction = (JArray)item["toward_light"];
             return new ResearchDraftBeam((double)direction[0], (double)direction[1], (double)direction[2],
-                (double)item[BeamPar]);
+                (double)item[BeamPar], item);
         }
 
         public void ApplyForcing(int firstDay, int lastDay, double? meanTemperatureC,
@@ -344,7 +372,8 @@ namespace CropSim.Core
         {
             RequireEditable();
             CheckRange(firstDay, lastDay);
-            var authored = intervals == null ? null : new JArray(intervals.Select(WriteInterval));
+            var origins = new Dictionary<JObject, JObject>();
+            var authored = intervals == null ? null : new JArray(intervals.Select(interval => WriteInterval(interval, origins)));
             string firstPointer = DayPath(firstDay);
             if (meanTemperatureC.HasValue)
                 Number(new JValue(meanTemperatureC.Value), firstPointer + "/" + Temperature);
@@ -357,29 +386,33 @@ namespace CropSim.Core
                 if (meanTemperatureC.HasValue)
                     Replace(target, Temperature, new JValue(meanTemperatureC.Value), path + "/" + Temperature);
                 if (authored != null)
-                    Replace(target, "intervals", authored.DeepClone(), path + "/intervals");
+                    Replace(target, "intervals", authored, path + "/intervals", origins: origins);
             }
         }
 
-        static JObject WriteInterval(ResearchDraftInterval interval)
+        static JObject WriteInterval(ResearchDraftInterval interval, Dictionary<JObject, JObject> origins)
         {
             if (interval == null) throw Invalid("/intervals", "an interval is missing");
             var beams = new JArray();
             foreach (var beam in interval.Beams)
             {
                 if (beam == null) throw Invalid("/beams", "a beam is missing");
-                beams.Add(new JObject
+                var authoredBeam = new JObject
                 {
                     ["toward_light"] = new JArray(beam.X, beam.Y, beam.Z),
                     [BeamPar] = beam.NormalPar
-                });
+                };
+                if (beam.Original != null) origins.Add(authoredBeam, beam.Original);
+                beams.Add(authoredBeam);
             }
-            return new JObject
+            var authoredInterval = new JObject
             {
                 ["start_hour"] = interval.StartHour,
                 ["end_hour"] = interval.EndHour,
                 ["beams"] = beams
             };
+            if (interval.Original != null) origins.Add(authoredInterval, interval.Original);
+            return authoredInterval;
         }
 
         public void SetEvents(int day, IEnumerable<ResearchDraftEvent> events)
@@ -387,11 +420,17 @@ namespace CropSim.Core
             RequireEditable();
             CheckRange(day, day);
             if (events == null) throw new ArgumentNullException(nameof(events));
-            var authored = new JArray(events.Select(item => item == null ? (JToken)JValue.CreateNull()
-                : new JObject { ["kind"] = item.Kind, ["organ_id"] = item.OrganId }));
+            var origins = new Dictionary<JObject, JObject>();
+            var authored = new JArray();
+            foreach (var item in events)
+            {
+                var row = item == null ? null : new JObject { ["kind"] = item.Kind, ["organ_id"] = item.OrganId };
+                if (item?.Original != null) origins.Add(row, item.Original);
+                authored.Add(row);
+            }
             string pointer = DayPath(day) + "/events";
             ValidateEvents(authored, pointer);
-            Replace((JObject)Days[day - 1], "events", authored, pointer);
+            Replace((JObject)Days[day - 1], "events", authored, pointer, origins: origins);
         }
 
         public ResearchDraftProvenance ProvenanceAt(string pointer)
@@ -451,24 +490,25 @@ namespace CropSim.Core
 
         // Reconcile structural edits against a snapshot of the old pointers. Array rows that survive
         // a move keep their descendants' evidence. Changed scalar fields receive explicit design records.
-        void Replace(JObject parent, string name, JToken value, string pointer, string transferSha256 = null)
+        void Replace(JObject parent, string name, JToken value, string pointer, string transferSha256 = null,
+            Dictionary<JObject, JObject> origins = null)
         {
             JToken original = parent[name];
-            if (Equivalent(original, value)) return;
+            if (Equivalent(original, value) && !MovedRow(original, value, origins)) return;
 
             var oldRecords = _provenance.Where(entry => Under(entry.Key, pointer))
                 .ToDictionary(entry => entry.Key, entry => entry.Value, StringComparer.Ordinal);
             foreach (string key in oldRecords.Keys) _provenance.Remove(key);
-            Reconcile(original, value, pointer, pointer, oldRecords, transferSha256);
+            Reconcile(original, value, pointer, pointer, oldRecords, transferSha256, origins);
             if (value == null) parent.Property(name)?.Remove();
             else parent[name] = value;
             IsModified = true;
         }
 
         void Reconcile(JToken previous, JToken next, string oldPath, string path,
-            Dictionary<string, JObject> oldRecords, string transferSha256)
+            Dictionary<string, JObject> oldRecords, string transferSha256, Dictionary<JObject, JObject> origins)
         {
-            if (Equivalent(previous, next))
+            if (Equivalent(previous, next) && !MovedRow(previous, next, origins))
             {
                 foreach (var record in oldRecords)
                     if (Under(record.Key, oldPath))
@@ -489,7 +529,7 @@ namespace CropSim.Core
                 {
                     string segment = "/" + Escape(property.Name);
                     Reconcile(oldObject?[property.Name], property.Value, oldPath + segment, path + segment,
-                        oldRecords, transferSha256);
+                        oldRecords, transferSha256, origins);
                 }
                 return;
             }
@@ -497,13 +537,13 @@ namespace CropSim.Core
             if (next is JArray nextArray)
             {
                 var oldArray = previous as JArray;
-                int[] mapping = ArrayMapping(oldArray, nextArray, path);
+                int[] mapping = ArrayMapping(oldArray, nextArray, path, origins);
                 for (int i = 0; i < nextArray.Count; i++)
                 {
                     int oldIndex = mapping[i];
                     string source = oldPath + "/" + Index(oldIndex >= 0 ? oldIndex : i);
                     Reconcile(oldIndex >= 0 ? oldArray[oldIndex] : null, nextArray[i], source, path + "/" + Index(i),
-                        oldRecords, transferSha256);
+                        oldRecords, transferSha256, origins);
                 }
                 if ((oldArray?.Count ?? 0) > mapping.Count(index => index >= 0))
                 {
@@ -529,7 +569,22 @@ namespace CropSim.Core
             LogChange(path, previous == null ? null : oldPath, next == null ? "omit" : "set", transferSha256);
         }
 
-        static int[] ArrayMapping(JArray previous, JArray next, string path)
+        static bool MovedRow(JToken previous, JToken next, Dictionary<JObject, JObject> origins)
+        {
+            if (origins == null || origins.Count == 0) return false;
+            if (previous is JObject old && next is JObject revised)
+            {
+                if (origins.TryGetValue(revised, out var original) && !ReferenceEquals(original, old) &&
+                    ReferenceEquals(original.Parent, old.Parent)) return true;
+                return revised.Properties().Any(field => MovedRow(old[field.Name], field.Value, origins));
+            }
+            if (previous is JArray oldRows && next is JArray newRows && oldRows.Count == newRows.Count)
+                for (int i = 0; i < oldRows.Count; i++)
+                    if (MovedRow(oldRows[i], newRows[i], origins)) return true;
+            return false;
+        }
+
+        static int[] ArrayMapping(JArray previous, JArray next, string path, Dictionary<JObject, JObject> origins)
         {
             int[] mapping = Enumerable.Repeat(-1, next.Count).ToArray();
             if (previous == null) return mapping;
@@ -542,58 +597,54 @@ namespace CropSim.Core
             }
 
             var used = new bool[previous.Count];
-            for (int i = 0; i < Math.Min(previous.Count, next.Count); i++)
-                if (Equivalent(previous[i], next[i]))
-                {
-                    mapping[i] = i;
-                    used[i] = true;
-                }
-
             for (int i = 0; i < next.Count; i++)
             {
-                if (mapping[i] >= 0) continue;
-                for (int j = 0; j < previous.Count; j++)
-                    if (!used[j] && Equivalent(previous[j], next[i]))
-                    {
-                        mapping[i] = j;
-                        used[j] = true;
-                        break;
-                    }
+                if (origins == null || !(next[i] is JObject revised) ||
+                    !origins.TryGetValue(revised, out var original) || !ReferenceEquals(original.Parent, previous))
+                    continue;
+                int j = previous.IndexOf(original);
+                if (j < 0 || used[j]) continue;
+                mapping[i] = j;
+                used[j] = true;
             }
 
-            // After exact moves, prefer a surviving row sharing fields even if a different row
-            // was inserted or removed in the same edit. Equal matches favor the nearer old row.
+            MatchRows(previous, next, mapping, used, (old, revised) => Equivalent(old, revised) ? 1 : 0);
+            // Typed callers can submit an edited DTO without an original row (for example a range
+            // applied to another DAT). Carry evidence only when the old and new rows match uniquely.
+            MatchRows(previous, next, mapping, used, (old, revised) =>
+                revised.Properties().Count(field => Equivalent(field.Value, old[field.Name])));
+            return mapping;
+        }
+
+        static void MatchRows(JArray previous, JArray next, int[] mapping, bool[] used,
+            Func<JObject, JObject, int> score)
+        {
             for (int i = 0; i < next.Count; i++)
             {
                 if (mapping[i] >= 0 || !(next[i] is JObject revised)) continue;
-                int best = -1;
-                int bestScore = 0;
+                int match = -1;
+                int maximum = 0;
+                bool tied = false;
                 for (int j = 0; j < previous.Count; j++)
                 {
                     if (used[j] || !(previous[j] is JObject old)) continue;
-                    int score = revised.Properties().Count(field => Equivalent(field.Value, old[field.Name]));
-                    if (score > bestScore ||
-                        (score == bestScore && best >= 0 && Math.Abs(i - j) < Math.Abs(i - best)))
+                    int candidate = score(old, revised);
+                    if (candidate > maximum)
                     {
-                        best = j;
-                        bestScore = score;
+                        match = j;
+                        maximum = candidate;
+                        tied = false;
                     }
+                    else if (candidate == maximum && maximum > 0) tied = true;
                 }
-                if (best >= 0)
-                {
-                    mapping[i] = best;
-                    used[best] = true;
-                }
+                if (match < 0 || tied) continue;
+                var matchRow = (JObject)previous[match];
+                bool disputed = Enumerable.Range(0, next.Count).Any(j => j != i && mapping[j] < 0 &&
+                    next[j] is JObject alternative && score(matchRow, alternative) >= maximum);
+                if (disputed) continue;
+                mapping[i] = match;
+                used[match] = true;
             }
-
-            if (previous.Count == next.Count)
-            {
-                // A replacement may retain unchanged fields. Match remaining rows in their original order.
-                var unmatched = new Queue<int>(Enumerable.Range(0, previous.Count).Where(i => !used[i]));
-                for (int i = 0; i < mapping.Length; i++)
-                    if (mapping[i] < 0) mapping[i] = unmatched.Dequeue();
-            }
-            return mapping;
         }
 
         void LogChange(string path, string oldPath, string action, string transferSha256)

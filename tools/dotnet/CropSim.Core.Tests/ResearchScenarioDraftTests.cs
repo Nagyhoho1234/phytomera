@@ -92,6 +92,48 @@ static class ResearchScenarioDraftTests
                 "deleting an event left a stale pointer");
         }));
 
+        check("research draft anchors edits to the surviving beam when two directions coincide", () => WithFiles(directory =>
+        {
+            var scenario = TemplateDocument();
+            var firstInterval = scenario["days"][0]["intervals"][0];
+            var templateBeams = (JArray)firstInterval["beams"];
+            var secondBeam = (JObject)templateBeams[0].DeepClone();
+            secondBeam["normal_par_umol_photons_m2_s"] = 300;
+            templateBeams.Add(secondBeam);
+            scenario["days"][1]["intervals"][0]["beams"] = templateBeams.DeepClone();
+            string firstPath = "/days/0/intervals/0/beams/0/toward_light";
+            string secondPath = "/days/0/intervals/0/beams/1/toward_light";
+            scenario["provenance"][firstPath] = Evidence("First observation", "dimensionless");
+            scenario["provenance"][secondPath] = Evidence("Surviving observation", "dimensionless");
+            scenario["provenance"][firstPath.Replace("/days/0", "/days/1")] = Evidence("Another first observation", "dimensionless");
+            scenario["provenance"][secondPath.Replace("/days/0", "/days/1")] = Evidence("Another second observation", "dimensionless");
+            var draft = ResearchScenarioDraft.Open(Write(directory, scenario));
+            var interval = draft.ReadDay(1).Intervals[0];
+            var keep = interval.Beams[1].WithValues(0, 0, 1, 143.5);
+            draft.ApplyForcing(1, 2, null, new[] { interval.WithValues(0, 16, new[] { keep }) });
+            var saved = ResearchScenarioDraft.Open(draft.SaveAs(directory, "Surviving beam").ScenarioPath);
+            const string beamPath = "/days/0/intervals/0/beams/0/";
+            Expect(saved.ProvenanceAt(beamPath + "toward_light").Origin == "Surviving observation",
+                "deleting an earlier beam moved its evidence to the edited survivor");
+            Expect(saved.ProvenanceAt(beamPath + "normal_par_umol_photons_m2_s").Description ==
+                "Changed from 300 to 143.5.", "the previous value belongs to a different beam");
+            string rangeBeamPath = beamPath.Replace("/days/0", "/days/1");
+            Expect(saved.ProvenanceAt(rangeBeamPath + "toward_light/2").Origin == "Research draft editor" &&
+                saved.ProvenanceAt(rangeBeamPath + "normal_par_umol_photons_m2_s").Description == "Set 143.5 explicitly.",
+                "range application claimed a prior target beam when its destination origin was ambiguous");
+
+            secondBeam["normal_par_umol_photons_m2_s"] = 230;
+            var duplicateDraft = ResearchScenarioDraft.Open(Write(directory, scenario));
+            var duplicateInterval = duplicateDraft.ReadDay(1).Intervals[0];
+            duplicateDraft.ApplyForcing(1, 1, null, new[]
+            {
+                duplicateInterval.WithValues(0, 16, duplicateInterval.Beams.Reverse())
+            });
+            Expect(duplicateDraft.IsModified && duplicateDraft.ProvenanceAt(firstPath).Origin == "Surviving observation" &&
+                duplicateDraft.ProvenanceAt(secondPath).Origin == "First observation",
+                "reordering identical values ignored the explicitly moved source rows");
+        }));
+
         check("research draft keeps native-valid imported depth and validates edits atomically", () => WithFiles(directory =>
         {
             var original = TemplateDocument();
