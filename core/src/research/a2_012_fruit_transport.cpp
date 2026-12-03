@@ -90,8 +90,8 @@ Exchange evaluate_exchange(const ExchangeInputs& inputs, double hours, const Par
   for (const auto& field : transfer_fields)
     if (!std::isfinite(r.*field.value))
       throw std::invalid_argument(std::string(field.name) + " rate is not finite");
-  if (!std::isfinite(net_water(r)) || !std::isfinite(net_carbon(r)))
-    throw std::invalid_argument("net exchange rates are not finite");
+  static_cast<void>(net_water(r));
+  static_cast<void>(net_carbon(r));
   return e;
 }
 

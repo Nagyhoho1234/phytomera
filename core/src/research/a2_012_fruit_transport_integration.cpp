@@ -18,20 +18,6 @@ namespace cropsim::research::a2_012_fruit_transport_v1 {
 namespace {
 using namespace detail;
 
-// Neumaier accumulation preserves small intervals alongside large cumulative transfers.
-struct Sum {
-  double sum = 0;
-  double correction = 0;
-
-  void add(double amount) {
-    const double next = sum + amount;
-    correction += std::abs(sum) >= std::abs(amount) ? (sum - next) + amount : (amount - next) + sum;
-    sum = next;
-    if (!std::isfinite(value())) throw std::invalid_argument("nonfinite accumulated fruit transport");
-  }
-  double value() const { return sum + correction; }
-};
-
 const Knot& at_minute(const Series& s, double minute) {
   return *std::prev(std::upper_bound(s.knots.begin(), s.knots.end(), minute,
                                      [](double m, const Knot& k) { return m < k.minute; }));
@@ -192,6 +178,14 @@ bool can_switch(Interval x) {
   return x.low < 0 && x.high > 0;
 }
 
+Sum mass_headroom(double mass, const Sum& water, const Sum& carbon) {
+  Sum remaining;
+  remaining.add(mass);
+  remaining.add_scaled(water, -1);
+  remaining.add_scaled(carbon, -carbon_g_per_umol);
+  return remaining;
+}
+
 struct RateBounds {
   std::array<Interval, 3> margins;
   bool branch_switch_possible;
@@ -268,43 +262,70 @@ struct Segment {
         tissue.prescribed_fresh_mass_g * (active_coefficient * request.parameters.active_b));
     const auto carbon = scalar(add(divide_positive(add(capped, diffusion), sucrose_g_per_umol), active),
                                carbon_atoms_per_sucrose);
-    const auto w = subtract(add(add(positive(xylem), positive(phloem)),
-                                {tissue.respiratory_water_g_per_min, tissue.respiratory_water_g_per_min}),
-                            positive(evap));
-    const auto c = subtract(
-        subtract(positive(carbon), {tissue.maintenance_umol_c_per_min, tissue.maintenance_umol_c_per_min}),
-        {tissue.growth_umol_c_per_min, tissue.growth_umol_c_per_min});
-    return {{w, c, scalar(add(w, scalar(c, carbon_g_per_umol)), -1)},
+    const auto xylem_water = positive(xylem);
+    const auto phloem_water = positive(phloem);
+    const auto evaporation = positive(evap);
+    const auto imported_carbon = positive(carbon);
+    const auto w_low =
+        signed_water(xylem_water.low, phloem_water.low, tissue.respiratory_water_g_per_min, evaporation.high);
+    const auto w_high = signed_water(xylem_water.high, phloem_water.high, tissue.respiratory_water_g_per_min,
+                                     evaporation.low);
+    const auto c_low =
+        signed_carbon(imported_carbon.low, tissue.maintenance_umol_c_per_min, tissue.growth_umol_c_per_min);
+    const auto c_high =
+        signed_carbon(imported_carbon.high, tissue.maintenance_umol_c_per_min, tissue.growth_umol_c_per_min);
+    const Interval w{w_low.bound(false), w_high.bound(true)};
+    const Interval c{c_low.bound(false), c_high.bound(true)};
+    const Interval mass_rate{mass_headroom(0, w_high, c_high).bound(false),
+                             mass_headroom(0, w_low, c_low).bound(true)};
+    return {{w, c, mass_rate},
             can_switch(gradient_x) || can_switch(gradient_p) || can_switch(gradient_d) ||
                 can_switch(subtract(raw, {cap, cap}))};
   }
 };
 
 constexpr std::size_t transfer_count = transfer_fields.size();
-using Channels = std::array<double, transfer_count + 2>;
+enum NetChannel : std::size_t { water_net, carbon_net, net_count };
+
+struct Channels {
+  std::array<double, transfer_count> transfers{};
+  std::array<Sum, net_count> stocks{};
+};
 
 Channels channels_at(const Segment& segment, double minute) {
   const auto t = segment.exchange_at(minute).per_minute;
   Channels channels{};
-  for (std::size_t i = 0; i < transfer_count; ++i) channels[i] = t.*transfer_fields[i].value;
-  channels[transfer_count] = net_water(t);
-  channels[transfer_count + 1] = net_carbon(t);
+  for (std::size_t i = 0; i < transfer_count; ++i) channels.transfers[i] = t.*transfer_fields[i].value;
+  channels.stocks = {net_water(t), net_carbon(t)};
   return channels;
 }
 
 Channels simpson(double width, const Channels& a, const Channels& m, const Channels& b) {
   Channels integrals{};
-  for (std::size_t i = 0; i < integrals.size(); ++i) {
-    const double mean = a[i] == m[i] && a[i] == b[i] ? a[i] : a[i] / 6 + m[i] * (2.0 / 3) + b[i] / 6;
-    integrals[i] = width * mean;
+  for (std::size_t i = 0; i < transfer_count; ++i) {
+    const double first = a.transfers[i];
+    const double middle = m.transfers[i];
+    const double last = b.transfers[i];
+    const double mean = first == middle && first == last ? first : first / 6 + middle * (2.0 / 3) + last / 6;
+    integrals.transfers[i] = width * mean;
+  }
+  for (std::size_t i = 0; i < net_count; ++i) {
+    auto& integral = integrals.stocks[i];
+    if (a.stocks[i] == m.stocks[i] && a.stocks[i] == b.stocks[i]) {
+      integral.add_scaled(a.stocks[i], width);
+    } else {
+      integral.add_scaled(a.stocks[i], width / 6);
+      integral.add_scaled(m.stocks[i], width * (2.0 / 3));
+      integral.add_scaled(b.stocks[i], width / 6);
+    }
   }
   return integrals;
 }
 
 struct Step {
   Channels increment;
-  Channels discrepancy;
-  bool accuracy_met;
+  std::array<double, net_count> stock_discrepancy{};
+  bool accuracy_met = true;
 };
 
 Step step_estimate(double width, const Channels& a, const Channels& q1, const Channels& m, const Channels& q3,
@@ -312,14 +333,33 @@ Step step_estimate(double width, const Channels& a, const Channels& q1, const Ch
   const auto coarse = simpson(width, a, m, b);
   const auto left = simpson(width / 2, a, q1, m);
   const auto right = simpson(width / 2, m, q3, b);
-  Step step{{}, {}, true};
-  for (std::size_t i = 0; i < coarse.size(); ++i) {
-    const bool constant = a[i] == q1[i] && a[i] == m[i] && a[i] == q3[i] && a[i] == b[i];
-    step.increment[i] = constant ? coarse[i] : left[i] + right[i];
-    step.discrepancy[i] = std::abs(step.increment[i] - coarse[i]);
-    const double budget = r.controls.absolute_tolerance * (width / (r.end_minute - r.start_minute)) +
-                          r.controls.relative_tolerance * std::abs(step.increment[i]);
-    if (!std::isfinite(step.increment[i]) || !(step.discrepancy[i] <= budget)) step.accuracy_met = false;
+  const double absolute_budget = r.controls.absolute_tolerance * (width / (r.end_minute - r.start_minute));
+  const auto within_budget = [&](double fine, double discrepancy) {
+    return std::isfinite(fine) &&
+           discrepancy <= absolute_budget + r.controls.relative_tolerance * std::abs(fine);
+  };
+  Step step;
+  for (std::size_t i = 0; i < transfer_count; ++i) {
+    const double first = a.transfers[i];
+    const bool constant = first == q1.transfers[i] && first == m.transfers[i] && first == q3.transfers[i] &&
+                          first == b.transfers[i];
+    const double fine = constant ? coarse.transfers[i] : left.transfers[i] + right.transfers[i];
+    step.increment.transfers[i] = fine;
+    if (!within_budget(fine, std::abs(fine - coarse.transfers[i]))) step.accuracy_met = false;
+  }
+  for (std::size_t i = 0; i < net_count; ++i) {
+    auto& fine = step.increment.stocks[i];
+    const auto& first = a.stocks[i];
+    if (first == q1.stocks[i] && first == m.stocks[i] && first == q3.stocks[i] && first == b.stocks[i]) {
+      fine = coarse.stocks[i];
+    } else {
+      fine = left.stocks[i];
+      fine.add_scaled(right.stocks[i], 1);
+    }
+    auto difference = fine;
+    difference.add_scaled(coarse.stocks[i], -1);
+    step.stock_discrepancy[i] = std::max(-difference.bound(false), difference.bound(true));
+    if (!within_budget(fine.value(), step.stock_discrepancy[i])) step.accuracy_met = false;
   }
   return step;
 }
@@ -339,13 +379,13 @@ struct Running {
 
   void add(const Step& step) {
     for (std::size_t i = 0; i < transfer_count; ++i) {
-      transfers[i].add(step.increment[i]);
-      daily[i].add(step.increment[i]);
+      transfers[i].add(step.increment.transfers[i]);
+      daily[i].add(step.increment.transfers[i]);
     }
-    water.add(step.increment[transfer_count]);
-    carbon.add(step.increment[transfer_count + 1]);
-    water_uncertainty += step.discrepancy[transfer_count];
-    carbon_uncertainty += step.discrepancy[transfer_count + 1];
+    water.add_scaled(step.increment.stocks[water_net], 1);
+    carbon.add_scaled(step.increment.stocks[carbon_net], 1);
+    water_uncertainty += step.stock_discrepancy[water_net];
+    carbon_uncertainty += step.stock_discrepancy[carbon_net];
   }
 };
 
@@ -354,14 +394,20 @@ struct Running {
       fmt::format("fruit physical domain for {} in [{:.17g}, {:.17g}] min: {}", pool, a, b, reason));
 }
 
-std::array<double, 3> margins(Inventory stocks, double mass) {
-  return {
-      stocks.water_g, stocks.retained_carbohydrate_origin_carbon_umol_c,
-      std::fma(-carbon_g_per_umol, stocks.retained_carbohydrate_origin_carbon_umol_c, mass - stocks.water_g)};
+std::array<double, 3> margins(const Sum& water, const Sum& carbon, double mass) {
+  auto headroom = mass_headroom(mass, water, carbon).bound(false);
+  if (headroom == 0 && carbon.value() > 0) {
+    Sum water_headroom;
+    water_headroom.add(mass);
+    water_headroom.add_scaled(water, -1);
+    // A positive carbon stock uses mass even when its conversion underflows.
+    if (water_headroom.value() == 0) headroom = -std::numeric_limits<double>::denorm_min();
+  }
+  return {water.bound(false), carbon.bound(false), headroom};
 }
 
 void check_point(const Running& sum, double mass, double minute) {
-  const auto point = margins(sum.inventory(), mass);
+  const auto point = margins(sum.water, sum.carbon, mass);
   const std::array error{sum.water_uncertainty, sum.carbon_uncertainty,
                          sum.water_uncertainty + carbon_g_per_umol * sum.carbon_uncertainty};
   for (std::size_t i = 0; i < point.size(); ++i) {
@@ -381,20 +427,19 @@ void advance(const Segment& segment, Running& sum, double a, double b, const Cha
   const auto last_quarter = channels_at(segment, q3);
   const auto step = step_estimate(b - a, left, first_quarter, middle, last_quarter, right, segment.request);
   const auto rate = segment.bounds(a, b);
-  const auto start = sum.inventory();
   Sum trial_water = sum.water;
   Sum trial_carbon = sum.carbon;
   if (step.accuracy_met) {
-    trial_water.add(step.increment[transfer_count]);
-    trial_carbon.add(step.increment[transfer_count + 1]);
+    trial_water.add_scaled(step.increment.stocks[water_net], 1);
+    trial_carbon.add_scaled(step.increment.stocks[carbon_net], 1);
   }
   const auto mass = segment.held.tissue.prescribed_fresh_mass_g;
-  const auto opening = margins(start, mass);
-  const auto closing = margins({trial_water.value(), trial_carbon.value()}, mass);
+  const auto opening = margins(sum.water, sum.carbon, mass);
+  const auto closing = margins(trial_water, trial_carbon, mass);
   const std::array initial_error{sum.water_uncertainty, sum.carbon_uncertainty,
                                  sum.water_uncertainty + carbon_g_per_umol * sum.carbon_uncertainty};
-  const double dw_error = step.discrepancy[transfer_count];
-  const double dc_error = step.discrepancy[transfer_count + 1];
+  const double dw_error = step.stock_discrepancy[water_net];
+  const double dc_error = step.stock_discrepancy[carbon_net];
   const std::array extra_error{dw_error, dc_error, dw_error + carbon_g_per_umol * dc_error};
   const char* uncertain = nullptr;
   for (std::size_t i = 0; i < opening.size() && step.accuracy_met; ++i) {
@@ -441,8 +486,8 @@ Transfers totals(const std::array<Sum, transfer_count>& sums) {
 Inventory closure(Inventory opening, Inventory closing, const Transfers& t) {
   // Reconstruct from the separately accumulated boundary components, independent of the net-rate integrals.
   Sum water;
-  for (double v :
-       {opening.water_g, t.xylem_water_g, t.phloem_water_g, t.respiratory_water_g, -t.evaporated_water_g})
+  for (double v : {closing.water_g, -opening.water_g, -t.xylem_water_g, -t.phloem_water_g,
+                   -t.respiratory_water_g, t.evaporated_water_g})
     water.add(v);
   Sum carbon;
   const auto opening_carbon = opening.retained_carbohydrate_origin_carbon_umol_c;
@@ -451,10 +496,10 @@ Inventory closure(Inventory opening, Inventory closing, const Transfers& t) {
       carbon_atoms_per_sucrose *
       ((t.accepted_advection_sucrose_g + t.diffused_sucrose_g) / sucrose_g_per_umol);
   const double carbon_from_active = carbon_atoms_per_sucrose * t.active_sucrose_equivalent_umol;
-  for (double v : {opening_carbon, carbon_from_sucrose, carbon_from_active, -t.maintenance_carbon_umol_c,
-                   -t.growth_carbon_umol_c})
+  for (double v : {closing_carbon, -opening_carbon, -carbon_from_sucrose, -carbon_from_active,
+                   t.maintenance_carbon_umol_c, t.growth_carbon_umol_c})
     carbon.add(v);
-  const Inventory residual{closing.water_g - water.value(), closing_carbon - carbon.value()};
+  const Inventory residual{water.value(), carbon.value()};
   const double water_limit = 1e-10 + 1e-10 * opening.water_g + 1e-10 * t.xylem_water_g +
                              1e-10 * t.phloem_water_g + 1e-10 * t.respiratory_water_g +
                              1e-10 * t.evaporated_water_g;
