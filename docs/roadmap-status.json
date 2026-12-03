@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:43:34.9609302+01:00",
-    "source_revision":  "4c6a02e (accepted native components and combined-profile/light contracts)",
+    "updated_at":  "2026-12-03T04:09:12.8206598+01:00",
+    "source_revision":  "c73ad7f (accepted multi-day native profile and verification)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Wave 4 coordinator candidate 29e0d44 passes independent MSVC tests (145/145) and high-review numerical/replay controls. Clang, sanitizer and full Python checks are finishing. The follow-up queue now explicitly includes full-plant organ coverage and implementation, plus the separate 12-case software-control run.",
+    "current_summary":  "The full-plant contract passed high review and is ready for staged implementation. Geometry-light candidate remains under correction: independent high review found degenerate-triangle, tangent-light and edge-hit boundary defects; all three now have permanent independent regressions. The prior native/Python matrix is preliminary until the corrected candidate passes.",
     "current_gates":  [
-                          "Implement and independently verify the admitted multi-day native coordinator (W4-25/26).",
-                          "Freeze the compatible comparison design (W4-30) while native implementation proceeds.",
-                          "After the coordinator lands, implement the admitted geometry-resolved source (W4-28), then execute reviewed comparisons and decide profile promotion."
+                          "Implement and verify the admitted geometry-resolved direct-light mode, preserving scanner and existing profile behavior (W4-28).",
+                          "Define a supported full-plant inventory, clocks and compatible parameter vector with high admission review (W4-36).",
+                          "Complete the admitted full-plant continuation and qualified comparisons before Unity promotion (W4-37, W4-30/31, W4-32)."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -18,8 +18,16 @@
                      ],
     "references":  [
                        {
-                           "href":  "#W4-24",
-                           "label":  "Next: combined profile and follow-up work"
+                           "href":  "#W4-28",
+                           "label":  "Active: geometry-driven lighting"
+                       },
+                       {
+                           "href":  "#W4-36",
+                           "label":  "Active: full-plant coverage contract"
+                       },
+                       {
+                           "href":  "science/W4_PROFILE_USAGE.md",
+                           "label":  "Accepted native run/save/resume guide"
                        },
                        {
                            "label":  "Release user guide",
@@ -145,7 +153,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Native source/demand components and combined-profile/light contracts accepted. Multi-day coordinator implementation, independent verification and comparison design now run in parallel. Geometry integration, experiment execution and promotion remain unfinished.",
+                      "summary":  "Multi-day native prescribed profile and independent verification accepted. Geometry-driven lighting implementation/testing and full-plant contract work now run in parallel. Whole-plant integration, biological comparison and promotion remain unfinished.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -157,12 +165,24 @@
                       "gate":  "Complete each admitted profile through its own reference, accounting, compatibility and comparison gates. Resolved A2-008 growth/reserve units no longer block native work. Missing fruit-model evidence does not block unrelated A2-008 mechanisms.",
                       "links":  [
                                     {
-                                        "label":  "High validation",
-                                        "href":  "handoffs/W4_VALIDATION.md"
+                                        "href":  "science/W4_PROFILE_USAGE.md",
+                                        "label":  "Accepted multi-day profile guide"
                                     },
                                     {
-                                        "label":  "Supplement findings",
-                                        "href":  "science/W4_A2_008_SUPPLEMENT.md"
+                                        "href":  "handoffs/W4_PROFILE_NATIVE_REVIEW.md",
+                                        "label":  "Latest native acceptance"
+                                    },
+                                    {
+                                        "href":  "#W4-28",
+                                        "label":  "Active geometry implementation"
+                                    },
+                                    {
+                                        "href":  "#W4-36",
+                                        "label":  "Active full-plant contract"
+                                    },
+                                    {
+                                        "href":  "science/W4_EVIDENCE_RECOVERY.md",
+                                        "label":  "Source and supplement evidence"
                                     }
                                 ]
                   },
@@ -524,7 +544,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "Native source/demand components and combined-profile/light contracts accepted. Multi-day coordinator implementation, independent verification and comparison design now run in parallel. Geometry integration, experiment execution and promotion remain unfinished.",
+                         "summary":  "Multi-day native prescribed profile and independent verification accepted. Geometry-driven lighting implementation/testing and full-plant contract work now run in parallel. Whole-plant integration, biological comparison and promotion remain unfinished.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -580,6 +600,21 @@
                                                             {
                                                                 "href":  "handoffs/W4_LEAF_NATIVE_REVIEW.md",
                                                                 "label":  "Leaf high review"
+                                                            }
+                                                        ]
+                                          },
+                                          {
+                                              "label":  "Multi-day prescribed profile accepted",
+                                              "revision":  "Source 29e0d44; tested cdb483d; verifier 29c0e08; high review 5849ffb; integrated c73ad7f",
+                                              "result":  "145 MSVC / 145 clang / 25 targeted ASan / 420 full Python; no skips or sanitizer findings. Exact save/resume and preserved legacy hashes/exports. Restricted leaf/internode scope remains explicit.",
+                                              "links":  [
+                                                            {
+                                                                "href":  "science/W4_PROFILE_USAGE.md",
+                                                                "label":  "Run/save/resume guide"
+                                                            },
+                                                            {
+                                                                "href":  "handoffs/W4_PROFILE_NATIVE_REVIEW.md",
+                                                                "label":  "Independent high verdict"
                                                             }
                                                         ]
                                           }
@@ -652,7 +687,7 @@
                                       ]
                      }
                  ],
-    "science_summary":  "A2-008 growth-conversion intent and reserve stock units are now clarified by the supplied follow-up and verified primary lineage. Bounded original native C++ work is admitted and under test. Empirical whole-plant claims and the other source-specific mechanisms retain their separate requirements.",
+    "science_summary":  "The supplied follow-up and primary lineage resolve growth conversion and reserve-stock conventions. Native internode, leaf-source and multi-day prescribed-profile implementations are accepted. Geometry-driven light and a compatible full-plant continuation are being developed under explicit contracts; empirical calibration and exact published-run reproduction retain separate evidence gates.",
     "scientific_holds":  [
                              {
                                  "id":  "A2-008",
@@ -709,6 +744,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 03:50 +01:00",
+                           "title":  "Multi-day profile accepted; geometry and full-plant follow-ups active",
+                           "summary":  "W4-25 and W4-26 accepted at c73ad7f. Three workers assigned W4-28 implementation/verification and W4-36 full-plant contract. The original parent tasks remain active with their remaining dependencies visible."
+                       },
                        {
                            "date":  "2026-12-03 03:30 +01:00",
                            "title":  "Combined-profile and light contracts accepted; implementation started",
@@ -1156,6 +1196,10 @@
                                        {
                                            "href":  "#W4-34",
                                            "label":  "Fruit supplement follow-up"
+                                       },
+                                       {
+                                           "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
+                                           "label":  "Independent evidence-agent startup prompt"
                                        }
                                    ]
                      },
@@ -1171,7 +1215,7 @@
                                         ],
                          "gate":  "Scientific contract frozen; no unresolved required source inputs or duplicate flux ownership.",
                          "status":  "active",
-                         "summary":  "Internode and leaf components and their integration contracts are accepted. The fixed-leaf/internode multi-day coordinator W4-25 is in verification. Geometry source W4-28 follows. Full-plant inventory and parameter admission W4-36, implementation W4-37, and conditional Unity promotion W4-32 remain explicit future work.",
+                         "summary":  "Internode, leaf-source and multi-day prescribed-profile implementations are accepted. Geometry-driven lighting W4-28 and full-plant coverage contract W4-36 are now active. Full-plant implementation W4-37 and conditional Unity promotion W4-32 remain. This parent is not complete.",
                          "links":  [
                                        {
                                            "href":  "#W4-16",
@@ -1219,7 +1263,7 @@
                                         ],
                          "gate":  "Independent reference and numerical checks pass with stated tolerances.",
                          "status":  "active",
-                         "summary":  "Internode and leaf component checks accepted. Independent combined-profile tests/fixtures are now being prepared in W4-26 while its implementation runs. Release checks W4-35 remain queued.",
+                         "summary":  "Independent component and multi-day profile verification are accepted, including save/resume, accounting and compatibility. Optical/profile verification now runs under W4-28. Full-plant and integrated release checks remain W4-37 and W4-35.",
                          "links":  [
                                        {
                                            "href":  "#W4-17",
@@ -1591,25 +1635,45 @@
                          "id":  "W4-25",
                          "wave":  "wave-4",
                          "title":  "Follow-up: implement the combined daily coordinator",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "owner":  "w4_kernel — Sol medium",
                          "depends_on":  [
                                             "W4-24"
                                         ],
-                         "summary":  "Native coordinator candidate 29e0d44 implements strict tagged run/save/resume, daily accounting and explicit roundoff diagnostics. Independent MSVC passes 145/145; high review passes 32 three-day trajectories, replay, invalid-history and atomic-output checks. Remaining compiler/sanitizer/Python evidence is pending.",
-                         "gate":  "Runnable named profile with correct stock/flux ownership and atomic failure; no silent change to existing S or cultivar defaults."
+                         "summary":  "Corrected source 29e0d44 and verified usage 2e176c8 merged through c73ad7f. Native run/save/resume supports prescribed leaf patches, internode growth, one carbohydrate reserve and explicit reconciliation diagnostics. Root confirmed source equivalence to tested cdb483d and ran the main example: 3 mg structural mass, zero closing reserve.",
+                         "gate":  "Runnable named profile with correct stock/flux ownership and atomic failure; no silent change to existing S or cultivar defaults.",
+                         "links":  [
+                                       {
+                                           "href":  "science/W4_PROFILE_USAGE.md",
+                                           "label":  "Runnable profile guide"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_PROFILE_NATIVE.md",
+                                           "label":  "Native handoff"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-26",
                          "wave":  "wave-4",
                          "title":  "Follow-up: verify combined profile accounting and replay",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_kernel_tests — Sol medium",
                          "depends_on":  [
                                             "W4-25"
                                         ],
-                         "summary":  "Independentfixture preparation resumed after high-admittedfe64e36 resolves strict-deficit carry roundoff with an explicit diagnostic. Preserve genuine surplus and kernel errors. Continue daily/cumulativeclosure, replay/tampering, deactivation, invalid-input and legacyCLI checks; nativebuild waits for implementationrelease.",
-                         "gate":  "Conservation and reference tolerances pass, no duplicate flux or unexplained residual, relevant compiler/sanitizer and replay gates pass."
+                         "summary":  "Tested cdb483d, final verifier handoff 29c0e08 and high review 5849ffb accepted. MSVC 145/145, clang 145/145, targeted ASan 25/25, full Python 420/420 with no skips/findings. All 1572 frozen hashes and 93 DLL exports match; whole/split bundles match byte for byte.",
+                         "gate":  "Conservation and reference tolerances pass, no duplicate flux or unexplained residual, relevant compiler/sanitizer and replay gates pass.",
+                         "links":  [
+                                       {
+                                           "href":  "handoffs/W4_PROFILE_TESTS.md",
+                                           "label":  "Independent verification"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_PROFILE_NATIVE_REVIEW.md",
+                                           "label":  "High acceptance"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-27",
@@ -1642,13 +1706,13 @@
                          "id":  "W4-28",
                          "wave":  "wave-4",
                          "title":  "Follow-up: implement and verify the geometry-resolved source",
-                         "status":  "planned",
-                         "owner":  "Native source owner plus independent verifier — queued",
+                         "status":  "candidate",
+                         "owner":  "w4_kernel — Sol medium source; w4_kernel_tests — Sol medium tests; w4_light_review — Astra high review",
                          "depends_on":  [
                                             "W4-27",
                                             "W4-25"
                                         ],
-                         "summary":  "Parents W4-06/07. Connect admitted native leaf geometry and light sampling to the accepted nonlinear leaf source, with one surface-area basis. Preserve per-patch light before nonlinear response. Next action: implement after the optical contract passes review.",
+                         "summary":  "Candidate 5dfbaa2 passed its initial 155/155/46/420 matrix, but high review found three optical-predicate defects: exact collinearity, exact tangency and edge-inclusive shadowing. Source owner is correcting them; permanent independent regressions are committed at 3237afe. Acceptance requires a corrected source revision and final verification.",
                          "gate":  "Known-light and occlusion controls, area/energy conventions, stability and deterministic replay verified before comparison use."
                      },
                      {
@@ -1661,7 +1725,13 @@
                                             "W4-05"
                                         ],
                          "summary":  "Parent W4-05. Recover version-matched scene, initialization, daily absorbed-light/area and stock/flux traces where available. The supplied papers resolve equations but do not provide these full traces. Next action: targeted NOW retrieval of accessible thesis/supporting deposits; list exact unavailable documents by title/DOI.",
-                         "gate":  "Traceable matched inputs and independent outputs for a published-run reproduction claim. This hold does not prevent explicit original research profiles."
+                         "gate":  "Traceable matched inputs and independent outputs for a published-run reproduction claim. This hold does not prevent explicit original research profiles.",
+                         "links":  [
+                                       {
+                                           "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
+                                           "label":  "Independent evidence-agent assignment"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-30",
@@ -1741,7 +1811,13 @@
                                             "W4-05"
                                         ],
                          "summary":  "Parent W4-05. A2-012 needs Supplementary Tables S1-S6 and Protocols S1-S2; A2-014 needs Supporting Method S1 and its reference driving data. Next action: identify exact titles/DOIs and recover matching supplements through NOW. These are separate model extensions, not blockers to accepted A2-008 components.",
-                         "gate":  "Version-matched supplements and inputs are available before those fruit mechanisms are admitted."
+                         "gate":  "Version-matched supplements and inputs are available before those fruit mechanisms are admitted.",
+                         "links":  [
+                                       {
+                                           "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
+                                           "label":  "Exact paper titles, DOIs and retrieval assignment"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-35",
@@ -1761,14 +1837,28 @@
                          "id":  "W4-36",
                          "wave":  "wave-4",
                          "title":  "Follow-up: admit full-plant organ coverage and parameters",
-                         "status":  "planned",
-                         "owner":  "Native architecture and source-contract owners — queued",
+                         "status":  "accepted",
+                         "owner":  "w4_profile_contract — Astra medium; w4_validation — Astra high review",
                          "depends_on":  [
                                             "W4-24",
                                             "W4-27"
                                         ],
-                         "summary":  "Parent W4-06. Specify how the native persistent organ graph represents leaf development and births, root/fruit competition, structural stocks, removals/exports, management and one compatible cultivar vector. Reuse supported existing organ behavior where its clocks and material basis agree. Explicitly identify evidence or declared research conventions for each added mechanism. Next action: derive a coherent continuation of the restricted leaf/internode profile from actual native interfaces and available sources.",
-                         "gate":  "Reviewed complete inventory, clocks, topology, stock/flux ownership and parameter provenance. No missing tissue disguised as a complete plant, no arbitrary gDM-to-CH2O conversion and no mandatory exact-paper scene for an original research mode."
+                         "summary":  "Contract 40e1094 accepted with normative clarifications in high review 73b339f. Full structural inventory, all tissue competitors, dynamic opening geometry, clocks, events and one carbohydrate ledger are specified. Independent reference calendar: 121 stable organ IDs and 64 fruit positions, with 17 ripe fruits by day 80. Leaf-only source remains an explicit research approximation.",
+                         "gate":  "Reviewed complete inventory, clocks, topology, stock/flux ownership and parameter provenance. No missing tissue disguised as a complete plant, no arbitrary gDM-to-CH2O conversion and no mandatory exact-paper scene for an original research mode.",
+                         "links":  [
+                                       {
+                                           "href":  "science/W4_FULL_PLANT_CONTRACT.md",
+                                           "label":  "Full-plant contract and parameters"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_FULL_PLANT_ADMISSION.md",
+                                           "label":  "Signed admission and independent controls"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_FULL_PLANT_CONTRACT.md",
+                                           "label":  "Implementation ownership"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-37",
