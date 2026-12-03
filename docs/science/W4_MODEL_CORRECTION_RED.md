@@ -32,10 +32,10 @@ Run from the physical repository root with Python 3.10 or later, Git, and bsdtar
 
 ```powershell
 $env:CROPSIM_PROJECT_ROOT = 'E:/Paradicsom_fejlődés'
-$env:CROPSIM_RED_CODE_REVISION = 'f4e03be2e60a7bb38fdf228cd5a31069d6b97262'
+$env:CROPSIM_RED_CODE_REVISION = '497371a07bc47d41059eda50204b7e6507b519dc'
 $env:CROPSIM_DWARF_SOURCE_DIR = Join-Path $env:CROPSIM_PROJECT_ROOT 'literature/work/w4_public_dataset_audit_wholeplant_2026-12-03'
 python -m research.wave4.model_correction.red --project-root $env:CROPSIM_PROJECT_ROOT --code-revision $env:CROPSIM_RED_CODE_REVISION --output examples/research/model_correction/red --check
 python -m unittest -v research.wave4.model_correction.red.test_red research.wave4.public_validation.dwarf.test_extract
 ```
 
-The scientific code was frozen at `8766a434efed4b1fc04d1b8bf357157eab283605` before the first assessed run. The later pinned revision adds only output protections and tests. The selected parameters, metrics, observations and residuals reproduced unchanged. The source, design, review and code digests, exact rational fit parameters, inner and outer splits, calibration selections, and result hashes are in the manifest. All 21 tests passed with retained 4TU data enabled. Native execution and prospective validation are outside this result. [Calibration manifest](../../examples/research/model_correction/red/calibration-manifest.json)
+The scientific code was frozen at `8766a434efed4b1fc04d1b8bf357157eab283605` before the first assessed run. The later pinned revision adds output protections, replay instructions and tests. The selected parameters, metrics, observations and residuals reproduced unchanged. The source, design, review and code digests, exact rational fit parameters, inner and outer splits, calibration selections, and result hashes are in the manifest. All 21 tests passed with retained 4TU data enabled. Native execution and prospective validation are outside this result. [Calibration manifest](../../examples/research/model_correction/red/calibration-manifest.json)
