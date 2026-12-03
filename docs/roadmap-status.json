@@ -1,6 +1,6 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:43:05.6873066+01:00",
+    "updated_at":  "2026-12-03T02:45:17.7901834+01:00",
     "source_revision":  "d6cb45d (validated Wave 4 evidence integration); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
@@ -686,6 +686,17 @@
     "milestones":  [
                        {
                            "date":  "2026-12-03",
+                           "title":  "User supplied follow-up paper and supplement",
+                           "summary":  "diag030.pdf and diag030_supplementary_data.pdf are assigned to the research subagent. Native implementation and independent tests continue against the frozen contract while new evidence is checked.",
+                           "links":  [
+                                         {
+                                             "label":  "Follow-up evidence task",
+                                             "href":  "#W4-19"
+                                         }
+                                     ]
+                       },
+                       {
+                           "date":  "2026-12-03",
                            "title":  "Substantive C++ implementation admitted and started",
                            "summary":  "High review approved a bounded native research experiment. Medium implementationworker now owns additive kernel/CLI; independent verification follows. Exact-paper reproduction and calibration remain separate maturity gates.",
                            "links":  [
@@ -1172,7 +1183,7 @@
                                             "W4-09",
                                             "W4-11"
                                         ],
-                         "summary":  "Search author thesis, follow-up publications and associated experimental records. Retrieve articles/supplements only through the authorized NOW suite.",
+                         "summary":  "Initial recoveryf78ac78 traced ASR formation-cost semantics and both historical organ-cost orderings to Heuvelink, found a rights-bearing author software deposit and retrieved a related thesis. User has now supplied diag030 article and supplement for further review.",
                          "gate":  "Verified source identities and relevant evidence or precise remaining data limitations, with an auditable search record."
                      },
                      {
@@ -1251,6 +1262,19 @@
                                         ],
                          "summary":  "Review exact source/test candidates against the frozen contract and integrate only the tested bounded scope.",
                          "gate":  "Reviewed C++ feature, runnable example and independent evidence merged; scientific claim limitations remain explicit."
+                     },
+                     {
+                         "id":  "W4-19",
+                         "wave":  "wave-4",
+                         "title":  "Reconcile supplied follow-up article and supplement",
+                         "status":  "active",
+                         "owner":  "w4_reproduction — Sol medium",
+                         "depends_on":  [
+                                            "User-supplied diag030 PDFs",
+                                            "W4-13"
+                                        ],
+                         "summary":  "Inspect Enter the tomatrix (DOI10.1093/insilicoplants/diag030), especially supplementary growth/allometry/source equations. Compare units, clocks, parameters and available reference data against the admitted experiment.",
+                         "gate":  "Verified physical-page evidence; any contract changes require high review before implementation changes."
                      }
                  ]
 }
