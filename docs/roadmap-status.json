@@ -256,7 +256,7 @@
                       "roles":  [
                                     "Sol medium: native implementation and profile integration",
                                     "Sol medium: independent arithmetic, compiler, sanitizer and compatibility tests",
-                                    "Astra high: scientific and code acceptance; coordinator maintains dependencies and integration"
+                                    "Sol high: scientific and code acceptance; coordinator maintains dependencies and integration"
                                 ],
                       "gate":  "Complete each admitted profile through its own reference, accounting, compatibility and comparison gates. Resolved A2-008 growth/reserve units no longer block native work. Missing fruit-model evidence does not block unrelated A2-008 mechanisms.",
                       "links":  [
