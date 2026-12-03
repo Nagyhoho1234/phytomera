@@ -409,6 +409,7 @@ bool shadowed(const detail::SceneData& scene, const detail::Sample& receiver, co
 
 struct FluxSum {
   double sum{};
+  double adjustment{};
   int exponent{};
 
   void add(double beam, double incidence, double absorptance) {
@@ -419,16 +420,20 @@ struct FluxSum {
     const double fraction = beam_fraction * incidence_fraction * absorptance_fraction;
     const int term_exponent = a + b + c;
     if (sum == 0.0 || term_exponent > exponent) {
-      sum = std::scalbn(sum, exponent - term_exponent) + fraction;
+      sum = std::scalbn(sum, exponent - term_exponent);
+      adjustment = std::scalbn(adjustment, exponent - term_exponent);
       exponent = term_exponent;
-    } else {
-      sum += std::scalbn(fraction, term_exponent - exponent);
     }
+    // Rescale the correction with the sum when a larger beam changes the exponent.
+    const double term = std::scalbn(fraction, term_exponent - exponent);
+    const double next = sum + term;
+    adjustment += sum >= term ? (sum - next) + term : (term - next) + sum;
+    sum = next;
   }
 
   double value() const {
     if (sum == 0.0) return 0.0;
-    const double result = std::scalbn(sum, exponent);
+    const double result = std::scalbn(sum + adjustment, exponent);
     if (!std::isfinite(result) || result == 0.0)
       throw std::overflow_error("positive absorbed PAR is not representable");
     return result;
