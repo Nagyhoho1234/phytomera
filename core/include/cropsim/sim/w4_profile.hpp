@@ -111,6 +111,7 @@ struct DayDiagnostics {
   double total_demand_ch2o_mg{};
   double total_allocation_ch2o_mg{};
   double closing_reserve_ch2o_mg{};
+  double reserve_exhaustion_roundoff_ch2o_mg{};
 };
 
 struct DayResult {

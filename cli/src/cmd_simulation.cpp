@@ -18,11 +18,11 @@ struct Args {
   bool hash = false;
 };
 Args validate_args, options_args, run_args, metrics_args, mesh_args, scan_args;
+CLI::Option* run_days_option = nullptr;
 void input(CLI::App& a, Args& p) {
   a.add_option("input", p.input)->required();
 }
-cropsim::sim::Simulation load(const std::string& path) {
-  auto j = cropsim::sim::read_document(path);
+cropsim::sim::Simulation load(const std::string& path, const Json& j) {
   const auto format = j.value("format", std::string{});
   if (format == "cropsim-run-2" || format == "cropsim-run-3") return cropsim::sim::Simulation::from_bundle(j);
   auto spec = j.contains("run_spec") ? j["run_spec"] : j;
@@ -38,6 +38,9 @@ cropsim::sim::Simulation load(const std::string& path) {
   cropsim::sim::Simulation s(spec);
   if (j.contains("last_day")) s.run_to(j["last_day"].get<int>());
   return s;
+}
+cropsim::sim::Simulation load(const std::string& path) {
+  return load(path, cropsim::sim::read_document(path));
 }
 void setup_validate(CLI::App& a) {
   input(a, validate_args);
@@ -63,12 +66,16 @@ int options(const cropsim::cli::GlobalOptions&) {
 }
 void setup_run(CLI::App& a) {
   input(a, run_args);
-  a.add_option("--days", run_args.days);
+  run_days_option = a.add_option("--days", run_args.days);
   a.add_option("--out", run_args.out);
   a.add_flag("--hash-every-day", run_args.hash);
 }
 int run(const cropsim::cli::GlobalOptions&) {
-  auto s = load(run_args.input);
+  const auto document = cropsim::cli::read_run_input(run_args.input);
+  const auto target = run_days_option->count() ? std::optional<int>(run_args.days) : std::nullopt;
+  if (const auto w4 = cropsim::cli::try_run_w4(document, run_args.input, target, run_args.out, run_args.hash))
+    return *w4;
+  auto s = load(run_args.input, document);
   s.run_to(run_args.days < 0 ? s.last_day() : run_args.days);
   Json result = s.bundle();
   result["snapshot"] = s.snapshot(s.current_day());
