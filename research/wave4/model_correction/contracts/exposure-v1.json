@@ -1,0 +1,1335 @@
+{
+  "schema_version": 1,
+  "id": "w4-model-correction-exposure-v1",
+  "input_baseline_revision": "167f613967c06b4df087bd5f10f008f77acd404e",
+  "frozen_study": {
+    "delivery_revision": "27c524b4bb4c7b63f4b96761e5ccf95802feefbd",
+    "evaluation_revision": "973835a905acc75a6611a1c4cb98c69daa84e17d",
+    "producer_revision": "93eee1d7aa49cd5258d836703181a02275f51895",
+    "fitting": false,
+    "sensitivity_values_selected_from_results": false,
+    "total_common_residual_rows": 650,
+    "verified_git_blobs": {
+      "research/wave4/public_validation/manifests/inputs.json": {
+        "size_bytes": 4651,
+        "sha256": "fb145ce5c2fc3aae7c1c10f49a691188b0ab59d760c33cefe424c474bca55b74"
+      },
+      "research/wave4/public_validation/manifests/provenance.json": {
+        "size_bytes": 20727,
+        "sha256": "1187054b405293162f6663d817d81374c2951e2b1812d5463fe8c916c2b3479e"
+      },
+      "research/wave4/public_validation/contracts/leaf.json": {
+        "size_bytes": 4385,
+        "sha256": "73db33cf3bbf0d6a9b7da26d527bc7b2fd9a9460b56cf596619a3ecf60e91cf6"
+      },
+      "research/wave4/public_validation/contracts/fruit.json": {
+        "size_bytes": 4444,
+        "sha256": "a44343a68f11817db015dc024318a54dcdc65a08ba460bf8f020d2a781015066"
+      },
+      "research/wave4/public_validation/contracts/dwarf.json": {
+        "size_bytes": 7102,
+        "sha256": "c53bbb5d8145f3d133ba595e629e380d2d98f1c27b6bd25c5e4143bcc08addef"
+      },
+      "research/wave4/public_validation/contracts/agc.json": {
+        "size_bytes": 4682,
+        "sha256": "19873923deed6311dc3947be6168b5c565e445676e87a89f1247b80f677bb934"
+      },
+      "examples/research/public_validation/report/results.json": {
+        "size_bytes": 290097,
+        "sha256": "663c8f6cbcc83248045b7b4f59268713b17bd4877b2d7882db88db3fdad12bc1"
+      },
+      "examples/research/public_validation/report/report-manifest.json": {
+        "size_bytes": 3211,
+        "sha256": "09c11a469515f985b77e4f8b6acb37703c4c05f2dcfce49a3dff49f921b80667"
+      },
+      "examples/research/public_validation/report/index.html": {
+        "size_bytes": 179915,
+        "sha256": "1ba52fbe7db07588c7ef2d1b1d6088ff6c8d11cc640ca3634efaf8fadadf4180"
+      },
+      "examples/research/public_validation/fruit/results/observations.json": {
+        "size_bytes": 213447,
+        "sha256": "6fb99974e154b79a0ba29830ea45cdc00b71e675baf4868b6e0b142341e808ae"
+      },
+      "examples/research/public_validation/dwarf/source_manifest.json": {
+        "size_bytes": 33561,
+        "sha256": "9d2051671785352684f3a11029418ed90954751cf9a3ad7b35f7a0bb3aac93e5"
+      },
+      "examples/research/public_validation/dwarf/source_audit.json": {
+        "size_bytes": 135635,
+        "sha256": "80484add3be1cd2bb159f9286129e91516c1f6362c5d9346b6c488ff2947fe56"
+      },
+      "examples/research/public_validation/dwarf/details.json": {
+        "size_bytes": 611039,
+        "sha256": "7b58c262771ff5823c6e3eed0f4f9536d5f293828c0c8c464bd0335465c5eae6"
+      },
+      "examples/research/public_validation/agc/observations.json": {
+        "size_bytes": 30162,
+        "sha256": "8f0666dc48f6f924a7710f73b3f89bacf0b8a30b698c529df3c8e5f2797444bd"
+      },
+      "examples/research/public_validation/leaf/observations.json": {
+        "size_bytes": 30617,
+        "sha256": "9ec3fc45f081c1d6a401fde7b2d7cd50863fc9378ae69ec3910c454e30e5906a"
+      }
+    }
+  },
+  "prospective_status": {
+    "eligible_cohort_ids": [],
+    "rule": "Require a frozen candidate and a documented independent supported cohort with no outcome use in inspection, calibration, endpoint or candidate selection for that claim.",
+    "known_prior_exposure": "Public availability alone establishes neither analyst exposure nor independence. All previously evaluated and inspected cohorts below are exposed. Partitioning them changes their analytical role but cannot recover blindness.",
+    "model_selection_exposure": "W4-72 preserved fixed coefficients and preset sensitivities. Its outcomes and known support failures motivate W4-73 endpoint and operator choices, which is study-level selection exposure. Record additional endpoint, family, tuning and diagnostic uses in W4-74 candidate manifests.",
+    "retrospective_rule": "Freeze group structure and exclusions. Put every data-driven model selection choice inside grouped training folds and report the scope of source-level prior exposure.",
+    "other_published_candidates": "The Righini 2023 greenhouse pretrial, inventoried treatment aggregates and unverified candidate payloads are outside this input freeze. None is admitted as prospective evidence by this register."
+  },
+  "custody": {
+    "path_base": "project root containing literature/",
+    "digest": "SHA-256 of exact file or decompressed archive-member bytes",
+    "verified_files": {
+      "literature/work/fruit_dataset_audit/AICU/TomQuality.csv": {
+        "size_bytes": 350,
+        "sha256": "c3c3a4acd378713014cebebab638ecff42cca7356db26920bbc0c74c93b00800"
+      },
+      "literature/work/fruit_dataset_audit/Automatoes/TomQuality.csv": {
+        "size_bytes": 348,
+        "sha256": "455c1df31e013c8a60a7d21533f6934f5dd47b2cace110fc034abc15d76a418a"
+      },
+      "literature/work/fruit_dataset_audit/AutonomousGreenhouseChallenge_edition2.7z": {
+        "size_bytes": 8418715,
+        "sha256": "b889e9ab1663fe3b8a90a3dab71d4340a6ecd49492532c43784cc82d799708ca"
+      },
+      "literature/work/fruit_dataset_audit/Digilog/TomQuality.csv": {
+        "size_bytes": 349,
+        "sha256": "ceb23eef1e7a2498d7cd33492e28fb5b8d0a83f070ec4e8fd193c6145bdb5598"
+      },
+      "literature/work/fruit_dataset_audit/IUACAAS/TomQuality.csv": {
+        "size_bytes": 345,
+        "sha256": "49daf76eb94383c29526913d9bfcbd68609202388bc84d443ef74d48789389d8"
+      },
+      "literature/work/fruit_dataset_audit/ReadMe.pdf": {
+        "size_bytes": 733072,
+        "sha256": "e884cc347088bac498b730eaf442ccb9593c7aa84d4f85090b1fe2927646509c"
+      },
+      "literature/work/fruit_dataset_audit/Reference/CropParameters.csv": {
+        "size_bytes": 704,
+        "sha256": "a7083f3355e2a61bc84510cd25e708ca2d833a69f45009e31be1e64010ecf392"
+      },
+      "literature/work/fruit_dataset_audit/Reference/Production.csv": {
+        "size_bytes": 1086,
+        "sha256": "5124bacfd527a155c7fde61762a793a3192546253e9f442b42b7583ba3a69b65"
+      },
+      "literature/work/fruit_dataset_audit/Reference/TomQuality.csv": {
+        "size_bytes": 395,
+        "sha256": "7f15759110c8df57efb376fa6f0808d076fbe143e436059f21b6df2243ac0978"
+      },
+      "literature/work/fruit_dataset_audit/TheAutomators/TomQuality.csv": {
+        "size_bytes": 345,
+        "sha256": "e33a39f1a15186b02e5a19e0e25c995ac0632d27f61d3398039d95748f34333c"
+      },
+      "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/4TU_Datacite.json": {
+        "size_bytes": 13112,
+        "sha256": "f913c1f252d2ff941fb5dac28c0f37bc7a1eec3e531a0aaf2a153fd758526499"
+      },
+      "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Data_dwarftomato.7z": {
+        "size_bytes": 89112,
+        "sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da"
+      },
+      "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_9hyv69sm82-1.zip": {
+        "size_bytes": 33125920,
+        "sha256": "2cbe3ab35aea801321aa00d999addb8bb7b7343436e02c76fc982ec3b63ee332"
+      },
+      "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_Datacite.json": {
+        "size_bytes": 11993,
+        "sha256": "cd230fa1b7e0b714d9308d4be48e1d5cd6d17ce2fbc472df86a3cb7c3c85c452"
+      },
+      "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Righini_2026_104439_NOW.pdf": {
+        "size_bytes": 8756654,
+        "sha256": "ef6d5df0b517fa9f58717e48632e3458b3bd6d029fd3546f029bd2ab024aada5"
+      },
+      "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/WUR_4TU_README.pdf": {
+        "size_bytes": 261824,
+        "sha256": "27086e742775e64518f5e102d20501038a6e3dfde2ce9cb461afbd0576c29ae8"
+      },
+      "diag030_supplementary_data.pdf": {
+        "size_bytes": 8278452,
+        "sha256": "a1eef2ddb43edb19fd26b13bf328fb580f87211b22befba9711428e2b6b1ccbd",
+        "role": "W4 SLA, physical page 9 equation 20"
+      },
+      "diag030.pdf": {
+        "size_bytes": 1750821,
+        "sha256": "311df5dee2beb119ff8fb1de9b14c06c5a4cee1efce41a0fdd38937087d6a01a",
+        "role": "Butturini et al., follow-up"
+      },
+      "literature/addendum-2/accepted/A2-008.pdf": {
+        "size_bytes": 2230894,
+        "sha256": "399addf05fd1d4e397ef2dae79ee855d8036af880df0250a5afa0a7f34cb4656",
+        "role": "Butturini et al., experiments"
+      },
+      "literature/work/recovery_2026-12-02/downloads_0/17947135e0cb - core_tomato-056 _ Development and dry matter distribution in glasshouse tomato _ a quantitative appr.pdf": {
+        "size_bytes": 8021488,
+        "sha256": "699212ee77083ab077b631afec902b946d00653b4fa3d97c893bb83c7138f52d",
+        "role": "de Koning, physical pages 82-88 and 165"
+      },
+      "literature/addendum/pdf/T4_tomato_models/Fink_2023_tomato_models_comparison.pdf": {
+        "size_bytes": 200448,
+        "sha256": "b9720b1bc11d560ded242d1ffd3740b03cacf1f6b952a758caa8af2ee906614b",
+        "role": "TheAutomators previous comparison, physical page 4"
+      },
+      "literature/work/agc_public_validation_now/downloads/9effdf09ed5f - Cherry Tomato Production in Intelligent Greenhouses.pdf": {
+        "size_bytes": 13002462,
+        "sha256": "f172855a9460b3ecec7ff7bad6c497895702a38de9fcc58bc23b1eccece5bad7",
+        "role": "Hemming et al., calibration and Axiany trial, physical pages 6-7"
+      }
+    },
+    "sources": {
+      "mendeley": {
+        "id": "leaf_fruit",
+        "version": 1,
+        "doi": "10.17632/9hyv69sm82.1",
+        "title": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset",
+        "creators": [
+          "Salagovic, Jakub",
+          "Verboven, Pieter",
+          "Hertog, Maarten",
+          "Van de Poel, Bram",
+          "Nicolai, Bart"
+        ],
+        "dataset_license": "cc-by-4.0",
+        "metadata_url": "https://api.datacite.org/dois/10.17632/9hyv69sm82.1",
+        "paper_doi": "10.1016/j.compag.2025.110346",
+        "archive": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_9hyv69sm82-1.zip",
+        "verified_members": {
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/2020a_fruit.csv": {
+            "size_bytes": 21148,
+            "sha256": "e90ed6bae44c042c465d8556ec1bb9a3538ba615659337a7bc609cecca7617c1"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/2020b_fruit.csv": {
+            "size_bytes": 21210,
+            "sha256": "e51f9688276fa516fec86ceebb4a6d0b49c6298c7bfdb2789194d2aee9591d53"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Fruit_2020.xlsx": {
+            "size_bytes": 30039,
+            "sha256": "ecaa11bf575de436bffa23e2a3393e90f6c736ea2b562b691a0fe1a82062d129"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Growth_2020.xlsx": {
+            "size_bytes": 29433,
+            "sha256": "4310c1356f1d84815aee03afa41a18f4a0812c02ef74e9bdf4a58c22bb16a83b"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Info.xlsx": {
+            "size_bytes": 9386,
+            "sha256": "6ab5814e062477c73833ad4fc1e70d5d21d807f89619f0b7def333a5a2b62020"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/LA_2019.xlsx": {
+            "size_bytes": 28683,
+            "sha256": "256cfa31a4c48768122670e3ccd04ac506be05c51e9c0f799bc3e37a359b1927"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/LAI_2020.xlsx": {
+            "size_bytes": 10676,
+            "sha256": "c51d26bfa574fe69172b71a058141371203004b20f361d8100a5e6713ae63577"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/Info.xlsx": {
+            "size_bytes": 8764,
+            "sha256": "e762ef90576847fcacd7e6cd073187f7a3099177118fd88ced6769edc4179e1b"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/LA_2021.xlsx": {
+            "size_bytes": 12646,
+            "sha256": "2324018abb816f911314b0c198eced9755d4b8cad7a1423f61121a25a50b56ed"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/Leaves_2021.xlsx": {
+            "size_bytes": 16990,
+            "sha256": "a3740019cd8e409f75d2313f653c2f14ab4013742829e2a4432cd1624faccaae"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/PlantGrowth_2021.xlsx": {
+            "size_bytes": 24493,
+            "sha256": "ed55497eb34c8d1a99d9b2863dfa6a5c7b394907cd115acf2f72af8755da1757"
+          },
+          "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/Stem_2021.xlsx": {
+            "size_bytes": 11097,
+            "sha256": "9110b60c3dd6fb080f49ab5e03342fbafadedfc6fba1ea0340160e4aa2758491"
+          }
+        }
+      },
+      "dwarf": {
+        "id": "dwarf",
+        "version": 1,
+        "doi": "10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c.v1",
+        "title": "Dwarf tomato trials in a research vertical farm facility: climate, yield and crop related data",
+        "creators": [
+          "Righini, Isabella",
+          "S. (Silke) Hemming",
+          "Stanghellini, Cecilia",
+          "Graamans, Luuk",
+          "Marcelis, Leo F. M."
+        ],
+        "dataset_license": "cc-by-4.0",
+        "metadata_url": "https://api.datacite.org/dois/10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c",
+        "paper_doi": "10.1016/j.biosystemseng.2026.104439",
+        "archive": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Data_dwarftomato.7z",
+        "verified_members": {
+          "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv": {
+            "size_bytes": 5531,
+            "sha256": "a20a7b9a342024c0f69cda90dbaa83d78eb03f753afb892107c0d42165e960c8"
+          },
+          "Dataset1_Orange/IndoorClimate_Exp2022_2219_348.csv": {
+            "size_bytes": 96680,
+            "sha256": "5e2601d13f6c90af472925467ca367ea0294c4410c9fca4ee5825b87e2366f99"
+          },
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv": {
+            "size_bytes": 782,
+            "sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa"
+          },
+          "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv": {
+            "size_bytes": 5388,
+            "sha256": "eaa1dd89dd92fa815db796fd34fdd06205b8260e312c479293219ec0f72e6dae"
+          },
+          "Dataset1_Red/IndoorClimate_Exp2022_2219_348.csv": {
+            "size_bytes": 96680,
+            "sha256": "5e2601d13f6c90af472925467ca367ea0294c4410c9fca4ee5825b87e2366f99"
+          },
+          "Dataset1_Red/Production_Exp2022_2219_348_red.csv": {
+            "size_bytes": 876,
+            "sha256": "a271f450e8c6ec6e4777675956e3b3b504937024d553ddd51dd7590ccad8c1c2"
+          },
+          "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv": {
+            "size_bytes": 5595,
+            "sha256": "0dd677858010547dd659eee6cff1e3e13b88a425227cca680e6ad7b4b7a212f7"
+          },
+          "Dataset1a_Orange/IndoorClimate_Exp2022_2219_697.csv": {
+            "size_bytes": 88872,
+            "sha256": "b72eb994f40d0b4b962c2aed99ab751a6c3c15d901a2b57ca652b08bd98fe4ee"
+          },
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv": {
+            "size_bytes": 958,
+            "sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4"
+          },
+          "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv": {
+            "size_bytes": 5448,
+            "sha256": "f0d9c35089c4e3ad018b1adef49525adc8ceb0f2abf77b2036405b99a27db29b"
+          },
+          "Dataset1a_Red/IndoorClimate_Exp2022_2219_697.csv": {
+            "size_bytes": 88872,
+            "sha256": "b72eb994f40d0b4b962c2aed99ab751a6c3c15d901a2b57ca652b08bd98fe4ee"
+          },
+          "Dataset1a_Red/Production_Exp2022_2219_697_red.csv": {
+            "size_bytes": 878,
+            "sha256": "cb7d4b362d2de533feda541a7e414e99761521649432d06876774892576923b2"
+          },
+          "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv": {
+            "size_bytes": 5574,
+            "sha256": "1a14fba763feea4d43366da949f6eed573f58b43f9de6ff8fbd905fa85142968"
+          },
+          "Dataset2_Orange/IndoorClimate_Exp2022_2724_348.csv": {
+            "size_bytes": 82405,
+            "sha256": "daed105a60c42210f426ca2d0c026bd1067164cf1cd46c2f7f9033acd21e5b14"
+          },
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv": {
+            "size_bytes": 756,
+            "sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9"
+          },
+          "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv": {
+            "size_bytes": 5431,
+            "sha256": "7390fcff6e6e1d739db1a05a8f4220193d8a03e77344354a371ed4ff15a0903d"
+          },
+          "Dataset2_Red/IndoorClimate_Exp2022_2724_348.csv": {
+            "size_bytes": 82405,
+            "sha256": "daed105a60c42210f426ca2d0c026bd1067164cf1cd46c2f7f9033acd21e5b14"
+          },
+          "Dataset2_Red/Production_Exp2022_2724_348_red.csv": {
+            "size_bytes": 994,
+            "sha256": "b7fede591261f69f38a775f02e15dafae038c3cae7827f6e9bc708136f650133"
+          },
+          "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv": {
+            "size_bytes": 5607,
+            "sha256": "b1f22f6afa188692359486459511db1d072ba55232bc92e88028803278ab4a5a"
+          },
+          "Dataset2a_Orange/IndoorClimate_Exp2022_2724_697.csv": {
+            "size_bytes": 82143,
+            "sha256": "0ccbd946c76d77e59b5a2128b0dd19cdb1afc6d21f4e1d3854ded06483f25cf7"
+          },
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv": {
+            "size_bytes": 981,
+            "sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118"
+          },
+          "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv": {
+            "size_bytes": 5483,
+            "sha256": "7fa8f4c5f6983beee4762aad4854be3c028a3afcda2c0ea49974eb2c885aaf00"
+          },
+          "Dataset2a_Red/IndoorClimate_Exp2022_2724_697.csv": {
+            "size_bytes": 82143,
+            "sha256": "0ccbd946c76d77e59b5a2128b0dd19cdb1afc6d21f4e1d3854ded06483f25cf7"
+          },
+          "Dataset2a_Red/Production_Exp2022_2724_697_red.csv": {
+            "size_bytes": 1121,
+            "sha256": "38d8d2ba8d95887ca40a6d6b62ab795828bb00c09034f1e1aaead4af46810e2d"
+          },
+          "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv": {
+            "size_bytes": 4580,
+            "sha256": "6dbf7586e2bc6a37d92d41ee1964fe469fbcf40621f38f5ec26687c48d1acfc4"
+          },
+          "Dataset3_Orange/IndoorClimate_Exp2021_3225_348.csv": {
+            "size_bytes": 94244,
+            "sha256": "3c4dcd4235504b21542d489a8be9c0c87951071935238e4348ed6cb5025ca6e9"
+          },
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv": {
+            "size_bytes": 882,
+            "sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6"
+          },
+          "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv": {
+            "size_bytes": 4502,
+            "sha256": "5ef57a5fa3a2959809c82806541d888ffdd50bf1053bd8deff5cee993fe239e3"
+          },
+          "Dataset3_Red/IndoorClimate_Exp2021_3225_348.csv": {
+            "size_bytes": 94244,
+            "sha256": "3c4dcd4235504b21542d489a8be9c0c87951071935238e4348ed6cb5025ca6e9"
+          },
+          "Dataset3_Red/Production_Exp2021_3225_348_red.csv": {
+            "size_bytes": 856,
+            "sha256": "669618f6dcf174d69bf9588c3fbf1ede673d73860e65a3cebf45039fd1336aaf"
+          },
+          "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv": {
+            "size_bytes": 4766,
+            "sha256": "c694e3b336d25671c7128556ac7fbfb79323616d9455924defc044bb5c7d6730"
+          },
+          "Dataset3a_Orange/IndoorClimate_Exp2021_3225_697.csv": {
+            "size_bytes": 94715,
+            "sha256": "d074f31d8ae3337366b8342b13981614ce2b067037b6815d39d0ae798bee1555"
+          },
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv": {
+            "size_bytes": 613,
+            "sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7"
+          },
+          "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv": {
+            "size_bytes": 4518,
+            "sha256": "811f42f22dd3a113ad334f2e08c3d32ad4f965480c0424b391c78c5ddcecffed"
+          },
+          "Dataset3a_Red/IndoorClimate_Exp2021_3225_697.csv": {
+            "size_bytes": 94715,
+            "sha256": "d074f31d8ae3337366b8342b13981614ce2b067037b6815d39d0ae798bee1555"
+          },
+          "Dataset3a_Red/Production_Exp2021_3225_697_red.csv": {
+            "size_bytes": 914,
+            "sha256": "806cfbd5605dac232f2e2b729ca53d24c9e531e6c5cefa4d4e934d511509d08e"
+          },
+          "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv": {
+            "size_bytes": 4640,
+            "sha256": "df302c0584367200bd96c2cd8cb949431eb693470c65a1e10f60217c71b429dc"
+          },
+          "Dataset4_Orange/IndoorClimate_Exp2021_1815_488.csv": {
+            "size_bytes": 129714,
+            "sha256": "a054d1284d90716b9500aa09420a72e48fd409149f020d449d6d966048f4b4f9"
+          },
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv": {
+            "size_bytes": 927,
+            "sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee"
+          },
+          "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv": {
+            "size_bytes": 4448,
+            "sha256": "7f6829e1a196e401beb19f20090145510e429ff8e86b1bc850e2bb87f4c56f41"
+          },
+          "Dataset4_Red/IndoorClimate_Exp2021_1815_488.csv": {
+            "size_bytes": 129714,
+            "sha256": "a054d1284d90716b9500aa09420a72e48fd409149f020d449d6d966048f4b4f9"
+          },
+          "Dataset4_Red/Production_Exp2021_1815_488_red.csv": {
+            "size_bytes": 862,
+            "sha256": "a975a43373540335bb33e27d76acae18d11516c254e659b9927481850a443869"
+          }
+        }
+      },
+      "agc": {
+        "id": "agc",
+        "version": 2,
+        "doi": "10.4121/uuid:88d22c60-21b3-4ea8-90db-20249a5be2a7",
+        "title": "Autonomous Greenhouse Challenge, Second Edition (2019)",
+        "creators": [
+          "Hemming, S. (Silke)",
+          "de Zwart, H.F. (Feije)",
+          "Elings, A. (Anne)",
+          "Petropoulou, A. (Anna)",
+          "Righini, Isabella"
+        ],
+        "dataset_license": "cc0-1.0",
+        "metadata_url": "https://api.datacite.org/dois/10.4121/uuid:88d22c60-21b3-4ea8-90db-20249a5be2a7",
+        "paper_doi": "10.3390/s20226430",
+        "archive": "literature/work/fruit_dataset_audit/AutonomousGreenhouseChallenge_edition2.7z",
+        "verified_members": {
+          "AICU/TomQuality.csv": {
+            "size_bytes": 350,
+            "sha256": "c3c3a4acd378713014cebebab638ecff42cca7356db26920bbc0c74c93b00800"
+          },
+          "Automatoes/TomQuality.csv": {
+            "size_bytes": 348,
+            "sha256": "455c1df31e013c8a60a7d21533f6934f5dd47b2cace110fc034abc15d76a418a"
+          },
+          "Digilog/TomQuality.csv": {
+            "size_bytes": 349,
+            "sha256": "ceb23eef1e7a2498d7cd33492e28fb5b8d0a83f070ec4e8fd193c6145bdb5598"
+          },
+          "IUACAAS/TomQuality.csv": {
+            "size_bytes": 345,
+            "sha256": "49daf76eb94383c29526913d9bfcbd68609202388bc84d443ef74d48789389d8"
+          },
+          "ReadMe.pdf": {
+            "size_bytes": 733072,
+            "sha256": "e884cc347088bac498b730eaf442ccb9593c7aa84d4f85090b1fe2927646509c"
+          },
+          "Reference/TomQuality.csv": {
+            "size_bytes": 395,
+            "sha256": "7f15759110c8df57efb376fa6f0808d076fbe143e436059f21b6df2243ac0978"
+          },
+          "TheAutomators/TomQuality.csv": {
+            "size_bytes": 345,
+            "sha256": "e33a39f1a15186b02e5a19e0e25c995ac0632d27f61d3398039d95748f34333c"
+          },
+          "Reference/CropParameters.csv": {
+            "size_bytes": 704,
+            "sha256": "a7083f3355e2a61bc84510cd25e708ca2d833a69f45009e31be1e64010ecf392"
+          },
+          "Reference/Production.csv": {
+            "size_bytes": 1086,
+            "sha256": "5124bacfd527a155c7fde61762a793a3192546253e9f442b42b7583ba3a69b65"
+          }
+        }
+      }
+    }
+  },
+  "cohort_register": {
+    "dwarf": {
+      "source_id": "dwarf",
+      "site": "Wageningen research vertical farm climate chambers, Netherlands",
+      "grouping": "Harvest rows within a reported assay week share a cultivar and folder. Plants are destructive subsamples nested within date, cultivar and folder. Cultivars share the folder climate, and low/high DLI pairings reuse chamber and year. Keep cultivar responses separate and preserve dependence at chamber-year level for splits where both DLI roles enter. Temperature and chamber/year are confounded. All chamber cohorts share facility and study.",
+      "endpoints": {
+        "dwarf_fruit_dmc": "Harvested fully ripe whole-fruit sampled DW/FW ratio, percentage points. Weekly ten-fruit assay reported in paper; deposited production rows can repeat the assay. Preserve distinct DMC tokens within cultivar/folder/week and take their median under the frozen rule. Derived cumulative dry yield uses the same DMC.",
+        "dwarf_foliage_area_capacity": "Same-sample one-sided directly measured foliage area in cm2 per plant conditional on total measured leaf DW in g per plant. Tissue and blade-only cases are capacity screens.",
+        "dwarf_standing_fruit_capacity": "Standing ripe plus green fruit count per plant, conditioned on covered temperature history for a clock/inventory capacity screen. Keep damaged and harvested fruit out."
+      },
+      "exclusions": [
+        "Exclude all 165 Stage I rows from scoring. The 82 distinct recorded seedling signatures include 36 spanning both published roles. Seedlings may document initialization. Later reused sample numbers do not identify a longitudinal plant.",
+        "Withhold ambiguous ripe/green class DW fields and reported calculated totals. 25 of 282 complete component-plus-total rows differ by more than 0.6 g, with a maximum of 14.95 g. Preserve original values and discrepancy flags.",
+        "Exclude 84 terminal Stage V rows from chronological analysis because forcing has ended. Eligible static same-row foliage can include Stage V.",
+        "Require eligible positive harvest DMC, FW and counts. Keep raw tokens, skip missing values and do not treat multiple harvest rows or alternative week starts as new assays.",
+        "For primary standing counts require component agreement with a present reported total and preserve component-only sensitivity. Require full observed hourly forcing up to target, and check eligibility of adjacent-day sensitivities.",
+        "Omit precomputed SLA and unresolved cumulative PAR from scored operands."
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "Dataset1_Red",
+          "cultivar": "F12414",
+          "source_folder_label": "Red",
+          "fruit_type": "determinate plum",
+          "folder_number": "1",
+          "year": 2022,
+          "chamber": 1,
+          "chamber_year_group": "2022/chamber-1",
+          "shared_climate_group": "folder-1",
+          "nominal_mean_daily_temperature_C": 20.8,
+          "dli_mol_par_m2_d": 17.5,
+          "publication_role": "published_model_calibration",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "low-DLI reference diagnostics",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 0,
+            "dwarf_foliage_area_capacity": 0,
+            "dwarf_standing_fruit_capacity": 0
+          },
+          "model_correction_role": "preserved calibration role subject to endpoint admission",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv",
+            "Dataset1_Red/IndoorClimate_Exp2022_2219_348.csv",
+            "Dataset1_Red/Production_Exp2022_2219_348_red.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset1_Orange",
+          "cultivar": "F13469B",
+          "source_folder_label": "Orange",
+          "fruit_type": "determinate cherry",
+          "folder_number": "1",
+          "year": 2022,
+          "chamber": 1,
+          "chamber_year_group": "2022/chamber-1",
+          "shared_climate_group": "folder-1",
+          "nominal_mean_daily_temperature_C": 20.8,
+          "dli_mol_par_m2_d": 17.5,
+          "publication_role": "published_model_calibration",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "low-DLI reference diagnostics",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 0,
+            "dwarf_foliage_area_capacity": 0,
+            "dwarf_standing_fruit_capacity": 0
+          },
+          "model_correction_role": "preserved calibration role subject to endpoint admission",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv",
+            "Dataset1_Orange/IndoorClimate_Exp2022_2219_348.csv",
+            "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset1a_Red",
+          "cultivar": "F12414",
+          "source_folder_label": "Red",
+          "fruit_type": "determinate plum",
+          "folder_number": "1a",
+          "year": 2022,
+          "chamber": 1,
+          "chamber_year_group": "2022/chamber-1",
+          "shared_climate_group": "folder-1a",
+          "nominal_mean_daily_temperature_C": 20.8,
+          "dli_mol_par_m2_d": 35.1,
+          "publication_role": "published_model_validation",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "high-DLI primary fixed transfer",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 7,
+            "dwarf_foliage_area_capacity": 24,
+            "dwarf_standing_fruit_capacity": 17
+          },
+          "model_correction_role": "exposed high-DLI challenge",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv",
+            "Dataset1a_Red/IndoorClimate_Exp2022_2219_697.csv",
+            "Dataset1a_Red/Production_Exp2022_2219_697_red.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset1a_Orange",
+          "cultivar": "F13469B",
+          "source_folder_label": "Orange",
+          "fruit_type": "determinate cherry",
+          "folder_number": "1a",
+          "year": 2022,
+          "chamber": 1,
+          "chamber_year_group": "2022/chamber-1",
+          "shared_climate_group": "folder-1a",
+          "nominal_mean_daily_temperature_C": 20.8,
+          "dli_mol_par_m2_d": 35.1,
+          "publication_role": "published_model_validation",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "high-DLI primary fixed transfer",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 7,
+            "dwarf_foliage_area_capacity": 24,
+            "dwarf_standing_fruit_capacity": 17
+          },
+          "model_correction_role": "exposed high-DLI challenge",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv",
+            "Dataset1a_Orange/IndoorClimate_Exp2022_2219_697.csv",
+            "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset2_Red",
+          "cultivar": "F12414",
+          "source_folder_label": "Red",
+          "fruit_type": "determinate plum",
+          "folder_number": "2",
+          "year": 2022,
+          "chamber": 2,
+          "chamber_year_group": "2022/chamber-2",
+          "shared_climate_group": "folder-2",
+          "nominal_mean_daily_temperature_C": 25.7,
+          "dli_mol_par_m2_d": 17.5,
+          "publication_role": "published_model_calibration",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "low-DLI reference diagnostics",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 0,
+            "dwarf_foliage_area_capacity": 0,
+            "dwarf_standing_fruit_capacity": 0
+          },
+          "model_correction_role": "preserved calibration role subject to endpoint admission",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv",
+            "Dataset2_Red/IndoorClimate_Exp2022_2724_348.csv",
+            "Dataset2_Red/Production_Exp2022_2724_348_red.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset2_Orange",
+          "cultivar": "F13469B",
+          "source_folder_label": "Orange",
+          "fruit_type": "determinate cherry",
+          "folder_number": "2",
+          "year": 2022,
+          "chamber": 2,
+          "chamber_year_group": "2022/chamber-2",
+          "shared_climate_group": "folder-2",
+          "nominal_mean_daily_temperature_C": 25.7,
+          "dli_mol_par_m2_d": 17.5,
+          "publication_role": "published_model_calibration",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "low-DLI reference diagnostics",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 0,
+            "dwarf_foliage_area_capacity": 0,
+            "dwarf_standing_fruit_capacity": 0
+          },
+          "model_correction_role": "preserved calibration role subject to endpoint admission",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv",
+            "Dataset2_Orange/IndoorClimate_Exp2022_2724_348.csv",
+            "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset2a_Red",
+          "cultivar": "F12414",
+          "source_folder_label": "Red",
+          "fruit_type": "determinate plum",
+          "folder_number": "2a",
+          "year": 2022,
+          "chamber": 2,
+          "chamber_year_group": "2022/chamber-2",
+          "shared_climate_group": "folder-2a",
+          "nominal_mean_daily_temperature_C": 25.7,
+          "dli_mol_par_m2_d": 35.1,
+          "publication_role": "published_model_validation",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "high-DLI primary fixed transfer",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 7,
+            "dwarf_foliage_area_capacity": 24,
+            "dwarf_standing_fruit_capacity": 12
+          },
+          "model_correction_role": "exposed high-DLI challenge",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv",
+            "Dataset2a_Red/IndoorClimate_Exp2022_2724_697.csv",
+            "Dataset2a_Red/Production_Exp2022_2724_697_red.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset2a_Orange",
+          "cultivar": "F13469B",
+          "source_folder_label": "Orange",
+          "fruit_type": "determinate cherry",
+          "folder_number": "2a",
+          "year": 2022,
+          "chamber": 2,
+          "chamber_year_group": "2022/chamber-2",
+          "shared_climate_group": "folder-2a",
+          "nominal_mean_daily_temperature_C": 25.7,
+          "dli_mol_par_m2_d": 35.1,
+          "publication_role": "published_model_validation",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "high-DLI primary fixed transfer",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 7,
+            "dwarf_foliage_area_capacity": 24,
+            "dwarf_standing_fruit_capacity": 18
+          },
+          "model_correction_role": "exposed high-DLI challenge",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv",
+            "Dataset2a_Orange/IndoorClimate_Exp2022_2724_697.csv",
+            "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset3_Red",
+          "cultivar": "F12414",
+          "source_folder_label": "Red",
+          "fruit_type": "determinate plum",
+          "folder_number": "3",
+          "year": 2021,
+          "chamber": 1,
+          "chamber_year_group": "2021/chamber-1",
+          "shared_climate_group": "folder-3",
+          "nominal_mean_daily_temperature_C": 29.1,
+          "dli_mol_par_m2_d": 17.5,
+          "publication_role": "published_model_calibration",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "low-DLI reference diagnostics",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 0,
+            "dwarf_foliage_area_capacity": 0,
+            "dwarf_standing_fruit_capacity": 0
+          },
+          "model_correction_role": "preserved calibration role subject to endpoint admission",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv",
+            "Dataset3_Red/IndoorClimate_Exp2021_3225_348.csv",
+            "Dataset3_Red/Production_Exp2021_3225_348_red.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset3_Orange",
+          "cultivar": "F13469B",
+          "source_folder_label": "Orange",
+          "fruit_type": "determinate cherry",
+          "folder_number": "3",
+          "year": 2021,
+          "chamber": 1,
+          "chamber_year_group": "2021/chamber-1",
+          "shared_climate_group": "folder-3",
+          "nominal_mean_daily_temperature_C": 29.1,
+          "dli_mol_par_m2_d": 17.5,
+          "publication_role": "published_model_calibration",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "low-DLI reference diagnostics",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 0,
+            "dwarf_foliage_area_capacity": 0,
+            "dwarf_standing_fruit_capacity": 0
+          },
+          "model_correction_role": "preserved calibration role subject to endpoint admission",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv",
+            "Dataset3_Orange/IndoorClimate_Exp2021_3225_348.csv",
+            "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset3a_Red",
+          "cultivar": "F12414",
+          "source_folder_label": "Red",
+          "fruit_type": "determinate plum",
+          "folder_number": "3a",
+          "year": 2021,
+          "chamber": 1,
+          "chamber_year_group": "2021/chamber-1",
+          "shared_climate_group": "folder-3a",
+          "nominal_mean_daily_temperature_C": 29.1,
+          "dli_mol_par_m2_d": 35.1,
+          "publication_role": "published_model_validation",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "high-DLI primary fixed transfer",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 9,
+            "dwarf_foliage_area_capacity": 18,
+            "dwarf_standing_fruit_capacity": 12
+          },
+          "model_correction_role": "exposed high-DLI challenge",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv",
+            "Dataset3a_Red/IndoorClimate_Exp2021_3225_697.csv",
+            "Dataset3a_Red/Production_Exp2021_3225_697_red.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset3a_Orange",
+          "cultivar": "F13469B",
+          "source_folder_label": "Orange",
+          "fruit_type": "determinate cherry",
+          "folder_number": "3a",
+          "year": 2021,
+          "chamber": 1,
+          "chamber_year_group": "2021/chamber-1",
+          "shared_climate_group": "folder-3a",
+          "nominal_mean_daily_temperature_C": 29.1,
+          "dli_mol_par_m2_d": 35.1,
+          "publication_role": "published_model_validation",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "high-DLI primary fixed transfer",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 4,
+            "dwarf_foliage_area_capacity": 18,
+            "dwarf_standing_fruit_capacity": 12
+          },
+          "model_correction_role": "exposed high-DLI challenge",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv",
+            "Dataset3a_Orange/IndoorClimate_Exp2021_3225_697.csv",
+            "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset4_Red",
+          "cultivar": "F12414",
+          "source_folder_label": "Red",
+          "fruit_type": "determinate plum",
+          "folder_number": "4",
+          "year": 2021,
+          "chamber": 2,
+          "chamber_year_group": "2021/chamber-2",
+          "shared_climate_group": "folder-4",
+          "nominal_mean_daily_temperature_C": 16.3,
+          "dli_mol_par_m2_d": 17.5,
+          "publication_role": "published_model_calibration",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "low-DLI reference diagnostics",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 0,
+            "dwarf_foliage_area_capacity": 0,
+            "dwarf_standing_fruit_capacity": 0
+          },
+          "model_correction_role": "preserved calibration role subject to endpoint admission",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv",
+            "Dataset4_Red/IndoorClimate_Exp2021_1815_488.csv",
+            "Dataset4_Red/Production_Exp2021_1815_488_red.csv"
+          ]
+        },
+        {
+          "cohort_id": "Dataset4_Orange",
+          "cultivar": "F13469B",
+          "source_folder_label": "Orange",
+          "fruit_type": "determinate cherry",
+          "folder_number": "4",
+          "year": 2021,
+          "chamber": 2,
+          "chamber_year_group": "2021/chamber-2",
+          "shared_climate_group": "folder-4",
+          "nominal_mean_daily_temperature_C": 16.3,
+          "dli_mol_par_m2_d": 17.5,
+          "publication_role": "published_model_calibration",
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 source audit",
+            "W4-72 independent reconstruction"
+          ],
+          "w4_72_role": "low-DLI reference diagnostics",
+          "w4_72_published_residual_counts": {
+            "dwarf_fruit_dmc": 0,
+            "dwarf_foliage_area_capacity": 0,
+            "dwarf_standing_fruit_capacity": 0
+          },
+          "model_correction_role": "preserved calibration role subject to endpoint admission",
+          "prospective_eligible": false,
+          "source_members": [
+            "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv",
+            "Dataset4_Orange/IndoorClimate_Exp2021_1815_488.csv",
+            "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv"
+          ]
+        }
+      ]
+    },
+    "hoogstraten_fruit": {
+      "source_id": "mendeley",
+      "observation_unit": "Destructive whole fruit identified by date, DAA, zone, truss position and sampling number. Dates nest in an inferred anthesis wave. Hold both zones, positions and sample rows together by date. Both waves share site-year and may share plants. Sampling number is not a persistent plant or fruit ID.",
+      "endpoints": {
+        "diameter_mm_given_fw": "Measured maximum whole-fruit diameter in mm conditional on same-fruit FW in g. Axis and measurement precision unresolved.",
+        "total_dry_weight_g_given_fw": "Measured total whole-fruit DW in g conditional on same-fruit FW in g. Drying method, composition and ripeness for a specific sample are unresolved. Total DW is a measured assay rather than an identified structural mass."
+      },
+      "exclusions": [
+        "Use the Data sheet positive complete triplets once. CSVs repeat all 429 rows of the workbook. Preserve the 199 diameter/FW-only records and 64 without the three observations as exclusions from the frozen pair population.",
+        "Do not infer light treatment from C/W codes or cultivar from a cohort label. Do not join the 2020 fruit to 2021 Leuven leaves.",
+        "Report the historical 75 g ceiling and support counts separately from the observed ranges. New operators need independently reviewed support rules and explicit out-of-domain behavior."
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "hoogstraten-2020-summer",
+          "site": "Proefcentrum Hoogstraten, Belgium",
+          "cultivar": null,
+          "wave": "summer",
+          "inferred_anthesis_date": "2020-06-08",
+          "dates_with_complete_triplets": [
+            "2020-06-29",
+            "2020-07-06",
+            "2020-07-13",
+            "2020-07-20",
+            "2020-08-03",
+            "2020-08-10",
+            "2020-08-17"
+          ],
+          "complete_triplets": 82,
+          "observed_fw_range_g": [
+            34.7,
+            206.52
+          ],
+          "complete_triplets_at_or_below_historical_75g_support": 12,
+          "source_members": [
+            "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Fruit_2020.xlsx",
+            "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Info.xlsx",
+            "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/2020a_fruit.csv"
+          ],
+          "publication_exposure": "Deposit accompanies the published xylem model. Endpoint-level author calibration roles for these waves remain unresolved.",
+          "analyst_exposures": [
+            "W4-70 pairs and ranges",
+            "W4-71 admission",
+            "W4-72 sample residuals and sensitivity analysis"
+          ],
+          "w4_72_role": "reference diagnostics",
+          "w4_72_published_residual_counts": {
+            "diameter_mm_given_fw": 82,
+            "total_dry_weight_g_given_fw": 82
+          },
+          "prospective_eligible": false
+        },
+        {
+          "cohort_id": "hoogstraten-2020-fall",
+          "site": "Proefcentrum Hoogstraten, Belgium",
+          "cultivar": null,
+          "wave": "fall",
+          "inferred_anthesis_date": "2020-09-01",
+          "dates_with_complete_triplets": [
+            "2020-09-18",
+            "2020-09-25",
+            "2020-09-29",
+            "2020-10-05",
+            "2020-10-15",
+            "2020-10-22",
+            "2020-10-29"
+          ],
+          "complete_triplets": 84,
+          "observed_fw_range_g": [
+            30.31,
+            201.36
+          ],
+          "complete_triplets_at_or_below_historical_75g_support": 22,
+          "source_members": [
+            "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Fruit_2020.xlsx",
+            "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Info.xlsx",
+            "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/2020b_fruit.csv"
+          ],
+          "publication_exposure": "Deposit accompanies the published xylem model. Endpoint-level author calibration roles for these waves remain unresolved.",
+          "analyst_exposures": [
+            "W4-70 pairs and ranges",
+            "W4-71 admission",
+            "W4-72 sample residuals and sensitivity analysis"
+          ],
+          "w4_72_role": "reserved fixed transfer",
+          "w4_72_published_residual_counts": {
+            "diameter_mm_given_fw": 84,
+            "total_dry_weight_g_given_fw": 84
+          },
+          "prospective_eligible": false
+        }
+      ]
+    },
+    "leuven_leaf": {
+      "source_id": "mendeley",
+      "cohort_id": "leuven-2021-leaf",
+      "site": "KU Leuven Heverlee greenhouse, Belgium",
+      "cultivar": null,
+      "source_members": [
+        "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/LA_2021.xlsx",
+        "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/Info.xlsx",
+        "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/Leaves_2021.xlsx"
+      ],
+      "endpoint": "Reported leaf area in m2 versus generous transferred capacity conditional on total measured leaf DW in g. Area convention, tissue partition and drying method are unresolved.",
+      "grouping": {
+        "dap": [
+          46,
+          57,
+          71,
+          85
+        ],
+        "plant_date_groups": 13,
+        "site_seasons": 1,
+        "scored_leaves": 51
+      },
+      "grouping_notes": "Leaves nest within plant and destructive sampling date. Keep shared plant-date keys and date clusters intact. The DAP-71 ambiguity affects 12 leaves.",
+      "exclusions": [
+        "Use the area workbook once. The mass workbook reproduces 39 exact keys and masses and 12 DAP-71 same-plant mass pairs under suffix labels. Keep mass-only rows outside the paired endpoint.",
+        "Preserve the predeclared whole-date DAP-71 omission as sensitivity rather than an independent evaluation."
+      ],
+      "publication_exposure": "Deposit accompanies the published xylem model. Endpoint-level calibration use of these exact leaf observations remains unresolved.",
+      "analyst_exposures": [
+        "W4-70 pairing review",
+        "W4-71 admission",
+        "W4-72 grouped capacity and sensitivity scoring"
+      ],
+      "w4_72_role": "single evaluation cohort",
+      "w4_72_published_residual_counts": {
+        "leaf_area_upper_bound": 51
+      },
+      "prospective_eligible": false
+    },
+    "agc_axiany": {
+      "source_id": "agc",
+      "site_season": "Bleiswijk, Netherlands, 2019-2020",
+      "cultivar": "Axiany",
+      "rootstock": "Maxifort",
+      "observation_unit": "Dated compartment laboratory summary, whole-fruit dry matter as percent FW. Reference is one managed crop. Individual assay sample size, dispersion, fruit selection, grade, ripeness subclass, storage and drying protocol are not recoverable from the CSV.",
+      "grouping": "Preserve site-season, compartment, date, and any documented harvest window, grade or ripeness. Unknown quality-sample grade and ripeness remain unknown. Compartment management regimes share a campaign and dates. Neither dates nor commercial production grades create independent crop replications.",
+      "exclusions": [
+        "Use positional fields per README for the Reference merged Weight/DMC header. Do not impute missing DMC on the first two dates in any compartment.",
+        "Keep registered production grades and ten-stem counts distinct from the lab samples. Do not assign commercial grade A or grade-specific ripeness to the lab rows, join harvest counts as DMC weights or use the anomalous Production serial 43510 as a corrected date.",
+        "Exclude the published aggregate DMC, modeled yield, computed dry yield and other quality outputs from the Reference DMC rows. Preserve the mean fruit FW hold pending matched quality sampling and forcing.",
+        "TheAutomators remains excluded from the primary analysis and fitting. The four other team histories remain descriptive under the frozen admission."
+      ],
+      "compartments": [
+        {
+          "cohort_id": "bleiswijk-agc2-AICU",
+          "compartment": "AICU",
+          "crop_key": "bleiswijk-2019-2020/AICU",
+          "quality_dates": [
+            "2020-02-19",
+            "2020-03-04",
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "dmc_dates": [
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "source_member": "AICU/TomQuality.csv",
+          "publication_exposures": [
+            "Hemming et al. calibrated KASPRO-INTKAM yield comparison"
+          ],
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 admission",
+            "W4-72 extraction and source review"
+          ],
+          "w4_72_role": "descriptive",
+          "w4_72_published_residual_counts": {
+            "dry_matter_content_pct": 0
+          },
+          "prospective_eligible": false
+        },
+        {
+          "cohort_id": "bleiswijk-agc2-Automatoes",
+          "compartment": "Automatoes",
+          "crop_key": "bleiswijk-2019-2020/Automatoes",
+          "quality_dates": [
+            "2020-02-19",
+            "2020-03-04",
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "dmc_dates": [
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "source_member": "Automatoes/TomQuality.csv",
+          "publication_exposures": [
+            "Hemming et al. calibrated KASPRO-INTKAM yield comparison"
+          ],
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 admission",
+            "W4-72 extraction and source review"
+          ],
+          "w4_72_role": "descriptive",
+          "w4_72_published_residual_counts": {
+            "dry_matter_content_pct": 0
+          },
+          "prospective_eligible": false
+        },
+        {
+          "cohort_id": "bleiswijk-agc2-Digilog",
+          "compartment": "Digilog",
+          "crop_key": "bleiswijk-2019-2020/Digilog",
+          "quality_dates": [
+            "2020-02-19",
+            "2020-03-04",
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "dmc_dates": [
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "source_member": "Digilog/TomQuality.csv",
+          "publication_exposures": [
+            "Hemming et al. calibrated KASPRO-INTKAM yield comparison"
+          ],
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 admission",
+            "W4-72 extraction and source review"
+          ],
+          "w4_72_role": "descriptive",
+          "w4_72_published_residual_counts": {
+            "dry_matter_content_pct": 0
+          },
+          "prospective_eligible": false
+        },
+        {
+          "cohort_id": "bleiswijk-agc2-IUACAAS",
+          "compartment": "IUACAAS",
+          "crop_key": "bleiswijk-2019-2020/IUACAAS",
+          "quality_dates": [
+            "2020-02-19",
+            "2020-03-04",
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "dmc_dates": [
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "source_member": "IUACAAS/TomQuality.csv",
+          "publication_exposures": [
+            "Hemming et al. calibrated KASPRO-INTKAM yield comparison"
+          ],
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 admission",
+            "W4-72 extraction and source review"
+          ],
+          "w4_72_role": "descriptive",
+          "w4_72_published_residual_counts": {
+            "dry_matter_content_pct": 0
+          },
+          "prospective_eligible": false
+        },
+        {
+          "cohort_id": "bleiswijk-agc2-Reference",
+          "compartment": "Reference",
+          "crop_key": "bleiswijk-2019-2020/Reference",
+          "quality_dates": [
+            "2020-02-19",
+            "2020-03-04",
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "dmc_dates": [
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "source_member": "Reference/TomQuality.csv",
+          "publication_exposures": [
+            "Hemming et al. calibrated KASPRO-INTKAM yield comparison"
+          ],
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 admission",
+            "W4-72 extraction and source review"
+          ],
+          "w4_72_role": "reserved_reference",
+          "w4_72_published_residual_counts": {
+            "dry_matter_content_pct": 6
+          },
+          "prospective_eligible": false
+        },
+        {
+          "cohort_id": "bleiswijk-agc2-TheAutomators",
+          "compartment": "TheAutomators",
+          "crop_key": "bleiswijk-2019-2020/TheAutomators",
+          "quality_dates": [
+            "2020-02-19",
+            "2020-03-04",
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "dmc_dates": [
+            "2020-03-18",
+            "2020-04-01",
+            "2020-04-15",
+            "2020-04-29",
+            "2020-05-13",
+            "2020-05-29"
+          ],
+          "source_member": "TheAutomators/TomQuality.csv",
+          "publication_exposures": [
+            "Hemming et al. calibrated KASPRO-INTKAM yield comparison",
+            "Fink et al. production-model comparison"
+          ],
+          "analyst_exposures": [
+            "W4-70 inventory",
+            "W4-71 admission",
+            "W4-72 extraction and source review"
+          ],
+          "w4_72_role": "prior_external_validation",
+          "w4_72_published_residual_counts": {
+            "dry_matter_content_pct": 0
+          },
+          "prospective_eligible": false
+        }
+      ]
+    }
+  }
+}
