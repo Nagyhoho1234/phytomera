@@ -605,3 +605,8 @@ Plan v2.3 archives v2.2. Roadmap adds planned W4-81–84 (derived carbon/water f
 New launch files: docs/prompts/DERIVED_FRUIT_MODEL_START.md and PRESCRIBED_ARCHITECTURE_START.md. Each permits 12 active Sol subagents including reviewers/descendants subject to actual capacity, medium starts and high review when warranted. A is sole shared-main/roadmap/registration integrator; B uses its own status inbox and isolated inventory module. No cross-module physiology coupling, default changes or Unity build is assigned.
 
 Verification: generated-roadmap check and Git whitespace checks passed; all original 80 subtask records equal a35ffd5, eight new task links resolve, and new lane order/counts were checked. No production change or new numerical run was required for this planning delivery.
+
+
+## Agent A derived-fruit execution launched — 3 December 2026
+
+Base main 6493201 was clean. Five isolated Sol lanes now draft W4-81 material/provenance, rate/boundary/initialization and numerical/analytic contracts, with separate high scientific and medium engineering admission. No dynamics or native implementation is admitted yet. Root remains orchestration-only and sole shared-main/roadmap/status integrator. W4-82–84 stay planned behind their exact gates; B inbox was absent at launch. No native build, Unity job, new depth campaign, baseline/default/ABI change or package replacement. Older worktrees and ignored evidence remain preserved. Live ownership: E:/cropsim_coordination/derived-fruit-status.md.
