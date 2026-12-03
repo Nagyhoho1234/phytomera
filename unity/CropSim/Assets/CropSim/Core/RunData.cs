@@ -28,12 +28,17 @@ namespace CropSim.Core
         public IReadOnlyList<string> AppliedManagementEvents = Array.Empty<string>();
         public Dictionary<string, double> Metrics = new Dictionary<string, double>();
         public double Get(string name) => Metrics.TryGetValue(name, out var value) ? value : 0;
+        public double? Measurement(string name) => Metrics.TryGetValue(name, out double value) && !double.IsNaN(value) && !double.IsInfinity(value) ? value : (double?)null;
     }
 
     public sealed class RunReport
     {
         public string Crop = "", Variant = "B", Language = "en", Lifecycle = "", Provenance = "";
         public string ProvenanceSummary = "";
+        public string SubmittedInput;
+        public string StopReason = "";
+        public int? RequestedDay, EmergenceDay;
+        public bool Terminal;
         public ulong Seed;
         public List<DaySummary> Days = new List<DaySummary>();
         public const string EvidenceStatement = "Simulated, literature-driven data; not observations or a validated yield forecast.";

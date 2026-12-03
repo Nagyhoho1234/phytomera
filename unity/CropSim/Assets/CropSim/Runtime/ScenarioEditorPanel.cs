@@ -46,7 +46,7 @@ namespace CropSim.Runtime
                 if (_scheduleText != null || _errors.Count != 0) throw new FormatException("Validate the pending draft inputs before using playback targets.");
                 return preview?.Invoke();
             }, RefreshDetails);
-            _run = new Button(() => Attempt(() => { _events.RequireApplied(); CommitSchedule(); run(_draft.PrepareRun(_requestedDay)); }));
+            _run = new Button(() => Attempt(() => run(SnapshotDraft())));
             Add(_editor);
             _editor.Add(_form);
             Add(_run);
@@ -61,6 +61,31 @@ namespace CropSim.Runtime
             _cropField.label = Labels.Get("crop", _language);
         }
         public void SetCanRun(bool canRun) => _run.SetEnabled(canRun);
+
+        public ScenarioRunRequest SnapshotDraft()
+        {
+            if (_errors.Count != 0) throw new FormatException(_errors.Values.First());
+            _events.RequireApplied();
+            CommitSchedule();
+            return _draft.PrepareRun(_requestedDay);
+        }
+
+        public void ReplaceDraft(ScenarioRunRequest request)
+        {
+            if (request == null) throw new ArgumentNullException(nameof(request));
+            InstallDraft(ScenarioModel.Parse(request.InputJson), request.RequestedDay);
+        }
+
+        void InstallDraft(ScenarioModel draft, int? requestedDay)
+        {
+            _draft = draft;
+            _invalidText.Clear();
+            _errors.Clear();
+            _scheduleText = null;
+            _requestedDay = requestedDay;
+            _events.Reset();
+            BuildForm();
+        }
 
         void BuildForm()
         {
@@ -228,13 +253,7 @@ namespace CropSim.Runtime
             parent.Add(new Button(() => Attempt(() =>
             {
                 var loaded = ScenarioModel.LoadFile(RequirePath());
-                _draft = loaded;
-                _invalidText.Clear();
-                _errors.Clear();
-                _scheduleText = null;
-                _requestedDay = null;
-                _events.Reset();
-                BuildForm();
+                InstallDraft(loaded, null);
                 _message.text = "Scenario loaded into the draft.";
             }, requireValidFields: false)) { text = "Load scenario JSON" });
             parent.Add(new Button(() => Attempt(() =>
