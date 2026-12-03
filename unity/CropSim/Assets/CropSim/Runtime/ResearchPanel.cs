@@ -29,6 +29,7 @@ namespace CropSim.Runtime
         readonly string _examplePath;
         readonly string _runtimeDirectory;
         readonly ResearchExecutionPanel _executionPanel;
+        readonly ResearchContinuationPanel _continuationPanel;
         readonly Label _status = Note("");
         readonly Label _comparisonNote = Note("");
         readonly Label _overview = Note("");
@@ -59,10 +60,13 @@ namespace CropSim.Runtime
         readonly Button[] _loadButtons = new Button[2];
         readonly string[] _loadedPaths = new string[2];
         readonly string[] _executedScenarioHashes = new string[2];
+        readonly ResearchRunMetadata[] _parentCheckpoints = new ResearchRunMetadata[2];
         readonly ResearchRun[] _runs = new ResearchRun[2];
         ResearchRunComparison _comparison;
         CancellationTokenSource _import;
         CancellationTokenSource _execution;
+        Task<ResearchExecution> _preparing;
+        bool _continuing;
         bool _disposed;
         bool _refreshing;
         bool _playing;
@@ -118,8 +122,12 @@ namespace CropSim.Runtime
             page.Add(_controls);
             _runtimeDirectory = ResearchExecutionPanel.RuntimeDirectory();
             _executionPanel = new ResearchExecutionPanel((path, day) => _ = ExecuteScenarioAsync(path, day),
-                CancelExecution, _runtimeDirectory);
+                CancelExecution, _runtimeDirectory, _outputDirectory, () => _runs,
+                (path, day, digest) => _ = ExecuteScenarioAsync(path, day, digest));
             page.Add(_executionPanel);
+            _continuationPanel = new ResearchContinuationPanel((slot, day) => _ = ContinueCheckpointAsync(slot, day),
+                CancelExecution, _runtimeDirectory, _outputDirectory);
+            page.Add(_continuationPanel);
             RegisterCallback<DetachFromPanelEvent>(ev => { if (ev.target == this) CancelExecution(); });
             _imports.AddToClassList("research-section");
             _imports.Add(Note("Load a local .csrun or .csrun.gz bundle."));
@@ -282,42 +290,79 @@ namespace CropSim.Runtime
             _cancelImport.SetEnabled(false);
         }
 
-        internal async Task<bool> ExecuteScenarioAsync(string path, string day)
+        internal Task<bool> ExecuteScenarioAsync(string path, string day, string expectedScenarioSha256 = null) =>
+            ExecuteJobAsync(day, (target, token) => ResearchExecution.Prepare(_runtimeDirectory, path,
+                target, _outputDirectory, token, expectedScenarioSha256));
+
+        internal Task<bool> ContinueCheckpointAsync(int slot, string day)
+        {
+            var checkpoint = _runs[slot];
+            string path = _loadedPaths[slot];
+            return ExecuteJobAsync(day, (target, token) => ResearchExecution.PrepareContinuation(_runtimeDirectory, path,
+                checkpoint, target, _outputDirectory, token), checkpoint?.Metadata, continuing: true);
+        }
+
+        async Task<bool> ExecuteJobAsync(string day, Func<int, CancellationToken, ResearchExecution> prepare,
+            ResearchRunMetadata parent = null, bool continuing = false)
         {
             if (_disposed || _import != null || _execution != null) return false;
             using var operation = new CancellationTokenSource();
             _execution = operation;
-            _executionPanel.value = true;
+            _continuing = continuing;
+            Foldout settings = continuing ? _continuationPanel : (Foldout)_executionPanel;
+            settings.value = true;
             SetOperationControls();
             try
             {
                 int target = ResearchExecution.ReadRequestedDay(day);
-                SetStatus("Running and validating native research through DAT " + target + "…");
-                using var result = await Task.Run(() => ResearchExecution.Prepare(_runtimeDirectory, path,
-                    target, _outputDirectory, operation.Token));
+                SetStatus(continuing && parent != null
+                    ? $"Replaying checkpoint DAT {parent.CommittedDay} and validating continuation through DAT {target}…"
+                    : "Running and validating native research through DAT " + target + "…");
+                _preparing = Task.Run(() => prepare(target, operation.Token));
+                using var result = await _preparing;
+                operation.Token.ThrowIfCancellationRequested();
+                if (_disposed) return false;
+                _preparing = Task.Run(() =>
+                {
+                    try
+                    {
+                        result.VerifyForCommit(operation.Token);
+                        return result;
+                    }
+                    catch
+                    {
+                        result.Dispose();
+                        throw;
+                    }
+                });
+                await _preparing;
                 operation.Token.ThrowIfCancellationRequested();
                 if (_disposed) return false;
                 string bundle = result.Commit(operation.Token);
-                ShowLoadedRun(0, bundle, result.Run, result.ScenarioSha256);
-                _executionPanel.value = false;
-                SetStatus("Requested DAT " + target + " · Run A committed DAT " + result.Run.Metadata.CommittedDay
+                ShowLoadedRun(0, bundle, result.Run, result.ScenarioSha256, parent);
+                settings.value = false;
+                SetStatus((continuing ? "Checkpoint DAT " + parent.CommittedDay + " · " : "")
+                    + "Requested DAT " + target + " · Run A committed DAT " + result.Run.Metadata.CommittedDay
                     + " of " + result.Run.Metadata.ForcingHorizon + ". Saved " + bundle);
                 return true;
             }
             catch (OperationCanceledException) when (operation.IsCancellationRequested)
             {
-                if (!_disposed) SetStatus("Research run cancelled.");
+                if (!_disposed) SetStatus(continuing ? "Checkpoint continuation cancelled." : "Research run cancelled.");
                 return false;
             }
             catch (Exception error) when (error is IOException || error is InvalidDataException || error is UnauthorizedAccessException
                 || error is ArgumentException || error is InvalidOperationException || error is NotSupportedException)
             {
-                if (!_disposed) SetStatus("Research run failed. " + error.Message, error: true);
+                if (!_disposed) SetStatus((continuing ? "Checkpoint continuation failed. " : "Research run failed. ")
+                    + error.Message, error: true);
                 return false;
             }
             finally
             {
                 _execution = null;
+                _preparing = null;
+                _continuing = false;
                 if (!_disposed) SetOperationControls();
             }
         }
@@ -325,7 +370,8 @@ namespace CropSim.Runtime
         internal void CancelExecution()
         {
             if (_execution == null || _execution.IsCancellationRequested) return;
-            _executionPanel.MarkCancelling();
+            if (_continuing) _continuationPanel.MarkCancelling();
+            else _executionPanel.MarkCancelling();
             if (!_disposed) SetStatus("Cancelling the native research run…");
             try { _execution.Cancel(); }
             catch (AggregateException error)
@@ -340,18 +386,23 @@ namespace CropSim.Runtime
             bool ready = _import == null && _execution == null;
             foreach (var button in _loadButtons) button.SetEnabled(ready);
             _example.SetEnabled(ready);
-            _executionPanel.SetBusy(_import != null, _execution != null);
+            _executionPanel.SetBusy(_import != null || _continuing, _execution != null && !_continuing);
+            _continuationPanel.SetBusy(!ready, _continuing);
         }
 
-        void ShowLoadedRun(int slot, string path, ResearchRun run, string executedScenarioHash = null)
+        void ShowLoadedRun(int slot, string path, ResearchRun run, string executedScenarioHash = null,
+            ResearchRunMetadata parent = null)
         {
             _runs[slot] = run;
             _loadedPaths[slot] = path;
             _executedScenarioHashes[slot] = executedScenarioHash;
+            _parentCheckpoints[slot] = parent;
+            _executionPanel.RefreshCommittedRuns();
+            _continuationPanel.Refresh(_runs);
             ShowRun(slot);
             RefreshComparison();
             bool first = _view.choices.Count == 0;
-            bool focus = executedScenarioHash != null;
+            bool focus = executedScenarioHash != null || parent != null;
             if (focus) _view.SetValueWithoutNotify(slot == 0 ? RunA : RunB);
             RefreshView(resetDay: first || focus);
             _welcome.style.display = DisplayStyle.None;
@@ -436,6 +487,10 @@ namespace CropSim.Runtime
                 + "\nDeclared scenario provenance  " + Available(data.Provenance);
             if (_executedScenarioHashes[slot] != null)
                 _runEvidence[slot].text += "\nComputed executed scenario file SHA-256  " + _executedScenarioHashes[slot];
+            if (_parentCheckpoints[slot] is ResearchRunMetadata checkpoint)
+                _runEvidence[slot].text += "\nContinued from DAT " + checkpoint.CommittedDay
+                    + "\nCheckpoint file SHA-256  " + checkpoint.FileSha256
+                    + "\nCheckpoint payload SHA-256  " + checkpoint.PayloadSha256;
         }
 
         void RefreshComparison()
@@ -651,6 +706,14 @@ namespace CropSim.Runtime
             _disposed = true;
             _import?.Cancel();
             CancelExecution();
+            // The async UI continuation may no longer run when the player is quitting.
+            // Wait only on the cancellable worker, then dispose any result it already prepared.
+            if (_preparing != null)
+            {
+                try { _preparing.GetAwaiter().GetResult().Dispose(); }
+                catch (OperationCanceledException) { }
+                catch (Exception error) { Debug.LogWarning("[CropSim] Research shutdown: " + error.Message); }
+            }
             PausePlayback();
         }
     }

@@ -23,37 +23,30 @@ namespace CropSim.Core
         public static ResearchRun Load(string path, CancellationToken cancellationToken = default)
             => Load(path, cancellationToken, null);
 
-        internal static ResearchRun Load(string path, CancellationToken cancellationToken, Action<JObject> validateScenario)
+        internal static ResearchRun Load(string path, CancellationToken cancellationToken, Action<JObject> validateScenario,
+            ResearchCheckpointPrefix prefix = null)
         {
             cancellationToken.ThrowIfCancellationRequested();
             using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read,
                 64 * 1024, FileOptions.SequentialScan);
             if (file.Length == 0) throw new InvalidDataException("The selected research file is empty.");
-            bool gzip = file.ReadByte() == 0x1f && file.ReadByte() == 0x8b;
-            file.Position = 0;
+            bool gzip = IsGzip(file);
             if (file.Length > (gzip ? MaximumGzipBytes : MaximumDecodedBytes))
                 throw ResearchPayloadStream.ByteLimit("stored", gzip ? MaximumGzipBytes : MaximumDecodedBytes);
 
             try
             {
-                if (!gzip)
+                try { return ReadFile(file, gzip, cancellationToken, validateScenario, prefix, retainIntervals: true); }
+                catch (ResearchScenarioRetentionException) when (validateScenario == null && prefix == null)
                 {
-                    using var raw = new ResearchPayloadStream(file, MaximumDecodedBytes, "decoded", false, cancellationToken);
-                    return Read(raw, null, null, cancellationToken, validateScenario);
+                    // Display still admits producer-only forcing that extends beyond the authoring/replay budget.
+                    file.Position = 0;
+                    return ReadFile(file, gzip, cancellationToken, null, null, retainIntervals: false);
                 }
-
-                var trailer = ReadGzipTrailer(file);
-                string fileHash;
-                using (var stored = new ResearchPayloadStream(file, MaximumGzipBytes, "stored", false, cancellationToken))
+                catch (ResearchScenarioRetentionException error)
                 {
-                    var buffer = new byte[64 * 1024];
-                    while (stored.Read(buffer, 0, buffer.Length) != 0) { }
-                    fileHash = stored.CompleteHash();
+                    throw new InvalidDataException(error.Message, error);
                 }
-                file.Position = 0;
-                using var decompressor = new GZipStream(file, CompressionMode.Decompress, leaveOpen: true);
-                using var payload = new ResearchPayloadStream(decompressor, MaximumDecodedBytes, "decoded", true, cancellationToken);
-                return Read(payload, fileHash, trailer, cancellationToken, validateScenario);
             }
             catch (JsonException ex)
             {
@@ -65,12 +58,37 @@ namespace CropSim.Core
             }
         }
 
-        static ResearchRun Read(ResearchPayloadStream payload, string fileHash, (uint crc, uint size)? trailer,
-            CancellationToken cancellationToken, Action<JObject> validateScenario)
+        static ResearchRun ReadFile(FileStream file, bool gzip, CancellationToken token, Action<JObject> validateScenario,
+            ResearchCheckpointPrefix prefix, bool retainIntervals)
+        {
+            if (!gzip)
+            {
+                using var raw = new ResearchPayloadStream(file, MaximumDecodedBytes, "decoded", false, token);
+                return Read(raw, file.Length, null, null, token, validateScenario, prefix, retainIntervals);
+            }
+
+            var trailer = ReadGzipTrailer(file);
+            string fileHash;
+            using (var stored = new ResearchPayloadStream(file, MaximumGzipBytes, "stored", false, token))
+            {
+                var buffer = new byte[64 * 1024];
+                while (stored.Read(buffer, 0, buffer.Length) != 0) { }
+                fileHash = stored.CompleteHash();
+            }
+            file.Position = 0;
+            using var decompressor = new GZipStream(file, CompressionMode.Decompress, leaveOpen: true);
+            using var payload = new ResearchPayloadStream(decompressor, MaximumDecodedBytes, "decoded", true, token);
+            return Read(payload, file.Length, fileHash, trailer, token, validateScenario, prefix, retainIntervals);
+        }
+
+        static ResearchRun Read(ResearchPayloadStream payload, long fileBytes, string fileHash, (uint crc, uint size)? trailer,
+            CancellationToken cancellationToken, Action<JObject> validateScenario, ResearchCheckpointPrefix prefix,
+            bool retainIntervals)
         {
             using var text = new StreamReader(payload, new UTF8Encoding(false, true),
                 detectEncodingFromByteOrderMarks: false, bufferSize: 64 * 1024, leaveOpen: true);
             using var json = new ResearchJson(new ResearchJsonText(text, cancellationToken), cancellationToken);
+            using var fingerprint = prefix == null ? null : new ResearchRecordFingerprint();
             Require(json.Read(), "Expected a native research run object.");
             var envelope = new JObject();
             var snapshots = new List<ResearchSnapshot>();
@@ -86,14 +104,14 @@ namespace CropSim.Core
                     case "snapshots":
                         json.ArrayItems(MaximumDays + 1, index =>
                         {
-                            lastSnapshot = json.Record();
+                            lastSnapshot = ReadPrefixRecord(json, prefix, fingerprint, true, index);
                             snapshots.Add(ResearchSnapshot.Read(lastSnapshot, index,
                                 index == 0 ? null : snapshots[index - 1]));
                         });
                         break;
                     case "days":
-                        json.ArrayItems(MaximumDays, index =>
-                            diagnostics.Add(ResearchDiagnostics.Read(json.Record("opening_patches", "intervals"), index + 1)));
+                        json.ArrayItems(MaximumDays, index => diagnostics.Add(ResearchDiagnostics.Read(
+                            ReadPrefixRecord(json, prefix, fingerprint, false, index, "opening_patches", "intervals"), index + 1)));
                         break;
                     case "scenario":
                         scenario = new JObject();
@@ -106,8 +124,8 @@ namespace CropSim.Core
                             }
 
                             var forcing = new JArray();
-                            json.ArrayItems(MaximumDays, index =>
-                                forcing.Add(validateScenario == null ? json.Record("intervals") : json.Record()));
+                            json.ArrayItems(MaximumDays, _ => forcing.Add(
+                                json.ScenarioDay(retainIntervals, validateScenario != null)));
                             scenario.Add("days", forcing);
                         });
                         break;
@@ -121,11 +139,7 @@ namespace CropSim.Core
             });
             Require(!json.Read(), "Unexpected data after the research run object.");
 
-            if (trailer.HasValue)
-            {
-                Require(trailer.Value.size == payload.BytesRead, "The gzip trailer does not match the decoded bundle size.");
-                Require(trailer.Value.crc == payload.Crc32, "The gzip trailer does not match the decoded bundle checksum.");
-            }
+            if (trailer.HasValue) CheckGzipTrailer(payload, trailer.Value);
             string payloadHash = payload.CompleteHash();
             var metadata = Metadata(envelope, scenario, fileHash ?? payloadHash, payloadHash);
             Require(snapshots.Count == metadata.CommittedDay + 1 && diagnostics.Count == metadata.CommittedDay,
@@ -150,7 +164,22 @@ namespace CropSim.Core
             cancellationToken.ThrowIfCancellationRequested();
             validateScenario?.Invoke(scenario);
             cancellationToken.ThrowIfCancellationRequested();
-            return new ResearchRun(metadata, days);
+            return new ResearchRun(metadata, days, retainIntervals ? scenario : null, fileBytes, payload.BytesRead, trailer.HasValue);
+        }
+
+        static JObject ReadPrefixRecord(ResearchJson json, ResearchCheckpointPrefix prefix,
+            ResearchRecordFingerprint fingerprint, bool snapshot, int index, params string[] discarded)
+        {
+            if (prefix == null || !prefix.Includes(snapshot, index)) return json.Record(discarded);
+            json.RecordFingerprint = fingerprint;
+            try
+            {
+                fingerprint.Add(json.TokenType, json.Value);
+                var record = json.Record(discarded);
+                prefix.Observe(snapshot, index, fingerprint.Complete());
+                return record;
+            }
+            finally { json.RecordFingerprint = null; }
         }
 
         static ResearchRunMetadata Metadata(JObject root, JObject scenario, string fileHash, string payloadHash)
@@ -248,7 +277,20 @@ namespace CropSim.Core
             return result;
         }
 
-        static (uint crc, uint size) ReadGzipTrailer(Stream file)
+        internal static bool IsGzip(Stream file)
+        {
+            bool gzip = file.ReadByte() == 0x1f && file.ReadByte() == 0x8b;
+            file.Position = 0;
+            return gzip;
+        }
+
+        internal static void CheckGzipTrailer(ResearchPayloadStream payload, (uint crc, uint size) trailer)
+        {
+            Require(trailer.size == payload.BytesRead, "The gzip trailer does not match the decoded bundle size.");
+            Require(trailer.crc == payload.Crc32, "The gzip trailer does not match the decoded bundle checksum.");
+        }
+
+        internal static (uint crc, uint size) ReadGzipTrailer(Stream file)
         {
             Require(file.Length >= 18, "The gzip bundle is truncated.");
             file.Seek(-8, SeekOrigin.End);
@@ -271,15 +313,22 @@ namespace CropSim.Core
 
     }
 
+    sealed class ResearchScenarioRetentionException : Exception
+    {
+        internal ResearchScenarioRetentionException() : base("The embedded forcing exceeds the checkpoint retention budget.") { }
+    }
+
     sealed class ResearchJson : JsonTextReader
     {
-        const int MaximumDepth = 32;
+        internal const int MaximumDepth = 32;
         const int MaximumRecordTokens = 100_000;
         const int MaximumRetainedTokens = 2_000_000;
         const int MaximumRetainedStringCharacters = 8 * 1024 * 1024;
+        const int MaximumEmbeddedIntervalTokens = 250_000;
+        const int MaximumEmbeddedIntervalCharacters = 2 * 1024 * 1024;
         internal const int MaximumString = 16_384;
         internal const int MaximumArrayItems = 1_048_576;
-        const int MaximumObjectProperties = 4_096;
+        internal const int MaximumObjectProperties = 4_096;
         const int MaximumActiveKeyCharacters = 512 * 1024;
         readonly CancellationToken cancellationToken;
         readonly HashSet<string>[] objectKeys = new HashSet<string>[MaximumDepth + 1];
@@ -290,6 +339,10 @@ namespace CropSim.Core
         int retainedTokens;
         int retainedStringCharacters;
         int recordStart = -1;
+        int optionalTokens;
+        int optionalStart = -1;
+        int optionalCharacters;
+        internal ResearchRecordFingerprint RecordFingerprint { get; set; }
 
         internal ResearchJson(TextReader input, CancellationToken cancellationToken) : base(input)
         {
@@ -360,11 +413,23 @@ namespace CropSim.Core
                     objectKeyCharacters[parent] += key.Length;
                     break;
             }
+            RecordFingerprint?.Add(type, Value);
             return true;
         }
 
         void CheckRetainedToken()
         {
+            if (optionalStart >= 0)
+            {
+                if (++optionalTokens > MaximumEmbeddedIntervalTokens || optionalTokens - optionalStart > MaximumRecordTokens)
+                    throw new ResearchScenarioRetentionException();
+                if (Value is string optionalText)
+                {
+                    optionalCharacters += optionalText.Length;
+                    if (optionalCharacters > MaximumEmbeddedIntervalCharacters) throw new ResearchScenarioRetentionException();
+                }
+                return;
+            }
             if (recordStart < 0) return;
             if (++retainedTokens > MaximumRetainedTokens || retainedTokens - recordStart > MaximumRecordTokens)
                 throw new InvalidDataException("A retained research JSON record exceeds the import token budget.");
@@ -418,6 +483,30 @@ namespace CropSim.Core
                 {
                     result.Add(name, Token(name));
                 }
+            });
+            return result;
+        }
+
+        internal JObject ScenarioDay(bool retainIntervals, bool requireComplete)
+        {
+            if (requireComplete) return Record();
+            if (!retainIntervals) return Record("intervals");
+            var result = new JObject();
+            ObjectProperties(name =>
+            {
+                if (name != "intervals")
+                {
+                    result.Add(name, Token(name));
+                    return;
+                }
+                Require(TokenType == JsonToken.StartArray, $"Expected an array at {Path}.");
+                optionalStart = optionalTokens;
+                try
+                {
+                    CheckRetainedToken();
+                    result.Add(name, JToken.ReadFrom(this));
+                }
+                finally { optionalStart = -1; }
             });
             return result;
         }

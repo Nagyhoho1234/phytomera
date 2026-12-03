@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Newtonsoft.Json.Linq;
 
 namespace CropSim.Core
 {
@@ -64,14 +65,26 @@ namespace CropSim.Core
 
     public sealed class ResearchRun
     {
-        internal ResearchRun(ResearchRunMetadata metadata, ResearchDay[] days)
+        readonly JObject _embeddedScenario;
+
+        internal ResearchRun(ResearchRunMetadata metadata, ResearchDay[] days, JObject embeddedScenario,
+            long fileBytes, long payloadBytes, bool gzip)
         {
             Metadata = metadata;
             Days = Array.AsReadOnly(days);
+            _embeddedScenario = embeddedScenario;
+            FileBytes = fileBytes;
+            PayloadBytes = payloadBytes;
+            IsGzip = gzip;
         }
 
         public ResearchRunMetadata Metadata { get; }
         public IReadOnlyList<ResearchDay> Days { get; }
+        internal JObject EmbeddedScenario => (JObject)_embeddedScenario?.DeepClone();
+        internal bool HasEmbeddedScenario => _embeddedScenario != null;
+        internal long FileBytes { get; }
+        internal long PayloadBytes { get; }
+        internal bool IsGzip { get; }
     }
 
     public sealed class ResearchOrgan

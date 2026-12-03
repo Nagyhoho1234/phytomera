@@ -149,34 +149,40 @@ namespace CropSim.Core
         internal void CheckEmbeddedScenario(JObject actual, CancellationToken cancellationToken) =>
             Compare(_expectedScenario, actual, cancellationToken);
 
-        static void Compare(JToken expected, JToken actual, CancellationToken cancellationToken)
+        internal static void Compare(JToken expected, JToken actual, CancellationToken cancellationToken,
+            bool normalizeNumbers = true)
         {
             cancellationToken.ThrowIfCancellationRequested();
             if (expected is JObject expectedObject && actual is JObject actualObject && expectedObject.Count == actualObject.Count)
             {
                 foreach (var field in expectedObject.Properties())
-                    Compare(field.Value, actualObject[field.Name], cancellationToken);
+                    Compare(field.Value, actualObject[field.Name], cancellationToken, normalizeNumbers);
                 return;
             }
             if (expected is JArray expectedArray && actual is JArray actualArray && expectedArray.Count == actualArray.Count)
             {
                 for (int i = 0; i < expectedArray.Count; i++)
-                    Compare(expectedArray[i], actualArray[i], cancellationToken);
+                    Compare(expectedArray[i], actualArray[i], cancellationToken, normalizeNumbers);
                 return;
             }
-            if (expected is JValue && actual is JValue)
+            if (expected is JValue expectedValue && actual is JValue actualValue)
             {
                 // Native doubles can be emitted with a fractional part when the user supplied an integer literal.
-                if (IsNumber(expected) && IsNumber(actual) &&
+                if (normalizeNumbers && IsNumber(expected) && IsNumber(actual) &&
                     (expected.Type == JTokenType.Float || actual.Type == JTokenType.Float))
                 {
                     if (expected.Value<double>().Equals(actual.Value<double>())) return;
                 }
-                else if (JToken.DeepEquals(expected, actual)) return;
+                else if (normalizeNumbers ? JToken.DeepEquals(expected, actual)
+                    : expected.Type == actual.Type && ExactScalar(expectedValue.Value, actualValue.Value)) return;
             }
             throw new InvalidDataException("The native bundle's embedded scenario differs at " +
                 (string.IsNullOrEmpty(expected.Path) ? "the root" : expected.Path) + ".");
         }
+
+        static bool ExactScalar(object expected, object actual) => expected is double a && actual is double b
+            ? BitConverter.DoubleToInt64Bits(a) == BitConverter.DoubleToInt64Bits(b)
+            : Equals(expected, actual);
 
         static bool IsNumber(JToken value) => value.Type == JTokenType.Integer || value.Type == JTokenType.Float;
 

@@ -113,30 +113,33 @@ static class ResearchExecutionTests
                 Assert(result.stdout.Length == ResearchExecutionProcess.DiagnosticLimit
                     && result.stderr.Length == ResearchExecutionProcess.DiagnosticLimit, "diagnostic buffering is unbounded");
             }));
-            check("research process cancellation terminates an already running child", () => WithFiles(directory =>
+            check("research process cancellation repeatedly terminates only its running child", () =>
             {
-                var args = ProcessProbe(directory,
-                    "[IO.File]::WriteAllText([IO.Path]::Combine((Get-Location).Path, 'started.txt'), [string]$PID); Start-Sleep -Seconds 30");
-                using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(15));
-                var child = Task.Run(() => ResearchExecutionProcess.Run(args, cancellation.Token));
-                try
+                for (int attempt = 0; attempt < 8; ++attempt) WithFiles(directory =>
                 {
-                    string marker = Path.Combine(directory, "started.txt");
-                    int pid = 0;
-                    Assert(SpinWait.SpinUntil(() => File.Exists(marker) && int.TryParse(File.ReadAllText(marker), out pid),
-                        TimeSpan.FromSeconds(10)), "owned process did not start");
-                    using var process = Process.GetProcessById(pid);
-                    cancellation.Cancel();
-                    Throws<OperationCanceledException>(() => child.GetAwaiter().GetResult());
-                    Assert(process.HasExited, "the owned process was still running after cancellation");
-                }
-                finally
-                {
-                    cancellation.Cancel();
-                    try { child.GetAwaiter().GetResult(); }
-                    catch (OperationCanceledException) { }
-                }
-            }));
+                    var args = ProcessProbe(directory,
+                        "[IO.File]::WriteAllText([IO.Path]::Combine((Get-Location).Path, 'started.txt'), [string]$PID); Start-Sleep -Seconds 30");
+                    using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+                    var child = Task.Run(() => ResearchExecutionProcess.Run(args, cancellation.Token));
+                    try
+                    {
+                        string marker = Path.Combine(directory, "started.txt");
+                        int pid = 0;
+                        Assert(SpinWait.SpinUntil(() => File.Exists(marker) && int.TryParse(File.ReadAllText(marker), out pid),
+                            TimeSpan.FromSeconds(10)), "owned process did not start");
+                        using var process = Process.GetProcessById(pid);
+                        cancellation.Cancel();
+                        Throws<OperationCanceledException>(() => child.GetAwaiter().GetResult());
+                        Assert(process.HasExited, "the owned process was still running after cancellation");
+                    }
+                    finally
+                    {
+                        cancellation.Cancel();
+                        try { child.GetAwaiter().GetResult(); }
+                        catch (OperationCanceledException) { }
+                    }
+                });
+            });
             check("research process closes launch handles on Windows startup failure", () => WithFiles(directory =>
             {
                 var args = ProcessProbe(directory, "exit 17");

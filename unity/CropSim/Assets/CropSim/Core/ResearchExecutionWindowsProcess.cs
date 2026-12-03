@@ -37,13 +37,20 @@ namespace CropSim.Core
             using var stdout = new DiagnosticPipe(ref inherited);
             using var stderr = new DiagnosticPipe(ref inherited);
             IntPtr process = IntPtr.Zero;
+            bool terminationIssued = false;
             object gate = new object();
             void StopOwnedProcess()
             {
                 lock (gate)
                 {
-                    if (process == IntPtr.Zero || Wait(process, 0) == WaitSignaled) return;
-                    if (TerminateProcess(process, 1)) return;
+                    if (process == IntPtr.Zero || terminationIssued || Wait(process, 0) == WaitSignaled) return;
+                    if (TerminateProcess(process, 1))
+                    {
+                        // TerminateProcess can succeed before the handle signals. Both the token callback
+                        // and the worker's finally block use this stop path, but only one issues termination.
+                        terminationIssued = true;
+                        return;
+                    }
                     int error = Marshal.GetLastWin32Error();
                     // The child can exit normally between the wait and termination.
                     if (Wait(process, 0) != WaitSignaled)
