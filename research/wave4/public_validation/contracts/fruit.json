@@ -1,0 +1,39 @@
+{
+  "contract": "w4-public-fruit-admission-v1",
+  "native_base": "0a547c6",
+  "scope": "Conditional transfer of generic tomato component operators to measured whole fruits; reference cultivar unknown in retained source tables.",
+  "source": {
+    "doi": "10.17632/9hyv69sm82.1",
+    "license": "CC-BY-4.0",
+    "archive_sha256": "2cbe3ab35aea801321aa00d999addb8bb7b7343436e02c76fc982ec3b63ee332",
+    "member_prefix": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/",
+    "workbook_sha256": "ecaa11bf575de436bffa23e2a3393e90f6c736ea2b562b691a0fe1a82062d129",
+    "dictionary_sha256": "6ab5814e062477c73833ad4fc1e70d5d21d807f89619f0b7def333a5a2b62020",
+    "workbook": "Fruit_2020.xlsx",
+    "worksheet": "Data",
+    "header": ["Date","DAA","Zone","Fruit","Measurement","Diameter","Fresh weight","Dry weight","FW","DW"],
+    "key": ["Date","DAA","Zone","Fruit","Measurement"],
+    "measurement_units": {"DAA":"day after anthesis","Diameter":"mm maximum","Fresh weight":"g per whole fruit","Dry weight":"g per whole fruit"},
+    "selection": "Require valid complete unique key and finite positive Diameter, Fresh weight and Dry weight. Fail on duplicate keys, unknown zones, DW>FW, or source hash/schema/count changes. Preserve original values and report missingness, no imputation. Columns FW and DW are supplemental fractions, never gram values.",
+    "source_rows": 429,
+    "eligible_rows": 166,
+    "excluded_missing_dry_weight_only": 199,
+    "excluded_missing_all_three": 64,
+    "csv_duplicates": {"2020a_fruit.csv":216,"2020b_fruit.csv":213},
+    "cohort_rule": "Date minus DAA in calendar days",
+    "reference": {"anthesis":"2020-06-08","all_rows":216,"eligible":82,"dates":7},
+    "holdout": {"anthesis":"2020-09-01","all_rows":213,"eligible":84,"dates":7},
+    "calibration": "none; no tuning, split revision, sample weighting by measured outcome or parameter search"
+  },
+  "operators": [
+    {"id":"diameter_mm_given_fw","variant":"S","source":"core/src/sim/resources.cpp::Simulation::realize_resources","input":"Fresh weight","output":"Diameter","expression":"2000*0.026*cbrt(clamp(fresh_weight_g/75,0,1))","units":"mm","interpretation":"native spherical equivalent diameter vs measured maximum diameter","primary_population":"eligible holdout, all, with cap","mae_limit":5,"absolute_bias_limit":3,"minimum_attainable_mass_fraction":0.8,"support":"0 < measured fresh weight <= 75 g; also report in-support errors, counts, max excess g and all out-of-support rows"},
+    {"id":"total_dry_weight_g_given_fw","variant":"F/B shared","source":"core/src/sim/resources.cpp::Simulation::realize_resources; Simulation::dry_fraction","input":"Fresh weight","output":"Dry weight","expression":"0.056*fresh_weight_g","units":"g","interpretation":"legacy whole-fruit dry/fresh conversion, conditional even for sizes outside the native reachable FW domain","primary_population":"eligible holdout, all","mae_limit":0.5,"absolute_bias_limit":0.3,"sensitivity_dry_fractions":[0.047,0.065]}
+  ],
+  "statistics": {
+    "residual":"conditional prediction minus observed",
+    "primary":"Within each eligible sample date compute mean signed and mean absolute row residual; average dates equally. Absolute bias is absolute value of signed date-balanced mean.",
+    "decision":"Assess holdout only. Require all endpoint thresholds inclusive, all seven dates and rows recovered, and a native check on emitted positive fruit mass/radius/dry mass. Diameter additionally requires minimum support fraction (fruit count); if below report limited support even if diameter thresholds pass. Failure of an error threshold is a transfer failure. Missing native verification gives inconclusive. No aggregate BIO verdict.",
+    "uncertainty":"Report seven date estimates, leave-one-date-out min/max date-balanced bias and MAE (descriptive). Size, individual errors, date, DAA, zone, position, wave and flags retained. Show reference wave separately. Include pooled-row RMSE in original units and residual by zone; label same-greenhouse dependence.",
+    "native_check":"Check observed coefficients against archived used parameters or pinned template and actual native snapshots with multiple distinct positive fruit masses, |D_native-D_formula| <= 1e-4 mm and |DW_native-DW_formula| <= 1e-5 g using sufficiently precise native state. Fail closed on missing or incompatible fields."
+  }
+}
