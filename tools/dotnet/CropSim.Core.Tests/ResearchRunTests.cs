@@ -197,17 +197,147 @@ static class ResearchRunTests
             Reject<InvalidDataException>(() => ImportBytes(packed[..^8]));
             packed[^8] ^= 80;
             Reject<InvalidDataException>(() => ImportBytes(packed));
-            Reject<InvalidDataException>(() => ImportBytes(new byte[ResearchRunImporter.MaximumBytes + 1]));
-            byte[] oversized = Pack(gzip =>
-            {
-                var chunk = new byte[1024 * 1024];
-                for (int i = 0; i < 33; ++i) gzip.Write(chunk);
-            });
-            Reject<InvalidDataException>(() => ImportBytes(oversized));
             using var cancel = new CancellationTokenSource();
             cancel.Cancel();
             Reject<OperationCanceledException>(() => ResearchRunImporter.Load("not-opened.csrun", cancel.Token));
         });
+
+        check("W4 streaming byte guards count the actual read, including EOF and cancellation", () =>
+        {
+            byte[] bytes = { 1, 2, 3 };
+            byte[] destination = new byte[8];
+            using var valid = new ResearchPayloadStream(new MemoryStream(bytes), 3, "decoded", true, default);
+            Equal(3, valid.Read(destination, 2, 6));
+            Equal(0, valid.Read(destination, 2, 6));
+            Equal(3L, valid.BytesRead);
+            Equal(0x55bc801du, valid.Crc32);
+            Equal(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(), valid.CompleteHash());
+
+            using var encoded = PackToStream(gzip => gzip.Write(bytes));
+            using var unzipped = new GZipStream(encoded, CompressionMode.Decompress);
+            using var oversized = new ResearchPayloadStream(unzipped, 2, "decoded", true, default);
+            Reject<InvalidDataException>(() => oversized.Read(destination, 0, destination.Length));
+            using var cancel = new CancellationTokenSource();
+            using var canceled = new ResearchPayloadStream(new MemoryStream(bytes), 3, "stored", false, cancel.Token);
+            Equal(1, canceled.Read(destination, 0, 1));
+            cancel.Cancel();
+            Reject<OperationCanceledException>(() => canceled.Read(destination, 0, 1));
+        });
+
+        check("W4 large native-shaped raw and gzip inputs preserve the committed model and reject late optical corruption", () =>
+        {
+            string path = Path.GetTempFileName();
+            string packedPath = Path.GetTempFileName();
+            var fixture = Controlled(2, 4);
+            fixture["scenario"]["days"][1]["events"] = Fixture()["scenario"]["days"][1]["events"].DeepClone();
+            const string openingPatches = "\"opening_patches\":[";
+            string json = fixture.ToString(Formatting.None);
+            int position = json.LastIndexOf(openingPatches, StringComparison.Ordinal) + openingPatches.Length;
+            byte[] record = Encoding.UTF8.GetBytes("{\"patch_id\":1,\"area\":0.001}," + new string(' ', 1024));
+            void WriteBundle(string endOfOptics)
+            {
+                using var output = File.Create(path);
+                output.Write(Encoding.UTF8.GetBytes(json[..position]));
+                for (int i = 0; i < 34 * 1024; ++i) output.Write(record);
+                output.Write(Encoding.UTF8.GetBytes(endOfOptics + json[position..]));
+            }
+
+            try
+            {
+                WriteBundle("{\"patch_id\":2}");
+                using (var original = File.OpenRead(path))
+                using (var output = File.Create(packedPath))
+                using (var compressor = new GZipStream(output, CompressionLevel.Fastest))
+                    original.CopyTo(compressor);
+                var raw = ResearchRunImporter.Load(path);
+                var packed = ResearchRunImporter.Load(packedPath);
+                Equal(4, packed.Metadata.SubdivisionDepth);
+                Equal(raw.Metadata.FileSha256, packed.Metadata.PayloadSha256);
+                Equal(raw.Metadata.PayloadSha256, packed.Metadata.PayloadSha256);
+                Equal(false, packed.Metadata.FileSha256 == packed.Metadata.PayloadSha256);
+                Equal(3, packed.Days.Count);
+                Equal("prune_leaf", packed.Days[2].Events.Single().Kind);
+                Equal(raw.Days[2].StateHash, packed.Days[2].StateHash);
+                Equal(15d, packed.Days[2].AttachedStructuralDmMg);
+                WriteBundle("{\"patch_id\":2,\"\\u0070atch_id\":3}");
+                Reject<InvalidDataException>(() => ResearchRunImporter.Load(path));
+            }
+            finally
+            {
+                File.Delete(path);
+                File.Delete(packedPath);
+            }
+        });
+
+        check("W4 optical JSON enforces depth, array, object and lexeme limits while skipping producer data", () =>
+        {
+            string json = Fixture().ToString(Formatting.None);
+            void RejectOptics(string inner) => Reject<InvalidDataException>(() => ImportBytes(Encoding.UTF8.GetBytes(
+                json.Replace("\"opening_patches\":[]", "\"opening_patches\":[" + inner + "]"))));
+            RejectOptics(new string('[', 40) + "0" + new string(']', 40));
+            RejectOptics(string.Concat(Enumerable.Repeat("0,", ResearchJson.MaximumArrayItems)) + "0");
+            RejectOptics("{" + string.Join(",", Enumerable.Range(0, 4097).Select(i => $"\"x{i}\":0")) + "}");
+            RejectOptics("{" + string.Join(",", Enumerable.Range(0, 33).Select(i => $"\"{new string('x', 16_000)}{i}\":0")) + "}");
+            RejectOptics("\"" + new string('x', ResearchJson.MaximumString + 1) + "\"");
+            RejectOptics(new string('9', 129));
+        });
+
+        check("W4 execution validation receives the entire embedded scenario after a successful import", () =>
+        {
+            var fixture = Controlled(1, 4);
+            fixture["scenario"]["days"][0]["intervals"] = new JArray(new JObject { ["start_hour"] = 4.0 });
+            string path = Path.GetTempFileName();
+            try
+            {
+                File.WriteAllText(path, fixture.ToString(Formatting.None));
+                bool sawScenario = false;
+                ResearchRunImporter.Load(path, default, scenario =>
+                {
+                    Equal(true, JToken.DeepEquals(fixture["scenario"], scenario));
+                    sawScenario = true;
+                });
+                Equal(true, sawScenario);
+                File.AppendAllText(path, "{}");
+                Reject<InvalidDataException>(() => ResearchRunImporter.Load(path, default, _ =>
+                    throw new Exception("Invalid input surfaced its scenario.")));
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+        });
+
+        if (Environment.GetEnvironmentVariable("CROPSIM_W4_DEPTH4_LOD_FIXTURE") is string finePath)
+            check("W4 complete accepted depth-4 LOD archive retains playback, geometry and trusted input digests", () =>
+            {
+                var elapsed = System.Diagnostics.Stopwatch.StartNew();
+                var fine = ResearchRunImporter.Load(finePath);
+                elapsed.Stop();
+                using var process = System.Diagnostics.Process.GetCurrentProcess();
+                Equal("bc5631f52381880530131e81ca4882817ec155b2377ad5597aa731dfcf1d490f", fine.Metadata.FileSha256);
+                Equal("25e26893f9131c1e6834d5c4022a918cca8c51f50e9fed1ea78104861cc9d4e1", fine.Metadata.PayloadSha256);
+                Equal("CTRLPLANT-LOD-D1S1", fine.Metadata.CaseId);
+                Equal(4, fine.Metadata.SubdivisionDepth);
+                Equal(80, fine.Metadata.CommittedDay);
+                Equal(81, fine.Days.Count);
+                Equal(true, fine.Days.All(day => day.StateHash.Length == 32));
+                Equal(true, fine.Days[27].Organs[33].Attached);
+                Equal(false, fine.Days[28].Organs[33].Attached);
+                Equal(28, fine.Days[28].Organs[33].RemovalDay);
+                Equal(34, fine.Days[28].Events[0].OrganId);
+                Equal("thin_fruit", fine.Days[28].Events[0].Kind);
+                Near(13.767899332902012, fine.Days[28].Events[0].ExportedStructuralDmMg);
+                Near(204.0518935250132, fine.Days[28].Flux.GrossCh2OMg);
+                var endpoint = fine.Days[80];
+                Near(12106.833607464881, endpoint.AttachedStructuralDmMg);
+                Near(8585.235205248353, endpoint.AttachedFruitDmMg);
+                Equal(16, endpoint.RipeAttachedFruitCount);
+                var geometry = ResearchGeometry.Create(endpoint, fine.Metadata);
+                Equal(true, geometry.Select(row => row.Organ.Id).SequenceEqual(endpoint.Organs.Where(o => o.Attached).Select(o => o.Id)));
+                Equal(false, geometry.Any(row => row.Organ.Id == 34));
+                Console.WriteLine(FormattableString.Invariant(
+                    $"Depth-4 import {elapsed.Elapsed.TotalSeconds:F2}s, peak suite working set {process.PeakWorkingSet64} bytes, peak suite private commit {process.PeakPagedMemorySize64} bytes."));
+            });
 
         if (Environment.GetEnvironmentVariable("CROPSIM_W4_PLANT_FIXTURE") is string plantPath)
             check("W4 verified plant fixture parses its complete native inventory", () =>
@@ -423,9 +553,16 @@ static class ResearchRunTests
 
     static byte[] Pack(Action<GZipStream> write)
     {
-        using var buffer = new MemoryStream();
-        using (var gzip = new GZipStream(buffer, CompressionLevel.Fastest, true)) write(gzip);
+        using var buffer = PackToStream(write);
         return buffer.ToArray();
+    }
+
+    static MemoryStream PackToStream(Action<GZipStream> write)
+    {
+        var buffer = new MemoryStream();
+        using (var gzip = new GZipStream(buffer, CompressionLevel.Fastest, true)) write(gzip);
+        buffer.Position = 0;
+        return buffer;
     }
 
     static Dictionary<string, string> Row(string tsv, string dat)

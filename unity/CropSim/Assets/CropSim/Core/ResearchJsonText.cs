@@ -7,6 +7,8 @@ namespace CropSim.Core
     // lexemes before Newtonsoft performs object/array parsing and value conversion.
     sealed class ResearchJsonText : TextReader
     {
+        const int MaximumNumberCharacters = 128;
+        const int MaximumStringCharactersOnWire = ResearchJson.MaximumString * 6 + 1;
         enum NumberState { None, Minus, Zero, Integer, Point, Fraction, Exponent, ExponentSign, ExponentDigits }
 
         readonly TextReader input;
@@ -17,6 +19,7 @@ namespace CropSim.Core
         bool inString;
         bool escaped;
         int unicodeDigits;
+        int lexemeLength;
         char lastToken;
         long offset;
 
@@ -54,6 +57,7 @@ namespace CropSim.Core
             ++offset;
             if (inString)
             {
+                if (++lexemeLength > MaximumStringCharactersOnWire) LexemeLimit("string");
                 if (unicodeDigits != 0)
                 {
                     if (!Digit(ch) && !(ch >= 'a' && ch <= 'f') && !(ch >= 'A' && ch <= 'F')) Invalid();
@@ -80,15 +84,26 @@ namespace CropSim.Core
 
             if (number != NumberState.None)
             {
-                if (ContinueNumber(ch)) return;
+                if (ContinueNumber(ch))
+                {
+                    if (++lexemeLength > MaximumNumberCharacters) LexemeLimit("number");
+                    return;
+                }
                 if (!NumberCanEnd() || (!Whitespace(ch) && ",]}".IndexOf(ch) < 0)) Invalid();
                 number = NumberState.None;
             }
 
             if (Whitespace(ch)) return;
-            if (ch == '"') inString = true;
-            else if (ch == '-') number = NumberState.Minus;
-            else if (Digit(ch)) number = ch == '0' ? NumberState.Zero : NumberState.Integer;
+            if (ch == '"')
+            {
+                inString = true;
+                lexemeLength = 0;
+            }
+            else if (ch == '-' || Digit(ch))
+            {
+                number = ch == '-' ? NumberState.Minus : ch == '0' ? NumberState.Zero : NumberState.Integer;
+                lexemeLength = 1;
+            }
             else if (ch == 't' || ch == 'f' || ch == 'n')
             {
                 literal = ch == 't' ? "true" : ch == 'f' ? "false" : "null";
@@ -134,5 +149,6 @@ namespace CropSim.Core
         static bool Whitespace(char ch) => ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n';
 
         void Invalid() => throw new InvalidDataException($"Invalid research JSON syntax at character {offset}.");
+        void LexemeLimit(string kind) => throw new InvalidDataException($"A research JSON {kind} exceeds the import length limit.");
     }
 }
