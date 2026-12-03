@@ -220,11 +220,19 @@
                     {
                         "id": "C3",
                         "title": "Y coupled to architecture",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Y supplies daily partitioning and fruit growth; truss and fruit sizes in the 3D view follow it, flower/yield anchors preserved.",
                         "depends_on": ["C2"],
                         "blockers": [],
                         "links": [
+                            {
+                                "label": "Coupled example figure",
+                                "href": "../examples/yield/coupled_spring_greenhouse_figure.html"
+                            },
+                            {
+                                "label": "Coupling fields and rules",
+                                "href": "YIELD_COUPLING.md"
+                            },
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
