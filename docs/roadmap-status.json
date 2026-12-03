@@ -176,11 +176,15 @@
                     {
                         "id": "C1",
                         "title": "Model choice memo (Opus)",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Short memo naming the published model(s) and the published simulation results to reproduce (Fink 2023, TOMGRO, TOMSIM).",
                         "depends_on": [],
                         "blockers": [],
                         "links": [
+                            {
+                                "label": "Yield model Y choice memo",
+                                "href": "science/YIELD_MODEL_Y_CHOICE.md"
+                            },
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
@@ -190,7 +194,7 @@
                     {
                         "id": "C2",
                         "title": "Y for tomato, weather-driven",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "Daily step with temperature, radiation and CO2 forcing; published curves reproduced within stated tolerance.",
                         "depends_on": ["C1"],
                         "blockers": [],
