@@ -1,0 +1,17 @@
+{
+  "mean_temperature_c": 17.7,
+  "opening_reserve_ch2o_mg": 0.0,
+  "net_input_ch2o_mg": 20.0,
+  "organs": [
+    {
+      "id": 0,
+      "rank": 6,
+      "age_degree_days": 228.0,
+      "structural_dm_mg": 60.0,
+      "maximum_structural_dm_mg": 203.0,
+      "peak_age_degree_days": 228.0,
+      "end_age_degree_days": 513.0,
+      "cost_mg_ch2o_per_mg_structural_dm": 1.45
+    }
+  ]
+}
