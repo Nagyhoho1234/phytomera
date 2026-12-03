@@ -9,6 +9,7 @@
 #include <tuple>
 
 #include "research/a2_008_growth_detail.hpp"
+#include "w4_controlled_detail.hpp"
 
 namespace cropsim::sim::w4_plant_v1 {
 namespace detail {
@@ -560,7 +561,7 @@ void shed(State& state, DayDiagnostics& diagnostics) {
   apply_exports(state, events, diagnostics);
 }
 
-void allocate(State& state, double thermal_increment, DayDiagnostics& diagnostics) {
+void allocate(State& state, double thermal_increment, bool absolute_headroom, DayDiagnostics& diagnostics) {
   AmountSum vegetative_potential, total_demand;
   diagnostics.growth.reserve(state.organs.size());
   for (auto& organ : state.organs) {
@@ -576,13 +577,17 @@ void allocate(State& state, double thermal_increment, DayDiagnostics& diagnostic
             arithmetic::potential_mass(curve.maximum_structural_dm_mg, start, end, gap);
         row.closing_potential_dm_mg =
             arithmetic::potential_mass(curve.maximum_structural_dm_mg, stop, end, gap);
-        const double potential =
-            finite_amount(arithmetic::potential_increment(start, stop, end, gap, row.closing_potential_dm_mg),
-                          "structural potential increment");
-        if (start < stop && potential == 0.0)
-          throw std::overflow_error("positive structural potential rounds to zero");
-        row.eligible_gain_dm_mg =
-            std::min(potential, curve.maximum_structural_dm_mg - organ.structural_dm_mg);
+        if (absolute_headroom) {
+          row.eligible_gain_dm_mg = std::max(0.0, row.closing_potential_dm_mg - organ.structural_dm_mg);
+        } else {
+          const double potential =
+              finite_amount(arithmetic::potential_increment(start, stop, end, gap, row.closing_potential_dm_mg),
+                            "structural potential increment");
+          if (start < stop && potential == 0.0)
+            throw std::overflow_error("positive structural potential rounds to zero");
+          row.eligible_gain_dm_mg =
+              std::min(potential, curve.maximum_structural_dm_mg - organ.structural_dm_mg);
+        }
         if (shoot_vegetative(organ.kind)) vegetative_potential.add(row.eligible_gain_dm_mg);
       }
     }
@@ -649,7 +654,8 @@ void allocate(State& state, double thermal_increment, DayDiagnostics& diagnostic
   diagnostics.pre_shedding_reserve_ch2o_mg = reserve;
 }
 
-DayResult evaluate_day(const ProfileConfig& config, const State& opening, const DayInput& forcing) {
+DayResult evaluate_day(const ProfileConfig& config, const State& opening, const DayInput& forcing,
+                       bool absolute_headroom, const detail::SelectGross& select_gross) {
   validate_config(config);
   validate_state(opening);
   if (opening.day == std::numeric_limits<unsigned>::max())
@@ -679,6 +685,7 @@ DayResult evaluate_day(const ProfileConfig& config, const State& opening, const 
       gross.add(patch.leaf.gross_ch2o_mg);
     }
   diagnostics.gross_ch2o_mg = gross.total();
+  if (select_gross) diagnostics.gross_ch2o_mg = select_gross(closing, diagnostics);
   diagnostics.maintenance_requested_ch2o_mg =
       maintenance_request(closing.organs, forcing.mean_temperature_c, opening.relative_growth_rates_per_day);
   diagnostics.maintenance_paid_ch2o_mg =
@@ -692,7 +699,7 @@ DayResult evaluate_day(const ProfileConfig& config, const State& opening, const 
   balance({diagnostics.maintenance_requested_ch2o_mg},
           {diagnostics.maintenance_paid_ch2o_mg, diagnostics.maintenance_unpaid_ch2o_mg},
           "maintenance request");
-  allocate(closing, diagnostics.thermal_increment_degree_days, diagnostics);
+  allocate(closing, diagnostics.thermal_increment_degree_days, absolute_headroom, diagnostics);
   diagnostics.ledger.gross_ch2o_mg = diagnostics.gross_ch2o_mg;
   diagnostics.ledger.maintenance_paid_ch2o_mg = diagnostics.maintenance_paid_ch2o_mg;
   diagnostics.ledger.maintenance_unpaid_ch2o_mg = diagnostics.maintenance_unpaid_ch2o_mg;
@@ -796,18 +803,31 @@ State initialize(const Scenario& scenario) {
 }
 
 DayResult advance_day(const ProfileConfig& config, const State& opening, const DayInput& forcing) {
-  return at_day(forcing.day, [&] { return evaluate_day(config, opening, forcing); });
+  return detail::advance_with_operators(config, opening, forcing, false, {});
 }
 
 RunResult run_to(const Scenario& scenario, unsigned target_day) {
+  return detail::run_prefix(scenario, target_day, advance_day);
+}
+
+namespace detail {
+
+DayResult advance_with_operators(const ProfileConfig& config, const State& opening, const DayInput& forcing,
+                                 bool absolute_headroom, const SelectGross& select_gross) {
+  return at_day(forcing.day, [&] { return evaluate_day(config, opening, forcing, absolute_headroom, select_gross); });
+}
+
+RunResult run_prefix(const Scenario& scenario, unsigned target_day, const DayStep& step_day,
+                     const PrefixObserver& observe) {
   if (target_day > scenario.days.size())
     throw std::invalid_argument("plant target day exceeds forcing horizon");
   RunResult result;
   result.snapshots.push_back(initialize(scenario));
+  if (observe) observe(result.snapshots.front(), nullptr);
   const auto starting = standing_structure(result.snapshots.front());
   std::vector<AmountSum> organ_gains(result.snapshots.front().organs.size());
   for (unsigned index = 0; index < target_day; ++index) {
-    auto step = advance_day(scenario.config, result.snapshots.back(), scenario.days[index]);
+    auto step = step_day(scenario.config, result.snapshots.back(), scenario.days[index]);
     at_day(step.closing_state.day, [&] {
       check_ledger(starting, scenario.initial.reserve_ch2o_mg, step.closing_state,
                    step.closing_state.cumulative);
@@ -822,10 +842,12 @@ RunResult run_to(const Scenario& scenario, unsigned target_day) {
                 "per-organ structural prefix");
       }
     });
+    if (observe) observe(step.closing_state, &step.diagnostics);
     result.days.push_back(std::move(step.diagnostics));
     result.snapshots.push_back(std::move(step.closing_state));
   }
   return result;
 }
 
+} // namespace detail
 } // namespace cropsim::sim::w4_plant_v1
