@@ -22,3 +22,9 @@ cmake --build out/build/msvc --config Release --target cropsim --parallel 8
 - The developer smoke script passed the quadratic two-organ allocation, very small available supply against large demand, small residual reserve alongside large withdrawal, growth at the potential endpoint, invalid IDs/ranks/thermal endpoints and overflow. Invalid results were empty on stdout, with status 2 and a diagnostic on stderr.
 
 Logs are in `E:/cropsim_wt/sp-w4-kernel/out/logs/`: `configure-msvc.log`, `build-msvc.log`, `rebuild-msvc.log`, `source-example.json`, `next-day.json`, `next-day-result.json`, and `edge-smoke.log`. `smoke.py` reproduces the developer edge checks against the worktree executable using the project Python environment. Independent tests and baseline comparator verification belong to the separate acceptance gate.
+
+## Representability corrections after independent review
+
+The initial build and smoke evidence above applies to `333cb8d`. Independent review identified two extreme finite inputs where rounding produced a false zero. The first uses a quadratic curve with opening age 2⁵⁴ °C d, end age 2⁵⁵ °C d, maximum 2⁵⁵ mg and a 1 °C d advance. The analytical increment is nearly 1 mg even though the closing age rounds back to the opening age. The second uses a 1 mg maximum, peak at 1023 °C d and end at 1024 °C d. Advancing from zero to 491 °C d produces about 7.0442 × 10⁻³²⁵ mg potential, which rounds to zero before the formation cost is applied.
+
+The correction rejects a positive clock advance or structural gain that rounds back to the opening value, as well as a positive potential mass or increment that rounds to zero. The independent test owner holds the build slot and verifies the corrected commit and the regression cases.
