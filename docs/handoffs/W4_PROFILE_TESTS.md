@@ -35,7 +35,7 @@ $scenario = 'E:/cropsim_wt/sp-w4-profile-tests/examples/research/w4_profile_v1.j
 
 The checked-in example integrates 1.0805335200000001 mg CH₂O of gross leaf source on day one and allocates 3 mg CH₂O to the internode. After day two the leaf is inactive, the internode contains 3 mg structural dry matter and reserve is zero. Day-two unpaid maintenance is 1 mg CH₂O. Every split after day zero, one or two produced the same bundle bytes as the uninterrupted run, SHA-256 `ff702da0e96e7f6e73daab4b3216dd586eda4bb7d4c575a47edcab30a4eeaa03`.
 
-The installed CLI reports MSVC 19.51.36263.0 Release, ABI `0.1`, CropSim `0.1.0`, and clean source `cdb483d68432`. `dumpbin /exports` confirmed the same 89 named public exports as the accepted leaf-source DLL. The main MSVC installation's DLL still hashes to `62598e0193f45c3c2fb9fc154a658631f93aea0c2698e2a291b64e89c3ea7f45`.
+The installed CLI reports MSVC 19.51.36263.0 Release, ABI `0.1`, CropSim `0.1.0`, and clean source `cdb483d68432`. `dumpbin /exports` confirmed identical names and ordinals for all 93 DLL exports, including 45 CropSim `cs_` C ABI exports and 48 LASzip exports. The main MSVC installation's DLL still hashes to `62598e0193f45c3c2fb9fc154a658631f93aea0c2698e2a291b64e89c3ea7f45`.
 
 | Installed binary | SHA-256 |
 | --- | --- |
