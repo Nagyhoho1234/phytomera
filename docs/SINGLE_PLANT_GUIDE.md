@@ -4,7 +4,7 @@ CropSim simulates individual tomato, maize and potato plants under prescribed in
 
 ## Open the Windows application
 
-From the software repository root `E:\cropsim`, launch `out\players\single-plant-release-mono\CropSim.exe` or the corresponding `single-plant-release-il2cpp\CropSim.exe` after the release packages are staged. Keep the executable, `CropSim_Data` and packaged `data` directory together. The normal launch writes under the application's persistent `runs` directory. For a known output location, launch from PowerShell with `-output E:\cropsim\out\my-single-plant`. Use **Language / Nyelv** to switch translated controls and individual reports between English and Hungarian. The newer comparison, inspector and scenario controls have English labels.
+From the software repository root `E:\cropsim`, open either verified Windows x64 package: `out\players\single-plant-release-mono\CropSim.exe` or `out\players\single-plant-release-il2cpp\CropSim.exe`. Keep the executable with its neighboring libraries, `CropSim_Data` and packaged `data` directory. The normal launch writes under the application's persistent `runs` directory. For a known output location, launch from PowerShell with `-output E:\cropsim\out\my-single-plant`. Use **Language / Nyelv** to switch translated controls and individual reports between English and Hungarian. The newer comparison, inspector and scenario controls have English labels. [Package identities](handoffs/W5_PLAYER.md)
 
 Right-drag over the view to orbit, scroll to zoom, or use **Fit plant in view**. In the single-run view, the day slider and **Play / pause** or **Next day** read stored days. [Build and launch instructions](USAGE.md)
 
@@ -43,7 +43,7 @@ Use **Save scenario JSON** for the selected draft. A native standalone bundle co
 
 In **Paired files**, choose **Paired manifest path**, then **Save both runs and paired manifest**. The `cropsim-comparison-1` manifest references both standalone bundles by relative path and carries bundle digests, exact seeds, and committed input and day metadata. Move the entire manifest directory to keep its relative bundle paths. **Load paired comparison** checks both saved runs before publishing them together and restores stored playback. **Export paired DOCX and aligned TSV** writes `comparison.docx`, `comparison.tsv`, `provenance-A.json` and `provenance-B.json` beside the manifest path. [Paired files and missing values](SCENARIO_COMPARISON.md#save-reload-and-export)
 
-For the selected run, **Copy table** copies the run's stored-day TSV. **Export report** writes `report_en.docx` or `report_hu.docx`, `metrics.tsv` and `provenance.json`. **Export current geometry and organs** writes the displayed day's OBJ and organ JSON. In paired mode individual exports, including scan and video, go under `A/` or `B/` in the session output directory. **Record growth video** records the selected run's entire stored timeline to `growth.mp4` and `growth.mp4.manifest.json` using off-screen camera rendering. It needs a hardware graphics adapter and compatible ffmpeg. Set `CROPSIM_FFMPEG` in the launch environment when using a different installation. The default 300 frames at 30 fps are presentation settings. [Recording setup](USAGE.md#ensembles-and-recording)
+For the selected run, **Copy table** copies the run's stored-day TSV. **Export report** writes `report_en.docx` or `report_hu.docx`, `metrics.tsv` and `provenance.json`. **Export current geometry and organs** writes the displayed day's OBJ and organ JSON. In paired mode individual exports, including scan and video, go under `A/` or `B/` in the session output directory. **Record growth video** writes a plant-camera view of the selected run's entire stored timeline to `growth.mp4` and `growth.mp4.manifest.json`. Capture uses off-screen camera rendering and needs a hardware graphics adapter and compatible ffmpeg. Set `CROPSIM_FFMPEG` in the launch environment when using a different installation. The default 300 frames at 30 fps are presentation settings. The verified recording is the RX958 S baseline through managed day 211 at 1280 × 720, with a ten-second H.264 file encoded by NVENC. [Recording setup](USAGE.md#ensembles-and-recording) · [Recording evidence](handoffs/W5_PLAYER.md#off-screen-growth-recording)
 
 ## Reproduce from PowerShell
 
@@ -84,6 +84,8 @@ if ($LASTEXITCODE) { throw "See $pair.log for the player failure." }
 ```
 
 For a single-run player smoke use `-batchmode -selftest -runSpec <scenario.json> -runDay <day> -output <folder> -logFile <path>`. Omit `-runDay` for the native endpoint, add `-scan` for the peak leaf-area scan or `-capture <mp4>` for the off-screen video. CLI scan formats and scanner inputs are described in [scan usage](USAGE.md#scans-and-descriptors). Player scan and video commands use graphics-enabled batch mode.
+
+Both packaged backends passed this emergence comparison and a calendar comparison of `baseline.json` through day 65 versus `lower-par.json` through day 42. For the calendar comparison, supply `-comparisonDayA 65 -comparisonDayB 42 -comparisonAlignment chronological` and switch the fixture names. Set the same fixtures, `--alignment chronological`, `--day-a 65` and `--day-b 42` in the verifier. Use a distinct output directory for each backend and pair. [Readback and reproduction](SINGLE_PLANT_ACCEPTANCE.md)
 
 ## Model scope
 
