@@ -14,6 +14,18 @@ The same native producer generated direct depth-1 DAT 2 and DAT 3 controls for b
 | Gzip DAT 2 parent | `5096fdd56acf3d302580e132e4ef013625a3fc2c3a1982452837bf8d1e810ae7` | `6cfe30900a066dee9c76ef2c54c5642f5edb41d0f0e2d37bf78990587b2c02d8` |
 | Direct and continued DAT 3 | `7ac66d1a5299b37d4d4bb054b4095377067a3bb80f6d60094b1c0628c01a08f8` | `1688cb362235f279ccf09d101a9a704dde4a73aaba2abe913219d84d32eee787` |
 
+## Integrated managed verification
+
+The clean detached tree `9d56d2d173323139a12e0133ccf8bb79e610ac88` built in Release with zero warnings and errors. The exact suite passed **91/91 checks with zero skips**. The project, Core sources and Research examples are byte-identical at Windows build candidate `ac736ccf26f5a07072162ec27d7672e0afff114c`. The latter changes an acceptance-probe diagnostic and two review handoffs. [Build log](<E:/cropsim_wt/unity-workflow-integrated-tests/out/managed-exact-9d56d2d/build.log>) · [Functional log](<E:/cropsim_wt/unity-workflow-integrated-tests/out/managed-exact-9d56d2d/functional.log>) · [Exact inputs](<E:/cropsim_wt/unity-workflow-integrated-tests/out/managed-exact-9d56d2d/inputs.json>)
+
+The saved first-beam edit from 230 to 143.5 µmol photons m⁻² s⁻¹ matched the original DAT 0 biological hash and changed DAT 1. Its receipt and sidecar preserve the executed and source SHA-256 digests. A file changed after save failed the staged digest check. Management checks kept the prior close eligible after a same-DAT forcing edit and invalidated it after a prior-DAT edit. Native opening events preserved their order, tombstones and exported dry mass.
+
+The real managed bridge produced exact direct DAT 3 output from plant and controlled DAT 2 parents in raw and gzip form. Reordering checkpoint object members preserved replay and archived the reordered parent bytes. Corrupt trailer, unsupported build and format, changed source, invalid target and size probes failed. Changing a skipped optical record left the display hashes intact and failed pinned native replay. Publication verified all three staged files, refused mutation under the file locks and removed a cancelled provisional result without publishing an empty `COMMITTED` marker.
+
+The suite ran in 31.563 seconds. Managed peak working set was 310,120,448 bytes and peak private commit was 264,966,144 bytes. The 26 observed serial native children had peak working set of 10,309,632 bytes and peak private commit of 3,760,128 bytes. Sampled managed-test temporary file use peaked at 36,905,018 bytes. The functional log SHA-256 is `bdaf7faccd95e2dd9a7c504ccd41365303e7a3a161943eec23ba8018fb97a390`. [Resource observations](<E:/cropsim_wt/unity-workflow-integrated-tests/out/managed-exact-9d56d2d/observed-resources.json>)
+
+Read-only import of the retained depth-4 `CTRLPLANT-LOD-D1S1` archive and its raw equivalent produced 164 exports. The independent Python readback matched the native horizon, metadata, units, daily state hashes, 81 daily rows, 5,350 organ rows and 204 ordered events for each form. The stored archive is 11,034,562 bytes and its decoded payload is 404,042,835 bytes. The projection verdict SHA-256 is `275110951fda1bf7ca001fd53fed5f121bfba7021ae6d3173d6f6e71ce0b98e0`. [Full projection verdict](<E:/cropsim_wt/unity-workflow-integrated-tests/out/managed-exact-9d56d2d/fine-exports/projection-verdict.json>) · [Prior archive custody](W4_RESEARCH_EXECUTION_ACCEPTANCE.md)
+
 ## Reproduction
 
 Use the exact verified private runtime directory and new isolated output directories. Each native command runs one child at a time. The adverse fixtures include a CRC alteration, an unsupported producer identity, a hidden optical diagnostic modification, a broken controlled forcing schedule and separate stored and decoded byte-limit probes.
@@ -23,7 +35,14 @@ python -B scripts/verify_research_workflow.py catalog --catalog examples/researc
 python -B scripts/verify_research_workflow.py fixtures --runtime $verifiedRuntime --output $workflowFixtures
 python -B scripts/verify_research_workflow.py adverse --fixtures $workflowFixtures --stored-limit 536870912 --decoded-limit 536870912
 $env:CROPSIM_RESEARCH_WORKFLOW_FIXTURES = $workflowFixtures
+$env:CROPSIM_W4_CONTINUATION_FIXTURES = $workflowFixtures
+$env:CROPSIM_RESEARCH_NATIVE_DIR = $verifiedRuntime
+$env:CROPSIM_W4_EXECUTION_SEMANTIC_FIXTURE = $retainedControlledDat1
+$env:CROPSIM_W4_DEPTH4_LOD_FIXTURE = $retainedDepth4Gzip
+$env:CROPSIM_W4_DEPTH4_RAW_FIXTURE = $retainedDepth4Raw
+$env:CROPSIM_W4_DEPTH4_ACCEPTANCE_EXPORTS = $fineExports
 dotnet run --configuration Release --project tools/dotnet/CropSim.Core.Tests
+python -B scripts/verify_research_execution.py projection --fixtures $retainedExecutionFixtures --exports $fineExports
 python -B scripts/verify_research_workflow.py player --package $verifiedPlayerPackage --fixtures $workflowFixtures --output $playerEvidence
 ```
 
