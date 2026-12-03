@@ -1,0 +1,91 @@
+{
+  "checked_revision": "f4cb7b19d05a590cc260dca00467e3e0cfae6884",
+  "outputs": [
+    {
+      "path": "index.html",
+      "sha256": "1ba52fbe7db07588c7ef2d1b1d6088ff6c8d11cc640ca3634efaf8fadadf4180",
+      "size_bytes": 179915
+    },
+    {
+      "path": "results.json",
+      "sha256": "663c8f6cbcc83248045b7b4f59268713b17bd4877b2d7882db88db3fdad12bc1",
+      "size_bytes": 290097
+    }
+  ],
+  "result_files": [
+    {
+      "path": "examples/research/public_validation/leaf/result.json",
+      "sha256": "e7dffbc76f914271478c62912a2b7985e6b2e072658a618da8e633d163a72517",
+      "size_bytes": 33395
+    },
+    {
+      "path": "examples/research/public_validation/fruit/results/result.json",
+      "sha256": "45832e8d7b0ff0692136c48d8714f70b890db4aaea9eccc3fdffdf86d0683d63",
+      "size_bytes": 99856
+    },
+    {
+      "path": "examples/research/public_validation/dwarf/result.json",
+      "sha256": "c39eb67d22e4064e041100067c5158a30892e00a1e481c6195e483659ad6ffa9",
+      "size_bytes": 99997
+    },
+    {
+      "path": "examples/research/public_validation/agc/result.json",
+      "sha256": "d81c5482ff0c31b63eb08da2bde86666bca375dcc98cfc8b3aaf66669d55ee48",
+      "size_bytes": 7065
+    }
+  ],
+  "schema_version": 1,
+  "tool_files": [
+    {
+      "path": "research/wave4/public_validation/__main__.py",
+      "sha256": "6f2ad3f1826a3059c7025a7f3df016af56ddf9e6761b11670ef5062da227c4e0",
+      "size_bytes": 3455
+    },
+    {
+      "path": "research/wave4/public_validation/custody.py",
+      "sha256": "367e8c0686ead560a65910fbe8c2653d75323a9bd6464b6a2e75a263eaa9877f",
+      "size_bytes": 4670
+    },
+    {
+      "path": "research/wave4/public_validation/manifests.py",
+      "sha256": "2755ab9de57f2e6a7b873d6a77904e7ca442d4b955fe50f32876e3ed5a8098e5",
+      "size_bytes": 1278
+    },
+    {
+      "path": "research/wave4/public_validation/native_witness.py",
+      "sha256": "111e2baf018e41ec761597f49416c65ee849d0ed0720ff9f2701318990a8d5e7",
+      "size_bytes": 12138
+    },
+    {
+      "path": "research/wave4/public_validation/results.py",
+      "sha256": "88a5c4f0204e4a451074a754b6b981c575a498e86f341f8035384efca025f00a",
+      "size_bytes": 16670
+    },
+    {
+      "path": "research/wave4/public_validation/result.schema.json",
+      "sha256": "70506f60adda48648a5924c55e5fbeb2f82cd06fe1cb1439539a9c3be38ce5ae",
+      "size_bytes": 6408
+    },
+    {
+      "path": "research/wave4/public_validation/manifests/admission.json",
+      "sha256": "3b25cc566dc4e9dcf9dc28081d223dc408c36df87a4f7fb85dc714734939f3bb",
+      "size_bytes": 1017
+    },
+    {
+      "path": "research/wave4/public_validation/manifests/inputs.json",
+      "sha256": "fb145ce5c2fc3aae7c1c10f49a691188b0ab59d760c33cefe424c474bca55b74",
+      "size_bytes": 4651
+    },
+    {
+      "path": "research/wave4/public_validation/manifests/builds.json",
+      "sha256": "75be7b2a3124b5564a9d88e121e13953dae1ab43f32310e7012eabcfb24a9512",
+      "size_bytes": 1479
+    },
+    {
+      "path": "research/wave4/public_validation/manifests/legacy-witness.json",
+      "sha256": "201caef515ba2a981767942894a6e19489d153b749e0f2f7952b7acd1c1cd2ce",
+      "size_bytes": 1000
+    }
+  ],
+  "tool_revision": "c799f94bb1b28d3c7ea793391d120b0527cb500b"
+}
