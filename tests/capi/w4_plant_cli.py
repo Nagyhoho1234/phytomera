@@ -98,6 +98,19 @@ class PlantCLI(unittest.TestCase):
                     self.assertEqual(organ["slot"], expected["slot"])
                 else:
                     self.assertEqual(organ["rank"], expected["rank"])
+                if organ["kind"] in ("cotyledon", "leaf"):
+                    mass = organ["structural_dm_mg"]
+                    if organ["kind"] == "cotyledon":
+                        fractions = (.05, 0, 0, .95)
+                    elif organ["axis_id"] == 0 and organ["rank"] == 1:
+                        fractions = (.13, 0, .06, .81)
+                    else:
+                        fractions = (.10, .145, .005, .75)
+                    for tissue, fraction in zip(("petiole_dm_mg", "rachis_dm_mg", "petiolules_dm_mg", "blade_dm_mg"),
+                                                fractions, strict=True):
+                        self.assertTrue(math.isclose(organ["leaf_tissues"][tissue], mass * fraction, rel_tol=2e-12))
+                    self.assertTrue(math.isclose(organ["intrinsic_lamina_area_m2"], mass * 21.72114e-6,
+                                                 rel_tol=2e-12))
         self.assertEqual(len(actual["closing_state"]["organs"]), 121)
         self.assertEqual(actual["closing_state"]["relative_growth_rates_per_day"],
                          [day["relative_growth_rate_per_day"] for day in actual["days"][-5:]])
@@ -169,6 +182,7 @@ class PlantCLI(unittest.TestCase):
             (("closing_state", "reserve_ch2o_mg"), 999),
             (("daily_hashes", 1, 0), 999),
             (("implementation", "build"), {}),
+            (("implementation", "resolved_parameters", "source"), "all-organs"),
         ):
             with self.subTest(keys=keys):
                 edited = copy.deepcopy(baseline)
