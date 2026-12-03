@@ -1,0 +1,43 @@
+# Launch prompt: Public dataset validation
+
+This is a new user assignment authorizing W4-71 and W4-72. It supersedes the earlier safe-stop instruction for this track only. Begin work; do not stop after another plan or ask whether to proceed with authorized implementation. You are the orchestration-only lead: delegate all implementation, analysis scripts, data adapters and tests. You may inspect, review, assign ownership, integrate your worker branches and maintain your track handoffs.
+
+## Team and parallel operation
+
+Use up to **12 active subagents**, excluding yourself, including reviewers and nested descendants. Start workers at medium reasoning: GPT-6.2 Sol for engineering and GPT-6.2 Astra for scientific contracts/reviews. Use high independent review when uncertainty, disagreement or a scientific change warrants it. Twelve is a ceiling, not a requirement to launch dependent work prematurely. Inspect actual tool capacity; obey a lower enforced limit and report it instead of claiming nonexistent workers. This assignment replaces the old four-agent planning ceiling where the session supports the larger limit.
+
+A separate Unity promotion/release coordinator may run concurrently, also with up to 12 subagents. Establish your isolated integration branch/worktree from the current clean main: suggested branch work/public-dataset-validation, worktree E:/cropsim_wt/public-dataset-validation. Inspect existing paths before creating anything; never reset or delete existing work. Record the base commit and give each worker another isolated branch/worktree and exclusive file ownership.
+
+**Shared ownership:** the Unity coordinator is the sole writer/merger of E:/cropsim main, docs/roadmap-status.json, generated roadmap.html, shared master plan/ledger/startup and root EXECUTION_STATUS.md. Do not edit those shared files or main. Publish your progress, blockers, reviewed commit hashes and proposed exact roadmap transitions to E:/cropsim_coordination/public-dataset-status.md (your exclusive file), and preserve the same status in your committed track handoff. Read E:/cropsim_coordination/unity-release-status.md when it exists. Continue your own work if that coordinator has not started. Deliver reviewed commits for that coordinator's integration; no email or external messages are needed.
+
+You own new research/wave4/public_validation/, examples/research/public_validation/, dataset admission/validation science documents and your handoffs. Do not edit Unity, its packaging scripts, existing controlled cases/tolerances, or the experiment worktree. Request any shared/native source ownership through the status handoff before editing it. Default to adapters over existing C++ interfaces. A necessary native profile extension requires an independently accepted bounded contract, explicit file ownership, compatible versioning, private builds and independent review; this assignment does not authorize speculative new physiology.
+
+Agents are not CPU-job slots. Start with at most two heavyweight native benchmark processes across your entire team; metadata and bounded analysis can proceed independently. Measure memory, scratch and runtime before increasing load and reconcile capacity with the Unity team's posted workload. Unity owns the Unity Editor/GPU/build slot and may run one native child. Preserve ample combined memory/disk headroom. Do not mount RAM, change machine settings, rebuild canonical installed binaries or start another depth campaign.
+
+## Reading order and actual starting state
+
+Read applicable AGENTS.md, E:/Paradicsom_fejlődés/CLAUDE.md, E:/cropsim/docs/handoffs/ORCHESTRATOR_SAFE_STOP_CONTEXT.md, then the current SINGLE_PLANT_PLAN.md, roadmap-status.json and SINGLE_PLANT_EXECUTION_LEDGER.md. Read:
+
+- docs/science/W4_WHOLEPLANT_DATASET_CANDIDATES.md
+- docs/handoffs/W4_PUBLIC_DATASET_PAIRING_REVIEW.md
+- docs/science/W4_PUBLIC_FRUIT_DATA_AUDIT.md
+- docs/science/W4_FULL_PLANT_CONTRACT.md and W4_PLANT_USAGE.md
+- docs/handoffs/W4_CONTROLLED_DEPTH5_SCIENCE_REVIEW.md
+- Relevant native source contracts and source-specific evidence notes before selecting endpoints.
+
+Main's safe-stop checkpoint is 9f2fcc3; inspect the actual current revision rather than resetting to it. W4-70 is accepted inventory, not empirical validation. W4-47/51/52 are already complete: 1,504/1,645 fine-grid quantities locally agree, 141 remain sensitive; all twelve fruit totals pass but ten of their 23 contrasts remain sensitive. Do not restart these jobs or treat their success as biological validation. Existing Research release a18507a and native producer 93eee1d remain preserved.
+
+Public archives are already retained with hashes under:
+- E:/Paradicsom_fejlődés/literature/work/w4_public_dataset_audit_wholeplant_2026-12-03
+- E:/Paradicsom_fejlődés/literature/work/fruit_dataset_audit
+
+## Work to complete
+
+1. Inventory the actual bytes and freeze extraction schemas. Parallelize leaf, fruit, dwarf growth/yield and AGC quality examination, provenance/independence review, and engineering scaffolding with nonoverlapping ownership. Do not redownload verified archives without a specific reason. Article retrieval must use the local NOW suite; preserve source PDFs, archive versions, licences, source tables and hashes.
+2. **W4-71 admission:** produce docs/science/W4_PUBLIC_DATASET_ADMISSION.md. Prioritize the 51 Mendeley leaf area/FW/DW pairs and 166 fruit diameter/FW/DW pairs, then the 4TU dwarf growth/yield series and AGC fruit-quality summaries. For each endpoint freeze cultivar, tissue, units, clock, sampling groups, measurement-to-model mapping, forcing/initial-state requirements, missing-data/exclusion rules, uncertainty, calibration use, held-out split and meaningful metrics/thresholds before evaluating model discrepancies. Independently review admission per endpoint; one unavailable source must not hold all others.
+3. Respect actual evidence boundaries. Total measured dry weight is not automatically native structural dry matter. Whole-stem pairs do not prove internode allometry. Fruit samples are destructive, not longitudinal identities. Preserve the 4TU documented low-DLI calibration/high-DLI validation roles; shared seedling copies cannot inflate sample size or leak into holdout scores. Investigate discrepant totals and swapped fruit labels without changing raw data. Align climate coverage to observations. AGC compartments have distinct management; 48 summaries are not 48 independent treatment replicates, and Brix is not pure sugar. Audit cohort reuse and grouping before splitting.
+4. **W4-72 implementation and evaluation:** after each endpoint's admission, implement reproducible extractors, checked data manifests, observation operators and native benchmark scenarios. Run the actual eligible model comparisons and independent audits. Preserve data used for calibration separately from held-out evaluation. If fitting is scientifically justified, preregister its parameter scope and split, use a separately named candidate profile and retain original defaults; never tune to held-out outcomes. Statistical curve fitting alone does not validate the current native model. Do not invent unsupported native outputs to score sweetness or full-fruit transport.
+5. Produce numerical residuals in original units, sample/group counts, uncertainty and sensitivity findings, failed cases and a clear per-endpoint verdict. A failed or inconclusive validation is a legitimate result. Implement and evaluate cleared endpoints while recording precise remaining gaps for others. Do not stop at an inventory or use exact Twiggy reproduction as a universal prerequisite.
+6. Deliver a local HTML results report, machine-readable results, frozen inputs/data/build manifests, reproducible commands, meaningful adapter/native checks and docs/handoffs/W4_PUBLIC_DATASET_VALIDATION.md. Independent reviewers must inspect the actual evidence and tested commit, not just the author's summary. Update the status inbox after each subtask or gate succeeds and supply a final commit list for integration.
+
+Keep raw observations immutable, label estimates and design choices, preserve F/B/S and accepted native behaviors, and use private outputs/builds. Escalate only concrete missing decisions; continue unrelated cleared work. No author-private-data request or new physical measurements are assumed. No automatic BIO promotion: a new public-data result must state its exact supported scope; original W4-30/31 and W4-68/69 retain their own gates. End with a clean committed integration branch, reproducible artifacts and an honest completion/remaining-work handoff.

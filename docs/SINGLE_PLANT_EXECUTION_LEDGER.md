@@ -493,3 +493,9 @@ W4-47/51/52 close as completed execution, custody and classification of the pres
 ## Safe stop requested — 3 December 2026
 
 User requested closure for a fresh context. All host workers completed; task-path process checks found none running and R: was absent. External worktree is clean at b370d62, with its independent safe-stop handoff preserved. Host handoff: docs/handoffs/ORCHESTRATOR_SAFE_STOP_CONTEXT.md. No further work or automatic resumption is authorized by this stop. Accepted state and all ignored evidence remain preserved.
+
+## Independent launch prompts prepared — 3 December 2026
+
+The user requested separate Public dataset validation and Conditional Unity promotion/release prompts, each with a maximum of twelve subagents. Prepared docs/prompts/PUBLIC_DATASET_VALIDATION_START.md and docs/prompts/UNITY_PROMOTION_RELEASE_START.md. No worker, build or implementation was started by prompt preparation. The existing session remains stopped.
+
+Each future coordinator remains orchestration-only, starts medium workers, obeys actual enforced capacity, and uses isolated worker/integration worktrees. Nested descendants and reviewers count toward its twelve-subagent ceiling. The prompts make the Unity coordinator the sole shared-main integration and roadmap writer; the dataset coordinator supplies evidence/status and reviewed commits through its exclusive coordination file. Research workflow delivery can proceed independently of empirical BIO promotion. Scientific gates, accepted releases, retained datasets and experiment outputs remain preserved.
