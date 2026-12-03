@@ -209,6 +209,8 @@ SeriesResult run_series(const Config& cfg, const Series& s, const fs::path& out)
                    {"ear_count", counts.value("ear", 0)},
                    {"tuber_count", counts.value("tuber", 0)},
                    {"fruit_or_storage_organ_fresh_mass_g", fruit_mass},
+                   {"emergence_day", d.emergence_day},
+                   {"days_since_emergence", day - d.emergence_day},
                    {"leaf_count_model", d.leaf_count},
                    {"biomass_g", d.biomass_g},
                    {"harvest_g", d.harvest_g},

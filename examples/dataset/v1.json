@@ -5,8 +5,8 @@
   "workers": 16,
   "split": {"train": 0.7, "val": 0.15, "test": 0.15, "salt": "cropsim-lidar-v1"},
   "crops": [
-    {"id": "tomato", "template": "../../data/crops/tomato/tomato.yaml", "paramset": "rx958_managed_reference", "days": [14, 21, 28, 35, 42, 56, 70, 84, 98, 112]},
-    {"id": "maize", "template": "../../data/crops/maize/maize.yaml", "paramset": "modern_hybrid", "days": [12, 18, 24, 30, 36, 45, 60, 75, 90, 105]},
+    {"id": "tomato", "template": "../../data/crops/tomato/tomato.yaml", "paramset": "rx958_managed_reference", "days": [10, 14, 18, 22, 28, 35, 42, 56, 70, 98]},
+    {"id": "maize", "template": "../../data/crops/maize/maize.yaml", "paramset": "modern_hybrid", "days": [8, 12, 16, 20, 26, 32, 40, 55, 75, 100]},
     {"id": "potato", "template": "../../data/crops/potato/potato.yaml", "paramset": "bintje", "days": [20, 28, 36, 44, 52, 64, 76, 90, 105, 120]}
   ],
   "variants": ["F", "B", "S"],
