@@ -81,7 +81,11 @@ template <class Function> decltype(auto) at_day(unsigned day, Function&& functio
 
 void validate_config(const ProfileConfig& config) {
   positive(config.capacity_ch2o_mg, "capacity_ch2o_mg");
-  if (config.light_mode != "prescribed-absorbed") throw std::invalid_argument("unsupported light_mode");
+  if (config.light_mode == "geometry-resolved-direct") {
+    if (!config.direct_light_scene) throw std::invalid_argument("geometry mode needs a bound light scene");
+  } else if (config.light_mode != "prescribed-absorbed" || config.direct_light_scene) {
+    throw std::invalid_argument("unsupported light_mode or scene");
+  }
   if (config.maintenance_mode != "prescribed-daily")
     throw std::invalid_argument("unsupported maintenance_mode");
   leaf_source::evaluate_day({0, 0, 0, 1, config.quantum_efficiency_umol_co2_per_umol_photons,
@@ -146,7 +150,30 @@ struct PreparedDay {
   double deactivated_area_m2{};
 };
 
-PreparedDay prepare_day(State& draft, const DayInput& forcing) {
+void validate_geometry_registry(const State& state, const optics::Scene& scene) {
+  const auto patches = scene.patches();
+  auto optical = patches.begin();
+  for (const auto& leaf : state.source_leaves)
+    for (const auto& patch : leaf.patches) {
+      if (optical == patches.end() || optical->leaf_id != leaf.id || optical->patch_id != patch.patch_id ||
+          optical->active_area_m2 != patch.active_area_m2)
+        throw std::invalid_argument("opening source registry differs from the light scene");
+      ++optical;
+    }
+  if (optical != patches.end()) throw std::invalid_argument("opening source registry omits light patches");
+}
+
+void validate_beams(const std::vector<optics::Beam>& beams) {
+  for (const auto& beam : beams) {
+    const auto& d = beam.toward_light;
+    if (!std::isfinite(d.x) || !std::isfinite(d.y) || !std::isfinite(d.z) ||
+        (d.x == 0.0 && d.y == 0.0 && d.z == 0.0))
+      throw std::invalid_argument("beam direction must be finite and nonzero");
+    nonnegative(beam.normal_par_umol_photons_m2_s, "normal_par_umol_photons_m2_s");
+  }
+}
+
+PreparedDay prepare_day(const ProfileConfig& config, State& draft, const DayInput& forcing, bool resolve) {
   if (draft.day == std::numeric_limits<unsigned>::max() || forcing.day != draft.day + 1)
     throw std::invalid_argument("forcing day must immediately follow the committed day");
   if (!std::isfinite(forcing.mean_temperature_c))
@@ -168,18 +195,43 @@ PreparedDay prepare_day(State& draft, const DayInput& forcing) {
   }
   day.deactivated_area_m2 = deactivated_area.total("deactivated area");
 
+  std::vector<std::uint32_t> active_ids;
   for (const auto& leaf : draft.source_leaves)
-    if (leaf.active)
+    if (leaf.active) {
+      active_ids.push_back(leaf.id);
       for (const auto& patch : leaf.patches)
         day.active.emplace(PatchKey{leaf.id, patch.patch_id}, patch.active_area_m2);
+    }
 
   double previous_end = 0.0;
-  for (auto& interval : day.forcing.intervals) {
+  std::vector<std::vector<optics::Beam>> interval_beams;
+  for (const auto& interval : day.forcing.intervals) {
     if (!std::isfinite(interval.start_hour) || !std::isfinite(interval.end_hour) ||
         interval.start_hour < previous_end || interval.end_hour <= interval.start_hour ||
         interval.end_hour > 24.0)
       throw std::invalid_argument("intervals must be nonoverlapping and ordered within [0, 24] hours");
     previous_end = interval.end_hour;
+    if (config.direct_light_scene) {
+      if (!interval.beams || !interval.patches.empty())
+        throw std::invalid_argument("geometry intervals require beams in place of supplied patch rows");
+      validate_beams(*interval.beams);
+      if (resolve) interval_beams.push_back(*interval.beams);
+    } else if (interval.beams) {
+      throw std::invalid_argument("prescribed intervals require supplied patch rows in place of beams");
+    }
+  }
+  if (config.direct_light_scene && resolve) {
+    const auto resolved = optics::resolve_day(*config.direct_light_scene, active_ids, interval_beams);
+    for (std::size_t i = 0; i < resolved.size(); ++i)
+      for (const auto& row : resolved[i])
+        day.forcing.intervals[i].patches.push_back(
+            {row.leaf_id, row.patch_id, row.absorbed_par_umol_photons_m2_s});
+  }
+  if (config.direct_light_scene && !resolve) {
+    draft.day = forcing.day;
+    return day;
+  }
+  for (auto& interval : day.forcing.intervals) {
     std::ranges::sort(interval.patches, {}, patch_key);
     if (interval.patches.size() != day.active.size())
       throw std::invalid_argument("each interval must supply one row per active patch");
@@ -224,7 +276,8 @@ DayResult evaluate_day(const ProfileConfig& config, const State& opening, const 
   auto& closing = result.closing_state;
   auto& daily = result.diagnostics;
   canonicalize(closing);
-  const auto prepared = prepare_day(closing, forcing);
+  if (config.direct_light_scene) validate_geometry_registry(closing, *config.direct_light_scene);
+  const auto prepared = prepare_day(config, closing, forcing, true);
   daily.day = forcing.day;
   daily.deactivate_leaf_ids = prepared.forcing.deactivate_leaf_ids;
   daily.deactivated_area_m2 = prepared.deactivated_area_m2;
@@ -316,9 +369,23 @@ DayResult evaluate_day(const ProfileConfig& config, const State& opening, const 
   return result;
 }
 
-} // namespace
+ProfileConfig bind_scene(const Scenario& scenario) {
+  auto config = scenario.config;
+  if (config.direct_light_scene)
+    throw std::invalid_argument(
+        "scenario config requires the original light scene, without a runtime binding");
+  if (scenario.light_scene) {
+    if (config.light_mode != "geometry-resolved-direct" || !scenario.initial.source_leaves.empty())
+      throw std::invalid_argument("geometry scenarios derive their source registry from light_scene");
+    const auto& geometry = *scenario.light_scene;
+    config.direct_light_scene =
+        optics::build_scene(geometry.laminae, geometry.blockers, geometry.subdivision_depth);
+  }
+  validate_config(config);
+  return config;
+}
 
-State initialize(const Scenario& scenario) {
+State initialize_with_config(const Scenario& scenario, const ProfileConfig& config) {
   if (scenario.parameter_context != "twiggy-red-reference" &&
       scenario.parameter_context != "synthetic-control")
     throw std::invalid_argument("unknown parameter_context");
@@ -326,16 +393,40 @@ State initialize(const Scenario& scenario) {
   if (scenario.days.size() > std::numeric_limits<unsigned>::max())
     throw std::invalid_argument("forcing horizon exceeds supported day index");
   detail::validate_provenance(scenario);
-  validate_config(scenario.config);
 
   State state{};
   state.reserve_ch2o_mg = scenario.initial.reserve_ch2o_mg;
   for (const auto& leaf : scenario.initial.source_leaves) state.source_leaves.push_back({leaf, true});
+  if (config.direct_light_scene) {
+    const auto patches = config.direct_light_scene->patches();
+    for (const auto& patch : patches) {
+      if (state.source_leaves.empty() || state.source_leaves.back().id != patch.leaf_id)
+        state.source_leaves.push_back({{patch.leaf_id, {}}, true});
+      state.source_leaves.back().patches.push_back({patch.patch_id, patch.active_area_m2});
+    }
+    // Conservative run-wide bound at opening registry size, including dark beam arrays.
+    const auto census = std::max<std::size_t>(1, patches.size());
+    std::size_t work = 0;
+    for (const auto& day : scenario.days)
+      for (const auto& interval : day.intervals) {
+        const auto beams = interval.beams ? std::max<std::size_t>(1, interval.beams->size()) : 1;
+        if (beams > (optics::max_rays - work) / census)
+          throw std::invalid_argument("light forcing horizon exceeds the optical work bound");
+        work += beams * census;
+      }
+  }
   state.internodes = scenario.initial.internodes;
   canonicalize(state);
   State draft = state;
-  for (const auto& forcing : scenario.days) at_day(forcing.day, [&] { prepare_day(draft, forcing); });
+  for (const auto& forcing : scenario.days)
+    at_day(forcing.day, [&] { prepare_day(config, draft, forcing, false); });
   return state;
+}
+
+} // namespace
+
+State initialize(const Scenario& scenario) {
+  return initialize_with_config(scenario, bind_scene(scenario));
 }
 
 DayResult advance_day(const ProfileConfig& config, const State& opening, const DayInput& forcing) {
@@ -345,11 +436,13 @@ DayResult advance_day(const ProfileConfig& config, const State& opening, const D
 RunResult run_to(const Scenario& scenario, unsigned target_day) {
   if (target_day > scenario.days.size()) throw std::invalid_argument("target day exceeds forcing horizon");
   RunResult result;
-  result.snapshots.push_back(initialize(scenario));
+  const auto config = bind_scene(scenario);
+  result.light_scene = config.direct_light_scene;
+  result.snapshots.push_back(initialize_with_config(scenario, config));
   std::vector<AmountSum> organ_gains(result.snapshots.front().internodes.size());
   AmountSum prefix_gross, prefix_paid, prefix_unpaid, prefix_allocation;
   for (unsigned index = 0; index < target_day; ++index) {
-    auto step = advance_day(scenario.config, result.snapshots.back(), scenario.days[index]);
+    auto step = advance_day(config, result.snapshots.back(), scenario.days[index]);
     at_day(step.closing_state.day, [&] {
       const auto& state = step.closing_state;
       const auto& diagnostics = step.diagnostics;

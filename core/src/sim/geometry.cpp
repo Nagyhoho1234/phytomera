@@ -3,9 +3,13 @@
 #include <fstream>
 #include <iomanip>
 #include <limits>
+#include <set>
 #include <span>
 
+#include "cropsim/sim/w4_light_geometry.hpp"
+
 #include "simulation_detail.hpp"
+#include "w4_light_geometry_detail.hpp"
 namespace cropsim::sim {
 namespace {
 using detail::pi;
@@ -198,44 +202,60 @@ Lamina lamina(Vec a, Vec b, double width, int steps, bool lobed) {
   return shape;
 }
 
+std::pair<Vec, Vec> lamina_vertices(const Lamina& shape, double width_scale, std::size_t section_index) {
+  const auto& section = shape.sections[section_index];
+  const Vec span = mul(shape.side, section.half_width * width_scale);
+  return {plus(section.center, span), sub(section.center, span)};
+}
+
+void lamina_faces(int steps, auto left, auto right, auto emit) {
+  for (int i = 0; i < steps; ++i) {
+    const auto k = static_cast<std::size_t>(i);
+    if (i > 0) emit(left[k], left[k + 1], right[k]);
+    if (i + 1 < steps) emit(right[k], left[k + 1], right[k + 1]);
+  }
+}
+
 void emit_lamina(Mesh& mesh, const Lamina& shape, double width_scale, int steps, uint32_t color,
                  uint32_t id) {
   std::array<uint32_t, finest_blade_steps + 1> left{}, right{};
   for (int i = 0; i <= steps; ++i) {
     auto k = static_cast<size_t>(i);
-    const auto& section = shape.sections[k];
     const Vec tangent = sub(shape.sections[static_cast<size_t>(std::min(i + 1, steps))].center,
                             shape.sections[static_cast<size_t>(std::max(i - 1, 0))].center);
     const Vec normal = norm(cross(shape.side, tangent));
-    const Vec span = mul(shape.side, section.half_width * width_scale);
+    const auto [left_point, right_point] = lamina_vertices(shape, width_scale, k);
     left[k] = right[k] = static_cast<uint32_t>(mesh.vertices.size());
-    vertex(mesh, plus(section.center, span), normal, color, id);
+    vertex(mesh, left_point, normal, color, id);
     if (i > 0 && i < steps) {
       right[k] = static_cast<uint32_t>(mesh.vertices.size());
-      vertex(mesh, sub(section.center, span), normal, color, id);
+      vertex(mesh, right_point, normal, color, id);
     }
   }
   auto two_sided = [&](uint32_t a, uint32_t b, uint32_t c) {
     triangle(mesh, a, b, c);
     triangle(mesh, a, c, b);
   };
-  for (int i = 0; i < steps; ++i) {
-    auto k = static_cast<size_t>(i);
-    if (i > 0) two_sided(left[k], left[k + 1], right[k]);
-    if (i + 1 < steps) two_sided(right[k], left[k + 1], right[k + 1]);
-  }
+  lamina_faces(steps, left, right, two_sided);
 }
 
-void tomato_foliage(Mesh& mesh, const Organ& organ, uint32_t color, int lod) {
-  if (organ.area <= 0 || organ.growth <= 0) return;
-  constexpr std::array steps_by_lod{finest_blade_steps, 6, 4, 3};
-  const int steps = steps_by_lod[static_cast<size_t>(lod)];
+struct TomatoLaminae {
+  std::array<Lamina, 9> blades;
+  std::size_t count = 0;
+  Vec axis, end;
+  double area = 0;
+
+  std::span<const Lamina> surface() const { return std::span(blades).first(count); }
+};
+
+TomatoLaminae tomato_laminae(const Organ& organ, int steps, bool lobed) {
   const Vec axis = mul(sub(organ.b, organ.a), organ.growth), end = plus(organ.a, axis);
   const double width = organ.width * organ.growth;
-  std::array<Lamina, 9> blades;
-  size_t count = 0;
+  TomatoLaminae result;
+  result.axis = axis;
+  result.end = end;
   if (organ.type == "cotyledon") {
-    blades[count++] = lamina(organ.a, end, width, steps, false);
+    result.blades[result.count++] = lamina(organ.a, end, width, steps, false);
   } else {
     const Vec side = norm(cross(axis, {0, 0, 1}));
     // Keep the four paired blades and terminal blade distinct at every LOD [D].
@@ -244,22 +264,29 @@ void tomato_foliage(Mesh& mesh, const Organ& organ, uint32_t color, int lod) {
       const Vec start = plus(organ.a, mul(axis, .23 + .16 * static_cast<double>(pair)));
       for (int sign : {-1, 1}) {
         const Vec tip = plus(plus(start, mul(axis, .16)), mul(side, sign * width * spread[pair]));
-        blades[count++] = lamina(start, tip, width * spread[pair], steps, lod == 0);
+        result.blades[result.count++] = lamina(start, tip, width * spread[pair], steps, lobed);
       }
     }
-    blades[count++] = lamina(plus(organ.a, mul(axis, .73)), end, width * .46, steps, lod == 0);
+    result.blades[result.count++] = lamina(plus(organ.a, mul(axis, .73)), end, width * .46, steps, lobed);
   }
-  const auto surface = std::span(blades).first(count);
-  double area = 0;
-  for (const auto& shape : surface) area += shape.area;
-  if (area <= 0) return;
-  for (const auto& shape : surface) emit_lamina(mesh, shape, organ.area / area, steps, color, organ.id);
+  for (const auto& shape : result.surface()) result.area += shape.area;
+  return result;
+}
+
+void tomato_foliage(Mesh& mesh, const Organ& organ, uint32_t color, int lod) {
+  if (organ.area <= 0 || organ.growth <= 0) return;
+  constexpr std::array steps_by_lod{finest_blade_steps, 6, 4, 3};
+  const int steps = steps_by_lod[static_cast<size_t>(lod)];
+  const auto blades = tomato_laminae(organ, steps, lod == 0);
+  if (blades.area <= 0) return;
+  for (const auto& shape : blades.surface())
+    emit_lamina(mesh, shape, organ.area / blades.area, steps, color, organ.id);
   if (organ.type == "leaf") {
-    const Vec split = plus(organ.a, mul(axis, .23));
+    const Vec split = plus(organ.a, mul(blades.axis, .23));
     const double radius = organ.radius * std::sqrt(organ.growth);
     const uint32_t vein = mix_color(color, 0xff91b7a3, .50);
     tube(mesh, organ.a, split, radius, vein, organ.id, 6);
-    tube(mesh, split, end, radius * .55, vein, organ.id, 6);
+    tube(mesh, split, blades.end, radius * .55, vein, organ.id, 6);
   }
 }
 
@@ -344,6 +371,57 @@ std::vector<Organ> interpolate(const Day& opening, const Day& closing, double fr
   return organs;
 }
 } // namespace
+std::vector<w4_light_geometry_v1::LaminaFacet>
+w4_light_geometry_v1::make_tomato_laminae(std::span<const Organ> represented_leaves, double par_absorptance) {
+  if (!std::isfinite(par_absorptance) || par_absorptance < 0.0 || par_absorptance > 1.0)
+    throw std::invalid_argument("tomato lamina PAR absorptance must be in [0, 1]");
+  std::set<std::uint32_t> ids;
+  std::vector<LaminaFacet> facets;
+  const auto finite_pose = [](Vec point) {
+    return std::isfinite(point.x) && std::isfinite(point.y) && std::isfinite(point.z);
+  };
+  for (const auto& organ : represented_leaves) {
+    if (!foliage(organ) || hidden(organ) || organ.id == 0 || !ids.insert(organ.id).second)
+      throw std::invalid_argument("tomato source census requires distinct live leaf IDs");
+    if (!std::isfinite(organ.area) || organ.area < 0.0)
+      throw std::invalid_argument("tomato source area must be finite and nonnegative");
+    if (organ.area == 0.0) continue;
+    if (!finite_pose(organ.a) || !finite_pose(organ.b) || !std::isfinite(organ.growth) ||
+        !std::isfinite(organ.width) || organ.growth <= 0.0 || organ.width <= 0.0)
+      throw std::invalid_argument("positive tomato source area requires a valid, grown lamina pose");
+    const auto blades = tomato_laminae(organ, finest_blade_steps, true);
+    if (!std::isfinite(blades.area) || blades.area <= 0.0)
+      throw std::overflow_error("tomato lamina area cannot be represented");
+    constexpr std::size_t triangles_per_blade = 2 * (finest_blade_steps - 1);
+    if (blades.count > (max_primitives - facets.size()) / triangles_per_blade)
+      throw std::invalid_argument("tomato lamina census exceeds light scene primitive bound");
+    std::uint32_t facet_id = 0;
+    double area = 0.0;
+    for (const auto& shape : blades.surface()) {
+      std::array<Vec, finest_blade_steps + 1> left, right;
+      for (std::size_t section = 0; section < left.size(); ++section) {
+        const auto [a, b] = lamina_vertices(shape, organ.area / blades.area, section);
+        left[section] = a;
+        right[section] = section == 0 || section + 1 == left.size() ? a : b;
+      }
+      lamina_faces(finest_blade_steps, left, right, [&](Vec a, Vec b, Vec c) {
+        const auto cross_section = cross(sub(b, a), sub(c, a));
+        const double facet_area = 0.5 * std::hypot(cross_section.x, cross_section.y, cross_section.z);
+        if (!std::isfinite(facet_area) || facet_area <= 0.0)
+          throw std::overflow_error("positive tomato source area produced an unusable lamina facet");
+        area += facet_area;
+        facets.push_back({organ.id, ++facet_id, a, b, c, par_absorptance});
+      });
+    }
+    if (!std::isfinite(area) || std::abs(area - organ.area) / organ.area > 2e-12)
+      throw std::overflow_error("native tomato lamina facets cannot represent the declared area");
+  }
+  std::ranges::sort(facets, [](const LaminaFacet& a, const LaminaFacet& b) {
+    return std::pair{a.leaf_id, a.facet_id} < std::pair{b.leaf_id, b.facet_id};
+  });
+  return facets;
+}
+
 Mesh Simulation::mesh(int day, int frame, int lod, uint64_t mask, double fraction) const {
   if (frame != 0 && frame != 1)
     throw foundation::ErrorException({foundation::ErrorCode::invalid_argument, "unknown mesh frame", {}});
@@ -465,132 +543,46 @@ Hit intersect(const Mesh& m, Vec origin, Vec direction, double maximum) {
   return out;
 }
 namespace {
-struct Bounds {
-  Vec low{1e300, 1e300, 1e300}, high{-1e300, -1e300, -1e300};
-  void extend(Vec p) {
-    low = {std::min(low.x, p.x), std::min(low.y, p.y), std::min(low.z, p.z)};
-    high = {std::max(high.x, p.x), std::max(high.y, p.y), std::max(high.z, p.z)};
-  }
-  bool hit(Vec o, Vec d, double maximum) const {
-    double lower = 0, upper = maximum;
-    const double origins[]{o.x, o.y, o.z}, dirs[]{d.x, d.y, d.z}, lo[]{low.x, low.y, low.z},
-        hi[]{high.x, high.y, high.z};
-    for (int k = 0; k < 3; ++k) {
-      if (std::abs(dirs[k]) < 1e-15) {
-        if (origins[k] < lo[k] || origins[k] > hi[k]) return false;
-      } else {
-        double a = (lo[k] - origins[k]) / dirs[k], b = (hi[k] - origins[k]) / dirs[k];
-        if (a > b) std::swap(a, b);
-        lower = std::max(lower, a);
-        upper = std::min(upper, b);
-        if (lower > upper) return false;
-      }
-    }
-    return upper >= 0;
-  }
-};
+namespace visibility = w4_light_geometry_v1::detail;
+
+visibility::Triangle mesh_triangle(const Mesh& mesh, std::size_t primitive) {
+  const auto i = primitive * 3;
+  return {pos(mesh.vertices.at(mesh.indices[i])), pos(mesh.vertices.at(mesh.indices[i + 1])),
+          pos(mesh.vertices.at(mesh.indices[i + 2]))};
+}
+
+std::size_t mesh_primitive_count(const Mesh& mesh) {
+  if (mesh.indices.size() % 3) throw std::invalid_argument("triangle index count is not divisible by3");
+  return mesh.indices.size() / 3;
+}
+
 class ReferenceBvh {
   const Mesh& mesh_;
-  struct Node {
-    Bounds bounds;
-    uint32_t first = 0, count = 0, left = 0, right = 0;
-  };
-  std::vector<Node> nodes_;
-  std::vector<uint32_t> order_;
-  std::vector<Bounds> bounds_;
-  std::vector<Vec> centers_;
-  uint32_t build(uint32_t first, uint32_t count) {
-    uint32_t index = static_cast<uint32_t>(nodes_.size());
-    nodes_.push_back({});
-    Node node;
-    node.first = first;
-    node.count = count;
-    Bounds centers;
-    for (uint32_t i = first; i < first + count; ++i) {
-      auto primitive = order_[i];
-      node.bounds.extend(bounds_[primitive].low);
-      node.bounds.extend(bounds_[primitive].high);
-      centers.extend(centers_[primitive]);
-    }
-    if (count > 8) {
-      Vec extent = sub(centers.high, centers.low);
-      int axis = extent.x >= extent.y && extent.x >= extent.z ? 0 : extent.y >= extent.z ? 1 : 2;
-      auto coordinate = [&](uint32_t p) {
-        auto c = centers_[p];
-        return axis == 0 ? c.x : axis == 1 ? c.y : c.z;
-      };
-      std::stable_sort(order_.begin() + first, order_.begin() + first + count, [&](auto a, auto b) {
-        double x = coordinate(a), y = coordinate(b);
-        return x == y ? a < b : x < y;
-      });
-      uint32_t mid = count / 2;
-      node.left = build(first, mid);
-      node.right = build(first + mid, count - mid);
-      node.count = 0;
-    }
-    nodes_[index] = node;
-    return index;
-  }
+  visibility::TriangleIndex index_;
 
  public:
-  explicit ReferenceBvh(const Mesh& mesh) : mesh_(mesh) {
-    if (mesh.indices.size() % 3) throw std::invalid_argument("triangle index count is not divisible by3");
-    size_t count = mesh.indices.size() / 3;
-    if (count > std::numeric_limits<uint32_t>::max()) throw std::length_error("too many triangles");
-    order_.reserve(count);
-    bounds_.reserve(count);
-    centers_.reserve(count);
-    for (size_t i = 0; i < count; ++i) {
-      Bounds b;
-      for (size_t k = 0; k < 3; ++k) b.extend(pos(mesh.vertices.at(mesh.indices[i * 3 + k])));
-      bounds_.push_back(b);
-      centers_.push_back(mul(plus(b.low, b.high), .5));
-      order_.push_back(static_cast<uint32_t>(i));
-    }
-    if (count) build(0, static_cast<uint32_t>(count));
-  }
+  explicit ReferenceBvh(const Mesh& mesh)
+      : mesh_(mesh),
+        index_(mesh_primitive_count(mesh), [&](std::size_t i) { return mesh_triangle(mesh, i); }) {}
+
   Hit hit(Vec origin, Vec direction, double maximum) const {
     Hit best;
     best.distance = maximum;
     uint32_t best_id = std::numeric_limits<uint32_t>::max();
-    if (nodes_.empty()) return {};
     direction = norm(direction);
-    std::array<uint32_t, 128> stack{};
-    size_t size = 1;
-    while (size) {
-      const auto& node = nodes_[stack[--size]];
-      if (!node.bounds.hit(origin, direction, best.distance)) continue;
-      if (!node.count) {
-        stack[size++] = node.right;
-        stack[size++] = node.left;
-        continue;
+    index_.visit(origin, direction, best.distance, 1e-15, 0.0, [&](std::uint32_t primitive) {
+      const auto triangle = mesh_triangle(mesh_, primitive);
+      const double t = visibility::intersection_distance(triangle, origin, direction, 1e-12, 0.0);
+      if (t > 1e-7 &&
+          (t < best.distance - 1e-12 || (std::abs(t - best.distance) <= 1e-12 && primitive < best_id))) {
+        best.distance = t;
+        best.organ_id = triangle_organ(mesh_, static_cast<std::size_t>(primitive) * 3);
+        best.organ_class = organ_class(mesh_, best.organ_id);
+        best.normal = norm(cross(sub(triangle[1], triangle[0]), sub(triangle[2], triangle[0])));
+        best_id = primitive;
       }
-      for (uint32_t n = 0; n < node.count; ++n) {
-        uint32_t primitive = order_[node.first + n];
-        size_t i = static_cast<size_t>(primitive) * 3;
-        Vec a = pos(mesh_.vertices[mesh_.indices[i]]), b = pos(mesh_.vertices[mesh_.indices[i + 1]]),
-            c = pos(mesh_.vertices[mesh_.indices[i + 2]]), e1 = sub(b, a), e2 = sub(c, a),
-            h = cross(direction, e2);
-        double det = dot(e1, h);
-        if (std::abs(det) < 1e-12) continue;
-        double inv = 1 / det;
-        Vec offset = sub(origin, a);
-        double u = inv * dot(offset, h);
-        if (u < 0 || u > 1) continue;
-        Vec q = cross(offset, e1);
-        double v = inv * dot(direction, q);
-        if (v < 0 || u + v > 1) continue;
-        double t = inv * dot(e2, q);
-        if (t > 1e-7 &&
-            (t < best.distance - 1e-12 || (std::abs(t - best.distance) <= 1e-12 && primitive < best_id))) {
-          best.distance = t;
-          best.organ_id = triangle_organ(mesh_, i);
-          best.organ_class = organ_class(mesh_, best.organ_id);
-          best.normal = norm(cross(e1, e2));
-          best_id = primitive;
-        }
-      }
-    }
+      return false;
+    });
     if (best_id == std::numeric_limits<uint32_t>::max()) return {};
     return best;
   }
