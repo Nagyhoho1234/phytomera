@@ -39,7 +39,8 @@ def _artifact(root, path):
 
 
 @contextmanager
-def _native_creation():
+def quiet_child_creation():
+    """Suppress Windows native error dialogs in the child during process creation."""
     if os.name != "nt":
         yield 0
         return
@@ -55,7 +56,7 @@ def _native_creation():
 def _run(command, cwd, stdout, stderr):
     start = time.perf_counter()
     with stdout.open("xb") as output, stderr.open("xb") as errors:
-        with _native_creation() as flags:
+        with quiet_child_creation() as flags:
             child = subprocess.Popen(command, cwd=cwd, stdout=output, stderr=errors, creationflags=flags)
         with child:
             try:
