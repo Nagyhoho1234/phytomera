@@ -1,5 +1,8 @@
 # Single-plant project: orchestrator start prompt
 
+> **Session closed by the user, 3 December 2026.** Read [the safe-stop handoff](handoffs/ORCHESTRATOR_SAFE_STOP_CONTEXT.md) first. Do not restart workers or earlier queues; wait for the user's next objective. This latest instruction supersedes the autonomous-resume language preserved below until new work is assigned.
+
+
 Start the new agent with **GPT-6.2 Astra, high reasoning**, workspace `E:\Paradicsom_fejlődés`. Paste the prompt below. This file is the current orchestration handoff. Its original Wave-0 launch snapshot is preserved in `docs/plan_history/ORCHESTRATOR_START_PROMPT_initial_2026-12-02.md`. On resumption, accepted work stays accepted; inspect the current plan and ledger before choosing the next task.
 
 ---

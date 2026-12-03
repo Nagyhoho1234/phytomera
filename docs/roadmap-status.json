@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T14:49:26.1034971+01:00",
+    "updated_at":  "2026-12-03T14:54:30.1186852+01:00",
     "source_revision":  "Depth-5 delivery 60b4e19; supervisor correction 301a6d3; host reviews integrated through 03f2c49; accepted Research player a18507a",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The complete controlled depth-1/4/5 campaign is accepted. All 12 depth-5 cases and 239 receipts passed custody/replay review; 1,504 of 1,645 paired quantities agree locally and 141 remain resolution-sensitive. All 12 fruit totals pass, but 10 of their 23 contrasts remain sensitive. Public-data benchmark admission and Research scenario authoring/continuation are the next planned work.",
+    "current_summary":  "Session safely stopped at the user request; no host workers or jobs remain assigned. The complete controlled depth-1/4/5 campaign is accepted. All 12 depth-5 cases and 239 receipts passed custody/replay review; 1,504 of 1,645 paired quantities agree locally and 141 remain resolution-sensitive. All 12 fruit totals pass, but 10 of their 23 contrasts remain sensitive. Public-data benchmark admission and Research scenario authoring/continuation are the next planned work.",
     "current_gates":  [
                           "Controlled campaign W4-47/51/52 is complete. Retain the 141 sensitivity flags and changed shedding histories; a local endpoint pass does not establish a stable contrast or whole trajectory. No automatic finer-grid campaign or BIO promotion.",
                           "Public-data route: W4-70 inventory is accepted. W4-71 freezes cultivar/material mappings and independent evaluation groups before W4-72 implements and runs benchmarks.",
@@ -17,6 +17,10 @@
                          "At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner."
                      ],
     "references":  [
+                       {
+                           "label":  "Fresh-context safe-stop handoff",
+                           "href":  "handoffs/ORCHESTRATOR_SAFE_STOP_CONTEXT.md"
+                       },
                        {
                            "label":  "Accepted depth-5 results and refinement",
                            "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth5-native-ram-20261203/refinement-report/index.html"
