@@ -24,6 +24,12 @@ identity additionally includes depth, input bytes and actual build. Generator AP
 generate_cases(base_path, output_root, case_ids=None, depths=(1,4,5)) -> manifest dict.
 CLI: --base PATH --out NEW_ROOT [--cases ID ...] [--depths 1 4 5].
 Do not equate Python JSON encoding with the native parsed-object digest.
+Case input paths are `<case_id>/depth-<depth>.json`. Cases exposes
+`verify_native_scenario_digest(input_path, native_scenario_json, expected_digest)`:
+compare embedded content with numeric types preserved, then hash the native-emitted
+scenario token text after stripping only insignificant whitespace. This uses native
+serializer lexemes; it is not an independent Python float serializer. The
+`verify-native --input PATH --bundle DAY0_BUNDLE` CLI provides a bounded day-zero check.
 
 ## Receipt (controlled-run-receipt-1)
 
@@ -44,12 +50,22 @@ Runner API plan_experiment(input_root, cases=None, depths=None, **options) -> di
 CLI --input-root PATH --out NEW_ROOT [--exe PATH --source-revision REV --compiler NAME]
 [--cases ID ...] [--depths 1 4 5] [--dry-run]. Resume is explicit --resume and must
 rehash artifacts and enforce case/build identity. Native acceptance remains external.
+Runner exposes `iter_bundle(path, raw_fields=())`, yielding `(field, index, value)`
+for each root value and one day/snapshot/hash record at a time (index is null for
+scalar root fields). Native indent-2 bundles stream; small compact fixtures have a
+separate enforced input-size bound. A raw field yields original JSON token bytes.
+The optional `_fields=set()` collector records every root field, including empty
+arrays, so validators can enforce the exact envelope at day zero.
+Receipt validation identifies its scope; process/identity success alone is not
+an accounting audit or complete scientific acceptance.
 
 ## Report
 
 Report CLI: --manifest EXPERIMENT_MANIFEST --out NEW_ROOT.
 Read receipt paths from runs, verify artifacts, extract one bundle at a time.
 Native bundle schema is the staged controlled-run-1, not a fictional summary.
+In that schema biological daily hashes are JSON arrays of sixteen uint8 values
+(`std::array<uint8_t,16>`), and optical `child_path` is a uint32 scalar.
 Report may expose an explicit synthetic fixture API but labels every synthetic result.
 Failed integrity/accounting/preflight/replay is invalid; missing evidence is
 inconclusive. Missing values remain null, never zero. Full-bundle checks and synthetic
