@@ -82,6 +82,10 @@ void atomic_output(const std::string& output, const std::string& serialized) {
 
 } // namespace
 
+void write_w4_bundle_atomically(const std::string& output, const std::string& serialized) {
+  atomic_output(output, serialized);
+}
+
 Json read_run_input(const std::string& input) {
   const auto begin = input.find_first_not_of(" \r\n\t");
   std::string source;
@@ -156,7 +160,7 @@ std::optional<int> try_run_w4(const Json& document, const std::string& input, st
       bundle["daily_hashes"] = std::move(digest);
     }
     const auto snapshot = bundle.at("closing_state").dump(2);
-    if (!output.empty()) atomic_output(output, bundle.dump(2));
+    if (!output.empty()) write_w4_bundle_atomically(output, bundle.dump(2));
     std::cout << snapshot << '\n' << std::flush;
     return std::cout ? exit_code::ok : exit_code::io;
   } catch (const Json::exception& error) {

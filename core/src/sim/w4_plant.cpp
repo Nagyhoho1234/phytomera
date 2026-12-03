@@ -618,6 +618,7 @@ DayResult evaluate_day(const ProfileConfig& config, const State& opening, const 
   add_ledger(closing.cumulative, diagnostics.ledger);
   check_ledger(standing_structure(opening), opening.reserve_ch2o_mg, closing, diagnostics.ledger);
   validate_state(closing);
+  for (const auto& organ : closing.organs) intrinsic_lamina_area_m2(organ);
   return result;
 }
 
