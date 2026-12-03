@@ -118,7 +118,7 @@ def subtask_section(rows, wave_labels, page_ids):
         cards.append(
             f'<article class="card" id="{h(row_id)}"><div class="card-heading">'
             f'<h3><span class="id">{h(row_id)}</span>{h(row["title"])}</h3>{badge(row["status"])}</div>'
-            f'<p class="meta"><a href="#{quote(wave, safe="")}">{h(wave_labels[wave])}</a> ? Owner {h(row["owner"])}</p>'
+            f'<p class="meta"><a href="#{quote(wave, safe="")}">{h(wave_labels[wave])}</a> | Owner: {h(row["owner"])}</p>'
             f'<p>{h(row["summary"])}</p><h4>Dependencies</h4>{dep_view}'
             f'<h4>Gate</h4><p>{h(row["gate"])}</p>{links(row.get("links", []))}</article>'
         )
