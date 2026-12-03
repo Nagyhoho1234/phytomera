@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:05:19.9550863+01:00",
+    "updated_at":  "2026-12-03T03:11:11.2198202+01:00",
     "source_revision":  "f91623c (accepted internode experiment integration)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The tested internode C++ experiment is accepted and runnable. The next leaf gross-source contract and independent oracle passed high review. Three workers now handle its native implementation, independent tests and high code review. Unity and existing crop profiles are preserved.",
+    "current_summary":  "The internode C++ experiment is accepted. Leaf-source candidate 7597cd7 passes developer reference and numerical checks; independent compiler, sanitizer and CLI verification plus high review are running. The implementation worker is updating usage documentation while remaining available for fixes.",
     "current_gates":  [
                           "Finish additive native leaf-source calculation and research CLI against the high-admitted contract.",
                           "Verify the leaf oracle, numeric edge cases and one-debit handoff into the accepted internode kernel.",
@@ -1380,12 +1380,12 @@
                          "id":  "W4-21",
                          "wave":  "wave-4",
                          "title":  "Implement native leaf gross-source experiment",
-                         "status":  "active",
+                         "status":  "candidate",
                          "owner":  "w4_kernel — Sol medium",
                          "depends_on":  [
                                             "W4-20"
                                         ],
-                         "summary":  "Add pure C++ leaf light-response/CH2O conversion and an opt-in JSON research CLI. Inputs explicitly prescribe absorbed PAR, active area, light hours and remaining photosynthesis fraction.",
+                         "summary":  "Native primitive and research-a2-008-leaf-source CLI committed at 7597cd7. MSVC Release/Werror and 19 reference cases passed developer checks, including subnormal amplification and midpoint rounding. Independent acceptance remains pending.",
                          "gate":  "Exact contract behavior, robust finite-range arithmetic and clear gross-source semantics; existing production paths unchanged."
                      },
                      {
