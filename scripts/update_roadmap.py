@@ -43,12 +43,12 @@ a{color:#175b45;text-underline-offset:.2em;overflow-wrap:anywhere}a:hover{color:
 .queue>section+section,.disclosure-body>section+section{margin-top:1.55rem}.queue h3{border-left:3px solid #99b968;padding-left:.6rem}.disclosure>summary{cursor:pointer;color:var(--leaf)}.disclosure>summary h2{display:inline}.disclosure-body{padding-top:.95rem}.disclosure-body>p:first-child{margin-top:0}.evidence-history{margin-top:.9rem}.evidence-history>summary{cursor:pointer;color:var(--leaf);font-size:.91rem;font-weight:650}[id]:target{scroll-margin-block:1rem}.card:target{outline:2px solid var(--focus);outline-offset:3px}
 .status{display:inline-block;font-size:.74rem;line-height:1.2;font-weight:720;letter-spacing:.015em;text-transform:uppercase;border-radius:.25rem;padding:.27rem .5rem;white-space:nowrap}.accepted{color:#114c33;background:#daf2dd}.integration{color:#694000;background:#ffeac4}.active{color:#234960;background:#deedf5}.candidate{color:#45347d;background:#ece5fb}.planned{color:#42544f;background:#e8eeea}.held{color:#74394a;background:#f6e5eb}
 .legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1.8rem;margin:0}.legend div{padding:.45rem 0}.legend dd{margin:.35rem 0 0;font-size:.88rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:1.15rem 1.25rem;min-width:0;overflow-wrap:anywhere}.card.highlight{border-top:4px solid #9a5f14;padding-top:calc(1.15rem - 3px)}.card-heading{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.55rem .8rem}.card-heading h4{flex:1 1 11rem}.card .meta{color:var(--muted);font-size:.86rem}.id{color:#326052;font-weight:730;font-size:.78rem;letter-spacing:.065em;text-transform:uppercase;display:block;margin-bottom:.3rem}.deps{display:flex;gap:.4rem .65rem;flex-wrap:wrap;margin:.6rem 0;font-size:.86rem}.deps a{font-weight:650}.evidence{border-left:3px solid #bbd0c2;margin:.75rem 0 0;padding:.1rem 0 .1rem .75rem}.evidence p{font-size:.91rem;margin:.22rem 0}.evidence p:first-child{font-weight:675}.links{display:flex;gap:.35rem .85rem;flex-wrap:wrap;list-style:none;padding:0!important;margin:.55rem 0 0!important;font-size:.87rem}.links li{margin:0!important}.links a::after{content:' ↗';font-size:.83em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--surface);border:1px solid #4f865d;border-radius:.7rem;padding:1.15rem 1.25rem;min-width:0;overflow-wrap:anywhere}.card[data-status=held]{border-color:#b64646}.card.highlight{border-top-width:4px;padding-top:calc(1.15rem - 3px)}.card-heading{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.55rem .8rem}.card-heading h4{flex:1 1 11rem}.card .meta{color:var(--muted);font-size:.86rem}.id{color:#326052;font-weight:730;font-size:.78rem;letter-spacing:.065em;text-transform:uppercase;display:block;margin-bottom:.3rem}.deps{display:flex;gap:.4rem .65rem;flex-wrap:wrap;margin:.6rem 0;font-size:.86rem}.deps a{font-weight:650}.evidence{border-left:3px solid #bbd0c2;margin:.75rem 0 0;padding:.1rem 0 .1rem .75rem}.evidence p{font-size:.91rem;margin:.22rem 0}.evidence p:first-child{font-weight:675}.links{display:flex;gap:.35rem .85rem;flex-wrap:wrap;list-style:none;padding:0!important;margin:.55rem 0 0!important;font-size:.87rem}.links li{margin:0!important}.links a::after{content:' ↗';font-size:.83em}
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:1.1rem 2rem}.holds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}.hold{border-left:3px solid #a95f72;padding:.55rem .75rem;background:#fbf4f4;border-radius:.15rem}.hold h3{font-size:1.02rem}.hold p{font-size:.91rem}.timeline{list-style:none;padding:0!important;margin:0!important}.timeline li{display:grid;grid-template-columns:8.5rem 1fr;gap:.7rem 1rem;padding:1rem 0;margin:0!important;border-top:1px solid var(--line)}.timeline time{color:var(--muted);font-size:.84rem;font-weight:630}.timeline h3{font-size:1.04rem}.timeline p{margin:.33rem 0}
 @media(max-width:54rem){.split{grid-template-columns:1fr}}
 @media(max-width:39rem){.shell{width:calc(100% - 1.6rem)}.hero{padding:1.3rem 0}.grid,.holds{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .85rem}.timeline li{grid-template-columns:1fr;gap:.25rem}.section{padding:1.3rem 0}.card{padding:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{body{background:#fff;font-size:10pt}.shell{width:auto}.hero{background:#fff;color:#111;padding:0 0 .5rem;border-color:#aaa}.hero p,.hero a{color:#111}.hero h1{font-size:26pt}.grid,.split,.holds{display:block}.jump,.skip{display:none}.section{padding:.85rem 0}.card,.hold,.timeline li{break-inside:avoid;margin-bottom:.55rem;border-color:#aaa}.section h2,.section h3,summary{break-after:avoid}.status{border:1px solid #a1a1a1;color:#111;background:#fff}.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{body{background:#fff;font-size:10pt}.shell{width:auto}.hero{background:#fff;color:#111;padding:0 0 .5rem;border-color:#aaa}.hero p,.hero a{color:#111}.hero h1{font-size:26pt}.grid,.split,.holds{display:block}.jump,.skip{display:none}.section{padding:.85rem 0}.card,.hold,.timeline li{break-inside:avoid;margin-bottom:.55rem}.hold,.timeline li{border-color:#aaa}.section h2,.section h3,summary{break-after:avoid}.status{border:1px solid #a1a1a1;color:#111;background:#fff}.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
 """
 
 SCRIPT = """
@@ -187,7 +187,7 @@ def subtask_cards(rows, wave_labels, page_ids):
         dep_view = f'<ul>{dep_view}</ul>' if dep_view else '<p>None</p>'
         gate_heading = 'Acceptance gate' if row['status'] == 'accepted' else 'Gate'
         cards[row_id] = (
-            f'<article class="card" id="{h(row_id)}"><div class="card-heading">'
+            f'<article class="card" data-status="{h(row["status"])}" id="{h(row_id)}"><div class="card-heading">'
             f'<h4><span class="id">{h(row_id)}</span>{h(row["title"])}</h4>{badge(row["status"])}</div>'
             f'<p class="meta"><a href="#{quote(wave, safe="")}">{h(wave_labels[wave])}</a> | Owner: {h(row["owner"])}</p>'
             f'<p>{h(row["summary"])}</p><h5>Dependencies</h5>{dep_view}'
@@ -225,7 +225,7 @@ def wave_card(row, current, package_ids):
     highlight = ' highlight' if row is current else ''
     dependencies = cross_links(row['packages'], package_ids)
     gate_heading = 'Acceptance gate' if row['status'] == 'accepted' else 'Gate'
-    return (f'<article class="card{highlight}" id="{h(row["id"])}"><div class="card-heading">'
+    return (f'<article class="card{highlight}" data-status="{h(row["status"])}" id="{h(row["id"])}"><div class="card-heading">'
             f'<h4>{heading}</h4>{badge(row["status"])}</div><p>{h(row["summary"])}</p>'
             f'<div class="deps">{dependencies}</div>{headed_list("Worker roles", row["roles"])}'
             f'<h5>{gate_heading}</h5><p>{h(row["gate"])}</p>{links(row.get("links", []))}</article>')
@@ -241,7 +241,7 @@ def package_card(row, package_ids):
     if proof and not accepted:
         proof = f'<details class="evidence-history"><summary>Evidence history ({len(entries)} entries)</summary>{proof}</details>'
     gate_heading = 'Acceptance record' if accepted else 'Gate status'
-    return (f'<article class="card" id="{row_id}"><div class="card-heading"><h4><span class="id">{row_id}</span>'
+    return (f'<article class="card" data-status="{h(row["status"])}" id="{row_id}"><div class="card-heading"><h4><span class="id">{row_id}</span>'
             f'{h(row["title"])}</h4>{badge(row["status"])}</div><div class="deps">{dep_view}</div>'
             f'<p class="meta">{h(row["owner"])}</p><p>{h(row["summary"])}</p>'
             f'{headed_list("Deliverables", row["deliverables"])}{headed_list(gate_heading, row["gates"])}'
