@@ -1,4 +1,4 @@
-﻿# W4 committed Research geometry
+# W4 committed Research geometry
 
 This display contract [D] extends the read-only Unity Research interface to 3D geometry for the two version-1 Twiggy Red run families. The selected frame uses the imported committed DAT, including the initialized transplant at DAT 0 and the post-transition snapshot at later dates. [Research playback contract](W4_RESEARCH_UI_CONTRACT.md)
 
@@ -20,6 +20,6 @@ When an organ supplies any of the three native dimension fields, all three must 
 
 ## Presentation and interpretation
 
-The off-screen Research camera draws the attached geometry into a RenderTexture in the viewport. The plant automatically fits the viewport at the selected DAT. Dragging orbits the view, scrolling changes magnification, and Reset view restores the opening viewpoint. Resizing or scrubbing updates the framing. The renderer does not execute a native step, rerun optics, change the input or state hashes, or produce a new biological result.
+The off-screen Research camera draws the attached geometry into a RenderTexture in the viewport. The camera starts fitted to the initially selected snapshot and expands the framing as needed to contain other visited days in that run. Keeping the same framing when scrubbing to a smaller plant makes the modeled change in size visible. Dragging orbits the view, scrolling changes magnification, and Reset view restores the default orientation and fits the current snapshot. The renderer does not execute a native step, rerun optics, change the input or state hashes, or produce a new biological result.
 
-The rectangular leaves follow the admitted model's one-sided optics geometry. The illustrative truss, fruit and root shapes encode identity and dry stock or attachment. They do not measure canopy morphology, fruit fresh volume, fresh yield, water content, sugar concentration, Brix, or root depth. Each run keeps its own modeled evidence and provenance. [Scientific limits](W4_RESEARCH_UI_CONTRACT.md#trust-comparison-and-export)
+The rectangular leaves follow the admitted model's one-sided optics geometry. The illustrative truss, fruit and root shapes encode identity and dry stock or attachment. Measured canopy morphology, fruit fresh volume, fresh yield, water content, sugar concentration, Brix, and physical root depth are outside the visualization?s claims. Each run keeps its own modeled evidence and provenance. [Scientific limits](W4_RESEARCH_UI_CONTRACT.md#trust-comparison-and-export)

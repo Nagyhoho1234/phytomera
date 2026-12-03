@@ -33,6 +33,8 @@ namespace CropSim.Runtime
         ResearchDay _day;
         ResearchRunMetadata _metadata;
         bool _dirty;
+        bool _hasFitBounds;
+        Bounds _fitBounds;
         float _yaw = DefaultYaw;
         float _pitch = DefaultPitch;
         float _zoom = 1;
@@ -97,6 +99,7 @@ namespace CropSim.Runtime
             bool newRun = !ReferenceEquals(metadata, _metadata);
             _day = day;
             _metadata = metadata;
+            if (newRun) _hasFitBounds = false;
             if (day == null)
             {
                 Clear(null);
@@ -130,7 +133,10 @@ namespace CropSim.Runtime
             }
 
             Show(true, null);
-            if (newRun) ResetView();
+            if (newRun || !_hasFitBounds)
+                ResetView();
+            else
+                _fitBounds.Encapsulate(_mesh.bounds);
             _dirty = true;
         }
 
@@ -214,7 +220,7 @@ namespace CropSim.Runtime
 
         void FitCamera(float aspect)
         {
-            var bounds = _mesh.bounds;
+            var bounds = _fitBounds;
             float radius = Mathf.Max(bounds.extents.magnitude, 0.001f);
             var rotation = Quaternion.Euler(_pitch, _yaw, 0);
             _camera.transform.SetPositionAndRotation(bounds.center - rotation * Vector3.forward * (radius * 3), rotation);
@@ -246,7 +252,12 @@ namespace CropSim.Runtime
             _yaw = DefaultYaw;
             _pitch = DefaultPitch;
             _zoom = 1;
-            _dirty = _day != null && _mesh != null && _mesh.vertexCount > 0;
+            if (_day != null && _mesh != null && _mesh.vertexCount > 0)
+            {
+                _fitBounds = _mesh.bounds;
+                _hasFitBounds = true;
+                _dirty = true;
+            }
         }
 
         void OnResize(GeometryChangedEvent evt)
