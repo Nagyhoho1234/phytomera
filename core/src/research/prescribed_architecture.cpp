@@ -215,39 +215,39 @@ const std::string& cited(const json& value, const Provenance& sources, std::stri
 
 Provenance provenance(const json& records) {
   Provenance sources;
-  const auto& rows = array(records, 1, 256, "provenance");
+  const auto& rows = array(records, 1, 256, "envelope.provenance");
   std::vector<unsigned> pending(rows.size());
   std::vector<std::vector<std::size_t>> dependents(rows.size());
   std::vector<std::vector<std::string>> dependencies(rows.size());
 
   for (std::size_t i = 0; i < rows.size(); ++i) {
     const auto& row = rows[i];
-    if (!row.is_object() || !row.contains("kind")) reject("provenance", "expected record with kind");
-    const auto& kind = string(row["kind"], "provenance.kind");
+    if (!row.is_object() || !row.contains("kind")) reject("envelope.provenance", "expected record with kind");
+    const auto& kind = string(row["kind"], "envelope.provenance.kind");
     if (kind == "derived") {
-      fields(row, {"id", "kind", "source", "locator", "inputs"}, "provenance");
-      for (const auto& input : array(row["inputs"], 1, 32, "provenance.inputs"))
-        dependencies[i].push_back(identifier(input, "provenance.inputs"));
+      fields(row, {"id", "kind", "source", "locator", "inputs"}, "envelope.provenance");
+      for (const auto& input : array(row["inputs"], 1, 32, "envelope.provenance.inputs"))
+        dependencies[i].push_back(identifier(input, "envelope.provenance.inputs"));
       std::ranges::sort(dependencies[i]);
       if (std::ranges::adjacent_find(dependencies[i]) != dependencies[i].end())
-        reject("provenance.inputs", "duplicate dependency");
+        reject("envelope.provenance.inputs", "duplicate dependency");
     } else {
-      fields(row, {"id", "kind", "source", "locator"}, "provenance");
+      fields(row, {"id", "kind", "source", "locator"}, "envelope.provenance");
       if (kind != "synthetic" && kind != "user_prescribed" && kind != "measured")
-        reject("provenance.kind", "unsupported kind");
+        reject("envelope.provenance.kind", "unsupported kind");
     }
-    const auto& id = identifier(row["id"], "provenance.id");
-    if (!sources.ids.emplace(id, i).second) reject("provenance", "duplicate ID " + id);
-    evidence_text(row["source"], "provenance.source");
-    evidence_text(row["locator"], "provenance.locator");
+    const auto& id = identifier(row["id"], "envelope.provenance.id");
+    if (!sources.ids.emplace(id, i).second) reject("envelope.provenance", "duplicate ID " + id);
+    evidence_text(row["source"], "envelope.provenance.source");
+    evidence_text(row["locator"], "envelope.provenance.locator");
   }
   for (std::size_t i = 0; i < rows.size(); ++i) {
     for (const auto& dependency : dependencies[i]) {
-      dependents[lookup(sources.ids, dependency, "provenance.inputs")].push_back(i);
+      dependents[lookup(sources.ids, dependency, "envelope.provenance.inputs")].push_back(i);
       ++pending[i];
     }
   }
-  check_acyclic(std::move(pending), dependents, "provenance");
+  check_acyclic(std::move(pending), dependents, "envelope.provenance");
 
   for (const auto& [id, i] : sources.ids) {
     auto row = rows[i];
@@ -269,48 +269,49 @@ struct Graph {
 };
 
 Graph inventory(const json& value, const Provenance& sources) {
-  fields(value, {"shoots", "nodes", "trusses", "positions"}, "inventory");
+  fields(value, {"shoots", "nodes", "trusses", "positions"}, "topology.inventory");
   Graph result;
   std::vector<std::optional<std::string>> parents;
   std::size_t roots = 0;
   for (std::size_t type = 0; type < std::size(organ_fields); ++type) {
     const auto kind = static_cast<OrganKind>(type);
     const auto& spec = organ_fields[type];
-    const auto& rows = array(value[spec.plural], kind == shoot ? 1 : 0, spec.limit, spec.plural);
+    const auto context = std::string("topology.") + spec.plural;
+    const auto& rows = array(value[spec.plural], kind == shoot ? 1 : 0, spec.limit, context);
     for (const auto& row : rows) {
-      fields(row, {"id", spec.parent, "provenance"}, spec.plural);
-      const auto& id = identifier(row["id"], spec.plural);
-      cited(row["provenance"], sources, id);
-      if (!result.ids.emplace(id, result.organs.size()).second) reject("inventory", "duplicate ID " + id);
+      fields(row, {"id", spec.parent, "provenance"}, context);
+      const auto& id = identifier(row["id"], context);
+      cited(row["provenance"], sources, context + "." + id);
+      if (!result.ids.emplace(id, result.organs.size()).second) reject("topology.inventory", "duplicate ID " + id);
       result.organs.push_back({kind, std::nullopt});
       if (kind == shoot && row[spec.parent].is_null()) {
         parents.push_back(std::nullopt);
         ++roots;
       } else {
-        parents.push_back(identifier(row[spec.parent], id));
+        parents.push_back(identifier(row[spec.parent], context + "." + id));
       }
     }
     if (kind == position) result.capacity = static_cast<unsigned>(rows.size());
   }
-  if (roots != 1) reject("inventory", "expected exactly one root shoot");
+  if (roots != 1) reject("topology.inventory", "expected exactly one root shoot");
   std::vector<unsigned> pending(result.organs.size());
   std::vector<std::vector<std::size_t>> dependents(result.organs.size());
   for (const auto& [id, i] : result.ids) {
     if (!parents[i]) continue;
     auto& organ = result.organs[i];
-    const auto parent = lookup(result.ids, *parents[i], id);
+    const auto parent = lookup(result.ids, *parents[i], "topology.parent of " + id);
     if (result.organs[parent].kind != organ_fields[index(organ.kind)].parent_kind)
-      reject("inventory", "parent has wrong kind for " + id);
+      reject("topology.inventory", "parent has wrong kind for " + id);
     organ.parent = parent;
     pending[i] = 1;
     dependents[parent].push_back(i);
   }
-  check_acyclic(std::move(pending), dependents, "inventory");
+  check_acyclic(std::move(pending), dependents, "topology.inventory");
   return result;
 }
 
 State position_state(const json& value, bool complete, const std::string& id) {
-  const auto& label = string(value, id);
+  const auto& label = string(value, "opening.position " + id);
   const auto found = std::ranges::find_if(state_names, [&](const char* candidate) { return label == candidate; });
   if (found == state_names.end() || label == name(planned) || label == name(appeared) ||
       (complete && label == name(unknown)))
@@ -323,14 +324,15 @@ std::vector<State> opening_states(const json& declared, const Graph& graph, cons
   for (std::size_t type = 0; type < std::size(organ_fields); ++type) {
     const auto kind = static_cast<OrganKind>(type);
     const auto& spec = organ_fields[type];
-    for (const auto& row : array(declared[spec.plural], 0, spec.limit, spec.plural)) {
+    const auto context = std::string("opening.") + spec.plural;
+    for (const auto& row : array(declared[spec.plural], 0, spec.limit, context)) {
       if (kind == position) {
         fields(row, {"id", "state", "provenance"}, "opening.positions");
       } else {
         fields(row, {"id", "provenance"}, "opening organs");
       }
       const auto& id = identifier(row["id"], "opening.id");
-      cited(row["provenance"], sources, id);
+      cited(row["provenance"], sources, context + "." + id);
       const auto i = lookup(graph.ids, id, "opening");
       if (graph.organs[i].kind != kind) reject("opening", "wrong organ kind for " + id);
       if (states[i] != planned) reject("opening", "duplicate ID " + id);
@@ -354,31 +356,33 @@ struct Event {
 };
 
 std::vector<Event> ordered_events(const json& rows, unsigned first_day, unsigned last_day, const Graph& graph,
-                                  const Provenance& sources, std::set<std::string>& ids) {
+                                  const Provenance& sources, std::set<std::string>& ids, const char* phase) {
   std::vector<Event> events;
   events.reserve(rows.size());
+  const auto scope = std::string(phase) + " event";
   for (const auto& row : rows) {
-    fields(row, {"id", "day", "order", "kind", "target_id", "provenance"}, "event");
-    const auto& id = identifier(row["id"], "event.id");
-    if (!ids.insert(id).second) reject("event", "duplicate ID " + id);
-    cited(row["provenance"], sources, id);
-    const auto day = integer(row["day"], max_day, id + ".day");
-    const auto order = integer(row["order"], max_order, id + ".order");
-    if (day < first_day || day > last_day) reject("event", "day outside phase for " + id);
-    const auto& target = identifier(row["target_id"], id + ".target_id");
-    const auto organ = lookup(graph.ids, target, id);
-    const auto& action = string(row["kind"], id + ".kind");
+    fields(row, {"id", "day", "order", "kind", "target_id", "provenance"}, scope);
+    const auto& id = identifier(row["id"], scope + ".id");
+    const auto context = scope + " " + id;
+    if (!ids.insert(id).second) reject(context, "duplicate ID");
+    cited(row["provenance"], sources, context + ".provenance");
+    const auto day = integer(row["day"], max_day, context + ".day");
+    const auto order = integer(row["order"], max_order, context + ".order");
+    if (day < first_day || day > last_day) reject(context, "day outside phase");
+    const auto& target = identifier(row["target_id"], context + ".target_id");
+    const auto organ = lookup(graph.ids, target, context);
+    const auto& action = string(row["kind"], context + ".kind");
     const auto* transition = std::ranges::find_if(transitions, [&](const Transition& entry) {
       return action == entry.name;
     });
-    if (transition == std::end(transitions)) reject("event", "unsupported kind for " + id);
-    if (graph.organs[organ].kind != transition->target) reject("event", "target has wrong kind for " + id);
+    if (transition == std::end(transitions)) reject(context, "unsupported kind");
+    if (graph.organs[organ].kind != transition->target) reject(context, "target has wrong kind");
     events.push_back({&row, day, order, organ, transition});
   }
   const auto key = [](const Event& event) { return std::pair{event.day, event.order}; };
   std::ranges::sort(events, {}, key);
   if (const auto tie = std::ranges::adjacent_find(events, {}, key); tie != events.end())
-    reject("event", "duplicate (day, order) at day " + std::to_string(tie->day) + ", order " +
+    reject(scope, "duplicate (day, order) at day " + std::to_string(tie->day) + ", order " +
                         std::to_string(tie->order));
   return events;
 }
@@ -480,9 +484,9 @@ void apply(const Event& event, const Graph& graph, std::vector<State>& states, C
   const auto& transition = *event.transition;
   const auto& id = (*event.row)["id"].get_ref<const std::string&>();
   if (before != transition.from && before != transition.other_from)
-    reject("event", id + ": transition from " + name(before) + " is not permitted");
+    reject(std::string(phase_name) + " event " + id, std::string("transition from ") + name(before) + " is not permitted");
   if (before == planned && organ.parent && states[*organ.parent] != appeared)
-    reject("event", id + ": parent has not appeared");
+    reject(std::string(phase_name) + " event " + id, "parent has not appeared");
 
   states[event.organ] = transition.to;
   counts.apply(organ.kind, before, transition.to);
@@ -541,10 +545,10 @@ json evaluate(const json& scenario) {
   fields(scenario, {"schema", "scenario_id", "start_day", "end_day", "provenance", "schedule_provenance",
                     "inventory", "opening", "events"},
          "envelope");
-  if (string(scenario["schema"], "schema") != input_schema) reject("envelope", "unsupported schema");
-  const auto& id = identifier(scenario["scenario_id"], "scenario_id");
-  const auto start = integer(scenario["start_day"], max_day, "start_day");
-  const auto end = integer(scenario["end_day"], max_day, "end_day");
+  if (string(scenario["schema"], "envelope.schema") != input_schema) reject("envelope", "unsupported schema");
+  const auto& id = identifier(scenario["scenario_id"], "envelope.scenario_id");
+  const auto start = integer(scenario["start_day"], max_day, "envelope.start_day");
+  const auto end = integer(scenario["end_day"], max_day, "envelope.end_day");
   if (end < start) reject("envelope", "end_day is before start_day");
 
   const auto& opening = scenario["opening"];
@@ -558,13 +562,13 @@ json evaluate(const json& scenario) {
     reject("opening.events", "opening history events are unavailable in this mode or day window");
 
   auto sources = provenance(scenario["provenance"]);
-  const auto& schedule_source = cited(scenario["schedule_provenance"], sources, "schedule_provenance");
+  const auto& schedule_source = cited(scenario["schedule_provenance"], sources, "envelope.schedule_provenance");
   const auto& opening_source = cited(opening["provenance"], sources, "opening.provenance");
   const auto graph = inventory(scenario["inventory"], sources);
   const auto declared = opening_states(opening, graph, sources, complete);
   std::set<std::string> event_ids;
-  const auto prefix = ordered_events(prefix_rows, 0, std::max(start, 1U) - 1, graph, sources, event_ids);
-  const auto events = ordered_events(run_rows, start, end, graph, sources, event_ids);
+  const auto prefix = ordered_events(prefix_rows, 0, std::max(start, 1U) - 1, graph, sources, event_ids, "opening");
+  const auto events = ordered_events(run_rows, start, end, graph, sources, event_ids, "run");
 
   auto states = complete ? std::vector<State>(graph.organs.size(), planned) : declared;
   Counts counts(graph, states);
@@ -596,6 +600,7 @@ json evaluate(const json& scenario) {
       check_inventory(counts, initial, run);
       ++next;
     }
+    check_inventory(counts, initial, run);
     daily.push_back(summary(counts, initial, run, complete, day));
   }
 
