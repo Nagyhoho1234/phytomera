@@ -16,7 +16,7 @@ using UnityEngine.UIElements;
 namespace CropSim.Runtime
 {
     /// <summary>Presentation of the native daily simulation. No crop growth equations live in Unity.</summary>
-    public sealed class SimulationController : MonoBehaviour
+    public sealed partial class SimulationController : MonoBehaviour
     {
         [DllImport("kernel32.dll")] static extern uint SetErrorMode(uint mode);
         public Camera PlantCamera;
@@ -46,6 +46,7 @@ namespace CropSim.Runtime
         bool _captureView, _comparisonPlaying;
         VisualElement _root;
         ScrollView _simulationSidebar;
+        VisualElement _legacyResearchRow;
         ResearchPanel _researchPanel;
         ResearchPlantView _researchPlant;
         bool _researchVisible;
@@ -91,7 +92,7 @@ namespace CropSim.Runtime
         }
         public static bool HasArg(string name) => Environment.GetCommandLineArgs().Contains(name);
         static bool HasSimulationArguments => HasArg("-selftest") || HasArg("-runSpec") || HasArg("-bundle")
-            || HasArg("-comparisonA") || HasArg("-comparisonB") || HasArg("-capture") || HasArg("-scan");
+            || HasArg("-comparisonA") || HasArg("-comparisonB") || HasArg("-capture") || HasArg("-scan") || HasArg("-lesson") || HasArg("-shot");
         public static string DataDirectory
         {
             get
@@ -136,6 +137,7 @@ namespace CropSim.Runtime
                 || HasArg("-researchExport") || HasArg("-quitAfterResearch"))
             {
                 yield return RunResearchArguments();
+                if (HasArg("-shot")) { for (int i = 0; i < 30; i++) yield return null; yield return CaptureShell(Option("-shot", true)); }
                 if (HasArg("-quitAfterResearch"))
                 {
                     Application.Quit(0);
@@ -156,6 +158,13 @@ namespace CropSim.Runtime
             }
             catch (Exception e) { Fail(e); yield break; }
             yield return null;
+            if (HasArg("-lesson"))
+            {
+                yield return RunLessonSelftest();
+                yield return ShotIfRequested();
+                if (HasArg("-selftest")) { yield return null; Application.Quit(0); }
+                yield break;
+            }
             if (HasArg("-comparisonA") || HasArg("-comparisonB"))
             {
                 yield return RunComparisonArguments();
@@ -183,6 +192,7 @@ namespace CropSim.Runtime
             }
             if (HasArg("-capture") && Report != null)
                 yield return GetComponent<GrowthRecorder>().Capture(Arg("-capture"), 300, 30, result => { if (!result) Fail(new Exception("Capture failed; see log.")); });
+            yield return ShotIfRequested();
             if (HasArg("-selftest"))
             {
                 if (Report == null || Report.Days.Count < 2) { Fail(new Exception("Selftest did not create a complete daily run.")); yield break; }
@@ -352,45 +362,56 @@ namespace CropSim.Runtime
             _root.Add(side);
             var heading = new Label(Labels.Get("title", _language)); heading.style.fontSize = 20; heading.style.unityFontStyleAndWeight = FontStyle.Bold; side.Add(heading);
             side.Add(new Label(Labels.Get("evidence", _language)) { style = { whiteSpace = WhiteSpace.Normal, fontSize = 11 } });
-            var openResearch = new Button(() => SetResearchVisible(true)) { text = "Open Research runs", name = "open-research" };
-            openResearch.AddToClassList("cropsim-primary");
-            side.Add(openResearch);
-            var language = new DropdownField("Language / Nyelv", new List<string> { "en", "hu" }, _language == "hu" ? 1 : 0); language.RegisterValueChangedCallback(e => { _language = e.newValue; SetupUi(); }); side.Add(language);
+            _status = new Label { text = _busy ? "Running…" : "Ready.", style = { whiteSpace = WhiteSpace.Normal, marginTop = 6, marginBottom = 6 } }; side.Add(_status);
+            var language = new Picker("Language / Nyelv", new List<string> { "en", "hu" }, 150, inline: true) { name = "language" }; language.SetValueWithoutNotify(_language); language.Changed += value => { _language = value; SetupUi(); }; side.Add(language);
             _comparisonPanel ??= new ComparisonPanel(this);
             side.Add(_comparisonPanel);
+            side.Add(new Button(() => CancelRun(SelectedSlot)) { text = Comparing ? "Cancel run " + SelectedSlot + " job" : "Cancel active job" });
+
+            // Day slider and play controls live in the shared shell playback bar; the originals stay in the tree, hidden.
+            var play = new Button(() => Timeline.Playing = !Timeline.Playing) { text = Labels.Get("play", _language) };
+            var step = new Button(() => { Timeline.Step(); ShowIndex(Timeline.Index); }) { text = Labels.Get("step", _language) };
+            _slider = new SliderInt(0, Math.Max(0, Timeline.Days.Count - 1)); _slider.RegisterValueChangedCallback(e => { if (!_busy && Timeline.Days.Count != 0) ShowIndex(e.newValue); });
+            foreach (var shared in new VisualElement[] { play, step, _slider }) { shared.style.display = DisplayStyle.None; side.Add(shared); }
+            _day = new Label { style = { whiteSpace = WhiteSpace.Normal } }; side.Add(_day);
+            _chart = new MetricsChart { Days = Timeline.Days }; _chart.style.height = 140; side.Add(_chart);
+            var metric = new Picker("Chart metric", new List<string> { "height_m", "leaf_area_m2", "leaf_count", "biomass_g", "harvest_g" }, 150, inline: true) { name = "chart-metric" };
+            metric.Changed += value => { _chart.Metric = value; _chart.MarkDirtyRepaint(); }; side.Add(metric);
+            if (Comparing) foreach (var single in new VisualElement[] { _chart, metric }) single.style.display = DisplayStyle.None;
+            side.Add(new Button(FitCamera) { text = "Fit plant in view" });
+            side.Add(new Label("Right-drag to orbit; mouse wheel to zoom.") { style = { fontSize = 11 } });
+            _inspector ??= new OrganInspectorPanel(_ => UpdateHighlight());
+            side.Add(_inspector);
+            side.Add(new Button(() => { if (!_busy && Simulation != null) StartCoroutine(Guarded(GetComponent<GrowthRecorder>().Capture(Path.Combine(ExportDirectory(), "growth.mp4"), 300, 30, ok => _status.text = ok ? "Video saved." : "Capture failed; see log."))); }) { text = Labels.Get("record", _language) });
+
+            // Expert: everything that is not needed for the Crop, Model profile, Scenario workflow.
+            var expert = new Foldout { text = "Expert", name = "expert-section", value = false };
+            expert.style.marginTop = 8;
+            _legacyResearchRow = new VisualElement { name = "legacy-research-row" };
+            var openResearch = new Button(() => SelectProfile(ShellModel.W4)) { text = "Open Research runs", name = "open-research" };
+            _legacyResearchRow.Add(openResearch);
+            _legacyResearchRow.Add(new Label("Same as the W4 research (Twiggy Red) model profile in the top bar.") { style = { fontSize = 11, whiteSpace = WhiteSpace.Normal } });
+            expert.Add(_legacyResearchRow);
             _scenarioEditor = EditorFor(SelectedSlot);
             _scenarioEditor.SetLanguage(_language);
             _scenarioEditor.SetCanRun(!_busy);
-            side.Add(_scenarioEditor);
-            side.Add(new Button(() => CancelRun(SelectedSlot)) { text = Comparing ? "Cancel run " + SelectedSlot + " job" : "Cancel active job" });
-            var play = new Button(() => Timeline.Playing = !Timeline.Playing) { text = Labels.Get("play", _language) }; side.Add(play);
-            var step = new Button(() => { Timeline.Step(); ShowIndex(Timeline.Index); }) { text = Labels.Get("step", _language) }; side.Add(step);
-            _slider = new SliderInt(0, Math.Max(0, Timeline.Days.Count - 1)); _slider.RegisterValueChangedCallback(e => { if (!_busy && Timeline.Days.Count != 0) ShowIndex(e.newValue); }); side.Add(_slider);
-            _day = new Label { style = { whiteSpace = WhiteSpace.Normal } }; side.Add(_day);
-            _chart = new MetricsChart { Days = Timeline.Days }; _chart.style.height = 140; side.Add(_chart);
-            var metric = new DropdownField("Chart metric", new List<string> { "height_m", "leaf_area_m2", "leaf_count", "biomass_g", "harvest_g" }, 0);
-            metric.RegisterValueChangedCallback(e => { _chart.Metric = e.newValue; _chart.MarkDirtyRepaint(); }); side.Add(metric);
-            if (Comparing) foreach (var single in new VisualElement[] { play, step, _slider, _chart, metric }) single.style.display = DisplayStyle.None;
-            side.Add(new Button(FitCamera) { text = "Fit plant in view" });
-            side.Add(new Label("Right-drag to orbit; mouse wheel to zoom.") { style = { fontSize = 11 } });
-            _parametersPanel = new Foldout { text = "Parameters and evidence", value = false }; side.Add(_parametersPanel); RefreshEvidence();
-            _inspector ??= new OrganInspectorPanel(_ => UpdateHighlight());
-            side.Add(_inspector);
-            side.Add(new Button(() => GUIUtility.systemCopyBuffer = TableExport.Tsv(Timeline.Days)) { text = Labels.Get("copy", _language) });
-            side.Add(new Button(Export) { text = Labels.Get("export", _language) });
-            side.Add(new Button(() => TryUi(() => { if (!_busy && !Recording && Simulation != null) { Simulation.SaveBundle(Path.Combine(ExportDirectory(), "run.csim.json")); _status.text = "Standalone run bundle saved."; } })) { text = "Save standalone run bundle" });
-            var loadPath = new TextField("Bundle path") { value = Path.Combine(ExportDirectory(), "run.csim.json") }; side.Add(loadPath);
-            var resumeBundle = new Toggle("Continue bundle to endpoint"); side.Add(resumeBundle);
-            side.Add(new Button(() => StartCoroutine(Guarded(RunScenario("{}", loadPath.value, resumeBundle: resumeBundle.value)))) { text = "Load run bundle" });
-            side.Add(new Button(() => TryUi(() => { if (!_busy && !Recording && VisibleSelected != null) { Simulation.ExportMesh(Path.Combine(ExportDirectory(), "plant_day_" + CurrentDay + ".obj"), CurrentDay); Simulation.ExportOrgans(Path.Combine(ExportDirectory(), "organs_day_" + CurrentDay + ".json"), CurrentDay); _status.text = "Geometry and organ records saved."; } })) { text = "Export current geometry and organs" });
-            side.Add(new Button(() => StartCoroutine(Guarded(ScanCurrent(false)))) { text = "Scan current day (soil occludes)" });
-            side.Add(new Button(() => StartCoroutine(Guarded(ScanCurrent(true)))) { text = "Scan see-through soil (FICTION)" });
-            _cloudToggle = new Toggle("Point cloud view") { value = _showCloud }; _cloudToggle.RegisterValueChangedCallback(e => { _showCloud = e.newValue; UpdateSceneLayout(); FitCamera(); }); side.Add(_cloudToggle);
+            expert.Add(_scenarioEditor);
+            _parametersPanel = new Foldout { text = "Parameters and evidence", value = false }; expert.Add(_parametersPanel); RefreshEvidence();
+            expert.Add(new Button(() => GUIUtility.systemCopyBuffer = TableExport.Tsv(Timeline.Days)) { text = Labels.Get("copy", _language) });
+            expert.Add(new Button(Export) { text = Labels.Get("export", _language) });
+            expert.Add(new Button(() => TryUi(() => { if (!_busy && !Recording && Simulation != null) { Simulation.SaveBundle(Path.Combine(ExportDirectory(), "run.csim.json")); _status.text = "Standalone run bundle saved."; } })) { text = "Save standalone run bundle" });
+            var loadPath = new TextField("Bundle path") { value = Path.Combine(ExportDirectory(), "run.csim.json") }; expert.Add(loadPath);
+            var resumeBundle = new Toggle("Continue bundle to endpoint"); expert.Add(resumeBundle);
+            expert.Add(new Button(() => StartCoroutine(Guarded(RunScenario("{}", loadPath.value, resumeBundle: resumeBundle.value)))) { text = "Load run bundle" });
+            expert.Add(new Button(() => TryUi(() => { if (!_busy && !Recording && VisibleSelected != null) { Simulation.ExportMesh(Path.Combine(ExportDirectory(), "plant_day_" + CurrentDay + ".obj"), CurrentDay); Simulation.ExportOrgans(Path.Combine(ExportDirectory(), "organs_day_" + CurrentDay + ".json"), CurrentDay); _status.text = "Geometry and organ records saved."; } })) { text = "Export current geometry and organs" });
+            expert.Add(new Button(() => StartCoroutine(Guarded(ScanCurrent(false)))) { text = "Scan current day (soil occludes)" });
+            expert.Add(new Button(() => StartCoroutine(Guarded(ScanCurrent(true)))) { text = "Scan see-through soil (FICTION)" });
+            _cloudToggle = new Toggle("Point cloud view") { value = _showCloud }; _cloudToggle.RegisterValueChangedCallback(e => { _showCloud = e.newValue; UpdateSceneLayout(); FitCamera(); }); expert.Add(_cloudToggle);
             var colour = new DropdownField("Cloud colour", new List<string> { "Intensity", "Height", "ReturnNumber", "Label", "Day" }, 1);
-            colour.RegisterValueChangedCallback(e => { if (_cloud != null) _cloud.Mode = (ColorMode)Enum.Parse(typeof(ColorMode), e.newValue); }); side.Add(colour);
-            side.Add(new Button(() => { if (!_busy && Simulation != null) StartCoroutine(Guarded(GetComponent<GrowthRecorder>().Capture(Path.Combine(ExportDirectory(), "growth.mp4"), 300, 30, ok => _status.text = ok ? "Video saved." : "Capture failed; see log."))); }) { text = Labels.Get("record", _language) });
-            _status = new Label { text = _busy ? "Running…" : "Ready.", style = { whiteSpace = WhiteSpace.Normal, marginTop = 10 } }; side.Add(_status);
+            colour.RegisterValueChangedCallback(e => { if (_cloud != null) _cloud.Mode = (ColorMode)Enum.Parse(typeof(ColorMode), e.newValue); }); expert.Add(colour);
+            side.Add(expert);
             _comparisonPanel.Refresh();
+            BuildShell();
             if (Comparing) PresentAligned();
             else if (Timeline.Days.Count != 0) PresentSelected(Timeline.Index);
             if (_researchVisible) SetResearchVisible(true);
@@ -407,9 +428,14 @@ namespace CropSim.Runtime
                     _researchPanel = new ResearchPanel(() => SetResearchVisible(false), OutputDirectory);
                     _researchPlant = new ResearchPlantView(_researchPanel.Viewport);
                     _researchPanel.DisplayedDayChanged += _researchPlant.SetDay;
+                    _researchPanel.UseSharedPlayback(true);
                 }
                 if (_researchPanel.parent != _root) _root.Add(_researchPanel);
+                // Sit between the shell's top bar and its shared playback bar.
+                _researchPanel.style.top = AppShell.TopHeight;
+                _researchPanel.style.bottom = AppShell.BottomHeight;
             }
+            if (_legacyResearchRow != null) _legacyResearchRow.style.display = visible ? DisplayStyle.None : DisplayStyle.Flex;
             if (_researchPanel != null)
                 _researchPanel.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
             if (!visible)
@@ -820,6 +846,7 @@ namespace CropSim.Runtime
             DrawRun(ComparisonSlot.B, frame?.B);
             PresentSelectedSummary(frame?.For(SelectedSlot));
             UpdateSceneLayout();
+            ApplyLessonCamera();
             _comparisonPanel?.ShowFrame();
         }
 
@@ -1044,6 +1071,7 @@ namespace CropSim.Runtime
             PlantCamera.transform.position = bounds.center + new Vector3(1.7f, .6f, -2.7f) * extent;
             PlantCamera.transform.LookAt(bounds.center); PlantCamera.nearClipPlane = .005f; PlantCamera.farClipPlane = Math.Max(100, extent * 20);
             UpdateSceneLayout();
+            ApplyLessonCamera();
         }
         void RefreshEvidence()
         {

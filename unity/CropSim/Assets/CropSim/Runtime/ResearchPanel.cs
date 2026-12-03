@@ -207,6 +207,13 @@ namespace CropSim.Runtime
         }
 
         internal VisualElement Viewport => _viewport;
+
+        /// <summary>The application shell owns the shared day slider and play controls; the built-in card stays in the tree for probes.</summary>
+        internal void UseSharedPlayback(bool shared)
+        {
+            var card = this.Q("research-timeline");
+            if (card != null) card.style.display = shared ? DisplayStyle.None : DisplayStyle.Flex;
+        }
         internal event Action<ResearchDay, ResearchRunMetadata> DisplayedDayChanged;
         internal ResearchDay DisplayedDay => _runs[SelectedSlot]?.Days[Day];
 

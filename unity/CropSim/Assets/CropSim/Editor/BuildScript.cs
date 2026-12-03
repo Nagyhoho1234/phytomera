@@ -52,6 +52,8 @@ namespace CropSim.Editor
                 {
                     CopyNative(outDir);
                     CopyDirectory(Path.Combine(NativePaths.RepoRoot, "data"), Path.Combine(outDir, "data"));
+                    // Guided lessons load these scenario files; each resolves its template as ../../data/crops/...
+                    CopyDirectory(Path.Combine(NativePaths.RepoRoot, "examples", "single-plant"), Path.Combine(outDir, "examples", "single-plant"));
                     CopyResearch(outDir, researchNativeDir);
                     code = 0;
                 }
