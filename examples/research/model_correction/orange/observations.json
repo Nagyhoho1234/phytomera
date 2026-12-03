@@ -1,0 +1,4227 @@
+{
+  "schema_version": 1,
+  "raw_production_rows": [
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:2",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 2,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-12",
+      "raw": {
+        "Date": "2022-05-12",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.68",
+        "Number of fruits (#/m2)": "81",
+        "Fruit DM content (%)": "9.1%"
+      },
+      "dmc_percent_exact": "9.100",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:3",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 3,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-16",
+      "raw": {
+        "Date": "2022-05-16",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "1.62",
+        "Number of fruits (#/m2)": "234",
+        "Fruit DM content (%)": "9.0%"
+      },
+      "dmc_percent_exact": "9.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:4",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 4,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-19",
+      "raw": {
+        "Date": "2022-05-19",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "1.98",
+        "Number of fruits (#/m2)": "334",
+        "Fruit DM content (%)": "9.0%"
+      },
+      "dmc_percent_exact": "9.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:5",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 5,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-23",
+      "raw": {
+        "Date": "2022-05-23",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.52",
+        "Number of fruits (#/m2)": "86",
+        "Fruit DM content (%)": "9.1%"
+      },
+      "dmc_percent_exact": "9.100",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:6",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 6,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-27",
+      "raw": {
+        "Date": "2022-05-27",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.19",
+        "Number of fruits (#/m2)": "38",
+        "Fruit DM content (%)": "9.1%"
+      },
+      "dmc_percent_exact": "9.100",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:7",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 7,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-30",
+      "raw": {
+        "Date": "2022-05-30",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.51",
+        "Number of fruits (#/m2)": "156",
+        "Fruit DM content (%)": "10.2%"
+      },
+      "dmc_percent_exact": "10.200",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:8",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 8,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-06-02",
+      "raw": {
+        "Date": "2022-06-02",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.10",
+        "Number of fruits (#/m2)": "22",
+        "Fruit DM content (%)": "10.2%"
+      },
+      "dmc_percent_exact": "10.200",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:9",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 9,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-06-07",
+      "raw": {
+        "Date": "2022-06-07",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.10",
+        "Number of fruits (#/m2)": "30",
+        "Fruit DM content (%)": "11.1%"
+      },
+      "dmc_percent_exact": "11.100",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:10",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 10,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-06-09",
+      "raw": {
+        "Date": "2022-06-09",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.01",
+        "Number of fruits (#/m2)": "2",
+        "Fruit DM content (%)": "11.1%"
+      },
+      "dmc_percent_exact": "11.100",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:11",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 11,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-06-14",
+      "raw": {
+        "Date": "2022-06-14",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.02",
+        "Number of fruits (#/m2)": "11",
+        "Fruit DM content (%)": "11.6%"
+      },
+      "dmc_percent_exact": "11.600",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:12",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 12,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-06-17",
+      "raw": {
+        "Date": "2022-06-17",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.01",
+        "Number of fruits (#/m2)": "4",
+        "Fruit DM content (%)": "11.6%"
+      },
+      "dmc_percent_exact": "11.600",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:13",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 13,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-06-21",
+      "raw": {
+        "Date": "2022-06-21",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.03",
+        "Number of fruits (#/m2)": "7",
+        "Fruit DM content (%)": "11.3%"
+      },
+      "dmc_percent_exact": "11.300",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:14",
+      "member": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+      "line": 14,
+      "member_sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-06-24",
+      "raw": {
+        "Date": "2022-06-24",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1",
+        "Fresh fruit yield (kg/m2)": "0.00",
+        "Number of fruits (#/m2)": "16",
+        "Fruit DM content (%)": "10.7%"
+      },
+      "dmc_percent_exact": "10.700",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:2",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 2,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-04-26",
+      "raw": {
+        "Date": "26-4-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.572",
+        "Number of fruits (#/m2)": "102",
+        "Fruit DM content (%)": "0.102"
+      },
+      "dmc_percent_exact": "10.200",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:3",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 3,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-04-28",
+      "raw": {
+        "Date": "28-4-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.596",
+        "Number of fruits (#/m2)": "113",
+        "Fruit DM content (%)": "0.102"
+      },
+      "dmc_percent_exact": "10.200",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:4",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 4,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-03",
+      "raw": {
+        "Date": "3-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.435",
+        "Number of fruits (#/m2)": "81",
+        "Fruit DM content (%)": "0.0951"
+      },
+      "dmc_percent_exact": "9.5100",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:5",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 5,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-05",
+      "raw": {
+        "Date": "5-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.481",
+        "Number of fruits (#/m2)": "88",
+        "Fruit DM content (%)": "0.0951"
+      },
+      "dmc_percent_exact": "9.5100",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:6",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 6,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-09",
+      "raw": {
+        "Date": "9-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.747",
+        "Number of fruits (#/m2)": "149",
+        "Fruit DM content (%)": "0.099"
+      },
+      "dmc_percent_exact": "9.900",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:7",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 7,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-12",
+      "raw": {
+        "Date": "12-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.423",
+        "Number of fruits (#/m2)": "95",
+        "Fruit DM content (%)": "0.099"
+      },
+      "dmc_percent_exact": "9.900",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:8",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 8,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-16",
+      "raw": {
+        "Date": "16-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.212",
+        "Number of fruits (#/m2)": "48",
+        "Fruit DM content (%)": "0.1034"
+      },
+      "dmc_percent_exact": "10.3400",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:9",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 9,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-19",
+      "raw": {
+        "Date": "19-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.206",
+        "Number of fruits (#/m2)": "54",
+        "Fruit DM content (%)": "0.1034"
+      },
+      "dmc_percent_exact": "10.3400",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:10",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 10,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-23",
+      "raw": {
+        "Date": "23-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.021",
+        "Number of fruits (#/m2)": "5",
+        "Fruit DM content (%)": "0.1157"
+      },
+      "dmc_percent_exact": "11.5700",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:11",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 11,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-27",
+      "raw": {
+        "Date": "27-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.03",
+        "Number of fruits (#/m2)": "7",
+        "Fruit DM content (%)": "0.1157"
+      },
+      "dmc_percent_exact": "11.5700",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:12",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 12,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-05-30",
+      "raw": {
+        "Date": "30-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.235",
+        "Number of fruits (#/m2)": "68",
+        "Fruit DM content (%)": "0.1157"
+      },
+      "dmc_percent_exact": "11.5700",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:13",
+      "member": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+      "line": 13,
+      "member_sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2022-06-02",
+      "raw": {
+        "Date": "2-6-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2",
+        "Fresh fruit yield (kg/m2)": "0.063",
+        "Number of fruits (#/m2)": "12",
+        "Fruit DM content (%)": "0.1117"
+      },
+      "dmc_percent_exact": "11.1700",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:2",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 2,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-04-09",
+      "raw": {
+        "Date": "9-4-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.36",
+        "Number of fruits (#/m2)": "89",
+        "Fruit DM content (%)": "0.1149"
+      },
+      "dmc_percent_exact": "11.4900",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:3",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 3,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-04-13",
+      "raw": {
+        "Date": "13-4-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.21",
+        "Number of fruits (#/m2)": "55",
+        "Fruit DM content (%)": "0.1149"
+      },
+      "dmc_percent_exact": "11.4900",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:4",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 4,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-04-15",
+      "raw": {
+        "Date": "15-4-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.26",
+        "Number of fruits (#/m2)": "84",
+        "Fruit DM content (%)": "0.121"
+      },
+      "dmc_percent_exact": "12.100",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:5",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 5,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-04-19",
+      "raw": {
+        "Date": "19-4-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.04",
+        "Number of fruits (#/m2)": "19",
+        "Fruit DM content (%)": "0.1081"
+      },
+      "dmc_percent_exact": "10.8100",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:6",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 6,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-04-22",
+      "raw": {
+        "Date": "22-4-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.03",
+        "Number of fruits (#/m2)": "14",
+        "Fruit DM content (%)": "0.1081"
+      },
+      "dmc_percent_exact": "10.8100",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:7",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 7,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-04-26",
+      "raw": {
+        "Date": "26-4-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.17",
+        "Number of fruits (#/m2)": "47",
+        "Fruit DM content (%)": "0.1296"
+      },
+      "dmc_percent_exact": "12.9600",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:8",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 8,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-04-29",
+      "raw": {
+        "Date": "29-4-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.09",
+        "Number of fruits (#/m2)": "25",
+        "Fruit DM content (%)": "0.1296"
+      },
+      "dmc_percent_exact": "12.9600",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:9",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 9,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-05-03",
+      "raw": {
+        "Date": "3-May-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.21",
+        "Number of fruits (#/m2)": "68",
+        "Fruit DM content (%)": "0.1313"
+      },
+      "dmc_percent_exact": "13.1300",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:10",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 10,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-05-06",
+      "raw": {
+        "Date": "6-May-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.14",
+        "Number of fruits (#/m2)": "41",
+        "Fruit DM content (%)": "0.1313"
+      },
+      "dmc_percent_exact": "13.1300",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:11",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 11,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-05-10",
+      "raw": {
+        "Date": "10-May-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.06",
+        "Number of fruits (#/m2)": "17",
+        "Fruit DM content (%)": "0.1388"
+      },
+      "dmc_percent_exact": "13.8800",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:12",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 12,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-05-12",
+      "raw": {
+        "Date": "12-May-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.03",
+        "Number of fruits (#/m2)": "10",
+        "Fruit DM content (%)": "0.1388"
+      },
+      "dmc_percent_exact": "13.8800",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:13",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 13,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-05-17",
+      "raw": {
+        "Date": "17-May-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.03",
+        "Number of fruits (#/m2)": "8",
+        "Fruit DM content (%)": "0.125"
+      },
+      "dmc_percent_exact": "12.500",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:14",
+      "member": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+      "line": 14,
+      "member_sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-05-20",
+      "raw": {
+        "Date": "20-May-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3",
+        "Fresh fruit yield (kg/m2)": "0.03",
+        "Number of fruits (#/m2)": "9",
+        "Fruit DM content (%)": "0.125"
+      },
+      "dmc_percent_exact": "12.500",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:2",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 2,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-05-20",
+      "raw": {
+        "Date": "20-5-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.079956",
+        "Number of fruits (#/m2)": "9",
+        "Fruit DM content (%)": "0.1"
+      },
+      "dmc_percent_exact": "10.0",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:3",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 3,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-05-25",
+      "raw": {
+        "Date": "25-5-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.421434",
+        "Number of fruits (#/m2)": "53",
+        "Fruit DM content (%)": "0.1"
+      },
+      "dmc_percent_exact": "10.0",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:4",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 4,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-05-27",
+      "raw": {
+        "Date": "27-5-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.274356",
+        "Number of fruits (#/m2)": "36",
+        "Fruit DM content (%)": "0.1"
+      },
+      "dmc_percent_exact": "10.0",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:5",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 5,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-05-31",
+      "raw": {
+        "Date": "31-5-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.508041",
+        "Number of fruits (#/m2)": "68",
+        "Fruit DM content (%)": "0.1"
+      },
+      "dmc_percent_exact": "10.0",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:6",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 6,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-06-03",
+      "raw": {
+        "Date": "3-6-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.585549",
+        "Number of fruits (#/m2)": "82",
+        "Fruit DM content (%)": "0.09"
+      },
+      "dmc_percent_exact": "9.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:7",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 7,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-06-07",
+      "raw": {
+        "Date": "7-6-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.508365",
+        "Number of fruits (#/m2)": "80",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:8",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 8,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-06-10",
+      "raw": {
+        "Date": "10-6-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.415269",
+        "Number of fruits (#/m2)": "71",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:9",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 9,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-06-14",
+      "raw": {
+        "Date": "14-6-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.560421",
+        "Number of fruits (#/m2)": "100",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:10",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 10,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-06-17",
+      "raw": {
+        "Date": "17-6-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.271332",
+        "Number of fruits (#/m2)": "55",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:11",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 11,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-06-21",
+      "raw": {
+        "Date": "21-6-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.085959",
+        "Number of fruits (#/m2)": "18",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:12",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 12,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-06-24",
+      "raw": {
+        "Date": "24-6-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.190584",
+        "Number of fruits (#/m2)": "47",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:13",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 13,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-06-28",
+      "raw": {
+        "Date": "28-6-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.105516",
+        "Number of fruits (#/m2)": "32",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:14",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 14,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-07-01",
+      "raw": {
+        "Date": "1-7-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.059274",
+        "Number of fruits (#/m2)": "18",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:15",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 15,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-07-05",
+      "raw": {
+        "Date": "5-7-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.028665",
+        "Number of fruits (#/m2)": "12",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:16",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 16,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-07-08",
+      "raw": {
+        "Date": "8-7-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0.023706",
+        "Number of fruits (#/m2)": "9",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:17",
+      "member": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+      "line": 17,
+      "member_sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset4_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "4",
+      "family": "4",
+      "chamber_year": "2021-chamber-2",
+      "role": "calibration",
+      "source_role": "calibration_adaptation",
+      "nominal_dli_mol_par_m2_d": 17.5,
+      "date": "2021-07-12",
+      "raw": {
+        "Date": "12-7-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "4",
+        "Fresh fruit yield (kg/m2)": "0",
+        "Number of fruits (#/m2)": "0",
+        "Fruit DM content (%)": "0.08"
+      },
+      "dmc_percent_exact": "8.00",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive",
+        "fruit_count_per_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:2",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 2,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-05",
+      "raw": {
+        "Date": "2022-05-05",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "1.0465",
+        "Number of fruits (#/m2)": "110",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:3",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 3,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-09",
+      "raw": {
+        "Date": "2022-05-09",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "1.0813",
+        "Number of fruits (#/m2)": "128",
+        "Fruit DM content (%)": "0.09"
+      },
+      "dmc_percent_exact": "9.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:4",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 4,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-12",
+      "raw": {
+        "Date": "2022-05-12",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.9061",
+        "Number of fruits (#/m2)": "121",
+        "Fruit DM content (%)": "0.09"
+      },
+      "dmc_percent_exact": "9.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:5",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 5,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-16",
+      "raw": {
+        "Date": "2022-05-16",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.9319",
+        "Number of fruits (#/m2)": "123",
+        "Fruit DM content (%)": "0.09"
+      },
+      "dmc_percent_exact": "9.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:6",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 6,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-19",
+      "raw": {
+        "Date": "2022-05-19",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "1.8025",
+        "Number of fruits (#/m2)": "262",
+        "Fruit DM content (%)": "0.09"
+      },
+      "dmc_percent_exact": "9.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:7",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 7,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-23",
+      "raw": {
+        "Date": "2022-05-23",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "1.0071",
+        "Number of fruits (#/m2)": "169",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:8",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 8,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-27",
+      "raw": {
+        "Date": "2022-05-27",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.3995",
+        "Number of fruits (#/m2)": "80",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:9",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 9,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-30",
+      "raw": {
+        "Date": "2022-05-30",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.2851",
+        "Number of fruits (#/m2)": "62",
+        "Fruit DM content (%)": "0.09"
+      },
+      "dmc_percent_exact": "9.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:10",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 10,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-02",
+      "raw": {
+        "Date": "2022-06-02",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.0640",
+        "Number of fruits (#/m2)": "17",
+        "Fruit DM content (%)": "0.09"
+      },
+      "dmc_percent_exact": "9.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:11",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 11,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-07",
+      "raw": {
+        "Date": "2022-06-07",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.0291",
+        "Number of fruits (#/m2)": "8",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:12",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 12,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-09",
+      "raw": {
+        "Date": "2022-06-09",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.0256",
+        "Number of fruits (#/m2)": "8",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:13",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 13,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-14",
+      "raw": {
+        "Date": "2022-06-14",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.0907",
+        "Number of fruits (#/m2)": "21",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:14",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 14,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-17",
+      "raw": {
+        "Date": "2022-06-17",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.0000",
+        "Number of fruits (#/m2)": "17",
+        "Fruit DM content (%)": "0.12"
+      },
+      "dmc_percent_exact": "12.00",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:15",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 15,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-21",
+      "raw": {
+        "Date": "2022-06-21",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.0000",
+        "Number of fruits (#/m2)": "96",
+        "Fruit DM content (%)": "0.12"
+      },
+      "dmc_percent_exact": "12.00",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:16",
+      "member": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+      "line": 16,
+      "member_sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset1a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "1a",
+      "family": "1",
+      "chamber_year": "2022-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-24",
+      "raw": {
+        "Date": "2022-06-24",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "1a",
+        "Fresh fruit yield (kg/m2)": "0.0000",
+        "Number of fruits (#/m2)": "73",
+        "Fruit DM content (%)": "0.11"
+      },
+      "dmc_percent_exact": "11.00",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:2",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 2,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-04-21",
+      "raw": {
+        "Date": "21-4-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.52",
+        "Number of fruits (#/m2)": "90.00",
+        "Fruit DM content (%)": "0.11"
+      },
+      "dmc_percent_exact": "11.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:3",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 3,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-04-26",
+      "raw": {
+        "Date": "26-4-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "1.03",
+        "Number of fruits (#/m2)": "181.00",
+        "Fruit DM content (%)": "0.11"
+      },
+      "dmc_percent_exact": "11.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:4",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 4,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-04-28",
+      "raw": {
+        "Date": "28-4-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.55",
+        "Number of fruits (#/m2)": "102.00",
+        "Fruit DM content (%)": "0.11"
+      },
+      "dmc_percent_exact": "11.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:5",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 5,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-03",
+      "raw": {
+        "Date": "3-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.65",
+        "Number of fruits (#/m2)": "119.00",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:6",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 6,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-05",
+      "raw": {
+        "Date": "5-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.62",
+        "Number of fruits (#/m2)": "120.00",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:7",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 7,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-09",
+      "raw": {
+        "Date": "9-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.95",
+        "Number of fruits (#/m2)": "187.00",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:8",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 8,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-12",
+      "raw": {
+        "Date": "12-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.27",
+        "Number of fruits (#/m2)": "55.00",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:9",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 9,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-16",
+      "raw": {
+        "Date": "16-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.38",
+        "Number of fruits (#/m2)": "77.00",
+        "Fruit DM content (%)": "0.10"
+      },
+      "dmc_percent_exact": "10.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:10",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 10,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-19",
+      "raw": {
+        "Date": "19-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.07",
+        "Number of fruits (#/m2)": "30.00",
+        "Fruit DM content (%)": "0.11"
+      },
+      "dmc_percent_exact": "11.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:11",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 11,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-23",
+      "raw": {
+        "Date": "23-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.15",
+        "Number of fruits (#/m2)": "35.00",
+        "Fruit DM content (%)": "0.12"
+      },
+      "dmc_percent_exact": "12.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:12",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 12,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-27",
+      "raw": {
+        "Date": "27-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.12",
+        "Number of fruits (#/m2)": "25.00",
+        "Fruit DM content (%)": "0.12"
+      },
+      "dmc_percent_exact": "12.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:13",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 13,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-05-30",
+      "raw": {
+        "Date": "30-5-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.17",
+        "Number of fruits (#/m2)": "38.00",
+        "Fruit DM content (%)": "0.11"
+      },
+      "dmc_percent_exact": "11.00",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:14",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 14,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-02",
+      "raw": {
+        "Date": "2-6-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.00",
+        "Number of fruits (#/m2)": "0.00",
+        "Fruit DM content (%)": "0.11"
+      },
+      "dmc_percent_exact": "11.00",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive",
+        "fruit_count_per_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:15",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 15,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-09",
+      "raw": {
+        "Date": "9-6-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.00",
+        "Number of fruits (#/m2)": "0.00",
+        "Fruit DM content (%)": "0.12"
+      },
+      "dmc_percent_exact": "12.00",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive",
+        "fruit_count_per_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:16",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 16,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-14",
+      "raw": {
+        "Date": "14-6-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.00",
+        "Number of fruits (#/m2)": "0.00",
+        "Fruit DM content (%)": "0.12"
+      },
+      "dmc_percent_exact": "12.00",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive",
+        "fruit_count_per_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:17",
+      "member": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+      "line": 17,
+      "member_sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset2a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "2a",
+      "family": "2",
+      "chamber_year": "2022-chamber-2",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2022-06-21",
+      "raw": {
+        "Date": "21-6-2022",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "2a",
+        "Fresh fruit yield (kg/m2)": "0.00",
+        "Number of fruits (#/m2)": "0.00",
+        "Fruit DM content (%)": "0.13"
+      },
+      "dmc_percent_exact": "13.00",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive",
+        "fruit_count_per_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:2",
+      "member": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv",
+      "line": 2,
+      "member_sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3a",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2021-04-29",
+      "raw": {
+        "Date": "29-4-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3a",
+        "Fresh fruit yield (kg/m2)": "0.13",
+        "Number of fruits (#/m2)": "30",
+        "Fruit DM content (%)": "0.1210"
+      },
+      "dmc_percent_exact": "12.1000",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:3",
+      "member": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv",
+      "line": 3,
+      "member_sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3a",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2021-05-03",
+      "raw": {
+        "Date": "3-5-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3a",
+        "Fresh fruit yield (kg/m2)": "0.13",
+        "Number of fruits (#/m2)": "35",
+        "Fruit DM content (%)": "0.1210"
+      },
+      "dmc_percent_exact": "12.1000",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:4",
+      "member": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv",
+      "line": 4,
+      "member_sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3a",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2021-05-06",
+      "raw": {
+        "Date": "6-5-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3a",
+        "Fresh fruit yield (kg/m2)": "0.04",
+        "Number of fruits (#/m2)": "10",
+        "Fruit DM content (%)": "0.1186"
+      },
+      "dmc_percent_exact": "11.8600",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:5",
+      "member": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv",
+      "line": 5,
+      "member_sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3a",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2021-05-10",
+      "raw": {
+        "Date": "10-5-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3a",
+        "Fresh fruit yield (kg/m2)": "0.00",
+        "Number of fruits (#/m2)": "0",
+        "Fruit DM content (%)": "0.1193"
+      },
+      "dmc_percent_exact": "11.9300",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive",
+        "fruit_count_per_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:6",
+      "member": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv",
+      "line": 6,
+      "member_sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3a",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2021-05-12",
+      "raw": {
+        "Date": "12-5-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3a",
+        "Fresh fruit yield (kg/m2)": "0.04",
+        "Number of fruits (#/m2)": "15",
+        "Fruit DM content (%)": "0.1193"
+      },
+      "dmc_percent_exact": "11.9300",
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "source_ref": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:7",
+      "member": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv",
+      "line": 7,
+      "member_sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3a",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2021-05-17",
+      "raw": {
+        "Date": "17-5-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3a",
+        "Fresh fruit yield (kg/m2)": "0.00",
+        "Number of fruits (#/m2)": "0",
+        "Fruit DM content (%)": "0.1156"
+      },
+      "dmc_percent_exact": "11.5600",
+      "eligible": false,
+      "exclusion_reasons": [
+        "fresh_yield_kg_m2_nonpositive",
+        "fruit_count_per_m2_nonpositive"
+      ]
+    },
+    {
+      "source_ref": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:8",
+      "member": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv",
+      "line": 8,
+      "member_sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7",
+      "archive_sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "group": "Dataset3a_Orange",
+      "cultivar": "F13469B Orange",
+      "trial": "3a",
+      "family": "3",
+      "chamber_year": "2021-chamber-1",
+      "role": "challenge",
+      "source_role": "validation",
+      "nominal_dli_mol_par_m2_d": 35.1,
+      "date": "2021-05-20",
+      "raw": {
+        "Date": "20-5-2021",
+        "Cultivar": "F13469B",
+        "Dataset ref number": "3a",
+        "Fresh fruit yield (kg/m2)": "0.03",
+        "Number of fruits (#/m2)": "10",
+        "Fruit DM content (%)": "0.1156"
+      },
+      "dmc_percent_exact": "11.5600",
+      "eligible": true,
+      "exclusion_reasons": []
+    }
+  ],
+  "calendars": {
+    "Monday": [
+      {
+        "sample": "Dataset1_Orange/week-start-2022-05-09",
+        "calendar": "Monday",
+        "week_start": "2022-05-09",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "9.100",
+        "distinct_dmc_percent_exact": [
+          "9.100"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:2"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-05-16",
+        "calendar": "Monday",
+        "week_start": "2022-05-16",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "9.00",
+        "distinct_dmc_percent_exact": [
+          "9.00"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:3",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:4"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-05-23",
+        "calendar": "Monday",
+        "week_start": "2022-05-23",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "9.100",
+        "distinct_dmc_percent_exact": [
+          "9.100"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:5",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:6"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-05-30",
+        "calendar": "Monday",
+        "week_start": "2022-05-30",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "10.200",
+        "distinct_dmc_percent_exact": [
+          "10.200"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:7",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:8"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-06-06",
+        "calendar": "Monday",
+        "week_start": "2022-06-06",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "11.100",
+        "distinct_dmc_percent_exact": [
+          "11.100"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:9",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:10"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-06-13",
+        "calendar": "Monday",
+        "week_start": "2022-06-13",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "11.600",
+        "distinct_dmc_percent_exact": [
+          "11.600"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:11",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:12"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-06-20",
+        "calendar": "Monday",
+        "week_start": "2022-06-20",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "11.300",
+        "distinct_dmc_percent_exact": [
+          "11.300"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:13"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-05-02",
+        "calendar": "Monday",
+        "week_start": "2022-05-02",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "10.00",
+        "distinct_dmc_percent_exact": [
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:2"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-05-09",
+        "calendar": "Monday",
+        "week_start": "2022-05-09",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "9.00",
+        "distinct_dmc_percent_exact": [
+          "9.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:3",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:4"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-05-16",
+        "calendar": "Monday",
+        "week_start": "2022-05-16",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "9.00",
+        "distinct_dmc_percent_exact": [
+          "9.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:5",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:6"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-05-23",
+        "calendar": "Monday",
+        "week_start": "2022-05-23",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "10.00",
+        "distinct_dmc_percent_exact": [
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:7",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:8"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-05-30",
+        "calendar": "Monday",
+        "week_start": "2022-05-30",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "9.00",
+        "distinct_dmc_percent_exact": [
+          "9.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:9",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:10"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-06-06",
+        "calendar": "Monday",
+        "week_start": "2022-06-06",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "10.00",
+        "distinct_dmc_percent_exact": [
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:11",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:12"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-06-13",
+        "calendar": "Monday",
+        "week_start": "2022-06-13",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "10.00",
+        "distinct_dmc_percent_exact": [
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:13"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-04-25",
+        "calendar": "Monday",
+        "week_start": "2022-04-25",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "10.200",
+        "distinct_dmc_percent_exact": [
+          "10.200"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:2",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:3"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-05-02",
+        "calendar": "Monday",
+        "week_start": "2022-05-02",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "9.5100",
+        "distinct_dmc_percent_exact": [
+          "9.5100"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:4",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:5"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-05-09",
+        "calendar": "Monday",
+        "week_start": "2022-05-09",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "9.900",
+        "distinct_dmc_percent_exact": [
+          "9.900"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:6",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:7"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-05-16",
+        "calendar": "Monday",
+        "week_start": "2022-05-16",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "10.3400",
+        "distinct_dmc_percent_exact": [
+          "10.3400"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:8",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:9"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-05-23",
+        "calendar": "Monday",
+        "week_start": "2022-05-23",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "11.5700",
+        "distinct_dmc_percent_exact": [
+          "11.5700"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:10",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:11"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-05-30",
+        "calendar": "Monday",
+        "week_start": "2022-05-30",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "11.3700",
+        "distinct_dmc_percent_exact": [
+          "11.1700",
+          "11.5700"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:12",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:13"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-04-18",
+        "calendar": "Monday",
+        "week_start": "2022-04-18",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "11.00",
+        "distinct_dmc_percent_exact": [
+          "11.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:2"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-04-25",
+        "calendar": "Monday",
+        "week_start": "2022-04-25",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "11.00",
+        "distinct_dmc_percent_exact": [
+          "11.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:3",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:4"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-05-02",
+        "calendar": "Monday",
+        "week_start": "2022-05-02",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "10.00",
+        "distinct_dmc_percent_exact": [
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:5",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:6"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-05-09",
+        "calendar": "Monday",
+        "week_start": "2022-05-09",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "10.00",
+        "distinct_dmc_percent_exact": [
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:7",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:8"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-05-16",
+        "calendar": "Monday",
+        "week_start": "2022-05-16",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "10.50",
+        "distinct_dmc_percent_exact": [
+          "10.00",
+          "11.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:9",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:10"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-05-23",
+        "calendar": "Monday",
+        "week_start": "2022-05-23",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "12.00",
+        "distinct_dmc_percent_exact": [
+          "12.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:11",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:12"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-05-30",
+        "calendar": "Monday",
+        "week_start": "2022-05-30",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "11.00",
+        "distinct_dmc_percent_exact": [
+          "11.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:13"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-04-05",
+        "calendar": "Monday",
+        "week_start": "2021-04-05",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "11.4900",
+        "distinct_dmc_percent_exact": [
+          "11.4900"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:2"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-04-12",
+        "calendar": "Monday",
+        "week_start": "2021-04-12",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "11.7950",
+        "distinct_dmc_percent_exact": [
+          "11.4900",
+          "12.100"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:3",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:4"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-04-19",
+        "calendar": "Monday",
+        "week_start": "2021-04-19",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "10.8100",
+        "distinct_dmc_percent_exact": [
+          "10.8100"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:5",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:6"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-04-26",
+        "calendar": "Monday",
+        "week_start": "2021-04-26",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "12.9600",
+        "distinct_dmc_percent_exact": [
+          "12.9600"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:7",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:8"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-05-03",
+        "calendar": "Monday",
+        "week_start": "2021-05-03",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "13.1300",
+        "distinct_dmc_percent_exact": [
+          "13.1300"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:9",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:10"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-05-10",
+        "calendar": "Monday",
+        "week_start": "2021-05-10",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "13.8800",
+        "distinct_dmc_percent_exact": [
+          "13.8800"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:11",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:12"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-05-17",
+        "calendar": "Monday",
+        "week_start": "2021-05-17",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "12.500",
+        "distinct_dmc_percent_exact": [
+          "12.500"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:13",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:14"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3a_Orange/week-start-2021-04-26",
+        "calendar": "Monday",
+        "week_start": "2021-04-26",
+        "trial": "3a",
+        "group": "Dataset3a_Orange",
+        "family": "3",
+        "role": "challenge",
+        "observed_percent_exact": "12.1000",
+        "distinct_dmc_percent_exact": [
+          "12.1000"
+        ],
+        "source_rows": [
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:2"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3a_Orange/week-start-2021-05-03",
+        "calendar": "Monday",
+        "week_start": "2021-05-03",
+        "trial": "3a",
+        "group": "Dataset3a_Orange",
+        "family": "3",
+        "role": "challenge",
+        "observed_percent_exact": "11.9800",
+        "distinct_dmc_percent_exact": [
+          "11.8600",
+          "12.1000"
+        ],
+        "source_rows": [
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:3",
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:4"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset3a_Orange/week-start-2021-05-10",
+        "calendar": "Monday",
+        "week_start": "2021-05-10",
+        "trial": "3a",
+        "group": "Dataset3a_Orange",
+        "family": "3",
+        "role": "challenge",
+        "observed_percent_exact": "11.9300",
+        "distinct_dmc_percent_exact": [
+          "11.9300"
+        ],
+        "source_rows": [
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:6"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3a_Orange/week-start-2021-05-17",
+        "calendar": "Monday",
+        "week_start": "2021-05-17",
+        "trial": "3a",
+        "group": "Dataset3a_Orange",
+        "family": "3",
+        "role": "challenge",
+        "observed_percent_exact": "11.5600",
+        "distinct_dmc_percent_exact": [
+          "11.5600"
+        ],
+        "source_rows": [
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:8"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-05-17",
+        "calendar": "Monday",
+        "week_start": "2021-05-17",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "10.0",
+        "distinct_dmc_percent_exact": [
+          "10.0"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:2"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-05-24",
+        "calendar": "Monday",
+        "week_start": "2021-05-24",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "10.0",
+        "distinct_dmc_percent_exact": [
+          "10.0"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:3",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:4"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-05-31",
+        "calendar": "Monday",
+        "week_start": "2021-05-31",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "9.50",
+        "distinct_dmc_percent_exact": [
+          "9.00",
+          "10.0"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:5",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:6"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-06-07",
+        "calendar": "Monday",
+        "week_start": "2021-06-07",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.00",
+        "distinct_dmc_percent_exact": [
+          "8.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:7",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:8"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-06-14",
+        "calendar": "Monday",
+        "week_start": "2021-06-14",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.00",
+        "distinct_dmc_percent_exact": [
+          "8.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:9",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:10"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-06-21",
+        "calendar": "Monday",
+        "week_start": "2021-06-21",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.00",
+        "distinct_dmc_percent_exact": [
+          "8.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:11",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:12"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-06-28",
+        "calendar": "Monday",
+        "week_start": "2021-06-28",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.00",
+        "distinct_dmc_percent_exact": [
+          "8.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:13",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:14"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-07-05",
+        "calendar": "Monday",
+        "week_start": "2021-07-05",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.00",
+        "distinct_dmc_percent_exact": [
+          "8.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:15",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:16"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      }
+    ],
+    "Thursday": [
+      {
+        "sample": "Dataset1_Orange/week-start-2022-05-12",
+        "calendar": "Thursday",
+        "week_start": "2022-05-12",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "9.050",
+        "distinct_dmc_percent_exact": [
+          "9.00",
+          "9.100"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:2",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:3"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-05-19",
+        "calendar": "Thursday",
+        "week_start": "2022-05-19",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "9.050",
+        "distinct_dmc_percent_exact": [
+          "9.00",
+          "9.100"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:4",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:5"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-05-26",
+        "calendar": "Thursday",
+        "week_start": "2022-05-26",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "9.650",
+        "distinct_dmc_percent_exact": [
+          "9.100",
+          "10.200"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:6",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:7"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-06-02",
+        "calendar": "Thursday",
+        "week_start": "2022-06-02",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "10.650",
+        "distinct_dmc_percent_exact": [
+          "10.200",
+          "11.100"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:8",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:9"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-06-09",
+        "calendar": "Thursday",
+        "week_start": "2022-06-09",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "11.350",
+        "distinct_dmc_percent_exact": [
+          "11.100",
+          "11.600"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:10",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:11"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset1_Orange/week-start-2022-06-16",
+        "calendar": "Thursday",
+        "week_start": "2022-06-16",
+        "trial": "1",
+        "group": "Dataset1_Orange",
+        "family": "1",
+        "role": "calibration",
+        "observed_percent_exact": "11.450",
+        "distinct_dmc_percent_exact": [
+          "11.300",
+          "11.600"
+        ],
+        "source_rows": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:12",
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:13"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-05-05",
+        "calendar": "Thursday",
+        "week_start": "2022-05-05",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "9.50",
+        "distinct_dmc_percent_exact": [
+          "9.00",
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:2",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:3"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-05-12",
+        "calendar": "Thursday",
+        "week_start": "2022-05-12",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "9.00",
+        "distinct_dmc_percent_exact": [
+          "9.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:4",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:5"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-05-19",
+        "calendar": "Thursday",
+        "week_start": "2022-05-19",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "9.50",
+        "distinct_dmc_percent_exact": [
+          "9.00",
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:6",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:7"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-05-26",
+        "calendar": "Thursday",
+        "week_start": "2022-05-26",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "9.50",
+        "distinct_dmc_percent_exact": [
+          "9.00",
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:8",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:9"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-06-02",
+        "calendar": "Thursday",
+        "week_start": "2022-06-02",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "9.50",
+        "distinct_dmc_percent_exact": [
+          "9.00",
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:10",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:11"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset1a_Orange/week-start-2022-06-09",
+        "calendar": "Thursday",
+        "week_start": "2022-06-09",
+        "trial": "1a",
+        "group": "Dataset1a_Orange",
+        "family": "1",
+        "role": "challenge",
+        "observed_percent_exact": "10.00",
+        "distinct_dmc_percent_exact": [
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:12",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:13"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-04-21",
+        "calendar": "Thursday",
+        "week_start": "2022-04-21",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "10.200",
+        "distinct_dmc_percent_exact": [
+          "10.200"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:2"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-04-28",
+        "calendar": "Thursday",
+        "week_start": "2022-04-28",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "9.8550",
+        "distinct_dmc_percent_exact": [
+          "9.5100",
+          "10.200"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:3",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:4"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-05-05",
+        "calendar": "Thursday",
+        "week_start": "2022-05-05",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "9.7050",
+        "distinct_dmc_percent_exact": [
+          "9.5100",
+          "9.900"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:5",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:6"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-05-12",
+        "calendar": "Thursday",
+        "week_start": "2022-05-12",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "10.1200",
+        "distinct_dmc_percent_exact": [
+          "9.900",
+          "10.3400"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:7",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:8"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-05-19",
+        "calendar": "Thursday",
+        "week_start": "2022-05-19",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "10.9550",
+        "distinct_dmc_percent_exact": [
+          "10.3400",
+          "11.5700"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:9",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:10"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-05-26",
+        "calendar": "Thursday",
+        "week_start": "2022-05-26",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "11.5700",
+        "distinct_dmc_percent_exact": [
+          "11.5700"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:11",
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:12"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2_Orange/week-start-2022-06-02",
+        "calendar": "Thursday",
+        "week_start": "2022-06-02",
+        "trial": "2",
+        "group": "Dataset2_Orange",
+        "family": "2",
+        "role": "calibration",
+        "observed_percent_exact": "11.1700",
+        "distinct_dmc_percent_exact": [
+          "11.1700"
+        ],
+        "source_rows": [
+          "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:13"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-04-21",
+        "calendar": "Thursday",
+        "week_start": "2022-04-21",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "11.00",
+        "distinct_dmc_percent_exact": [
+          "11.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:2",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:3"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-04-28",
+        "calendar": "Thursday",
+        "week_start": "2022-04-28",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "10.50",
+        "distinct_dmc_percent_exact": [
+          "10.00",
+          "11.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:4",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:5"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-05-05",
+        "calendar": "Thursday",
+        "week_start": "2022-05-05",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "10.00",
+        "distinct_dmc_percent_exact": [
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:6",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:7"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-05-12",
+        "calendar": "Thursday",
+        "week_start": "2022-05-12",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "10.00",
+        "distinct_dmc_percent_exact": [
+          "10.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:8",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:9"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-05-19",
+        "calendar": "Thursday",
+        "week_start": "2022-05-19",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "11.50",
+        "distinct_dmc_percent_exact": [
+          "11.00",
+          "12.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:10",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:11"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset2a_Orange/week-start-2022-05-26",
+        "calendar": "Thursday",
+        "week_start": "2022-05-26",
+        "trial": "2a",
+        "group": "Dataset2a_Orange",
+        "family": "2",
+        "role": "challenge",
+        "observed_percent_exact": "11.50",
+        "distinct_dmc_percent_exact": [
+          "11.00",
+          "12.00"
+        ],
+        "source_rows": [
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:12",
+          "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv:13"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-04-08",
+        "calendar": "Thursday",
+        "week_start": "2021-04-08",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "11.4900",
+        "distinct_dmc_percent_exact": [
+          "11.4900"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:2",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:3"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-04-15",
+        "calendar": "Thursday",
+        "week_start": "2021-04-15",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "11.4550",
+        "distinct_dmc_percent_exact": [
+          "10.8100",
+          "12.100"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:4",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:5"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-04-22",
+        "calendar": "Thursday",
+        "week_start": "2021-04-22",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "11.8850",
+        "distinct_dmc_percent_exact": [
+          "10.8100",
+          "12.9600"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:6",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:7"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-04-29",
+        "calendar": "Thursday",
+        "week_start": "2021-04-29",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "13.0450",
+        "distinct_dmc_percent_exact": [
+          "12.9600",
+          "13.1300"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:8",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:9"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-05-06",
+        "calendar": "Thursday",
+        "week_start": "2021-05-06",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "13.5050",
+        "distinct_dmc_percent_exact": [
+          "13.1300",
+          "13.8800"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:10",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:11",
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:12"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-05-13",
+        "calendar": "Thursday",
+        "week_start": "2021-05-13",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "12.500",
+        "distinct_dmc_percent_exact": [
+          "12.500"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:13"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3_Orange/week-start-2021-05-20",
+        "calendar": "Thursday",
+        "week_start": "2021-05-20",
+        "trial": "3",
+        "group": "Dataset3_Orange",
+        "family": "3",
+        "role": "calibration",
+        "observed_percent_exact": "12.500",
+        "distinct_dmc_percent_exact": [
+          "12.500"
+        ],
+        "source_rows": [
+          "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:14"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3a_Orange/week-start-2021-04-29",
+        "calendar": "Thursday",
+        "week_start": "2021-04-29",
+        "trial": "3a",
+        "group": "Dataset3a_Orange",
+        "family": "3",
+        "role": "challenge",
+        "observed_percent_exact": "12.1000",
+        "distinct_dmc_percent_exact": [
+          "12.1000"
+        ],
+        "source_rows": [
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:2",
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:3"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset3a_Orange/week-start-2021-05-06",
+        "calendar": "Thursday",
+        "week_start": "2021-05-06",
+        "trial": "3a",
+        "group": "Dataset3a_Orange",
+        "family": "3",
+        "role": "challenge",
+        "observed_percent_exact": "11.8950",
+        "distinct_dmc_percent_exact": [
+          "11.8600",
+          "11.9300"
+        ],
+        "source_rows": [
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:4",
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:6"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset3a_Orange/week-start-2021-05-20",
+        "calendar": "Thursday",
+        "week_start": "2021-05-20",
+        "trial": "3a",
+        "group": "Dataset3a_Orange",
+        "family": "3",
+        "role": "challenge",
+        "observed_percent_exact": "11.5600",
+        "distinct_dmc_percent_exact": [
+          "11.5600"
+        ],
+        "source_rows": [
+          "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv:8"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-05-20",
+        "calendar": "Thursday",
+        "week_start": "2021-05-20",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "10.0",
+        "distinct_dmc_percent_exact": [
+          "10.0"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:2",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:3"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-05-27",
+        "calendar": "Thursday",
+        "week_start": "2021-05-27",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "10.0",
+        "distinct_dmc_percent_exact": [
+          "10.0"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:4",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:5"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-06-03",
+        "calendar": "Thursday",
+        "week_start": "2021-06-03",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.50",
+        "distinct_dmc_percent_exact": [
+          "8.00",
+          "9.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:6",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:7"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": true
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-06-10",
+        "calendar": "Thursday",
+        "week_start": "2021-06-10",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.00",
+        "distinct_dmc_percent_exact": [
+          "8.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:8",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:9"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-06-17",
+        "calendar": "Thursday",
+        "week_start": "2021-06-17",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.00",
+        "distinct_dmc_percent_exact": [
+          "8.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:10",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:11"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-06-24",
+        "calendar": "Thursday",
+        "week_start": "2021-06-24",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.00",
+        "distinct_dmc_percent_exact": [
+          "8.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:12",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:13"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-07-01",
+        "calendar": "Thursday",
+        "week_start": "2021-07-01",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.00",
+        "distinct_dmc_percent_exact": [
+          "8.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:14",
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:15"
+        ],
+        "duplicate_fraction_rows": 1,
+        "multivalue_week": false
+      },
+      {
+        "sample": "Dataset4_Orange/week-start-2021-07-08",
+        "calendar": "Thursday",
+        "week_start": "2021-07-08",
+        "trial": "4",
+        "group": "Dataset4_Orange",
+        "family": "4",
+        "role": "calibration",
+        "observed_percent_exact": "8.00",
+        "distinct_dmc_percent_exact": [
+          "8.00"
+        ],
+        "source_rows": [
+          "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv:16"
+        ],
+        "duplicate_fraction_rows": 0,
+        "multivalue_week": false
+      }
+    ]
+  }
+}

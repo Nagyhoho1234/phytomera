@@ -1,0 +1,2111 @@
+{
+  "schema_version": 1,
+  "endpoint_id": "dwarf_orange_ripe_fruit_dmc",
+  "cultivar": "F13469B Orange",
+  "assay": "fully_ripe_harvest_dmc",
+  "unit": "percent of fresh mass",
+  "code": {
+    "revision": "75ba2a3ca94e8545149625702b9654027939baa0",
+    "verified_files": {
+      "research/wave4/model_correction/orange/__init__.py": {
+        "size_bytes": 79,
+        "sha256": "642bab84a47d13527bd3cbfdcc385ab446e98cd883cdbf037e42e7c78762ca71"
+      },
+      "research/wave4/model_correction/orange/__main__.py": {
+        "size_bytes": 10625,
+        "sha256": "52b755776ea34f99db9f489ea3e981b3678cd67af19f96a94cf0da47a361a5f5"
+      },
+      "research/wave4/model_correction/orange/model.py": {
+        "size_bytes": 14669,
+        "sha256": "792c66961b23d58851c839c7ffb81ce5ee2ba36612eb1731ff6808da4618a74c"
+      },
+      "research/wave4/model_correction/orange/source.py": {
+        "size_bytes": 10341,
+        "sha256": "0cc72dc4f00c2afd63d75da4d8011bfa141133fe5d700377a7b29c589e337233"
+      },
+      "research/wave4/model_correction/orange/test_orange.py": {
+        "size_bytes": 12957,
+        "sha256": "7627a225f31e23a5ec059fb09b5042d7b3205e7ae4ef527f0ec685d3649d8932"
+      }
+    }
+  },
+  "provenance": {
+    "contract": {
+      "path": "research/wave4/model_correction/contracts/endpoints-v1.json",
+      "revision": "8278e9da4caadf89fe118a058cbb890250c021ef",
+      "size_bytes": 24544,
+      "sha256": "487bb747a3e784ca3e5d8d52d0cee218df951b0b6d7b17842d29b1b1f6ef2711"
+    },
+    "exposure": {
+      "path": "research/wave4/model_correction/contracts/exposure-v1.json",
+      "revision": "6ebe4f21470c215f928dbd5b2b2b70553876df88",
+      "size_bytes": 61411,
+      "sha256": "87ad0e8e6dff0389d55b470ac754783fbea21be22b3fca9c03502b6bb13b7068"
+    },
+    "review_revisions": [
+      "8a1b09142e440faba029737ace24309932587722",
+      "7b2cfb3bc2074aca351a7d991fa9aa5d97741b92"
+    ],
+    "source_manifest": {
+      "path": "examples/research/public_validation/dwarf/source_manifest.json",
+      "revision": "167f613967c06b4df087bd5f10f008f77acd404e",
+      "size_bytes": 33561,
+      "sha256": "9d2051671785352684f3a11029418ed90954751cf9a3ad7b35f7a0bb3aac93e5"
+    },
+    "historical_details": {
+      "path": "examples/research/public_validation/dwarf/details.json",
+      "revision": "167f613967c06b4df087bd5f10f008f77acd404e",
+      "size_bytes": 611039,
+      "sha256": "7b58c262771ff5823c6e3eed0f4f9536d5f293828c0c8c464bd0335465c5eae6"
+    },
+    "historical_parser": {
+      "path": "research/wave4/public_validation/dwarf/extract.py",
+      "revision": "167f613967c06b4df087bd5f10f008f77acd404e",
+      "size_bytes": 21693,
+      "sha256": "23104651f991c916ee5a187c55b059f7d452d7a7816b6277e680dcdfdff4e1ef"
+    }
+  },
+  "inputs": {
+    "doi": "10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c.v1",
+    "paper_doi": "10.1016/j.biosystemseng.2026.104439",
+    "dataset_license": "cc-by-4.0",
+    "archive": {
+      "path": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Data_dwarftomato.7z",
+      "size_bytes": 89112,
+      "sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da"
+    },
+    "production_members": {
+      "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv": {
+        "trial": "1",
+        "family": "1",
+        "role": "calibration",
+        "size_bytes": 782,
+        "sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa"
+      },
+      "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv": {
+        "trial": "2",
+        "family": "2",
+        "role": "calibration",
+        "size_bytes": 756,
+        "sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9"
+      },
+      "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv": {
+        "trial": "3",
+        "family": "3",
+        "role": "calibration",
+        "size_bytes": 882,
+        "sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6"
+      },
+      "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv": {
+        "trial": "4",
+        "family": "4",
+        "role": "calibration",
+        "size_bytes": 927,
+        "sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee"
+      },
+      "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv": {
+        "trial": "1a",
+        "family": "1",
+        "role": "challenge",
+        "size_bytes": 958,
+        "sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4"
+      },
+      "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv": {
+        "trial": "2a",
+        "family": "2",
+        "role": "challenge",
+        "size_bytes": 981,
+        "sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118"
+      },
+      "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv": {
+        "trial": "3a",
+        "family": "3",
+        "role": "challenge",
+        "size_bytes": 613,
+        "sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7"
+      }
+    },
+    "verified_archive_listing_members": 42
+  },
+  "study_domain": "Fully ripe fruit in the named cultivar, archived cultivar-specific chamber trial regimes and two nominal DLI roles above. No size, temperature, growth stage, chronological phenology, cross-cultivar or intermediate-regime response is specified. The high-DLI application requires passing the endpoint gate.",
+  "group_families": [
+    {
+      "id": "1",
+      "year": 2022,
+      "chamber": 1,
+      "calibration": "1",
+      "challenge": "1a",
+      "nominal_temperature_c": 20.8
+    },
+    {
+      "id": "2",
+      "year": 2022,
+      "chamber": 2,
+      "calibration": "2",
+      "challenge": "2a",
+      "nominal_temperature_c": 25.7
+    },
+    {
+      "id": "3",
+      "year": 2021,
+      "chamber": 1,
+      "calibration": "3",
+      "challenge": "3a",
+      "nominal_temperature_c": 29.1
+    },
+    {
+      "id": "4",
+      "year": 2021,
+      "chamber": 2,
+      "calibration": "4",
+      "challenge": null,
+      "nominal_temperature_c": 16.3
+    }
+  ],
+  "eligibility": "Positive reported harvest FW and fruit count, and finite 0 < DMC fraction <= 1. Divide percent-marked tokens by 100. Preserve raw tokens, source locators, deposited cohort and dates.",
+  "exclusions": "No destructive fruit-class DW, derived dry yield, individual mass, seedling rows, or inferred DMC. No imputed missing data or harvest-count weights.",
+  "candidate_definitions": [
+    {
+      "id": "cohort_weighted_median",
+      "parameter": "One constant pct for this cultivar, 0 < pct <= 100",
+      "fit": "Each training folder has total weight 1; each of its weeks receives weight 1/n. Take the midpoint of the weighted-median minimizer interval if non-unique."
+    },
+    {
+      "id": "cohort_weighted_mean",
+      "parameter": "One constant pct for this cultivar, 0 < pct <= 100",
+      "fit": "Mean of training-folder means, each week weighted equally within its folder."
+    }
+  ],
+  "selection_rule": {
+    "loss": "Mean of held-out inner folder MAEs (percentage points), with equal folder weights.",
+    "rule": "Choose the lower inner score. Within 1e-12 pp choose cohort_weighted_median. Fixed prior and endpoints do not enter candidate selection. Selection is run independently by cultivar and calendar.",
+    "nested_calibration": "Outer leave one of four chamber/year families out, testing that low-DLI folder. On the remaining three low-DLI folders, inner leave one family out, train on the other two, and select. Refit selected estimator using the three outer training folders. Keep all weeks of a folder together.",
+    "published_role_challenge": "Use inner leave-one-family-out over the four low-DLI folders, refit on all four, then score each high-DLI folder separately. Report shared chamber/year with low-DLI training.",
+    "family_excluded_challenge": "Reuse the corresponding nested calibration outer fold fit without its low-DLI sibling to score each high-DLI folder. No high-DLI outcome enters selection, fitting or fallback."
+  },
+  "prior_baselines": "0.056 fixed comparison and 0.047/0.065 separate unselected prior sensitivities",
+  "exposure": {
+    "label": "previously exposed retrospective assessment",
+    "prior_use": "Authors' adaptation and validation roles are preserved. W4-72 showed low-DLI diagnostics and high-DLI trial and weekly residuals; both roles are exposed. A low/high pair shares chamber/year, and cultivar files share forcing within a treatment.",
+    "assessment_use": "Only low-DLI training weeks select or fit. High-DLI responses are scored after both selections, including unselected candidate diagnostics.",
+    "prospective_eligible_cohorts": []
+  },
+  "reproduction": "python -m research.wave4.model_correction.orange --project-root <project-root> --code-revision 75ba2a3ca94e8545149625702b9654027939baa0 --output examples/research/model_correction/orange --check",
+  "calendars": {
+    "Monday": {
+      "folder_counts_and_week_ids": {
+        "1": {
+          "role": "calibration",
+          "family": "1",
+          "source_rows": 13,
+          "eligible_source_rows": 12,
+          "excluded_source_rows": 1,
+          "eligible_weeks": 7,
+          "multivalue_weeks": 0,
+          "duplicate_fraction_rows": 5,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset1_Orange/week-start-2022-05-09",
+            "Dataset1_Orange/week-start-2022-05-16",
+            "Dataset1_Orange/week-start-2022-05-23",
+            "Dataset1_Orange/week-start-2022-05-30",
+            "Dataset1_Orange/week-start-2022-06-06",
+            "Dataset1_Orange/week-start-2022-06-13",
+            "Dataset1_Orange/week-start-2022-06-20"
+          ]
+        },
+        "2": {
+          "role": "calibration",
+          "family": "2",
+          "source_rows": 12,
+          "eligible_source_rows": 12,
+          "excluded_source_rows": 0,
+          "eligible_weeks": 6,
+          "multivalue_weeks": 1,
+          "duplicate_fraction_rows": 5,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset2_Orange/week-start-2022-04-25",
+            "Dataset2_Orange/week-start-2022-05-02",
+            "Dataset2_Orange/week-start-2022-05-09",
+            "Dataset2_Orange/week-start-2022-05-16",
+            "Dataset2_Orange/week-start-2022-05-23",
+            "Dataset2_Orange/week-start-2022-05-30"
+          ]
+        },
+        "3": {
+          "role": "calibration",
+          "family": "3",
+          "source_rows": 13,
+          "eligible_source_rows": 13,
+          "excluded_source_rows": 0,
+          "eligible_weeks": 7,
+          "multivalue_weeks": 1,
+          "duplicate_fraction_rows": 5,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset3_Orange/week-start-2021-04-05",
+            "Dataset3_Orange/week-start-2021-04-12",
+            "Dataset3_Orange/week-start-2021-04-19",
+            "Dataset3_Orange/week-start-2021-04-26",
+            "Dataset3_Orange/week-start-2021-05-03",
+            "Dataset3_Orange/week-start-2021-05-10",
+            "Dataset3_Orange/week-start-2021-05-17"
+          ]
+        },
+        "4": {
+          "role": "calibration",
+          "family": "4",
+          "source_rows": 16,
+          "eligible_source_rows": 15,
+          "excluded_source_rows": 1,
+          "eligible_weeks": 8,
+          "multivalue_weeks": 1,
+          "duplicate_fraction_rows": 6,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset4_Orange/week-start-2021-05-17",
+            "Dataset4_Orange/week-start-2021-05-24",
+            "Dataset4_Orange/week-start-2021-05-31",
+            "Dataset4_Orange/week-start-2021-06-07",
+            "Dataset4_Orange/week-start-2021-06-14",
+            "Dataset4_Orange/week-start-2021-06-21",
+            "Dataset4_Orange/week-start-2021-06-28",
+            "Dataset4_Orange/week-start-2021-07-05"
+          ]
+        },
+        "1a": {
+          "role": "challenge",
+          "family": "1",
+          "source_rows": 15,
+          "eligible_source_rows": 12,
+          "excluded_source_rows": 3,
+          "eligible_weeks": 7,
+          "multivalue_weeks": 0,
+          "duplicate_fraction_rows": 5,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset1a_Orange/week-start-2022-05-02",
+            "Dataset1a_Orange/week-start-2022-05-09",
+            "Dataset1a_Orange/week-start-2022-05-16",
+            "Dataset1a_Orange/week-start-2022-05-23",
+            "Dataset1a_Orange/week-start-2022-05-30",
+            "Dataset1a_Orange/week-start-2022-06-06",
+            "Dataset1a_Orange/week-start-2022-06-13"
+          ]
+        },
+        "2a": {
+          "role": "challenge",
+          "family": "2",
+          "source_rows": 16,
+          "eligible_source_rows": 12,
+          "excluded_source_rows": 4,
+          "eligible_weeks": 7,
+          "multivalue_weeks": 1,
+          "duplicate_fraction_rows": 4,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset2a_Orange/week-start-2022-04-18",
+            "Dataset2a_Orange/week-start-2022-04-25",
+            "Dataset2a_Orange/week-start-2022-05-02",
+            "Dataset2a_Orange/week-start-2022-05-09",
+            "Dataset2a_Orange/week-start-2022-05-16",
+            "Dataset2a_Orange/week-start-2022-05-23",
+            "Dataset2a_Orange/week-start-2022-05-30"
+          ]
+        },
+        "3a": {
+          "role": "challenge",
+          "family": "3",
+          "source_rows": 7,
+          "eligible_source_rows": 5,
+          "excluded_source_rows": 2,
+          "eligible_weeks": 4,
+          "multivalue_weeks": 1,
+          "duplicate_fraction_rows": 0,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset3a_Orange/week-start-2021-04-26",
+            "Dataset3a_Orange/week-start-2021-05-03",
+            "Dataset3a_Orange/week-start-2021-05-10",
+            "Dataset3a_Orange/week-start-2021-05-17"
+          ]
+        }
+      },
+      "all_calibration": {
+        "selected_estimator": "cohort_weighted_median",
+        "failure": null,
+        "training_folders": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "training_families": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "training_weeks": 28,
+        "inner_folds": [
+          {
+            "held_calibration_folder": "1",
+            "held_family": "1",
+            "training_folders": [
+              "2",
+              "3",
+              "4"
+            ],
+            "training_families": [
+              "2",
+              "3",
+              "4"
+            ],
+            "candidates": {
+              "cohort_weighted_median": {
+                "status": "fitted",
+                "parameter_pct": 10.27,
+                "parameter_pct_exact": "1027/100",
+                "held_folder_metrics": {
+                  "n": 7,
+                  "bias_pp": 0.07,
+                  "mae_pp": 0.9814285714285714,
+                  "mae_pp_exact": "687/700",
+                  "rmse_pp": 1.06061303028013
+                }
+              },
+              "cohort_weighted_mean": {
+                "status": "fitted",
+                "parameter_pct": 10.51186507936508,
+                "parameter_pct_exact": "264899/25200",
+                "held_folder_metrics": {
+                  "n": 7,
+                  "bias_pp": 0.31186507936507935,
+                  "mae_pp": 1.0159807256235827,
+                  "mae_pp_exact": "179219/176400",
+                  "rmse_pp": 1.103294986722675
+                }
+              }
+            }
+          },
+          {
+            "held_calibration_folder": "2",
+            "held_family": "2",
+            "training_folders": [
+              "1",
+              "3",
+              "4"
+            ],
+            "training_families": [
+              "1",
+              "3",
+              "4"
+            ],
+            "candidates": {
+              "cohort_weighted_median": {
+                "status": "fitted",
+                "parameter_pct": 10.2,
+                "parameter_pct_exact": "51/5",
+                "held_folder_metrics": {
+                  "n": 6,
+                  "bias_pp": -0.2816666666666667,
+                  "mae_pp": 0.6116666666666667,
+                  "mae_pp_exact": "367/600",
+                  "rmse_pp": 0.799114092813619
+                }
+              },
+              "cohort_weighted_mean": {
+                "status": "fitted",
+                "parameter_pct": 10.41797619047619,
+                "parameter_pct_exact": "87511/8400",
+                "held_folder_metrics": {
+                  "n": 6,
+                  "bias_pp": -0.06369047619047619,
+                  "mae_pp": 0.6376587301587302,
+                  "mae_pp_exact": "16069/25200",
+                  "rmse_pp": 0.7505356080690588
+                }
+              }
+            }
+          },
+          {
+            "held_calibration_folder": "3",
+            "held_family": "3",
+            "training_folders": [
+              "1",
+              "2",
+              "4"
+            ],
+            "training_families": [
+              "1",
+              "2",
+              "4"
+            ],
+            "candidates": {
+              "cohort_weighted_median": {
+                "status": "fitted",
+                "parameter_pct": 9.9,
+                "parameter_pct_exact": "99/10",
+                "held_folder_metrics": {
+                  "n": 7,
+                  "bias_pp": -2.4664285714285716,
+                  "mae_pp": 2.4664285714285716,
+                  "mae_pp_exact": "3453/1400",
+                  "rmse_pp": 2.655025558122881
+                }
+              },
+              "cohort_weighted_mean": {
+                "status": "fitted",
+                "parameter_pct": 9.789722222222222,
+                "parameter_pct_exact": "35243/3600",
+                "held_folder_metrics": {
+                  "n": 7,
+                  "bias_pp": -2.5767063492063493,
+                  "mae_pp": 2.5767063492063493,
+                  "mae_pp_exact": "64933/25200",
+                  "rmse_pp": 2.757772004058139
+                }
+              }
+            }
+          },
+          {
+            "held_calibration_folder": "4",
+            "held_family": "4",
+            "training_folders": [
+              "1",
+              "2",
+              "3"
+            ],
+            "training_families": [
+              "1",
+              "2",
+              "3"
+            ],
+            "candidates": {
+              "cohort_weighted_median": {
+                "status": "fitted",
+                "parameter_pct": 11.1,
+                "parameter_pct_exact": "111/10",
+                "held_folder_metrics": {
+                  "n": 8,
+                  "bias_pp": 2.4125,
+                  "mae_pp": 2.4125,
+                  "mae_pp_exact": "193/80",
+                  "rmse_pp": 2.574635896588098
+                }
+              },
+              "cohort_weighted_mean": {
+                "status": "fitted",
+                "parameter_pct": 11.016031746031747,
+                "parameter_pct_exact": "69401/6300",
+                "held_folder_metrics": {
+                  "n": 8,
+                  "bias_pp": 2.328531746031746,
+                  "mae_pp": 2.328531746031746,
+                  "mae_pp_exact": "58679/25200",
+                  "rmse_pp": 2.49612776962191
+                }
+              }
+            }
+          }
+        ],
+        "inner_objective_mae_pp": {
+          "cohort_weighted_median": 1.6180059523809525,
+          "cohort_weighted_mean": 1.639719387755102
+        },
+        "inner_objective_mae_pp_exact": {
+          "cohort_weighted_median": "10873/6720",
+          "cohort_weighted_mean": "64277/39200"
+        },
+        "candidates": {
+          "cohort_weighted_median": {
+            "status": "fitted",
+            "parameter_pct": 10.2,
+            "parameter_pct_exact": "51/5"
+          },
+          "cohort_weighted_mean": {
+            "status": "fitted",
+            "parameter_pct": 10.433898809523809,
+            "parameter_pct_exact": "350579/33600"
+          }
+        }
+      },
+      "family_deletions": {
+        "1": {
+          "held_calibration_folder": "1",
+          "held_family": "1",
+          "selected_estimator": "cohort_weighted_median",
+          "failure": null,
+          "training_folders": [
+            "2",
+            "3",
+            "4"
+          ],
+          "training_families": [
+            "2",
+            "3",
+            "4"
+          ],
+          "training_weeks": 21,
+          "inner_folds": [
+            {
+              "held_calibration_folder": "2",
+              "held_family": "2",
+              "training_folders": [
+                "3",
+                "4"
+              ],
+              "training_families": [
+                "3",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 10.405,
+                  "parameter_pct_exact": "2081/200",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": -0.07666666666666666,
+                    "mae_pp": 0.6333333333333333,
+                    "mae_pp_exact": "19/30",
+                    "rmse_pp": 0.7517479630833728
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 10.526964285714286,
+                  "parameter_pct_exact": "58951/5600",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": 0.045297619047619045,
+                    "mae_pp": 0.6739880952380952,
+                    "mae_pp_exact": "11323/16800",
+                    "rmse_pp": 0.7491989699095998
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "3",
+              "held_family": "3",
+              "training_folders": [
+                "2",
+                "4"
+              ],
+              "training_families": [
+                "2",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 9.9,
+                  "parameter_pct_exact": "99/10",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -2.4664285714285716,
+                    "mae_pp": 2.4664285714285716,
+                    "mae_pp_exact": "3453/1400",
+                    "rmse_pp": 2.655025558122881
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 9.584583333333333,
+                  "parameter_pct_exact": "23003/2400",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -2.7818452380952383,
+                    "mae_pp": 2.7818452380952383,
+                    "mae_pp_exact": "9347/3360",
+                    "rmse_pp": 2.9503480718450295
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "4",
+              "held_family": "4",
+              "training_folders": [
+                "2",
+                "3"
+              ],
+              "training_families": [
+                "2",
+                "3"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 11.49,
+                  "parameter_pct_exact": "1149/100",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 2.8025,
+                    "mae_pp": 2.8025,
+                    "mae_pp_exact": "1121/400",
+                    "rmse_pp": 2.943229518742974
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 11.424047619047618,
+                  "parameter_pct_exact": "47981/4200",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 2.7365476190476192,
+                    "mae_pp": 2.7365476190476192,
+                    "mae_pp_exact": "22987/8400",
+                    "rmse_pp": 2.8805011059388943
+                  }
+                }
+              }
+            }
+          ],
+          "inner_objective_mae_pp": {
+            "cohort_weighted_median": 1.967420634920635,
+            "cohort_weighted_mean": 2.0641269841269843
+          },
+          "inner_objective_mae_pp_exact": {
+            "cohort_weighted_median": "49579/25200",
+            "cohort_weighted_mean": "3251/1575"
+          },
+          "candidates": {
+            "cohort_weighted_median": {
+              "status": "fitted",
+              "parameter_pct": 10.27,
+              "parameter_pct_exact": "1027/100"
+            },
+            "cohort_weighted_mean": {
+              "status": "fitted",
+              "parameter_pct": 10.51186507936508,
+              "parameter_pct_exact": "264899/25200"
+            }
+          }
+        },
+        "2": {
+          "held_calibration_folder": "2",
+          "held_family": "2",
+          "selected_estimator": "cohort_weighted_mean",
+          "failure": null,
+          "training_folders": [
+            "1",
+            "3",
+            "4"
+          ],
+          "training_families": [
+            "1",
+            "3",
+            "4"
+          ],
+          "training_weeks": 22,
+          "inner_folds": [
+            {
+              "held_calibration_folder": "1",
+              "held_family": "1",
+              "training_folders": [
+                "3",
+                "4"
+              ],
+              "training_families": [
+                "3",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 10.405,
+                  "parameter_pct_exact": "2081/200",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": 0.205,
+                    "mae_pp": 1.0007142857142857,
+                    "mae_pp_exact": "1401/1400",
+                    "rmse_pp": 1.0779726341609976
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 10.526964285714286,
+                  "parameter_pct_exact": "58951/5600",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": 0.3269642857142857,
+                    "mae_pp": 1.0181377551020407,
+                    "mae_pp_exact": "39911/39200",
+                    "rmse_pp": 1.1076577287829725
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "3",
+              "held_family": "3",
+              "training_folders": [
+                "1",
+                "4"
+              ],
+              "training_families": [
+                "1",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 9.1,
+                  "parameter_pct_exact": "91/10",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -3.2664285714285715,
+                    "mae_pp": 3.2664285714285715,
+                    "mae_pp_exact": "4573/1400",
+                    "rmse_pp": 3.4110770188565707
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 9.44375,
+                  "parameter_pct_exact": "1511/160",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -2.9226785714285715,
+                    "mae_pp": 2.9226785714285715,
+                    "mae_pp_exact": "16367/5600",
+                    "rmse_pp": 3.0834949080895666
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "4",
+              "held_family": "4",
+              "training_folders": [
+                "1",
+                "3"
+              ],
+              "training_families": [
+                "1",
+                "3"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 11.395,
+                  "parameter_pct_exact": "2279/200",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 2.7075,
+                    "mae_pp": 2.7075,
+                    "mae_pp_exact": "1083/400",
+                    "rmse_pp": 2.8529195572255452
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 11.283214285714285,
+                  "parameter_pct_exact": "31593/2800",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 2.5957142857142856,
+                    "mae_pp": 2.5957142857142856,
+                    "mae_pp_exact": "1817/700",
+                    "rmse_pp": 2.7470577720647276
+                  }
+                }
+              }
+            }
+          ],
+          "inner_objective_mae_pp": {
+            "cohort_weighted_median": 2.324880952380952,
+            "cohort_weighted_mean": 2.178843537414966
+          },
+          "inner_objective_mae_pp_exact": {
+            "cohort_weighted_median": "19529/8400",
+            "cohort_weighted_mean": "32029/14700"
+          },
+          "candidates": {
+            "cohort_weighted_median": {
+              "status": "fitted",
+              "parameter_pct": 10.2,
+              "parameter_pct_exact": "51/5"
+            },
+            "cohort_weighted_mean": {
+              "status": "fitted",
+              "parameter_pct": 10.41797619047619,
+              "parameter_pct_exact": "87511/8400"
+            }
+          }
+        },
+        "3": {
+          "held_calibration_folder": "3",
+          "held_family": "3",
+          "selected_estimator": "cohort_weighted_mean",
+          "failure": null,
+          "training_folders": [
+            "1",
+            "2",
+            "4"
+          ],
+          "training_families": [
+            "1",
+            "2",
+            "4"
+          ],
+          "training_weeks": 21,
+          "inner_folds": [
+            {
+              "held_calibration_folder": "1",
+              "held_family": "1",
+              "training_folders": [
+                "2",
+                "4"
+              ],
+              "training_families": [
+                "2",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 9.9,
+                  "parameter_pct_exact": "99/10",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -0.3,
+                    "mae_pp": 1.0142857142857142,
+                    "mae_pp_exact": "71/70",
+                    "rmse_pp": 1.1
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 9.584583333333333,
+                  "parameter_pct_exact": "23003/2400",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -0.6154166666666666,
+                    "mae_pp": 1.0593452380952382,
+                    "mae_pp_exact": "17797/16800",
+                    "rmse_pp": 1.224229420333914
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "2",
+              "held_family": "2",
+              "training_folders": [
+                "1",
+                "4"
+              ],
+              "training_families": [
+                "1",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 9.1,
+                  "parameter_pct_exact": "91/10",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": -1.3816666666666666,
+                    "mae_pp": 1.3816666666666666,
+                    "mae_pp_exact": "829/600",
+                    "rmse_pp": 1.5710665167331395
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 9.44375,
+                  "parameter_pct_exact": "1511/160",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": -1.0379166666666666,
+                    "mae_pp": 1.0379166666666666,
+                    "mae_pp_exact": "2491/2400",
+                    "rmse_pp": 1.2792647220832234
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "4",
+              "held_family": "4",
+              "training_folders": [
+                "1",
+                "2"
+              ],
+              "training_families": [
+                "1",
+                "2"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 10.2,
+                  "parameter_pct_exact": "51/5",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 1.5125,
+                    "mae_pp": 1.5125,
+                    "mae_pp_exact": "121/80",
+                    "rmse_pp": 1.7596164354767774
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 10.340833333333334,
+                  "parameter_pct_exact": "12409/1200",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 1.6533333333333333,
+                    "mae_pp": 1.6533333333333333,
+                    "mae_pp_exact": "124/75",
+                    "rmse_pp": 1.882048049628678
+                  }
+                }
+              }
+            }
+          ],
+          "inner_objective_mae_pp": {
+            "cohort_weighted_median": 1.3028174603174603,
+            "cohort_weighted_mean": 1.2501984126984127
+          },
+          "inner_objective_mae_pp_exact": {
+            "cohort_weighted_median": "32831/25200",
+            "cohort_weighted_mean": "6301/5040"
+          },
+          "candidates": {
+            "cohort_weighted_median": {
+              "status": "fitted",
+              "parameter_pct": 9.9,
+              "parameter_pct_exact": "99/10"
+            },
+            "cohort_weighted_mean": {
+              "status": "fitted",
+              "parameter_pct": 9.789722222222222,
+              "parameter_pct_exact": "35243/3600"
+            }
+          }
+        },
+        "4": {
+          "held_calibration_folder": "4",
+          "held_family": "4",
+          "selected_estimator": "cohort_weighted_mean",
+          "failure": null,
+          "training_folders": [
+            "1",
+            "2",
+            "3"
+          ],
+          "training_families": [
+            "1",
+            "2",
+            "3"
+          ],
+          "training_weeks": 20,
+          "inner_folds": [
+            {
+              "held_calibration_folder": "1",
+              "held_family": "1",
+              "training_folders": [
+                "2",
+                "3"
+              ],
+              "training_families": [
+                "2",
+                "3"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 11.49,
+                  "parameter_pct_exact": "1149/100",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": 1.29,
+                    "mae_pp": 1.3214285714285714,
+                    "mae_pp_exact": "37/28",
+                    "rmse_pp": 1.6685622553563892
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 11.424047619047618,
+                  "parameter_pct_exact": "47981/4200",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": 1.224047619047619,
+                    "mae_pp": 1.2743197278911564,
+                    "mae_pp_exact": "7493/5880",
+                    "rmse_pp": 1.6181138939197528
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "2",
+              "held_family": "2",
+              "training_folders": [
+                "1",
+                "3"
+              ],
+              "training_families": [
+                "1",
+                "3"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 11.395,
+                  "parameter_pct_exact": "2279/200",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": 0.9133333333333333,
+                    "mae_pp": 0.9716666666666667,
+                    "mae_pp_exact": "583/600",
+                    "rmse_pp": 1.1804342421329534
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 11.283214285714285,
+                  "parameter_pct_exact": "31593/2800",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": 0.8015476190476191,
+                    "mae_pp": 0.9260714285714285,
+                    "mae_pp_exact": "2593/2800",
+                    "rmse_pp": 1.0962325518899396
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "3",
+              "held_family": "3",
+              "training_folders": [
+                "1",
+                "2"
+              ],
+              "training_families": [
+                "1",
+                "2"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 10.2,
+                  "parameter_pct_exact": "51/5",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -2.1664285714285714,
+                    "mae_pp": 2.1664285714285714,
+                    "mae_pp_exact": "3033/1400",
+                    "rmse_pp": 2.3789290807900456
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 10.340833333333334,
+                  "parameter_pct_exact": "12409/1200",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -2.0255952380952382,
+                    "mae_pp": 2.0255952380952382,
+                    "mae_pp_exact": "3403/1680",
+                    "rmse_pp": 2.251427743659706
+                  }
+                }
+              }
+            }
+          ],
+          "inner_objective_mae_pp": {
+            "cohort_weighted_median": 1.4865079365079366,
+            "cohort_weighted_mean": 1.4086621315192744
+          },
+          "inner_objective_mae_pp_exact": {
+            "cohort_weighted_median": "1873/1260",
+            "cohort_weighted_mean": "31061/22050"
+          },
+          "candidates": {
+            "cohort_weighted_median": {
+              "status": "fitted",
+              "parameter_pct": 11.1,
+              "parameter_pct_exact": "111/10"
+            },
+            "cohort_weighted_mean": {
+              "status": "fitted",
+              "parameter_pct": 11.016031746031747,
+              "parameter_pct_exact": "69401/6300"
+            }
+          }
+        }
+      }
+    },
+    "Thursday": {
+      "folder_counts_and_week_ids": {
+        "1": {
+          "role": "calibration",
+          "family": "1",
+          "source_rows": 13,
+          "eligible_source_rows": 12,
+          "excluded_source_rows": 1,
+          "eligible_weeks": 6,
+          "multivalue_weeks": 6,
+          "duplicate_fraction_rows": 0,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset1_Orange/week-start-2022-05-12",
+            "Dataset1_Orange/week-start-2022-05-19",
+            "Dataset1_Orange/week-start-2022-05-26",
+            "Dataset1_Orange/week-start-2022-06-02",
+            "Dataset1_Orange/week-start-2022-06-09",
+            "Dataset1_Orange/week-start-2022-06-16"
+          ]
+        },
+        "2": {
+          "role": "calibration",
+          "family": "2",
+          "source_rows": 12,
+          "eligible_source_rows": 12,
+          "excluded_source_rows": 0,
+          "eligible_weeks": 7,
+          "multivalue_weeks": 4,
+          "duplicate_fraction_rows": 1,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset2_Orange/week-start-2022-04-21",
+            "Dataset2_Orange/week-start-2022-04-28",
+            "Dataset2_Orange/week-start-2022-05-05",
+            "Dataset2_Orange/week-start-2022-05-12",
+            "Dataset2_Orange/week-start-2022-05-19",
+            "Dataset2_Orange/week-start-2022-05-26",
+            "Dataset2_Orange/week-start-2022-06-02"
+          ]
+        },
+        "3": {
+          "role": "calibration",
+          "family": "3",
+          "source_rows": 13,
+          "eligible_source_rows": 13,
+          "excluded_source_rows": 0,
+          "eligible_weeks": 7,
+          "multivalue_weeks": 4,
+          "duplicate_fraction_rows": 2,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset3_Orange/week-start-2021-04-08",
+            "Dataset3_Orange/week-start-2021-04-15",
+            "Dataset3_Orange/week-start-2021-04-22",
+            "Dataset3_Orange/week-start-2021-04-29",
+            "Dataset3_Orange/week-start-2021-05-06",
+            "Dataset3_Orange/week-start-2021-05-13",
+            "Dataset3_Orange/week-start-2021-05-20"
+          ]
+        },
+        "4": {
+          "role": "calibration",
+          "family": "4",
+          "source_rows": 16,
+          "eligible_source_rows": 15,
+          "excluded_source_rows": 1,
+          "eligible_weeks": 8,
+          "multivalue_weeks": 1,
+          "duplicate_fraction_rows": 6,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset4_Orange/week-start-2021-05-20",
+            "Dataset4_Orange/week-start-2021-05-27",
+            "Dataset4_Orange/week-start-2021-06-03",
+            "Dataset4_Orange/week-start-2021-06-10",
+            "Dataset4_Orange/week-start-2021-06-17",
+            "Dataset4_Orange/week-start-2021-06-24",
+            "Dataset4_Orange/week-start-2021-07-01",
+            "Dataset4_Orange/week-start-2021-07-08"
+          ]
+        },
+        "1a": {
+          "role": "challenge",
+          "family": "1",
+          "source_rows": 15,
+          "eligible_source_rows": 12,
+          "excluded_source_rows": 3,
+          "eligible_weeks": 6,
+          "multivalue_weeks": 4,
+          "duplicate_fraction_rows": 2,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset1a_Orange/week-start-2022-05-05",
+            "Dataset1a_Orange/week-start-2022-05-12",
+            "Dataset1a_Orange/week-start-2022-05-19",
+            "Dataset1a_Orange/week-start-2022-05-26",
+            "Dataset1a_Orange/week-start-2022-06-02",
+            "Dataset1a_Orange/week-start-2022-06-09"
+          ]
+        },
+        "2a": {
+          "role": "challenge",
+          "family": "2",
+          "source_rows": 16,
+          "eligible_source_rows": 12,
+          "excluded_source_rows": 4,
+          "eligible_weeks": 6,
+          "multivalue_weeks": 3,
+          "duplicate_fraction_rows": 3,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset2a_Orange/week-start-2022-04-21",
+            "Dataset2a_Orange/week-start-2022-04-28",
+            "Dataset2a_Orange/week-start-2022-05-05",
+            "Dataset2a_Orange/week-start-2022-05-12",
+            "Dataset2a_Orange/week-start-2022-05-19",
+            "Dataset2a_Orange/week-start-2022-05-26"
+          ]
+        },
+        "3a": {
+          "role": "challenge",
+          "family": "3",
+          "source_rows": 7,
+          "eligible_source_rows": 5,
+          "excluded_source_rows": 2,
+          "eligible_weeks": 3,
+          "multivalue_weeks": 1,
+          "duplicate_fraction_rows": 1,
+          "coverage": "archived_eligible_weekly_assay",
+          "weekly_sample_ids": [
+            "Dataset3a_Orange/week-start-2021-04-29",
+            "Dataset3a_Orange/week-start-2021-05-06",
+            "Dataset3a_Orange/week-start-2021-05-20"
+          ]
+        }
+      },
+      "all_calibration": {
+        "selected_estimator": "cohort_weighted_mean",
+        "failure": null,
+        "training_folders": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "training_families": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "training_weeks": 28,
+        "inner_folds": [
+          {
+            "held_calibration_folder": "1",
+            "held_family": "1",
+            "training_folders": [
+              "2",
+              "3",
+              "4"
+            ],
+            "training_families": [
+              "2",
+              "3",
+              "4"
+            ],
+            "candidates": {
+              "cohort_weighted_median": {
+                "status": "fitted",
+                "parameter_pct": 10.2,
+                "parameter_pct_exact": "51/5",
+                "held_folder_metrics": {
+                  "n": 6,
+                  "bias_pp": 0.0,
+                  "mae_pp": 0.95,
+                  "mae_pp_exact": "19/20",
+                  "rmse_pp": 1.002912425555359
+                }
+              },
+              "cohort_weighted_mean": {
+                "status": "fitted",
+                "parameter_pct": 10.47107142857143,
+                "parameter_pct_exact": "29319/2800",
+                "held_folder_metrics": {
+                  "n": 6,
+                  "bias_pp": 0.2710714285714286,
+                  "mae_pp": 0.95,
+                  "mae_pp_exact": "19/20",
+                  "rmse_pp": 1.0388999243050738
+                }
+              }
+            }
+          },
+          {
+            "held_calibration_folder": "2",
+            "held_family": "2",
+            "training_folders": [
+              "1",
+              "3",
+              "4"
+            ],
+            "training_families": [
+              "1",
+              "3",
+              "4"
+            ],
+            "candidates": {
+              "cohort_weighted_median": {
+                "status": "fitted",
+                "parameter_pct": 10.325,
+                "parameter_pct_exact": "413/40",
+                "held_folder_metrics": {
+                  "n": 7,
+                  "bias_pp": -0.18571428571428572,
+                  "mae_pp": 0.5914285714285714,
+                  "mae_pp_exact": "207/350",
+                  "rmse_pp": 0.689088424763366
+                }
+              },
+              "cohort_weighted_mean": {
+                "status": "fitted",
+                "parameter_pct": 10.3675,
+                "parameter_pct_exact": "4147/400",
+                "held_folder_metrics": {
+                  "n": 7,
+                  "bias_pp": -0.1432142857142857,
+                  "mae_pp": 0.5975,
+                  "mae_pp_exact": "239/400",
+                  "rmse_pp": 0.6788692015824129
+                }
+              }
+            }
+          },
+          {
+            "held_calibration_folder": "3",
+            "held_family": "3",
+            "training_folders": [
+              "1",
+              "2",
+              "4"
+            ],
+            "training_families": [
+              "1",
+              "2",
+              "4"
+            ],
+            "candidates": {
+              "cohort_weighted_median": {
+                "status": "fitted",
+                "parameter_pct": 9.855,
+                "parameter_pct_exact": "1971/200",
+                "held_folder_metrics": {
+                  "n": 7,
+                  "bias_pp": -2.485,
+                  "mae_pp": 2.485,
+                  "mae_pp_exact": "497/200",
+                  "rmse_pp": 2.5869114237417783
+                }
+              },
+              "cohort_weighted_mean": {
+                "status": "fitted",
+                "parameter_pct": 9.757738095238095,
+                "parameter_pct_exact": "16393/1680",
+                "held_folder_metrics": {
+                  "n": 7,
+                  "bias_pp": -2.582261904761905,
+                  "mae_pp": 2.582261904761905,
+                  "mae_pp_exact": "21691/8400",
+                  "rmse_pp": 2.680477990782669
+                }
+              }
+            }
+          },
+          {
+            "held_calibration_folder": "4",
+            "held_family": "4",
+            "training_folders": [
+              "1",
+              "2",
+              "3"
+            ],
+            "training_families": [
+              "1",
+              "2",
+              "3"
+            ],
+            "candidates": {
+              "cohort_weighted_median": {
+                "status": "fitted",
+                "parameter_pct": 11.17,
+                "parameter_pct_exact": "1117/100",
+                "held_folder_metrics": {
+                  "n": 8,
+                  "bias_pp": 2.6075,
+                  "mae_pp": 2.6075,
+                  "mae_pp_exact": "1043/400",
+                  "rmse_pp": 2.741149393958673
+                }
+              },
+              "cohort_weighted_mean": {
+                "status": "fitted",
+                "parameter_pct": 11.016904761904762,
+                "parameter_pct_exact": "46271/4200",
+                "held_folder_metrics": {
+                  "n": 8,
+                  "bias_pp": 2.4544047619047618,
+                  "mae_pp": 2.4544047619047618,
+                  "mae_pp_exact": "20617/8400",
+                  "rmse_pp": 2.5959480898625014
+                }
+              }
+            }
+          }
+        ],
+        "inner_objective_mae_pp": {
+          "cohort_weighted_median": 1.6584821428571428,
+          "cohort_weighted_mean": 1.6460416666666666
+        },
+        "inner_objective_mae_pp_exact": {
+          "cohort_weighted_median": "743/448",
+          "cohort_weighted_mean": "7901/4800"
+        },
+        "candidates": {
+          "cohort_weighted_median": {
+            "status": "fitted",
+            "parameter_pct": 10.2,
+            "parameter_pct_exact": "51/5"
+          },
+          "cohort_weighted_mean": {
+            "status": "fitted",
+            "parameter_pct": 10.403303571428571,
+            "parameter_pct_exact": "116517/11200"
+          }
+        }
+      },
+      "family_deletions": {
+        "1": {
+          "held_calibration_folder": "1",
+          "held_family": "1",
+          "selected_estimator": "cohort_weighted_median",
+          "failure": null,
+          "training_folders": [
+            "2",
+            "3",
+            "4"
+          ],
+          "training_families": [
+            "2",
+            "3",
+            "4"
+          ],
+          "training_weeks": 22,
+          "inner_folds": [
+            {
+              "held_calibration_folder": "2",
+              "held_family": "2",
+              "training_folders": [
+                "3",
+                "4"
+              ],
+              "training_families": [
+                "3",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 10.7275,
+                  "parameter_pct_exact": "4291/400",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": 0.21678571428571428,
+                    "mae_pp": 0.6489285714285714,
+                    "mae_pp_exact": "1817/2800",
+                    "rmse_pp": 0.6981039372062423
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 10.45125,
+                  "parameter_pct_exact": "8361/800",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -0.05946428571428571,
+                    "mae_pp": 0.6094642857142857,
+                    "mae_pp_exact": "3413/5600",
+                    "rmse_pp": 0.66625
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "3",
+              "held_family": "3",
+              "training_folders": [
+                "2",
+                "4"
+              ],
+              "training_families": [
+                "2",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 9.855,
+                  "parameter_pct_exact": "1971/200",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -2.485,
+                    "mae_pp": 2.485,
+                    "mae_pp_exact": "497/200",
+                    "rmse_pp": 2.5869114237417783
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 9.536607142857143,
+                  "parameter_pct_exact": "10681/1120",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -2.8033928571428572,
+                    "mae_pp": 2.8033928571428572,
+                    "mae_pp_exact": "15699/5600",
+                    "rmse_pp": 2.8941142385478336
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "4",
+              "held_family": "4",
+              "training_folders": [
+                "2",
+                "3"
+              ],
+              "training_families": [
+                "2",
+                "3"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 11.4725,
+                  "parameter_pct_exact": "4589/400",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 2.91,
+                    "mae_pp": 2.91,
+                    "mae_pp_exact": "291/100",
+                    "rmse_pp": 3.030337233708486
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 11.425357142857143,
+                  "parameter_pct_exact": "31991/2800",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 2.862857142857143,
+                    "mae_pp": 2.862857142857143,
+                    "mae_pp_exact": "501/175",
+                    "rmse_pp": 2.9850954374036625
+                  }
+                }
+              }
+            }
+          ],
+          "inner_objective_mae_pp": {
+            "cohort_weighted_median": 2.014642857142857,
+            "cohort_weighted_mean": 2.091904761904762
+          },
+          "inner_objective_mae_pp_exact": {
+            "cohort_weighted_median": "5641/2800",
+            "cohort_weighted_mean": "4393/2100"
+          },
+          "candidates": {
+            "cohort_weighted_median": {
+              "status": "fitted",
+              "parameter_pct": 10.2,
+              "parameter_pct_exact": "51/5"
+            },
+            "cohort_weighted_mean": {
+              "status": "fitted",
+              "parameter_pct": 10.47107142857143,
+              "parameter_pct_exact": "29319/2800"
+            }
+          }
+        },
+        "2": {
+          "held_calibration_folder": "2",
+          "held_family": "2",
+          "selected_estimator": "cohort_weighted_mean",
+          "failure": null,
+          "training_folders": [
+            "1",
+            "3",
+            "4"
+          ],
+          "training_families": [
+            "1",
+            "3",
+            "4"
+          ],
+          "training_weeks": 21,
+          "inner_folds": [
+            {
+              "held_calibration_folder": "1",
+              "held_family": "1",
+              "training_folders": [
+                "3",
+                "4"
+              ],
+              "training_families": [
+                "3",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 10.7275,
+                  "parameter_pct_exact": "4291/400",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": 0.5275,
+                    "mae_pp": 0.9758333333333333,
+                    "mae_pp_exact": "1171/1200",
+                    "rmse_pp": 1.1331767661461
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 10.45125,
+                  "parameter_pct_exact": "8361/800",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": 0.25125,
+                    "mae_pp": 0.95,
+                    "mae_pp_exact": "19/20",
+                    "rmse_pp": 1.0339051677176845
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "3",
+              "held_family": "3",
+              "training_folders": [
+                "1",
+                "4"
+              ],
+              "training_families": [
+                "1",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 9.05,
+                  "parameter_pct_exact": "181/20",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -3.29,
+                    "mae_pp": 3.29,
+                    "mae_pp_exact": "329/100",
+                    "rmse_pp": 3.367638002262968
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 9.38125,
+                  "parameter_pct_exact": "1501/160",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -2.95875,
+                    "mae_pp": 2.95875,
+                    "mae_pp_exact": "2367/800",
+                    "rmse_pp": 3.0448460185673945
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "4",
+              "held_family": "4",
+              "training_folders": [
+                "1",
+                "3"
+              ],
+              "training_families": [
+                "1",
+                "3"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 11.4525,
+                  "parameter_pct_exact": "4581/400",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 2.89,
+                    "mae_pp": 2.89,
+                    "mae_pp_exact": "289/100",
+                    "rmse_pp": 3.0111366209456523
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 11.27,
+                  "parameter_pct_exact": "1127/100",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 2.7075,
+                    "mae_pp": 2.7075,
+                    "mae_pp_exact": "1083/400",
+                    "rmse_pp": 2.836441432499533
+                  }
+                }
+              }
+            }
+          ],
+          "inner_objective_mae_pp": {
+            "cohort_weighted_median": 2.3852777777777776,
+            "cohort_weighted_mean": 2.205416666666667
+          },
+          "inner_objective_mae_pp_exact": {
+            "cohort_weighted_median": "8587/3600",
+            "cohort_weighted_mean": "5293/2400"
+          },
+          "candidates": {
+            "cohort_weighted_median": {
+              "status": "fitted",
+              "parameter_pct": 10.325,
+              "parameter_pct_exact": "413/40"
+            },
+            "cohort_weighted_mean": {
+              "status": "fitted",
+              "parameter_pct": 10.3675,
+              "parameter_pct_exact": "4147/400"
+            }
+          }
+        },
+        "3": {
+          "held_calibration_folder": "3",
+          "held_family": "3",
+          "selected_estimator": "cohort_weighted_mean",
+          "failure": null,
+          "training_folders": [
+            "1",
+            "2",
+            "4"
+          ],
+          "training_families": [
+            "1",
+            "2",
+            "4"
+          ],
+          "training_weeks": 21,
+          "inner_folds": [
+            {
+              "held_calibration_folder": "1",
+              "held_family": "1",
+              "training_folders": [
+                "2",
+                "4"
+              ],
+              "training_families": [
+                "2",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 9.855,
+                  "parameter_pct_exact": "1971/200",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": -0.345,
+                    "mae_pp": 0.95,
+                    "mae_pp_exact": "19/20",
+                    "rmse_pp": 1.060593387370171
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 9.536607142857143,
+                  "parameter_pct_exact": "10681/1120",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": -0.6633928571428571,
+                    "mae_pp": 0.9877976190476191,
+                    "mae_pp_exact": "3319/3360",
+                    "rmse_pp": 1.2024655571955052
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "2",
+              "held_family": "2",
+              "training_folders": [
+                "1",
+                "4"
+              ],
+              "training_families": [
+                "1",
+                "4"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 9.05,
+                  "parameter_pct_exact": "181/20",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -1.4607142857142856,
+                    "mae_pp": 1.4607142857142856,
+                    "mae_pp_exact": "409/280",
+                    "rmse_pp": 1.6043812781612372
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 9.38125,
+                  "parameter_pct_exact": "1501/160",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -1.1294642857142858,
+                    "mae_pp": 1.1294642857142858,
+                    "mae_pp_exact": "253/224",
+                    "rmse_pp": 1.3099781043699057
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "4",
+              "held_family": "4",
+              "training_folders": [
+                "1",
+                "2"
+              ],
+              "training_families": [
+                "1",
+                "2"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 10.2,
+                  "parameter_pct_exact": "51/5",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 1.6375,
+                    "mae_pp": 1.6375,
+                    "mae_pp_exact": "131/80",
+                    "rmse_pp": 1.8428917493982115
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 10.355357142857143,
+                  "parameter_pct_exact": "5799/560",
+                  "held_folder_metrics": {
+                    "n": 8,
+                    "bias_pp": 1.792857142857143,
+                    "mae_pp": 1.792857142857143,
+                    "mae_pp_exact": "251/140",
+                    "rmse_pp": 1.9822160539895437
+                  }
+                }
+              }
+            }
+          ],
+          "inner_objective_mae_pp": {
+            "cohort_weighted_median": 1.349404761904762,
+            "cohort_weighted_mean": 1.303373015873016
+          },
+          "inner_objective_mae_pp_exact": {
+            "cohort_weighted_median": "2267/1680",
+            "cohort_weighted_mean": "6569/5040"
+          },
+          "candidates": {
+            "cohort_weighted_median": {
+              "status": "fitted",
+              "parameter_pct": 9.855,
+              "parameter_pct_exact": "1971/200"
+            },
+            "cohort_weighted_mean": {
+              "status": "fitted",
+              "parameter_pct": 9.757738095238095,
+              "parameter_pct_exact": "16393/1680"
+            }
+          }
+        },
+        "4": {
+          "held_calibration_folder": "4",
+          "held_family": "4",
+          "selected_estimator": "cohort_weighted_mean",
+          "failure": null,
+          "training_folders": [
+            "1",
+            "2",
+            "3"
+          ],
+          "training_families": [
+            "1",
+            "2",
+            "3"
+          ],
+          "training_weeks": 20,
+          "inner_folds": [
+            {
+              "held_calibration_folder": "1",
+              "held_family": "1",
+              "training_folders": [
+                "2",
+                "3"
+              ],
+              "training_families": [
+                "2",
+                "3"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 11.4725,
+                  "parameter_pct_exact": "4589/400",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": 1.2725,
+                    "mae_pp": 1.2725,
+                    "mae_pp_exact": "509/400",
+                    "rmse_pp": 1.6202128203829684
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 11.425357142857143,
+                  "parameter_pct_exact": "31991/2800",
+                  "held_folder_metrics": {
+                    "n": 6,
+                    "bias_pp": 1.2253571428571428,
+                    "mae_pp": 1.2335714285714285,
+                    "mae_pp_exact": "1727/1400",
+                    "rmse_pp": 1.583456175864793
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "2",
+              "held_family": "2",
+              "training_folders": [
+                "1",
+                "3"
+              ],
+              "training_families": [
+                "1",
+                "3"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 11.4525,
+                  "parameter_pct_exact": "4581/400",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": 0.9417857142857143,
+                    "mae_pp": 0.9753571428571428,
+                    "mae_pp_exact": "2731/2800",
+                    "rmse_pp": 1.1520908787318571
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 11.27,
+                  "parameter_pct_exact": "1127/100",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": 0.7592857142857142,
+                    "mae_pp": 0.845,
+                    "mae_pp_exact": "169/200",
+                    "rmse_pp": 1.0083986598279755
+                  }
+                }
+              }
+            },
+            {
+              "held_calibration_folder": "3",
+              "held_family": "3",
+              "training_folders": [
+                "1",
+                "2"
+              ],
+              "training_families": [
+                "1",
+                "2"
+              ],
+              "candidates": {
+                "cohort_weighted_median": {
+                  "status": "fitted",
+                  "parameter_pct": 10.2,
+                  "parameter_pct_exact": "51/5",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -2.14,
+                    "mae_pp": 2.14,
+                    "mae_pp_exact": "107/50",
+                    "rmse_pp": 2.2575397481075976
+                  }
+                },
+                "cohort_weighted_mean": {
+                  "status": "fitted",
+                  "parameter_pct": 10.355357142857143,
+                  "parameter_pct_exact": "5799/560",
+                  "held_folder_metrics": {
+                    "n": 7,
+                    "bias_pp": -1.9846428571428572,
+                    "mae_pp": 1.9846428571428572,
+                    "mae_pp_exact": "5557/2800",
+                    "rmse_pp": 2.110851246462876
+                  }
+                }
+              }
+            }
+          ],
+          "inner_objective_mae_pp": {
+            "cohort_weighted_median": 1.4626190476190477,
+            "cohort_weighted_mean": 1.354404761904762
+          },
+          "inner_objective_mae_pp_exact": {
+            "cohort_weighted_median": "6143/4200",
+            "cohort_weighted_mean": "11377/8400"
+          },
+          "candidates": {
+            "cohort_weighted_median": {
+              "status": "fitted",
+              "parameter_pct": 11.17,
+              "parameter_pct_exact": "1117/100"
+            },
+            "cohort_weighted_mean": {
+              "status": "fitted",
+              "parameter_pct": 11.016904761904762,
+              "parameter_pct_exact": "46271/4200"
+            }
+          }
+        }
+      }
+    }
+  },
+  "gate_passed": false,
+  "candidate": {
+    "calendar": "Monday",
+    "fit": "all_calibration",
+    "estimator": "cohort_weighted_median",
+    "status": "retrospective_only",
+    "native_admission": "not_admitted_v1",
+    "parameter_pct": 10.2,
+    "parameter_pct_exact": "51/5"
+  }
+}
