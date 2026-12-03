@@ -19,20 +19,71 @@ STATES = {
     'held': ('Held', 'A named prerequisite or evidence decision is unresolved.'),
 }
 
+SUBTASK_LANES = (
+    ('Controlled experiment', ('W4-47', 'W4-48', 'W4-49', 'W4-50')),
+    ('Fine-resolution validation and claim decision', ('W4-51', 'W4-52', 'W4-53')),
+    ('Source-specific evidence holds', ('W4-05', 'W4-29', 'W4-33', 'W4-10', 'W4-34')),
+    ('Original empirical BIO qualification and evaluation', ('W4-30', 'W4-08', 'W4-31')),
+    ('Conditional Unity promotion and release', ('W4-32', 'W4-35')),
+)
+
 CSS = """
 :root{color-scheme:light;--ink:#172825;--muted:#415853;--paper:#f5f6ef;--surface:#fff;--line:#cbd6cb;--leaf:#143d34;--light:#daf1a7;--focus:#2c6e4a;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;color:var(--ink);background:var(--paper)}
 a{color:#175b45;text-underline-offset:.2em;overflow-wrap:anywhere}a:hover{color:#0a3b2a}a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:4px}.skip{position:absolute;left:1rem;top:1rem;transform:translateY(-200%);background:var(--surface);padding:.5rem .85rem;z-index:2}.skip:focus{transform:none}
-.shell{width:min(77rem,calc(100% - 3rem));margin-inline:auto}.hero{background:#112e29;color:#f8faf2;padding:3rem 0 2.5rem;border-bottom:5px solid #99b968}.hero-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.35rem,4vw,4rem);align-items:end}.hero h1{font-size:clamp(2.4rem,5.6vw,4.7rem);font-weight:760;line-height:1.01;margin:.35rem 0 1rem;letter-spacing:-.05em;max-width:16ch}.hero .description{max-width:62ch;color:#e0e9e2;font-size:1.13rem;margin:0 0 1.15rem}.updated{color:#c1d5ca;font-size:.88rem;margin:0}.hero-status{border:1px solid #658777;border-radius:.9rem;padding:1.3rem 1.4rem;background:#1a3b33}.hero-status h2{color:#fff;font-size:1.48rem;margin:.5rem 0 .35rem;line-height:1.2}.hero-status p{color:#e1eae3;margin:.35rem 0 .9rem}.hero-status h3{font-size:.92rem;color:var(--light);margin:0}.hero-status ul{color:#edf4e9;margin:.3rem 0 0;padding-left:1.1rem}.hero-status li+li{margin-top:.25rem}
-.jump{background:#fff;border-bottom:1px solid var(--line)}.jump .shell{display:flex;flex-wrap:wrap;gap:.45rem 1.35rem;padding-block:.84rem}.jump a{font-weight:630;font-size:.89rem}.section{padding:2.6rem 0;border-bottom:1px solid var(--line)}.section h2{margin:0 0 1rem;font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.17;letter-spacing:-.035em}.section h3{margin:0;font-size:1.18rem;line-height:1.24;letter-spacing:-.018em}.section h4{margin:1rem 0 .32rem;font-size:.88rem}.section p{margin:.5rem 0 .7rem}.section ul{margin:.4rem 0 0;padding-left:1.16rem}.section li+li{margin-top:.34rem}.section .intro{color:var(--muted);max-width:75ch;margin:-.2rem 0 1.15rem}
+.shell{width:min(77rem,calc(100% - 3rem));margin-inline:auto}.hero{background:#112e29;color:#f8faf2;padding:1.9rem 0;border-bottom:5px solid #99b968}.hero h1{font-size:clamp(1.95rem,4.7vw,3.8rem);font-weight:760;line-height:1.04;margin:0 0 .65rem;letter-spacing:-.045em}.hero a{color:var(--light)}.hero-status{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .7rem;margin:0 0 .65rem}.updated{color:#c1d5ca;font-size:.88rem;margin:0;overflow-wrap:anywhere}
+.jump{background:#fff;border-bottom:1px solid var(--line)}.jump .shell{display:flex;flex-wrap:wrap;gap:.45rem 1.35rem;padding-block:.84rem}.jump a{font-weight:630;font-size:.89rem}.section{padding:1.85rem 0;border-bottom:1px solid var(--line)}.section h2{margin:0 0 .8rem;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.17;letter-spacing:-.035em}.section h3{margin:0 0 .65rem;font-size:1.24rem;line-height:1.24;letter-spacing:-.018em}.section h4{margin:0;font-size:1.075rem;line-height:1.28}.section h5{margin:1rem 0 .32rem;font-size:.88rem}.section p{margin:.5rem 0 .7rem}.section ul{margin:.4rem 0 0;padding-left:1.16rem}.section li+li{margin-top:.34rem}.count{color:var(--muted);font-size:.89rem;font-weight:450;letter-spacing:normal}
+.queue>section+section,.disclosure-body>section+section{margin-top:1.55rem}.queue h3{border-left:3px solid #99b968;padding-left:.6rem}.disclosure>summary{cursor:pointer;color:var(--leaf)}.disclosure>summary h2{display:inline}.disclosure-body{padding-top:.95rem}.disclosure-body>p:first-child{margin-top:0}.evidence-history{margin-top:.9rem}.evidence-history>summary{cursor:pointer;color:var(--leaf);font-size:.91rem;font-weight:650}[id]:target{scroll-margin-block:1rem}.card:target{outline:2px solid var(--focus);outline-offset:3px}
 .status{display:inline-block;font-size:.74rem;line-height:1.2;font-weight:720;letter-spacing:.015em;text-transform:uppercase;border-radius:.25rem;padding:.27rem .5rem;white-space:nowrap}.accepted{color:#114c33;background:#daf2dd}.integration{color:#694000;background:#ffeac4}.active{color:#234960;background:#deedf5}.candidate{color:#45347d;background:#ece5fb}.planned{color:#42544f;background:#e8eeea}.held{color:#74394a;background:#f6e5eb}
 .legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1.8rem;margin:0}.legend div{padding:.45rem 0}.legend dd{margin:.35rem 0 0;font-size:.88rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:1.15rem 1.25rem;min-width:0}.card.highlight{border-top:4px solid #9a5f14;padding-top:calc(1.15rem - 3px)}.card-heading{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.55rem .8rem}.card-heading h3{flex:1 1 11rem}.card .meta,.card small{color:var(--muted);font-size:.86rem}.id{color:#326052;font-weight:730;font-size:.78rem;letter-spacing:.065em;text-transform:uppercase;display:block;margin-bottom:.3rem}.deps{display:flex;gap:.4rem .65rem;flex-wrap:wrap;margin:.6rem 0;font-size:.86rem}.deps a{font-weight:650}.evidence{border-left:3px solid #bbd0c2;margin:.75rem 0 0;padding:.1rem 0 .1rem .75rem}.evidence p{font-size:.91rem;margin:.22rem 0}.evidence p:first-child{font-weight:675}.links{display:flex;gap:.35rem .85rem;flex-wrap:wrap;list-style:none;padding:0!important;margin:.55rem 0 0!important;font-size:.87rem}.links li{margin:0!important}.links a::after{content:' ↗';font-size:.83em}
-.split{display:grid;grid-template-columns:1.1fr 1fr;gap:1.1rem 2rem}.holds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}.hold{border-left:3px solid #a95f72;padding:.55rem .75rem;background:#fbf4f4;border-radius:.15rem}.hold h3{font-size:1.02rem}.hold p{font-size:.91rem}.timeline{list-style:none;padding:0!important;margin:0!important}.timeline li{display:grid;grid-template-columns:8.5rem 1fr;gap:.7rem 1rem;padding:1rem 0;margin:0!important;border-top:1px solid var(--line)}.timeline time{color:var(--muted);font-size:.84rem;font-weight:630}.timeline h3{font-size:1.04rem}.timeline p{margin:.33rem 0}.footer{padding:1rem 0 2rem;color:var(--muted);font-size:.88rem}.footer p{margin:.5rem 0}
-@media(max-width:54rem){.hero-layout,.split{grid-template-columns:1fr}.hero-layout{align-items:start}.hero h1{max-width:20ch}.hero-status{max-width:45rem}}
-@media(max-width:39rem){.shell{width:calc(100% - 1.6rem)}.hero{padding:1.8rem 0}.grid,.holds{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .85rem}.timeline li{grid-template-columns:1fr;gap:.25rem}.section{padding:1.8rem 0}.card,.hero-status{padding:1rem}.hero h1{max-width:none}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:1.15rem 1.25rem;min-width:0;overflow-wrap:anywhere}.card.highlight{border-top:4px solid #9a5f14;padding-top:calc(1.15rem - 3px)}.card-heading{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.55rem .8rem}.card-heading h4{flex:1 1 11rem}.card .meta{color:var(--muted);font-size:.86rem}.id{color:#326052;font-weight:730;font-size:.78rem;letter-spacing:.065em;text-transform:uppercase;display:block;margin-bottom:.3rem}.deps{display:flex;gap:.4rem .65rem;flex-wrap:wrap;margin:.6rem 0;font-size:.86rem}.deps a{font-weight:650}.evidence{border-left:3px solid #bbd0c2;margin:.75rem 0 0;padding:.1rem 0 .1rem .75rem}.evidence p{font-size:.91rem;margin:.22rem 0}.evidence p:first-child{font-weight:675}.links{display:flex;gap:.35rem .85rem;flex-wrap:wrap;list-style:none;padding:0!important;margin:.55rem 0 0!important;font-size:.87rem}.links li{margin:0!important}.links a::after{content:' ↗';font-size:.83em}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:1.1rem 2rem}.holds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}.hold{border-left:3px solid #a95f72;padding:.55rem .75rem;background:#fbf4f4;border-radius:.15rem}.hold h3{font-size:1.02rem}.hold p{font-size:.91rem}.timeline{list-style:none;padding:0!important;margin:0!important}.timeline li{display:grid;grid-template-columns:8.5rem 1fr;gap:.7rem 1rem;padding:1rem 0;margin:0!important;border-top:1px solid var(--line)}.timeline time{color:var(--muted);font-size:.84rem;font-weight:630}.timeline h3{font-size:1.04rem}.timeline p{margin:.33rem 0}
+@media(max-width:54rem){.split{grid-template-columns:1fr}}
+@media(max-width:39rem){.shell{width:calc(100% - 1.6rem)}.hero{padding:1.3rem 0}.grid,.holds{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .85rem}.timeline li{grid-template-columns:1fr;gap:.25rem}.section{padding:1.3rem 0}.card{padding:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{body{background:#fff;font-size:10pt}.shell{width:auto}.hero,.hero-status{background:#fff;color:#111;padding:0 0 .5rem;border-color:#aaa}.hero p,.hero h1,.hero-status h2,.hero-status h3,.hero-status ul{color:#111}.hero h1{font-size:26pt;max-width:none}.hero-layout,.grid,.split,.holds{display:block}.jump,.skip{display:none}.section{padding:.85rem 0}.card,.hold,.timeline li{break-inside:avoid;margin-bottom:.55rem;border-color:#aaa}.section h2,.section h3{break-after:avoid}.status{border:1px solid #a1a1a1;color:#111;background:#fff}.hero-status{border:none}.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{body{background:#fff;font-size:10pt}.shell{width:auto}.hero{background:#fff;color:#111;padding:0 0 .5rem;border-color:#aaa}.hero p,.hero a{color:#111}.hero h1{font-size:26pt}.grid,.split,.holds{display:block}.jump,.skip{display:none}.section{padding:.85rem 0}.card,.hold,.timeline li{break-inside:avoid;margin-bottom:.55rem;border-color:#aaa}.section h2,.section h3,summary{break-after:avoid}.status{border:1px solid #a1a1a1;color:#111;background:#fff}.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+"""
+
+SCRIPT = """
+function revealFragment() {
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = document.getElementById(id);
+  if (!target || target.hidden || target.matches('script')) return;
+  for (let details = target.closest('details'); details; details = details.parentElement.closest('details')) {
+    details.open = true;
+  }
+  if (!target.matches('summary, [tabindex]')) target.tabIndex = -1;
+  target.focus({preventScroll: true});
+  target.scrollIntoView();
+}
+
+revealFragment();
+addEventListener('hashchange', revealFragment);
+document.addEventListener('click', event => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (anchor && anchor.hash === location.hash && !event.defaultPrevented &&
+      event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    revealFragment();
+  }
+});
+
+const printStates = new Map();
+addEventListener('beforeprint', () => {
+  for (const details of document.querySelectorAll('details')) {
+    if (!printStates.has(details)) printStates.set(details, details.open);
+    details.open = true;
+  }
+});
+addEventListener('afterprint', () => {
+  for (const [details, wasOpen] of printStates) details.open = wasOpen;
+  printStates.clear();
+});
 """
 
 
@@ -66,7 +117,21 @@ def bullets(items):
 
 
 def headed_list(heading, items):
-    return f'<h4>{heading}</h4>{bullets(items)}' if items else ''
+    return f'<h5>{heading}</h5>{bullets(items)}' if items else ''
+
+
+def disclosure(anchor, title, body, count='', *, open_by_default=False):
+    state = ' open' if open_by_default else ''
+    count_text = f' <span class="count">{h(count)}</span>' if count else ''
+    return (f'<details class="section disclosure"{state}><summary id="{anchor}">'
+            f'<h2>{title}{count_text}</h2></summary><div class="disclosure-body">{body}</div></details>\n')
+
+
+def card_group(anchor, title, cards, empty=''):
+    if not cards:
+        return empty
+    return (f'<section aria-labelledby="{anchor}"><h3 id="{anchor}">{title}</h3>'
+            f'<div class="grid">{"".join(cards)}</div></section>\n')
 
 
 def cross_links(ids, package_ids):
@@ -74,7 +139,7 @@ def cross_links(ids, package_ids):
     for package in ids:
         if package not in package_ids:
             raise ValueError(f'Unknown work package: {package}')
-        rows.append(f'<a href="#{h(package)}">{h(package)}</a>')
+        rows.append(f'<a href="#{quote(package, safe="")}">{h(package)}</a>')
     return ' '.join(rows)
 
 
@@ -84,11 +149,9 @@ def evidence(entry):
             f'<p class="meta">{revision}</p><p>{h(entry["result"])}</p>{links(entry.get("links", []))}</div>')
 
 
-def subtask_section(rows, wave_labels, page_ids):
+def subtask_cards(rows, wave_labels, page_ids):
     if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
         raise ValueError('subtasks must be an array of objects')
-    if not rows:
-        return ''
 
     subtask_ids = set()
     for row in rows:
@@ -99,7 +162,7 @@ def subtask_section(rows, wave_labels, page_ids):
             raise ValueError(f'Duplicate roadmap ID: {row_id}')
         subtask_ids.add(row_id)
 
-    cards = []
+    cards = {}
     dependency_ids = page_ids | subtask_ids
     for row in rows:
         row_id = row['id']
@@ -115,15 +178,67 @@ def subtask_section(rows, wave_labels, page_ids):
             for item in dependencies
         )
         dep_view = f'<ul>{dep_view}</ul>' if dep_view else '<p>None</p>'
-        cards.append(
+        gate_heading = 'Acceptance gate' if row['status'] == 'accepted' else 'Gate'
+        cards[row_id] = (
             f'<article class="card" id="{h(row_id)}"><div class="card-heading">'
-            f'<h3><span class="id">{h(row_id)}</span>{h(row["title"])}</h3>{badge(row["status"])}</div>'
+            f'<h4><span class="id">{h(row_id)}</span>{h(row["title"])}</h4>{badge(row["status"])}</div>'
             f'<p class="meta"><a href="#{quote(wave, safe="")}">{h(wave_labels[wave])}</a> | Owner: {h(row["owner"])}</p>'
-            f'<p>{h(row["summary"])}</p><h4>Dependencies</h4>{dep_view}'
-            f'<h4>Gate</h4><p>{h(row["gate"])}</p>{links(row.get("links", []))}</article>'
+            f'<p>{h(row["summary"])}</p><h5>Dependencies</h5>{dep_view}'
+            f'<h5>{gate_heading}</h5><p>{h(row["gate"])}</p>{links(row.get("links", []))}</article>'
         )
-    return (f'<section class="section" aria-labelledby="subtasks"><h2 id="subtasks">Subtasks</h2>'
-            f'<div class="grid">{"".join(cards)}</div></section>\n')
+    return cards
+
+
+def remaining_subtasks(cards, accepted_ids):
+    lane_ids = set()
+    sections = []
+    lanes = SUBTASK_LANES if cards else ()
+    for index, (title, ids) in enumerate(lanes, start=1):
+        for row_id in ids:
+            if row_id in lane_ids:
+                raise ValueError(f'Subtask assigned to more than one roadmap lane: {row_id}')
+            if row_id not in cards:
+                raise ValueError(f'Roadmap lane names an unknown subtask: {row_id}')
+            lane_ids.add(row_id)
+        sections.append(card_group(f'lane-{index}', title, [
+            cards[row_id] for row_id in ids if row_id not in accepted_ids
+        ]))
+    sections.append(card_group('lane-other', 'Other unfinished work', [
+        card for row_id, card in cards.items() if row_id not in lane_ids and row_id not in accepted_ids
+    ]))
+    count = len(cards) - len(accepted_ids)
+    if count == 0:
+        sections.append('<p>All listed subtasks are accepted.</p>' if cards else '<p>No subtasks are listed.</p>')
+    return (f'<section class="section queue" aria-labelledby="subtasks"><h2 id="subtasks">Unfinished work '
+            f'<span class="count">{count} subtasks</span></h2>{"".join(sections)}</section>\n')
+
+
+def wave_card(row, current, package_ids):
+    heading = h(row['label']) + ' · ' + h(row['title'])
+    highlight = ' highlight' if row is current else ''
+    dependencies = cross_links(row['packages'], package_ids)
+    gate_heading = 'Acceptance gate' if row['status'] == 'accepted' else 'Gate'
+    return (f'<article class="card{highlight}" id="{h(row["id"])}"><div class="card-heading">'
+            f'<h4>{heading}</h4>{badge(row["status"])}</div><p>{h(row["summary"])}</p>'
+            f'<div class="deps">{dependencies}</div>{headed_list("Worker roles", row["roles"])}'
+            f'<h5>{gate_heading}</h5><p>{h(row["gate"])}</p>{links(row.get("links", []))}</article>')
+
+
+def package_card(row, package_ids):
+    row_id = h(row['id'])
+    accepted = row['status'] == 'accepted'
+    dependencies = cross_links(row['depends_on'], package_ids)
+    dep_view = f'Depends on {dependencies}' if dependencies else 'Foundation package'
+    entries = row.get('evidence', [])
+    proof = ''.join(evidence(entry) for entry in entries)
+    if proof and not accepted:
+        proof = f'<details class="evidence-history"><summary>Evidence history ({len(entries)} entries)</summary>{proof}</details>'
+    gate_heading = 'Acceptance record' if accepted else 'Gate status'
+    return (f'<article class="card" id="{row_id}"><div class="card-heading"><h4><span class="id">{row_id}</span>'
+            f'{h(row["title"])}</h4>{badge(row["status"])}</div><div class="deps">{dep_view}</div>'
+            f'<p class="meta">{h(row["owner"])}</p><p>{h(row["summary"])}</p>'
+            f'{headed_list("Deliverables", row["deliverables"])}{headed_list(gate_heading, row["gates"])}'
+            f'{proof}{links(row.get("links", []))}</article>')
 
 
 def render(data):
@@ -136,31 +251,51 @@ def render(data):
     package_ids = {row['id'] for row in data['packages']}
     if len(wave_ids) != len(data['waves']) or len(package_ids) != len(data['packages']) or wave_ids & package_ids:
         raise ValueError('Wave and package IDs must be unique')
+    nav = [('subtasks', 'Unfinished work'), ('current-context', 'Current context'),
+           ('completed', 'Completed work'), ('history', 'Milestones'), ('project-2', 'Project 2')]
+    reserved_ids = {key for key, _ in nav} | {
+        'overview', 'current-wave', 'roadmap', 'roadmap-data', 'waves', 'packages', 'research', 'maintenance',
+        'completed-subtasks', 'completed-waves', 'completed-packages', 'lane-other',
+    } | {f'lane-{index}' for index in range(1, len(SUBTASK_LANES) + 1)}
+    if reserved_ids & (wave_ids | package_ids):
+        raise ValueError('Wave and package IDs cannot reuse section IDs')
     current = next((wave for wave in data['waves'] if wave['id'] == data['current_wave']), None)
     if current is None:
         raise ValueError('current_wave must name a wave ID')
 
-    waves = []
+    current_waves = []
+    accepted_waves = []
     for row in data['waves']:
-        row_id = h(row['id'])
-        heading = h(row['label']) + ' · ' + h(row['title'])
-        active = ' highlight' if row is current else ''
-        dependencies = cross_links(row['packages'], package_ids)
-        waves.append(f'<article class="card{active}" id="{row_id}"><div class="card-heading"><h3>{heading}</h3>{badge(row["status"])}</div>'
-                     f'<p>{h(row["summary"])}</p><div class="deps">{dependencies}</div>'
-                     f'{headed_list("Worker roles", row["roles"])}<h4>Gate</h4><p>{h(row["gate"])}</p>{links(row.get("links", []))}</article>')
-
-    packages = []
+        group = accepted_waves if row['status'] == 'accepted' else current_waves
+        group.append(wave_card(row, current, package_ids))
+    current_packages = []
+    accepted_packages = []
     for row in data['packages']:
-        row_id = h(row['id'])
-        dependencies = cross_links(row['depends_on'], package_ids)
-        dep_view = f'Depends on {dependencies}' if dependencies else 'Foundation package'
-        proof = ''.join(evidence(entry) for entry in row.get('evidence', []))
-        packages.append(f'<article class="card" id="{row_id}"><div class="card-heading"><h3><span class="id">{row_id}</span>'
-                        f'{h(row["title"])}</h3>{badge(row["status"])}</div><div class="deps">{dep_view}</div>'
-                        f'<p class="meta">{h(row["owner"])}</p><p>{h(row["summary"])}</p>'
-                        f'{headed_list("Deliverables", row["deliverables"])}{headed_list("Remaining gates", row["gates"])}'
-                        f'{proof}{links(row.get("links", []))}</article>')
+        group = accepted_packages if row['status'] == 'accepted' else current_packages
+        group.append(package_card(row, package_ids))
+
+    subtask_rows = data.get('subtasks', [])
+    wave_labels = {row['id']: row['label'] for row in data['waves']}
+    subtasks = subtask_cards(subtask_rows, wave_labels, reserved_ids | wave_ids | package_ids)
+    accepted_ids = {row['id'] for row in subtask_rows if row['status'] == 'accepted'}
+    accepted_subtasks = [card for row_id, card in subtasks.items() if row_id in accepted_ids]
+    queue = remaining_subtasks(subtasks, accepted_ids)
+
+    context = disclosure('current-context', 'Current context',
+                         f'<p>{h(data["current_summary"])}</p><h3>Next acceptance gates</h3>'
+                         f'{bullets(data["current_gates"])}'
+                         + card_group('waves', 'Unfinished delivery waves', current_waves,
+                                      '<p id="waves">All delivery waves are in <a href="#completed">completed work</a>.</p>')
+                         + card_group('packages', 'Unfinished work packages', current_packages,
+                                      '<p id="packages">All work packages are in <a href="#completed">completed work</a>.</p>')
+                         + '<p>Evidence stays attached to its tested revision and scope. Checkpoints may exercise overlapping tests.</p>',
+                         open_by_default=True)
+    completed = disclosure('completed', 'Completed work',
+                           card_group('completed-subtasks', 'Accepted subtasks', accepted_subtasks)
+                           + card_group('completed-waves', 'Accepted delivery waves', accepted_waves)
+                           + card_group('completed-packages', 'Accepted work packages', accepted_packages),
+                           f'{len(accepted_subtasks)} completed subtasks · {len(accepted_waves)} accepted waves · '
+                           f'{len(accepted_packages)} accepted work packages')
 
     history = []
     for entry in data['milestones']:
@@ -171,17 +306,19 @@ def render(data):
     holds = ''.join(f'<article class="hold"><h3>{h(row["id"])} · {h(row["title"])}</h3>'
                     f'<p>{h(row["reason"])}</p></article>' for row in data['scientific_holds'])
     legend = ''.join(f'<div><dt>{badge(state)}</dt><dd>{h(description)}</dd></div>' for state, (_, description) in STATES.items())
+    research = disclosure('research', 'Scientific evidence and sources',
+                          f'<h3>Optional scientific mechanisms</h3><p>{h(data["science_summary"])}</p>'
+                          f'<div class="holds">{holds}</div>{links(data["science_links"])}')
+    milestones = disclosure('history', 'Milestone history', f'<ol class="timeline">{"".join(history)}</ol>')
+    ownership = disclosure('overview', 'Delivery and ownership',
+                           f'<p>{h(data["overview"])}</p><div class="split"><div><p>{h(data["delivery"])}</p>'
+                           f'{bullets(data["coordination"])}{links(data["references"])}</div>'
+                           f'<div><h3>Status legend</h3><dl class="legend">{legend}</dl></div></div>')
+    maintenance = disclosure('maintenance', 'Maintenance',
+                             f'<p>{h(data["maintenance"])}</p><p><a href="roadmap-status.json">Status data</a> · '
+                             f'<a href="handoffs/ROADMAP.md">Maintenance instructions</a></p>')
     raw = json.dumps(data, ensure_ascii=False, indent=2)
     embedded = raw.replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
-    nav = [('waves', 'Waves'), ('packages', 'Work packages'), ('research', 'Science and Project 2'),
-           ('history', 'Milestones'), ('maintenance', 'Maintenance')]
-    wave_labels = {row['id']: row['label'] for row in data['waves']}
-    page_ids = wave_ids | package_ids | {key for key, _ in nav} | {
-        'overview', 'current-wave', 'roadmap', 'roadmap-data', 'subtasks',
-    }
-    subtasks = subtask_section(data.get('subtasks', []), wave_labels, page_ids)
-    if subtasks:
-        nav.insert(2, ('subtasks', 'Subtasks'))
     navigation = ''.join(f'<a href="#{key}">{label}</a>' for key, label in nav)
     return f'''<!doctype html>
 <html lang="en">
@@ -193,29 +330,22 @@ def render(data):
 </head>
 <body>
 <a class="skip" href="#roadmap">Skip to roadmap</a>
-<header class="hero"><div class="shell hero-layout">
-<div><h1>{h(data['title'])}</h1><p class="description">{h(data['overview'])}</p>
-<p class="updated">Last updated <time datetime="{h(data['updated_at'])}">{h(date_label)}</time> · Source snapshot <code>{h(data['source_revision'])}</code></p></div>
-<section class="hero-status" aria-labelledby="current-wave">{badge(current['status'])}<h2 id="current-wave">{h(current['label'])} · {h(current['title'])}</h2>
-<p>{h(data['current_summary'])}</p><h3>Next acceptance gates</h3>{bullets(data['current_gates'])}</section>
+<header class="hero"><div class="shell">
+<h1>{h(data['title'])}</h1>
+<p class="hero-status" id="current-wave">{badge(current['status'])}
+<a href="#{quote(current['id'], safe='')}">{h(current['label'])} · {h(current['title'])}</a></p>
+<p class="updated">Last updated <time datetime="{h(data['updated_at'])}">{h(date_label)}</time> · Source snapshot <code>{h(data['source_revision'])}</code></p>
 </div></header>
 <nav class="jump" aria-label="Roadmap sections"><div class="shell">{navigation}</div></nav>
 <main class="shell" id="roadmap">
-<section class="section" aria-labelledby="overview"><div class="split"><div><h2 id="overview">Delivery and ownership</h2>
-<p>{h(data['delivery'])}</p>{bullets(data['coordination'])}{links(data['references'])}</div>
-<div><h2>Status legend</h2><dl class="legend">{legend}</dl></div></div></section>
-<section class="section" aria-labelledby="waves"><h2 id="waves">Six delivery waves</h2><div class="grid">{''.join(waves)}</div></section>
-<section class="section" aria-labelledby="packages"><h2 id="packages">Work packages</h2><p class="intro">Evidence stays attached to its tested revision and scope. Checkpoints may exercise overlapping tests.</p>
-<div class="grid">{''.join(packages)}</div></section>
-{subtasks}<section class="section" aria-labelledby="research"><h2 id="research">Scientific holds and Project 2</h2><div class="split"><div>
-<h3>Optional scientific mechanisms</h3><p>{h(data['science_summary'])}</p><div class="holds">{holds}</div>{links(data['science_links'])}</div>
-<div><h3>Project 2 · Preserved backlog</h3><p>{h(data['project2']['summary'])}</p>{bullets(data['project2']['items'])}{links(data['project2']['links'])}</div></div></section>
-<section class="section" aria-labelledby="history"><h2 id="history">Milestone history</h2><ol class="timeline">{''.join(history)}</ol></section>
+{queue}{context}{completed}{research}{milestones}{ownership}{maintenance}
+<section class="section" aria-labelledby="project-2"><h2 id="project-2">Project 2 · Deferred backlog</h2>
+<p>{h(data['project2']['summary'])}</p>{bullets(data['project2']['items'])}{links(data['project2']['links'])}</section>
 </main>
-<footer class="shell footer" id="maintenance"><p>{h(data['maintenance'])}</p><p><a href="roadmap-status.json">Status data</a> · <a href="handoffs/ROADMAP.md">Maintenance instructions</a></p></footer>
 <script id="roadmap-data" type="application/json">
 {embedded}
 </script>
+<script>{SCRIPT}</script>
 </body>
 </html>
 '''
