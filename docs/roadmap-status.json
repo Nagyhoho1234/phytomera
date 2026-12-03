@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T04:46:03.1461500+01:00",
-    "source_revision":  "867101e (accepted optical profile); plant d78157a and evidence 501abee under independent review",
+    "updated_at":  "2026-12-03T04:51:11.8721580+01:00",
+    "source_revision":  "7d170c9 (reviewed publication evidence integrated; accepted native optics retained)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Geometry-driven lighting is accepted. Full-plant high review found a typed-state topology validation blocker after the initial MSVC pass; correction and final verification are pending. The twelve software controls passed their focused harness but remain under integrated review. Publication recovery is being corrected to distinguish calibration, forcing and conservation limits; exact-run inputs and A2-014 data remain held.",
+    "current_summary":  "The corrected publication evidence is integrated after independent high review. A2-012 supplement acquisition is accepted; numerical fruit-model admission, exact published-run inputs and A2-014 supporting data remain open. The full-plant candidate is being corrected for a typed-state topology validation gap before final verification. Twelve software controls passed their focused harness and await final integrated acceptance.",
     "current_gates":  [
-                          "Complete combined verification and independent high review of full-plant candidate d78157a (W4-37).",
-                          "Accept the twelve software controls only after the actual integrated harness and review pass (W4-38); biological comparisons remain separate.",
-                          "Review evidence tip 501abee and close only the specific A2-012 acquisition gate; preserve missing exact-run and A2-014 input holds."
+                          "Complete the typed-state topology correction, independent regressions and full matrix before accepting W4-37.",
+                          "Finish high review and integrated verification of the twelve software controls W4-38; biological comparison qualification remains separate.",
+                          "Use accepted evidence to pursue source-specific gaps: W4-29 matched run inputs; W4-34 numerical/forcing admission, independent fruit validation and A2-014 Method S1/data."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -540,7 +540,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "Native source/demand, multi-day coordinator and corrected geometry-driven light are accepted. Full-plant implementation and independent tests now run in parallel. Biological comparison qualification and Unity promotion remain unfinished.",
+                         "summary":  "Native source/demand, multi-day coordinator and geometry-driven light are accepted. Full-plant topology correction and final verification are active. A2-012 document acquisition is accepted after high review; fruit numerical admission, biological comparisons and Unity promotion remain unfinished.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -628,6 +628,17 @@
                                                                 "label":  "Verification"
                                                             }
                                                         ]
+                                          },
+                                          {
+                                              "label":  "A2-012 supplement acquisition independently accepted",
+                                              "revision":  "External 501abee; corrections 2235cdc; high review 5f975dc; integrated 7d170c9",
+                                              "result":  "Verified 39-page supplement, all S1-S6 and Protocols S1-S2, twelve manifest hashes and ten PDF page counts. Accepted source acquisition only; exact-run, numerical/forcing and biological validation gaps remain explicit.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "Independent source review",
+                                                                "href":  "handoffs/W4_PUBLICATION_INPUTS_REVIEW.md"
+                                                            }
+                                                        ]
                                           }
                                       ]
                      },
@@ -708,7 +719,7 @@
                              {
                                  "id":  "A2-012",
                                  "title":  "Mechanistic fruit growth",
-                                 "reason":  "Recover matching Supplementary Tables S1–S6 and Protocols S1–S2. Reproduce a fruit trajectory and an independent load or shading response."
+                                 "reason":  "Supplement acquisition is accepted (W4-39). A separately reviewed equation, units, forcing and solver contract is still required: printed code has distinct mass-flow caps, water clipping and time conventions. Cappricia points are calibration data. Exact named-run reproduction and independent load/shading validation remain pending."
                              },
                              {
                                  "id":  "A2-014",
@@ -755,6 +766,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 04:51 +01:00",
+                           "title":  "A2-012 supplement acquisition accepted after independent review",
+                           "summary":  "Corrected publication evidence merged 7d170c9. W4-39 accepted; W4-05 remains partial and W4-29/W4-34 remaining requirements stay held. Native full-plant correction and final verification continue separately."
+                       },
                        {
                            "date":  "2026-12-03 04:27 +01:00",
                            "title":  "Corrected geometry-driven lighting accepted",
@@ -1203,7 +1219,7 @@
                                         ],
                          "gate":  "Close each source-specific gap independently; no blanket hold on evidence-cleared work.",
                          "status":  "held",
-                         "summary":  "Partial evidence recovery: dwarf growth conversion and reserve units are settled. External recovery tip 501abee includes the 39-page A2-012 supplement and supplied Chen/far-red checks; independent high review is active. W4-29 exact-run inputs and A2-014 supporting inputs remain held.",
+                         "summary":  "Partly resolved and reviewed: dwarf growth conversion/reserve units and A2-012 supplement acquisition are accepted. Corrected evidence 2235cdc and high review 5f975dc merged at 7d170c9. W4-29 exact-run inputs and the distinct remaining W4-34 numerical, validation and A2-014 evidence requirements remain open.",
                          "links":  [
                                        {
                                            "href":  "#W4-29",
@@ -1216,6 +1232,10 @@
                                        {
                                            "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
                                            "label":  "Independent evidence-agent startup prompt"
+                                       },
+                                       {
+                                           "label":  "Accepted publication evidence review",
+                                           "href":  "handoffs/W4_PUBLICATION_INPUTS_REVIEW.md"
                                        }
                                    ]
                      },
@@ -1754,7 +1774,7 @@
                          "depends_on":  [
                                             "W4-05"
                                         ],
-                         "summary":  "Candidate parameter and scene files and source lineage are verified, but exact publication-run linkage, complete opening state and daily light/material traces remain missing. Final recovery 501abee is under high review. The thesis remains login-restricted; the supplied far-red chapter does not replace it. A focused independent prompt covers only remaining run-input leads.",
+                         "summary":  "Reviewed candidate parameter/scene files and source lineage are accepted evidence, but exact publication-run linkage, complete opening state and daily light/material traces remain missing for both publications. Thesis full text remains login-restricted; the verified far-red chapter supplies context only. Follow-up prompt targets distinct remaining public leads.",
                          "gate":  "Traceable matched inputs and independent outputs for a published-run reproduction claim. This hold does not prevent explicit original research profiles.",
                          "links":  [
                                        {
@@ -1764,6 +1784,10 @@
                                        {
                                            "label":  "Focused remaining published-run assignment",
                                            "href":  "W4_PUBLISHED_RUN_AGENT_PROMPT.txt"
+                                       },
+                                       {
+                                           "label":  "Source-specific evidence and exact missing inputs",
+                                           "href":  "science/W4_PUBLICATION_INPUTS_RECOVERY.md"
                                        }
                                    ]
                      },
@@ -1844,12 +1868,20 @@
                          "depends_on":  [
                                             "W4-05"
                                         ],
-                         "summary":  "A2-012 S1-S6 and Protocols S1-S2 were recovered as a 39-page supplement; source-specific acquisition closure awaits independent high review (W4-39). Its named-run reproduction and separate validation are still pending. A2-014 Method S1 and matched forcing, initialization and evaluation data remain unavailable.",
+                         "summary":  "A2-012 acquisition is closed independently under W4-39: all S1-S6 and Protocols S1-S2 recovered and reviewed. Remaining A2-012 work: separate equation/forcing/solver admission, numerical reproduction and independent load/shading validation; both Cappricia temperatures were calibration data. A2-014 Method S1 and matched forcing, initialization and evaluation data remain unavailable.",
                          "gate":  "Version-matched supplements and inputs are available before those fruit mechanisms are admitted.",
                          "links":  [
                                        {
                                            "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
                                            "label":  "Exact paper titles, DOIs and retrieval assignment"
+                                       },
+                                       {
+                                           "label":  "Reviewed remaining fruit-model requirements",
+                                           "href":  "science/W4_PUBLICATION_INPUTS_RECOVERY.md"
+                                       },
+                                       {
+                                           "label":  "Accepted supplement acquisition",
+                                           "href":  "#W4-39"
                                        }
                                    ]
                      },
@@ -1945,13 +1977,13 @@
                          "id":  "W4-39",
                          "wave":  "wave-4",
                          "title":  "Review recovered A2-012 supplement and close its acquisition gate",
-                         "status":  "active",
-                         "owner":  "w4_publication_review - Astra high",
+                         "status":  "accepted",
+                         "owner":  "Independent evidence recovery; w4_publication_review - Astra high",
                          "depends_on":  [
                                             "W4-34",
                                             "External evidence recovery 501abee"
                                         ],
-                         "summary":  "Independent review verified all twelve manifest hashes, ten PDF page counts and the 39-page supplement. Corrections are required to distinguish both Cappricia calibration datasets from validation and to describe the actual temperature forcing and capped/clipped printed-code branches. Acquisition can close separately after the corrected evidence diff is accepted.",
+                         "summary":  "Accepted at 7d170c9 after corrective evidence 2235cdc and independent review 5f975dc. All twelve manifest hashes and ten PDF page counts verified; the 39-page A2-012 file contains S1-S6 and Protocols S1-S2. Notes now explicitly separate calibration, actual forcing, equation/code disagreements and conservation requirements. Only document acquisition closes.",
                          "gate":  "Accept only verified S1-S6 / Protocols S1-S2 acquisition; retain every unresolved numerical, named-run and validation requirement."
                      }
                  ]
