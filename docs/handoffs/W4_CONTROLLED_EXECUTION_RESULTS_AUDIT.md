@@ -18,3 +18,27 @@ $audit = 'research/wave4/controlled_tests/fixtures_c/execution_results_audit.py'
 ```
 
 The preserved results are in `pilot-independent-audit.json` and `pilot-independent-audit-replay.json` in the evidence directory. Depth 1 supports coarse exploration and software regression. Numerical-resolution, continuum, empirical and published-run claims require separate evidence.
+
+
+## Complete depth-1 experiment
+
+The independent readback passed all twelve actual cells and all 235 completed receipts. It checked the stored and recovered identities of 135 unique archives. The report matched the raw native records for 972 daily inventory and flux rows, 2,444 ordered event records, 564 DAT-80 estimates and 1,081 signed contrasts. This includes every combination of 47 estimands and 23 contrasts at depth 1. Both equivalent simple-effect calculations reproduced each interaction.
+
+The audit compared complete same-build bytes for the twelve repeats, the full continuations and the 72 no-op restarts. It compared all 60 checkpoints and the shorter continuations with their direct prefixes. All three D1S1 plant-v1 projections matched. All twelve clang-cl trajectories matched their MSVC counterparts within the prescribed continuous tolerance and exactly for discrete values and biological hashes.
+
+| Demand and source | REF fruit 34 at DAT 27, mg structural DM | Matching LOD fruit export at DAT 28, mg structural DM | LOD reserve export, mg CH₂O |
+|---|---:|---:|---:|
+| D0S0 | 1.8452973892626012 | 1.8452973892626012 | 0 |
+| D0S1 | 1.544910443214814 | 1.544910443214814 | 0 |
+| D1S0 | 16.519475708901282 | 16.519475708901282 | 0 |
+| D1S1 | 14.349531557212245 | 14.349531557212245 | 0 |
+
+All four REF prefixes matched their LOD counterparts through DAT 27. In each LOD cell the attached green fruit was set at DAT 25 and removed once at the opening of DAT 28. Its tombstone and slot persisted through DAT 80. The daily and cumulative balances include each export exactly once.
+
+The report matched the independent readback in HTML, CSV and JSON. There were 1,645 inconclusive depth-4/5 refinement pairs with both operands absent. The depth-1 experiment therefore supports coarse exploration and numerical regression within that discretization.
+
+```powershell
+& $python $audit --manifest "$evidence/completed-manifest.json" --artifact-root "$evidence/experiment" --report "$evidence/report" --out "$evidence/independent-readback-new.json"
+```
+
+The measured audit is retained as `independent-audit.json` in the evidence directory. The report entry point is `report/index.html`, with linked CSV and JSON tables.
