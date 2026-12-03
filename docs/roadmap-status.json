@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T05:50:30.8233988+01:00",
-    "source_revision":  "4c6d294; fruit review cb04d3a; controlled source eeb1dba unbuilt",
+    "updated_at":  "2026-12-03T05:55:39.6954982+01:00",
+    "source_revision":  "a5ee0f5; fruit source 8b62faf; targeted verification 8c81a5c2",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The verified portable native package is available. Fruit transport remains under correction: high review found residual sign loss beyond the first passing regression matrix. The controlled whole-plant source candidate is committed but unbuilt. A separate three-worker assignment is prepared for canonical cases, execution receipts and refinement reporting; it has not been launched here.",
+    "current_summary":  "The latest fruit precision correction passed independent targeted verification: 86,380 assertions and six CLI test methods. High review is active; final acceptance is pending. Controlled whole-plant native source remains committed but unbuilt. Independent controlled-tooling worktrees now exist for canonical cases, execution receipts and refinement reports, with a frozen interface.",
     "current_gates":  [
                           "Complete fruit transport implementation, independent numerical tests and high review (W4-44).",
                           "Implement and verify the admitted controlled source/demand selectors without changing existing profiles (W4-46).",
@@ -2176,7 +2176,7 @@
                          "depends_on":  [
                                             "W4-41"
                                         ],
-                         "summary":  "Source 8e7222d passed the first four boundary regressions and 178 MSVC, 178 clang and 27 sanitizer tests. High review cb04d3a then found three-scale accumulation and subnormal-product sign loss. Additional permanent regressions are committed at 8ade2a3; the source owner is correcting them. Acceptance and final review remain pending.",
+                         "summary":  "Latest corrected source 8b62faf passed independent targeted MSVC verification at 8c81a5c2: nine typed cases, 86,380 assertions and six CLI methods, including multi-scale accumulation, below-subnormal products, rollback and feasible boundary controls. High review is active. The earlier full matrix applies to an older candidate; final matrix and acceptance of this correction remain pending.",
                          "gate":  "Exact implementation passes independent numeric, compiler, sanitizer and compatibility checks plus high review; no full fruit-growth or empirical prediction claim."
                      },
                      {
@@ -2220,14 +2220,14 @@
                          "id":  "W4-47",
                          "wave":  "wave-4",
                          "title":  "Execute and report the twelve controlled comparison cases",
-                         "status":  "planned",
-                         "owner":  "Experiment runner and independent reviewer - queued",
+                         "status":  "active",
+                         "owner":  "Independent controlled-tooling coordinator and three isolated worker branches",
                          "depends_on":  [
                                             "W4-43",
                                             "W4-45",
                                             "W4-46"
                                         ],
-                         "summary":  "Prepared an independent-agent prompt with three parallel, non-overlapping tasks: canonical case generation, execution/evidence receipts, and signed refinement reporting. Tooling can be developed with synthetic tests now. Actual twelve-case execution waits for the verified controlled runtime and an assigned resource slot. No external agent launch is claimed.",
+                         "summary":  "Independent worktrees for canonical cases, runner and reporting now exist. Coordinator 09f4079 freezes their interfaces and ownership. Tooling development is underway separately from native correction; no completed experiment is claimed. Actual twelve-case execution still requires the accepted controlled runtime and an assigned resource slot.",
                          "gate":  "Actual cases, complete accounting/replay evidence and depth-4/5 metric and direction verdicts are independently reviewed. Controlled results do not replace the original empirical BIO matrix."
                      }
                  ]
