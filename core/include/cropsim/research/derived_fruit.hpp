@@ -131,8 +131,10 @@ public:
   Checkpoint checkpoint;
 };
 
-// Validate the full typed request, advance independently of sample_minutes,
-// and emit the committed trace in exact semantic time order.
+// Check the complete typed request before any advancement.
+void validate_request(const Request& request);
+
+// Advance independently of sample_minutes and emit the committed trace in exact time order.
 Result simulate(const Request& request);
 
 } // namespace cropsim::research::derived_fruit
