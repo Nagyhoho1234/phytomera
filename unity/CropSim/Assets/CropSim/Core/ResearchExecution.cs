@@ -120,9 +120,17 @@ namespace CropSim.Core
                 || metadata.CaseId != scenario.CaseId || metadata.LightMode != scenario.LightMode
                 || string.IsNullOrEmpty(run.Days[requestedDay].StateHash))
                 throw new InvalidDataException("The native bundle does not match the requested research scenario and committed DAT.");
-            var build = JObject.Parse(metadata.BuildIdentity);
+            CheckBuild(JObject.Parse(metadata.BuildIdentity));
+        }
+
+        internal static void CheckBuild(JObject build)
+        {
             if ((string)build["git_hash"] != ResearchExecutionRuntime.ReportedRevision
-                || (string)build["compiler"] != ResearchExecutionRuntime.Compiler || (string)build["build_type"] != "Release")
+                || (string)build["compiler"] != ResearchExecutionRuntime.Compiler
+                || (string)build["build_type"] != "Release"
+                || (string)build["core_version"] != "0.1.0"
+                || (string)build["toolchain"] != "msvc"
+                || build["git_dirty"]?.Type != JTokenType.Boolean || (bool)build["git_dirty"])
                 throw new InvalidDataException("The bundle declares an unexpected native research build.");
         }
 
