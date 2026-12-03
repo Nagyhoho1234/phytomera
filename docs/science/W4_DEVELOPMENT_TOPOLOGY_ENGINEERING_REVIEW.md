@@ -48,13 +48,21 @@ The seed, maximum shoot/provenance graph and maximum legal workload matched the 
 
 The first Debug/ASan CTest run passed 37 of 38 checks. Its prescribed CLI suite timed out after 60 seconds in an invalid-input subprocess. Inspection of the installed nlohmann JSON 3.12.0 header confirmed that its DOM callback `end_object` traverses existing siblings to remove discarded values. This creates quadratic work on event arrays that retain all objects. Revision `05bb46b426b4de867fdb6c65800c19f72aa2685f` uses strict SAX validation for decoded keys, then ordinary DOM parsing. The inventory transitions, bounds and output semantics are preserved. The new parser passed the same strict JSON and failure-publication probes on the exact MSVC Release binary SHA-256 `01f448f6577aa8436347e8d1e53d50b71dea2812d96538a36cd2c1eb969fb627`.
 
-The same maximal legal input ran in 0.333 seconds at 87.1 MiB sampled resident memory on the revised candidate. The seed, provenance graph and maximum workload matched all reference output bytes again. The exact MSVC retest passed 193/193 checks in 27.64 seconds, including the registered parity suite in 5.11 seconds. The private log `out/logs/prescribed-ci-msvc/ctest-retest.txt` has SHA-256 `c76a3f2736e6e6f6b7c79cab6f83b8734d2183db06d97675d9d56b9b1b798b4a`. Both generations of the [independent native replay receipt](../../tests/research/prescribed_architecture_review/native-evidence.json) are retained in the current file, SHA-256 `42b210dd70bfd051769f7a401515152f58c12c2ffd76a36b86784a6f1bcd145c`.
+The same maximal legal input ran in 0.333 seconds at 87.1 MiB sampled resident memory on the revised candidate. The seed, provenance graph and maximum workload matched all reference output bytes again. The exact MSVC retest passed 193/193 checks in 27.64 seconds, including the registered parity suite in 5.11 seconds. The private log `out/logs/prescribed-ci-msvc/ctest-retest.txt` has SHA-256 `c76a3f2736e6e6f6b7c79cab6f83b8734d2183db06d97675d9d56b9b1b798b4a`. Both generations of the [independent native replay receipt](../../tests/research/prescribed_architecture_review/native-evidence.json) are retained in the current file, SHA-256 `ec23b971b07b7f8f44c1f3f9773bf58155425a056dfd9d7eded8461fe75dee09`.
 
 ```powershell
 $python = 'E:/Paradicsom_fejlődés/.venv/Scripts/python.exe'
 $native = 'E:/cropsim_wt/prescribed-native-io/out/build/prescribed-ci-msvc/bin/Release/cropsim.exe'
 & $python -B -X utf8 tests/research/prescribed_architecture_review/probe_cli.py --stress -- $native prescribed-architecture '{input}' --out '{output}'
 ```
+
+### Final engineering verdict
+
+**W4-87 passed** for exact implementation `05bb46b426b4de867fdb6c65800c19f72aa2685f` with the approved registration in the private tree. Clang-cl 23.1.7 Release independently passed the same adversarial probes and reproduced the MSVC and reference output bytes. Under clang-cl the maximum legal workload ran in 0.313 seconds at 84.6 MiB sampled resident memory. Exact clang-cl binary SHA-256 `ac3606b48e13edf796ef3eec0637a5c012f25dc4b11aabe0528b5bb97c10fa00`. Both release compilers passed 193/193 CTest tests. The clang-cl `ctest-retest.txt` SHA-256 is `0ae10d6a815d14cbc18e8a8ff0aefd8cd296a8efb59b865ca375b577a2dbe92e`.
+
+The serialized MSVC Debug/ASan suite passed 38/38 tests in 234.13 seconds. The prescribed CLI case passed in 35.61 seconds and the historical W4 plant case passed in 175.98 seconds. ASan binary SHA-256 `9b3b5f61095ff5bbfd4171098245eda77d35f2d1e97de43eb06f2afa8b0f16e5` and `ctest-serialized.txt` SHA-256 `f044a17900df4a9f8200d1b55f98da361644b90041d7eb588510c5aedf003052`. All 93 export ordinal and name pairs match the accepted DLL receipt SHA-256 `44815c7acb7761399a8731b75cc57b8fa969db052275082954e137c0b5e6fb77`. [Builder recipe and exact logs](W4_DEVELOPMENT_TOPOLOGY_NATIVE.md)
+
+Native result freeze `9333076dd41f2d66f5111f30e1d229b774c338ba` and its [manifest](../../examples/research/development_topology/results/native/manifest.json) SHA-256 `febe0903d2d3743fe608d59eb334fc1c974a7f88eb3dd217e53629a1eb9a4c91` were checked against the exact revised binary, ten pinned source files and the independent reference receipts. All seven JSON results are byte-identical across implementations. All 50 frozen invalid inputs match their independent source byte digests and preserve output state. The remaining integrated-main acceptance is Agent A's registration and regression gate.
 
 ## W4-88 retained count readback
 
@@ -65,3 +73,5 @@ The retained evidence script and audit at `84420a177ca7c679362a5400d8d36f53c8748
 | 1a Orange, 3 May | 5 | 64 | 75 | 48 | 27 |
 | 1a Red, 12 May | 5 | 73 | 141 | 61 | 80 |
 | 2a Orange, 21 April | 6 | 52 | 71 | 52 | 19 |
+
+**W4-88 passed** for the prescribed-scope local HTML and retained-data readback. The report commit is `d165c3e6ca57615627e071aa27f98b90ec263bd4`. Its HTML SHA-256 is `1399e70d8a6226a357634bdc625b3c8cb84f40a47978586996cca36960e0b6c2` and publication manifest SHA-256 is `579884a14f6950bcd38e645a160ceeb1acd0dc9b0df6c6171536cb54c347df7a`. The renderer reproduced the tracked bytes under isolated Python and the report suite passed seven tests and five subtests. Independent HTML parsing verified 13 links, three capacity and lifecycle charts, 144 table rows and 50 exact invalid-case preservation rows. The checked input manifest covers all seven scenario results and 13 evidence artifact pins. The report distinguishes the preserved retrospective capacity diagnosis from synthetic input replay and states the requirements for future predictive admission. [Local report](../../examples/research/development_topology/report/index.html) ? [Results and reproduction](W4_DEVELOPMENT_TOPOLOGY_RESULTS.md)
