@@ -76,7 +76,7 @@ namespace CropSim.Core
                 {
                     if (name != "days")
                     {
-                        root.Add(name, json.Token());
+                        root.Add(name, json.Token(name));
                         return;
                     }
                     var days = new JArray();
