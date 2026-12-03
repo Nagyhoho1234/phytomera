@@ -1,17 +1,20 @@
 #pragma once
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
 #include "cropsim/research/a2_008_internode.hpp"
 #include "cropsim/research/a2_008_leaf_source.hpp"
 #include "cropsim/sim/simulation.hpp"
+#include "cropsim/sim/w4_light_geometry.hpp"
 
 namespace cropsim::sim::w4_profile_v1 {
 
 namespace leaf_source = research::a2_008_leaf_source_v1;
 namespace internode = research::a2_008_internode_experiment_v1;
+namespace optics = w4_light_geometry_v1;
 
 struct ProfileConfig {
   double capacity_ch2o_mg{};
@@ -20,6 +23,8 @@ struct ProfileConfig {
   double quantum_efficiency_umol_co2_per_umol_photons{};
   double convexity{};
   double saturation_umol_co2_m2_s{};
+  // Runtime binding for the typed step. A geometry scenario supplies the original facets below.
+  std::optional<optics::Scene> direct_light_scene{};
 };
 
 struct PatchDescriptor {
@@ -53,6 +58,7 @@ struct IntervalInput {
   double start_hour{};
   double end_hour{};
   std::vector<PatchInput> patches;
+  std::optional<std::vector<optics::Beam>> beams{};
 };
 
 struct DayInput {
@@ -63,12 +69,19 @@ struct DayInput {
   std::vector<IntervalInput> intervals;
 };
 
+struct GeometrySceneInput {
+  unsigned subdivision_depth{};
+  std::vector<optics::LaminaFacet> laminae;
+  std::vector<optics::OpaqueFacet> blockers;
+};
+
 struct Scenario {
   std::string parameter_context;
   Json provenance = Json::object();
   ProfileConfig config;
   InitialState initial;
   std::vector<DayInput> days;
+  std::optional<GeometrySceneInput> light_scene{};
 };
 
 struct State {
@@ -122,6 +135,7 @@ struct DayResult {
 struct RunResult {
   std::vector<State> snapshots;
   std::vector<DayDiagnostics> days;
+  std::optional<optics::Scene> light_scene{};
 };
 
 State initialize(const Scenario& scenario);

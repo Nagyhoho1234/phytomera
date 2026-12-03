@@ -1,0 +1,87 @@
+{
+  "format": "cropsim-w4-scenario-1",
+  "model_profile": {"id": "twiggy-red-leaf-internode", "version": 1},
+  "parameter_context": "synthetic-control",
+  "provenance": {
+    "/config": {
+      "origin": "W4_LIGHT_GEOMETRY_CONTRACT.md, controlled direct-beam experiment",
+      "confidence": "D",
+      "units": "Mixed, in the unit-coded field names. Convexity and mode choices are dimensionless.",
+      "description": "Explicit synthetic response coefficients and reference feedback capacity."
+    },
+    "/initial": {
+      "origin": "W4_PROFILE_INTEGRATION_CONTRACT.md, quadratic internode and synthetic opening reserve",
+      "confidence": "D",
+      "units": "Mixed, in the unit-coded field names. Day, IDs and rank are counts.",
+      "description": "One represented plant with an externally specified internode and opening reserve."
+    },
+    "/light_scene": {
+      "origin": "W4_LIGHT_GEOMETRY_CONTRACT.md, geometry and lifecycle controls",
+      "confidence": "D",
+      "units": "Native z-up coordinates in m. Subdivision depth and IDs are counts. PAR absorptance is dimensionless.",
+      "description": "Two receiver triangles below a same-leaf stack, with explicit broadband absorptance and one physical triangle per facet."
+    },
+    "/days": {
+      "origin": "W4_LIGHT_GEOMETRY_CONTRACT.md, direct-beam deactivation control",
+      "confidence": "D",
+      "units": "Mixed, in the unit-coded field names. Beam vectors are dimensionless. Day and IDs are counts.",
+      "description": "Synthetic normal directional light and whole-leaf deactivation."
+    }
+  },
+  "config": {
+    "capacity_ch2o_mg": 10.0,
+    "light_mode": "geometry-resolved-direct",
+    "maintenance_mode": "prescribed-daily",
+    "quantum_efficiency_umol_co2_per_umol_photons": 1.0,
+    "convexity": 1.0,
+    "saturation_umol_co2_m2_s": 2.0
+  },
+  "initial": {
+    "day": 0,
+    "reserve_ch2o_mg": 0.1,
+    "internodes": [{
+      "id": 42,
+      "rank": 1,
+      "age_degree_days": 0.0,
+      "structural_dm_mg": 0.0,
+      "maximum_structural_dm_mg": 8.0,
+      "peak_age_degree_days": 0.0,
+      "end_age_degree_days": 2.0,
+      "cost_mg_ch2o_per_mg_structural_dm": 1.0
+    }]
+  },
+  "light_scene": {
+    "subdivision_depth": 1,
+    "laminae": [
+      {"leaf_id": 11, "facet_id": 1, "a_m": [0, 0, 0], "b_m": [0.1, 0, 0], "c_m": [0.1, 0.1, 0], "par_absorptance": 0.8},
+      {"leaf_id": 11, "facet_id": 2, "a_m": [0, 0, 0], "b_m": [0.1, 0.1, 0], "c_m": [0, 0.1, 0], "par_absorptance": 0.8},
+      {"leaf_id": 22, "facet_id": 1, "a_m": [0, 0, 0.01], "b_m": [0.1, 0, 0.01], "c_m": [0.1, 0.1, 0.01], "par_absorptance": 0.8},
+      {"leaf_id": 22, "facet_id": 2, "a_m": [0, 0, 0.02], "b_m": [0.1, 0, 0.02], "c_m": [0.1, 0.1, 0.02], "par_absorptance": 0.0}
+    ],
+    "blockers": []
+  },
+  "days": [
+    {
+      "day": 1,
+      "mean_temperature_c": 6.7,
+      "maintenance_requested_ch2o_mg": 0.05,
+      "deactivate_leaf_ids": [],
+      "intervals": [{
+        "start_hour": 8.0,
+        "end_hour": 9.0,
+        "beams": [{"toward_light": [0, 0, 1], "normal_par_umol_photons_m2_s": 1.25}]
+      }]
+    },
+    {
+      "day": 2,
+      "mean_temperature_c": 8.7,
+      "maintenance_requested_ch2o_mg": 0.05,
+      "deactivate_leaf_ids": [22],
+      "intervals": [{
+        "start_hour": 8.0,
+        "end_hour": 9.0,
+        "beams": [{"toward_light": [0, 0, 1], "normal_par_umol_photons_m2_s": 1.25}]
+      }]
+    }
+  ]
+}

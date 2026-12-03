@@ -138,17 +138,78 @@ Json write_organ(const internode::OrganInput& organ) {
           {"cost_mg_ch2o_per_mg_structural_dm", organ.cost_mg_ch2o_per_mg_structural_dm}};
 }
 
-InitialState read_initial(const Record& record) {
-  record.fields({"day", "reserve_ch2o_mg", "source_leaves", "internodes"});
+InitialState read_initial(const Record& record, bool geometry) {
+  if (geometry)
+    record.fields({"day", "reserve_ch2o_mg", "internodes"});
+  else
+    record.fields({"day", "reserve_ch2o_mg", "source_leaves", "internodes"});
   return {record.get("day").integer(), record.get("reserve_ch2o_mg").number(),
-          record.get("source_leaves").array(read_leaf), record.get("internodes").array(read_organ)};
+          geometry ? std::vector<LeafDescriptor>{} : record.get("source_leaves").array(read_leaf),
+          record.get("internodes").array(read_organ)};
 }
 
-Json write_initial(const InitialState& state) {
-  return {{"day", state.day},
-          {"reserve_ch2o_mg", state.reserve_ch2o_mg},
-          {"source_leaves", array_of(state.source_leaves, write_leaf)},
-          {"internodes", array_of(state.internodes, write_organ)}};
+Json write_initial(const InitialState& state, bool geometry) {
+  Json result{{"day", state.day},
+              {"reserve_ch2o_mg", state.reserve_ch2o_mg},
+              {"internodes", array_of(state.internodes, write_organ)}};
+  if (!geometry) result["source_leaves"] = array_of(state.source_leaves, write_leaf);
+  return result;
+}
+
+Vec read_vec(const Record& record) {
+  const auto xyz = record.array([](const Record& axis) { return axis.number(); });
+  if (xyz.size() != 3) reject(record.path, "expected three vector components");
+  return {xyz[0], xyz[1], xyz[2]};
+}
+
+Json write_vec(Vec value) {
+  return Json::array({value.x, value.y, value.z});
+}
+
+optics::LaminaFacet read_lamina(const Record& record) {
+  record.fields({"leaf_id", "facet_id", "a_m", "b_m", "c_m", "par_absorptance"});
+  return {record.get("leaf_id").integer(), record.get("facet_id").integer(),
+          read_vec(record.get("a_m")),     read_vec(record.get("b_m")),
+          read_vec(record.get("c_m")),     record.get("par_absorptance").number()};
+}
+
+optics::OpaqueFacet read_blocker(const Record& record) {
+  record.fields({"blocker_id", "a_m", "b_m", "c_m"});
+  return {record.get("blocker_id").integer(), read_vec(record.get("a_m")), read_vec(record.get("b_m")),
+          read_vec(record.get("c_m"))};
+}
+
+GeometrySceneInput read_scene(const Record& record) {
+  record.fields({"subdivision_depth", "laminae", "blockers"});
+  return {record.get("subdivision_depth").integer(), record.get("laminae").array(read_lamina),
+          record.get("blockers").array(read_blocker)};
+}
+
+Json write_scene(const GeometrySceneInput& scene) {
+  return {{"subdivision_depth", scene.subdivision_depth},
+          {"laminae",
+           array_of(scene.laminae,
+                    [](const optics::LaminaFacet& facet) {
+                      return Json{{"leaf_id", facet.leaf_id},    {"facet_id", facet.facet_id},
+                                  {"a_m", write_vec(facet.a_m)}, {"b_m", write_vec(facet.b_m)},
+                                  {"c_m", write_vec(facet.c_m)}, {"par_absorptance", facet.par_absorptance}};
+                    })},
+          {"blockers", array_of(scene.blockers, [](const optics::OpaqueFacet& facet) {
+             return Json{{"blocker_id", facet.blocker_id},
+                         {"a_m", write_vec(facet.a_m)},
+                         {"b_m", write_vec(facet.b_m)},
+                         {"c_m", write_vec(facet.c_m)}};
+           })}};
+}
+
+optics::Beam read_beam(const Record& record) {
+  record.fields({"toward_light", "normal_par_umol_photons_m2_s"});
+  return {read_vec(record.get("toward_light")), record.get("normal_par_umol_photons_m2_s").number()};
+}
+
+Json write_beam(const optics::Beam& beam) {
+  return {{"toward_light", write_vec(beam.toward_light)},
+          {"normal_par_umol_photons_m2_s", beam.normal_par_umol_photons_m2_s}};
 }
 
 PatchInput read_patch_input(const Record& record) {
@@ -163,25 +224,38 @@ Json write_patch_input(const PatchInput& row) {
           {"absorbed_par_umol_photons_m2_s", row.absorbed_par_umol_photons_m2_s}};
 }
 
-IntervalInput read_interval(const Record& record) {
-  record.fields({"start_hour", "end_hour", "patches"});
-  return {record.get("start_hour").number(), record.get("end_hour").number(),
-          record.get("patches").array(read_patch_input)};
+IntervalInput read_interval(const Record& record, bool geometry) {
+  if (geometry)
+    record.fields({"start_hour", "end_hour", "beams"});
+  else
+    record.fields({"start_hour", "end_hour", "patches"});
+  IntervalInput input{record.get("start_hour").number(), record.get("end_hour").number(), {}};
+  if (geometry)
+    input.beams = record.get("beams").array(read_beam);
+  else
+    input.patches = record.get("patches").array(read_patch_input);
+  return input;
 }
 
 Json write_interval(const IntervalInput& interval) {
+  if (interval.beams)
+    return {{"start_hour", interval.start_hour},
+            {"end_hour", interval.end_hour},
+            {"beams", array_of(*interval.beams, write_beam)}};
   return {{"start_hour", interval.start_hour},
           {"end_hour", interval.end_hour},
           {"patches", array_of(interval.patches, write_patch_input)}};
 }
 
-DayInput read_day(const Record& record) {
+DayInput read_day(const Record& record, bool geometry) {
   record.fields(
       {"day", "mean_temperature_c", "maintenance_requested_ch2o_mg", "deactivate_leaf_ids", "intervals"});
   return {record.get("day").integer(), record.get("mean_temperature_c").number(),
           record.get("maintenance_requested_ch2o_mg").number(),
           record.get("deactivate_leaf_ids").array([](const Record& id) { return id.integer(); }),
-          record.get("intervals").array(read_interval)};
+          record.get("intervals").array([geometry](const Record& interval) {
+            return read_interval(interval, geometry);
+          })};
 }
 
 Json write_day(const DayInput& day) {
@@ -194,13 +268,15 @@ Json write_day(const DayInput& day) {
 
 Json write_scenario(const Scenario& scenario) {
   // Scenario records retain author order to keep every provenance pointer valid.
-  return {{"format", scenario_format},
-          {"model_profile", {{"id", profile_id}, {"version", profile_version}}},
-          {"parameter_context", scenario.parameter_context},
-          {"provenance", scenario.provenance},
-          {"config", write_config(scenario.config)},
-          {"initial", write_initial(scenario.initial)},
-          {"days", array_of(scenario.days, write_day)}};
+  Json result{{"format", scenario_format},
+              {"model_profile", {{"id", profile_id}, {"version", profile_version}}},
+              {"parameter_context", scenario.parameter_context},
+              {"provenance", scenario.provenance},
+              {"config", write_config(scenario.config)},
+              {"initial", write_initial(scenario.initial, scenario.light_scene.has_value())},
+              {"days", array_of(scenario.days, write_day)}};
+  if (scenario.light_scene) result["light_scene"] = write_scene(*scenario.light_scene);
+  return result;
 }
 
 Json write_state(const State& state) {
@@ -313,21 +389,30 @@ void validate_provenance(const Scenario& scenario) {
   }
   for (const auto field : {"config", "initial", "days"})
     require_provenance({document.at(field), "/" + std::string(field)}, scenario.provenance);
+  if (scenario.light_scene)
+    require_provenance({document.at("light_scene"), "/light_scene"}, scenario.provenance);
 }
 
 } // namespace detail
 
 Scenario parse_scenario(const Json& document) {
   const Record root{document, ""};
-  root.fields({"format", "model_profile", "parameter_context", "provenance", "config", "initial", "days"});
+  root.fields({"format", "model_profile", "parameter_context", "provenance", "config", "initial", "days"},
+              {"light_scene"});
   if (root.get("format").text() != scenario_format) reject("/format", "unsupported W4 scenario format");
   const auto profile = root.get("model_profile");
   profile.fields({"id", "version"});
   if (profile.get("id").text() != profile_id || profile.get("version").integer() != profile_version)
     reject(profile.path, "unsupported W4 model profile");
-  Scenario scenario{root.get("parameter_context").text(), root.get("provenance").value,
-                    read_config(root.get("config")), read_initial(root.get("initial")),
-                    root.get("days").array(read_day)};
+  const auto config = read_config(root.get("config"));
+  const bool geometry = config.light_mode == "geometry-resolved-direct";
+  if (geometry != document.contains("light_scene"))
+    reject("/light_scene", "light_scene is required only for geometry-resolved-direct mode");
+  Scenario scenario{
+      root.get("parameter_context").text(), root.get("provenance").value, config,
+      read_initial(root.get("initial"), geometry),
+      root.get("days").array([geometry](const Record& day) { return read_day(day, geometry); })};
+  if (geometry) scenario.light_scene = read_scene(root.get("light_scene"));
   initialize(scenario);
   return scenario;
 }
@@ -337,20 +422,36 @@ Json make_bundle(const Scenario& scenario, const RunResult& result) {
       result.snapshots.size() - 1 != result.days.size() ||
       result.snapshots.back().day != result.days.size() || result.days.size() > scenario.days.size())
     reject("/snapshots", "expected an accepted contiguous prefix");
-  return {{"format", bundle_format},
-          {"scenario", write_scenario(scenario)},
-          {"committed_day", result.snapshots.back().day},
-          {"snapshots", array_of(result.snapshots, write_state)},
-          {"days", array_of(result.days, write_diagnostics)},
-          {"closing_state", write_state(result.snapshots.back())},
-          {"implementation",
-           {{"profile_revision", profile_version}, {"build", Json::parse(foundation::build_info_json())}}}};
+  if (scenario.light_scene.has_value() != result.light_scene.has_value())
+    reject("/light_geometry", "run result and scenario must use the same light mode");
+  Json bundle{
+      {"format", bundle_format},
+      {"scenario", write_scenario(scenario)},
+      {"committed_day", result.snapshots.back().day},
+      {"snapshots", array_of(result.snapshots, write_state)},
+      {"days", array_of(result.days, write_diagnostics)},
+      {"closing_state", write_state(result.snapshots.back())},
+      {"implementation",
+       {{"profile_revision", profile_version}, {"build", Json::parse(foundation::build_info_json())}}}};
+  if (result.light_scene) {
+    const auto& scene = *result.light_scene;
+    bundle["light_geometry"] = {{"provider_version", 1},
+                                {"hit_resolution_m", scene.hit_resolution_m()},
+                                {"patches", array_of(scene.patches(), [](const optics::Patch& patch) {
+                                   return Json{{"leaf_id", patch.leaf_id},
+                                               {"patch_id", patch.patch_id},
+                                               {"facet_id", patch.facet_id},
+                                               {"child_path", patch.child_path},
+                                               {"active_area_m2", patch.active_area_m2}};
+                                 })}};
+  }
+  return bundle;
 }
 
 RunResult resume_to(const Json& bundle, unsigned target_day) {
   const Record root{bundle, ""};
   root.fields({"format", "scenario", "committed_day", "snapshots", "days", "closing_state", "implementation"},
-              {"daily_hashes"});
+              {"daily_hashes", "light_geometry"});
   if (root.get("format").text() != bundle_format) reject("/format", "unsupported W4 run format");
   const auto implementation = root.get("implementation");
   implementation.fields({"profile_revision", "build"});
@@ -375,6 +476,10 @@ RunResult resume_to(const Json& bundle, unsigned target_day) {
   for (const auto field : {"snapshots", "days", "closing_state"})
     if (bundle.at(field).dump() != replay.at(field).dump())
       reject("/" + std::string(field), "stored record differs from canonical W4 replay");
+  if (bundle.contains("light_geometry") != replay.contains("light_geometry") ||
+      (bundle.contains("light_geometry") &&
+       bundle.at("light_geometry").dump() != replay.at("light_geometry").dump()))
+    reject("/light_geometry", "stored mapping differs from canonical optical replay");
   if (bundle.contains("daily_hashes")) {
     const auto expected =
         array_of(replay.at("snapshots"), [](const Json& state) { return Json(hash128(state.dump())); });
