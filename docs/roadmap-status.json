@@ -1,7 +1,7 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T04:58:29.6169789+01:00",
-    "source_revision":  "819999c (accepted full-plant profile, software controls and high review)",
+    "updated_at":  "2026-12-03T05:07:33.4042523+01:00",
+    "source_revision":  "114c7e0 (accepted native profile, controls and reviewed evidence; roadmap wording reconciled)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
     "current_summary":  "The full native structural-inventory profile and all twelve software controls are accepted and integrated. Final verification passed MSVC168, clang168, ASan59 and Python420 with legacy behavior preserved. A2-012 supplement acquisition is also accepted. Biological comparison qualification, exact publication-run inputs, fruit numerical admission and conditional Unity promotion remain unfinished.",
@@ -785,6 +785,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 05:07 +01:00",
+                           "title":  "W4-24 through W4-35 status reconciliation",
+                           "summary":  "W4-24 through W4-28 are accepted. W4-30 retains partial biological qualification; W4-29/31/33/34 have specific remaining evidence requirements. W4-32/35 are conditional Unity promotion and release work. Completed software controls are W4-38; A2-012 acquisition is W4-39."
+                       },
                        {
                            "date":  "2026-12-03 04:58 +01:00",
                            "title":  "Full-plant native profile and twelve software controls accepted",
@@ -1678,7 +1683,7 @@
                                             "W4-18",
                                             "W4-23"
                                         ],
-                         "summary":  "Contractbf7ee095 passed independenthigh3a4776c and merged4c6a02e. Frozen tagged scenario/runbundle, daily typed stepping, one CH2O ledger, prescribedcapacity/maintenance, irreversible leaf deactivation and verifiedprefix replay. W4-25 nowimplements it; fullplantprofile remains separate.",
+                         "summary":  "The combined native contract bf7ee095 was accepted after high review 3a4776c. Its implementation and verification are complete under W4-25/26. The separate full-plant continuation is also accepted under W4-36/37; no implementation remains in this contract task.",
                          "gate":  "Reviewed state and flux contract, exact owned files and acceptance fixtures; explicit design choices separated from empirical claims.",
                          "links":  [
                                        {
@@ -1745,7 +1750,7 @@
                                             "W4-20",
                                             "W4-24"
                                         ],
-                         "summary":  "Contractec2f784 passed independenthigh3a4776c and merged4c6a02e. One-sided lamina facets, explicit direct beams/absorptance, deterministic native occlusion and area-preserving patch intervals are frozen. Measured published optical curves exist; exact-run numeric forcing remains distinct.",
+                         "summary":  "Geometry contract ec2f784 was accepted after high review 3a4776c. Its one-sided lamina, absorbed-light, beam and occlusion conventions are implemented and verified under W4-28 and used by accepted W4-37. Exact published-run optical inputs remain a separate W4-29 requirement.",
                          "gate":  "Reviewable optical/area contract and independent analytic light controls; missing measured coefficients remain explicit.",
                          "links":  [
                                        {
@@ -1818,7 +1823,7 @@
                      {
                          "id":  "W4-30",
                          "wave":  "wave-4",
-                         "title":  "Follow-up: freeze a compatible 12-case comparison design",
+                         "title":  "Follow-up: qualify the biological 12-case comparison design",
                          "status":  "candidate",
                          "owner":  "w4_profile_contract — Astra medium; w4_validation — Astra high review",
                          "depends_on":  [
@@ -1845,7 +1850,7 @@
                      {
                          "id":  "W4-31",
                          "wave":  "wave-4",
-                         "title":  "Follow-up: run and review all 12 demand/source cases",
+                         "title":  "Follow-up: run and review the 12 biological comparison cases",
                          "status":  "held",
                          "owner":  "Independent experiment runner and reviewer — queued",
                          "depends_on":  [
@@ -1886,7 +1891,7 @@
                      {
                          "id":  "W4-34",
                          "wave":  "wave-4",
-                         "title":  "Follow-up: recover separate fruit-model supplements",
+                         "title":  "Follow-up: resolve remaining fruit-model evidence and numerical admission",
                          "status":  "held",
                          "owner":  "Evidence recovery queue",
                          "depends_on":  [
