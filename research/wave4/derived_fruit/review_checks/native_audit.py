@@ -285,6 +285,20 @@ def run_native(executable, request, output):
     return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 
+def native_version(executable, revision):
+    require(len(revision) == 40 and all(character in "0123456789abcdef" for character in revision),
+            "expected the full native Git revision")
+    completed = subprocess.run([str(executable), "version", "--json"], capture_output=True,
+                               timeout=15, check=True)
+    require(not completed.stderr, f"unexpected native version diagnostics: {completed.stderr!r}")
+    version = json.loads(completed.stdout)
+    reported_hash = version["git_hash"]
+    require(len(reported_hash) >= 7 and revision.startswith(reported_hash)
+            and not version["git_dirty"] and version["build_type"] == "Release",
+            "binary does not report the expected clean Release source")
+    return version
+
+
 def dual_run(executable, label, payload, scratch):
     request_path = scratch / f"{label}.json"
     request_bytes = canonical_bytes(payload)
@@ -322,6 +336,7 @@ def check_supplement(label, payload, result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable", type=Path, required=True)
+    parser.add_argument("--source-revision", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if sys.platform == "win32":
@@ -329,6 +344,7 @@ def main():
         ctypes.windll.kernel32.SetErrorMode(0x8003)
     executable = args.executable.resolve(strict=True)
     reference_version, manifest_hash = frozen_environment()
+    version = native_version(executable, args.source_revision)
     results = {}
     with tempfile.TemporaryDirectory(prefix="cropsim-native-review-") as directory:
         scratch = Path(directory)
@@ -347,6 +363,7 @@ def main():
             results[name] = {**stats, **check_supplement(name, payload, result)}
     args.output.write_bytes(canonical_bytes({
         "cases": results, "native_executable_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
+        "native_source_revision": args.source_revision, "native_version": version,
         "reference_version": reference_version, "reference_manifest_sha256": manifest_hash,
         "python": sys.version, "platform": platform.platform(),
     }))
