@@ -82,7 +82,7 @@ def load_receipts(root, manifest):
         require(file_hash(path) == manifest["receipt_sha256"][reference], f"receipt hash mismatch for {reference}")
         run = read_json(path)
         key = run["run_id"]
-        require(key == designed["run_id"] and key not in receipts and not run["synthetic"]
+        require(key == designed["run_id"] and key not in receipts and run["synthetic"] is False
                 and run["schema_version"] == "controlled-run-receipt-1", f"wrong receipt identity for {reference}")
         require(all(run[field] == designed[field] for field in ("case_id", "depth", "mode", "depends_on"))
                 and run["depth"] == 1, f"invalid run design {key}")
@@ -554,17 +554,21 @@ def check_exports(report_root, report):
             require(f"<td>{value}</td>" in html, "HTML lacks a measured coarse endpoint or contrast")
 
 
-def execute(manifest_path, report_root, pilot):
+def execute(manifest_path, report_root, pilot, artifact_root=None):
     global CONTEXT
-    root = manifest_path.resolve().parent
+    root = artifact_root.resolve() if artifact_root else manifest_path.resolve().parent
     CONTEXT = str(root)
     manifest = read_json(manifest_path)
-    require(manifest["schema_version"] == "controlled-experiment-1" and not manifest["synthetic"],
+    require(manifest["schema_version"] == "controlled-experiment-1" and manifest["synthetic"] is False,
             "expected actual controlled experiment manifest")
     report = read_json(report_root / "report.json")
-    require(report["schema_version"] == "controlled-report-1" and not report["synthetic"],
+    require(report["schema_version"] == "controlled-report-1" and report["synthetic"] is False,
             "expected actual controlled report")
     require(identity(report["build"]) == identity(manifest["build"]), "report primary build identity differs")
+    for build in (manifest["build"], manifest["cross_build"]):
+        if build is not None:
+            compiler, sha = identity(build)
+            require(file_hash(Path(build["executable_path"])) == sha, f"verified {compiler} executable bytes differ")
     receipts, planned = load_receipts(root, manifest)
     wanted = {PILOT} if pilot else CASES
     measured = {rec["case_id"] for rec in receipts.values()
@@ -616,11 +620,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--artifact-root", type=Path, help="override artifact root for an archived manifest copy")
     parser.add_argument("--out", type=Path, required=True, help="new audit JSON destination")
     parser.add_argument("--pilot", action="store_true", help="audit only the initial complete REF-D1S1 recipe")
     args = parser.parse_args()
     require(not args.out.exists(), "audit output already exists")
-    findings = execute(args.manifest, args.report, args.pilot)
+    findings = execute(args.manifest, args.report, args.pilot, args.artifact_root)
     with args.out.open("x", encoding="utf-8") as file:
         json.dump(findings, file, indent=2, allow_nan=False)
         file.write("\n")
