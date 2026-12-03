@@ -5,6 +5,8 @@ import csv
 import io
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from fractions import Fraction
@@ -194,6 +196,62 @@ class OrangeCustodyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing or different"):
                 write_artifacts(output, {"scores.json": b"expected"}, check=True)
             self.assertEqual((output / "scores.json").read_bytes(), b"edited")
+
+    def test_existing_output_directory_and_file_are_preserved(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            existing_file = path / "scores.json"
+            existing_file.write_bytes(b"preserve")
+            for existing in (path, existing_file):
+                with self.assertRaisesRegex(ValueError, "fresh output directory"):
+                    write_artifacts(existing, {"scores.json": b"replacement"}, check=False)
+            self.assertEqual(existing_file.read_bytes(), b"preserve")
+            self.assertEqual(list(path.iterdir()), [existing_file])
+
+    def test_redirected_parent_and_existing_output_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            target = base / "target"
+            target.mkdir()
+            (target / "scores.json").write_bytes(b"preserve")
+            link = base / "redirect"
+            if os.name == "nt":
+                subprocess.run(
+                    ["cmd.exe", "/d", "/c", "mklink", "/J", str(link), str(target)],
+                    check=True, capture_output=True,
+                )
+            else:
+                link.symlink_to(target, target_is_directory=True)
+            try:
+                for path, check in ((link, False), (link, True), (link / "nested", False)):
+                    with self.assertRaisesRegex(ValueError, "Redirected output path"):
+                        write_artifacts(path, {"scores.json": b"preserve"}, check=check)
+                self.assertEqual((target / "scores.json").read_bytes(), b"preserve")
+                self.assertFalse((target / "nested").exists())
+            finally:
+                if os.name == "nt":
+                    link.rmdir()
+                else:
+                    link.unlink()
+
+    def test_cli_invalid_inputs_create_no_output_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            output = base / "uncreated" / "artifacts"
+            archive = base / self.exposure["custody"]["sources"]["dwarf"]["archive"]
+            archive.parent.mkdir(parents=True)
+            archive.write_bytes(b"invalid archive")
+            for revision, expected in (("HEAD", "40-hex"), (self.revision, "Pinned bytes changed")):
+                process = subprocess.run(
+                    [
+                        sys.executable, "-m", "research.wave4.model_correction.orange",
+                        "--project-root", str(base), "--code-revision", revision, "--output", str(output),
+                    ],
+                    cwd=source.ROOT, capture_output=True, text=True,
+                )
+                self.assertEqual(process.returncode, 2, process.stderr)
+                self.assertIn(expected, process.stderr)
+                self.assertFalse(output.parent.exists())
 
 
 if __name__ == "__main__":
