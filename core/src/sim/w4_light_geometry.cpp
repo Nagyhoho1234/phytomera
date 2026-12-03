@@ -157,7 +157,10 @@ double normal_projection(const Primitive& primitive, Vec direction) {
   const double magnitude =
       std::abs(n.x * direction.x) + std::abs(n.y * direction.y) + std::abs(n.z * direction.z);
   double numerator = approximate;
-  if (std::abs(approximate) <= 8 * std::numeric_limits<double>::epsilon() * magnitude) {
+  // Bound cancellation in the quick path so a few ulps of term error
+  // cannot exceed the relative accuracy required of a nonzero projection.
+  constexpr double minimum_stable_ratio = 1.0 / 256.0;
+  if (std::abs(approximate) <= minimum_stable_ratio * magnitude) {
     const std::array components{direction.x, direction.y, direction.z};
     Expansion exact;
     for (std::size_t axis = 0; axis < components.size(); ++axis)
