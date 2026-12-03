@@ -436,6 +436,15 @@ TEST_CASE("W4 light geometry preserves finite irradiance through large intermedi
   const auto oblique = illuminate(full, active, {{{largest, 0, largest}, 100}});
   optical_near(oblique.at(0).absorbed_par_umol_photons_m2_s, 100 / std::numbers::sqrt2);
 
+  // Each half-ULP beam is small relative to 1, but 2^15 simultaneous contributions total 2^-38.
+  const Beam unit{{0, 0, 1}, 1};
+  const Beam faint{{0, 0, 1}, 0x1p-53};
+  std::vector<Beam> mixed(32769, faint);
+  mixed.front() = unit;
+  optical_near(illuminate(full, active, mixed).at(0).absorbed_par_umol_photons_m2_s, 1 + 0x1p-38);
+  std::swap(mixed.front(), mixed.back());
+  optical_near(illuminate(full, active, mixed).at(0).absorbed_par_umol_photons_m2_s, 1 + 0x1p-38);
+
   // The normalized z component is below binary64 range, but the specified final PAR is 2^-80.
   // An explicit range failure is acceptable if the provider cannot represent the intermediate direction.
   try {
