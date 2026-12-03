@@ -1,0 +1,52 @@
+{
+  "scope": "A2-008 Eq. 12 arithmetic check for the published dwarf tomato internode example",
+  "source": {
+    "id": "A2-008",
+    "doi": "10.1093/insilicoplants/diaf024",
+    "local_path": "literature/addendum-2/accepted/A2-008.pdf",
+    "pdf_sha256": "399addf05fd1d4e397ef2dae79ee855d8036af880df0250a5afa0a7f34cb4656",
+    "parameter_page": 5,
+    "equation_page": 8,
+    "cultivar_page": 9,
+    "fit_context_page": 11,
+    "cultivar": "Heartbreakers F1 Twiggy Red"
+  },
+  "parameters": {
+    "provenance": "M",
+    "maximum_mass_mg_structural_dm": 203,
+    "peak_age_degree_days": 228,
+    "end_age_degree_days": 513
+  },
+  "derived_checks": {
+    "provenance": "D",
+    "method": "60-digit Decimal evaluation of the normalized rational-exponent curve and its factored derivative",
+    "domain_degree_days": [0, 513],
+    "endpoint_slope_convention": "One-sided derivatives from inside the closed interval",
+    "interval_convention": "Forward or equal endpoint ages only. No relation to a calendar-day step is assumed.",
+    "outside_domain": "Unavailable. No extension or clipping."
+  },
+  "samples": [
+    {"age_degree_days": 0, "mass_mg_structural_dm": 0, "slope_mg_structural_dm_per_degree_day": 0},
+    {"age_degree_days": 100, "mass_mg_structural_dm": 26.19964117353571, "slope_mg_structural_dm_per_degree_day": 0.4340582385827606},
+    {"age_degree_days": 227, "mass_mg_structural_dm": 93.73948687743033, "slope_mg_structural_dm_per_degree_day": 0.5791414790609735},
+    {"age_degree_days": 228, "mass_mg_structural_dm": 94.31863370765777, "slope_mg_structural_dm_per_degree_day": 0.5791495052224600},
+    {"age_degree_days": 229, "mass_mg_structural_dm": 94.89778054023068, "slope_mg_structural_dm_per_degree_day": 0.5791414884428472},
+    {"age_degree_days": 240, "mass_mg_structural_dm": 101.2638312770710, "slope_mg_structural_dm_per_degree_day": 0.5780023344399126},
+    {"age_degree_days": 350, "mass_mg_structural_dm": 160.3394592279915, "slope_mg_structural_dm_per_degree_day": 0.4667023545386181},
+    {"age_degree_days": 512, "mass_mg_structural_dm": 202.9980581752184, "slope_mg_structural_dm_per_degree_day": 0.003881628079180859},
+    {"age_degree_days": 513, "mass_mg_structural_dm": 203, "slope_mg_structural_dm_per_degree_day": 0}
+  ],
+  "increments": [
+    {"interval_degree_days": [0, 513], "mass_change_mg_structural_dm": 203},
+    {"interval_degree_days": [228, 228], "mass_change_mg_structural_dm": 0},
+    {"interval_degree_days": [228, 229], "mass_change_mg_structural_dm": 0.5791468325729102},
+    {"interval_degree_days": [228, 240], "mass_change_mg_structural_dm": 6.945197569413265},
+    {"interval_degree_days": [512, 513], "mass_change_mg_structural_dm": 0.001941824781567382}
+  ],
+  "unavailable_intervals": [
+    {"interval_degree_days": [-1, 0], "reason": "Crosses the lower domain boundary"},
+    {"interval_degree_days": [512, 514], "reason": "Crosses the upper domain boundary"},
+    {"interval_degree_days": [514, 515], "reason": "Both ages exceed the end age"},
+    {"interval_degree_days": [240, 228], "reason": "Thermal-age interval is reversed"}
+  ]
+}
