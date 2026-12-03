@@ -1,15 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T07:05:12.3727853+01:00",
+    "updated_at":  "2026-12-03T07:20:40.8249132+01:00",
     "source_revision":  "Native f853d0e; coarse experiment f7724f1 accepted; research UI admission c55975c; implementation active",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Baseline application and W4 native implementations are accepted. The real depth-1 experiment is complete and host-reviewed: 12 cases, 235 passing receipts, 21 pilot receipts reused, 135 verified archives and 1,081 signed contrasts. W4-48/49/50 are accepted. Fine-resolution planning remains a candidate; no fine experiment has run. The next work is to freeze the bounded plan, execute and audit matched depths, then decide supported claims. Original empirical and Unity-release gates remain separate. In parallel, the user authorized a separate opt-in Unity research viewer. W4-53 scopes that exposure; W4-54/55 implement import, daily playback, comparison and provenance exports; W4-56 verifies and packages the separate player. Original empirical promotion stays conditional.",
+    "current_summary":  "The baseline, W4 native implementations and twelve-case depth-1 experiment are accepted. External finer-resolution work is now running, with incoming depth-4 evidence awaiting host review. In parallel, the opt-in Unity research viewer is implemented and merged; final independent editor/player verification is running. Empirical promotion remains a separate conditional gate.",
     "current_gates":  [
-                          "W4-51: finalize the four-cell REF-D1S0/S1 depth-4/5 plan with pinned build, conservative storage assumptions and an explicit serial owner.",
-                          "W4-52: measure the first fine cell before continuing within 10 GiB; audit only complete matched operands. No fine runs have started.",
-                          "W4-53: decide supported controlled findings; original empirical BIO and Unity promotion remain W4-31/32/35.",
-                          "Parallel W4-54/55/56: implement and independently verify the admitted Unity research viewer while the external experiment retains native execution ownership."
+                          "W4-54/55/56: complete exact corrected-source Unity/player verification and release the separate research viewer.",
+                          "W4-51/52: reconcile the external fine campaign plan and review its final receipts, coverage, storage and matched depth-4/5 evidence.",
+                          "Original BIO and Unity scientific promotion remain W4-31/32/35; research display does not assert empirical validation."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -2427,19 +2426,19 @@
                          "depends_on":  [
                                             "W4-50"
                                         ],
-                         "summary":  "Proposed four cells: REF-D1S0 and REF-D1S1, each at depths 4 and 5. This can support 141 of 1,645 refinement comparisons, leaving 1,504 missing. Finalize the executable plan: build pins are absent, dry-plan compression is 5% versus the conservative 10.5051% overlay (~6.25 GiB), and serial ownership/first-cell measurement must be explicit. No fine run has started.",
+                         "summary":  "The original four-cell proposal remains pending host operational reconciliation. Meanwhile the independently managed external branch advanced to 5a8efe7 and reports a verified depth-4 pilot plus a parallel campaign. Inspect its final assignment, build pins, storage controls and coverage before accepting an operational gate here. Preserve the frozen scientific criteria.",
                          "gate":  "Reviewable exact case/depth list, complete contrast operands, evidence custody and measured resource plan fit the assigned constraints before execution."
                      },
                      {
                          "id":  "W4-52",
                          "wave":  "wave-4",
                          "title":  "Execute and review matched fine-depth results",
-                         "status":  "planned",
-                         "owner":  "Separately assigned serial runner and independent reviewer",
+                         "status":  "active",
+                         "owner":  "External experiment coordinator; host evidence acceptance pending",
                          "depends_on":  [
                                             "W4-51"
                                         ],
-                         "summary":  "Run the frozen matched fine batch and classify each valid cell/contrast using the unchanged magnitude and direction criteria. Audit treatment delivery, accounting, replay and discrete histories. Retain all untested or failed operands explicitly; a limited batch does not close the original all-case W4-47 refinement requirement.",
+                         "summary":  "External experiment execution is active. Branch 5a8efe7 includes a reported depth-4 REF-D1S1 pilot (21 receipts) and streamed readback at 00827ec; full campaign and depth-4/5 claim acceptance are not yet reviewed here. The prior coarse-only snapshot is historical. Keep physical evidence, complete matched operands and distinct invalid/sensitive/inconclusive classifications.",
                          "gate":  "Actual complete matched operands support only their named conclusions; invalid, resolution-sensitive and inconclusive outcomes remain distinct."
                      },
                      {
@@ -2469,26 +2468,26 @@
                          "id":  "W4-54",
                          "wave":  "wave-4",
                          "title":  "Import native research runs and expose immutable daily data",
-                         "status":  "active",
+                         "status":  "integration",
                          "owner":  "Sol medium — research adapter",
                          "depends_on":  [
                                             "W4-46",
                                             "W4-53"
                                         ],
-                         "summary":  "Implement bounded import of committed native plant/controlled bundles, stable organ identities, explicit mgDM/mgCH2O units, daily inventory/events, compatible descriptive comparisons and provenance exports. No biological stepping in C#.",
+                         "summary":  "Adapter source 6d00e83 is merged, including strict JSON/gzip validation, immutable daily projection, comparison and provenance TSV. Producer 45 managed checks passed against all twelve accepted coarse archives and additional native fixtures. Final independent Unity/player acceptance is running on exact integrated 55abcd8.",
                          "gate":  "Admitted format and units; malformed inputs rejected; immutable playback and independent expected-value/legacy managed checks pass."
                      },
                      {
                          "id":  "W4-55",
                          "wave":  "wave-4",
                          "title":  "Add the opt-in Unity research viewer",
-                         "status":  "active",
+                         "status":  "integration",
                          "owner":  "Sol medium — Unity workflow",
                          "depends_on":  [
                                             "W4-53",
                                             "W4-54"
                                         ],
-                         "summary":  "Provide native run import, day scrubbing, inventory/events, descriptive comparison and provenance export in a separate research workflow. Keep baseline F/B/S workflows available and show evidence limits. External native experiments retain their execution slot.",
+                         "summary":  "Unity research workflow 805be35/3cc66af is merged: asynchronous cancellable import, DAT playback, organ/events, descriptive comparison and provenance exports. Research mode hides the unrelated baseline scene and preserves it on return. Final editor/player verification uses corrected importer pin 55abcd8.",
                          "gate":  "Functional Unity integration with clear units and provenance; playback does not advance biology; malformed import preserves current state; required editor/player checks pass."
                      },
                      {
