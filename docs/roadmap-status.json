@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:31:35.6071548+01:00",
+    "updated_at":  "2026-12-03T03:35:36.8082167+01:00",
     "source_revision":  "4c6a02e (accepted native components and combined-profile/light contracts)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Wave 4 is in progress. Both native primitives and the combined-profile/light contracts are accepted. W4-25 implementation and W4-30 comparison design are active. A two-day composition fixture exposed a rounding-reserve edge; the third slot temporarily performs high review of its accounting rule before W4-26 independent testing resumes.",
+    "current_summary":  "Wave4 coordinator implementation and independent tests are active. High review admitted an explicit bounded roundoff reconciliation for the two-day composition fixture. The comparison-design draft is complete and under high review; its biological12-case experiment remains distinct from separately specified software controls.",
     "current_gates":  [
                           "Implement and independently verify the admitted multi-day native coordinator (W4-25/26).",
                           "Freeze the compatible comparison design (W4-30) while native implementation proceeds.",
@@ -1592,11 +1592,11 @@
                          "wave":  "wave-4",
                          "title":  "Follow-up: verify combined profile accounting and replay",
                          "status":  "active",
-                         "owner":  "w4_kernel_tests — Sol medium; temporary w4_validation — Astra high gate",
+                         "owner":  "w4_kernel_tests — Sol medium",
                          "depends_on":  [
                                             "W4-25"
                                         ],
-                         "summary":  "Independent two-day fixture exposed a day-1 roundoff reserve that triggers day-2 unrepresentable growth. High review is defining a bounded deficit-exhaustion rule while preserving genuine tiny stocks/surpluses. Tester temporarily interrupted to respect the three-worker limit; no fixture inputs changed and no verifier build is running. Full planned accounting/replay/compatibility checks resume after this gate.",
+                         "summary":  "Independentfixture preparation resumed after high-admittedfe64e36 resolves strict-deficit carry roundoff with an explicit diagnostic. Preserve genuine surplus and kernel errors. Continue daily/cumulativeclosure, replay/tampering, deactivation, invalid-input and legacyCLI checks; nativebuild waits for implementationrelease.",
                          "gate":  "Conservation and reference tolerances pass, no duplicate flux or unexplained residual, relevant compiler/sanitizer and replay gates pass."
                      },
                      {
@@ -1655,13 +1655,13 @@
                          "id":  "W4-30",
                          "wave":  "wave-4",
                          "title":  "Follow-up: freeze a compatible 12-case comparison design",
-                         "status":  "active",
-                         "owner":  "w4_profile_contract — Astra medium",
+                         "status":  "candidate",
+                         "owner":  "w4_profile_contract — Astra medium; w4_validation — Astra high review",
                          "depends_on":  [
                                             "W4-24",
                                             "W4-27"
                                         ],
-                         "summary":  "Parent W4-08. Auditing actual legacy S and admitted new operators to define one compatible parameter vector and12 exactcases. Material units, calendar/thermal clocks, maintenance policy and represented organs must match. A separately labelled engineering comparison may progress; it will not substitute for unsupported cultivar-level biological claims.",
+                         "summary":  "Designcandidate9c7e4dd defines12 biologicalcells with remaining common-inventory/material/load gates and separate fullyspecified12 softwarecontrols with3day endpoints. High review checks actuallegacyoperators, normalization andcasearithmetic. Biologicalcomparison execution remains pending and is not replaced bysoftwarecontrols.",
                          "gate":  "Twelve fully specified deterministic inputs, metrics and acceptance interpretation; no unsupported cultivar transfer or fabricated empirical baseline."
                      },
                      {

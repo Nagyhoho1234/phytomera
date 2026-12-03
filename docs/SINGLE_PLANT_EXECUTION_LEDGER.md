@@ -294,3 +294,8 @@ Thirdslot /root/w4_profile_contract Astra medium nowW4-30 design in sp/w4-ablati
 
 W4-26 initialtwo-dayfixturefindsroundoffreservecompositionfailure: G1.0805335200000001 lessmaintenance.08053352 yieldsN1.0000000000000002; day1B0=2,Q6,S1=3 leavesB1=2.220446049250313e-16; day2growthcannotrepresentthatincrement. Testerretainedfrozeninputs,no buildorfixtureedits, temporarilyinterruptedtofreeHIGHslot. /root/w4_validation ownsboundedamendment toW4_PROFILE_INTEGRATION_CONTRACT.md andW4_PROFILE_ADMISSION.md aftermergingmain985be02. Evaluate strictdeficitexactexhaustionroundoffrule, preservegenuinesurplus/subnormalstocks, noabsoluteepsilon/defaultchange. Sourceownercontinuesunrelatedimplementation; ablationdesigncontinues. ResumeindependenttesterafterHIGHgate.
 
+
+Highamendmentfe64e36 merged: strictdeficitQ>V>0 only, primitivereserveandallocationerror each<=8epsilon*V, scaled/noabsolutefloor; reserveexhaustionnormalization emitsreserve_exhaustion_roundoff_ch2o_mg, preservesrawallocation/structure, genuinesurplusQ<=V andkernelerrors unchanged. Independentlyconfirmed2dayfixture,genuinetie-hidden2^-52surplus,oneulp2^-51surplus,finalpartialinterval. Testerresumedafterdesignworkerfinished; nativebuildslotstillimplementation.
+
+W4-30 candidate9c7e4dd ready, HIGHreviewnowactive inexistingadmissiontree ownsW4_ABLATION_ADMISSION.md only. Distinct12BIOdesignwithopenmaterial/inventory/load gatesand12fullyspecifiedCTLsoftwarecases. No falseclosureoforiginalbiologicalcomparison. Root+source+tester+highreviewactive.
+
