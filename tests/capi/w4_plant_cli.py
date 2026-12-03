@@ -78,6 +78,7 @@ class PlantCLI(unittest.TestCase):
         self.assertEqual(actual["committed_day"], 80)
         self.assertEqual(actual["scenario"]["model_profile"], REFERENCE["model_profile"])
         self.assertEqual(actual["scenario"]["parameter_set"], REFERENCE["parameter_set"])
+        self.assertEqual(actual["implementation"]["resolved_parameters"]["source"], "leaf-only")
         self.assertEqual(len(actual["daily_hashes"]), 81)
         self.assertEqual(len({json.dumps(item) for item in actual["daily_hashes"]}), 81)
         for frame, day in zip(actual["snapshots"], ORACLE["days"], strict=True):

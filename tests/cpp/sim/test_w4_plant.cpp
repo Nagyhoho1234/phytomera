@@ -8,6 +8,7 @@
 #include <limits>
 #include <ranges>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
@@ -289,6 +290,41 @@ TEST_CASE("W4 plant pools root, reproductive and vegetative demand with one debi
   for (const auto& g : fruit_only.diagnostics.growth) {
     if (after_shoot_growth.organs.at(g.organ_id - 1).kind != OrganKind::fruit) CHECK(g.demand_ch2o_mg == 0);
   }
+}
+
+TEST_CASE("W4 plant matches independent named beta endpoints, headroom and organ formation costs",
+          "[w4-plant]") {
+  const auto scenario = dark_calendar(26);
+  const auto result = run_to(scenario, 26);
+  const auto oracle = fixture("beta-expected.json");
+  for (const auto& row : oracle.at("controls")) {
+    const auto day = row.at("day").get<unsigned>();
+    const auto id = row.at("id").get<std::uint32_t>();
+    CAPTURE(day, id);
+    const auto& g = growth_for(result.days.at(day - 1), id);
+    const auto expected = [&](const char* field) { return std::stod(row.at(field).get<std::string>()); };
+    close(g.opening_potential_dm_mg, expected("opening_potential_dm_mg"));
+    close(g.closing_potential_dm_mg, expected("closing_potential_dm_mg"));
+    close(g.eligible_gain_dm_mg, expected("eligible_gain_dm_mg"));
+    close(g.demand_ch2o_mg, expected("demand_ch2o_mg"));
+    CHECK(g.allocation_ch2o_mg == 0);
+  }
+  auto limited = initialize(scenario);
+  for (auto& organ : limited.organs) {
+    if (organ.curve) organ.age_degree_days = organ.curve->end_age_degree_days;
+  }
+  auto& leaf = limited.organs.at(5);
+  leaf.structural_dm_mg = .25;
+  leaf.age_degree_days = 1.5;
+  leaf.curve = GrowthCurve{6, 0, 2};
+  limited.reserve_ch2o_mg = 10;
+  const auto endpoint = advance_day(scenario.config, limited, {1, 6.7, {}, {}});
+  close(growth_for(endpoint.diagnostics, 6).structural_gain_dm_mg, .375);
+  close(endpoint.closing_state.organs.at(5).structural_dm_mg, .625);
+  const auto later = advance_day(scenario.config, endpoint.closing_state, {2, 6.7, {}, {}});
+  CHECK(growth_for(later.diagnostics, 6).demand_ch2o_mg == 0);
+  CHECK(later.closing_state.organs.at(5).structural_dm_mg ==
+        endpoint.closing_state.organs.at(5).structural_dm_mg);
 }
 
 TEST_CASE("W4 plant restores five maintenance rates and pays only from gross leaf source", "[w4-plant]") {
