@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
@@ -151,6 +151,40 @@ static class ResearchRunTests
                 "\"opening_patches\":[]", "\"opening_patches\":[{\"gross_ch2o_mg\":1e999}]"))));
         });
 
+        check("W4 JSON rejects extension syntax and duplicate properties throughout the bundle", () =>
+        {
+            string json = Fixture().ToString(Formatting.None);
+            void BadJson(string original, string replacement)
+            {
+                string mutated = json.Replace(original, replacement);
+                if (mutated == json) throw new Exception($"Missing mutation anchor {original}");
+                Reject<InvalidDataException>(() => ImportBytes(Encoding.UTF8.GetBytes(mutated)));
+            }
+
+            BadJson("\"gross_ch2o_mg\":10.0", "\"gross_ch2o_mg\":18446744073709551616");
+            BadJson("\"gross_ch2o_mg\":10.0", "\"gross_ch2o_mg\":" + new string('9', 50));
+            BadJson("\"gross_ch2o_mg\":10.0", "\"gross_ch2o_mg\":012");
+            BadJson("\"gross_ch2o_mg\":10.0", "\"gross_ch2o_mg\":0xa");
+            BadJson("\"gross_ch2o_mg\":10.0", "\"gross_ch2o_mg\":+10");
+            BadJson("\"gross_ch2o_mg\":10.0", "\"gross_ch2o_mg\":10.");
+            BadJson("\"committed_day\":2", "'committed_day':2");
+            BadJson("\"committed_day\":2", "committed_day:2");
+            BadJson("\"opening_patches\":[]", "\"opening_patches\":[{true:0}]");
+            BadJson("\"opening_patches\":[]", "\"opening_patches\":[{\"id\":1,}]");
+            BadJson("\"opening_patches\":[]", "\"opening_patches\":[{\"id\":1},]");
+            BadJson("\"opening_patches\":[]", "\"opening_patches\":[{\"id\":1,\"id\":2}]");
+            BadJson("\"opening_patches\":[]", "\"opening_patches\":[{\"id\":1,\"\\u0069d\":2}]");
+            BadJson("\"opening_patches\":[]", "\"opening_patches\":\u00a0[]");
+            BadJson("Synthetic adapter test", "Synthetic\tadapter test");
+            BadJson("Synthetic adapter test", "Synthetic\\'adapter test");
+            Reject<InvalidDataException>(() => ImportBytes(Encoding.UTF8.GetBytes(json + "\0")));
+            Reject<InvalidDataException>(() => ImportBytes(Encoding.UTF8.GetBytes(json[..^1] + ",}")));
+
+            string valid = json.Replace("\"gross_ch2o_mg\":10.0", "\"gross_ch2o_mg\":1.0E+01")
+                .Replace("\"opening_patches\":[]", "\"opening_patches\":[{\"note\":\"escaped \\/ quote \\\" unicode \\u03bc\",\"value\":-0.25e-2}]");
+            Equal(10d, ImportBytes(Encoding.UTF8.GetBytes(valid)).Days[1].Flux.GrossCh2OMg);
+        });
+
         check("W4 import hashes raw and compressed bytes, verifies gzip integrity and enforces physical bounds", () =>
         {
             byte[] raw = Encoding.UTF8.GetBytes(Fixture().ToString(Formatting.None));
@@ -160,6 +194,7 @@ static class ResearchRunTests
             Equal(Convert.ToHexString(SHA256.HashData(packed)).ToLowerInvariant(), run.Metadata.FileSha256);
             Equal(15d, run.Days[2].AttachedStructuralDmMg);
             Reject<InvalidDataException>(() => ImportBytes(packed[..^3]));
+            Reject<InvalidDataException>(() => ImportBytes(packed[..^8]));
             packed[^8] ^= 80;
             Reject<InvalidDataException>(() => ImportBytes(packed));
             Reject<InvalidDataException>(() => ImportBytes(new byte[ResearchRunImporter.MaximumBytes + 1]));
