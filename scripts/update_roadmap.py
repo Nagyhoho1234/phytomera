@@ -22,6 +22,7 @@ STATES = {
 SUBTASK_LANES = (
     ('Controlled experiment', ('W4-47', 'W4-48', 'W4-49', 'W4-50')),
     ('Fine-resolution validation and claim decision', ('W4-51', 'W4-52', 'W4-53')),
+    ('Public dataset validation', ('W4-70', 'W4-71', 'W4-72')),
     ('Source-specific evidence holds', ('W4-05', 'W4-29', 'W4-33', 'W4-10', 'W4-34')),
     ('Original empirical BIO qualification and evaluation', ('W4-30', 'W4-08', 'W4-31')),
     ('Conditional Unity promotion and release',
