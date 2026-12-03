@@ -1,6 +1,6 @@
 # Conditional Unity promotion and release
 
-**Planning only · 3 December 2026 · W4-64 through W4-69 are planned.**
+**Execution assigned · 3 December 2026 · W4-64–66 in progress; W4-67 acceptance preparation; W4-68/69 conditional.**
 This plan adds a Research authoring and continuation workflow and defines the gate for a separate, optional BIO profile in Unity. The Research work can proceed after assignment. BIO integration and release require a documented positive W4-31 decision in the approved application scope. [Current plan](SINGLE_PLANT_PLAN.md) · [Roadmap](roadmap.html)
 
 ## Accepted starting point

@@ -1,6 +1,6 @@
 # Single-plant project: orchestrator start prompt
 
-> **Session closed by the user, 3 December 2026.** Read [the safe-stop handoff](handoffs/ORCHESTRATOR_SAFE_STOP_CONTEXT.md) first. Do not restart workers or earlier queues; wait for the user's next objective. This latest instruction supersedes the autonomous-resume language preserved below until new work is assigned.
+> **Research workflow assignment active, 3 December 2026.** The new user assignment in [UNITY_PROMOTION_RELEASE_START.md](prompts/UNITY_PROMOTION_RELEASE_START.md) supersedes the earlier safe stop for this track only. W4-64–67 implementation/testing is delegated; Unity coordinates shared main and roadmap integration. Up to twelve subagents including reviewers/descendants, constrained by runtime capacity. Live ownership/resources: E:/cropsim_coordination/unity-release-status.md. W4-68/69 remain conditional; preserve accepted producer93eee1d and playera18507a. Historical startup snapshots below do not override the new assignment.
 
 
 Start the new agent with **GPT-6.2 Astra, high reasoning**, workspace `E:\Paradicsom_fejlődés`. Paste the prompt below. This file is the current orchestration handoff. Its original Wave-0 launch snapshot is preserved in `docs/plan_history/ORCHESTRATOR_START_PROMPT_initial_2026-12-02.md`. On resumption, accepted work stays accepted; inspect the current plan and ledger before choosing the next task.
