@@ -369,6 +369,12 @@ TEST_CASE("W4 light geometry distinguishes exact degeneracy and tangent incidenc
   CHECK_THROWS_AS(build_scene(std::array{collinear}, {}, 0), std::invalid_argument);
   const OpaqueFacet opaque_line{1, collinear.a_m, collinear.b_m, collinear.c_m};
   CHECK_THROWS_AS(build_scene(std::array{receiver()}, std::array{opaque_line}, 0), std::invalid_argument);
+  // Every point satisfies x=3y exactly. Raw edge subtraction itself can round when centred at a.
+  LaminaFacet translated{
+      7, 1, {-3, -1, 0}, {303 * 0x1p-52, 101 * 0x1p-52, 0}, {3009 * 0x1p-52, 1003 * 0x1p-52, 0}, 1};
+  CHECK_THROWS_AS(build_scene(std::array{translated}, {}, 0), std::invalid_argument);
+  std::swap(translated.a_m, translated.b_m);
+  CHECK_THROWS_AS(build_scene(std::array{translated}, {}, 0), std::invalid_argument);
   auto shallow = collinear;
   shallow.c_m.z += 0x1p-10;
   // Replacing 9 by 9+d produces cross product (2d,-d,0).
