@@ -23,7 +23,7 @@ $heyokaExe = 'E:/Paradicsom_fejlődés/literature/now/heyoka/heyoka.exe'
 |---|---|
 | `c3cf07a2bca7`, WUR eDepot `683247` | Acquired 38-page Riyanto report, 1,943,767 bytes, SHA-256 `a2b908bbeedcfce2caac547c4e20d94b2680554ac9b27b110aabab1335202b82`. Verified exact title and author on rendered physical p. 1 and Appendix 1 column alignment on p. 35. The queue's initial search-title label is only a placeholder. |
 | `bd83c5b69623`, `10.18174/682055` | Official WUR eDepot path HTTP 400. Retry entries `8e41f56bcbc9` and `d1c5bbd30b73` give HTTP 404 (eDepot .pdf variant) and HTTP 403 (WUR library fulltext). |
-| `ac686ffbeaef`, `10.1093/insilicoplants/diag030` | OUP PDF retries HTTP 403. The publisher indexed the article and listed the supplementary PDF. The supplement has no verified direct file URL or local copy as of this search. |
+| `ac686ffbeaef`, `10.1093/insilicoplants/diag030` | OUP PDF retries HTTP 403. The publisher indexed the article and listed the supplementary PDF. The supplement had no verified direct file URL or local copy during the search. Both PDFs were subsequently supplied by the user. |
 
 ## Physical checks
 
@@ -50,3 +50,28 @@ foreach ($page in 114,131) {
 ```
 
 Evidence delivered to the coordinator and both reviewers covers the cited reciprocal ASR lineage, published alternatives for the root/fruit numerical assignments, the geometry-only MTG, the Zenodo software rights record, and the unresolved thesis/follow-up access. Experimental and run-specific gaps are listed in the [research note](../science/W4_EVIDENCE_RECOVERY.md).
+
+## Follow-up after the user supplied diag030
+
+Supplied files were inspected in place on 3 December 2026. `diag030.pdf` has 20 physical pages, 1,750,821 bytes and SHA-256 `311df5dee2beb119ff8fb1de9b14c06c5a4cee1efce41a0fdd38937087d6a01a`. `diag030_supplementary_data.pdf` has 15 physical pages, 8,278,452 bytes and SHA-256 `a1eef2ddb43edb19fd26b13bf328fb580f87211b22befba9711428e2b6b1ccbd`. Main p. 1 and supplement p. 1 confirm identity by DOI and matching title/authors. Both attachment checks returned 0 embedded files. The earlier failed downloads are preserved in the queue history.
+
+```powershell
+Set-Location 'E:/Paradicsom_fejlődés'
+$study = Join-Path $PWD 'literature/work/w4_recovery_2026-12-03'
+foreach ($file in 'diag030.pdf','diag030_supplementary_data.pdf') {
+    (Get-Item -LiteralPath $file).Length
+    (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash
+    pdfinfo $file
+    pdfdetach -list $file
+}
+foreach ($page in 1,4,5,6,18) {
+    pdftotext -layout -enc UTF-8 -f $page -l $page 'diag030.pdf' -
+}
+pdftotext -layout -enc UTF-8 -f 2 -l 6 'diag030_supplementary_data.pdf' -
+pdftotext -layout -enc UTF-8 -f 11 -l 11 'diag030_supplementary_data.pdf' -
+foreach ($page in 3,4,5,6) {
+    pdftoppm -f $page -l $page -r 120 -png -singlefile 'diag030_supplementary_data.pdf' (Join-Path $study "diag030-supp-p$page")
+}
+```
+
+All four 120 dpi page images in `literature/work/w4_recovery_2026-12-03/diag030-supp-p{3,4,5,6}.png` were visually checked. P. 3 Table S1 confirms stock units, p. 4 Eq. 7 structural-only geometry, p. 5 Eqs. 11–16 source and sink mechanics, and p. 6 Eq. 17 the reciprocal ASR gain and the growth-respiration fraction. The [research note](../science/W4_EVIDENCE_RECOVERY.md) records related source conditions, Table S4's aggregate simulated outputs and remaining inputs. Contract `d1eb68a` already agrees with Eq. 17's division and the stock boundary. The later published respiration convention is source evidence. It leaves elemental carbon validation and absolute respiratory CO₂ unverified. No production changes were made.
