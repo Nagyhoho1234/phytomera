@@ -1,0 +1,3037 @@
+{
+  "assessment_label": "previously exposed retrospective assessment",
+  "calendars": {
+    "Monday": {
+      "family_deletion": {
+        "selected_estimator_by_excluded_family": {
+          "1": "cohort_weighted_mean",
+          "2": "cohort_weighted_mean",
+          "3": "cohort_weighted_median",
+          "4": "cohort_weighted_median"
+        },
+        "selected_parameter_and_prediction_pp_by_excluded_family": {
+          "1": 11.018518518518519,
+          "2": 11.127685185185186,
+          "3": 10.9,
+          "4": 11.01
+        },
+        "selected_parameter_and_prediction_pp_range": [
+          10.9,
+          11.127685185185186
+        ]
+      },
+      "family_excluded_challenge": {
+        "folders": [
+          {
+            "cohort": "Dataset1a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 2,
+              "harvest_rows": 12,
+              "multivalue_weeks": 3,
+              "supported_weeks": 7,
+              "total_weeks": 7
+            },
+            "family": "1",
+            "fold": "exclude_family_1",
+            "folder": "1a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -0.01291005291005291,
+                "mae_pp": 0.23735449735449735,
+                "n": 7,
+                "rmse_pp": 0.3825296254724587
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.13142857142857142,
+                "mae_pp": 0.29714285714285715,
+                "n": 7,
+                "rmse_pp": 0.404271832169537
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.331428571428572,
+                "mae_pp": 6.331428571428572,
+                "n": 7,
+                "rmse_pp": 6.342960665178368
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.4314285714285715,
+                "mae_pp": 5.4314285714285715,
+                "n": 7,
+                "rmse_pp": 5.444867176656247
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.531428571428571,
+                "mae_pp": 4.531428571428571,
+                "n": 7,
+                "rmse_pp": 4.547527585717006
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.018518518518519,
+              "cohort_weighted_median": 10.9,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_mean",
+            "training_folders": {
+              "2": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "cohort": "Dataset2a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 4,
+              "harvest_rows": 12,
+              "multivalue_weeks": 1,
+              "supported_weeks": 7,
+              "total_weeks": 7
+            },
+            "family": "2",
+            "fold": "exclude_family_2",
+            "folder": "2a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -0.3723148148148148,
+                "mae_pp": 0.4817592592592593,
+                "n": 7,
+                "rmse_pp": 0.5940572662768331
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.49,
+                "mae_pp": 0.49857142857142855,
+                "n": 7,
+                "rmse_pp": 0.674081385506019
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.8,
+                "mae_pp": 6.8,
+                "n": 7,
+                "rmse_pp": 6.815738090206057
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.9,
+                "mae_pp": 5.9,
+                "n": 7,
+                "rmse_pp": 5.918131944649909
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -5.0,
+                "mae_pp": 5.0,
+                "n": 7,
+                "rmse_pp": 5.021382848806264
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.127685185185186,
+              "cohort_weighted_median": 11.01,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_mean",
+            "training_folders": {
+              "1": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "cohort": "Dataset3a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 5,
+              "harvest_rows": 15,
+              "multivalue_weeks": 1,
+              "supported_weeks": 9,
+              "total_weeks": 9
+            },
+            "family": "3",
+            "fold": "exclude_family_3",
+            "folder": "3a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -2.379722222222222,
+                "mae_pp": 2.379722222222222,
+                "n": 9,
+                "rmse_pp": 2.520800642579581
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -2.1555555555555554,
+                "mae_pp": 2.1555555555555554,
+                "n": 9,
+                "rmse_pp": 2.310363126821794
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -8.355555555555556,
+                "mae_pp": 8.355555555555556,
+                "n": 9,
+                "rmse_pp": 8.396824796711353
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -7.455555555555556,
+                "mae_pp": 7.455555555555556,
+                "n": 9,
+                "rmse_pp": 7.5017775671281175
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -6.555555555555555,
+                "mae_pp": 6.555555555555555,
+                "n": 9,
+                "rmse_pp": 6.60807586719967
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 10.675833333333333,
+              "cohort_weighted_median": 10.9,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "4": 6
+            }
+          }
+        ],
+        "summaries": {
+          "cohort_weighted_mean": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.379722222222222,
+                -0.01291005291005291
+              ],
+              "mae_pp": [
+                0.23735449735449735,
+                2.379722222222222
+              ],
+              "rmse_pp": [
+                0.3825296254724587,
+                2.520800642579581
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.9216490299823633,
+              "mae_pp": 1.0329453262786596,
+              "rmse_pp": 1.1657958447762908
+            },
+            "folders": 3,
+            "weeks": 23
+          },
+          "cohort_weighted_median": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.1555555555555554,
+                -0.13142857142857142
+              ],
+              "mae_pp": [
+                0.29714285714285715,
+                2.1555555555555554
+              ],
+              "rmse_pp": [
+                0.404271832169537,
+                2.310363126821794
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.9256613756613756,
+              "mae_pp": 0.9837566137566137,
+              "rmse_pp": 1.12957211483245
+            },
+            "folders": 3,
+            "weeks": 23
+          },
+          "fixed_4.7_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -8.355555555555556,
+                -6.331428571428572
+              ],
+              "mae_pp": [
+                6.331428571428572,
+                8.355555555555556
+              ],
+              "rmse_pp": [
+                6.342960665178368,
+                8.396824796711353
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -7.162328042328042,
+              "mae_pp": 7.162328042328042,
+              "rmse_pp": 7.18517451736526
+            },
+            "folders": 3,
+            "weeks": 23
+          },
+          "fixed_5.6_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -7.455555555555556,
+                -5.4314285714285715
+              ],
+              "mae_pp": [
+                5.4314285714285715,
+                7.455555555555556
+              ],
+              "rmse_pp": [
+                5.444867176656247,
+                7.5017775671281175
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -6.2623280423280425,
+              "mae_pp": 6.2623280423280425,
+              "rmse_pp": 6.288258896144758
+            },
+            "folders": 3,
+            "weeks": 23
+          },
+          "fixed_6.5_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -6.555555555555555,
+                -4.531428571428571
+              ],
+              "mae_pp": [
+                4.531428571428571,
+                6.555555555555555
+              ],
+              "rmse_pp": [
+                4.547527585717006,
+                6.60807586719967
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -5.362328042328042,
+              "mae_pp": 5.362328042328042,
+              "rmse_pp": 5.39232876724098
+            },
+            "folders": 3,
+            "weeks": 23
+          },
+          "selected": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.1555555555555554,
+                -0.01291005291005291
+              ],
+              "mae_pp": [
+                0.23735449735449735,
+                2.1555555555555554
+              ],
+              "rmse_pp": [
+                0.3825296254724587,
+                2.310363126821794
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.8469268077601411,
+              "mae_pp": 0.9582231040564374,
+              "rmse_pp": 1.095650006190362
+            },
+            "folders": 3,
+            "weeks": 23
+          }
+        }
+      },
+      "fitted_adequacy": {
+        "folders": [
+          {
+            "cohort": "Dataset1_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 5,
+              "harvest_rows": 12,
+              "multivalue_weeks": 1,
+              "supported_weeks": 6,
+              "total_weeks": 6
+            },
+            "family": "1",
+            "fold": "all_calibration",
+            "folder": "1",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -0.1317361111111111,
+                "mae_pp": 0.37416666666666665,
+                "n": 6,
+                "rmse_pp": 0.5422249304420641
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.26416666666666666,
+                "mae_pp": 0.4008333333333333,
+                "n": 6,
+                "rmse_pp": 0.5885894154671829
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.494166666666667,
+                "mae_pp": 6.494166666666667,
+                "n": 6,
+                "rmse_pp": 6.515432001538092
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.594166666666666,
+                "mae_pp": 5.594166666666666,
+                "n": 6,
+                "rmse_pp": 5.618839218794809
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.694166666666667,
+                "mae_pp": 4.694166666666667,
+                "n": 6,
+                "rmse_pp": 4.723542544178751
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.062430555555556,
+              "cohort_weighted_median": 10.93,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "cohort": "Dataset2_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 6,
+              "harvest_rows": 12,
+              "multivalue_weeks": 0,
+              "supported_weeks": 6,
+              "total_weeks": 6
+            },
+            "family": "2",
+            "fold": "all_calibration",
+            "folder": "2",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 0.19576388888888888,
+                "mae_pp": 0.2749537037037037,
+                "n": 6,
+                "rmse_pp": 0.3274330299187761
+              },
+              "cohort_weighted_median": {
+                "bias_pp": 0.06333333333333334,
+                "mae_pp": 0.21,
+                "n": 6,
+                "rmse_pp": 0.27
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.166666666666667,
+                "mae_pp": 6.166666666666667,
+                "n": 6,
+                "rmse_pp": 6.1722497249112225
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.266666666666667,
+                "mae_pp": 5.266666666666667,
+                "n": 6,
+                "rmse_pp": 5.273202695389839
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.366666666666666,
+                "mae_pp": 4.366666666666666,
+                "n": 6,
+                "rmse_pp": 4.374547595656797
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.062430555555556,
+              "cohort_weighted_median": 10.93,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "cohort": "Dataset3_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 7,
+              "harvest_rows": 16,
+              "multivalue_weeks": 0,
+              "supported_weeks": 9,
+              "total_weeks": 9
+            },
+            "family": "3",
+            "fold": "all_calibration",
+            "folder": "3",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -1.1597916666666668,
+                "mae_pp": 1.631983024691358,
+                "n": 9,
+                "rmse_pp": 1.6885761900416627
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -1.2922222222222222,
+                "mae_pp": 1.7055555555555555,
+                "n": 9,
+                "rmse_pp": 1.7821366701549888
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -7.522222222222222,
+                "mae_pp": 7.522222222222222,
+                "n": 9,
+                "rmse_pp": 7.621679604916491
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -6.622222222222222,
+                "mae_pp": 6.622222222222222,
+                "n": 9,
+                "rmse_pp": 6.734983296193095
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -5.722222222222222,
+                "mae_pp": 5.722222222222222,
+                "n": 9,
+                "rmse_pp": 5.852349955359813
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.062430555555556,
+              "cohort_weighted_median": 10.93,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "cohort": "Dataset4_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 6,
+              "harvest_rows": 12,
+              "multivalue_weeks": 0,
+              "supported_weeks": 6,
+              "total_weeks": 6
+            },
+            "family": "4",
+            "fold": "all_calibration",
+            "folder": "4",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 1.095763888888889,
+                "mae_pp": 1.158287037037037,
+                "n": 6,
+                "rmse_pp": 1.2524592032271777
+              },
+              "cohort_weighted_median": {
+                "bias_pp": 0.9633333333333334,
+                "mae_pp": 1.07,
+                "n": 6,
+                "rmse_pp": 1.1384053173921258
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -5.266666666666667,
+                "mae_pp": 5.266666666666667,
+                "n": 6,
+                "rmse_pp": 5.301484068950253
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -4.366666666666666,
+                "mae_pp": 4.366666666666666,
+                "n": 6,
+                "rmse_pp": 4.408597660632385
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -3.466666666666667,
+                "mae_pp": 3.466666666666667,
+                "n": 6,
+                "rmse_pp": 3.5193370587844144
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.062430555555556,
+              "cohort_weighted_median": 10.93,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "3": 9,
+              "4": 6
+            }
+          }
+        ],
+        "summaries": {
+          "cohort_weighted_mean": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.1597916666666668,
+                1.095763888888889
+              ],
+              "mae_pp": [
+                0.2749537037037037,
+                1.631983024691358
+              ],
+              "rmse_pp": [
+                0.3274330299187761,
+                1.6885761900416627
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": 0.0,
+              "mae_pp": 0.8598476080246914,
+              "rmse_pp": 0.9526733384074202
+            },
+            "folders": 4,
+            "weeks": 27
+          },
+          "cohort_weighted_median": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.2922222222222222,
+                0.9633333333333334
+              ],
+              "mae_pp": [
+                0.21,
+                1.7055555555555555
+              ],
+              "rmse_pp": [
+                0.27,
+                1.7821366701549888
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.13243055555555555,
+              "mae_pp": 0.8465972222222222,
+              "rmse_pp": 0.9447828507535744
+            },
+            "folders": 4,
+            "weeks": 27
+          },
+          "fixed_4.7_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -7.522222222222222,
+                -5.266666666666667
+              ],
+              "mae_pp": [
+                5.266666666666667,
+                7.522222222222222
+              ],
+              "rmse_pp": [
+                5.301484068950253,
+                7.621679604916491
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -6.362430555555555,
+              "mae_pp": 6.362430555555555,
+              "rmse_pp": 6.402711350079015
+            },
+            "folders": 4,
+            "weeks": 27
+          },
+          "fixed_5.6_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -6.622222222222222,
+                -4.366666666666666
+              ],
+              "mae_pp": [
+                4.366666666666666,
+                6.622222222222222
+              ],
+              "rmse_pp": [
+                4.408597660632385,
+                6.734983296193095
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -5.462430555555556,
+              "mae_pp": 5.462430555555556,
+              "rmse_pp": 5.508905717752532
+            },
+            "folders": 4,
+            "weeks": 27
+          },
+          "fixed_6.5_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -5.722222222222222,
+                -3.466666666666667
+              ],
+              "mae_pp": [
+                3.466666666666667,
+                5.722222222222222
+              ],
+              "rmse_pp": [
+                3.5193370587844144,
+                5.852349955359813
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -4.562430555555555,
+              "mae_pp": 4.562430555555555,
+              "rmse_pp": 4.617444288494944
+            },
+            "folders": 4,
+            "weeks": 27
+          },
+          "selected": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.2922222222222222,
+                0.9633333333333334
+              ],
+              "mae_pp": [
+                0.21,
+                1.7055555555555555
+              ],
+              "rmse_pp": [
+                0.27,
+                1.7821366701549888
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.13243055555555555,
+              "mae_pp": 0.8465972222222222,
+              "rmse_pp": 0.9447828507535744
+            },
+            "folders": 4,
+            "weeks": 27
+          }
+        }
+      },
+      "nested_calibration": {
+        "folders": [
+          {
+            "cohort": "Dataset1_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 5,
+              "harvest_rows": 12,
+              "multivalue_weeks": 1,
+              "supported_weeks": 6,
+              "total_weeks": 6
+            },
+            "family": "1",
+            "fold": "exclude_family_1",
+            "folder": "1",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -0.17564814814814814,
+                "mae_pp": 0.37416666666666665,
+                "n": 6,
+                "rmse_pp": 0.5545320046400352
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.2941666666666667,
+                "mae_pp": 0.42083333333333334,
+                "n": 6,
+                "rmse_pp": 0.6026503961667992
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.494166666666667,
+                "mae_pp": 6.494166666666667,
+                "n": 6,
+                "rmse_pp": 6.515432001538092
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.594166666666666,
+                "mae_pp": 5.594166666666666,
+                "n": 6,
+                "rmse_pp": 5.618839218794809
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.694166666666667,
+                "mae_pp": 4.694166666666667,
+                "n": 6,
+                "rmse_pp": 4.723542544178751
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.018518518518519,
+              "cohort_weighted_median": 10.9,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_mean",
+            "training_folders": {
+              "2": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "cohort": "Dataset2_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 6,
+              "harvest_rows": 12,
+              "multivalue_weeks": 0,
+              "supported_weeks": 6,
+              "total_weeks": 6
+            },
+            "family": "2",
+            "fold": "exclude_family_2",
+            "folder": "2",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 0.26101851851851854,
+                "mae_pp": 0.3184567901234568,
+                "n": 6,
+                "rmse_pp": 0.37016152676701974
+              },
+              "cohort_weighted_median": {
+                "bias_pp": 0.14333333333333334,
+                "mae_pp": 0.24,
+                "n": 6,
+                "rmse_pp": 0.2990540642314251
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.166666666666667,
+                "mae_pp": 6.166666666666667,
+                "n": 6,
+                "rmse_pp": 6.1722497249112225
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.266666666666667,
+                "mae_pp": 5.266666666666667,
+                "n": 6,
+                "rmse_pp": 5.273202695389839
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.366666666666666,
+                "mae_pp": 4.366666666666666,
+                "n": 6,
+                "rmse_pp": 4.374547595656797
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.127685185185186,
+              "cohort_weighted_median": 11.01,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_mean",
+            "training_folders": {
+              "1": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "cohort": "Dataset3_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 7,
+              "harvest_rows": 16,
+              "multivalue_weeks": 0,
+              "supported_weeks": 9,
+              "total_weeks": 9
+            },
+            "family": "3",
+            "fold": "exclude_family_3",
+            "folder": "3",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -1.5463888888888888,
+                "mae_pp": 1.8467592592592592,
+                "n": 9,
+                "rmse_pp": 1.9742065330621275
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -1.3222222222222222,
+                "mae_pp": 1.7222222222222223,
+                "n": 9,
+                "rmse_pp": 1.8040078836979743
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -7.522222222222222,
+                "mae_pp": 7.522222222222222,
+                "n": 9,
+                "rmse_pp": 7.621679604916491
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -6.622222222222222,
+                "mae_pp": 6.622222222222222,
+                "n": 9,
+                "rmse_pp": 6.734983296193095
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -5.722222222222222,
+                "mae_pp": 5.722222222222222,
+                "n": 9,
+                "rmse_pp": 5.852349955359813
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 10.675833333333333,
+              "cohort_weighted_median": 10.9,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "4": 6
+            }
+          },
+          {
+            "cohort": "Dataset4_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 6,
+              "harvest_rows": 12,
+              "multivalue_weeks": 0,
+              "supported_weeks": 6,
+              "total_weeks": 6
+            },
+            "family": "4",
+            "fold": "exclude_family_4",
+            "folder": "4",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 1.4610185185185185,
+                "mae_pp": 1.4610185185185185,
+                "n": 6,
+                "rmse_pp": 1.5819388948406328
+              },
+              "cohort_weighted_median": {
+                "bias_pp": 1.0433333333333332,
+                "mae_pp": 1.1233333333333333,
+                "n": 6,
+                "rmse_pp": 1.2068554180182478
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -5.266666666666667,
+                "mae_pp": 5.266666666666667,
+                "n": 6,
+                "rmse_pp": 5.301484068950253
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -4.366666666666666,
+                "mae_pp": 4.366666666666666,
+                "n": 6,
+                "rmse_pp": 4.408597660632385
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -3.466666666666667,
+                "mae_pp": 3.466666666666667,
+                "n": 6,
+                "rmse_pp": 3.5193370587844144
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.427685185185185,
+              "cohort_weighted_median": 11.01,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "3": 9
+            }
+          }
+        ],
+        "summaries": {
+          "cohort_weighted_mean": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.5463888888888888,
+                1.4610185185185185
+              ],
+              "mae_pp": [
+                0.3184567901234568,
+                1.8467592592592592
+              ],
+              "rmse_pp": [
+                0.37016152676701974,
+                1.9742065330621275
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": 0.0,
+              "mae_pp": 1.0001003086419753,
+              "rmse_pp": 1.1202097398274538
+            },
+            "folders": 4,
+            "weeks": 27
+          },
+          "cohort_weighted_median": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.3222222222222222,
+                1.0433333333333332
+              ],
+              "mae_pp": [
+                0.24,
+                1.7222222222222223
+              ],
+              "rmse_pp": [
+                0.2990540642314251,
+                1.8040078836979743
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.10743055555555556,
+              "mae_pp": 0.8765972222222222,
+              "rmse_pp": 0.9781419405286116
+            },
+            "folders": 4,
+            "weeks": 27
+          },
+          "fixed_4.7_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -7.522222222222222,
+                -5.266666666666667
+              ],
+              "mae_pp": [
+                5.266666666666667,
+                7.522222222222222
+              ],
+              "rmse_pp": [
+                5.301484068950253,
+                7.621679604916491
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -6.362430555555555,
+              "mae_pp": 6.362430555555555,
+              "rmse_pp": 6.402711350079015
+            },
+            "folders": 4,
+            "weeks": 27
+          },
+          "fixed_5.6_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -6.622222222222222,
+                -4.366666666666666
+              ],
+              "mae_pp": [
+                4.366666666666666,
+                6.622222222222222
+              ],
+              "rmse_pp": [
+                4.408597660632385,
+                6.734983296193095
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -5.462430555555556,
+              "mae_pp": 5.462430555555556,
+              "rmse_pp": 5.508905717752532
+            },
+            "folders": 4,
+            "weeks": 27
+          },
+          "fixed_6.5_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -5.722222222222222,
+                -3.466666666666667
+              ],
+              "mae_pp": [
+                3.466666666666667,
+                5.722222222222222
+              ],
+              "rmse_pp": [
+                3.5193370587844144,
+                5.852349955359813
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -4.562430555555555,
+              "mae_pp": 4.562430555555555,
+              "rmse_pp": 4.617444288494944
+            },
+            "folders": 4,
+            "weeks": 27
+          },
+          "selected": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.3222222222222222,
+                1.0433333333333332
+              ],
+              "mae_pp": [
+                0.3184567901234568,
+                1.7222222222222223
+              ],
+              "rmse_pp": [
+                0.37016152676701974,
+                1.8040078836979743
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.04837962962962963,
+              "mae_pp": 0.8845447530864198,
+              "rmse_pp": 0.9838892082808193
+            },
+            "folders": 4,
+            "weeks": 27
+          }
+        }
+      },
+      "published_role_challenge": {
+        "folders": [
+          {
+            "cohort": "Dataset1a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 2,
+              "harvest_rows": 12,
+              "multivalue_weeks": 3,
+              "supported_weeks": 7,
+              "total_weeks": 7
+            },
+            "family": "1",
+            "fold": "all_calibration",
+            "folder": "1a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 0.031001984126984128,
+                "mae_pp": 0.2403472222222222,
+                "n": 7,
+                "rmse_pp": 0.38356664077806474
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.10142857142857142,
+                "mae_pp": 0.2757142857142857,
+                "n": 7,
+                "rmse_pp": 0.39553760883132216
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.331428571428572,
+                "mae_pp": 6.331428571428572,
+                "n": 7,
+                "rmse_pp": 6.342960665178368
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.4314285714285715,
+                "mae_pp": 5.4314285714285715,
+                "n": 7,
+                "rmse_pp": 5.444867176656247
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.531428571428571,
+                "mae_pp": 4.531428571428571,
+                "n": 7,
+                "rmse_pp": 4.547527585717006
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.062430555555556,
+              "cohort_weighted_median": 10.93,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "cohort": "Dataset2a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 4,
+              "harvest_rows": 12,
+              "multivalue_weeks": 1,
+              "supported_weeks": 7,
+              "total_weeks": 7
+            },
+            "family": "2",
+            "fold": "all_calibration",
+            "folder": "2a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -0.43756944444444446,
+                "mae_pp": 0.4910813492063492,
+                "n": 7,
+                "rmse_pp": 0.6369872314239384
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.57,
+                "mae_pp": 0.57,
+                "n": 7,
+                "rmse_pp": 0.7342926625574535
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.8,
+                "mae_pp": 6.8,
+                "n": 7,
+                "rmse_pp": 6.815738090206057
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.9,
+                "mae_pp": 5.9,
+                "n": 7,
+                "rmse_pp": 5.918131944649909
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -5.0,
+                "mae_pp": 5.0,
+                "n": 7,
+                "rmse_pp": 5.021382848806264
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.062430555555556,
+              "cohort_weighted_median": 10.93,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "3": 9,
+              "4": 6
+            }
+          },
+          {
+            "cohort": "Dataset3a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 5,
+              "harvest_rows": 15,
+              "multivalue_weeks": 1,
+              "supported_weeks": 9,
+              "total_weeks": 9
+            },
+            "family": "3",
+            "fold": "all_calibration",
+            "folder": "3a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -1.993125,
+                "mae_pp": 2.0069984567901233,
+                "n": 9,
+                "rmse_pp": 2.159607670461549
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -2.1255555555555556,
+                "mae_pp": 2.1255555555555556,
+                "n": 9,
+                "rmse_pp": 2.2823988355334492
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -8.355555555555556,
+                "mae_pp": 8.355555555555556,
+                "n": 9,
+                "rmse_pp": 8.396824796711353
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -7.455555555555556,
+                "mae_pp": 7.455555555555556,
+                "n": 9,
+                "rmse_pp": 7.5017775671281175
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -6.555555555555555,
+                "mae_pp": 6.555555555555555,
+                "n": 9,
+                "rmse_pp": 6.60807586719967
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.062430555555556,
+              "cohort_weighted_median": 10.93,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 6,
+              "2": 6,
+              "3": 9,
+              "4": 6
+            }
+          }
+        ],
+        "summaries": {
+          "cohort_weighted_mean": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.993125,
+                0.031001984126984128
+              ],
+              "mae_pp": [
+                0.2403472222222222,
+                2.0069984567901233
+              ],
+              "rmse_pp": [
+                0.38356664077806474,
+                2.159607670461549
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.7998974867724867,
+              "mae_pp": 0.9128090094062317,
+              "rmse_pp": 1.0600538475545174
+            },
+            "folders": 3,
+            "weeks": 23
+          },
+          "cohort_weighted_median": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.1255555555555556,
+                -0.10142857142857142
+              ],
+              "mae_pp": [
+                0.2757142857142857,
+                2.1255555555555556
+              ],
+              "rmse_pp": [
+                0.39553760883132216,
+                2.2823988355334492
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.9323280423280423,
+              "mae_pp": 0.9904232804232804,
+              "rmse_pp": 1.1374097023074083
+            },
+            "folders": 3,
+            "weeks": 23
+          },
+          "fixed_4.7_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -8.355555555555556,
+                -6.331428571428572
+              ],
+              "mae_pp": [
+                6.331428571428572,
+                8.355555555555556
+              ],
+              "rmse_pp": [
+                6.342960665178368,
+                8.396824796711353
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -7.162328042328042,
+              "mae_pp": 7.162328042328042,
+              "rmse_pp": 7.18517451736526
+            },
+            "folders": 3,
+            "weeks": 23
+          },
+          "fixed_5.6_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -7.455555555555556,
+                -5.4314285714285715
+              ],
+              "mae_pp": [
+                5.4314285714285715,
+                7.455555555555556
+              ],
+              "rmse_pp": [
+                5.444867176656247,
+                7.5017775671281175
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -6.2623280423280425,
+              "mae_pp": 6.2623280423280425,
+              "rmse_pp": 6.288258896144758
+            },
+            "folders": 3,
+            "weeks": 23
+          },
+          "fixed_6.5_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -6.555555555555555,
+                -4.531428571428571
+              ],
+              "mae_pp": [
+                4.531428571428571,
+                6.555555555555555
+              ],
+              "rmse_pp": [
+                4.547527585717006,
+                6.60807586719967
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -5.362328042328042,
+              "mae_pp": 5.362328042328042,
+              "rmse_pp": 5.39232876724098
+            },
+            "folders": 3,
+            "weeks": 23
+          },
+          "selected": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.1255555555555556,
+                -0.10142857142857142
+              ],
+              "mae_pp": [
+                0.2757142857142857,
+                2.1255555555555556
+              ],
+              "rmse_pp": [
+                0.39553760883132216,
+                2.2823988355334492
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.9323280423280423,
+              "mae_pp": 0.9904232804232804,
+              "rmse_pp": 1.1374097023074083
+            },
+            "folders": 3,
+            "weeks": 23
+          }
+        }
+      }
+    },
+    "Thursday": {
+      "family_deletion": {
+        "selected_estimator_by_excluded_family": {
+          "1": "cohort_weighted_median",
+          "2": "cohort_weighted_mean",
+          "3": "cohort_weighted_median",
+          "4": "cohort_weighted_median"
+        },
+        "selected_parameter_and_prediction_pp_by_excluded_family": {
+          "1": 10.95,
+          "2": 11.175833333333333,
+          "3": 10.725,
+          "4": 11.045
+        },
+        "selected_parameter_and_prediction_pp_range": [
+          10.725,
+          11.175833333333333
+        ]
+      },
+      "family_excluded_challenge": {
+        "folders": [
+          {
+            "cohort": "Dataset1a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 2,
+              "harvest_rows": 12,
+              "multivalue_weeks": 4,
+              "supported_weeks": 6,
+              "total_weeks": 6
+            },
+            "family": "1",
+            "fold": "exclude_family_1",
+            "folder": "1a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 0.09571428571428571,
+                "mae_pp": 0.2896825396825397,
+                "n": 6,
+                "rmse_pp": 0.3419157255504415
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.025833333333333333,
+                "mae_pp": 0.26416666666666666,
+                "n": 6,
+                "rmse_pp": 0.32926053513896864
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.275833333333333,
+                "mae_pp": 6.275833333333333,
+                "n": 6,
+                "rmse_pp": 6.284411600672466
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.3758333333333335,
+                "mae_pp": 5.3758333333333335,
+                "n": 6,
+                "rmse_pp": 5.385845260185876
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.475833333333333,
+                "mae_pp": 4.475833333333333,
+                "n": 6,
+                "rmse_pp": 4.487853514394901
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.07154761904762,
+              "cohort_weighted_median": 10.95,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "2": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "cohort": "Dataset2a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 6,
+              "harvest_rows": 12,
+              "multivalue_weeks": 0,
+              "supported_weeks": 6,
+              "total_weeks": 6
+            },
+            "family": "2",
+            "fold": "exclude_family_2",
+            "folder": "2a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -0.32416666666666666,
+                "mae_pp": 0.5,
+                "n": 6,
+                "rmse_pp": 0.5958892747631709
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.5,
+                "mae_pp": 0.5,
+                "n": 6,
+                "rmse_pp": 0.7071067811865476
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.8,
+                "mae_pp": 6.8,
+                "n": 6,
+                "rmse_pp": 6.818357573492315
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.9,
+                "mae_pp": 5.9,
+                "n": 6,
+                "rmse_pp": 5.921148537234985
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -5.0,
+                "mae_pp": 5.0,
+                "n": 6,
+                "rmse_pp": 5.024937810560445
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.175833333333333,
+              "cohort_weighted_median": 11.0,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_mean",
+            "training_folders": {
+              "1": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "cohort": "Dataset3a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 4,
+              "harvest_rows": 15,
+              "multivalue_weeks": 3,
+              "supported_weeks": 8,
+              "total_weeks": 8
+            },
+            "family": "3",
+            "fold": "exclude_family_3",
+            "folder": "3a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -2.427142857142857,
+                "mae_pp": 2.427142857142857,
+                "n": 8,
+                "rmse_pp": 2.5125479993384388
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -2.4,
+                "mae_pp": 2.4,
+                "n": 8,
+                "rmse_pp": 2.4863376681376166
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -8.425,
+                "mae_pp": 8.425,
+                "n": 8,
+                "rmse_pp": 8.450000000000001
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -7.525,
+                "mae_pp": 7.525,
+                "n": 8,
+                "rmse_pp": 7.552979544524134
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -6.625,
+                "mae_pp": 6.625,
+                "n": 8,
+                "rmse_pp": 6.656763477847174
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 10.697857142857142,
+              "cohort_weighted_median": 10.725,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "4": 7
+            }
+          }
+        ],
+        "summaries": {
+          "cohort_weighted_mean": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.427142857142857,
+                0.09571428571428571
+              ],
+              "mae_pp": [
+                0.2896825396825397,
+                2.427142857142857
+              ],
+              "rmse_pp": [
+                0.3419157255504415,
+                2.5125479993384388
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.8851984126984127,
+              "mae_pp": 1.0722751322751323,
+              "rmse_pp": 1.1501176665506838
+            },
+            "folders": 3,
+            "weeks": 20
+          },
+          "cohort_weighted_median": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.4,
+                -0.025833333333333333
+              ],
+              "mae_pp": [
+                0.26416666666666666,
+                2.4
+              ],
+              "rmse_pp": [
+                0.32926053513896864,
+                2.4863376681376166
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.9752777777777778,
+              "mae_pp": 1.0547222222222221,
+              "rmse_pp": 1.1742349948210442
+            },
+            "folders": 3,
+            "weeks": 20
+          },
+          "fixed_4.7_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -8.425,
+                -6.275833333333333
+              ],
+              "mae_pp": [
+                6.275833333333333,
+                8.425
+              ],
+              "rmse_pp": [
+                6.284411600672466,
+                8.450000000000001
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -7.166944444444445,
+              "mae_pp": 7.166944444444445,
+              "rmse_pp": 7.184256391388261
+            },
+            "folders": 3,
+            "weeks": 20
+          },
+          "fixed_5.6_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -7.525,
+                -5.3758333333333335
+              ],
+              "mae_pp": [
+                5.3758333333333335,
+                7.525
+              ],
+              "rmse_pp": [
+                5.385845260185876,
+                7.552979544524134
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -6.266944444444444,
+              "mae_pp": 6.266944444444444,
+              "rmse_pp": 6.286657780648332
+            },
+            "folders": 3,
+            "weeks": 20
+          },
+          "fixed_6.5_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -6.625,
+                -4.475833333333333
+              ],
+              "mae_pp": [
+                4.475833333333333,
+                6.625
+              ],
+              "rmse_pp": [
+                4.487853514394901,
+                6.656763477847174
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -5.366944444444444,
+              "mae_pp": 5.366944444444444,
+              "rmse_pp": 5.389851600934174
+            },
+            "folders": 3,
+            "weeks": 20
+          },
+          "selected": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.4,
+                -0.025833333333333333
+              ],
+              "mae_pp": [
+                0.26416666666666666,
+                2.4
+              ],
+              "rmse_pp": [
+                0.32926053513896864,
+                2.4863376681376166
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.9166666666666666,
+              "mae_pp": 1.0547222222222221,
+              "rmse_pp": 1.1371624926799186
+            },
+            "folders": 3,
+            "weeks": 20
+          }
+        }
+      },
+      "fitted_adequacy": {
+        "folders": [
+          {
+            "cohort": "Dataset1_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 0,
+              "harvest_rows": 12,
+              "multivalue_weeks": 5,
+              "supported_weeks": 7,
+              "total_weeks": 7
+            },
+            "family": "1",
+            "fold": "all_calibration",
+            "folder": "1",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -0.08991071428571429,
+                "mae_pp": 0.417359693877551,
+                "n": 7,
+                "rmse_pp": 0.5165784783539374
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.22142857142857142,
+                "mae_pp": 0.42,
+                "n": 7,
+                "rmse_pp": 0.5547972602672079
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.491428571428571,
+                "mae_pp": 6.491428571428571,
+                "n": 7,
+                "rmse_pp": 6.511329686455316
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.591428571428572,
+                "mae_pp": 5.591428571428572,
+                "n": 7,
+                "rmse_pp": 5.614520714819998
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.691428571428571,
+                "mae_pp": 4.691428571428571,
+                "n": 7,
+                "rmse_pp": 4.718926936134043
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.101517857142857,
+              "cohort_weighted_median": 10.97,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "cohort": "Dataset2_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 0,
+              "harvest_rows": 12,
+              "multivalue_weeks": 5,
+              "supported_weeks": 7,
+              "total_weeks": 7
+            },
+            "family": "2",
+            "fold": "all_calibration",
+            "folder": "2",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 0.22294642857142857,
+                "mae_pp": 0.27965561224489793,
+                "n": 7,
+                "rmse_pp": 0.3385307507397645
+              },
+              "cohort_weighted_median": {
+                "bias_pp": 0.09142857142857143,
+                "mae_pp": 0.22285714285714286,
+                "n": 7,
+                "rmse_pp": 0.2706605676066295
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.178571428571429,
+                "mae_pp": 6.178571428571429,
+                "n": 7,
+                "rmse_pp": 6.183821056364977
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.2785714285714285,
+                "mae_pp": 5.2785714285714285,
+                "n": 7,
+                "rmse_pp": 5.284715156535334
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.378571428571429,
+                "mae_pp": 4.378571428571429,
+                "n": 7,
+                "rmse_pp": 4.385976027554838
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.101517857142857,
+              "cohort_weighted_median": 10.97,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "cohort": "Dataset3_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 6,
+              "harvest_rows": 16,
+              "multivalue_weeks": 2,
+              "supported_weeks": 8,
+              "total_weeks": 8
+            },
+            "family": "3",
+            "fold": "all_calibration",
+            "folder": "3",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -1.2109821428571428,
+                "mae_pp": 1.5117410714285715,
+                "n": 8,
+                "rmse_pp": 1.6279040206102071
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -1.3425,
+                "mae_pp": 1.585,
+                "n": 8,
+                "rmse_pp": 1.7279756942735045
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -7.6125,
+                "mae_pp": 7.6125,
+                "n": 8,
+                "rmse_pp": 7.689847202643236
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -6.7125,
+                "mae_pp": 6.7125,
+                "n": 8,
+                "rmse_pp": 6.8000919111435545
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -5.8125,
+                "mae_pp": 5.8125,
+                "n": 8,
+                "rmse_pp": 5.913438086257435
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.101517857142857,
+              "cohort_weighted_median": 10.97,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "cohort": "Dataset4_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 0,
+              "harvest_rows": 12,
+              "multivalue_weeks": 5,
+              "supported_weeks": 7,
+              "total_weeks": 7
+            },
+            "family": "4",
+            "fold": "all_calibration",
+            "folder": "4",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 1.0779464285714286,
+                "mae_pp": 1.1203698979591836,
+                "n": 7,
+                "rmse_pp": 1.2275274355022434
+              },
+              "cohort_weighted_median": {
+                "bias_pp": 0.9464285714285714,
+                "mae_pp": 1.0264285714285715,
+                "n": 7,
+                "rmse_pp": 1.113814231753726
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -5.323571428571428,
+                "mae_pp": 5.323571428571428,
+                "n": 7,
+                "rmse_pp": 5.355862942341118
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -4.423571428571429,
+                "mae_pp": 4.423571428571429,
+                "n": 7,
+                "rmse_pp": 4.462380450579521
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -3.5235714285714286,
+                "mae_pp": 3.5235714285714286,
+                "n": 7,
+                "rmse_pp": 3.5721717083989275
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.101517857142857,
+              "cohort_weighted_median": 10.97,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "3": 8,
+              "4": 7
+            }
+          }
+        ],
+        "summaries": {
+          "cohort_weighted_mean": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.2109821428571428,
+                1.0779464285714286
+              ],
+              "mae_pp": [
+                0.27965561224489793,
+                1.5117410714285715
+              ],
+              "rmse_pp": [
+                0.3385307507397645,
+                1.6279040206102071
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": 0.0,
+              "mae_pp": 0.832281568877551,
+              "rmse_pp": 0.9276351713015382
+            },
+            "folders": 4,
+            "weeks": 29
+          },
+          "cohort_weighted_median": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.3425,
+                0.9464285714285714
+              ],
+              "mae_pp": [
+                0.22285714285714286,
+                1.585
+              ],
+              "rmse_pp": [
+                0.2706605676066295,
+                1.7279756942735045
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.13151785714285713,
+              "mae_pp": 0.8135714285714286,
+              "rmse_pp": 0.916811938475267
+            },
+            "folders": 4,
+            "weeks": 29
+          },
+          "fixed_4.7_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -7.6125,
+                -5.323571428571428
+              ],
+              "mae_pp": [
+                5.323571428571428,
+                7.6125
+              ],
+              "rmse_pp": [
+                5.355862942341118,
+                7.689847202643236
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -6.401517857142857,
+              "mae_pp": 6.401517857142857,
+              "rmse_pp": 6.435215221951162
+            },
+            "folders": 4,
+            "weeks": 29
+          },
+          "fixed_5.6_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -6.7125,
+                -4.423571428571429
+              ],
+              "mae_pp": [
+                4.423571428571429,
+                6.7125
+              ],
+              "rmse_pp": [
+                4.462380450579521,
+                6.8000919111435545
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -5.501517857142857,
+              "mae_pp": 5.501517857142857,
+              "rmse_pp": 5.540427058269602
+            },
+            "folders": 4,
+            "weeks": 29
+          },
+          "fixed_6.5_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -5.8125,
+                -3.5235714285714286
+              ],
+              "mae_pp": [
+                3.5235714285714286,
+                5.8125
+              ],
+              "rmse_pp": [
+                3.5721717083989275,
+                5.913438086257435
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -4.601517857142857,
+              "mae_pp": 4.601517857142857,
+              "rmse_pp": 4.647628189586311
+            },
+            "folders": 4,
+            "weeks": 29
+          },
+          "selected": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.3425,
+                0.9464285714285714
+              ],
+              "mae_pp": [
+                0.22285714285714286,
+                1.585
+              ],
+              "rmse_pp": [
+                0.2706605676066295,
+                1.7279756942735045
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.13151785714285713,
+              "mae_pp": 0.8135714285714286,
+              "rmse_pp": 0.916811938475267
+            },
+            "folders": 4,
+            "weeks": 29
+          }
+        }
+      },
+      "nested_calibration": {
+        "folders": [
+          {
+            "cohort": "Dataset1_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 0,
+              "harvest_rows": 12,
+              "multivalue_weeks": 5,
+              "supported_weeks": 7,
+              "total_weeks": 7
+            },
+            "family": "1",
+            "fold": "exclude_family_1",
+            "folder": "1",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -0.11988095238095238,
+                "mae_pp": 0.41307823129251703,
+                "n": 7,
+                "rmse_pp": 0.5226287692988841
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.24142857142857144,
+                "mae_pp": 0.42857142857142855,
+                "n": 7,
+                "rmse_pp": 0.5630782741832105
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.491428571428571,
+                "mae_pp": 6.491428571428571,
+                "n": 7,
+                "rmse_pp": 6.511329686455316
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.591428571428572,
+                "mae_pp": 5.591428571428572,
+                "n": 7,
+                "rmse_pp": 5.614520714819998
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.691428571428571,
+                "mae_pp": 4.691428571428571,
+                "n": 7,
+                "rmse_pp": 4.718926936134043
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.07154761904762,
+              "cohort_weighted_median": 10.95,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "2": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "cohort": "Dataset2_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 0,
+              "harvest_rows": 12,
+              "multivalue_weeks": 5,
+              "supported_weeks": 7,
+              "total_weeks": 7
+            },
+            "family": "2",
+            "fold": "exclude_family_2",
+            "folder": "2",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 0.2972619047619048,
+                "mae_pp": 0.3327380952380952,
+                "n": 7,
+                "rmse_pp": 0.39148767439901505
+              },
+              "cohort_weighted_median": {
+                "bias_pp": 0.12142857142857143,
+                "mae_pp": 0.2357142857142857,
+                "n": 7,
+                "rmse_pp": 0.28221066093054875
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.178571428571429,
+                "mae_pp": 6.178571428571429,
+                "n": 7,
+                "rmse_pp": 6.183821056364977
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.2785714285714285,
+                "mae_pp": 5.2785714285714285,
+                "n": 7,
+                "rmse_pp": 5.284715156535334
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.378571428571429,
+                "mae_pp": 4.378571428571429,
+                "n": 7,
+                "rmse_pp": 4.385976027554838
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.175833333333333,
+              "cohort_weighted_median": 11.0,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_mean",
+            "training_folders": {
+              "1": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "cohort": "Dataset3_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 6,
+              "harvest_rows": 16,
+              "multivalue_weeks": 2,
+              "supported_weeks": 8,
+              "total_weeks": 8
+            },
+            "family": "3",
+            "fold": "exclude_family_3",
+            "folder": "3",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -1.614642857142857,
+                "mae_pp": 1.7891071428571428,
+                "n": 8,
+                "rmse_pp": 1.9469630982949957
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -1.5875,
+                "mae_pp": 1.76875,
+                "n": 8,
+                "rmse_pp": 1.924512925391773
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -7.6125,
+                "mae_pp": 7.6125,
+                "n": 8,
+                "rmse_pp": 7.689847202643236
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -6.7125,
+                "mae_pp": 6.7125,
+                "n": 8,
+                "rmse_pp": 6.8000919111435545
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -5.8125,
+                "mae_pp": 5.8125,
+                "n": 8,
+                "rmse_pp": 5.913438086257435
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 10.697857142857142,
+              "cohort_weighted_median": 10.725,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "4": 7
+            }
+          },
+          {
+            "cohort": "Dataset4_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 0,
+              "harvest_rows": 12,
+              "multivalue_weeks": 5,
+              "supported_weeks": 7,
+              "total_weeks": 7
+            },
+            "family": "4",
+            "fold": "exclude_family_4",
+            "folder": "4",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 1.4372619047619049,
+                "mae_pp": 1.4372619047619049,
+                "n": 7,
+                "rmse_pp": 1.5526032606305562
+              },
+              "cohort_weighted_median": {
+                "bias_pp": 1.0214285714285714,
+                "mae_pp": 1.08,
+                "n": 7,
+                "rmse_pp": 1.1782068700238633
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -5.323571428571428,
+                "mae_pp": 5.323571428571428,
+                "n": 7,
+                "rmse_pp": 5.355862942341118
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -4.423571428571429,
+                "mae_pp": 4.423571428571429,
+                "n": 7,
+                "rmse_pp": 4.462380450579521
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -3.5235714285714286,
+                "mae_pp": 3.5235714285714286,
+                "n": 7,
+                "rmse_pp": 3.5721717083989275
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.460833333333333,
+              "cohort_weighted_median": 11.045,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "3": 8
+            }
+          }
+        ],
+        "summaries": {
+          "cohort_weighted_mean": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.614642857142857,
+                1.4372619047619049
+              ],
+              "mae_pp": [
+                0.3327380952380952,
+                1.7891071428571428
+              ],
+              "rmse_pp": [
+                0.39148767439901505,
+                1.9469630982949957
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": 0.0,
+              "mae_pp": 0.9930463435374149,
+              "rmse_pp": 1.1034207006558627
+            },
+            "folders": 4,
+            "weeks": 29
+          },
+          "cohort_weighted_median": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.5875,
+                1.0214285714285714
+              ],
+              "mae_pp": [
+                0.2357142857142857,
+                1.76875
+              ],
+              "rmse_pp": [
+                0.28221066093054875,
+                1.924512925391773
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.17151785714285714,
+              "mae_pp": 0.8782589285714286,
+              "rmse_pp": 0.9870021826323488
+            },
+            "folders": 4,
+            "weeks": 29
+          },
+          "fixed_4.7_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -7.6125,
+                -5.323571428571428
+              ],
+              "mae_pp": [
+                5.323571428571428,
+                7.6125
+              ],
+              "rmse_pp": [
+                5.355862942341118,
+                7.689847202643236
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -6.401517857142857,
+              "mae_pp": 6.401517857142857,
+              "rmse_pp": 6.435215221951162
+            },
+            "folders": 4,
+            "weeks": 29
+          },
+          "fixed_5.6_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -6.7125,
+                -4.423571428571429
+              ],
+              "mae_pp": [
+                4.423571428571429,
+                6.7125
+              ],
+              "rmse_pp": [
+                4.462380450579521,
+                6.8000919111435545
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -5.501517857142857,
+              "mae_pp": 5.501517857142857,
+              "rmse_pp": 5.540427058269602
+            },
+            "folders": 4,
+            "weeks": 29
+          },
+          "fixed_6.5_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -5.8125,
+                -3.5235714285714286
+              ],
+              "mae_pp": [
+                3.5235714285714286,
+                5.8125
+              ],
+              "rmse_pp": [
+                3.5721717083989275,
+                5.913438086257435
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -4.601517857142857,
+              "mae_pp": 4.601517857142857,
+              "rmse_pp": 4.647628189586311
+            },
+            "folders": 4,
+            "weeks": 29
+          },
+          "selected": {
+            "between_folder_range": {
+              "bias_pp": [
+                -1.5875,
+                1.0214285714285714
+              ],
+              "mae_pp": [
+                0.3327380952380952,
+                1.76875
+              ],
+              "rmse_pp": [
+                0.39148767439901505,
+                1.924512925391773
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.12755952380952382,
+              "mae_pp": 0.902514880952381,
+              "rmse_pp": 1.0143214359994654
+            },
+            "folders": 4,
+            "weeks": 29
+          }
+        }
+      },
+      "published_role_challenge": {
+        "folders": [
+          {
+            "cohort": "Dataset1a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 2,
+              "harvest_rows": 12,
+              "multivalue_weeks": 4,
+              "supported_weeks": 6,
+              "total_weeks": 6
+            },
+            "family": "1",
+            "fold": "all_calibration",
+            "folder": "1a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": 0.1256845238095238,
+                "mae_pp": 0.29967261904761905,
+                "n": 6,
+                "rmse_pp": 0.3514850472127024
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.005833333333333334,
+                "mae_pp": 0.26416666666666666,
+                "n": 6,
+                "rmse_pp": 0.32829737535756615
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.275833333333333,
+                "mae_pp": 6.275833333333333,
+                "n": 6,
+                "rmse_pp": 6.284411600672466
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.3758333333333335,
+                "mae_pp": 5.3758333333333335,
+                "n": 6,
+                "rmse_pp": 5.385845260185876
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -4.475833333333333,
+                "mae_pp": 4.475833333333333,
+                "n": 6,
+                "rmse_pp": 4.487853514394901
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.101517857142857,
+              "cohort_weighted_median": 10.97,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "cohort": "Dataset2a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 6,
+              "harvest_rows": 12,
+              "multivalue_weeks": 0,
+              "supported_weeks": 6,
+              "total_weeks": 6
+            },
+            "family": "2",
+            "fold": "all_calibration",
+            "folder": "2a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -0.39848214285714284,
+                "mae_pp": 0.5,
+                "n": 6,
+                "rmse_pp": 0.6393653245023696
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -0.53,
+                "mae_pp": 0.53,
+                "n": 6,
+                "rmse_pp": 0.7286288492778749
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -6.8,
+                "mae_pp": 6.8,
+                "n": 6,
+                "rmse_pp": 6.818357573492315
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -5.9,
+                "mae_pp": 5.9,
+                "n": 6,
+                "rmse_pp": 5.921148537234985
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -5.0,
+                "mae_pp": 5.0,
+                "n": 6,
+                "rmse_pp": 5.024937810560445
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.101517857142857,
+              "cohort_weighted_median": 10.97,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "3": 8,
+              "4": 7
+            }
+          },
+          {
+            "cohort": "Dataset3a_Red",
+            "coverage": {
+              "duplicate_fraction_rows": 4,
+              "harvest_rows": 15,
+              "multivalue_weeks": 3,
+              "supported_weeks": 8,
+              "total_weeks": 8
+            },
+            "family": "3",
+            "fold": "all_calibration",
+            "folder": "3a",
+            "metrics": {
+              "cohort_weighted_mean": {
+                "bias_pp": -2.023482142857143,
+                "mae_pp": 2.023482142857143,
+                "n": 8,
+                "rmse_pp": 2.125171753638217
+              },
+              "cohort_weighted_median": {
+                "bias_pp": -2.155,
+                "mae_pp": 2.155,
+                "n": 8,
+                "rmse_pp": 2.2507554287394265
+              },
+              "fixed_4.7_pct": {
+                "bias_pp": -8.425,
+                "mae_pp": 8.425,
+                "n": 8,
+                "rmse_pp": 8.450000000000001
+              },
+              "fixed_5.6_pct": {
+                "bias_pp": -7.525,
+                "mae_pp": 7.525,
+                "n": 8,
+                "rmse_pp": 7.552979544524134
+              },
+              "fixed_6.5_pct": {
+                "bias_pp": -6.625,
+                "mae_pp": 6.625,
+                "n": 8,
+                "rmse_pp": 6.656763477847174
+              }
+            },
+            "predictions_pct": {
+              "cohort_weighted_mean": 11.101517857142857,
+              "cohort_weighted_median": 10.97,
+              "fixed_4.7_pct": 4.7,
+              "fixed_5.6_pct": 5.6,
+              "fixed_6.5_pct": 6.5
+            },
+            "selected_estimator": "cohort_weighted_median",
+            "training_folders": {
+              "1": 7,
+              "2": 7,
+              "3": 8,
+              "4": 7
+            }
+          }
+        ],
+        "summaries": {
+          "cohort_weighted_mean": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.023482142857143,
+                0.1256845238095238
+              ],
+              "mae_pp": [
+                0.29967261904761905,
+                2.023482142857143
+              ],
+              "rmse_pp": [
+                0.3514850472127024,
+                2.125171753638217
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.7654265873015873,
+              "mae_pp": 0.9410515873015873,
+              "rmse_pp": 1.0386740417844298
+            },
+            "folders": 3,
+            "weeks": 20
+          },
+          "cohort_weighted_median": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.155,
+                -0.005833333333333334
+              ],
+              "mae_pp": [
+                0.26416666666666666,
+                2.155
+              ],
+              "rmse_pp": [
+                0.32829737535756615,
+                2.2507554287394265
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.8969444444444444,
+              "mae_pp": 0.9830555555555556,
+              "rmse_pp": 1.1025605511249559
+            },
+            "folders": 3,
+            "weeks": 20
+          },
+          "fixed_4.7_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -8.425,
+                -6.275833333333333
+              ],
+              "mae_pp": [
+                6.275833333333333,
+                8.425
+              ],
+              "rmse_pp": [
+                6.284411600672466,
+                8.450000000000001
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -7.166944444444445,
+              "mae_pp": 7.166944444444445,
+              "rmse_pp": 7.184256391388261
+            },
+            "folders": 3,
+            "weeks": 20
+          },
+          "fixed_5.6_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -7.525,
+                -5.3758333333333335
+              ],
+              "mae_pp": [
+                5.3758333333333335,
+                7.525
+              ],
+              "rmse_pp": [
+                5.385845260185876,
+                7.552979544524134
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -6.266944444444444,
+              "mae_pp": 6.266944444444444,
+              "rmse_pp": 6.286657780648332
+            },
+            "folders": 3,
+            "weeks": 20
+          },
+          "fixed_6.5_pct": {
+            "between_folder_range": {
+              "bias_pp": [
+                -6.625,
+                -4.475833333333333
+              ],
+              "mae_pp": [
+                4.475833333333333,
+                6.625
+              ],
+              "rmse_pp": [
+                4.487853514394901,
+                6.656763477847174
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -5.366944444444444,
+              "mae_pp": 5.366944444444444,
+              "rmse_pp": 5.389851600934174
+            },
+            "folders": 3,
+            "weeks": 20
+          },
+          "selected": {
+            "between_folder_range": {
+              "bias_pp": [
+                -2.155,
+                -0.005833333333333334
+              ],
+              "mae_pp": [
+                0.26416666666666666,
+                2.155
+              ],
+              "rmse_pp": [
+                0.32829737535756615,
+                2.2507554287394265
+              ]
+            },
+            "equal_folder_mean": {
+              "bias_pp": -0.8969444444444444,
+              "mae_pp": 0.9830555555555556,
+              "rmse_pp": 1.1025605511249559
+            },
+            "folders": 3,
+            "weeks": 20
+          }
+        }
+      }
+    }
+  },
+  "candidate_code_revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+  "cultivar": "F12414 Red",
+  "dataset_doi": "10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c.v1",
+  "endpoint_id": "dwarf_red_ripe_fruit_dmc",
+  "gate": {
+    "checks": [
+      {
+        "calendar": "Monday",
+        "cohort": "Dataset1a_Red",
+        "folder": "1a",
+        "limit_pp": 1.0,
+        "mae_pp": 0.2757142857142857,
+        "met": true,
+        "n": 7,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "published_role_challenge"
+      },
+      {
+        "calendar": "Monday",
+        "cohort": "Dataset2a_Red",
+        "folder": "2a",
+        "limit_pp": 1.0,
+        "mae_pp": 0.57,
+        "met": true,
+        "n": 7,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "published_role_challenge"
+      },
+      {
+        "calendar": "Monday",
+        "cohort": "Dataset3a_Red",
+        "folder": "3a",
+        "limit_pp": 1.0,
+        "mae_pp": 2.1255555555555556,
+        "met": false,
+        "n": 9,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "published_role_challenge"
+      },
+      {
+        "calendar": "Monday",
+        "cohort": "Dataset1a_Red",
+        "folder": "1a",
+        "limit_pp": 1.0,
+        "mae_pp": 0.23735449735449735,
+        "met": true,
+        "n": 7,
+        "selected_estimator": "cohort_weighted_mean",
+        "stage": "family_excluded_challenge"
+      },
+      {
+        "calendar": "Monday",
+        "cohort": "Dataset2a_Red",
+        "folder": "2a",
+        "limit_pp": 1.0,
+        "mae_pp": 0.4817592592592593,
+        "met": true,
+        "n": 7,
+        "selected_estimator": "cohort_weighted_mean",
+        "stage": "family_excluded_challenge"
+      },
+      {
+        "calendar": "Monday",
+        "cohort": "Dataset3a_Red",
+        "folder": "3a",
+        "limit_pp": 1.0,
+        "mae_pp": 2.1555555555555554,
+        "met": false,
+        "n": 9,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "family_excluded_challenge"
+      },
+      {
+        "calendar": "Thursday",
+        "cohort": "Dataset1a_Red",
+        "folder": "1a",
+        "limit_pp": 1.0,
+        "mae_pp": 0.26416666666666666,
+        "met": true,
+        "n": 6,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "published_role_challenge"
+      },
+      {
+        "calendar": "Thursday",
+        "cohort": "Dataset2a_Red",
+        "folder": "2a",
+        "limit_pp": 1.0,
+        "mae_pp": 0.53,
+        "met": true,
+        "n": 6,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "published_role_challenge"
+      },
+      {
+        "calendar": "Thursday",
+        "cohort": "Dataset3a_Red",
+        "folder": "3a",
+        "limit_pp": 1.0,
+        "mae_pp": 2.155,
+        "met": false,
+        "n": 8,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "published_role_challenge"
+      },
+      {
+        "calendar": "Thursday",
+        "cohort": "Dataset1a_Red",
+        "folder": "1a",
+        "limit_pp": 1.0,
+        "mae_pp": 0.26416666666666666,
+        "met": true,
+        "n": 6,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "family_excluded_challenge"
+      },
+      {
+        "calendar": "Thursday",
+        "cohort": "Dataset2a_Red",
+        "folder": "2a",
+        "limit_pp": 1.0,
+        "mae_pp": 0.5,
+        "met": true,
+        "n": 6,
+        "selected_estimator": "cohort_weighted_mean",
+        "stage": "family_excluded_challenge"
+      },
+      {
+        "calendar": "Thursday",
+        "cohort": "Dataset3a_Red",
+        "folder": "3a",
+        "limit_pp": 1.0,
+        "mae_pp": 2.4,
+        "met": false,
+        "n": 8,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "family_excluded_challenge"
+      }
+    ],
+    "disposition": "retrospective_only",
+    "failed_checks": [
+      {
+        "calendar": "Monday",
+        "cohort": "Dataset3a_Red",
+        "folder": "3a",
+        "limit_pp": 1.0,
+        "mae_pp": 2.1255555555555556,
+        "met": false,
+        "n": 9,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "published_role_challenge"
+      },
+      {
+        "calendar": "Monday",
+        "cohort": "Dataset3a_Red",
+        "folder": "3a",
+        "limit_pp": 1.0,
+        "mae_pp": 2.1555555555555554,
+        "met": false,
+        "n": 9,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "family_excluded_challenge"
+      },
+      {
+        "calendar": "Thursday",
+        "cohort": "Dataset3a_Red",
+        "folder": "3a",
+        "limit_pp": 1.0,
+        "mae_pp": 2.155,
+        "met": false,
+        "n": 8,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "published_role_challenge"
+      },
+      {
+        "calendar": "Thursday",
+        "cohort": "Dataset3a_Red",
+        "folder": "3a",
+        "limit_pp": 1.0,
+        "mae_pp": 2.4,
+        "met": false,
+        "n": 8,
+        "selected_estimator": "cohort_weighted_median",
+        "stage": "family_excluded_challenge"
+      }
+    ],
+    "met": false,
+    "monday_all_calibration_fit": {
+      "dmc_fraction": 0.1093,
+      "estimator": "cohort_weighted_median",
+      "locked_for_native_review": false,
+      "parameter_exact_pct": "1093/100",
+      "parameter_pct": 10.93
+    },
+    "required_checks": 12
+  },
+  "high_dli_selection": "none; alternative and baseline challenge scores are diagnostics",
+  "identifiability": "One constant per cultivar is estimable from grouped observed assays. No independently replicated treatment environments identify a temperature/DLI effect or cultivar-by-environment interaction. Preserve selection changes under family deletion and week origin. Group-deletion spread is descriptive.",
+  "schema_version": 1,
+  "source": "Righini 4TU dwarf tomato v1",
+  "target": "Whole ripe fruit dry matter content from production DMC, percent of fresh mass, scored in percentage points",
+  "units": "percentage points for error; percent fresh mass for predicted and observed DMC"
+}
