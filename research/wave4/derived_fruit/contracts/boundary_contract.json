@@ -16,6 +16,7 @@
     "maximum_nested_containers_including_root": 3,
     "record_keys": "exact; duplicate, missing and unknown keys rejected",
     "number_format": "finite binary64 JSON numbers only; reject overflow and nonzero literals rounded to zero; normalize signed zero",
+    "exact_number_basis": "binary64 inputs denote exact dyadic rationals; authored decimal material mass constants denote exact rationals for certification",
     "initial_time_min": 0,
     "final_time": "last forcing end_min",
     "samples": {
@@ -173,7 +174,7 @@
     ],
     "time_unit": "elapsed min",
     "time_field": "time_min",
-    "time_representation": "binary64; retain proven mathematical chronology in row order on rounding collision; record certified brackets for localized events",
+    "time_representation": "binary64; one row per distinct mathematical time; distinct times with the same reported minute retain separate chronologically ordered rows; record certified brackets for localized events",
     "constituent_fields": [
       "sucrose_umol",
       "hexose_umol",
