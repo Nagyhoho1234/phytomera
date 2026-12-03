@@ -279,7 +279,9 @@ Request parse_request(std::string_view source) {
 
   const auto& root = document.root;
   require_keys(root, {"contract", "opening", "parameters", "forcing", "sample_minutes"}, "request");
-  if (root.at("contract") != contract_id) throw InvalidRequest("contract must be derived-fruit/1");
+  const auto& contract = root.at("contract");
+  if (!contract.is_string() || std::string_view(contract.get_ref<const std::string&>()) != contract_id)
+    throw InvalidRequest("contract must be derived-fruit/1");
 
   const auto& opening = root.at("opening");
   require_keys(opening, {"sucrose_umol", "hexose_umol", "repeat_umol", "water_g"}, "opening");
