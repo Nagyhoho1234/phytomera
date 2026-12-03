@@ -102,7 +102,8 @@ namespace CropSim.Runtime
                 _fileScenario = null;
                 try
                 {
-                    if (!string.IsNullOrWhiteSpace(_path.value)) _fileScenario = ResearchScenarioDraft.Open(_path.value.Trim());
+                    if (!string.IsNullOrWhiteSpace(_path.value))
+                        _fileScenario = ResearchScenarioDraft.Open(NormalizeScenarioPath(_path.value));
                 }
                 catch (Exception error) when (error is IOException || error is InvalidDataException
                     || error is ArgumentException || error is UnauthorizedAccessException || error is FormatException)
@@ -112,6 +113,8 @@ namespace CropSim.Runtime
             }
             _filePreflight.text = ResearchDraftEditor.Preflight(_fileScenario, _day.value, _output);
         }
+
+        internal static string NormalizeScenarioPath(string enteredPath) => Path.GetFullPath(enteredPath.Trim().Trim('"'));
 
         void AddExample(VisualElement row, string label, string filename)
         {

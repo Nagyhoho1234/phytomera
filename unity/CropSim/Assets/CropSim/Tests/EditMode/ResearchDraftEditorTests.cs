@@ -115,7 +115,7 @@ namespace CropSim.Tests
             string source = Path.Combine(_output, "parallel-beams.json");
             File.WriteAllText(source, scenario.ToString());
             var panel = Mount();
-            panel.Q<TextField>("research-scenario-path").value = source;
+            panel.Q<TextField>("research-scenario-path").value = "\"" + source + "\"";
             Submit(panel, "research-draft-open");
             Submit(panel, "research-draft-interval-0-beam-0-remove");
             Assert.That(panel.Q<TextField>(Beam).value, Is.EqualTo("300"));
@@ -154,7 +154,7 @@ namespace CropSim.Tests
             Assert.That(launched.hash, Is.EqualTo(opened.Saved.Sha256));
 
             launched = default;
-            panel.Q<TextField>("research-scenario-path").value = savedPath;
+            panel.Q<TextField>("research-scenario-path").value = "  \"" + savedPath + "\"  ";
             Submit(panel, "research-start-native");
             Assert.That(launched.path, Is.EqualTo(savedPath));
             Assert.That(launched.hash, Is.EqualTo(opened.Saved.Sha256));

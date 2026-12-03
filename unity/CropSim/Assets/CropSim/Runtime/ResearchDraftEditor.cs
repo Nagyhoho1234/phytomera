@@ -89,8 +89,8 @@ namespace CropSim.Runtime
                 () => Navigate(() => ResearchScenarioDraft.NewWholePlant(_templatePath), true)));
             actions.Add(Button("Open scenario JSON", "research-draft-open", () =>
             {
-                string source = _path.value.Trim();
-                Navigate(() => ResearchScenarioDraft.Open(source));
+                string source = _path.value;
+                Navigate(() => ResearchScenarioDraft.Open(ResearchExecutionPanel.NormalizeScenarioPath(source)));
             }));
             Add(actions);
             Add(BuildCatalog());
@@ -716,7 +716,7 @@ namespace CropSim.Runtime
         {
             if (string.IsNullOrWhiteSpace(enteredPath)) return false;
             string path;
-            try { path = Path.GetFullPath(enteredPath.Trim()); }
+            try { path = ResearchExecutionPanel.NormalizeScenarioPath(enteredPath); }
             catch (Exception error) when (error is ArgumentException || error is NotSupportedException || error is IOException)
             {
                 return false;
