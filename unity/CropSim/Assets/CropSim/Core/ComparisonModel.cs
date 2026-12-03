@@ -83,6 +83,7 @@ namespace CropSim.Core
                 case "leaf_area_m2": return "Leaf area (m²)";
                 case "biomass_g": case "fresh_biomass_g": return "Fresh biomass (g)";
                 case "dry_biomass_g": return "Dry biomass (gDM)";
+                case "carbon_g": return "Cumulative assimilated dry matter (gDM, legacy S alias)";
                 case "harvest_g": return "Fresh harvest (g)";
                 case "harvest_dry_g": return "Dry harvest (gDM)";
                 case "temperature_degC": return "Temperature (°C)";

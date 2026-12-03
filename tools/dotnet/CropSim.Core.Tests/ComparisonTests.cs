@@ -44,6 +44,7 @@ static class ComparisonTests
         Assert(differences.Any(delta => delta.Path == "/overrides/a~1b"));
         Assert(differences.Single(delta => delta.Path == "/seed").A == ulong.MaxValue.ToString(CultureInfo.InvariantCulture));
         Assert(differences.Single(delta => delta.Path == "/management/events").B.Contains("\"day\":41"));
+        Assert(ComparisonModel.MetricLabel("carbon_g") == "Cumulative assimilated dry matter (gDM, legacy S alias)");
     }
 
     static void Manifest()
