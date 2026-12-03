@@ -167,3 +167,45 @@ TEST_CASE("yield daily disaggregation conserves radiation", "[yield]") {
   for (const auto& h : f.v) sum += h.par * 3600.0;
   CHECK_THAT(sum, Catch::Matchers::WithinRel(12.0e6 * 0.78 * 2.3, 1e-9));
 }
+
+TEST_CASE("yield Eq. 9.10-9.13: net assimilation equals the Farquhar J(C-G)/(4(C+2G)) rate", "[yield]") {
+  // gross_mode 1 [D]: P = J C/(4(C+2G)), R = P G/C, so P - R = J (C - G)/(4 (C + 2G)): photorespiration counted once.
+  const auto lp = load_params(params_path());
+  auto p = lp.p;
+  VanthoorState s;
+  s.c_leaf = 2.5 / p.sla;
+  s.c_buf = 5000.0;
+  s.t_can24 = 20.0;
+  HourlyForcing f;
+  f.t_can = 20.0;
+  f.par = 600.0;
+  f.co2 = 370.0;
+  f.par_is_absorbed = true;
+  VanthoorState d;
+  Fluxes fl1, fl0;
+  p.gross_mode = 1;
+  derivatives(p, s, f, d, &fl1);
+  p.gross_mode = 0;
+  derivatives(p, s, f, d, &fl0);
+  const double c = p.eta_co2air_stom * f.co2;
+  const double gamma = 0.4 * p.c_gamma * 20.0 + 20.0 * p.c_gamma * 0.6;  // Eq. 9.23 at LAI 2.5
+  const double j = fl1.p * 4.0 * (c + 2.0 * gamma) / c;                  // invert the gross form
+  CHECK_THAT(fl1.p - fl1.r, Catch::Matchers::WithinRel(j * (c - gamma) / (4.0 * (c + 2.0 * gamma)), 1e-12));
+  CHECK_THAT(fl0.p, Catch::Matchers::WithinRel(fl1.p - fl1.r, 1e-12));  // printed Eq. 9.12 already equals that net rate
+  CHECK_THAT((fl1.p - fl1.r) / (fl0.p - fl0.r), Catch::Matchers::WithinRel(c / (c - gamma), 1e-12));
+}
+
+TEST_CASE("yield RGR rules of Eq. 9.45 close carbon and order maintenance", "[yield]") {
+  const auto lp = load_params(params_path());
+  double dm[3] = {0, 0, 0};
+  for (int mode = 0; mode < 3; ++mode) {
+    auto p = lp.p;
+    p.rgr_mode = mode;
+    const auto res = run(p, chamber(20.0, 315.0, 1000.0), adams(120));
+    for (const auto& f : res.frames) CHECK(f.carbon_residual < 1e-10);
+    dm[mode] = res.frames.back().dm_har_g_m2;
+  }
+  // constant 3e-6 s-1 gives (1 - exp(-c_RGR RGR)) ~ 1: the largest maintenance and the smallest yield
+  CHECK(dm[0] < dm[1]);
+  CHECK(dm[0] < dm[2]);
+}
