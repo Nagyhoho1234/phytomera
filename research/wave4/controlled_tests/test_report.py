@@ -304,7 +304,7 @@ def test_si_light_boundaries_and_slope():
     assert report.leaf_rate(1e9) == pytest.approx(27)
 
 
-def test_missing_cells_receipt_escape_and_report_no_clobber(tmp_path):
+def test_missing_cells_receipt_escape_and_report_no_clobber(tmp_path, capsys):
     run_root = tmp_path / "runs"
     run_root.mkdir()
     manifest = run_root / "manifest.json"
@@ -315,7 +315,16 @@ def test_missing_cells_receipt_escape_and_report_no_clobber(tmp_path):
     assert len(result["cells"]) == 36
     assert all(counts["inconclusive"] == 12 for counts in result["coverage_by_depth"].values())
     assert all(row["value"] is None for row in result["dat80_endpoints"])
-    assert "Synthetic demonstration" in (output / "index.html").read_text(encoding="utf-8")
+    html = (output / "index.html").read_text(encoding="utf-8")
+    assert "Synthetic demonstration" in html
+    assert "no completed bundle evidence" in html
+    assert "continuum error bound and whole-trajectory agreement require separate evidence" in html
+    manifest.write_text(json.dumps({"schema_version": "controlled-experiment-1", "synthetic": False,
+                                    "build": None, "cases": [], "runs": []}), encoding="utf-8")
+    real_plan = tmp_path / "real-plan"
+    report.main(["--manifest", str(manifest), "--out", str(real_plan)])
+    assert "Wrote coverage report" in capsys.readouterr().out
+    assert "Experiment plan · no completed bundle evidence" in (real_plan / "index.html").read_text(encoding="utf-8")
     assert (output / "days.csv").read_text(encoding="utf-8").count("\n") == 1
     with pytest.raises(report.EvidenceError, match="output root already exists"):
         report.build_report(manifest, output)

@@ -1175,10 +1175,18 @@ def table(headers, rows, links=None):
     return "".join(lines + ["</tbody></table>"])
 
 
+def has_completed_bundle(report):
+    return any(run.get("status") == "completed" and run.get("audited_through_dat") is not None
+               for run in report["evidence_receipts"])
+
+
 def report_html(report, links):
     heading = "W4 controlled comparison"
-    qualifier = ("Synthetic demonstration · fabricated fixture evidence" if report["synthetic"]
-                 else "Archived experiment evidence")
+    completed_bundle = has_completed_bundle(report)
+    qualifier = "Archived experiment evidence" if completed_bundle else "Experiment plan · no completed bundle evidence"
+    if report["synthetic"]:
+        qualifier = ("Synthetic demonstration · fabricated fixture evidence" if completed_bundle
+                     else "Synthetic demonstration · experiment plan with no completed bundle evidence")
     coverage = [{"depth": depth, **counts} for depth, counts in report["coverage_by_depth"].items()]
     parts = ["""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1200,7 +1208,9 @@ summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
     f'<p class="eyebrow">{html.escape(qualifier)}</p><h1>{heading}</h1>',
     "<p>DAT 80 is the endpoint. Depth 1 provides regression coverage. Depth 4 is the baseline "
     "and depth 5 is the reference for local magnitude and direction decisions. Within-band "
-    "contrast directions are unresolved.</p>",
+    "contrast directions are unresolved. Local agreement applies to each named quantity at "
+    "these two depths. Empirical accuracy, a continuum error bound and whole-trajectory "
+    "agreement require separate evidence.</p>",
     "<p>Attached plus removed fruit is a standing stock plus cumulative exported stock. "
     "Ripe attached fruit is recorded as a separate count. The modeled Beer and leaf gross "
     "diagnostics accompany the gross selected for the carbohydrate ledger.</p>",
@@ -1333,7 +1343,10 @@ def main(argv=None):
         report = build_report(args.manifest, args.out)
     except (EvidenceError, OSError, KeyError, TypeError, ValueError, OverflowError) as error:
         parser.error(str(error))
-    print(f"Wrote {'synthetic demonstration' if report['synthetic'] else 'experiment evidence'} to {args.out}")
+    label = "experiment evidence report" if has_completed_bundle(report) else "coverage report"
+    if report["synthetic"]:
+        label = f"synthetic {label}"
+    print(f"Wrote {label} to {args.out}")
 
 
 if __name__ == "__main__":
