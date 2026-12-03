@@ -1,14 +1,15 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T06:23:16.8780905+01:00",
-    "source_revision":  "f853d0e (controlled runtime, independent tests and high acceptance merged)",
+    "updated_at":  "2026-12-03T06:29:24.5438733+01:00",
+    "source_revision":  "f9fb788; external tooling d9a3142 delivered; execution assignment sent by user",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Fruit transport (W4-44) and the controlled whole-plant runtime (W4-46) are accepted and merged. The final combined build passed 187 tests on each Release compiler, 56 sanitizer tests and 432 Python tests. All twelve 80-day depth-1 trajectories matched across compilers. Verified executable identities are handed off to the separate experiment tooling; full depth-4/5 refinement and experiment-report acceptance remain open.",
+    "current_summary":  "W4-44 fruit transport and W4-46 controlled whole-plant runtime are accepted and merged. The user has sent the external agent the actual experiment assignment: one depth-1 pilot, then twelve cases, compressed evidence and a monitored 10 GiB budget. Tooling d9a3142 reports 67 passing tests; host acceptance and actual experiment receipts are pending. The 0.3 GiB peak estimate is provisional. Plan and dependency review is active here.",
     "current_gates":  [
-                          "Review and integrate the separate controlled case/runner/report tooling and its current storage policy (W4-47).",
-                          "Execute the declared experiment with pinned binaries, complete evidence and independent accounting/report checks (W4-47).",
-                          "Report depth-4/5 comparisons only for complete verified operands; retain inconclusive labels where finer evidence is absent."
+                          "Review the delivered experiment tooling and its storage controls; keep reported tests distinct from host acceptance.",
+                          "External agent: execute and audit the real depth-1 pilot and twelve cases using pinned binaries within the monitored 10 GiB budget.",
+                          "Use measured storage and results to scope a matched depth-4/5 batch; missing finer operands stay inconclusive.",
+                          "Review promotion scope separately from numerical software acceptance and original empirical/publication evidence holds."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -56,6 +57,10 @@
                        {
                            "label":  "Verified controlled runtime for experiment agent",
                            "href":  "handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md"
+                       },
+                       {
+                           "label":  "Assigned actual experiment execution",
+                           "href":  "W4_CONTROLLED_EXECUTION_AGENT_PROMPT.md"
                        }
                    ],
     "waves":  [
@@ -161,7 +166,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Accepted native full-plant software and controls are followed by portable packaging, biological comparison qualification and a fruit-model numerical contract. Three bounded workers are active; specific scientific admission gates govern the next implementation and Unity promotion.",
+                      "summary":  "Native full-plant, conditional fruit and controlled source/demand implementations are accepted. Actual controlled experiment execution and reporting are assigned externally. Host plan/dependency review and subsequent result acceptance remain active; empirical and application-promotion gates are tracked separately.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -548,7 +553,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "The declared native full-plant research profile, source/demand/optical components and twelve software controls are accepted. A2-012 acquisition is accepted separately. Biological input qualification, empirical validation and conditional Unity promotion remain open.",
+                         "summary":  "Accepted native research capabilities now include full structural plant inventory, geometry-resolved sources, conditional fruit transport and controlled demand/source selectors. Experiment tooling is delivered separately and real depth-1 execution is assigned. Fine-resolution results, source-specific empirical inputs and any new Unity promotion remain distinct gates.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -736,7 +741,7 @@
                                       ]
                      }
                  ],
-    "science_summary":  "Growth conversion, reserve-stock conventions and a complete native structural-inventory contract are resolved. Internode, leaf-source, multi-day prescribed and fixed-scene direct-light implementations are accepted. Full-plant implementation is underway. Exact published-run evidence, empirical calibration and the qualified biological comparison retain separate requirements.",
+    "science_summary":  "Growth conversion, reserve units, full structural-inventory coupling, conditional fruit exchange and controlled demand/source contracts are resolved and implemented. Complete native verification is accepted. Actual experiment reporting, fine-resolution comparisons, exact publication inputs and empirical validation are separate remaining work; none reopens the accepted bounded native components.",
     "scientific_holds":  [
                              {
                                  "id":  "A2-008",
@@ -746,7 +751,7 @@
                              {
                                  "id":  "A2-012",
                                  "title":  "Mechanistic fruit growth",
-                                 "reason":  "Supplement acquisition is accepted (W4-39). A separately reviewed equation, units, forcing and solver contract is still required: printed code has distinct mass-flow caps, water clipping and time conventions. Cappricia points are calibration data. Exact named-run reproduction and independent load/shading validation remain pending."
+                                 "reason":  "The supplement (W4-39), bounded conditional exchange contract (W4-41) and native water/retained-carbon implementation (W4-44) are accepted. Remaining holds concern the full coupled fruit growth/composition model, printed-code conflicts outside that bounded scope, exact named-run forcing and independent load/shading validation. Calibration points do not supply independent validation."
                              },
                              {
                                  "id":  "A2-014",
@@ -2268,7 +2273,7 @@
                                             "W4-45",
                                             "W4-46"
                                         ],
-                         "summary":  "The native prerequisite is accepted and pinned MSVC/clang executables are available through the runtime handoff. Separate canonical generation, evidence runner and report tooling has progressed in isolated external branches; its latest handoff and storage-policy changes need host review. Native tests verified all twelve depth-1 trajectories, but experiment receipts, final reports and full fine-depth refinement acceptance remain separate and open.",
+                         "summary":  "External tooling d9a3142 is delivered with 67 reported passing tests. The user confirmed sending the actual execution prompt: depth-1 REF-D1S1 pilot, then all twelve cases with independent accounting/report checks, compression/deduplication and a monitored 10 GiB budget. No execution receipts have yet been accepted here. The estimated 0.3 GiB peak remains provisional; fine-depth results are still absent.",
                          "gate":  "Actual cases, complete accounting/replay evidence and depth-4/5 metric and direction verdicts are independently reviewed. Controlled results do not replace the original empirical BIO matrix."
                      }
                  ]
