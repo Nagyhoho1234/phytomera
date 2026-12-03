@@ -1,6 +1,6 @@
 # W4 model correction final report engineering review
 
-**Accept the published report at `6dad38e8288ecb0a134757aa42afe226507a9b83` with assembly and rendering code frozen at `fc5d29cde066e9c422cfc4112e09f9a8401c515a`.** The published envelope and the four rendered files reproduced byte for byte. The candidate results and original renderer guard review are recorded separately at immutable commit `703c06975702d817020151f4af8236091c91888d). [Published report](../../examples/research/model_correction/report/index.html) · [Candidate engineering review](W4_MODEL_CORRECTION_ENGINEERING_REVIEW.md)
+**Accept the published report at `6dad38e8288ecb0a134757aa42afe226507a9b83` with assembly and rendering code frozen at `fc5d29cde066e9c422cfc4112e09f9a8401c515a`.** The published envelope and the four rendered files reproduced byte for byte. The candidate results and original renderer guard review are recorded separately at immutable commit `703c06975702d817020151f4af8236091c91888d`. [Published report](../../examples/research/model_correction/report/index.html) · [Candidate engineering review](W4_MODEL_CORRECTION_ENGINEERING_REVIEW.md)
 
 ## Publication replay
 
