@@ -208,6 +208,19 @@ TEST_CASE("W4 light geometry excludes only the receiver and resolves close layer
   const std::array edge_blocker{OpaqueFacet{1, {0, 0, .1}, {.5, 0, .1}, {0, .5, .1}}};
   const auto edge = illuminate(build_scene(edge_receiver, edge_blocker, 0), active);
   CHECK(edge.at(0).absorbed_par_umol_photons_m2_s == 0);
+
+  // A non-axis-aligned edge passes exactly through the origin. Its third vertex lies on the
+  // positive cross-product side of that line, so a small positive shift in receiver x is outside.
+  const LaminaFacet origin_receiver{7, 1, {-1, -1, 0}, {1, 0, 0}, {0, 1, 0}, 1};
+  const std::array oblique_blocker{
+      OpaqueFacet{1, {-.8, -.66, 1}, {.8, .66, 1}, {.5999847412109376, .4950152587890625, 1}}};
+  for (const double x : {-0x1p-22, 0.0, 0x1p-22}) {
+    CAPTURE(x);
+    auto sample = origin_receiver;
+    for (auto* p : {&sample.a_m, &sample.b_m, &sample.c_m}) p->x += x;
+    const auto on_edge = illuminate(build_scene(std::array{sample}, oblique_blocker, 0), active);
+    optical_near(on_edge.at(0).absorbed_par_umol_photons_m2_s, x > 0 ? 100 : 0);
+  }
 }
 
 TEST_CASE("W4 light geometry BVH agrees with independent planar brute traversal", "[w4-light]") {
