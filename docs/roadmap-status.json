@@ -106,7 +106,7 @@
                     {
                         "id": "B1",
                         "title": "Research mode merged into main shell",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "One crop/model/scenario picker; Research mode is a model profile; Y variant slot ready for Track C.",
                         "depends_on": [],
                         "blockers": [],
@@ -124,7 +124,7 @@
                     {
                         "id": "B2",
                         "title": "Guided lessons",
-                        "status": "planned",
+                        "status": "accepted",
                         "accept": "6-8 preset contrasts (temperature, light, water/N, pruning/topping, determinate vs indeterminate, crop comparison) with explanation panel and fixed camera paths.",
                         "depends_on": ["B1"],
                         "blockers": [],
