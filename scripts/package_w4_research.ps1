@@ -47,8 +47,17 @@ function Get-RelativeFiles([string]$Root) {
   $paths
 }
 
+function Assert-UnaliasedDirectory([IO.DirectoryInfo]$Directory, [string]$Role) {
+  for ($ancestor = $Directory; $null -ne $ancestor; $ancestor = $ancestor.Parent) {
+    if ($ancestor.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+      throw "$Role traverses a reparse-point directory: $($ancestor.FullName)"
+    }
+  }
+}
+
 $install = Get-Item -LiteralPath $InstallDir
 if ($install -isnot [IO.DirectoryInfo]) { throw "InstallDir must be a filesystem directory: $InstallDir" }
+Assert-UnaliasedDirectory $install 'InstallDir'
 $installBin = Join-Path $install.FullName 'bin'
 $allowedBin = @($acceptedBinaries.Keys) + @('cropsim.pdb', 'cropsim_native.pdb')
 foreach ($entry in Get-ChildItem -LiteralPath $installBin -Force) {
@@ -66,6 +75,8 @@ $parentPath = [IO.Path]::GetDirectoryName($output)
 if (-not $parentPath -or -not [IO.Directory]::Exists($parentPath)) {
   throw "OutputDir requires an existing filesystem parent: $OutputDir"
 }
+# An alias can send a lexically separate destination into the input install.
+Assert-UnaliasedDirectory (Get-Item -LiteralPath $parentPath) 'OutputDir parent'
 if (Test-Path -LiteralPath $output) { throw "OutputDir already exists: $output" }
 if ($output.StartsWith(($install.FullName.TrimEnd('\') + '\'), [StringComparison]::OrdinalIgnoreCase)) {
   throw "OutputDir must be outside InstallDir: $output"
