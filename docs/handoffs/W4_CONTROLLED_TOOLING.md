@@ -1,5 +1,10 @@
 # W4 controlled tooling delivery
 
+This records the original tooling-only delivery at `d9a3142`. The later authorized
+actual depth-1 experiment and its independent audits are delivered in
+[W4_CONTROLLED_EXECUTION.md](W4_CONTROLLED_EXECUTION.md); its measured storage
+replaces the provisional planning figures for those executed trajectories.
+
 Delivery branch: `research/w4-controlled-tooling`, worktree
 `E:/cropsim_wt/w4-controlled-tooling`, isolated from clean main `a5ee0f5`.
 No merge to main, native build, actual native experiment, Unity process, GPU job,

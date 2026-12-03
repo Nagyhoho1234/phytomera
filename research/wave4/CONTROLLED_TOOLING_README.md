@@ -1,5 +1,11 @@
 # W4 controlled experiment tooling
 
+Actual depth-1 execution is complete: twelve DAT-80 cases and 235 receipts passed
+independent audits on the host-accepted binaries. Measured evidence was 72.8 MB,
+with a sampled experiment peak of 97.8 MB. See the
+[actual execution handoff](../../docs/handoffs/W4_CONTROLLED_EXECUTION.md) for
+reports, binary identities and limitations. Depth-4/5 refinement remains pending.
+
 This tooling prepares the admitted twelve-case controlled experiment. Its generation,
 execution and reporting stages are separate. Python does not replace the native plant
 model. Synthetic tests verify tooling only; W4-46 native acceptance and W4-47 measured

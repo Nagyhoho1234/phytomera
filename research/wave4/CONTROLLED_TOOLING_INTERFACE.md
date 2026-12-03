@@ -14,6 +14,30 @@ Additional fixture files, if required, are reserved exclusively under controlled
 controlled_tests/fixtures_b or controlled_tests/fixtures_c for their corresponding worker.
 No package initializer or shared production changes.
 
+## Actual depth-1 execution extension
+
+The host execution prompt authorizes one serial native slot using the pinned
+accepted MSVC/clang executables from W4_CONTROLLED_VERIFIED_RUNTIME.md. B retains
+runner/runner-test ownership for measured storage telemetry and a resumable pilot
+phase. A additionally owns controlled_tests/fixtures_a/execution_audit.py and
+docs/handoffs/W4_CONTROLLED_EXECUTION_EVIDENCE_AUDIT.md. C additionally owns
+controlled_tests/fixtures_c/execution_results_audit.py and
+docs/handoffs/W4_CONTROLLED_EXECUTION_RESULTS_AUDIT.md. Coordinator owns
+docs/handoffs/W4_CONTROLLED_EXECUTION.md and the final execution/report artifacts
+under a new ignored out directory. Independent auditors must not launch native jobs.
+
+`--pilot-first` freezes the full twelve-case depth-1 plan with REF-D1S1 preflight
+and its complete recipe first. `--stop-after-pilot` is an execution-only stop;
+`--resume --pilot-first` verifies and reuses the pilot receipts. Overall matrix
+status stays inconclusive at a valid pilot stop. `pilot_status` records the gate.
+Receipt and manifest `telemetry` add `sampled_peak_scratch_bytes`,
+`sampled_peak_total_bytes`, `sample_count`, `elapsed_seconds` and exact retained
+archive/evidence bytes. Manifest `last_invocation_elapsed_seconds` separates the
+latest invocation from cumulative runner time. Stable retained-evidence bytes
+exclude the mutable manifest and run lock. Sample peaks include completed-output
+and compression/restore boundary observations and preserve prior maxima on resume;
+they do not guarantee capture of every transient native write.
+
 ## Case manifest (controlled-cases-1)
 
 Generator emits manifest.json with schema_version="controlled-cases-1", base_file_sha256,
