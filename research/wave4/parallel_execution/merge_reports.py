@@ -3,6 +3,8 @@
 import argparse
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -40,7 +42,14 @@ def verify_duplicate(primary, other):
                 f"duplicate receipt conflicts with original evidence: {primary['path']} and {other['path']}")
 
 
-def aggregate_manifests(paths, destination):
+def aggregate_manifests(paths, destination, artifact_workers=1):
+    report.need(type(artifact_workers) is int and 1 <= artifact_workers <= 61,
+                "artifact worker count must be between 1 and 61")
+    with ThreadPoolExecutor(max_workers=artifact_workers) if artifact_workers > 1 else nullcontext() as pool:
+        return merge_sources(paths, destination, pool)
+
+
+def merge_sources(paths, destination, pool):
     report.need(paths, "at least one source manifest is required")
     root = destination.parent.resolve(strict=True)
     report.need(destination.parent.absolute() == root and not destination.exists() and not destination.is_symlink(),
@@ -56,6 +65,8 @@ def aggregate_manifests(paths, destination):
     report.need(len(descriptors) == len(first["cases"]), "duplicate campaign case descriptors")
     primary = {}
     duplicates = []
+    duplicate_candidates = []
+    archive_checks = []
     provenance = []
     verified_archives = {}
     source_paths = set()
@@ -88,21 +99,29 @@ def aggregate_manifests(paths, destination):
             report.need(manifest["receipt_sha256"][entry] == receipt_hash, f"receipt SHA-256 differs: {entry}")
             receipt = report.load_small(receipt_path)
             report.same_plan(receipt, planned)
-            status, _ = report.validate_receipt(receipt, manifest, descriptors, source, verified_archives)
+            status, _ = report.validate_receipt(receipt, manifest, descriptors, source, verified_archives,
+                                                pool, archive_checks)
             counts[status] += 1
             record = {"receipt": receipt, "path": campaign_relative(root, receipt_path),
                       "sha256": receipt_hash, "artifact_root": source_root, "source_manifest": relative,
                       "status": status}
             if run_id in primary:
-                verify_duplicate(primary[run_id], record)
-                raw_sha, raw_size = report.raw_bundle_identity(receipt["artifacts"]["bundle"])
-                duplicates.append({"run_id": run_id, "raw_sha256": raw_sha, "raw_size_bytes": raw_size,
-                                   "retained": {k: v for k, v in primary[run_id].items() if k != "receipt"},
-                                   "duplicate": {k: v for k, v in record.items() if k != "receipt"}})
+                duplicate_candidates.append((run_id, record))
             else:
                 primary[run_id] = record
-        report.need(raw_digest == report.digest_file(path), f"source manifest changed during verification: {relative}")
         provenance.append({"path": relative, "sha256": raw_digest, "counts": counts})
+    for future in set(archive_checks):
+        future.result()
+    for source in provenance:
+        report.need(source["sha256"] == report.digest_file(root / source["path"]),
+                    f"source manifest changed during verification: {source['path']}")
+    for run_id, record in duplicate_candidates:
+        preferred = primary[run_id]
+        verify_duplicate(preferred, record)
+        raw_sha, raw_size = report.raw_bundle_identity(record["receipt"]["artifacts"]["bundle"])
+        duplicates.append({"run_id": run_id, "raw_sha256": raw_sha, "raw_size_bytes": raw_size,
+                           "retained": {k: v for k, v in preferred.items() if k != "receipt"},
+                           "duplicate": {k: v for k, v in record.items() if k != "receipt"}})
     active_count = sum(sum(source["counts"][state] for state in ("valid", "invalid", "inconclusive"))
                        for source in provenance)
     status = report.evidence_status([primary[key]["status"] if key in primary else "inconclusive"
@@ -128,9 +147,10 @@ def main():
     parser.add_argument("--manifests", type=Path, nargs="+", required=True,
                         help="original full-plan pilot manifest first, then per-case manifests")
     parser.add_argument("--out", type=Path, required=True, help="new manifest directly under the campaign directory")
+    parser.add_argument("--artifact-workers", type=int, default=1, help="parallel immutable archive verification")
     args = parser.parse_args()
     try:
-        combined = aggregate_manifests(args.manifests, args.out)
+        combined = aggregate_manifests(args.manifests, args.out, args.artifact_workers)
     except (OSError, EOFError, KeyError, TypeError, ValueError, OverflowError) as error:
         parser.error(str(error))
     info = combined["aggregate"]

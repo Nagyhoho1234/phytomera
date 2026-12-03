@@ -583,7 +583,7 @@ def test_parallel_manifest_keeps_origin_and_detects_conflicting_preflight(tmp_pa
     first = write_source(camp / "pilot", [preflight, pending], b"synthetic immutable bundle")
     second = write_source(camp / "case-ref", [preflight], b"synthetic immutable bundle")
     conflicting = write_source(camp / "case-lod", [preflight], b"different synthetic native bytes")
-    result = aggregate_manifests([first, second], camp / "aggregate.json")
+    result = aggregate_manifests([first, second], camp / "aggregate.json", artifact_workers=2)
     assert result["execution_status"] == "inconclusive"
     assert result["runs"] == ["pilot/receipt.json", pending]
     assert result["receipt_artifact_roots"] == {"pilot/receipt.json": "pilot"}
