@@ -493,3 +493,44 @@ def test_failed_finer_receipts_classify_coverage(tmp_path, code, process, expect
     scenario.write_bytes(b"synthetic TAMPERED scenario fixture")
     with pytest.raises(report.EvidenceError, match="artifact (size|hash) mismatch"):
         report.validate_receipt(receipt, manifest, descriptors, root)
+
+
+def test_descriptive_coarse_comparison_and_depth4_html(tmp_path):
+    case_id = "CTRLPLANT-REF-D1S1"
+    metric = "attached_structure_dm_mg"
+    root = tmp_path.resolve()
+    reports = {}
+    manifest = root / "manifest.json"
+    manifest.write_text(json.dumps({"schema_version": "controlled-experiment-1", "synthetic": True,
+                                    "build": None, "cases": [], "runs": []}), encoding="utf-8")
+    for depth, endpoint, effect, dat in ((1, 120, -5, 28), (4, 115, -8, 29)):
+        data = report.build_report(manifest, root / f"report{depth}")
+        cell = next(row for row in data["cells"] if row["case_id"] == case_id and row["depth"] == depth)
+        cell["status"] = "valid"
+        row = next(row for row in data["dat80_endpoints"]
+                   if row["case_id"] == case_id and row["depth"] == depth and row["metric"] == metric)
+        row.update(value=endpoint, status="valid")
+        change = next(row for row in data["contrasts"]
+                      if row["depth"] == depth and row["metric"] == metric and row["contrast"] == "REF S at D1")
+        change.update(value=effect, status="valid")
+        data["events"] = [{"case_id": case_id, "depth": depth, "dat": dat, "kind": "natural_shedding",
+                           "organ_id": 17, "organ_kind": "leaf", "parent_id": 16, "rank": 6, "axis_id": 0, "slot": 1}]
+        reports[depth] = data
+    depth4 = reports[4]
+    depth4["depth1_vs_depth4"] = report.compare_coarse_reports(reports[1], depth4, "a" * 64)
+    comparison = depth4["depth1_vs_depth4"]
+    observed = [row for row in comparison["comparison"] if row["status"] == "valid"]
+    assert len(observed) == 2 and len(comparison["comparison"]) == 35 * 47
+    assert {row["kind"]: row["signed_change_4_minus_1"] for row in observed} == {"cell": -5, "contrast": -3}
+    assert all("magnitude_pass" not in row for row in observed)
+    histories = [item for item in comparison["event_histories"] if item["status"] == "valid"]
+    assert len(histories) == 1 and not histories[0]["ordered_history_equal"]
+    event, = histories[0]["changed_events"]
+    assert (event["organ_id"], event["dat1"], event["dat4"]) == (17, 28, 29)
+    assert all(row["status"] == "inconclusive" for row in depth4["refinement"])
+    report.publish_report(depth4, root, root / "compared")
+    rendered = (root / "compared/index.html").read_text(encoding="utf-8")
+    assert "Depth 4 endpoints and signed effects" in rendered and "<td>115</td>" in rendered
+    assert "Descriptive depth 1 to 4 change" in rendered and "<td>-3</td>" in rendered
+    assert (root / "compared/depth1-vs-depth4.csv").is_file()
+    assert (root / "compared/depth1-vs-depth4-events.csv").is_file()

@@ -1139,6 +1139,61 @@ def refinement_rows(cells, contrasts, synthetic):
     return rows
 
 
+def compare_discrete_events(events_low, events_high, low_depth, high_depth):
+    fields = ("kind", "organ_id", "organ_kind", "parent_id", "axis_id", "rank", "slot")
+    low = [(tuple(row[field] for field in fields), row["dat"]) for row in events_low]
+    high = [(tuple(row[field] for field in fields), row["dat"]) for row in events_high]
+    by_low, by_high = dict(low), dict(high)
+    return low == high, [
+        {**dict(zip(fields, key, strict=True)), f"dat{low_depth}": by_low.get(key),
+         f"dat{high_depth}": by_high.get(key)}
+        for key in sorted(by_low.keys() | by_high.keys()) if by_low.get(key) != by_high.get(key)
+    ]
+
+
+def compare_coarse_reports(coarse, current, coarse_digest):
+    need(coarse["schema_version"] == "controlled-report-1" and coarse["synthetic"] == current["synthetic"],
+         "coarse report schema or evidence type differs")
+    if not current["synthetic"]:
+        need(build_identity(coarse["build"]) == build_identity(current["build"]), "coarse report primary build differs")
+        need(coarse.get("cross_build") is None or current.get("cross_build") is None or
+             build_identity(coarse["cross_build"]) == build_identity(current["cross_build"]),
+             "coarse report cross build differs")
+    need(coarse["estimand_units"] == current["estimand_units"], "coarse report estimand units differ")
+    comparisons = []
+    for kind, table, column in (("cell", "dat80_endpoints", "case_id"),
+                                ("contrast", "contrasts", "contrast")):
+        baseline = {(row[column], row["metric"]): row for row in coarse[table] if row["depth"] == 1}
+        for row in current[table]:
+            if row["depth"] != 4:
+                continue
+            original = baseline.get((row[column], row["metric"]), {})
+            x1, x4 = original.get("value"), row["value"]
+            state1, state4 = original.get("status", "inconclusive"), row["status"]
+            status = evidence_status([state1, state4])
+            if status == "valid" and (x1 is None or x4 is None):
+                status = "inconclusive"
+            difference = x4 - x1 if status == "valid" else None
+            if difference is not None:
+                need(math.isfinite(difference), "nonfinite depth-1 versus depth-4 comparison")
+            comparisons.append({"kind": kind, "quantity": row[column], "metric": row["metric"], "unit": row["unit"],
+                                "depth1": x1, "depth4": x4, "depth1_status": state1, "depth4_status": state4,
+                                "signed_change_4_minus_1": difference, "abs_change": abs(difference)
+                                if difference is not None else None, "status": status, "synthetic": current["synthetic"]})
+    index1 = {cell["case_id"]: cell["status"] for cell in coarse["cells"] if cell["depth"] == 1}
+    index4 = {cell["case_id"]: cell["status"] for cell in current["cells"] if cell["depth"] == 4}
+    histories = []
+    for case_id in CASE_IDS:
+        state = evidence_status([index1.get(case_id, "inconclusive"), index4.get(case_id, "inconclusive")])
+        history = {"case_id": case_id, "status": state, "ordered_history_equal": None, "changed_events": None}
+        if state == "valid":
+            old = [row for row in coarse["events"] if row["depth"] == 1 and row["case_id"] == case_id]
+            now = [row for row in current["events"] if row["depth"] == 4 and row["case_id"] == case_id]
+            history["ordered_history_equal"], history["changed_events"] = compare_discrete_events(old, now, 1, 4)
+        histories.append(history)
+    return {"coarse_report_sha256": coarse_digest, "comparison": comparisons, "event_histories": histories}
+
+
 def compare_histories(cells, synthetic):
     comparisons = []
     daily = []
@@ -1151,17 +1206,9 @@ def compare_histories(cells, synthetic):
         comparisons.append(row)
         if not a or not b:
             continue
-        def signature(event):
-            return tuple(event[key] for key in ("kind", "organ_id", "organ_kind", "parent_id", "axis_id", "rank", "slot"))
-        events4 = {signature(event): event["dat"] for event in a["events"]}
-        events5 = {signature(event): event["dat"] for event in b["events"]}
-        row["ordered_history_equal"] = [(signature(e), e["dat"]) for e in a["events"]] == [
-            (signature(e), e["dat"]) for e in b["events"]]
-        row["changed_events"] = [
-            {"kind": key[0], "organ_id": key[1], "organ_kind": key[2], "parent_id": key[3],
-             "axis_id": key[4], "rank": key[5], "slot": key[6], "dat4": events4.get(key), "dat5": events5.get(key)}
-            for key in sorted(events4.keys() | events5.keys()) if events4.get(key) != events5.get(key)
-        ]
+        row["ordered_history_equal"], row["changed_events"] = compare_discrete_events(
+            a["events"], b["events"], 4, 5
+        )
         for metric, unit in DAY_UNITS.items():
             measured = [(u[metric] - v[metric], u["dat"]) for u, v in zip(a["days"], b["days"], strict=False)
                         if u.get(metric) is not None and v.get(metric) is not None]
@@ -1286,16 +1333,23 @@ summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
     for metric, unit in report["estimand_units"].items():
         rows = [r for r in report["refinement"] if r["metric"] == metric]
         parts.append(f'<details><summary>{html.escape(metric.replace("_", " "))} · {html.escape(unit)}</summary>')
-        coarse = [
-            {"kind": "cell", "quantity": row["case_id"], "value": row["value"], "status": row["status"]}
-            for row in report["dat80_endpoints"] if row["depth"] == 1 and row["metric"] == metric
-        ] + [
-            {"kind": "contrast", "quantity": row["contrast"], "value": row["value"], "status": row["status"]}
-            for row in report["contrasts"] if row["depth"] == 1 and row["metric"] == metric
-        ]
-        if any(row["value"] is not None for row in coarse):
-            parts.append('<h3>Depth 1 exploration and regression</h3><div class="scroll">')
-            parts.append(table(("kind", "quantity", "value", "status"), coarse))
+        for depth, title in ((1, "Depth 1 exploration and regression"), (4, "Depth 4 endpoints and signed effects")):
+            measured = [
+                {"kind": "cell", "quantity": row["case_id"], "value": row["value"], "status": row["status"]}
+                for row in report["dat80_endpoints"] if row["depth"] == depth and row["metric"] == metric
+            ] + [
+                {"kind": "contrast", "quantity": row["contrast"], "value": row["value"], "status": row["status"]}
+                for row in report["contrasts"] if row["depth"] == depth and row["metric"] == metric
+            ]
+            if any(row["value"] is not None for row in measured):
+                parts.append(f'<h3>{title}</h3><div class="scroll">')
+                parts.append(table(("kind", "quantity", "value", "status"), measured))
+                parts.append("</div>")
+        if "depth1_vs_depth4" in report:
+            pairs = [row for row in report["depth1_vs_depth4"]["comparison"] if row["metric"] == metric]
+            parts.append('<h3>Descriptive depth 1 to 4 change</h3><div class="scroll">')
+            parts.append(table(("kind", "quantity", "depth1", "depth4", "signed_change_4_minus_1",
+                                "abs_change", "status"), pairs))
             parts.append("</div>")
         parts.append('<h3>Depth 4 and 5 refinement</h3><div class="scroll">')
         parts.append(table(("kind", "quantity", "depth4", "depth5", "signed_change_4_minus_5",
@@ -1309,6 +1363,19 @@ summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
         histories.append({**row, "changed_count": len(row["changed_events"])
                           if row["changed_events"] is not None else None})
         changes.extend({"case_id": row["case_id"], **event} for event in row["changed_events"] or [])
+    if "depth1_vs_depth4" in report:
+        coarse_histories = report["depth1_vs_depth4"]["event_histories"]
+        differences = [{"case_id": row["case_id"], **event}
+                       for row in coarse_histories for event in row["changed_events"] or []]
+        parts.extend(('<h2>Descriptive depth 1 to 4 comparison</h2>',
+                      '<p>Signed differences use depth 4 minus depth 1. The depth-4/5 acceptance '
+                      'tolerances apply only to depths 4 and 5.</p>',
+                      '<p><a href="depth1-vs-depth4.csv">Endpoint and contrast changes</a> ? '
+                      '<a href="depth1-vs-depth4-events.csv">Event changes</a></p><div class="scroll">',
+                      table(("case_id", "status", "ordered_history_equal"), coarse_histories),
+                      '</div><details><summary>Changed event identities or days</summary><div class="scroll">',
+                      table(("case_id", "kind", "organ_id", "organ_kind", "parent_id", "axis_id",
+                             "rank", "slot", "dat1", "dat4"), differences), "</div></details>"))
     parts.extend(('<h2 id="events">Discrete histories at depths 4 and 5</h2><div class="scroll">',
                   table(("case_id", "status", "ordered_history_equal", "changed_count"), histories),
                   '</div><details><summary>Changed event identities or days</summary><div class="scroll">',
@@ -1370,13 +1437,21 @@ def publish_report(report, root, output):
         write_csv(staged / "refinement.csv", report["refinement"], tuple(report["refinement"][0]))
         write_csv(staged / "daily-discrepancies.csv", report["largest_daily_discrepancies"], (
             "case_id", "metric", "unit", "dat", "signed_change_4_minus_5", "absolute_change", "status", "synthetic"))
+        if "depth1_vs_depth4" in report:
+            descriptive = report["depth1_vs_depth4"]
+            write_csv(staged / "depth1-vs-depth4.csv", descriptive["comparison"], tuple(descriptive["comparison"][0]))
+            write_csv(staged / "depth1-vs-depth4-events.csv",
+                      [{"case_id": row["case_id"], "status": row["status"], **event}
+                       for row in descriptive["event_histories"] for event in row["changed_events"] or []],
+                      ("case_id", "status", "kind", "organ_id", "organ_kind", "parent_id",
+                       "axis_id", "rank", "slot", "dat1", "dat4"))
         # Reserve the destination atomically before publishing individual files.
         output.mkdir(exist_ok=False)
         for path in staged.iterdir():
             path.rename(output / path.name)
 
 
-def build_report(manifest_path, output):
+def build_report(manifest_path, output, coarse_report_path=None):
     path = Path(manifest_path).resolve(strict=True)
     manifest = load_small(path)
     need(manifest["schema_version"] == "controlled-experiment-1" and type(manifest["synthetic"]) is bool,
@@ -1396,6 +1471,9 @@ def build_report(manifest_path, output):
     synthetic = manifest["synthetic"]
     cells = cell_index(runs, descriptors, synthetic)
     report = assemble_report(cells, runs, synthetic, manifest.get("build"), manifest.get("cross_build"), unmatched)
+    if coarse_report_path is not None:
+        coarse_path = Path(coarse_report_path).resolve(strict=True)
+        report["depth1_vs_depth4"] = compare_coarse_reports(load_small(coarse_path), report, digest_file(coarse_path))
     publish_report(report, root, output)
     return report
 
@@ -1404,9 +1482,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True, help="controlled experiment manifest")
     parser.add_argument("--out", type=Path, required=True, help="new report directory")
+    parser.add_argument("--coarse-report", type=Path, help="depth-1 report.json for descriptive depth comparison")
     args = parser.parse_args(argv)
     try:
-        report = build_report(args.manifest, args.out)
+        report = build_report(args.manifest, args.out, args.coarse_report)
     except (EvidenceError, OSError, KeyError, TypeError, ValueError, OverflowError) as error:
         parser.error(str(error))
     label = "experiment evidence report" if has_completed_bundle(report) else "coverage report"
