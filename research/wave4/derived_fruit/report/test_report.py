@@ -1,5 +1,7 @@
 """Exercise deterministic report custody and no-clobber publication."""
 
+from contextlib import redirect_stderr
+from io import StringIO
 import os
 from pathlib import Path
 import stat
@@ -8,8 +10,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from .__main__ import compare, publish
-from .evidence import local_name, parse_json
+from .__main__ import compare, main, publish
+from .evidence import digest, local_name, parse_json, verify_group
 from .render import plot, table
 
 
@@ -59,6 +61,14 @@ class PublicationTests(unittest.TestCase):
     def test_publication_error_cleans_staging_and_keeps_destination_absent(self):
         with patch("os.link", side_effect=PermissionError("injected")), self.assertRaises(PermissionError):
             publish(self.report, self.payload)
+        self.assertEqual(list(self.work.iterdir()), [])
+
+    def test_release_requires_frozen_evidence_before_publishing(self):
+        error = StringIO()
+        with patch("research.wave4.derived_fruit.report.__main__.load_release",
+                   side_effect=ValueError("native acceptance is pending")), redirect_stderr(error):
+            self.assertEqual(main(["--output", str(self.report)]), 2)
+        self.assertIn("native acceptance is pending", error.getvalue())
         self.assertEqual(list(self.work.iterdir()), [])
 
     def test_requires_existing_parent_and_forbids_parent_traversal(self):
@@ -121,6 +131,13 @@ class PublicationTests(unittest.TestCase):
         self.assertTrue(alias.exists())
         self.assertEqual(list(actual.iterdir()), [])
 
+    @unittest.skipUnless(os.name == "nt", "Windows path aliases")
+    def test_windows_aliases_are_rejected_before_publication(self):
+        for name in ("report.html.", "report.html ", "report.html:preview", "NUL"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "alias or reserved"):
+                publish(self.work / name, self.payload)
+        self.assertEqual(list(self.work.iterdir()), [])
+
 
 class EvidenceTests(unittest.TestCase):
     def test_paths_stay_repository_relative(self):
@@ -130,9 +147,29 @@ class EvidenceTests(unittest.TestCase):
                 local_name(path)
 
     def test_json_duplicate_keys_and_invalid_constants_are_rejected(self):
-        for payload in (b'{"key":1,"key":2}', b'{"value":NaN}', b'{"value":Infinity}'):
+        for payload in (b'{"key":1,"key":2}', b'{"value":NaN}', b'{"value":Infinity}', b'{"value":1e309}'):
             with self.subTest(payload=payload), self.assertRaises(ValueError):
                 parse_json(payload)
+
+    def test_hash_cannot_substitute_for_exact_git_bytes(self):
+        blob = b"reviewed artifact"
+        name = "evidence.json"
+        group = {"revision": "a" * 40, "sha256": {name: digest(blob)}}
+        module = "research.wave4.derived_fruit.report.evidence"
+        with patch(module + ".git", return_value=blob), patch(module + ".read", return_value=blob):
+            verify_group(group)
+        changed = b"another artifact"
+        group["sha256"][name] = digest(changed)
+        with patch(module + ".git", return_value=blob), patch(module + ".read", return_value=changed):
+            with self.assertRaisesRegex(ValueError, "differ from the frozen pin"):
+                verify_group(group)
+
+    def test_short_revision_and_missing_required_path_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "full Git commit"):
+            verify_group({"revision": "abc123", "sha256": {"evidence.json": "digest"}})
+        with patch("research.wave4.derived_fruit.report.evidence.git"):
+            with self.assertRaisesRegex(ValueError, "Incomplete evidence"):
+                verify_group({"revision": "a" * 40, "sha256": {"evidence.json": "digest"}}, ("other.json",))
 
     def test_html_escapes_payload_and_plot_retains_points_with_shared_times(self):
         self.assertIn("&lt;script&gt;", table(("Name",), [("<script>",)]))

@@ -7,7 +7,8 @@ import sys
 from tempfile import NamedTemporaryFile
 
 from .evidence import REPORT, inspect_path, load_reference, local_name
-from .render import render
+from .release import load_release
+from .render import native_report, release_custody, render
 
 
 def publish(destination, payload):
@@ -15,6 +16,12 @@ def publish(destination, payload):
     destination = destination.absolute()
     if ".." in destination.parts:
         raise ValueError(f"Destination must have no parent traversal: {destination}")
+    if os.name == "nt" and (
+        destination.is_reserved()
+        or destination.drive.startswith("\\\\?\\")
+        or any(part.endswith((" ", ".")) or ":" in part for part in destination.parts[1:])
+    ):
+        raise ValueError(f"Destination uses a Windows path alias or reserved name: {destination}")
     inspect_path(destination, file_required=False)
     staged = None
     try:
@@ -39,28 +46,41 @@ def compare(destination, payload):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    preview = parser.add_mutually_exclusive_group(required=True)
-    preview.add_argument("--reference-preview", metavar="NEW_HTML", type=Path,
-                         help="render the verified W4-82 evidence to a new HTML file")
-    preview.add_argument("--check-reference-preview", metavar="HTML", type=Path,
-                         help="verify an existing preview byte for byte without writing")
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--check", action="store_true", help="verify the frozen W4-84 report without writing")
+    modes.add_argument("--output", metavar="NEW_HTML", type=Path, help="reproduce W4-84 HTML at a new path")
+    modes.add_argument("--reference-preview", metavar="NEW_HTML", type=Path,
+                       help="render the verified W4-82 evidence to a new HTML file")
+    modes.add_argument("--check-reference-preview", metavar="HTML", type=Path,
+                       help="verify an existing preview byte for byte without writing")
     args = parser.parse_args(argv)
+    canonical = local_name(f"{REPORT}/report.html")
     try:
-        manifest, trajectories, verification = load_reference()
-        payload = render(
-            "Derived fruit · reference evidence preview",
-            "W4-82 reference evidence. Native parity and W4-84 acceptance are pending.",
-            manifest, trajectories, verification,
-        )
-        if args.check_reference_preview is not None:
-            compare(args.check_reference_preview, payload)
-            print(f"Verified {args.check_reference_preview}")
+        if args.check or args.output is not None:
+            manifest, reference, native = load_release()
+            payload = render(
+                "Derived fruit · numerical verification",
+                "Bounded verification of derived-fruit/1 under prescribed exchange. "
+                "The reference and native comparisons use authored synthetic fixtures.",
+                *reference, native_sections=native_report(*native),
+                custody=release_custody(manifest, reference[0], native[0]),
+            )
+            target = canonical if args.check else args.output
         else:
-            destination = args.reference_preview
-            if destination.absolute() == local_name(f"{REPORT}/report.html"):
+            payload = render(
+                "Derived fruit · reference evidence preview",
+                "W4-82 reference evidence. Native parity and W4-84 acceptance are pending.",
+                *load_reference(),
+            )
+            target = args.check_reference_preview or args.reference_preview
+            if target.absolute() == canonical:
                 raise ValueError("The accepted W4-84 report path is reserved for native parity")
-            publish(destination, payload)
-            print(f"Published {destination}")
+        if args.check or args.check_reference_preview is not None:
+            compare(target, payload)
+            print(f"Verified {target}")
+        else:
+            publish(target, payload)
+            print(f"Published {target}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"Derived fruit report: {error}", file=sys.stderr)
         return 2

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 import stat
@@ -78,7 +79,14 @@ def parse_json(payload):
     def reject_constant(value):
         raise ValueError(f"Nonfinite evidence token: {value}")
 
-    return json.loads(payload, object_pairs_hook=object_pairs, parse_constant=reject_constant)
+    def finite_float(token):
+        value = float(token)
+        if not math.isfinite(value):
+            reject_constant(token)
+        return value
+
+    return json.loads(payload, object_pairs_hook=object_pairs, parse_constant=reject_constant,
+                      parse_float=finite_float)
 
 
 def git(*args):
@@ -108,12 +116,22 @@ def verify_group(group, required=()):
             raise ValueError(f"Evidence bytes differ from the frozen pin: {revision}:{path}")
 
 
+def load_outputs(directory, manifest):
+    if set(manifest["outputs"]) != REFERENCE_PAYLOADS:
+        raise ValueError(f"Expected trajectories and verification outputs in {directory}")
+    data = {}
+    for name, expected in manifest["outputs"].items():
+        payload = read(f"{directory}/{name}")
+        if digest(payload) != expected:
+            raise ValueError(f"Evidence payload SHA-256 mismatch: {directory}/{name}")
+        data[name] = parse_json(payload)
+    return data["trajectories.json"], data["verification.json"]
+
+
 def load_reference():
     manifest = parse_json(read(f"{REFERENCE}/manifest.json"))
     if manifest["contract"] != CONTRACT or manifest["schema"] != "derived-fruit-verification/1":
         raise ValueError("Unsupported W4-82 evidence manifest")
-    if set(manifest["outputs"]) != REFERENCE_PAYLOADS:
-        raise ValueError("W4-82 evidence requires both trajectories and verification")
     for role, group in manifest["input_pins"].items():
         verify_group(group, REFERENCE_GROUPS.get(role, ()))
     if set(manifest["input_pins"]) != {"contracts", "reference", "verification"}:
@@ -125,14 +143,7 @@ def load_reference():
         group = manifest["input_pins"][role]
         if tracked(group["revision"], *directories) != set(group["sha256"]):
             raise ValueError(f"Incomplete W4-82 source or fixture coverage: {role}")
-    data = {}
-    for name, expected in manifest["outputs"].items():
-        payload = read(f"{REFERENCE}/{name}")
-        if digest(payload) != expected:
-            raise ValueError(f"W4-82 payload SHA-256 mismatch: {name}")
-        data[name] = parse_json(payload)
-    trajectories = data["trajectories.json"]
-    verification = data["verification.json"]
+    trajectories, verification = load_outputs(REFERENCE, manifest)
     if set(trajectories) - {"sealed_oxidation_enlarged_boundary"} != set(verification["cases"]):
         raise ValueError("W4-82 trajectory and verification case IDs differ")
     if not trajectories["sealed_oxidation_enlarged_boundary"] or not verification["cases"]:

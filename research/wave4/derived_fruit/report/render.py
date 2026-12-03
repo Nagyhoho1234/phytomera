@@ -3,6 +3,9 @@
 from collections import Counter
 from html import escape
 import json
+import posixpath
+
+from .evidence import REPORT
 
 
 STATE = ("sucrose_umol", "hexose_umol", "repeat_umol", "water_g",
@@ -193,6 +196,21 @@ def numerical_checks(verification):
     )
 
 
+def reviewed_numerics():
+    return (
+        "<h3>Independent stiffness cross-check</h3>"
+        "<p>The independent numerical reviewer integrated the rapid hydrolysis case with SciPy Radau "
+        "and BDF at relative tolerances 10⁻⁶, 10⁻⁸ and 10⁻¹⁰ and maximum steps of 1, 0.5 and 0.25 min. "
+        "Over that forcing span k Δt = 80. The table gives maximum absolute stock error from a separately "
+        "derived exponential solution divided by the unit floor plus absolute expected stock.</p>" +
+        table(("Method", "First", "Second", "Third"),
+              (("Radau", 7.0081e-8, 6.7446e-10, 4.0893e-12), ("BDF", 2.5066e-6, 6.1643e-8, 1.4037e-9))) +
+        "<p>The analytic reference’s maximum error on this scale was 1.218 × 10⁻¹⁶. The reviewer "
+        "independently reproduced all three frozen reference evidence files byte for byte and verified "
+        "all 34 input blob hashes.</p>"
+    )
+
+
 def failures(verification):
     custody = verification["artifact_custody"]
     return (
@@ -274,11 +292,62 @@ def reference_report(trajectories, verification):
     }
 
 
+def report_link(path):
+    return link(path, posixpath.relpath(path, REPORT))
+
+
+def native_report(manifest, trajectories, verification):
+    results = []
+    failures = []
+    for compiler, build in manifest["builds"].items():
+        run = verification[compiler]
+        rows = []
+        for case, checked in run["cases"].items():
+            native = trajectories[compiler][case]
+            rows.append((case, native["status"], native["rows"][-1]["time_min"], checked["rows_checked"],
+                         checked["events_checked"], checked["checked_windows"], worst(checked["metrics"])))
+        results.append(
+            f"<h3>{esc(compiler)}</h3>" + detail("Executed build fingerprint", json_block(build)) +
+            table(("Fixture", "Disposition", "Final time (min)", "Compared rows", "Events", "Budget windows",
+                   "Worst fraction of limit"), rows) +
+            detail("Sampling-grid parity", json_block(run["sampling_grid_independence"])) +
+            detail("Dimensional checks", json_block(run["dimensions"]))
+        )
+        failures.append(
+            f"<h3>{esc(compiler)}</h3>" + detail("Invalid requests", json_block(run["invalid_requests"])) +
+            detail("Deliberate failures and artifact custody", json_block(run["artifact_custody"]))
+        )
+    return (
+        ("Native parity", "<p>Each compiler’s native traces are compared with the frozen reference. "
+         "The comparison covers constituent states, projections, accepted fluxes, sided rates, "
+         "cumulative transfers, independent stock-change budgets and the ordered event stream.</p>" + "".join(results)),
+        ("Native failures", "".join(failures)),
+    )
+
+
+def release_custody(manifest, reference_manifest, native_manifest):
+    groups = []
+    for role, pin in manifest["pins"].items():
+        files = "".join(f"<li>{report_link(path)} <code>{esc(sha)}</code></li>" for path, sha in pin["sha256"].items())
+        groups.append(detail(f'{role.replace("_", " ")} · {pin["revision"]}', f"<ul>{files}</ul>"))
+    return (
+        "<p>Open the evidence next to the report in the repository checkout. "
+        f'{report_link(REPORT + "/manifest.json")}</p>'
+        + "".join(groups)
+        + detail("Reference input and output pins", json_block(reference_manifest))
+        + detail("Native builds, input pins and output hashes", json_block(native_manifest))
+        + "<h3>Reproduce the HTML</h3>"
+        "<pre>python -B -m research.wave4.derived_fruit.report --check\n"
+        "python -B -m research.wave4.derived_fruit.report --output NEW_REPORT.html</pre>"
+    )
+
+
 def render(title, admission, manifest, trajectories, verification, native_sections=(), custody=None):
     reference = reference_report(trajectories, verification)
     sections = [
         ("Scope", scope()), ("Trajectories", reference["trajectories"]), ("Balances", reference["budgets"]),
-        ("Numerics", reference["numerics"]), ("Reference failures", reference["failures"]),
+        ("Numerics", reference["numerics"] + (reviewed_numerics() if native_sections else "")),
+        ("Reference failures", reference["failures"]),
         *native_sections, ("Evidence custody", custody or json_block(manifest)),
     ]
     nav = " ".join(link(label, "#" + label.lower().replace(" ", "-")) for label, _ in sections)
