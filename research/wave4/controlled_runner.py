@@ -39,6 +39,12 @@ DISK_METADATA_MARGIN = 2 * BLOCK_BYTES
 NATIVE_WRITE_MARGIN = 32 * BLOCK_BYTES
 FULL_RAW_ESTIMATE = {1: 64_000_000, 4: 600_000_000, 5: 2_000_000_000}
 ARCHIVE_FRACTION_ESTIMATE = 0.05
+PILOT_CASE = "CTRLPLANT-REF-D1S1"
+PILOT_DEPTH = 1
+DEPTH_ONE_CASES = {
+    (f"CTRLPLANT-{treatment}-D{demand}S{source}", 1)
+    for treatment in ("REF", "SHA", "LOD") for demand in range(2) for source in range(2)
+}
 DAY_EXTRAS = {
     "source_rule", "incident_par_mj_m2", "beer_intercepted_par_mj_per_plant",
     "beer_model_gross_ch2o_mg", "leaf_model_gross_ch2o_mg", "beer_opening_lamina_area_m2",
@@ -396,16 +402,23 @@ def _storage_estimate(runs):
             "working_peak_estimate_bytes": estimated_archived + scratch}
 
 
-def plan_experiment(input_root, cases=None, depths=None, *, cross=False, synthetic=False):
+def plan_experiment(input_root, cases=None, depths=None, *, cross=False, synthetic=False, pilot_first=False):
     """Plan selected cells plus matching REF preflights, with no executable."""
     _, source, descriptors, selected, preflights = _case_root(input_root, cases, (1,) if depths is None else depths)
     recipe = _recipe(selected, preflights, cross)
+    pilot = None
+    if pilot_first:
+        require(DEPTH_ONE_CASES <= set(selected), "--pilot-first requires all twelve depth-1 cases")
+        pilot_runs = [run for run in recipe if (run["case_id"], run["depth"]) == (PILOT_CASE, PILOT_DEPTH)]
+        pilot_ids = [run["run_id"] for run in pilot_runs]
+        recipe = pilot_runs + [run for run in recipe if run["run_id"] not in pilot_ids]
+        pilot = {"case_id": PILOT_CASE, "depth": PILOT_DEPTH, "run_ids": pilot_ids}
     return {
         "schema_version": "controlled-experiment-1", "synthetic": synthetic,
         "build": None, "cross_build": None,
         "base_file_sha256": source["base_file_sha256"], "base_revision": source["base_revision"],
         "cases": descriptors, "selected_cases": [{"case_id": cid, "depth": depth} for cid, depth in selected],
-        "plan": recipe, "runs": recipe.copy(), "case_artifacts": {},
+        "plan": recipe, "runs": recipe.copy(), "case_artifacts": {}, "pilot": pilot,
         "receipt_sha256": {}, "history": [], "storage_plan": _storage_estimate(recipe),
         "cross_compiler_requested": cross,
     }
@@ -830,6 +843,7 @@ def _archive_bundle(root, raw, original, budget, recorded=None):
                 pending.unlink()
                 raise
         try:
+            budget.sample()
             archived = {**_artifact(root, pending), **metadata}
             _read_archive(pending, archived)
             # A same-filesystem move publishes a verified object without clobbering.
@@ -938,7 +952,7 @@ def _base_receipt(run, build, descriptor, synthetic):
         "input_raw_sha256": descriptor["input_raw_sha256"], "case_sha256": None,
         "build": build.copy(), "committed_day": None, "status": "running",
         "validation": {"status": "pending", "scope": REPORT_SCOPE, "checks": []},
-        "process": None, "errors": [], "artifacts": {},
+        "process": None, "errors": [], "artifacts": {}, "telemetry": _telemetry(),
     }
 
 
@@ -1071,7 +1085,7 @@ def _execute_one(root, run, manifest, completed, descriptors, timeout, disk_limi
     output = attempt / "result.csrun"
     stdout = attempt / "stdout.txt"
     stderr = attempt / "stderr.txt"
-    budget = _DiskBudget(root, attempt, disk_limit, manifest["synthetic"])
+    budget = _DiskBudget(root, attempt, disk_limit, manifest["synthetic"], receipt["telemetry"])
     size = 0 if manifest["synthetic"] else _raw_estimate(run["depth"], target)
     if checkpoint_id:
         size += checkpoint["raw_size_bytes"]
@@ -1188,7 +1202,7 @@ def _resume_manifest(root, expected):
     manifest = _read_small(path)
     require("storage_plan" in manifest, "existing raw-evidence experiment requires its original runner revision")
     for key in ("schema_version", "synthetic", "base_file_sha256", "base_revision", "cases", "selected_cases",
-        "plan", "cross_compiler_requested", "storage_plan", "validator_sha256"):
+        "plan", "cross_compiler_requested", "storage_plan", "validator_sha256", "pilot"):
         require(_same_value(manifest[key], expected[key]), f"resume {key} identity differs")
     _verified_artifact(root, manifest["case_manifest_artifact"])
     require(manifest["validator_source"]["sha256"] == expected["validator_sha256"],
@@ -1282,20 +1296,49 @@ def _tree_bytes(path, excluded=None, *, live=False):
     return total
 
 
+def _telemetry():
+    return {"sampled_peak_scratch_bytes": 0, "sampled_peak_total_bytes": 0,
+            "sample_count": 0, "elapsed_seconds": 0.0}
+
+
+def _sample_telemetry(telemetry, scratch, total):
+    telemetry["sampled_peak_scratch_bytes"] = max(telemetry["sampled_peak_scratch_bytes"], scratch)
+    telemetry["sampled_peak_total_bytes"] = max(telemetry["sampled_peak_total_bytes"], total)
+    telemetry["sample_count"] += 1
+
+
+def _add_attempt_telemetry(total, attempt):
+    for key in ("sampled_peak_scratch_bytes", "sampled_peak_total_bytes"):
+        total[key] = max(total[key], attempt[key])
+    total["sample_count"] += attempt["sample_count"]
+
+
+def _update_elapsed(telemetry, prior, invocation_start):
+    elapsed = time.perf_counter() - invocation_start
+    telemetry["last_invocation_elapsed_seconds"] = elapsed
+    telemetry["elapsed_seconds"] = prior + elapsed
+
+
 class _DiskBudget:
-    def __init__(self, root, attempt, limit, synthetic):
+    def __init__(self, root, attempt, limit, synthetic, telemetry):
         self.root = root
         self.attempt = attempt
         self.limit = limit
         self.retained = _tree_bytes(root, excluded=attempt)
         self.native_margin = 0 if synthetic else NATIVE_WRITE_MARGIN
+        self.telemetry = telemetry
 
-    def available(self):
+    def sample(self):
         try:
             used = _tree_bytes(self.attempt, live=True)
         except FileNotFoundError:
             # Native output creates and atomically renames a staging file.
             used = _tree_bytes(self.attempt, live=True)
+        _sample_telemetry(self.telemetry, used, self.retained + used)
+        return used
+
+    def available(self):
+        used = self.sample()
         budget_free = self.limit - self.retained - used
         volume_free = shutil.disk_usage(self.root).free
         return max(0, min(budget_free, volume_free) - DISK_METADATA_MARGIN)
@@ -1318,6 +1361,25 @@ def _storage_start(root, manifest, disk_limit, resume):
             storage["blocked_reason"] = (f"planned archive and scratch estimate {estimated:,} bytes exceeds "
                                          f"the available budget or volume space")
     return storage
+
+
+def _receipt_status(completed, run_ids):
+    statuses = [completed[run_id]["validation"]["status"] if run_id in completed else "pending"
+                for run_id in run_ids]
+    return "valid" if all(status == "valid" for status in statuses) else (
+        "invalid" if "invalid" in statuses else "inconclusive")
+
+
+def _measure_retained(root, manifest, telemetry):
+    retained = _tree_bytes(root)
+    archive_root = safe_path(root, "archives")
+    archive_bytes = _tree_bytes(archive_root) if archive_root.exists() else 0
+    control_bytes = sum(safe_path(root, name).stat().st_size for name in ("manifest.json", ".runner.lock"))
+    telemetry["retained_evidence_bytes"] = retained - control_bytes
+    telemetry["retained_archive_bytes"] = archive_bytes
+    manifest["storage"]["retained_bytes_after_execution"] = retained
+    manifest["storage"]["retained_archive_bytes"] = archive_bytes
+    _sample_telemetry(telemetry, 0, retained)
 
 
 def _safe_root(input_root, out, resume, builds):
@@ -1343,8 +1405,10 @@ def _safe_root(input_root, out, resume, builds):
 def run_experiment(input_root, output_root, *, cases=None, depths=None, executable=None, source_revision=None,
                    compiler=None, executable_sha256=None, cross_executable=None, cross_source_revision=None,
                    cross_compiler=None, cross_executable_sha256=None, dry_run=False, resume=False,
-                   synthetic=False, timeout=None, plan_cross=False, max_disk_gb=DEFAULT_DISK_BUDGET_GB):
+                   synthetic=False, timeout=None, plan_cross=False, max_disk_gb=DEFAULT_DISK_BUDGET_GB,
+                   pilot_first=False, stop_after_pilot=False):
     """Write a dry run or run a verified explicit executable serially."""
+    invocation_start = time.perf_counter()
     require(timeout is None or math.isfinite(timeout) and timeout > 0, "timeout must be positive and finite")
     budget_bytes = max_disk_gb * GIB
     require(math.isfinite(budget_bytes) and budget_bytes > DISK_METADATA_MARGIN,
@@ -1352,9 +1416,11 @@ def run_experiment(input_root, output_root, *, cases=None, depths=None, executab
     disk_limit = int(budget_bytes)
     require(not (dry_run and resume), "--dry-run and --resume are mutually exclusive")
     require(dry_run or not plan_cross, "--plan-cross is for dry-run plans")
+    require(not stop_after_pilot or (pilot_first and not dry_run),
+            "--stop-after-pilot requires --pilot-first execution")
     cross = plan_cross or any(value is not None for value in (
         cross_executable, cross_source_revision, cross_compiler, cross_executable_sha256))
-    expected = plan_experiment(input_root, cases, depths, cross=cross, synthetic=synthetic)
+    expected = plan_experiment(input_root, cases, depths, cross=cross, synthetic=synthetic, pilot_first=pilot_first)
     expected["validator_sha256"] = digest(Path(__file__))
     if not dry_run:
         expected["build"] = _build(executable, source_revision, compiler, executable_sha256, synthetic)
@@ -1377,8 +1443,17 @@ def run_experiment(input_root, output_root, *, cases=None, depths=None, executab
         if dry_run:
             _update_manifest(root, manifest)
             return manifest
+        telemetry = manifest.setdefault("telemetry", _telemetry())
+        elapsed_prior = telemetry["elapsed_seconds"]
+        _sample_telemetry(telemetry, 0, manifest["storage"]["retained_bytes_before_execution"])
+        manifest.pop("stop_reason", None)
+        pilot_ids = manifest["pilot"]["run_ids"] if manifest["pilot"] else []
         if "blocked_reason" in manifest["storage"]:
             manifest["execution_status"] = "inconclusive"
+            if pilot_ids:
+                manifest["pilot_status"] = _receipt_status(completed, pilot_ids)
+            _measure_retained(root, manifest, telemetry)
+            _update_elapsed(telemetry, elapsed_prior, invocation_start)
             _update_manifest(root, manifest)
             return manifest
         _create_or_update_manifest(root, manifest)
@@ -1386,9 +1461,17 @@ def run_experiment(input_root, output_root, *, cases=None, depths=None, executab
         archives = {artifact["raw_sha256"]: artifact for receipt in completed.values()
                     for artifact in receipt["artifacts"].values() if artifact.get("compression") == "gzip"}
         for index, run in enumerate(manifest["plan"]):
+            if pilot_ids and index == len(pilot_ids):
+                manifest["pilot_status"] = _receipt_status(completed, pilot_ids)
+                if manifest["pilot_status"] != "valid" or stop_after_pilot:
+                    manifest["stop_reason"] = ("pilot-complete" if manifest["pilot_status"] == "valid"
+                                               else "pilot-incomplete")
+                    break
             if run["run_id"] in completed:
                 continue
+            attempt_start = time.perf_counter()
             attempt, receipt = _execute_one(root, run, manifest, completed, descriptors, timeout, disk_limit, archives)
+            receipt["telemetry"]["elapsed_seconds"] = time.perf_counter() - attempt_start
             receipt_path = attempt / "receipt.json"
             _publish_json(receipt_path, receipt)
             relative = receipt_path.relative_to(root).as_posix()
@@ -1397,6 +1480,8 @@ def run_experiment(input_root, output_root, *, cases=None, depths=None, executab
                 manifest["history"].append(old)
             manifest["runs"][index] = relative
             manifest["receipt_sha256"][relative] = digest(receipt_path)
+            _add_attempt_telemetry(telemetry, receipt["telemetry"])
+            _update_elapsed(telemetry, elapsed_prior, invocation_start)
             _update_manifest(root, manifest)
             completed[run["run_id"]] = receipt
             bundle = receipt["artifacts"].get("bundle", {})
@@ -1407,13 +1492,11 @@ def run_experiment(input_root, output_root, *, cases=None, depths=None, executab
                 break
             if receipt["status"] == "interrupted":
                 break
-        statuses = [completed[run["run_id"]]["validation"]["status"] if run["run_id"] in completed else "pending"
-                    for run in manifest["plan"]]
-        manifest["execution_status"] = ("valid" if all(status == "valid" for status in statuses)
-                                        else "invalid" if "invalid" in statuses else "inconclusive")
-        manifest["storage"]["retained_bytes_after_execution"] = _tree_bytes(root)
-        archive_root = safe_path(root, "archives")
-        manifest["storage"]["retained_archive_bytes"] = _tree_bytes(archive_root) if archive_root.exists() else 0
+        if pilot_ids:
+            manifest["pilot_status"] = _receipt_status(completed, pilot_ids)
+        manifest["execution_status"] = _receipt_status(completed, [run["run_id"] for run in manifest["plan"]])
+        _measure_retained(root, manifest, telemetry)
+        _update_elapsed(telemetry, elapsed_prior, invocation_start)
         _update_manifest(root, manifest)
     return manifest
 
@@ -1435,6 +1518,8 @@ def main(argv=None):
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--plan-cross", action="store_true", help="include the optional cross-compiler recipe in a dry run")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--pilot-first", action="store_true", help="schedule the complete REF-D1S1 depth-1 pilot first")
+    parser.add_argument("--stop-after-pilot", action="store_true", help="pause after the pilot and retain the full plan")
     parser.add_argument("--synthetic", action="store_true", help="permanently label all receipts as test evidence")
     parser.add_argument("--timeout", type=float, help="per-process timeout in seconds")
     parser.add_argument("--max-disk-gb", type=float, default=DEFAULT_DISK_BUDGET_GB,
@@ -1455,8 +1540,11 @@ def main(argv=None):
     print(f"Configured disk budget {options['max_disk_gb']:g} GiB")
     if reason := manifest["storage"].get("blocked_reason"):
         print(f"Storage: {reason}", file=sys.stderr)
+    if manifest.get("pilot_status"):
+        print(f"Pilot receipt validation {manifest['pilot_status']}")
     print(output.resolve() / "manifest.json")
-    return 0 if options["dry_run"] or manifest["execution_status"] == "valid" else 1
+    successful_pilot_stop = options["stop_after_pilot"] and manifest.get("stop_reason") == "pilot-complete"
+    return 0 if options["dry_run"] or manifest["execution_status"] == "valid" or successful_pilot_stop else 1
 
 
 if __name__ == "__main__":

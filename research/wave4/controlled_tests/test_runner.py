@@ -30,21 +30,24 @@ class RunnerTest(unittest.TestCase):
         self.inputs.mkdir()
         self.output = self.folder / "output"
         cases = []
-        for case in (REF, LOD, SHA):
+        extra_cases = sorted(case for case, _ in runner.DEPTH_ONE_CASES if case not in {REF, LOD, SHA})
+        for case in (REF, LOD, SHA, *extra_cases):
+            demand = "daily-increment" if case[-3] == "1" else "absolute-headroom"
+            source = "patch-leaf-response" if case.endswith("S1") else "linear-beer-quantum-slope"
             scenario = {
                 "format": "cropsim-w4-controlled-scenario-1", "case_id": case,
                 "model_profile": {"id": "twiggy-red-controlled-comparison", "version": 1},
                 "initial": {"subdivision_depth": 1}, "parameter_set": "twiggy35-inventory-v1",
-                "demand_rule": "daily-increment", "source_rule": "patch-leaf-response",
+                "demand_rule": demand, "source_rule": source,
                 "provenance": {"/days": "test unicode – and a string containing: \" , {}"},
                 "days": [{"day": day, "events": [{"kind": "thin_fruit", "organ_id": 34}]
-                          if case == LOD and day == 28 else []} for day in range(1, 81)],
+                          if "-LOD-" in case and day == 28 else []} for day in range(1, 81)],
             }
             raw = json.dumps(scenario, ensure_ascii=False).encode()
             name = f"{case}.json"
             (self.inputs / name).write_bytes(raw)
             cases.append({"case_id": case, "depth": 1, "input_path": name, "input_raw_sha256": hashlib.sha256(raw).hexdigest(),
-                          "demand_rule": "daily-increment", "source_rule": "patch-leaf-response"})
+                          "demand_rule": demand, "source_rule": source})
         (self.inputs / "manifest.json").write_text(json.dumps({
             "schema_version": "controlled-cases-1", "base_file_sha256": runner.BASE_SHA,
             "base_revision": "b8fa660", "synthetic": False, "cases": cases,
@@ -121,6 +124,68 @@ class RunnerTest(unittest.TestCase):
             resumed = self.run_recipe(LOD, resume=True)
         self.assertEqual(manifest["runs"], resumed["runs"])
         self.assertEqual(resumed["history"], [])
+
+    def test_pilot_pause_reuses_complete_cross_recipe_in_full_plan(self):
+        secondary = self.folder / "fake_cross.py"
+        secondary.write_bytes(FIXTURE.read_bytes() + b"\n# distinct synthetic executable identity\n")
+        flags = {"cases": None, "pilot_first": True, "cross_executable": secondary,
+                 "cross_source_revision": REV, "cross_compiler": "clang fake"}
+        paused = self.run_recipe(**flags, stop_after_pilot=True)
+        pilot = paused["pilot"]
+        count = len(pilot["run_ids"])
+        self.assertEqual(len(paused["selected_cases"]), 12)
+        self.assertEqual(paused["plan"][0]["mode"], "preflight")
+        self.assertEqual(paused["plan"][count - 1]["mode"], "cross-compiler")
+        self.assertEqual(paused["plan"][count]["mode"], "preflight")
+        self.assertEqual({run["case_id"] for run in paused["plan"][:count]}, {REF})
+        self.assertEqual(paused["pilot_status"], "valid")
+        self.assertEqual(paused["execution_status"], "inconclusive")
+        self.assertEqual(paused["stop_reason"], "pilot-complete")
+        self.assertTrue(all(isinstance(run, str) for run in paused["runs"][:count]))
+        self.assertEqual(paused["runs"][count:], paused["plan"][count:])
+        telemetry = paused["telemetry"]
+        receipt = self.receipt(paused, "noop", boundary="horizon")
+        observed = receipt["telemetry"]
+        raw_size = receipt["artifacts"]["bundle"]["raw_size_bytes"]
+        self.assertGreaterEqual(observed["sampled_peak_scratch_bytes"], 2 * raw_size)
+        self.assertGreaterEqual(observed["sampled_peak_total_bytes"], observed["sampled_peak_scratch_bytes"])
+        self.assertGreater(observed["elapsed_seconds"], receipt["process"]["elapsed_seconds"])
+        self.assertGreaterEqual(telemetry["sampled_peak_scratch_bytes"], observed["sampled_peak_scratch_bytes"])
+        self.assertGreaterEqual(telemetry["sample_count"], observed["sample_count"])
+        self.assertEqual(telemetry["retained_archive_bytes"], runner._tree_bytes(self.output / "archives"))
+        controls = sum((self.output / name).stat().st_size for name in ("manifest.json", ".runner.lock"))
+        self.assertEqual(telemetry["retained_evidence_bytes"], runner._tree_bytes(self.output) - controls)
+        with patch.object(runner, "_execute_one", side_effect=KeyboardInterrupt) as execute:
+            with self.assertRaises(KeyboardInterrupt):
+                self.run_recipe(**flags, resume=True)
+        execute.assert_called_once()
+        self.assertEqual(execute.call_args.args[1], paused["plan"][count])
+        retained = json.loads((self.output / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(retained["runs"][:count], paused["runs"][:count])
+        self.assertEqual(retained["receipt_sha256"], paused["receipt_sha256"])
+        with patch.object(runner, "_invoke", side_effect=AssertionError("resumed pilot was rerun")):
+            stopped = self.run_recipe(**flags, resume=True, stop_after_pilot=True)
+        self.assertEqual(stopped["stop_reason"], "pilot-complete")
+        self.assertGreater(stopped["telemetry"]["elapsed_seconds"], telemetry["elapsed_seconds"])
+        self.assertAlmostEqual(stopped["telemetry"]["elapsed_seconds"],
+                               telemetry["elapsed_seconds"] + stopped["telemetry"]["last_invocation_elapsed_seconds"])
+        self.assertGreater(stopped["telemetry"]["last_invocation_elapsed_seconds"], 0)
+        self.assertEqual(stopped["telemetry"]["sampled_peak_scratch_bytes"], telemetry["sampled_peak_scratch_bytes"])
+
+    def test_pilot_invalid_preflight_blocks_remaining_cells(self):
+        with patch.dict(os.environ, {"W4_FAKE_FAULT": "preflight", "W4_FAKE_TARGET": "--preflight"}):
+            manifest = self.run_recipe(cases=None, pilot_first=True)
+        count = len(manifest["pilot"]["run_ids"])
+        self.assertEqual(manifest["pilot_status"], "invalid")
+        self.assertEqual(manifest["stop_reason"], "pilot-incomplete")
+        self.assertEqual(manifest["execution_status"], "invalid")
+        self.assertEqual(manifest["runs"][count:], manifest["plan"][count:])
+
+    def test_pilot_requires_all_depth_one_cases(self):
+        with self.assertRaisesRegex(runner.EvidenceError, "all twelve"):
+            self.run_recipe(REF, pilot_first=True)
+        with self.assertRaisesRegex(runner.EvidenceError, "requires --pilot-first execution"):
+            self.run_recipe(REF, stop_after_pilot=True)
 
     def test_nonzero_timeout_and_missing_or_bad_bundle(self):
         faults = {
