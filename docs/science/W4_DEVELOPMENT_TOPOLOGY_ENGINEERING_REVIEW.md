@@ -31,3 +31,5 @@ $python = 'E:/Paradicsom_fejlődés/.venv/Scripts/python.exe'
 $reference = 'E:/cropsim_wt/prescribed-reference/research/wave4/development_topology/reference.py'
 & $python -B -X utf8 tests/research/prescribed_architecture_review/probe_cli.py --stress -- $python -B -X utf8 $reference '{input}' --out '{output}'
 ```
+
+The exact author trace freeze `d5a2ca00dca6964420055500ef32a7f369ef257a` matched all independently generated result files byte-for-byte. The [author manifest](../../examples/research/development_topology/results/reference/manifest.json) SHA-256 was `8fe48f103c5a7106d56b2cba2c8124eed81bcf3364922e37588bb33202cb8630`. All 29 artifact hashes were reproduced. Every invalid case matched the independent input digest, exit status, diagnostic text and last-good-preservation outcome. The pinned project reference test file also passed all four tests in 9.38 seconds.
