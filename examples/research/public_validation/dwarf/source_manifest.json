@@ -1,0 +1,1200 @@
+{
+  "schema_version": 1,
+  "dataset_doi": "10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c.v1",
+  "dataset_license": "CC BY 4.0",
+  "paper_doi": "10.1016/j.biosystemseng.2026.104439",
+  "retained_files": {
+    "4TU_Datacite.json": {
+      "sha256": "f913c1f252d2ff941fb5dac28c0f37bc7a1eec3e531a0aaf2a153fd758526499",
+      "size_bytes": 13112
+    },
+    "Data_dwarftomato.7z": {
+      "sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "size_bytes": 89112
+    },
+    "Righini_2026_104439_NOW.pdf": {
+      "sha256": "ef6d5df0b517fa9f58717e48632e3458b3bd6d029fd3546f029bd2ab024aada5",
+      "size_bytes": 8756654
+    },
+    "WUR_4TU_README.pdf": {
+      "sha256": "27086e742775e64518f5e102d20501038a6e3dfde2ce9cb461afbd0576c29ae8",
+      "size_bytes": 261824
+    }
+  },
+  "members": {
+    "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv": {
+      "kind": "crop",
+      "sha256": "a20a7b9a342024c0f69cda90dbaa83d78eb03f753afb892107c0d42165e960c8",
+      "size_bytes": 5531,
+      "expected_data_rows": 36,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset1_Orange/IndoorClimate_Exp2022_2219_348.csv": {
+      "kind": "climate",
+      "sha256": "5e2601d13f6c90af472925467ca367ea0294c4410c9fca4ee5825b87e2366f99",
+      "size_bytes": 96680,
+      "expected_data_rows": 2713,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 48,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad_in (W/m2)",
+        ""
+      ]
+    },
+    "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv": {
+      "kind": "production",
+      "sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa",
+      "size_bytes": 782,
+      "expected_data_rows": 13,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 1,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)"
+      ]
+    },
+    "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv": {
+      "kind": "crop",
+      "sha256": "eaa1dd89dd92fa815db796fd34fdd06205b8260e312c479293219ec0f72e6dae",
+      "size_bytes": 5388,
+      "expected_data_rows": 36,
+      "header_row_lines": [
+        2
+      ],
+      "blank_rows": 3,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset1_Red/IndoorClimate_Exp2022_2219_348.csv": {
+      "kind": "climate",
+      "sha256": "5e2601d13f6c90af472925467ca367ea0294c4410c9fca4ee5825b87e2366f99",
+      "size_bytes": 96680,
+      "expected_data_rows": 2713,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 48,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad_in (W/m2)",
+        ""
+      ]
+    },
+    "Dataset1_Red/Production_Exp2022_2219_348_red.csv": {
+      "kind": "production",
+      "sha256": "a271f450e8c6ec6e4777675956e3b3b504937024d553ddd51dd7590ccad8c1c2",
+      "size_bytes": 876,
+      "expected_data_rows": 12,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 14,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)",
+        ""
+      ]
+    },
+    "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv": {
+      "kind": "crop",
+      "sha256": "0dd677858010547dd659eee6cff1e3e13b88a425227cca680e6ad7b4b7a212f7",
+      "size_bytes": 5595,
+      "expected_data_rows": 36,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset1a_Orange/IndoorClimate_Exp2022_2219_697.csv": {
+      "kind": "climate",
+      "sha256": "b72eb994f40d0b4b962c2aed99ab751a6c3c15d901a2b57ca652b08bd98fe4ee",
+      "size_bytes": 88872,
+      "expected_data_rows": 2713,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad in (W/m2)"
+      ]
+    },
+    "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv": {
+      "kind": "production",
+      "sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4",
+      "size_bytes": 958,
+      "expected_data_rows": 15,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 2,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)",
+        "",
+        ""
+      ]
+    },
+    "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv": {
+      "kind": "crop",
+      "sha256": "f0d9c35089c4e3ad018b1adef49525adc8ceb0f2abf77b2036405b99a27db29b",
+      "size_bytes": 5448,
+      "expected_data_rows": 36,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset1a_Red/IndoorClimate_Exp2022_2219_697.csv": {
+      "kind": "climate",
+      "sha256": "b72eb994f40d0b4b962c2aed99ab751a6c3c15d901a2b57ca652b08bd98fe4ee",
+      "size_bytes": 88872,
+      "expected_data_rows": 2713,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad in (W/m2)"
+      ]
+    },
+    "Dataset1a_Red/Production_Exp2022_2219_697_red.csv": {
+      "kind": "production",
+      "sha256": "cb7d4b362d2de533feda541a7e414e99761521649432d06876774892576923b2",
+      "size_bytes": 878,
+      "expected_data_rows": 13,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 3,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv": {
+      "kind": "crop",
+      "sha256": "1a14fba763feea4d43366da949f6eed573f58b43f9de6ff8fbd905fa85142968",
+      "size_bytes": 5574,
+      "expected_data_rows": 36,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset2_Orange/IndoorClimate_Exp2022_2724_348.csv": {
+      "kind": "climate",
+      "sha256": "daed105a60c42210f426ca2d0c026bd1067164cf1cd46c2f7f9033acd21e5b14",
+      "size_bytes": 82405,
+      "expected_data_rows": 2209,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 552,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad_in (W/m2)",
+        ""
+      ]
+    },
+    "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv": {
+      "kind": "production",
+      "sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9",
+      "size_bytes": 756,
+      "expected_data_rows": 12,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)"
+      ]
+    },
+    "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv": {
+      "kind": "crop",
+      "sha256": "7390fcff6e6e1d739db1a05a8f4220193d8a03e77344354a371ed4ff15a0903d",
+      "size_bytes": 5431,
+      "expected_data_rows": 36,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset2_Red/IndoorClimate_Exp2022_2724_348.csv": {
+      "kind": "climate",
+      "sha256": "daed105a60c42210f426ca2d0c026bd1067164cf1cd46c2f7f9033acd21e5b14",
+      "size_bytes": 82405,
+      "expected_data_rows": 2209,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 552,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad_in (W/m2)",
+        ""
+      ]
+    },
+    "Dataset2_Red/Production_Exp2022_2724_348_red.csv": {
+      "kind": "production",
+      "sha256": "b7fede591261f69f38a775f02e15dafae038c3cae7827f6e9bc708136f650133",
+      "size_bytes": 994,
+      "expected_data_rows": 19,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)"
+      ]
+    },
+    "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv": {
+      "kind": "crop",
+      "sha256": "b1f22f6afa188692359486459511db1d072ba55232bc92e88028803278ab4a5a",
+      "size_bytes": 5607,
+      "expected_data_rows": 36,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset2a_Orange/IndoorClimate_Exp2022_2724_697.csv": {
+      "kind": "climate",
+      "sha256": "0ccbd946c76d77e59b5a2128b0dd19cdb1afc6d21f4e1d3854ded06483f25cf7",
+      "size_bytes": 82143,
+      "expected_data_rows": 2209,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 504,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad in (W/m2)"
+      ]
+    },
+    "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv": {
+      "kind": "production",
+      "sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118",
+      "size_bytes": 981,
+      "expected_data_rows": 16,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 2,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)",
+        ""
+      ]
+    },
+    "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv": {
+      "kind": "crop",
+      "sha256": "7fa8f4c5f6983beee4762aad4854be3c028a3afcda2c0ea49974eb2c885aaf00",
+      "size_bytes": 5483,
+      "expected_data_rows": 36,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset2a_Red/IndoorClimate_Exp2022_2724_697.csv": {
+      "kind": "climate",
+      "sha256": "0ccbd946c76d77e59b5a2128b0dd19cdb1afc6d21f4e1d3854ded06483f25cf7",
+      "size_bytes": 82143,
+      "expected_data_rows": 2209,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 504,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad in (W/m2)"
+      ]
+    },
+    "Dataset2a_Red/Production_Exp2022_2724_697_red.csv": {
+      "kind": "production",
+      "sha256": "38d8d2ba8d95887ca40a6d6b62ab795828bb00c09034f1e1aaead4af46810e2d",
+      "size_bytes": 1121,
+      "expected_data_rows": 19,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)",
+        ""
+      ]
+    },
+    "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv": {
+      "kind": "crop",
+      "sha256": "6dbf7586e2bc6a37d92d41ee1964fe469fbcf40621f38f5ec26687c48d1acfc4",
+      "size_bytes": 4580,
+      "expected_data_rows": 30,
+      "header_row_lines": [
+        2
+      ],
+      "blank_rows": 1,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset3_Orange/IndoorClimate_Exp2021_3225_348.csv": {
+      "kind": "climate",
+      "sha256": "3c4dcd4235504b21542d489a8be9c0c87951071935238e4348ed6cb5025ca6e9",
+      "size_bytes": 94244,
+      "expected_data_rows": 2641,
+      "header_row_lines": [
+        2
+      ],
+      "blank_rows": 121,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad_in (W/m2)",
+        ""
+      ]
+    },
+    "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv": {
+      "kind": "production",
+      "sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6",
+      "size_bytes": 882,
+      "expected_data_rows": 13,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)"
+      ]
+    },
+    "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv": {
+      "kind": "crop",
+      "sha256": "5ef57a5fa3a2959809c82806541d888ffdd50bf1053bd8deff5cee993fe239e3",
+      "size_bytes": 4502,
+      "expected_data_rows": 29,
+      "header_row_lines": [
+        2
+      ],
+      "blank_rows": 1,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset3_Red/IndoorClimate_Exp2021_3225_348.csv": {
+      "kind": "climate",
+      "sha256": "3c4dcd4235504b21542d489a8be9c0c87951071935238e4348ed6cb5025ca6e9",
+      "size_bytes": 94244,
+      "expected_data_rows": 2641,
+      "header_row_lines": [
+        2
+      ],
+      "blank_rows": 121,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad_in (W/m2)",
+        ""
+      ]
+    },
+    "Dataset3_Red/Production_Exp2021_3225_348_red.csv": {
+      "kind": "production",
+      "sha256": "669618f6dcf174d69bf9588c3fbf1ede673d73860e65a3cebf45039fd1336aaf",
+      "size_bytes": 856,
+      "expected_data_rows": 16,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)"
+      ]
+    },
+    "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv": {
+      "kind": "crop",
+      "sha256": "c694e3b336d25671c7128556ac7fbfb79323616d9455924defc044bb5c7d6730",
+      "size_bytes": 4766,
+      "expected_data_rows": 30,
+      "header_row_lines": [
+        2
+      ],
+      "blank_rows": 1,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "PPFD (µmol/m2 s)",
+        "Photoperiod (h)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)",
+        ""
+      ]
+    },
+    "Dataset3a_Orange/IndoorClimate_Exp2021_3225_697.csv": {
+      "kind": "climate",
+      "sha256": "d074f31d8ae3337366b8342b13981614ce2b067037b6815d39d0ae798bee1555",
+      "size_bytes": 94715,
+      "expected_data_rows": 2641,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 120,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad_in (W/m2)",
+        ""
+      ]
+    },
+    "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv": {
+      "kind": "production",
+      "sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7",
+      "size_bytes": 613,
+      "expected_data_rows": 7,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 10,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)",
+        ""
+      ]
+    },
+    "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv": {
+      "kind": "crop",
+      "sha256": "811f42f22dd3a113ad334f2e08c3d32ad4f965480c0424b391c78c5ddcecffed",
+      "size_bytes": 4518,
+      "expected_data_rows": 29,
+      "header_row_lines": [
+        2
+      ],
+      "blank_rows": 1,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)",
+        ""
+      ]
+    },
+    "Dataset3a_Red/IndoorClimate_Exp2021_3225_697.csv": {
+      "kind": "climate",
+      "sha256": "d074f31d8ae3337366b8342b13981614ce2b067037b6815d39d0ae798bee1555",
+      "size_bytes": 94715,
+      "expected_data_rows": 2641,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 120,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad_in (W/m2)",
+        ""
+      ]
+    },
+    "Dataset3a_Red/Production_Exp2021_3225_697_red.csv": {
+      "kind": "production",
+      "sha256": "806cfbd5605dac232f2e2b729ca53d24c9e531e6c5cefa4d4e934d511509d08e",
+      "size_bytes": 914,
+      "expected_data_rows": 16,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)",
+        "",
+        ""
+      ]
+    },
+    "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv": {
+      "kind": "crop",
+      "sha256": "df302c0584367200bd96c2cd8cb949431eb693470c65a1e10f60217c71b429dc",
+      "size_bytes": 4640,
+      "expected_data_rows": 30,
+      "header_row_lines": [
+        2
+      ],
+      "blank_rows": 2,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset4_Orange/IndoorClimate_Exp2021_1815_488.csv": {
+      "kind": "climate",
+      "sha256": "a054d1284d90716b9500aa09420a72e48fd409149f020d449d6d966048f4b4f9",
+      "size_bytes": 129714,
+      "expected_data_rows": 3481,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 71,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad_in (W/m2)",
+        ""
+      ]
+    },
+    "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv": {
+      "kind": "production",
+      "sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee",
+      "size_bytes": 927,
+      "expected_data_rows": 16,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)"
+      ]
+    },
+    "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv": {
+      "kind": "crop",
+      "sha256": "7f6829e1a196e401beb19f20090145510e429ff8e86b1bc850e2bb87f4c56f41",
+      "size_bytes": 4448,
+      "expected_data_rows": 29,
+      "header_row_lines": [
+        2
+      ],
+      "blank_rows": 1,
+      "raw_header": [
+        "Date",
+        "DAS",
+        "Stage ",
+        "Cultivar ",
+        "Plant density (p/m2)",
+        "Avg 24h_Tair (C)",
+        "Cum PAR (mol/plant)",
+        "Sample n. ",
+        "Plant height (cm)",
+        "n. of trusses (#)",
+        "Avg fruits/truss (#/truss)",
+        "n. flower clusters",
+        "n. leaves (#)",
+        "n ripen fruits (#)",
+        "n green fruits (#)",
+        "n. damagaed fruits (#)",
+        "n. tot fruits (#)",
+        "FW leaves (g)",
+        "FW stem (g)",
+        "FW flowers (g)",
+        "FW ripen Fruits (g)",
+        "FW green Fruits (g)",
+        "FW damaged Fruits (g)",
+        "Tot fruits (g)",
+        "FW Whole plants calc (g)",
+        "DW leaves (g)",
+        "DW stem (g)",
+        "DW flowers (g)",
+        "DW green Fruits (g)",
+        "DW  ripen fruits (g)",
+        "DW Whole plants calc (g)",
+        "Leaf Area measured (cm²/plant)",
+        "SLA (cm2/g DW)"
+      ]
+    },
+    "Dataset4_Red/IndoorClimate_Exp2021_1815_488.csv": {
+      "kind": "climate",
+      "sha256": "a054d1284d90716b9500aa09420a72e48fd409149f020d449d6d966048f4b4f9",
+      "size_bytes": 129714,
+      "expected_data_rows": 3481,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 71,
+      "raw_header": [
+        "Datetime ",
+        "Tair (oC)",
+        "RHair (%)",
+        "CO2air (ppm)",
+        "Rad_in (W/m2)",
+        ""
+      ]
+    },
+    "Dataset4_Red/Production_Exp2021_1815_488_red.csv": {
+      "kind": "production",
+      "sha256": "a975a43373540335bb33e27d76acae18d11516c254e659b9927481850a443869",
+      "size_bytes": 862,
+      "expected_data_rows": 13,
+      "header_row_lines": [
+        1
+      ],
+      "blank_rows": 0,
+      "raw_header": [
+        "Dataset ref number",
+        "Cultivar",
+        "Date",
+        "Fresh fruit yield (kg/m2)",
+        "Number of fruits (#/m2)",
+        "Cumulative Fresh fruit yield (kg/m2)",
+        "Fruit DM content (%)",
+        "Cumulative dry fruit yield (kg/m2)"
+      ]
+    }
+  }
+}
