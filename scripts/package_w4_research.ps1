@@ -20,6 +20,7 @@ $acceptedExamples = [ordered]@{
   'w4_profile_v1.json' = 'b4e19f8dea1d4e3211a7f60a85f739a015a73f181d9373c99cc4f7c49c38434d'
   'w4_light_geometry_v1.json' = 'fd3ecc0d3ec86e189330813efdd805a4701581ce8bb6097e10ff984eae9a780f'
   'w4_plant_v1.json' = '4761581a568ede7cc996ca84770d386cea09e03e42abb0442d4dd84f45279083'
+  'w4_reliability_v1.json' = 'b231d2afdd27663f25b7734531203e0251c3902ee1c07c761f52a600aebc69a2'
 }
 $acceptedData = 'e5f4fd299715991e54b4a798ec630c04b2727b850130f49a4249fbb61cdd4317'
 $utf8 = [System.Text.UTF8Encoding]::new($false)
@@ -47,8 +48,17 @@ function Get-RelativeFiles([string]$Root) {
   $paths
 }
 
+function Assert-UnaliasedDirectory([IO.DirectoryInfo]$Directory, [string]$Role) {
+  for ($ancestor = $Directory; $null -ne $ancestor; $ancestor = $ancestor.Parent) {
+    if ($ancestor.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+      throw "$Role traverses a reparse-point directory: $($ancestor.FullName)"
+    }
+  }
+}
+
 $install = Get-Item -LiteralPath $InstallDir
 if ($install -isnot [IO.DirectoryInfo]) { throw "InstallDir must be a filesystem directory: $InstallDir" }
+Assert-UnaliasedDirectory $install 'InstallDir'
 $installBin = Join-Path $install.FullName 'bin'
 $allowedBin = @($acceptedBinaries.Keys) + @('cropsim.pdb', 'cropsim_native.pdb')
 foreach ($entry in Get-ChildItem -LiteralPath $installBin -Force) {
@@ -66,6 +76,8 @@ $parentPath = [IO.Path]::GetDirectoryName($output)
 if (-not $parentPath -or -not [IO.Directory]::Exists($parentPath)) {
   throw "OutputDir requires an existing filesystem parent: $OutputDir"
 }
+# An alias can send a lexically separate destination into the input install.
+Assert-UnaliasedDirectory (Get-Item -LiteralPath $parentPath) 'OutputDir parent'
 if (Test-Path -LiteralPath $output) { throw "OutputDir already exists: $output" }
 if ($output.StartsWith(($install.FullName.TrimEnd('\') + '\'), [StringComparison]::OrdinalIgnoreCase)) {
   throw "OutputDir must be outside InstallDir: $output"
@@ -135,9 +147,21 @@ try {
     }
     reference = [ordered]@{
       scenario = 'examples/research/w4_plant_v1.json'
+      subdivision_depth = 1
       checkpoint_day = 25
       final_day = 80
       whole_and_resumed_sha256 = '52a5535b105547b87d6420fd4985820874b5b521563c3383ce2d10ba034c6857'
+      refined_control = [ordered]@{
+        scenario = 'examples/research/w4_reliability_v1.json'
+        acceptance_integration_commit = '9244893201c5c4f969f58bce04be20047f24c177'
+        subdivision_depth = 4
+        final_day = 80
+        whole_sha256 = 'f30aa704374541d7e58a6f69e1e09e3746fca94f4e0988f8d40acea7cb2d5f35'
+        comparison_depth = 5
+        standing_structural_mass_difference_pct = 0.359
+        fruit_structural_mass_difference_pct = 0.416
+        scope = 'Comparison uses depth five as the denominator for this scenario. Check refinement separately for each treatment and contrast.'
+      }
     }
     scope = [ordered]@{
       accepted = 'Controlled native structural dry matter under declared inputs and simplified leaf-only direct-light optics.'

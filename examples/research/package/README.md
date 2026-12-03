@@ -39,7 +39,7 @@ Invoke-CropSim run (Join-Path $examples 'w4_light_geometry_v1.json') --hash-ever
 
 ## Whole-plant run and resume
 
-The 80-day Twiggy Red scenario begins at transplant and grows a changing inventory of roots, stems, leaves, truss supports and fruit. The CLI writes the selected day snapshot to stdout and the run bundle to `--out`. On resume, `--days` selects the day to reach and the CLI replays the committed prefix before continuing.
+The 80-day Twiggy Red scenario begins at transplant and grows a changing inventory of roots, stems, leaves, truss supports and fruit. The depth-one example is the exact software regression. The CLI writes the selected day snapshot to stdout and the run bundle to `--out`. On resume, `--days` selects the day to reach and the CLI replays the committed prefix before continuing.
 
 ```powershell
 $scenario = Join-Path $examples 'w4_plant_v1.json'
@@ -59,6 +59,23 @@ Get-FileHash -LiteralPath $whole,$resumed | ForEach-Object {
 ```
 
 Both complete bundles should have SHA-256 `52a5535b105547b87d6420fd4985820874b5b521563c3383ce2d10ba034c6857`. The bundle includes the declared inputs, resolved parameters, biological snapshots, optical rows and daily substrate and structural ledgers. In this control, 121 organ identities and 64 fruit positions are issued by day 80, 17 fruits are ripe, and the first fruit ripens at the close of day 65.
+
+## Refined whole-plant control
+
+Use the depth-four scenario for quantitative results in this controlled example. At day 80 its standing and fruit structural dry mass differ from depth five by 0.359% and 0.416%, respectively, using depth five as the denominator. The comparison measures numerical sensitivity for this scenario. For a changed treatment, rerun matched cases at finer depths and check the endpoints and treatment differences against tolerances defined for that experiment.
+
+```powershell
+$refinedScenario = Join-Path $examples 'w4_reliability_v1.json'
+$refined = Join-Path $out 'plant-depth-four.csrun'
+Invoke-CropSim run $refinedScenario --days 80 --hash-every-day --out $refined
+$digest = Get-FileHash -LiteralPath $refined
+if ($digest.Hash -ne $manifest.reference.refined_control.whole_sha256) {
+  throw "Unexpected refined run bundle digest: $refined"
+}
+$digest
+```
+
+The expected SHA-256 is `f30aa704374541d7e58a6f69e1e09e3746fca94f4e0988f8d40acea7cb2d5f35`. The repository records the refinement comparison and its review in `docs/science/W4_RELIABILITY_CONTROLS.md` and `docs/handoffs/W4_RELIABILITY_REVIEW.md`.
 
 ## Existing crop-data workflow
 
