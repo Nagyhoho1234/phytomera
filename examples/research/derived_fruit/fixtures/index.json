@@ -1,0 +1,106 @@
+{
+  "provenance": "[D] Authored synthetic numerical fixtures",
+  "requests": [
+    {
+      "id": "sealed_hydrolysis",
+      "file": "sealed_hydrolysis.json",
+      "purpose": "Hydrolysis-only dry and water weight exchange"
+    },
+    {
+      "id": "sealed_construction",
+      "file": "sealed_construction.json",
+      "purpose": "Sealed construction with finite hexose exhaustion"
+    },
+    {
+      "id": "open_oxidation",
+      "file": "open_oxidation.json",
+      "purpose": "Fruit boundary with explicit oxygen uptake and carbon dioxide loss"
+    },
+    {
+      "id": "feeding_and_drying",
+      "file": "feeding_and_drying.json",
+      "purpose": "Independent accepted sucrose, phloem/xylem solvent and evaporation"
+    },
+    {
+      "id": "starvation",
+      "file": "starvation.json",
+      "purpose": "Opening with no available hexose despite positive demand"
+    },
+    {
+      "id": "substrate_exhaustion",
+      "file": "substrate_exhaustion.json",
+      "purpose": "Stock-backed maintenance and construction followed by starvation"
+    },
+    {
+      "id": "coupled_refill",
+      "file": "coupled_refill.json",
+      "purpose": "Hexose exhaustion at forcing knot, maintenance priority and refill"
+    },
+    {
+      "id": "water_interior_contact",
+      "file": "water_interior_contact.json",
+      "purpose": "Water termination within a forcing interval"
+    },
+    {
+      "id": "water_horizon_contact",
+      "file": "water_horizon_contact.json",
+      "purpose": "Water termination exactly at the requested horizon"
+    },
+    {
+      "id": "water_knot_contact",
+      "file": "water_knot_contact.json",
+      "purpose": "Water termination preempts inward forcing at its knot"
+    },
+    {
+      "id": "dry_opening",
+      "file": "dry_opening.json",
+      "purpose": "Exact opening zero absorbs a later inflow"
+    },
+    {
+      "id": "hydrolysis_water_contact",
+      "file": "hydrolysis_water_contact.json",
+      "purpose": "Hydrolysis consumes all free water in a closed fruit"
+    },
+    {
+      "id": "triple_contact",
+      "file": "triple_contact.json",
+      "purpose": "Exact hexose-water-forcing contact proved on the molecular mass basis"
+    },
+    {
+      "id": "repeated_output_time",
+      "file": "repeated_output_time.json",
+      "purpose": "Two ordered instants share the binary64 report time"
+    },
+    {
+      "id": "water_minimum_positive",
+      "file": "water_minimum_positive.json",
+      "purpose": "Hydrolytic interior water minimum with certified positive margin"
+    },
+    {
+      "id": "water_minimum_negative",
+      "file": "water_minimum_negative.json",
+      "purpose": "Hydrolytic interior water minimum with certified negative margin"
+    },
+    {
+      "id": "fast_hydrolysis",
+      "file": "fast_hydrolysis.json",
+      "purpose": "Short initial exponential transient independent of output spacing"
+    },
+    {
+      "id": "small_hydrolysis",
+      "file": "small_hydrolysis.json",
+      "purpose": "Small k times t with hydrolysis from an initially empty fed pool"
+    }
+  ],
+  "enlarged_boundary": {
+    "request_id": "open_oxidation",
+    "oxygen_opening_umol": 30,
+    "carbon_dioxide_opening_umol": 3
+  },
+  "required_numerical_failure": "late_unrepresentable_water.json",
+  "rate_scales": [
+    0.0009765625,
+    1024
+  ],
+  "water_minimum_opening_offset_g": 1e-08
+}
