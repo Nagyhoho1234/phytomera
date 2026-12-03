@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T01:25:39.0704312+01:00",
-    "source_revision":  "1fa4dd8",
+    "updated_at":  "2026-12-03T01:32:40.0662979+01:00",
+    "source_revision":  "c2eb2d8",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-3",
-    "current_summary":  "Waves 0, 1 and 2 are accepted. Comparison controller integration and production interaction tests are active. The read-only inspector and separate observation-seed components are reviewed and merged. Independent scenario-pack validation and the final changed-native-code matrix are running.",
+    "current_summary":  "Waves 0, 1 and 2 are accepted. The updated native runtime has passed its full compiler/sanitizer/Python gate, and the six-scenario tomato pack is verified and merged. The remaining Wave 3 work is comparison/controller acceptance and independent readback of production paired outputs.",
     "current_gates":  [
-                          "Complete and independently review the two-run comparison workflow and read-only organ inspector.",
-                          "Verify the additive observation-seed option without changing biological state or legacy scan defaults.",
-                          "Run the final application/player, report, scan, off-screen video and performance release gates after Wave 3 integration."
+                          "Complete and independently review the two-run comparison controller and integrated organ inspector.",
+                          "Verify production A/B manifests, aligned tables, reports and portable reload against independent native runs.",
+                          "Run final Mono/IL2CPP player, scan, off-screen video and performance release gates after Wave 3 integration."
                       ],
     "delivery":  "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
     "coordination":  [
@@ -447,7 +447,7 @@
                                           {
                                               "label":  "Independent observation-seed component",
                                               "revision":  "e3886e9 / 5031b8d",
-                                              "result":  "8 focused native and 18 Python checks passed, including frozen biological hashes, CLI/C ABI point equality and unchanged saved state. Legacy omitted-seed scans reproduced the prior 401-point output byte for byte. Clean integrated 1fa4dd8 now passed 120 MSVC native and 30 managed checks; remaining native matrix is running.",
+                                              "result":  "The exact integrated native checkpoint 1fa4dd8 passed MSVC 120/120, clang 120/120, ASan 118/118, Python 318/318 without skips and 30 managed checks. Explicit seed CLI/API parity and unchanged biological state are covered; omitted-seed legacy scans remain byte-identical.",
                                               "links":  [
                                                             {
                                                                 "label":  "Observation seed contract",
@@ -456,6 +456,10 @@
                                                             {
                                                                 "label":  "Independent review",
                                                                 "href":  "handoffs/W3_REVIEW.md"
+                                                            },
+                                                            {
+                                                                "label":  "Full native gate",
+                                                                "href":  "handoffs/W3_NATIVE_GATE.md"
                                                             }
                                                         ]
                                           }
@@ -499,24 +503,11 @@
                                             "SP-06"
                                         ],
                          "owner":  "Independent acceptance worker and release runners · Sol high · Astra high final review",
-                         "summary":  "The independent six-case exploratory tomato scenario pack is being validated. Comparison acceptance will audit actual production A/B manifests, aligned tables and reports against separate CLI runs. Final player, observation, video and performance release gates follow integration.",
+                         "summary":  "The six-case exploratory RX958 tomato pack is verified and merged. All 14 native workflow checks passed, including relocated replay and daily accounting. Production paired-export readback and final application release gates remain in progress.",
                          "deliverables":  [
                                               "Reproducible tomato scenario pack, lifecycle cases, scans, paired exports, verified DOCX and off-screen growth video",
                                               "Measurements for run time, state and comparison memory, rendering and scan/export time plus a user reproduction guide"
                                           ],
-                         "evidence":  [
-                                          {
-                                              "label":  "Merged Wave 2 checkpoint, partial matrix",
-                                              "revision":  "Clean main 585c4c1",
-                                              "result":  "MSVC 117/117, full Python 309/309 with zero skips, and .NET 25/25 passed. The clang, ASan and corrected-DLL Unity checks remain open at this checkpoint.",
-                                              "links":  [
-                                                            {
-                                                                "label":  "Execution ledger",
-                                                                "href":  "SINGLE_PLANT_EXECUTION_LEDGER.md"
-                                                            }
-                                                        ]
-                                          }
-                                      ],
                          "gates":  [
                                        "Review final native compiler and sanitizer results plus Python, C# and Unity suites.",
                                        "Complete the 18-case Mono/IL2CPP player matrix and verify plant returns, reports and portable exports.",
@@ -531,7 +522,24 @@
                                            "label":  "Baseline workflow gates",
                                            "href":  "SINGLE_PLANT_PLAN.md#7-verification-and-release-gates"
                                        }
-                                   ]
+                                   ],
+                         "evidence":  [
+                                          {
+                                              "label":  "Verified six-scenario pack",
+                                              "revision":  "7bcf369 / native 5031b8d",
+                                              "result":  "14/14 independent CLI checks passed with no skips: six complete trajectories, six moved partial replays, temperature/light contrasts and topping with retained cohort harvest. These are exploratory model checks, not observed-yield validation.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "Runnable scenario pack",
+                                                                "href":  "../examples/single-plant/README.md"
+                                                            },
+                                                            {
+                                                                "label":  "Workflow evidence",
+                                                                "href":  "handoffs/W3_WORKFLOW.md"
+                                                            }
+                                                        ]
+                                          }
+                                      ]
                      }
                  ],
     "science_summary":  "Wave 0 audited promising mechanisms. These four items are evidence holds. The baseline uses the existing crop profiles and can advance while optional physiology stays held.",
@@ -583,6 +591,21 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Full native gate and reproducible scenario pack accepted",
+                           "summary":  "The changed native runtime passed both Release compilers, AddressSanitizer, 318 Python checks and 30 managed checks. Six exploratory tomato scenarios passed 14 independent workflow checks and are merged. Comparison UI and production artifact verification remain active.",
+                           "links":  [
+                                         {
+                                             "label":  "Native gate",
+                                             "href":  "handoffs/W3_NATIVE_GATE.md"
+                                         },
+                                         {
+                                             "label":  "Scenario pack",
+                                             "href":  "../examples/single-plant/README.md"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Observation-seed component accepted and merged",
