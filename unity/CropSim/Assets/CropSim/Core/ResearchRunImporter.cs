@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -27,7 +27,7 @@ namespace CropSim.Core
             if (file.Length == 0) throw new InvalidDataException("The selected research file is empty.");
             if (file.Length > MaximumBytes) throw ByteLimit("stored");
             using var sha = SHA256.Create();
-            string fileHash = Hex(sha.ComputeHash(file));
+            string fileHash = HashStoredFile(file, sha, cancellationToken);
             file.Position = 0;
             bool gzip = file.ReadByte() == 0x1f && file.ReadByte() == 0x8b;
             file.Position = 0;
@@ -66,7 +66,7 @@ namespace CropSim.Core
         {
             using var text = new StreamReader(payload, new UTF8Encoding(false, true),
                 detectEncodingFromByteOrderMarks: false);
-            using var json = new ResearchJson(text, cancellationToken);
+            using var json = new ResearchJson(new ResearchJsonText(text, cancellationToken), cancellationToken);
             Require(json.Read(), "Expected a native research run object.");
             var envelope = new JObject();
             var snapshots = new List<ResearchSnapshot>();
@@ -237,6 +237,24 @@ namespace CropSim.Core
         static InvalidDataException ByteLimit(string kind)
             => new InvalidDataException($"The {kind} W4 bundle exceeds the 32 MiB import limit. Select a smaller committed run prefix.");
 
+        static string HashStoredFile(Stream file, HashAlgorithm sha, CancellationToken cancellationToken)
+        {
+            var buffer = new byte[64 * 1024];
+            long storedBytes = 0;
+            int count;
+            while ((count = file.Read(buffer, 0, buffer.Length)) != 0)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                storedBytes += count;
+                if (storedBytes > MaximumBytes) throw ByteLimit("stored");
+                sha.TransformBlock(buffer, 0, count, buffer, 0);
+            }
+            sha.TransformFinalBlock(buffer, 0, 0);
+            string hash = Hex(sha.Hash);
+            sha.Initialize();
+            return hash;
+        }
+
         static void VerifyGzipTrailer(Stream file, MemoryStream payload, CancellationToken cancellationToken)
         {
             Require(file.Length >= 18, "The gzip bundle is truncated.");
@@ -281,6 +299,7 @@ namespace CropSim.Core
         const int MaximumRecordTokens = 100_000;
         const int MaximumString = 16_384;
         readonly CancellationToken cancellationToken;
+        readonly Stack<HashSet<string>> objectKeys = new Stack<HashSet<string>>();
         int tokens;
         int? limit;
 
@@ -303,6 +322,12 @@ namespace CropSim.Core
                 TokenType != JsonToken.StartConstructor, $"Unsupported JSON token at {Path}.");
             if (TokenType == JsonToken.Float && Value is double amount)
                 Require(Finite(amount), $"Nonfinite amount at {Path}.");
+            if (TokenType == JsonToken.StartObject)
+                objectKeys.Push(new HashSet<string>(StringComparer.Ordinal));
+            else if (TokenType == JsonToken.EndObject)
+                objectKeys.Pop();
+            else if (TokenType == JsonToken.PropertyName)
+                Require(objectKeys.Peek().Add((string)Value), $"Duplicate property at {Path}.");
             if (Value is string text)
                 Require(text.Length <= MaximumString && QuoteChar == '"',
                     $"Unsupported string or property name at {Path}.");
@@ -312,12 +337,10 @@ namespace CropSim.Core
         internal void ObjectProperties(Action<string> item)
         {
             Require(TokenType == JsonToken.StartObject, $"Expected an object at {Path}.");
-            var seen = new HashSet<string>(StringComparer.Ordinal);
             while (Read() && TokenType != JsonToken.EndObject)
             {
                 Require(TokenType == JsonToken.PropertyName, $"Expected a property at {Path}.");
                 string name = (string)Value;
-                Require(seen.Add(name), $"Duplicate property at {Path}.");
                 Require(Read(), "Truncated research JSON object.");
                 item(name);
             }
@@ -413,8 +436,8 @@ namespace CropSim.Core
 
         internal static double Number(JToken token)
         {
-            Require(token.Type == JTokenType.Float || token.Type == JTokenType.Integer,
-                At(token, "Expected a numeric quantity."));
+            Require(token.Type == JTokenType.Float || (token.Type == JTokenType.Integer && ((JValue)token).Value is long),
+                At(token, "Expected a numeric quantity within the supported range."));
             double number = token.Value<double>();
             Require(Finite(number) && number >= 0, At(token, "Expected a finite nonnegative quantity."));
             return number;
