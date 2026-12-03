@@ -73,6 +73,13 @@ def main():
     fault = os.environ.get("W4_FAKE_FAULT") if run_id.endswith(trigger) else None
     if fault == "timeout":
         time.sleep(10)
+    if fault == "disk":
+        with output.open("xb") as stream:
+            for block in range(160):
+                stream.write(bytes([block]) * (128 * 1024))
+                stream.flush()
+                time.sleep(0.025)
+        return 0
     if fault == "nonzero":
         print("synthetic nonzero fault", file=sys.stderr)
         return 17

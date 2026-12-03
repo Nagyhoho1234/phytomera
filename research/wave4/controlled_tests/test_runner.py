@@ -1,5 +1,6 @@
 """Synthetic subprocess tests for the controlled W4 experiment runner."""
 
+import gzip
 import hashlib
 import json
 import os
@@ -8,7 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import controlled_runner as runner
@@ -96,8 +97,24 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(self.receipt(manifest, "plant-v1")["validation"]["status"], "valid")
         artifact = direct["artifacts"]["bundle"]
         repeat = self.receipt(manifest, "repeat")["artifacts"]["bundle"]
-        self.assertEqual(artifact["sha256"], repeat["sha256"])
+        horizon_noop = self.receipt(manifest, "noop", boundary="horizon")
+        split = self.receipt(manifest, "continuation", boundary="before-removal")["artifacts"]["bundle"]
+        self.assertEqual(artifact, repeat)
+        self.assertEqual(artifact, horizon_noop["artifacts"]["bundle"])
+        self.assertEqual(artifact, horizon_noop["artifacts"]["checkpoint"])
+        self.assertEqual(artifact, split)
         retained = runner._verified_artifact(self.output, artifact)
+        self.assertEqual(artifact["compression"], "gzip")
+        self.assertLess(artifact["size_bytes"], artifact["raw_size_bytes"])
+        extracted = self.folder / "retrieved.csrun"
+        runner.restore_bundle_archive(retained, artifact, extracted)
+        self.assertEqual(extracted.stat().st_size, artifact["raw_size_bytes"])
+        self.assertEqual(hashlib.sha256(extracted.read_bytes()).hexdigest(), artifact["raw_sha256"])
+        self.assertEqual(list(runner.iter_bundle(retained)), list(runner.iter_bundle(extracted)))
+        with self.assertRaises(FileExistsError):
+            runner.restore_bundle_archive(retained, artifact, extracted)
+        self.assertFalse(any(self.output.rglob("result.csrun")))
+        self.assertFalse(any(self.output.rglob("checkpoint.input.csrun")))
         self.assertEqual(len([v for key, _, v in runner.iter_bundle(retained) if key == "daily_hashes"]), 81)
         self.assertEqual(direct["artifacts"]["scenario"]["sha256"], direct["input_raw_sha256"])
         with patch.object(runner, "_invoke", side_effect=AssertionError("resumed valid evidence was executed again")):
@@ -131,7 +148,7 @@ class RunnerTest(unittest.TestCase):
                     self.assertEqual(direct["committed_day"], 79)
 
     def test_interruption_preserves_attempt_before_retry(self):
-        def interrupted(command, stdout, stderr, timeout, cwd):
+        def interrupted(command, stdout, stderr, timeout, cwd, budget):
             stdout.write_bytes(b"synthetic partial stdout")
             stderr.write_bytes(b"synthetic interrupt")
             return -1, 0.1, ("interrupted", "synthetic keyboard interruption")
@@ -242,6 +259,117 @@ class RunnerTest(unittest.TestCase):
         with self.assertRaisesRegex(runner.EvidenceError, "receipt digest mismatch"):
             self.run_recipe(resume=True)
 
+    def test_archive_rejects_unchanged_name_with_different_decompressed_bytes(self):
+        raw = b"original verified contents"
+        raw_hash = hashlib.sha256(raw).hexdigest()
+        path = self.folder / f"{raw_hash}.csrun.gz"
+        raw_changed = raw[:-1] + b"!"
+        stored = gzip.compress(raw_changed, mtime=0)
+        path.write_bytes(stored)
+        artifact = {"path": path.name, "compression": "gzip", "sha256": hashlib.sha256(stored).hexdigest(),
+                    "size_bytes": len(stored), "raw_sha256": raw_hash, "raw_size_bytes": len(raw)}
+        with self.assertRaisesRegex(runner.EvidenceError, "raw digest or size mismatch"):
+            runner.verify_bundle_archive(path, artifact)
+        destination = self.folder / "rejected-restore.csrun"
+        with self.assertRaisesRegex(runner.EvidenceError, "raw digest or size mismatch"):
+            runner.restore_bundle_archive(path, artifact, destination)
+        self.assertFalse(destination.exists())
+        self.assertEqual(path.read_bytes(), stored)
+
+    def test_archive_write_limit_preserves_raw(self):
+        raw = self.folder / "result.csrun"
+        original = b"new raw staging file"
+        raw.write_bytes(original)
+        budget = Mock()
+        budget.available.return_value = 5
+        with self.assertRaises(runner.DiskBudgetError):
+            runner._archive_bundle(self.folder, raw, runner._artifact(self.folder, raw), budget)
+        self.assertEqual(raw.read_bytes(), original)
+        self.assertFalse(list((self.folder / "archives").iterdir()))
+        self.assertFalse(list(self.folder.glob(".archive-*.tmp")))
+
+    def test_disk_watchdog_preserves_partial_evidence_then_resumes(self):
+        limit = 4 * 1024 * 1024
+        with patch.dict(os.environ, {"W4_FAKE_FAULT": "disk", "W4_FAKE_TARGET": "--direct"}):
+            manifest = self.run_recipe(max_disk_gb=limit / runner.GIB)
+        self.assertEqual(manifest["execution_status"], "inconclusive")
+        receipt = self.receipt(manifest, "direct")
+        self.assertEqual(receipt["errors"][0]["code"], "disk-budget")
+        self.assertLess(runner._tree_bytes(self.output), limit)
+        artifact = receipt["artifacts"]["bundle"]
+        self.assertGreater(artifact["size_bytes"], 0)
+        original = runner._verified_artifact(self.output, artifact)
+        self.assertNotIn("compression", artifact)
+        resumed = self.run_recipe(resume=True, max_disk_gb=16 * 1024 * 1024 / runner.GIB)
+        self.assertEqual(resumed["execution_status"], "valid")
+        self.assertEqual(original, runner._verified_artifact(self.output, artifact))
+        self.assertEqual(resumed["history"], manifest["runs"][:1])
+
+    def test_disk_monitor_error_stops_spawned_child(self):
+        spawned = []
+        original_popen = subprocess.Popen
+        original_available = runner._DiskBudget.available
+
+        def capture_child(*args, **kwargs):
+            child = original_popen(*args, **kwargs)
+            spawned.append(child)
+            return child
+
+        def available(budget):
+            if spawned:
+                raise OSError("synthetic filesystem measurement error")
+            return original_available(budget)
+
+        with (patch.object(runner.subprocess, "Popen", side_effect=capture_child),
+              patch.object(runner._DiskBudget, "available", available),
+              patch.dict(os.environ, {"W4_FAKE_FAULT": "timeout", "W4_FAKE_TARGET": "--direct"})):
+            manifest = self.run_recipe()
+        self.assertEqual(manifest["execution_status"], "inconclusive")
+        self.assertEqual(self.receipt(manifest, "direct")["errors"][0]["code"], "disk-monitor")
+        self.assertEqual(len(spawned), 1)
+        self.assertIsNotNone(spawned[0].poll())
+
+    def test_plan_separates_depth_default_and_working_disk_budget(self):
+        path = self.inputs / "manifest.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        depth1 = manifest["cases"][0]
+        original = self.inputs / depth1["input_path"]
+        value = json.loads(original.read_text(encoding="utf-8"))
+        value["initial"]["subdivision_depth"] = 4
+        raw = json.dumps(value).encode()
+        (self.inputs / "depth4.json").write_bytes(raw)
+        manifest["cases"].append({**depth1, "depth": 4, "input_path": "depth4.json",
+                                  "input_raw_sha256": hashlib.sha256(raw).hexdigest()})
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        default = runner.plan_experiment(self.inputs)
+        self.assertEqual({run["depth"] for run in default["plan"]}, {1})
+        fine = runner.plan_experiment(self.inputs, cases=[REF], depths=[4])
+        self.assertEqual({run["depth"] for run in fine["plan"]}, {4})
+        storage = fine["storage_plan"]
+        self.assertLess(storage["retained_archive_estimate_bytes"], storage["distinct_uncompressed_estimate_bytes"])
+        self.assertLess(storage["distinct_uncompressed_estimate_bytes"], storage["uncompressed_without_dedup_estimate_bytes"])
+        self.assertEqual(storage["working_peak_estimate_bytes"],
+                         storage["retained_archive_estimate_bytes"] + storage["temporary_scratch_estimate_bytes"])
+
+    def test_insufficient_preflight_budget_prevents_every_launch(self):
+        path = self.inputs / "manifest.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        for descriptor in list(manifest["cases"]):
+            value = json.loads((self.inputs / descriptor["input_path"]).read_text(encoding="utf-8"))
+            for depth in (4, 5):
+                value["initial"]["subdivision_depth"] = depth
+                raw = json.dumps(value).encode()
+                name = f"{descriptor['case_id']}-{depth}.json"
+                (self.inputs / name).write_bytes(raw)
+                manifest["cases"].append({**descriptor, "depth": depth, "input_path": name,
+                                          "input_raw_sha256": hashlib.sha256(raw).hexdigest()})
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        with patch.object(runner, "_invoke", side_effect=AssertionError("budget-blocked plan tried to launch")):
+            result = self.run_recipe(LOD, depths=[1, 4, 5], synthetic=False, executable=sys.executable, max_disk_gb=1)
+        self.assertEqual(result["execution_status"], "inconclusive")
+        self.assertIn("available budget", result["storage"]["blocked_reason"])
+        self.assertTrue(all(isinstance(run, dict) for run in result["runs"]))
+        self.assertFalse((self.output / "runs").exists())
     def test_manifest_input_tampering_blocks_even_planning(self):
         path = self.inputs / f"{SHA}.json"
         path.write_bytes(path.read_bytes() + b" ")
@@ -253,7 +381,8 @@ class RunnerTest(unittest.TestCase):
         checkpoint = self.receipt(manifest, "checkpoint", boundary="day-0")
         bundle = self.output / checkpoint["artifacts"]["bundle"]["path"]
         broken = self.folder / "bad.csrun"
-        value = json.loads(bundle.read_text(encoding="utf-8"))
+        with gzip.open(bundle, "rt", encoding="utf-8") as stream:
+            value = json.load(stream)
         self.assertEqual(value.pop("days"), [])
         broken.write_text(json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False), encoding="utf-8")
         with self.assertRaisesRegex(runner.EvidenceError, "missing bundle envelope fields"):

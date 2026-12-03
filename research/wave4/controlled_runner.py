@@ -3,16 +3,20 @@
 
 import argparse
 import ctypes
+import errno
+import gzip
 import hashlib
 import json
 import math
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import time
 import uuid
+import zlib
 from contextlib import contextmanager
 from pathlib import Path, PureWindowsPath
 
@@ -28,6 +32,13 @@ HORIZON = 80
 REPORT_SCOPE = "process, identity, committed evidence, and named runner checks"
 MAX_RECORD = 256 * 1024 * 1024
 MAX_COMPACT_FIXTURE = 16 * 1024 * 1024
+BLOCK_BYTES = 1024 * 1024
+GIB = 1024 ** 3
+DEFAULT_DISK_BUDGET_GB = 10
+DISK_METADATA_MARGIN = 2 * BLOCK_BYTES
+NATIVE_WRITE_MARGIN = 32 * BLOCK_BYTES
+FULL_RAW_ESTIMATE = {1: 64_000_000, 4: 600_000_000, 5: 2_000_000_000}
+ARCHIVE_FRACTION_ESTIMATE = 0.05
 DAY_EXTRAS = {
     "source_rule", "incident_par_mj_m2", "beer_intercepted_par_mj_per_plant",
     "beer_model_gross_ch2o_mg", "leaf_model_gross_ch2o_mg", "beer_opening_lamina_area_m2",
@@ -36,6 +47,10 @@ DAY_EXTRAS = {
 
 class EvidenceError(ValueError):
     """Malformed, mismatched or unsafe evidence."""
+
+
+class DiskBudgetError(EvidenceError):
+    """The configured budget or available volume space cannot cover a write."""
 
 
 def require(condition, message):
@@ -164,7 +179,8 @@ def iter_bundle(path, raw_fields=(), *, _fields=None):
     """
     path = Path(path)
     seen = set() if _fields is None else _fields
-    with path.open("rb") as stream:
+    opener = gzip.open if path.suffix.lower() == ".gz" else open
+    with opener(path, "rb") as stream:
         if stream.read(2) == b"{\n":
             yield from _pretty_bundle(stream, frozenset(raw_fields), seen)
             return
@@ -345,16 +361,44 @@ def _recipe(selected, preflights, cross):
     return runs
 
 
-def _estimate(runs):
-    # Round historical depth-4/5 full raw bundles upward. Prefix footprint
-    # growth is nonlinear; a full-size budget per command avoids extrapolation.
-    full_size = {1: 64_000_000, 4: 600_000_000, 5: 2_000_000_000}
-    return sum(full_size[run["depth"]] for run in runs)
+def _raw_estimate(depth, day):
+    # Historical prefixes were smaller than final bundles. Linear growth is a
+    # planning estimate, not a byte limit on the next native trajectory.
+    return max(2_000_000, FULL_RAW_ESTIMATE[depth] * day // HORIZON)
+
+
+def _storage_estimate(runs):
+    distinct = set()
+    scratch = 0
+    raw_without_dedup = 0
+    for run in runs:
+        day = run["target_day"]
+        if day is None:
+            day = 70 + (run["mode"] == "continuation")
+        depth = run["depth"]
+        output = _raw_estimate(depth, day)
+        raw_without_dedup += output
+        checkpoint = run["from_day"]
+        if checkpoint is None and run["checkpoint_run_id"] is not None:
+            checkpoint = 70
+        scratch = max(scratch, output + (_raw_estimate(depth, checkpoint) if checkpoint is not None else 0))
+        if run["mode"] not in {"repeat", "noop"}:
+            variant = run["mode"] if run["mode"] in {"plant-v1", "cross-compiler"} else "controlled"
+            distinct.add((run["case_id"], depth, day, variant))
+    distinct_raw = sum(_raw_estimate(depth, day) for _, depth, day, _ in distinct)
+    estimated_archived = math.ceil(distinct_raw * ARCHIVE_FRACTION_ESTIMATE)
+    return {"distinct_bundle_count_estimate": len(distinct),
+            "uncompressed_without_dedup_estimate_bytes": raw_without_dedup,
+            "distinct_uncompressed_estimate_bytes": distinct_raw,
+            "retained_archive_estimate_bytes": estimated_archived,
+            "archive_fraction_estimate": ARCHIVE_FRACTION_ESTIMATE,
+            "temporary_scratch_estimate_bytes": scratch,
+            "working_peak_estimate_bytes": estimated_archived + scratch}
 
 
 def plan_experiment(input_root, cases=None, depths=None, *, cross=False, synthetic=False):
     """Plan selected cells plus matching REF preflights, with no executable."""
-    _, source, descriptors, selected, preflights = _case_root(input_root, cases, depths)
+    _, source, descriptors, selected, preflights = _case_root(input_root, cases, (1,) if depths is None else depths)
     recipe = _recipe(selected, preflights, cross)
     return {
         "schema_version": "controlled-experiment-1", "synthetic": synthetic,
@@ -362,7 +406,7 @@ def plan_experiment(input_root, cases=None, depths=None, *, cross=False, synthet
         "base_file_sha256": source["base_file_sha256"], "base_revision": source["base_revision"],
         "cases": descriptors, "selected_cases": [{"case_id": cid, "depth": depth} for cid, depth in selected],
         "plan": recipe, "runs": recipe.copy(), "case_artifacts": {},
-        "receipt_sha256": {}, "history": [], "estimated_raw_bytes": _estimate(recipe),
+        "receipt_sha256": {}, "history": [], "storage_plan": _storage_estimate(recipe),
         "cross_compiler_requested": cross,
     }
 
@@ -633,6 +677,10 @@ def _update_manifest(root, manifest):
 def _publish_json(path, value):
     temp = path.with_name(f".{path.name}-{uuid.uuid4().hex}.tmp")
     _write_json(temp, value)
+    _publish_new(temp, path)
+
+
+def _publish_new(temp, path):
     if os.name == "nt":
         os.rename(temp, path)
     else:
@@ -678,8 +726,122 @@ def _artifact(root, path):
 
 def _verified_artifact(root, description):
     path = safe_path(root, description["path"])
-    require(_artifact(root, path) == description, f"artifact digest or size mismatch: {path}")
+    if "compression" in description:
+        verify_bundle_archive(path, description)
+    else:
+        require(_artifact(root, path) == description, f"artifact digest or size mismatch: {path}")
     return path
+
+
+def _read_archive(path, artifact, writer=None):
+    require(artifact["compression"] == "gzip" and SHA.fullmatch(artifact["raw_sha256"])
+            and type(artifact["raw_size_bytes"]) is int and artifact["raw_size_bytes"] >= 0
+            and type(artifact["size_bytes"]) is int and artifact["size_bytes"] >= 0
+            and SHA.fullmatch(artifact["sha256"]), "invalid gzip artifact description")
+    require(path.is_file() and path.stat().st_nlink == 1
+            and path.stat().st_size == artifact["size_bytes"] and digest(path) == artifact["sha256"],
+            f"stored archive artifact digest or size mismatch: {path}")
+    raw_hash = hashlib.sha256()
+    length = 0
+    try:
+        with gzip.open(path, "rb") as stream:
+            while block := stream.read(BLOCK_BYTES):
+                length += len(block)
+                require(length <= artifact["raw_size_bytes"], f"archive expands beyond declared raw size: {path}")
+                raw_hash.update(block)
+                if writer is not None:
+                    writer.write(block)
+    except (OSError, EOFError, zlib.error) as exc:
+        if isinstance(exc, OSError) and exc.errno == errno.ENOSPC:
+            raise
+        raise EvidenceError(f"unreadable gzip bundle: {path}: {exc}") from exc
+    require(length == artifact["raw_size_bytes"] and raw_hash.hexdigest() == artifact["raw_sha256"],
+            f"archive raw digest or size mismatch: {path}")
+
+
+def verify_bundle_archive(path, artifact):
+    """Verify both the stored gzip bytes and the complete original bundle."""
+    path = Path(path)
+    require(path.name == f"{artifact['raw_sha256']}.csrun.gz", f"wrong content-addressed archive name: {path}")
+    _read_archive(path, artifact)
+
+
+class _BoundedWriter:
+    def __init__(self, stream, byte_limit):
+        self.stream = stream
+        self.remaining = byte_limit
+
+    def write(self, block):
+        if len(block) > self.remaining:
+            raise DiskBudgetError("insufficient remaining budget to store or restore the complete gzip bundle")
+        count = self.stream.write(block)
+        self.remaining -= count
+        return count
+
+    def flush(self):
+        self.stream.flush()
+
+
+def _restore_bundle(path, artifact, destination, byte_limit):
+    # This file is created exclusively for the current process or explicitly
+    # requested retrieval. Remove only an incomplete new copy.
+    with destination.open("xb") as stream:
+        try:
+            _read_archive(path, artifact, _BoundedWriter(stream, byte_limit))
+            stream.flush()
+            os.fsync(stream.fileno())
+        except BaseException:
+            stream.close()
+            destination.unlink()
+            raise
+
+
+def restore_bundle_archive(path, artifact, destination):
+    """Retrieve original bytes to a new path after validating both identities."""
+    path = Path(path)
+    require(path.name == f"{artifact['raw_sha256']}.csrun.gz", f"wrong content-addressed archive name: {path}")
+    _restore_bundle(path, artifact, Path(destination), artifact["raw_size_bytes"])
+
+
+def _archive_bundle(root, raw, original, budget, recorded=None):
+    parent = safe_path(root, "archives")
+    parent.mkdir(exist_ok=True)
+    stored = safe_path(root, f"archives/{original['sha256']}.csrun.gz")
+    metadata = {"compression": "gzip", "raw_sha256": original["sha256"], "raw_size_bytes": original["size_bytes"]}
+    if stored.exists():
+        archived = {**_artifact(root, stored), **metadata}
+        require(recorded is None or archived == recorded, f"existing archive differs from its receipt: {stored}")
+        verify_bundle_archive(stored, archived)
+    else:
+        require(recorded is None, f"existing receipt archive is missing: {stored}")
+        pending = raw.with_name(f".archive-{uuid.uuid4().hex}.tmp")
+        limit = budget.available()
+        with pending.open("xb") as stream:
+            try:
+                writer = _BoundedWriter(stream, limit)
+                with raw.open("rb") as source, gzip.GzipFile(
+                    filename="", mode="wb", fileobj=writer, compresslevel=3, mtime=0,
+                ) as compressed:
+                    shutil.copyfileobj(source, compressed, length=BLOCK_BYTES)
+                stream.flush()
+                os.fsync(stream.fileno())
+            except BaseException:
+                stream.close()
+                pending.unlink()
+                raise
+        try:
+            archived = {**_artifact(root, pending), **metadata}
+            _read_archive(pending, archived)
+            # A same-filesystem move publishes a verified object without clobbering.
+            _publish_new(pending, stored)
+        except BaseException:
+            if pending.exists():
+                pending.unlink()
+            raise
+        archived["path"] = stored.relative_to(root).as_posix()
+    # Only the current attempt's newly produced raw staging file is converted.
+    raw.unlink()
+    return archived
 
 
 def _copy_input(source, destination):
@@ -720,7 +882,24 @@ def _quiet_child_creation():
         kernel.SetErrorMode(old_error_mode)
 
 
-def _invoke(command, stdout, stderr, timeout, cwd):
+def _wait_child(child, command, timeout, budget):
+    deadline = None if timeout is None else time.monotonic() + timeout
+    while True:
+        if budget.available() <= budget.native_margin:
+            raise DiskBudgetError("native output reached the disk safety margin")
+        wait = 0.1 if deadline is None else min(0.1, deadline - time.monotonic())
+        if wait <= 0:
+            raise subprocess.TimeoutExpired(command, timeout)
+        try:
+            code = child.wait(timeout=wait)
+        except subprocess.TimeoutExpired:
+            continue
+        if budget.available() <= budget.native_margin:
+            raise DiskBudgetError("native output reached the disk safety margin")
+        return code
+
+
+def _invoke(command, stdout, stderr, timeout, cwd, budget):
     start = time.perf_counter()
     exit_code, error = None, None
     with stdout.open("xb") as out, stderr.open("xb") as err:
@@ -729,12 +908,23 @@ def _invoke(command, stdout, stderr, timeout, cwd):
                 child = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
                                          cwd=cwd, creationflags=flags)
             try:
-                exit_code = child.wait(timeout=timeout)
-            except (subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
-                child.kill()
+                exit_code = _wait_child(child, command, timeout, budget)
+            except (subprocess.TimeoutExpired, KeyboardInterrupt, EvidenceError, OSError) as exc:
+                if child.poll() is None:
+                    try:
+                        child.kill()
+                    except OSError:
+                        if child.poll() is None:
+                            raise
                 exit_code = child.wait()
-                error = ("timeout", "process exceeded the time limit") if isinstance(exc, subprocess.TimeoutExpired) else (
-                    "interrupted", "runner interrupted while waiting for the child")
+                if isinstance(exc, DiskBudgetError):
+                    error = ("disk-budget", str(exc))
+                elif isinstance(exc, subprocess.TimeoutExpired):
+                    error = ("timeout", "process exceeded the time limit")
+                elif isinstance(exc, KeyboardInterrupt):
+                    error = ("interrupted", "runner interrupted while waiting for the child")
+                else:
+                    error = ("disk-monitor", f"could not measure live storage: {exc}")
         except OSError as exc:
             error = ("launch-error", str(exc))
         except KeyboardInterrupt:
@@ -815,7 +1005,10 @@ def _replay_checks(root, receipt, evidence, output, completed, synthetic):
             _prefix_matches(evidence["fingerprints"], direct["record_sha256"], target)
             if mode in {"repeat", "noop"} or target == HORIZON:
                 reference = completed[receipt["checkpoint_run_id"]] if mode == "noop" else direct
-                require(receipt["artifacts"]["bundle"]["sha256"] == reference["artifacts"]["bundle"]["sha256"],
+                actual_raw = receipt["artifacts"]["bundle"]
+                reference_raw = reference["artifacts"]["bundle"]
+                require(actual_raw["raw_sha256"] == reference_raw["raw_sha256"]
+                        and actual_raw["raw_size_bytes"] == reference_raw["raw_size_bytes"],
                         "same-build complete bundle bytes differ")
             _checked(receipt, "same-build-exact-replay",
                      {"reference_run_id": direct["run_id"], "through_day": target})
@@ -841,7 +1034,7 @@ def _replay_checks(root, receipt, evidence, output, completed, synthetic):
                      {"reference_run_id": direct["run_id"], "through_day": target})
 
 
-def _execute_one(root, run, manifest, completed, descriptors, timeout):
+def _execute_one(root, run, manifest, completed, descriptors, timeout, disk_limit, archives):
     key = _case_key(run["case_id"], run["depth"])
     build = manifest["cross_build"] if run["mode"] == "cross-compiler" else manifest["build"]
     receipt = _base_receipt(run, build, descriptors[key], manifest["synthetic"])
@@ -864,10 +1057,12 @@ def _execute_one(root, run, manifest, completed, descriptors, timeout):
         _write_json(source, scenario)
         receipt["artifacts"]["plant_v1_scenario"] = _artifact(root, source)
     checkpoint_id = run["checkpoint_run_id"]
+    scratch = None
     if checkpoint_id:
         checkpoint_receipt = completed[checkpoint_id]
-        source = _verified_artifact(root, checkpoint_receipt["artifacts"]["bundle"])
-        receipt["artifacts"]["checkpoint"] = checkpoint_receipt["artifacts"]["bundle"]
+        checkpoint = checkpoint_receipt["artifacts"]["bundle"]
+        source = safe_path(root, checkpoint["path"])
+        receipt["artifacts"]["checkpoint"] = checkpoint
         receipt["from_day"] = checkpoint_receipt["committed_day"]
     executable = Path(build["executable_path"])
     require(digest(executable) == build["executable_sha256"], "executable changed before launch")
@@ -876,9 +1071,36 @@ def _execute_one(root, run, manifest, completed, descriptors, timeout):
     output = attempt / "result.csrun"
     stdout = attempt / "stdout.txt"
     stderr = attempt / "stderr.txt"
+    budget = _DiskBudget(root, attempt, disk_limit, manifest["synthetic"])
+    size = 0 if manifest["synthetic"] else _raw_estimate(run["depth"], target)
+    if checkpoint_id:
+        size += checkpoint["raw_size_bytes"]
+    try:
+        budget.reserve(size + budget.native_margin)
+        if checkpoint_id:
+            scratch = attempt / "checkpoint.input.csrun"
+            _restore_bundle(source, checkpoint, scratch, budget.available())
+            source = scratch
+    except DiskBudgetError as exc:
+        _failed(receipt, "disk-budget", str(exc), validation="inconclusive")
+        return attempt, receipt
+    except OSError as exc:
+        if exc.errno == errno.ENOSPC:
+            _failed(receipt, "disk-budget", str(exc), validation="inconclusive")
+        else:
+            _failed(receipt, "checkpoint-restore", str(exc))
+        return attempt, receipt
+    except (ValueError, KeyError, TypeError) as exc:
+        _failed(receipt, "checkpoint-restore", str(exc))
+        return attempt, receipt
     command = [build["launcher_path"]] if "launcher_path" in build else []
     command.extend([str(executable), "run", str(source), "--days", str(target), "--hash-every-day", "--out", str(output)])
-    code, elapsed, error = _invoke(command, stdout, stderr, timeout, attempt)
+    try:
+        code, elapsed, error = _invoke(command, stdout, stderr, timeout, attempt, budget)
+    finally:
+        if scratch is not None:
+            # The verified compressed checkpoint remains the evidence copy.
+            scratch.unlink()
     receipt["process"] = {"command": command, "exit_code": code, "elapsed_seconds": elapsed,
                           "stdout": "stdout", "stderr": "stderr"}
     for role, path in (("stdout", stdout), ("stderr", stderr), ("bundle", output)):
@@ -887,10 +1109,22 @@ def _execute_one(root, run, manifest, completed, descriptors, timeout):
     for i, partial in enumerate(sorted(attempt.glob("*"))):
         if partial.is_file() and partial.name not in {source.name, output.name, stdout.name, stderr.name}:
             receipt["artifacts"][f"extra-{i}"] = _artifact(root, partial)
+    bundle = receipt["artifacts"].get("bundle")
+    if bundle and not (error and error[0] in {"disk-budget", "disk-monitor"}):
+        try:
+            bundle = _archive_bundle(root, output, bundle, budget, archives.get(bundle["sha256"]))
+            receipt["artifacts"]["bundle"] = bundle
+            output = safe_path(root, bundle["path"])
+        except DiskBudgetError as exc:
+            error = ("disk-budget", str(exc))
+        except OSError as exc:
+            error = ("disk-budget" if exc.errno == errno.ENOSPC else "archive-validation", str(exc))
+        except ValueError as exc:
+            error = ("archive-validation", str(exc))
     if error or code != 0:
         kind, message = error or ("nonzero-exit", f"process exited with code {code}")
         _failed(receipt, kind, message, status="interrupted" if kind == "interrupted" else "failed",
-                validation="inconclusive" if kind in {"timeout", "interrupted"} else "invalid")
+                validation="inconclusive" if kind in {"timeout", "interrupted", "disk-budget", "disk-monitor"} else "invalid")
         return attempt, receipt
     receipt["status"] = "completed"
     try:
@@ -919,7 +1153,7 @@ def _execute_one(root, run, manifest, completed, descriptors, timeout):
     except KeyboardInterrupt:
         _failed(receipt, "interrupted", "interrupted while inspecting archived evidence",
                 status="interrupted", validation="inconclusive")
-    except (ValueError, KeyError, TypeError, OSError, ArithmeticError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, ArithmeticError, EOFError, zlib.error) as exc:
         _failed(receipt, "bundle-validation", str(exc), status="completed")
     return attempt, receipt
 
@@ -952,8 +1186,9 @@ def _resume_manifest(root, expected):
     path = safe_path(root, "manifest.json")
     require(path.is_file() and path.stat().st_nlink == 1, "missing or aliased experiment manifest")
     manifest = _read_small(path)
+    require("storage_plan" in manifest, "existing raw-evidence experiment requires its original runner revision")
     for key in ("schema_version", "synthetic", "base_file_sha256", "base_revision", "cases", "selected_cases",
-                "plan", "cross_compiler_requested", "estimated_raw_bytes", "validator_sha256"):
+        "plan", "cross_compiler_requested", "storage_plan", "validator_sha256"):
         require(_same_value(manifest[key], expected[key]), f"resume {key} identity differs")
     _verified_artifact(root, manifest["case_manifest_artifact"])
     require(manifest["validator_source"]["sha256"] == expected["validator_sha256"],
@@ -1031,12 +1266,58 @@ def _resume_manifest(root, expected):
     return manifest, completed
 
 
-def _remaining_storage(root, manifest, completed):
-    remaining = [run for run in manifest["plan"] if run["run_id"] not in completed]
-    required = 0 if manifest["synthetic"] else _estimate(remaining)
+def _tree_bytes(path, excluded=None, *, live=False):
+    total = 0
+    with os.scandir(path) as entries:
+        for entry in entries:
+            child = Path(entry.path)
+            if child == excluded:
+                continue
+            # Windows directory enumeration can report stale sizes for open
+            # files, so query a fresh stat for the live native attempt.
+            info = child.stat(follow_symlinks=False) if live else entry.stat(follow_symlinks=False)
+            reparse = getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+            require(not (reparse or stat.S_ISLNK(info.st_mode)), f"unexpected alias in experiment storage: {child}")
+            total += _tree_bytes(child, excluded, live=live) if stat.S_ISDIR(info.st_mode) else info.st_size
+    return total
+
+
+class _DiskBudget:
+    def __init__(self, root, attempt, limit, synthetic):
+        self.root = root
+        self.attempt = attempt
+        self.limit = limit
+        self.retained = _tree_bytes(root, excluded=attempt)
+        self.native_margin = 0 if synthetic else NATIVE_WRITE_MARGIN
+
+    def available(self):
+        try:
+            used = _tree_bytes(self.attempt, live=True)
+        except FileNotFoundError:
+            # Native output creates and atomically renames a staging file.
+            used = _tree_bytes(self.attempt, live=True)
+        budget_free = self.limit - self.retained - used
+        volume_free = shutil.disk_usage(self.root).free
+        return max(0, min(budget_free, volume_free) - DISK_METADATA_MARGIN)
+
+    def reserve(self, size):
+        available = self.available()
+        if available < size or not available:
+            raise DiskBudgetError(f"next command needs {size:,} bytes of scratch with {available:,} bytes available")
+
+
+def _storage_start(root, manifest, disk_limit, resume):
+    retained = _tree_bytes(root)
     free = shutil.disk_usage(root).free
-    require(free >= required, f"remaining raw evidence estimate {required:,} bytes exceeds free space {free:,} bytes")
-    return {"estimated_remaining_raw_bytes": required, "free_bytes_before_execution": free}
+    storage = {"budget_bytes": disk_limit, "retained_bytes_before_execution": retained, "free_bytes_before_execution": free}
+    if retained + DISK_METADATA_MARGIN >= disk_limit:
+        storage["blocked_reason"] = "existing evidence and metadata reserve fill the disk budget"
+    elif not (resume or manifest["synthetic"]):
+        estimated = manifest["storage_plan"]["working_peak_estimate_bytes"] + DISK_METADATA_MARGIN + NATIVE_WRITE_MARGIN
+        if estimated > min(disk_limit - retained, free):
+            storage["blocked_reason"] = (f"planned archive and scratch estimate {estimated:,} bytes exceeds "
+                                         f"the available budget or volume space")
+    return storage
 
 
 def _safe_root(input_root, out, resume, builds):
@@ -1062,9 +1343,13 @@ def _safe_root(input_root, out, resume, builds):
 def run_experiment(input_root, output_root, *, cases=None, depths=None, executable=None, source_revision=None,
                    compiler=None, executable_sha256=None, cross_executable=None, cross_source_revision=None,
                    cross_compiler=None, cross_executable_sha256=None, dry_run=False, resume=False,
-                   synthetic=False, timeout=None, plan_cross=False):
+                   synthetic=False, timeout=None, plan_cross=False, max_disk_gb=DEFAULT_DISK_BUDGET_GB):
     """Write a dry run or run a verified explicit executable serially."""
     require(timeout is None or math.isfinite(timeout) and timeout > 0, "timeout must be positive and finite")
+    budget_bytes = max_disk_gb * GIB
+    require(math.isfinite(budget_bytes) and budget_bytes > DISK_METADATA_MARGIN,
+            "disk budget must be finite and exceed the metadata reserve")
+    disk_limit = int(budget_bytes)
     require(not (dry_run and resume), "--dry-run and --resume are mutually exclusive")
     require(dry_run or not plan_cross, "--plan-cross is for dry-run plans")
     cross = plan_cross or any(value is not None for value in (
@@ -1088,15 +1373,22 @@ def run_experiment(input_root, output_root, *, cases=None, depths=None, executab
             manifest, completed = expected, {}
             _archive_cases(root, input_root, manifest)
             _create_or_update_manifest(root, manifest)
+        manifest["storage"] = _storage_start(root, manifest, disk_limit, resume)
         if dry_run:
+            _update_manifest(root, manifest)
             return manifest
-        manifest["storage"] = _remaining_storage(root, manifest, completed)
+        if "blocked_reason" in manifest["storage"]:
+            manifest["execution_status"] = "inconclusive"
+            _update_manifest(root, manifest)
+            return manifest
         _create_or_update_manifest(root, manifest)
         descriptors = _keyed_cases(manifest)
+        archives = {artifact["raw_sha256"]: artifact for receipt in completed.values()
+                    for artifact in receipt["artifacts"].values() if artifact.get("compression") == "gzip"}
         for index, run in enumerate(manifest["plan"]):
             if run["run_id"] in completed:
                 continue
-            attempt, receipt = _execute_one(root, run, manifest, completed, descriptors, timeout)
+            attempt, receipt = _execute_one(root, run, manifest, completed, descriptors, timeout, disk_limit, archives)
             receipt_path = attempt / "receipt.json"
             _publish_json(receipt_path, receipt)
             relative = receipt_path.relative_to(root).as_posix()
@@ -1107,12 +1399,21 @@ def run_experiment(input_root, output_root, *, cases=None, depths=None, executab
             manifest["receipt_sha256"][relative] = digest(receipt_path)
             _update_manifest(root, manifest)
             completed[run["run_id"]] = receipt
+            bundle = receipt["artifacts"].get("bundle", {})
+            if bundle.get("compression") == "gzip":
+                archives[bundle["raw_sha256"]] = bundle
+            if receipt["errors"] and receipt["errors"][0]["code"] in {"disk-budget", "disk-monitor"}:
+                manifest["storage"]["blocked_reason"] = receipt["errors"][0]["message"]
+                break
             if receipt["status"] == "interrupted":
                 break
         statuses = [completed[run["run_id"]]["validation"]["status"] if run["run_id"] in completed else "pending"
                     for run in manifest["plan"]]
         manifest["execution_status"] = ("valid" if all(status == "valid" for status in statuses)
                                         else "invalid" if "invalid" in statuses else "inconclusive")
+        manifest["storage"]["retained_bytes_after_execution"] = _tree_bytes(root)
+        archive_root = safe_path(root, "archives")
+        manifest["storage"]["retained_archive_bytes"] = _tree_bytes(archive_root) if archive_root.exists() else 0
         _update_manifest(root, manifest)
     return manifest
 
@@ -1122,7 +1423,7 @@ def main(argv=None):
     parser.add_argument("--input-root", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--cases", nargs="+")
-    parser.add_argument("--depths", nargs="+", type=int)
+    parser.add_argument("--depths", nargs="+", type=int, help="optical depths, default: 1 for regression")
     parser.add_argument("--exe", dest="executable", type=Path)
     parser.add_argument("--source-revision")
     parser.add_argument("--compiler")
@@ -1136,6 +1437,8 @@ def main(argv=None):
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--synthetic", action="store_true", help="permanently label all receipts as test evidence")
     parser.add_argument("--timeout", type=float, help="per-process timeout in seconds")
+    parser.add_argument("--max-disk-gb", type=float, default=DEFAULT_DISK_BUDGET_GB,
+                        help="experiment disk budget in GiB (default 10)")
     options = vars(parser.parse_args(argv))
     output = options.pop("out")
     try:
@@ -1145,7 +1448,13 @@ def main(argv=None):
     except (ValueError, KeyError, TypeError, OSError) as exc:
         print(f"controlled runner: {exc}", file=sys.stderr)
         return 2
-    print(f"{len(manifest['runs'])} planned runs, conservative raw estimate {manifest['estimated_raw_bytes']:,} bytes")
+    storage = manifest["storage_plan"]
+    print(f"{len(manifest['runs'])} planned runs")
+    print(f"Provisional retained gzip estimate {storage['retained_archive_estimate_bytes'] / GIB:.2f} GiB")
+    print(f"Temporary scratch estimate {storage['temporary_scratch_estimate_bytes'] / GIB:.2f} GiB")
+    print(f"Configured disk budget {options['max_disk_gb']:g} GiB")
+    if reason := manifest["storage"].get("blocked_reason"):
+        print(f"Storage: {reason}", file=sys.stderr)
     print(output.resolve() / "manifest.json")
     return 0 if options["dry_run"] or manifest["execution_status"] == "valid" else 1
 
