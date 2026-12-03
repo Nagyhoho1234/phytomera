@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:22:07.8486250+01:00",
-    "source_revision":  "96be42b (accepted internode and leaf native components)",
+    "updated_at":  "2026-12-03T03:30:18.0106816+01:00",
+    "source_revision":  "4c6a02e (accepted native components and combined-profile/light contracts)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Wave 4 remains in progress. Both native components are accepted: internode growth and leaf gross source. The next three workers are defining the combined profile contract (W4-24), auditing geometry/light interfaces (W4-27), and independently reviewing both. W4-24 through W4-35 show the full remaining queue; W4-06/07 are active parents, not completed profiles.",
+    "current_summary":  "Wave 4 is in progress. Native internode and leaf components are accepted, and the combined-profile and geometry/light contracts passed high review. Three workers now implement the multi-day coordinator (W4-25), prepare independent verification (W4-26), and design the compatible demand/source comparison (W4-30). The HTML lists every remaining follow-up through W4-35.",
     "current_gates":  [
-                          "Freeze the combined state, clock and resource contract in W4-24, with high admission review.",
-                          "Audit the native geometry and absorbed-light interface in W4-27 in parallel.",
-                          "Implement and verify the admitted combined profile (W4-25/26), then complete source integration and the compatible 12-case comparison before Unity promotion."
+                          "Implement and independently verify the admitted multi-day native coordinator (W4-25/26).",
+                          "Freeze the compatible comparison design (W4-30) while native implementation proceeds.",
+                          "After the coordinator lands, implement the admitted geometry-resolved source (W4-28), then execute reviewed comparisons and decide profile promotion."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -145,7 +145,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Native internode and leaf-source components accepted. Combined profile contract and geometry/light interface audit now run in parallel with high review. Full profile integration and the 12-case experiment remain unfinished.",
+                      "summary":  "Native source/demand components and combined-profile/light contracts accepted. Multi-day coordinator implementation, independent verification and comparison design now run in parallel. Geometry integration, experiment execution and promotion remain unfinished.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -524,7 +524,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "Native internode and leaf-source components accepted. Combined profile contract and geometry/light interface audit now run in parallel with high review. Full profile integration and the 12-case experiment remain unfinished.",
+                         "summary":  "Native source/demand components and combined-profile/light contracts accepted. Multi-day coordinator implementation, independent verification and comparison design now run in parallel. Geometry integration, experiment execution and promotion remain unfinished.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -709,6 +709,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 03:30 +01:00",
+                           "title":  "Combined-profile and light contracts accepted; implementation started",
+                           "summary":  "W4-24/27 passed independenthigh3a4776c. W4-25 coordinator andW4-26 verification active inisolatedtrees, W4-30 comparisondesign uses thirdslot. All originalparentstatuses updated."
+                       },
                        {
                            "date":  "2026-12-03 03:22 +01:00",
                            "title":  "Leaf component accepted; original profile follow-ups started",
@@ -1166,7 +1171,7 @@
                                         ],
                          "gate":  "Scientific contract frozen; no unresolved required source inputs or duplicate flux ownership.",
                          "status":  "active",
-                         "summary":  "Internode W4-16 and leaf W4-21 implementations are accepted. Combined profile contract W4-24 and geometry/light audit W4-27 are now active. Daily coordinator W4-25 and conditional Unity exposure W4-32 remain unfinished. This parent is not complete.",
+                         "summary":  "Internode and leaf components accepted. Combined profile contract W4-24 and geometry/light contract W4-27 passed high review. Daily coordinator W4-25 is being implemented; geometry provider W4-28 and conditional Unity promotion W4-32 remain. This parent is not complete.",
                          "links":  [
                                        {
                                            "href":  "#W4-16",
@@ -1206,7 +1211,7 @@
                                         ],
                          "gate":  "Independent reference and numerical checks pass with stated tolerances.",
                          "status":  "active",
-                         "summary":  "Component verification is accepted: internode W4-17 and leaf W4-22. Leaf evidence: 135 MSVC, 135 clang, 15 targeted ASan, 112 selected Python tests, all 1572 frozen daily hashes. Combined-profile accounting/replay W4-26 and release verification W4-35 remain queued.",
+                         "summary":  "Internode and leaf component checks accepted. Independent combined-profile tests/fixtures are now being prepared in W4-26 while its implementation runs. Release checks W4-35 remain queued.",
                          "links":  [
                                        {
                                            "href":  "#W4-17",
@@ -1228,7 +1233,7 @@
                      },
                      {
                          "id":  "W4-08",
-                         "owner":  "Queued after combined-profile verification",
+                         "owner":  "w4_profile_contract — Astra medium, comparison design",
                          "wave":  "wave-4",
                          "title":  "Evaluate demand and source contributions",
                          "depends_on":  [
@@ -1237,8 +1242,8 @@
                                             "W4-30"
                                         ],
                          "gate":  "One compatible cultivar/profile and parameter vector; evaluated improvement before promotion.",
-                         "status":  "planned",
-                         "summary":  "Not started. Freeze a compatible old/new demand and source comparison design in W4-30, then execute and review the 12 deterministic cases in W4-31. No completion or biological improvement is claimed from arithmetic checks alone.",
+                         "status":  "active",
+                         "summary":  "Comparison design W4-30 is active: audit actual legacy/new units, clocks, inventory and coefficients before freezing all12 cases. Execution W4-31 still waits for the combined profile and source. Engineering controls will not be relabelled as biological validation.",
                          "links":  [
                                        {
                                            "href":  "#W4-30",
@@ -1551,51 +1556,75 @@
                          "id":  "W4-24",
                          "wave":  "wave-4",
                          "title":  "Follow-up: freeze the combined native profile contract",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_profile_contract — Astra medium; w4_validation — Astra high review",
                          "depends_on":  [
                                             "W4-18",
                                             "W4-23"
                                         ],
-                         "summary":  "Parent W4-06. Worker audits actual runtime/profile interfaces and defines coherent multi-day state, prescribed absorbed light/area, reserve feedback capacity, maintenance basis, daily ordering and one owner per flux. Exact implementation/test ownership and route toward full native/Unity profile are required. No claim that internodes alone form a complete crop model.",
-                         "gate":  "Reviewed state and flux contract, exact owned files and acceptance fixtures; explicit design choices separated from empirical claims."
+                         "summary":  "Contractbf7ee095 passed independenthigh3a4776c and merged4c6a02e. Frozen tagged scenario/runbundle, daily typed stepping, one CH2O ledger, prescribedcapacity/maintenance, irreversible leaf deactivation and verifiedprefix replay. W4-25 nowimplements it; fullplantprofile remains separate.",
+                         "gate":  "Reviewed state and flux contract, exact owned files and acceptance fixtures; explicit design choices separated from empirical claims.",
+                         "links":  [
+                                       {
+                                           "href":  "science/W4_PROFILE_INTEGRATION_CONTRACT.md",
+                                           "label":  "Frozen combined-profile contract"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_PROFILE_ADMISSION.md",
+                                           "label":  "Signed admission"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-25",
                          "wave":  "wave-4",
                          "title":  "Follow-up: implement the combined daily coordinator",
-                         "status":  "planned",
-                         "owner":  "Single native integration owner — queued",
+                         "status":  "active",
+                         "owner":  "w4_kernel — Sol medium",
                          "depends_on":  [
                                             "W4-24"
                                         ],
-                         "summary":  "Parent W4-06. Implement admitted multi-day state and source-to-demand wiring. Apply maintenance and opening reserve once; preserve deterministic committed state and versioned provenance. Add a reproducible scenario entry point. Next action: implement only after W4-24 freezes scope and interfaces.",
+                         "summary":  "Parent W4-06. Implementing high-admitted native multi-day stepping, strict scenario/bundle IO, normal run-command dispatch and atomic save/resume. Public header landed b1a4016. One owner holds all native/CLI integration files and initial build slot.",
                          "gate":  "Runnable named profile with correct stock/flux ownership and atomic failure; no silent change to existing S or cultivar defaults."
                      },
                      {
                          "id":  "W4-26",
                          "wave":  "wave-4",
                          "title":  "Follow-up: verify combined profile accounting and replay",
-                         "status":  "planned",
-                         "owner":  "Independent verifier — queued",
+                         "status":  "active",
+                         "owner":  "w4_kernel_tests — Sol medium",
                          "depends_on":  [
                                             "W4-25"
                                         ],
-                         "summary":  "Parent W4-07. Independently check daily and cumulative source, paid/unpaid maintenance, structural gain, growth cost, reserve and exports/removals within the admitted scope. Exercise dark days, starvation, saturation, thermal boundaries, deterministic replay/resume and old-profile compatibility. Next action: derive independent fixtures from W4-24.",
+                         "summary":  "Parent W4-07. Independent fixtures/tests are being prepared for daily/cumulative carbohydrate closure, source feedback, maintenance, darkness, deactivation, invalid inputs, deterministic replay/resume, tamper rejection and legacy CLI compatibility. Native builds start after implementation releases the slot.",
                          "gate":  "Conservation and reference tolerances pass, no duplicate flux or unexplained residual, relevant compiler/sanitizer and replay gates pass."
                      },
                      {
                          "id":  "W4-27",
                          "wave":  "wave-4",
                          "title":  "Follow-up: define geometry and absorbed-light conventions",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_light_contract — Sol medium; w4_validation — Astra high review",
                          "depends_on":  [
                                             "W4-20",
                                             "W4-24"
                                         ],
-                         "summary":  "Parent W4-06. Define the shared leaf surface, active area, incident-to-absorbed light mapping, optical properties, units and aggregation. Identify native geometry/ray infrastructure that can support the profile. Separate a prescribed-light research mode from a scene-driven reproduction. Next action: audit available interfaces and published optical inputs.",
-                         "gate":  "Reviewable optical/area contract and independent analytic light controls; missing measured coefficients remain explicit."
+                         "summary":  "Contractec2f784 passed independenthigh3a4776c and merged4c6a02e. One-sided lamina facets, explicit direct beams/absorptance, deterministic native occlusion and area-preserving patch intervals are frozen. Measured published optical curves exist; exact-run numeric forcing remains distinct.",
+                         "gate":  "Reviewable optical/area contract and independent analytic light controls; missing measured coefficients remain explicit.",
+                         "links":  [
+                                       {
+                                           "href":  "science/W4_LIGHT_GEOMETRY_CONTRACT.md",
+                                           "label":  "Frozen light/geometry contract"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_LIGHT_CONTRACT.md",
+                                           "label":  "Implementation handoff"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_PROFILE_ADMISSION.md",
+                                           "label":  "Signed admission"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-28",
@@ -1626,13 +1655,13 @@
                          "id":  "W4-30",
                          "wave":  "wave-4",
                          "title":  "Follow-up: freeze a compatible 12-case comparison design",
-                         "status":  "planned",
-                         "owner":  "Experiment designer — queued; high review",
+                         "status":  "active",
+                         "owner":  "w4_profile_contract — Astra medium",
                          "depends_on":  [
                                             "W4-24",
                                             "W4-27"
                                         ],
-                         "summary":  "Parent W4-08. Define old/new demand crossed with old/new source under reference, shading and a documented load contrast. Fix one compatible cultivar/parameter vector, clock, initial state and accounting basis. Resolve legacy gDM versus CH2O semantics before crossing components. Next action: establish comparability rather than filling cells with incompatible defaults.",
+                         "summary":  "Parent W4-08. Auditing actual legacy S and admitted new operators to define one compatible parameter vector and12 exactcases. Material units, calendar/thermal clocks, maintenance policy and represented organs must match. A separately labelled engineering comparison may progress; it will not substitute for unsupported cultivar-level biological claims.",
                          "gate":  "Twelve fully specified deterministic inputs, metrics and acceptance interpretation; no unsupported cultivar transfer or fabricated empirical baseline."
                      },
                      {
