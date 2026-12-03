@@ -5,12 +5,14 @@ import math
 import os
 import stat
 import tempfile
+from collections.abc import Mapping, Set
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 
 CONTRACT = "derived-fruit/1"
 MAX_BYTES = 4_194_304
+MAX_SAMPLES = 16_384
 STATE_FIELDS = ("sucrose_umol", "hexose_umol", "repeat_umol", "water_g")
 PARAMETER_FIELDS = (
     "hydrolysis_per_min", "maintenance_umol_per_min", "construction_umol_per_min",
@@ -102,6 +104,31 @@ def _fields(record, fields, bounds, label):
     )
 
 
+def validate_sample_minutes(values, horizon: Fraction) -> tuple[Fraction, ...]:
+    """Validate an ordered grid while consuming at most MAX_SAMPLES + 1 values."""
+    if isinstance(values, (str, bytes, bytearray, memoryview, Mapping, Set)):
+        raise RequestError("sample_minutes must be an ordered iterable of binary64 numbers")
+    try:
+        iterator = iter(values)
+    except TypeError as error:
+        raise RequestError("sample_minutes must be an ordered iterable of binary64 numbers") from error
+    result = []
+    for index, value in enumerate(iterator):
+        if index == MAX_SAMPLES:
+            raise RequestError("sample_minutes must contain at most 16384 times")
+        if type(value) not in (int, float):
+            raise RequestError("sample_minutes values must be built-in int or float")
+        try:
+            numeric = float(value)
+        except OverflowError as error:
+            raise RequestError("sample_minutes integer overflows binary64") from error
+        stamp = _bounded(numeric, 0, float(horizon), "sample_minutes value")
+        if result and stamp <= result[-1]:
+            raise RequestError("sample_minutes must be strictly increasing")
+        result.append(stamp)
+    return tuple(result)
+
+
 def parse_request(source: bytes) -> Request:
     if len(source) > MAX_BYTES:
         raise RequestError("JSON request exceeds 4194304 bytes")
@@ -136,11 +163,9 @@ def parse_request(source: bytes) -> Request:
             raise RequestError(f"forcing[{index}] duration must be at least 0.000001 min")
         forcing.append(Segment(end, tuple(values)))
         start = end
-    if not isinstance(obj["sample_minutes"], list) or len(obj["sample_minutes"]) > 16384:
-        raise RequestError("sample_minutes must contain at most 16384 times")
-    samples = tuple(_bounded(value, 0, float(start), "sample_minutes value") for value in obj["sample_minutes"])
-    if any(left >= right for left, right in zip(samples, samples[1:])):
-        raise RequestError("sample_minutes must be strictly increasing")
+    if not isinstance(obj["sample_minutes"], list):
+        raise RequestError("sample_minutes must be a JSON array")
+    samples = validate_sample_minutes(obj["sample_minutes"], start)
     return Request(opening, parameters, tuple(forcing), samples)
 
 

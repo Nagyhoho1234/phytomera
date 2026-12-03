@@ -9,7 +9,7 @@ from .certified import (
     ONE, ZERO, Number, Unresolved, as_number, compare, decreasing_root, exp,
     hydrolysis_factors, ln, one_minus_exp,
 )
-from .request import CONTRACT, FORCING_FIELDS, STATE_FIELDS, Request
+from .request import CONTRACT, FORCING_FIELDS, STATE_FIELDS, Request, validate_sample_minutes
 
 WATER_MASS = as_number(Fraction("0.000018015"))
 DRY_MASSES = tuple(as_number(Fraction(value)) for value in ("0.000342297", "0.000180156", "0.000162141"))
@@ -379,11 +379,7 @@ class Trace:
     _horizon: Fraction
 
     def to_dict(self, sample_minutes=None):
-        samples = self._default_samples if sample_minutes is None else tuple(
-            Fraction(float(value)) for value in sample_minutes
-        )
-        if any(not 0 <= value <= self._horizon for value in samples) or any(a >= b for a, b in zip(samples, samples[1:])):
-            raise ValueError("dense samples must be strictly increasing within the requested horizon")
+        samples = self._default_samples if sample_minutes is None else validate_sample_minutes(sample_minutes, self._horizon)
         rows = []
         evidence = []
         sample_index = 0
