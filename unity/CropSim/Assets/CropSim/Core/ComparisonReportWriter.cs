@@ -56,8 +56,9 @@ namespace CropSim.Core
                 ReportWriter.Paragraph(xml, "These differences come from committed native inputs and parameter records. The paired manifest stores submitted drafts separately when available.");
                 ReportWriter.StartTable(xml, 3);
                 ReportWriter.Row(xml, new[] { "Input path", "A", "B" }, true);
-                foreach (var row in differences) ReportWriter.Row(xml, new[] { row.Path, Short(row.A), Short(row.B) }, false);
+                foreach (var row in differences.Take(120)) ReportWriter.Row(xml, new[] { row.Path, Short(row.A), Short(row.B) }, false);
                 xml.WriteEndElement();
+                if (differences.Count > 120) ReportWriter.Paragraph(xml, (differences.Count - 120).ToString(Invariant) + " further input differences are available in the committed comparison view and the native inputs in the paired manifest.");
             });
         }
 

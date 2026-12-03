@@ -36,6 +36,7 @@ namespace CropSim.Core
         public string Crop = "", Variant = "B", Language = "en", Lifecycle = "", Provenance = "";
         public string ProvenanceSummary = "";
         public string SubmittedInput;
+        public string CommittedInput;
         public string StopReason = "";
         public int? RequestedDay, EmergenceDay;
         public bool Terminal;

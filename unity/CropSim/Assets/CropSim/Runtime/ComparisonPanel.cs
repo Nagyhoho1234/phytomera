@@ -129,7 +129,7 @@ namespace CropSim.Runtime
 
         void ShowExecutedDifferences()
         {
-            var differences = ComparisonModel.ExecutedDifferences(_owner.ReportFor(ComparisonSlot.A), _owner.ReportFor(ComparisonSlot.B));
+            var differences = _owner.CompareCommittedInputs();
             ClearDifferences("Committed native input differences");
             AddDifferences(differences);
         }

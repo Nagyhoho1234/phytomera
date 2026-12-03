@@ -67,6 +67,10 @@ static class ComparisonTests
         loaded.VerifyReport(ComparisonSlot.A, a);
         loaded.VerifyReport(ComparisonSlot.B, b);
         Refuse<FormatException>(() => loaded.VerifyReport(ComparisonSlot.A, b));
+        var shortRequest = JObject.Parse(File.ReadAllText(manifest));
+        shortRequest["runs"]["A"]["requested_day"] = 0;
+        File.WriteAllText(movedPath, shortRequest.ToString());
+        Refuse<FormatException>(() => ComparisonManifest.Load(movedPath).VerifyReport(ComparisonSlot.A, a));
         File.AppendAllText(Path.Combine(moved, "a.json"), " ");
         Refuse<FormatException>(() => loaded.VerifyBundle(ComparisonSlot.A));
         var corrupted = JObject.Parse(File.ReadAllText(movedPath));
@@ -104,6 +108,11 @@ static class ComparisonTests
         Assert(!text.Contains("Scenario input differences"), "equivalent native inputs must not compare submitted against resolved");
         Assert(File.ReadAllText(Path.Combine(directory, "provenance-A.json")) == a.Provenance);
         Assert(File.ReadAllText(Path.Combine(directory, "comparison.tsv")).Contains("2\tunavailable"));
+        a.CommittedInput = """{"environment":{"par_mj_m2_day":6}}""";
+        b.CommittedInput = """{"environment":{"par_mj_m2_day":3}}""";
+        b.SubmittedInput = """{"environment":{"par_mj_m2_day":1}}""";
+        var par = ComparisonModel.ExecutedDifferences(a, b).Single();
+        Assert(par.Path == "/prescribed_forcing_levels/par_mj_m2_day" && par.A == "6" && par.B == "3");
     }
 
     static RunReport Run(ulong seed, int? emergence, params DaySummary[] days) => new RunReport

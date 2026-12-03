@@ -115,14 +115,16 @@ namespace CropSim.Core
             var sourceA = ParseObject(a.Provenance);
             var sourceB = ParseObject(b.Provenance);
             bool hasResolved = sourceA["resolved_inputs"] is JObject && sourceB["resolved_inputs"] is JObject;
-            JObject Comparable(JObject source)
+            JObject Comparable(RunReport report, JObject source)
             {
                 var fields = new JObject { ["used_parameters"] = source["used_parameters"] };
                 if (hasResolved) fields["resolved_inputs"] = source["resolved_inputs"];
                 else foreach (string key in new[] { "seed", "variant", "variants", "template_hash", "clock_metadata" }) fields[key] = source[key];
+                var input = report.CommittedInput == null ? null : ParseObject(report.CommittedInput);
+                fields["prescribed_forcing_levels"] = input?["environment"] as JObject ?? new JObject();
                 return fields;
             }
-            return Differences(Comparable(sourceA), Comparable(sourceB));
+            return Differences(Comparable(a, sourceA), Comparable(b, sourceB));
         }
 
         static void Compare(JToken a, JToken b, string path, List<InputDifference> differences)
@@ -133,6 +135,15 @@ namespace CropSim.Core
                 var keys = left.Properties().Select(item => item.Name).Union(right.Properties().Select(item => item.Name), StringComparer.Ordinal);
                 foreach (string key in keys.OrderBy(value => value, StringComparer.Ordinal))
                     Compare(left[key], right[key], path + "/" + key.Replace("~", "~0").Replace("/", "~1"), differences);
+                return;
+            }
+            if (path == "/prescribed_forcing_levels/daily_temperature" || path == "/prescribed_forcing_levels/daily_weather")
+            {
+                var rowsA = a as JArray;
+                var rowsB = b as JArray;
+                int countA = rowsA?.Count ?? 0, countB = rowsB?.Count ?? 0;
+                for (int i = 0; i < Math.Max(countA, countB); i++)
+                    Compare(i < countA ? rowsA[i] : null, i < countB ? rowsB[i] : null, path + "/" + i.ToString(Invariant), differences);
                 return;
             }
             differences.Add(new InputDifference(path.Length > 0 ? path : "/", a, b));
@@ -210,6 +221,7 @@ namespace CropSim.Core
         public ulong? ObservationSeed(ComparisonSlot slot) => ReadSeed(Run(slot)["observation_seed"], true);
         public int? RequestedDay(ComparisonSlot slot) => ReadDay(Run(slot), "requested_day", optional: true);
         public string SubmittedInput(ComparisonSlot slot) => (Run(slot)["submitted_input"] as JObject)?.ToString(Formatting.None);
+        public string NativeInput(ComparisonSlot slot) => (Run(slot)["native_input"] as JObject)?.ToString(Formatting.None);
 
         public static ComparisonManifest Load(string path) => new ComparisonManifest(path, ComparisonModel.ParseObject(File.ReadAllText(path)));
 
@@ -281,6 +293,9 @@ namespace CropSim.Core
             var item = Run(slot);
             var source = ComparisonModel.ParseObject(report.Provenance);
             var last = report.Days.Last();
+            int? requested = RequestedDay(slot);
+            if (requested.HasValue && (requested < last.Day || !report.Terminal && requested != last.Day))
+                throw new FormatException("The requested horizon for run " + slot + " conflicts with its stored endpoint.");
             if (item.Value<string>("crop") != report.Crop || item.Value<string>("variant") != report.Variant
                 || ReadSeed(item["biological_seed"], false) != report.Seed || ReadDay(item, "last_day", optional: false) != last.Day
                 || item.Value<string>("last_state_hash") != last.StateHash || item.Value<bool>("terminal") != report.Terminal

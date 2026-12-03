@@ -58,6 +58,7 @@ namespace CropSim.Runtime
         float _elapsed;
         NativeJob _activeJob;
         ComparisonSlot? _jobSlot;
+        bool _cancelRequested;
         ScannerSession _scanner;
         PointCloudRenderer _cloud;
         int _scanDay = -1;
@@ -444,8 +445,12 @@ namespace CropSim.Runtime
                 }
 
                 var result = new RunReadback();
-                using (var reader = ReadRun(candidate, slot, bundlePath == null ? json : null, requestedDay, result))
-                    while (reader.MoveNext()) yield return reader.Current;
+                CheckCancellation(slot);
+                string committed = bundlePath != null ? ComparisonManifest.ReadBundleInput(bundlePath).ToString(Formatting.None)
+                    : Comparing || slot == ComparisonSlot.B ? CaptureNativeInput(candidate) : null;
+                using (var reader = ReadRun(candidate, slot, bundlePath == null ? json : null, committed, requestedDay, result))
+                    while (reader.MoveNext()) { yield return reader.Current; CheckCancellation(slot); }
+                CheckCancellation(slot);
                 var mesh = candidate.GetMesh(candidate.CurrentDay);
                 target.Publish(candidate, result.Report, result.Final);
                 candidate = null;
@@ -469,14 +474,14 @@ namespace CropSim.Runtime
 
         sealed class RunReadback { public RunReport Report; public JObject Final; }
 
-        IEnumerator<object> ReadRun(SimulationSession session, ComparisonSlot slot, string submitted, int? requestedDay, RunReadback result)
+        IEnumerator<object> ReadRun(SimulationSession session, ComparisonSlot slot, string submitted, string committed, int? requestedDay, RunReadback result)
         {
             var initial = JObject.Parse(session.Snapshot(0));
             string diagnostics = session.Diagnostics();
             var provenance = JObject.Parse(diagnostics);
             var report = new RunReport { Crop = initial.Value<string>("crop") ?? "", Variant = initial.Value<string>("variant") ?? "B",
                 Seed = ulong.Parse(provenance["seed"]?.ToString(Formatting.None) ?? "42", CultureInfo.InvariantCulture), Provenance = diagnostics,
-                SubmittedInput = submitted, RequestedDay = requestedDay, Language = _language };
+                SubmittedInput = submitted, CommittedInput = committed, RequestedDay = requestedDay, Language = _language };
             report.ProvenanceSummary = "Template hash " + provenance["template_hash"]?.ToString(Formatting.None) + ". " + provenance["limits"]?.ToString() + " Full source records are in provenance.json.";
             int finalDay = session.CurrentDay;
             JObject final = initial;
@@ -506,13 +511,21 @@ namespace CropSim.Runtime
         {
             _busy = busy;
             _jobSlot = slot;
+            _cancelRequested = false;
             _scenarioEditor?.SetCanRun(!busy);
             _comparisonPanel?.Refresh();
         }
 
         public void CancelRun(ComparisonSlot slot)
         {
-            if (slot == _jobSlot) _activeJob?.Cancel();
+            if (slot != _jobSlot) return;
+            _cancelRequested = true;
+            _activeJob?.Cancel();
+        }
+
+        void CheckCancellation(ComparisonSlot slot)
+        {
+            if (_cancelRequested) throw new OperationCanceledException("Run " + slot + " cancelled before publication.");
         }
 
         public void SaveComparison(string path)
@@ -540,8 +553,34 @@ namespace CropSim.Runtime
         public void ExportComparison(string directory)
         {
             if (_busy || Recording) throw new InvalidOperationException("Wait for the active job before exporting.");
+            EnsureCommittedInputs();
             ComparisonReportWriter.Write(directory, _runA.Report, _runB.Report, Alignment);
             _status.text = "Paired report, daily table and native provenance saved.";
+        }
+
+        public IReadOnlyList<InputDifference> CompareCommittedInputs()
+        {
+            if (_busy || Recording) throw new InvalidOperationException("Wait for the active job before reading committed inputs.");
+            EnsureCommittedInputs();
+            return ComparisonModel.ExecutedDifferences(_runA.Report, _runB.Report);
+        }
+
+        void EnsureCommittedInputs()
+        {
+            if (_runA.Session == null || _runB.Session == null) throw new InvalidOperationException("Both runs need committed native inputs.");
+            if (_runA.Report.CommittedInput == null) _runA.Report.CommittedInput = CaptureNativeInput(_runA.Session);
+            if (_runB.Report.CommittedInput == null) _runB.Report.CommittedInput = CaptureNativeInput(_runB.Session);
+        }
+
+        string CaptureNativeInput(SimulationSession session)
+        {
+            string path = Path.Combine(OutputDirectory, ".comparison-input-" + Guid.NewGuid().ToString("N") + ".csim.json");
+            try
+            {
+                session.SaveBundle(path);
+                return ComparisonManifest.ReadBundleInput(path).ToString(Formatting.None);
+            }
+            finally { File.Delete(path); }
         }
 
         internal void BeginLoadComparison(string path) => StartCoroutine(Guarded(LoadComparison(path)));
@@ -550,8 +589,9 @@ namespace CropSim.Runtime
         {
             if (_busy || Recording) yield break;
             bool wasPlaying = _comparisonPlaying, published = false;
+            var initiatingSlot = SelectedSlot;
             _comparisonPlaying = false;
-            SetBusy(true);
+            SetBusy(true, initiatingSlot);
             SimulationSession candidateA = null, candidateB = null;
             try
             {
@@ -560,10 +600,11 @@ namespace CropSim.Runtime
                 var b = new RunReadback();
                 candidateA = SimulationSession.LoadBundle(_core, _context, manifest.VerifyBundle(ComparisonSlot.A));
                 candidateB = SimulationSession.LoadBundle(_core, _context, manifest.VerifyBundle(ComparisonSlot.B));
-                using (var reader = ReadRun(candidateA, ComparisonSlot.A, manifest.SubmittedInput(ComparisonSlot.A), manifest.RequestedDay(ComparisonSlot.A), a))
-                    while (reader.MoveNext()) yield return reader.Current;
-                using (var reader = ReadRun(candidateB, ComparisonSlot.B, manifest.SubmittedInput(ComparisonSlot.B), manifest.RequestedDay(ComparisonSlot.B), b))
-                    while (reader.MoveNext()) yield return reader.Current;
+                using (var reader = ReadRun(candidateA, ComparisonSlot.A, manifest.SubmittedInput(ComparisonSlot.A), manifest.NativeInput(ComparisonSlot.A), manifest.RequestedDay(ComparisonSlot.A), a))
+                    while (reader.MoveNext()) { yield return reader.Current; CheckCancellation(initiatingSlot); }
+                using (var reader = ReadRun(candidateB, ComparisonSlot.B, manifest.SubmittedInput(ComparisonSlot.B), manifest.NativeInput(ComparisonSlot.B), manifest.RequestedDay(ComparisonSlot.B), b))
+                    while (reader.MoveNext()) { yield return reader.Current; CheckCancellation(initiatingSlot); }
+                CheckCancellation(initiatingSlot);
                 manifest.VerifyReport(ComparisonSlot.A, a.Report);
                 manifest.VerifyReport(ComparisonSlot.B, b.Report);
                 ulong? seedA = manifest.ObservationSeed(ComparisonSlot.A), seedB = manifest.ObservationSeed(ComparisonSlot.B);

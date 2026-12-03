@@ -114,9 +114,26 @@ namespace CropSim.Tests
                     Assert.NotNull(app.Field<NativeJob>("_activeJob"));
                     controller.CancelRun(ComparisonSlot.A);
                     controller.CancelRun(ComparisonSlot.B);
-                    StringAssert.Contains("cancel", Assert.Throws<InvalidOperationException>(() => Finish(pending)).Message);
+                    StringAssert.Contains("cancel", Assert.Catch<Exception>(() => Finish(pending)).Message);
                 }
                 finally { (pending as IDisposable)?.Dispose(); }
+                Assert.AreSame(session, controller.Simulation);
+                Assert.AreSame(a, controller.ReportFor(ComparisonSlot.A));
+                Assert.AreSame(b, controller.ReportFor(ComparisonSlot.B));
+
+                string readbackPath = Path.Combine(app.Output, "readback.csim.json");
+                session.SaveBundle(readbackPath);
+                var readback = controller.RunInSlot(ComparisonSlot.B, "{}", readbackPath, resumeBundle: false);
+                try
+                {
+                    Assert.IsTrue(readback.MoveNext());
+                    Assert.IsNull(app.Field<NativeJob>("_activeJob"));
+                    controller.CancelRun(ComparisonSlot.A);
+                    Assert.IsFalse(app.Field<bool>("_cancelRequested"));
+                    controller.CancelRun(ComparisonSlot.B);
+                    Assert.Throws<OperationCanceledException>(() => Finish(readback));
+                }
+                finally { (readback as IDisposable)?.Dispose(); }
                 Assert.AreSame(session, controller.Simulation);
                 Assert.AreSame(a, controller.ReportFor(ComparisonSlot.A));
                 Assert.AreSame(b, controller.ReportFor(ComparisonSlot.B));
@@ -127,9 +144,26 @@ namespace CropSim.Tests
                 string path = Path.Combine(app.Output, "pair", "comparison.json");
                 controller.SaveComparison(path);
                 controller.ExportComparison(Path.GetDirectoryName(path));
+                int priorIndex = controller.ComparisonIndex;
+                var pairLoad = controller.LoadComparison(path);
+                try
+                {
+                    Assert.IsTrue(pairLoad.MoveNext());
+                    Assert.IsNull(app.Field<NativeJob>("_activeJob"));
+                    controller.CancelRun(ComparisonSlot.A);
+                    Assert.IsFalse(app.Field<bool>("_cancelRequested"));
+                    controller.CancelRun(ComparisonSlot.B);
+                    Assert.Throws<OperationCanceledException>(() => Finish(pairLoad));
+                }
+                finally { (pairLoad as IDisposable)?.Dispose(); }
+                Assert.AreEqual(priorIndex, controller.ComparisonIndex);
+                Assert.AreSame(session, controller.Simulation);
+                Assert.AreSame(a, controller.ReportFor(ComparisonSlot.A));
+                Assert.AreSame(b, controller.ReportFor(ComparisonSlot.B));
                 string before = File.ReadAllText(Path.Combine(Path.GetDirectoryName(path), "comparison.tsv"));
                 var original = JObject.Parse(File.ReadAllText(path));
                 var originalDiff = Diff(a, b);
+                Assert.IsTrue(originalDiff.Any(row => row == "/prescribed_forcing_levels/par_mj_m2_day 6.0 3"));
                 string moved = Path.Combine(app.Output, "moved", "comparison.json");
                 Directory.CreateDirectory(Path.GetDirectoryName(moved));
                 foreach (string slot in new[] { "A", "B" })
@@ -146,6 +180,7 @@ namespace CropSim.Tests
                 Assert.AreSame(a, controller.ReportFor(ComparisonSlot.A));
                 Assert.AreSame(b, controller.ReportFor(ComparisonSlot.B));
                 original["runs"]["B"]["submitted_input"]["seed"] = 43;
+                original["runs"]["B"]["submitted_input"]["environment"]["par_mj_m2_day"] = 1;
                 File.WriteAllText(moved, original.ToString());
                 Finish(controller.LoadComparison(moved));
                 Assert.AreEqual(ComparisonAlignment.Emergence, controller.Alignment);
@@ -181,6 +216,62 @@ namespace CropSim.Tests
                 Assert.Greater(scan.Value<int>("plant_returns"), 0);
                 Assert.IsTrue(File.Exists(Path.Combine(app.Output, "A", "report_en.docx")));
                 Assert.IsTrue(File.Exists(Path.Combine(app.Output, "B", "metrics.tsv")));
+            }
+        }
+
+        [Test]
+        public void CommittedWeatherDifferencesSurviveSourceChangesAndPairReload()
+        {
+            using (var app = new ApplicationCase())
+            {
+                var controller = app.Controller;
+                controller.SetComparisonMode(true);
+                string csv = Path.Combine(app.Output, "weather.csv");
+                var draft = ScenarioModel.Parse(app.Request("Baseline", 22).InputJson);
+                draft.SetForcing(ScenarioForcing.CsvWeather);
+                draft.SetWeatherFile(csv);
+                void WriteWeather(int temperature) => File.WriteAllText(csv, "day,temperature_degC\n"
+                    + string.Join("\n", Enumerable.Range(1, 25).Select(day => day + "," + temperature)) + "\n");
+                WriteWeather(24);
+                Finish(controller.RunInSlot(ComparisonSlot.A, draft.PrepareRun(22).InputJson, requestedDay: 22));
+                WriteWeather(16);
+                Finish(controller.RunInSlot(ComparisonSlot.B, draft.PrepareRun(22).InputJson, requestedDay: 22));
+                var before = Diff(controller.ReportFor(ComparisonSlot.A), controller.ReportFor(ComparisonSlot.B));
+                Assert.IsTrue(before.Any(row => row.StartsWith("/resolved_inputs/forcing/weather_hash", StringComparison.Ordinal)));
+                File.WriteAllText(csv, "weather changed after both runs");
+                string path = Path.Combine(app.Output, "comparison.json");
+                controller.SaveComparison(path);
+                Finish(controller.LoadComparison(path));
+                CollectionAssert.AreEqual(before, Diff(controller.ReportFor(ComparisonSlot.A), controller.ReportFor(ComparisonSlot.B)));
+                Assert.AreEqual(24, controller.ReportFor(ComparisonSlot.A).Days.Last().Measurement("temperature_degC"));
+                Assert.AreEqual(16, controller.ReportFor(ComparisonSlot.B).Days.Last().Measurement("temperature_degC"));
+            }
+        }
+
+        [Test]
+        public void LegacyEnvironmentAndEqualCoverageScheduleDifferencesSurviveReload()
+        {
+            using (var app = new ApplicationCase())
+            {
+                var controller = app.Controller;
+                controller.SetComparisonMode(true);
+                string path = Path.Combine(app.Output, "legacy-environment.json");
+                File.WriteAllText(path, "{\"temperature\":20,\"daily_temperature\":[20,21,22]}");
+                var legacy = new JObject { ["template"] = Path.Combine(NativePaths.RepoRoot, "data", "crops", "tomato", "tomato.yaml"),
+                    ["variant"] = "B", ["seed"] = 42, ["environment"] = path };
+                Finish(controller.RunInSlot(ComparisonSlot.A, legacy.ToString(Formatting.None), requestedDay: 3));
+                legacy["environment"] = JObject.Parse("{\"temperature\":20,\"daily_temperature\":[20,22,21]}");
+                Finish(controller.RunInSlot(ComparisonSlot.B, legacy.ToString(Formatting.None), requestedDay: 3));
+                var before = Diff(controller.ReportFor(ComparisonSlot.A), controller.ReportFor(ComparisonSlot.B));
+                Assert.IsTrue(before.Contains("/prescribed_forcing_levels/daily_temperature/1 21 22"));
+                Assert.IsTrue(before.Contains("/prescribed_forcing_levels/daily_temperature/2 22 21"));
+                File.WriteAllText(path, "the external file is no longer a usable environment");
+                string pair = Path.Combine(app.Output, "comparison.json");
+                controller.SaveComparison(pair);
+                Finish(controller.LoadComparison(pair));
+                CollectionAssert.AreEqual(before, Diff(controller.ReportFor(ComparisonSlot.A), controller.ReportFor(ComparisonSlot.B)));
+                Assert.AreEqual(22, controller.ReportFor(ComparisonSlot.A).Days.Last().Measurement("temperature_degC"));
+                Assert.AreEqual(21, controller.ReportFor(ComparisonSlot.B).Days.Last().Measurement("temperature_degC"));
             }
         }
 
@@ -238,6 +329,9 @@ namespace CropSim.Tests
                 Controller.SetComparisonMode(true);
                 var a = Request("Warmer", null);
                 var b = Request("Cooler", 42);
+                var cooler = ScenarioModel.Parse(b.InputJson);
+                cooler.SetNumber(ScenarioModel.Par, "3");
+                b = cooler.PrepareRun(b.RequestedDay);
                 Finish(Controller.RunInSlot(ComparisonSlot.A, a.InputJson, requestedDay: a.RequestedDay));
                 Finish(Controller.RunInSlot(ComparisonSlot.B, b.InputJson, requestedDay: b.RequestedDay));
             }
