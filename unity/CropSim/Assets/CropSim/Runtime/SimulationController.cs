@@ -407,7 +407,11 @@ namespace CropSim.Runtime
             }
             if (_researchPanel != null)
                 _researchPanel.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!visible) _researchPanel?.PausePlayback();
+            if (!visible)
+            {
+                _researchPanel?.PausePlayback();
+                _researchPanel?.CancelExecution();
+            }
             UpdateSceneLayout();
         }
         ScenarioEditorPanel EditorFor(ComparisonSlot slot)

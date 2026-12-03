@@ -69,8 +69,20 @@ namespace CropSim.Core
             try
             {
                 using var text = new StreamReader(staged, new UTF8Encoding(true, true), false, buffer.Length, leaveOpen: true);
-                using var json = new JsonTextReader(text) { DateParseHandling = DateParseHandling.None, MaxDepth = 96 };
-                root = JObject.Load(json, new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error });
+                using var json = new ResearchJson(new ResearchJsonText(text, cancellationToken), cancellationToken);
+                root = new JObject();
+                if (!json.Read()) throw new InvalidDataException("The selected research scenario is empty.");
+                json.ObjectProperties(name =>
+                {
+                    if (name != "days")
+                    {
+                        root.Add(name, json.Token());
+                        return;
+                    }
+                    var days = new JArray();
+                    json.ArrayItems(ResearchRunImporter.MaximumDays, _ => days.Add(json.Record()));
+                    root.Add(name, days);
+                });
                 if (json.Read()) throw new InvalidDataException("Unexpected content after the scenario JSON object.");
             }
             catch (Exception error) when (error is JsonException || error is DecoderFallbackException)

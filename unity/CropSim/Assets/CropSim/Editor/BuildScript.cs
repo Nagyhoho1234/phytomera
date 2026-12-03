@@ -70,6 +70,12 @@ namespace CropSim.Editor
 
         static void CopyResearch(string outDir, string researchNativeDir)
         {
+            if (string.IsNullOrWhiteSpace(researchNativeDir))
+            {
+                Debug.Log("[Build] Set " + ResearchExecutionRuntime.EditorDirectoryVariable
+                    + " to include native research scenario execution and its examples.");
+                return;
+            }
             string examples = Path.Combine(outDir, "examples", "research");
             Directory.CreateDirectory(examples);
             foreach (string file in new[] { "w4_plant_v1.json", "w4_controlled_v1.json" })
@@ -77,12 +83,6 @@ namespace CropSim.Editor
             const string demo = "ctrlplant-ref-d1s1-dat80-depth1.csrun.gz";
             File.Copy(Path.Combine(NativePaths.RepoRoot, "tests", "data", "single_plant", "research", demo),
                 Path.Combine(examples, demo), true);
-            if (string.IsNullOrWhiteSpace(researchNativeDir))
-            {
-                Debug.Log("[Build] Research playback included. Set " + ResearchExecutionRuntime.EditorDirectoryVariable
-                    + " to include native research scenario execution.");
-                return;
-            }
             ResearchExecutionRuntime.CopyVerified(researchNativeDir, Path.Combine(outDir, ResearchExecutionRuntime.DirectoryName));
             Debug.Log("[Build] Packaged separate verified native research runtime " + ResearchExecutionRuntime.TestedRevision);
         }
