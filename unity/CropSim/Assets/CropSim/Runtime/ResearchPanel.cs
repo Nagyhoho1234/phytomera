@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using CropSim.Core;
+using CropSim.Native;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -16,6 +17,7 @@ namespace CropSim.Runtime
 {
     internal sealed class ResearchPanel : VisualElement, IDisposable
     {
+        internal const string ExampleFilename = "ctrlplant-ref-d1s1-dat80-depth1.csrun.gz";
         const string RunA = "Run A";
         const string RunB = "Run B";
         const string Compare = "Compare A and B";
@@ -23,19 +25,27 @@ namespace CropSim.Runtime
         static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
         static readonly Color Line = new Color(.22f, .31f, .40f);
         static readonly Color Muted = new Color(.66f, .75f, .82f);
-        static readonly Color Accent = new Color(.48f, .89f, .76f);
         readonly string _outputDirectory;
-        readonly Label _status = Note("Enter a native bundle path to begin.");
+        readonly string _examplePath;
+        readonly Label _status = Note("");
         readonly Label _comparisonNote = Note("");
+        readonly Label _overview = Note("");
+        readonly Button _example = new Button { text = "Open 80-day tomato example", name = "research-load-example" };
+        readonly Foldout _imports = new Foldout { name = "research-import-settings", text = "Import runs and inspect provenance", value = false };
+        readonly VisualElement _welcome = new VisualElement { name = "research-welcome", style = { display = DisplayStyle.Flex } };
+        readonly VisualElement _viewportPrompt = new VisualElement { name = "research-viewport-prompt" };
+        readonly VisualElement _viewport = new VisualElement { name = "research-viewport" };
         readonly Button _cancelImport = new Button { text = "Cancel import", name = "research-cancel-import" };
         readonly VisualElement _controls = new VisualElement { name = "research-run-controls" };
         readonly DropdownField _view = new DropdownField("View") { name = "research-view" };
         readonly DropdownField _detailSlot = new DropdownField("Inspect records from", new List<string> { RunA, RunB }, 0)
             { name = "research-detail-slot" };
-        readonly SliderInt _days = new SliderInt("Days after transplant (DAT)", 0, 0)
+        readonly SliderInt _days = new SliderInt(0, 0)
             { name = "research-day", showInputField = true };
         readonly Label _dayLabel = Note("");
         readonly Button _playButton = new Button { text = "Play", name = "research-play" };
+        readonly Button _previous = new Button { text = "Previous day", name = "research-previous-day" };
+        readonly Button _next = new Button { text = "Next day", name = "research-next-day" };
         readonly IVisualElementScheduledItem _playback;
         readonly VisualElement _metrics = new VisualElement();
         readonly VisualElement _events = new VisualElement();
@@ -53,84 +63,108 @@ namespace CropSim.Runtime
         bool _refreshing;
         bool _playing;
 
-        public ResearchPanel(Action returnToSimulation, string outputDirectory)
+        public ResearchPanel(Action returnToSimulation, string outputDirectory, string examplePath = null)
         {
             _outputDirectory = outputDirectory;
+            _examplePath = examplePath ?? BundledExamplePath();
             name = "research-panel";
-            style.position = Position.Absolute;
-            style.top = 0;
-            style.right = 0;
-            style.bottom = 0;
-            style.left = 0;
-            style.backgroundColor = new Color(.041f, .064f, .09f);
+            AddToClassList("research");
 
             var header = Row();
-            header.style.alignItems = Align.Center;
-            header.style.paddingLeft = 18;
-            header.style.paddingRight = 18;
-            header.style.paddingTop = 10;
-            header.style.paddingBottom = 10;
-            header.style.borderBottomWidth = 1;
-            header.style.borderBottomColor = Line;
-            var title = Heading("Research runs", 23);
-            title.style.flexGrow = 1;
-            header.Add(title);
+            header.AddToClassList("research-header");
+            var titles = new VisualElement { style = { flexGrow = 1 } };
+            titles.Add(Heading("Research runs", 23));
+            titles.Add(Note(ResearchRunMetadata.EvidenceLabel));
+            header.Add(titles);
             header.Add(new Button(returnToSimulation) { text = "Back to simulation", name = "close-research" });
             Add(header);
 
-            var page = new ScrollView();
-            page.style.flexGrow = 1;
-            page.style.paddingLeft = 18;
-            page.style.paddingRight = 18;
-            page.style.paddingTop = 12;
-            page.style.paddingBottom = 16;
-            Add(page);
-            page.Add(Note(ResearchRunMetadata.EvidenceLabel));
-            page.Add(Note("Paste a local path to a committed W4 run (.csrun or .csrun.gz). The file and its decoded payload can each be up to 32 MiB."));
+            var workspace = Row();
+            workspace.AddToClassList("research-workspace");
+            var page = new ScrollView { name = "research-sidebar" };
+            page.AddToClassList("research-sidebar");
+            workspace.Add(page);
+            _viewport.AddToClassList("research-viewport");
+            workspace.Add(_viewport);
+            Add(workspace);
 
-            var cards = Row();
-            cards.style.flexWrap = Wrap.Wrap;
-            for (int slot = 0; slot < _runs.Length; slot++) cards.Add(BuildSlot(slot));
-            page.Add(cards);
+            var hasExample = _examplePath != null && File.Exists(_examplePath);
+            _welcome.AddToClassList("research-card");
+            _welcome.Add(Heading("Choose a run", 19));
+            _welcome.Add(Note(hasExample
+                ? "Follow a Twiggy Red tomato from transplant through day 80, or import a committed CropSim run."
+                : "Import a committed CropSim run to explore its recorded days."));
+            _example.AddToClassList("cropsim-primary");
+            _example.style.display = hasExample ? DisplayStyle.Flex : DisplayStyle.None;
+            _example.clicked += () => _ = LoadExampleAsync();
+            _welcome.Add(_example);
+            page.Add(_welcome);
+            _viewportPrompt.AddToClassList("research-viewport-prompt");
+            _viewportPrompt.Add(Heading("Plant view", 20));
+            _viewportPrompt.Add(Note("Open a run to inspect its committed plant development."));
+            _viewport.Add(_viewportPrompt);
+
             _cancelImport.clicked += CancelImport;
             _cancelImport.style.display = DisplayStyle.None;
             page.Add(_cancelImport);
-            _status.style.color = Accent;
             _status.name = "research-status";
+            _status.AddToClassList("research-status");
+            _status.style.display = DisplayStyle.None;
             page.Add(_status);
-            page.Add(_comparisonNote);
             page.Add(_controls);
+            _imports.AddToClassList("research-section");
+            _imports.Add(Note("Load a .csrun or .csrun.gz file. The file and its decoded data can each be up to 32 MiB."));
+            for (int slot = 0; slot < _runs.Length; slot++) _imports.Add(BuildSlot(slot));
+            _imports.Add(_comparisonNote);
+            page.Add(_imports);
+            _imports.value = !hasExample;
 
             _view.RegisterValueChangedCallback(_ => RefreshView(resetDay: false));
-            _detailSlot.RegisterValueChangedCallback(_ => ShowRecords());
+            _detailSlot.RegisterValueChangedCallback(_ => ShowDay());
             _days.RegisterValueChangedCallback(_ => { if (!_refreshing) ShowDay(); });
+            _overview.name = "research-overview";
+            _overview.AddToClassList("research-overview");
+            _controls.Add(_overview);
             _controls.Add(_view);
-            _controls.Add(_days);
+            _controls.Add(_detailSlot);
+            var timeline = new VisualElement { name = "research-timeline" };
+            timeline.AddToClassList("research-card");
+            _dayLabel.name = "research-day-caption";
+            _dayLabel.AddToClassList("research-day-caption");
+            timeline.Add(_dayLabel);
+            _days.tooltip = "Days after transplant (DAT)";
+            timeline.Add(_days);
             var step = Row();
+            step.AddToClassList("research-actions");
             _playButton.clicked += TogglePlayback;
             _playback = schedule.Execute(PlaybackTick).Every(250);
             _playback.Pause();
             step.Add(_playButton);
-            step.Add(new Button(() => _days.value = Math.Max(0, _days.value - 1)) { text = "Previous day" });
-            step.Add(new Button(() => _days.value = Math.Min(_days.highValue, _days.value + 1)) { text = "Next day" });
-            step.style.alignItems = Align.Center;
-            _dayLabel.name = "research-day-caption";
-            step.Add(_dayLabel);
-            _controls.Add(step);
-            _controls.Add(_metrics);
+            _previous.clicked += () => _days.value = Math.Max(0, Day - 1);
+            _next.clicked += () => _days.value = Math.Min(LastVisibleDay, Day + 1);
+            step.Add(_previous);
+            step.Add(_next);
+            timeline.Add(step);
+            _controls.Add(timeline);
+            var metrics = new Foldout { text = "Daily metrics and ledger", value = false };
+            metrics.AddToClassList("research-section");
+            metrics.Add(_metrics);
+            _controls.Add(metrics);
 
-            _controls.Add(Heading("Exports", 16));
+            var exportSection = new Foldout { text = "Export this day", value = false };
+            exportSection.AddToClassList("research-section");
             var exports = Row();
-            exports.style.flexWrap = Wrap.Wrap;
+            exports.AddToClassList("research-actions");
             exports.Add(new Button(() => Export(organRecords: false, copy: true)) { text = "Copy displayed DAT TSV" });
             exports.Add(new Button(() => Export(organRecords: false, copy: false)) { text = "Save displayed DAT TSV" });
             exports.Add(new Button(() => Export(organRecords: true, copy: false)) { text = "Save organ and event TSV" });
-            _controls.Add(exports);
+            exportSection.Add(exports);
+            _controls.Add(exportSection);
 
-            _controls.Add(Heading("Native inventory and events", 16));
-            _controls.Add(_detailSlot);
-            _controls.Add(_events);
-            _controls.Add(_inventoryCount);
+            var records = new Foldout { text = "Native inventory and events", value = false };
+            records.AddToClassList("research-section");
+            records.Add(_events);
+            records.Add(_inventoryCount);
             _inventory.style.height = 256;
             _inventory.selectionType = SelectionType.None;
             _inventory.makeItem = () => Note("");
@@ -141,27 +175,42 @@ namespace CropSim.Runtime
                 label.text = OrganText(organ);
                 label.tooltip = label.text;
             };
-            _controls.Add(_inventory);
+            records.Add(_inventory);
+            _controls.Add(records);
             _controls.style.display = DisplayStyle.None;
+        }
+
+        static string BundledExamplePath()
+        {
+#if UNITY_EDITOR
+            return Path.Combine(NativePaths.RepoRoot, "tests", "data", "single_plant", "research", ExampleFilename);
+#else
+            return Path.Combine(NativePaths.ProjectRoot, "examples", "research", ExampleFilename);
+#endif
+        }
+
+        internal VisualElement Viewport => _viewport;
+        internal event Action<ResearchDay, ResearchRunMetadata> DisplayedDayChanged;
+        internal ResearchDay DisplayedDay => _runs[SelectedSlot]?.Days[Day];
+
+        internal Task<bool> LoadExampleAsync() => ImportAsync(0, _examplePath);
+
+        void SetStatus(string text, bool error = false)
+        {
+            _status.text = text;
+            _status.EnableInClassList("research-status-error", error);
+            _status.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         VisualElement BuildSlot(int slot)
         {
             string letter = slot == 0 ? "A" : "B";
             var card = new VisualElement();
-            card.style.flexGrow = 1;
-            card.style.flexBasis = 280;
-            card.style.marginRight = 10;
-            card.style.marginTop = 8;
-            card.style.marginBottom = 6;
-            card.style.paddingTop = 8;
-            card.style.paddingBottom = 8;
-            card.style.paddingLeft = 10;
-            card.style.paddingRight = 10;
-            card.style.backgroundColor = new Color(.075f, .111f, .15f);
+            card.AddToClassList("research-card");
 
             card.Add(Heading("Run " + letter, 17));
-            var path = new TextField("Bundle path") { name = "research-path-" + letter };
+            var path = new TextField { name = "research-path-" + letter, tooltip = "Bundle path for run " + letter };
+            card.Add(Note("Bundle path"));
             card.Add(path);
             _loadButtons[slot] = new Button(() => _ = ImportAsync(slot, path.value)) { text = "Load run " + letter };
             card.Add(_loadButtons[slot]);
@@ -180,10 +229,11 @@ namespace CropSim.Runtime
             using var operation = new CancellationTokenSource();
             _import = operation;
             foreach (var button in _loadButtons) button.SetEnabled(false);
+            _example.SetEnabled(false);
             _cancelImport.SetEnabled(true);
             _cancelImport.style.display = DisplayStyle.Flex;
             string name = slot == 0 ? RunA : RunB;
-            _status.text = "Reading " + name + "…";
+            SetStatus("Reading " + name + "…");
             try
             {
                 if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("Enter a bundle path.");
@@ -197,18 +247,21 @@ namespace CropSim.Runtime
                 RefreshComparison();
                 bool first = _view.choices.Count == 0;
                 RefreshView(resetDay: first);
-                _status.text = name + " loaded.";
+                _welcome.style.display = DisplayStyle.None;
+                _viewportPrompt.style.display = DisplayStyle.None;
+                _imports.value = false;
+                SetStatus("");
                 return true;
             }
             catch (Exception error) when (error is IOException || error is InvalidDataException ||
                 error is UnauthorizedAccessException || error is ArgumentException || error is NotSupportedException)
             {
-                if (!_disposed) _status.text = name + " load failed. " + error.Message;
+                if (!_disposed) SetStatus(name + " load failed. " + error.Message, error: true);
                 return false;
             }
             catch (OperationCanceledException) when (operation.IsCancellationRequested)
             {
-                if (!_disposed) _status.text = name + " import cancelled.";
+                if (!_disposed) SetStatus(name + " import cancelled.");
                 return false;
             }
             finally
@@ -218,6 +271,7 @@ namespace CropSim.Runtime
                 {
                     _cancelImport.style.display = DisplayStyle.None;
                     foreach (var button in _loadButtons) button.SetEnabled(true);
+                    _example.SetEnabled(true);
                 }
             }
         }
@@ -254,7 +308,7 @@ namespace CropSim.Runtime
         internal void SelectRecordSlot(int slot)
         {
             _detailSlot.SetValueWithoutNotify(slot == 0 ? RunA : RunB);
-            ShowRecords();
+            ShowDay();
         }
 
         internal void TogglePlayback()
@@ -337,6 +391,7 @@ namespace CropSim.Runtime
             if (!choices.Contains(_view.value)) _view.SetValueWithoutNotify(choices[0]);
             PausePlayback();
             _controls.style.display = DisplayStyle.Flex;
+            _view.style.display = choices.Count > 1 ? DisplayStyle.Flex : DisplayStyle.None;
             _detailSlot.style.display = Comparing ? DisplayStyle.Flex : DisplayStyle.None;
             int day = _days.value;
             _refreshing = true;
@@ -354,6 +409,12 @@ namespace CropSim.Runtime
         {
             int dat = _days.value;
             _dayLabel.text = dat == 0 ? "DAT 0 · Transplant snapshot" : "DAT " + dat + " · Closing snapshot";
+            _previous.SetEnabled(dat > 0);
+            _next.SetEnabled(dat < LastVisibleDay);
+            var data = _runs[SelectedSlot].Metadata;
+            string slot = SelectedSlot == 0 ? RunA : RunB;
+            _overview.text = slot + "  ·  " + (string.IsNullOrEmpty(data.CaseId) ? data.ModelProfile : data.CaseId)
+                + "\nCommitted DAT 0–" + LastVisibleDay + "  ·  Subdivision depth " + data.SubdivisionDepth;
             _metrics.Clear();
             if (Comparing)
             {
@@ -369,6 +430,7 @@ namespace CropSim.Runtime
                 ShowMetrics(day, null);
             }
             ShowRecords();
+            DisplayedDayChanged?.Invoke(DisplayedDay, data);
         }
 
         void ShowMetrics(ResearchDay a, ResearchDay b)
@@ -462,7 +524,7 @@ namespace CropSim.Runtime
                 if (copy)
                 {
                     GUIUtility.systemCopyBuffer = tsv;
-                    _status.text = "Copied displayed DAT " + dat + " with run provenance.";
+                    SetStatus("Copied displayed DAT " + dat + " with run provenance.");
                     return null;
                 }
                 string directory = Path.Combine(_outputDirectory, "research");
@@ -479,12 +541,12 @@ namespace CropSim.Runtime
                 {
                     if (File.Exists(temporary)) File.Delete(temporary);
                 }
-                _status.text = "Saved " + destination;
+                SetStatus("Saved " + destination);
                 return destination;
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is ArgumentException)
             {
-                _status.text = "Export failed. " + error.Message;
+                SetStatus("Export failed. " + error.Message, error: true);
                 return null;
             }
         }

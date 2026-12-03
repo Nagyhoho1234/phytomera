@@ -24,7 +24,8 @@ SUBTASK_LANES = (
     ('Fine-resolution validation and claim decision', ('W4-51', 'W4-52', 'W4-53')),
     ('Source-specific evidence holds', ('W4-05', 'W4-29', 'W4-33', 'W4-10', 'W4-34')),
     ('Original empirical BIO qualification and evaluation', ('W4-30', 'W4-08', 'W4-31')),
-    ('Conditional Unity promotion and release', ('W4-54', 'W4-55', 'W4-56', 'W4-32', 'W4-35')),
+    ('Conditional Unity promotion and release',
+     ('W4-54', 'W4-55', 'W4-56', 'W4-57', 'W4-58', 'W4-59', 'W4-32', 'W4-35')),
 )
 
 CSS = """

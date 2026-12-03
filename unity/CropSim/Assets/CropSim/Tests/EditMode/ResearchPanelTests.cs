@@ -3,6 +3,7 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using CropSim.Core;
 using CropSim.Native;
 using CropSim.Runtime;
 using NUnit.Framework;
@@ -21,6 +22,51 @@ namespace CropSim.Tests
         const string ClosingHash = "c825895e47a1e438757eb79e94d08d5c";
 
         static string Fixture => Path.Combine(NativePaths.RepoRoot, "tests", "data", "single_plant", "research", "ctrlplant-ref-d1s1-dat1.csrun.gz");
+
+        [UnityTest]
+        public IEnumerator BundledExampleOpensTheCompleteAcceptedTrajectory()
+        {
+            using var viewer = new ResearchPanel(() => { }, Path.GetTempPath());
+            Assert.That(viewer.Q<Button>("research-load-example").style.display.value, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(viewer.Q("research-welcome").style.display.value, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(viewer.Q<Foldout>("research-import-settings").value, Is.False);
+            Assert.That(viewer.RunFor(0), Is.Null);
+            ResearchDay displayedDay = null;
+            ResearchRunMetadata displayedMetadata = null;
+            viewer.DisplayedDayChanged += (day, metadata) => { displayedDay = day; displayedMetadata = metadata; };
+
+            var load = viewer.LoadExampleAsync();
+            while (!load.IsCompleted) yield return null;
+            Assert.That(load.GetAwaiter().GetResult(), Is.True, viewer.Status);
+            var run = viewer.RunFor(0);
+            Assert.That(run.Metadata.FileSha256, Is.EqualTo("c5d75d24ae15394bf9718b0a2fa11c3193ed8801d20fa63ae0a06290c5fc5c91"));
+            Assert.That(run.Metadata.PayloadSha256, Is.EqualTo("b9d580b2090560f6e1e8fe0a226deb00fe45f3c3dedf9adeaf2f67c4105c19e8"));
+            Assert.That(run.Metadata.CaseId, Is.EqualTo("CTRLPLANT-REF-D1S1"));
+            Assert.That(run.Metadata.SubdivisionDepth, Is.EqualTo(1));
+            Assert.That(run.Days.Count, Is.EqualTo(81));
+            Assert.That(displayedDay, Is.SameAs(run.Days[80]));
+            Assert.That(displayedMetadata, Is.SameAs(run.Metadata));
+            Assert.That(viewer.Q("research-welcome").style.display.value, Is.EqualTo(DisplayStyle.None));
+            Assert.That(viewer.Q<Foldout>("research-import-settings").value, Is.False);
+            Assert.That(viewer.Q<Label>("research-overview").text, Does.Contain("DAT 0–80"));
+            Assert.That(viewer.Q<Button>("research-next-day").enabledSelf, Is.False);
+
+            viewer.SelectDay(0);
+            Assert.That(displayedDay, Is.SameAs(run.Days[0]));
+            Assert.That(viewer.Q<Button>("research-previous-day").enabledSelf, Is.False);
+            Assert.That(viewer.Q<Button>("research-next-day").enabledSelf, Is.True);
+        }
+
+        [Test]
+        public void MissingExampleLeavesTheLocalImportAvailable()
+        {
+            string absent = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"), ResearchPanel.ExampleFilename);
+            using var viewer = new ResearchPanel(() => { }, Path.GetTempPath(), absent);
+            Assert.That(viewer.Q<Button>("research-load-example").style.display.value, Is.EqualTo(DisplayStyle.None));
+            Assert.That(viewer.Q<Foldout>("research-import-settings").value, Is.True);
+            Assert.That(viewer.Q<TextField>("research-path-A"), Is.Not.Null);
+            Assert.That(viewer.RunFor(0), Is.Null);
+        }
 
         [UnityTest]
         public IEnumerator ViewerReadsCommittedFramesAndExportsTheSelectedDat()
