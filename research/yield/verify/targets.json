@@ -1,0 +1,33 @@
+{
+  "format": "cropsim-yield-targets-1",
+  "note": "Published numbers of Vanthoor 2011 (M02, physical PDF pages) used as C2 acceptance targets. Tolerances: +-5% relative on absolute quantities, +-3 percentage points on ratios [D, coordinator 2026-12-03]. Paper content is data.",
+  "tolerance": {"absolute_rel": 0.05, "ratio_pp": 3.0},
+  "V1_adams": {
+    "source": {"map": "M02", "page": 73, "table": "Table 3.4 (journal Table 6, M03 p. 14)"},
+    "simulated_dm_g_m2": {"14": 188, "18": 919, "22": 1057, "26": 340},
+    "simulated_rel_to_max_pct": {"14": 18, "18": 87, "22": 100, "26": 32},
+    "measured_dm_g_m2": {"14": 123, "18": 720, "22": 970, "26": 241},
+    "ordering": ["22", "18", "26", "14"],
+    "setup": {"map": "M02", "page": 69, "text": "start 21 d after sowing, end week 26 after sowing (161 d), 12 h light 315 umol m-2 s-1 PAR above canopy, 1000 ppm CO2, constant T, LAI0 0.1, C_Leaf0 3.8e3, C_Stem0 2.5e3, T_CanSum0 -550, LAI_max 2.5; n_Plants 2.2 is not stated for the simulation [?]; chosen as [D] and independently supported by Adams 2001 (map tomato-094 p.2: 20 plants per 3x3 m room = 2.22 plants m-2)"},
+    "days": 161
+  },
+  "V2_diurnal": {
+    "source": {"map": "M02", "pages": [70, 74, 75, 76], "figures": "Figs. 3.4, 3.8, 3.9"},
+    "high_par_umol": 920,
+    "low_par_umol": 460,
+    "absolute_g_dm_m2_week": [
+      {"id": "A1", "label": "high PAR, mean 18 degC (Tmean D21/N15)", "value": 129.1, "page": 76},
+      {"id": "A2", "label": "high PAR, 20/20 (TDIF D20/N20)", "value": 124.4, "page": 76},
+      {"id": "A3", "label": "high PAR, D25/N15", "value": 123.1, "page": 74}
+    ],
+    "ratios_pct": [
+      {"id": "R1", "label": "14 degC mean / 18 degC mean (high PAR)", "value": 32.0, "page": 76},
+      {"id": "R2", "label": "26 degC mean / 18 degC mean (high PAR)", "value": 19.6, "page": 76},
+      {"id": "R3", "label": "D40/N15 / D25/N15 (high PAR)", "value": 54.5, "page": 75},
+      {"id": "R4", "label": "DIF 35/5 / 20/20 (high PAR)", "value": 70.5, "page": 76},
+      {"id": "R5", "label": "low PAR D25/N15 / high PAR D25/N15", "value": 55.2, "page": 74}
+    ],
+    "optimum_night_temperature_degC": {"low_par": [5], "high_par": [10, 15], "page": 74},
+    "setup": {"map": "M02", "pages": [69, 70, 68], "text": "100 d, harvest rate over the last 7 d, LAI_max 2.5, 370 ppm CO2, 12 h sine PAR_Can amplitude 460 or 920, sine temperature (Fig. 3.4); fully generative: T_CanSum0 = +1035 degC d and Grower A pools C_Leaf0 40e3, C_Stem0 30e3 are a [D] choice because the thesis does not print them [?]"}
+  }
+}

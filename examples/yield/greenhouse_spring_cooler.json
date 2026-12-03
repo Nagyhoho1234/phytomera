@@ -1,0 +1,26 @@
+{
+  "run_spec_version": 2,
+  "template": "../../data/crops/tomato/tomato.yaml",
+  "model_profile": {
+    "id": "yield-vanthoor",
+    "version": 1
+  },
+  "scenario_info": {
+    "name": "greenhouse_spring_cooler",
+    "note": "Synthetic demonstration [E]: spring greenhouse 120 d, T clamped to a setpoint band (18-26 degC, shifted -4 degC), 800 ppm CO2; not a validation case"
+  },
+  "hourly_weather_file": "forcing/greenhouse_spring_cooler.csv",
+  "yield": {
+    "coupling": "standalone",
+    "params": "../../data/params/yield/tomato/vanthoor2011.yaml",
+    "n_plants_m2": 2.5,
+    "lai_max": 3.0,
+    "days": 120,
+    "cycle_forcing": false,
+    "initial": {
+      "c_leaf_mg_m2": 40000.0,
+      "c_stem_mg_m2": 30000.0,
+      "t_can_sum_degC_d": -300.0
+    }
+  }
+}

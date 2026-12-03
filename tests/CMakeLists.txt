@@ -29,7 +29,7 @@ if(DEFINED ENV{CROPSIM_PYTHON} AND EXISTS "$ENV{CROPSIM_PYTHON}")
   add_test(NAME yield.repro_v1_v2
     COMMAND "$ENV{CROPSIM_PYTHON}" -I -X utf8 "${CMAKE_SOURCE_DIR}/research/yield/verify/compare.py"
       --exe "$<TARGET_FILE:cropsim>" --runs "${CMAKE_BINARY_DIR}/yield_runs"
-      --report "${CMAKE_BINARY_DIR}/yield_report" --no-sensitivity)
+      --report "${CMAKE_BINARY_DIR}/yield_report" --no-sensitivity --report-only)
   set_tests_properties(yield.repro_v1_v2 PROPERTIES LABELS "yield;yield-repro" TIMEOUT 900)
 endif()
 

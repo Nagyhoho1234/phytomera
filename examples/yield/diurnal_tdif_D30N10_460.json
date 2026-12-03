@@ -1,0 +1,26 @@
+{
+  "run_spec_version": 2,
+  "template": "../../data/crops/tomato/tomato.yaml",
+  "model_profile": {
+    "id": "yield-vanthoor",
+    "version": 1
+  },
+  "scenario_info": {
+    "name": "diurnal_tdif_D30N10_460",
+    "note": "V2: 100 d fully generative; harvest rate = DM_Har(day 100) - DM_Har(day 93); PAR_Can fed as absorbed [D]; T_CanSum0 1035 and Grower A pools are [D] (not printed) [M02 pp. 68-70]"
+  },
+  "hourly_weather_file": "forcing/diurnal_tdif_D30N10_460.csv",
+  "yield": {
+    "coupling": "standalone",
+    "params": "../../data/params/yield/tomato/vanthoor2011.yaml",
+    "n_plants_m2": 2.5,
+    "lai_max": 2.5,
+    "days": 100,
+    "cycle_forcing": true,
+    "initial": {
+      "c_leaf_mg_m2": 40000.0,
+      "c_stem_mg_m2": 30000.0,
+      "t_can_sum_degC_d": 1035.0
+    }
+  }
+}

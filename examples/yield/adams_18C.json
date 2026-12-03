@@ -1,0 +1,26 @@
+{
+  "run_spec_version": 2,
+  "template": "../../data/crops/tomato/tomato.yaml",
+  "model_profile": {
+    "id": "yield-vanthoor",
+    "version": 1
+  },
+  "scenario_info": {
+    "name": "adams_18C",
+    "note": "V1: Adams chamber 21 d after sowing to week 26 (161 d); LAI0 0.1, C_Leaf0 3.8e3, C_Stem0 2.5e3, T_CanSum0 -550 [M02 p. 69]; n_Plants 2.2 is a [D] choice (simulation density not printed)"
+  },
+  "hourly_weather_file": "forcing/adams_18C.csv",
+  "yield": {
+    "coupling": "standalone",
+    "params": "../../data/params/yield/tomato/vanthoor2011.yaml",
+    "n_plants_m2": 2.2,
+    "lai_max": 2.5,
+    "days": 161,
+    "cycle_forcing": true,
+    "initial": {
+      "c_leaf_mg_m2": 3800.0,
+      "c_stem_mg_m2": 2500.0,
+      "t_can_sum_degC_d": -550.0
+    }
+  }
+}

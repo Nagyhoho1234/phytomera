@@ -1,0 +1,431 @@
+{
+  "format": "cropsim-yield-report-1",
+  "n_checks": 24,
+  "n_pass": 14,
+  "n_fail": 10,
+  "adams_dm_g_m2": {
+    "14": 177.2792186234678,
+    "18": 896.9820818583021,
+    "22": 1029.3945017409014,
+    "26": 319.2021954695005
+  },
+  "diurnal_rates_g_dm_m2_week": {
+    "tmean|M14|460": 38.69628320977617,
+    "tmean|M14|920": 38.68736769508652,
+    "tmean|M18|460": 59.77617230489227,
+    "tmean|M18|920": 103.99815219206505,
+    "tmean|M26|460": 23.90295709067823,
+    "tmean|M26|920": 23.902953403998993,
+    "tdif|D20N20|460": 57.91999006502647,
+    "tdif|D20N20|920": 100.07446928545414,
+    "tdif|D35N05|460": 46.119318420777006,
+    "tdif|D35N05|920": 77.49970572907125,
+    "tday|D25N15|460": 56.83265404948065,
+    "tday|D25N15|920": 101.2620934299149,
+    "tday|D40N15|460": 40.631431863640955,
+    "tday|D40N15|920": 68.58074394731159,
+    "tnight|D25N20|460": 56.11102952723991,
+    "tnight|D25N20|920": 99.85729443819548,
+    "tnight|D25N15|460": 56.83265404948065,
+    "tnight|D25N15|920": 101.2620934299149,
+    "tnight|D25N10|460": 58.02441292437459,
+    "tnight|D25N10|920": 102.43356815658967,
+    "tnight|D25N05|460": 60.91753092092392,
+    "tnight|D25N05|920": 96.50634685851946,
+    "tnight|D25N00|460": 61.393661836884405,
+    "tnight|D25N00|920": 62.69186062814953
+  },
+  "transient_mean_days_51_100_g_dm_m2_week": {
+    "A1": 127.31633123828587,
+    "A2": 122.8926428644563,
+    "A3": 124.58403617828955
+  },
+  "sensitivity": [
+    {
+      "tag": "rgr_inflow",
+      "label": "RGR in Eq. 9.45 = organ buffer inflow / organ C (C1-memo default, used in the FIRST run before the GreenLight cross-check)",
+      "adams": {
+        "14": 193.7953969016322,
+        "18": 992.655700703108,
+        "22": 1146.6561736575834,
+        "26": 345.1014165688836
+      },
+      "A": {
+        "A1": 113.55195323960379,
+        "A2": 109.7273756201613,
+        "A3": 110.93392985905643
+      },
+      "R": {
+        "R1": 38.195708048626955,
+        "R2": 22.73434031048698,
+        "R3": 68.96032375114325,
+        "R4": 77.41787971723423,
+        "R5": 57.06405273350525
+      }
+    },
+    {
+      "tag": "n_plants_2.5",
+      "label": "Adams chambers at 2.5 instead of 2.2 plants m-2 (memo sensitivity)",
+      "adams": {
+        "14": 177.2708867595496,
+        "18": 896.9516139822506,
+        "22": 1029.3364503023374,
+        "26": 319.12571065619744
+      },
+      "A": {
+        "A1": 103.99815219206505,
+        "A2": 100.07446928545414,
+        "A3": 101.2620934299149
+      },
+      "R": {
+        "R1": 37.20005296213169,
+        "R2": 22.984017408169642,
+        "R3": 67.72597881830026,
+        "R4": 77.44203519881754,
+        "R5": 56.124312785233336
+      }
+    },
+    {
+      "tag": "hard_switches",
+      "label": "hard if/else switches instead of the smooth forms",
+      "adams": {
+        "14": 252.28590691390403,
+        "18": 898.2512461173325,
+        "22": 1030.2440430312522,
+        "26": 579.9376855858918
+      },
+      "A": {
+        "A1": 105.05615175758282,
+        "A2": 100.4952546411755,
+        "A3": 101.82970382490998
+      },
+      "R": {
+        "R1": 48.0339774116107,
+        "R2": 38.48199288598266,
+        "R3": 65.87503767801658,
+        "R4": 78.93273908648779,
+        "R5": 56.419432629641065
+      }
+    },
+    {
+      "tag": "par_above",
+      "label": "V2 PAR amplitude fed as PAR above the canopy instead of PAR absorbed by the crop",
+      "adams": {
+        "14": 177.2792186234678,
+        "18": 896.9820818583021,
+        "22": 1029.3945017409014,
+        "26": 319.2021954695005
+      },
+      "A": {
+        "A1": 92.56830597055409,
+        "A2": 88.55063490176792,
+        "A3": 88.77424353680567
+      },
+      "R": {
+        "R1": 41.799846935596754,
+        "R2": 25.821965436339642,
+        "R3": 71.67912960093447,
+        "R4": 83.78138854667773,
+        "R5": 52.48851831711483
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "V0a",
+      "label": "fruit set at 20 degC, 2.5 plants m-2 (fruits m-2 d-1)",
+      "kind": "absolute",
+      "published": 3.12,
+      "ours": 3.120984,
+      "error": 0.00031538461538457494,
+      "error_text": "+0.0 %",
+      "tolerance": "+-1 %",
+      "pass": true,
+      "source": "M02 p.257 Eq. 9.30"
+    },
+    {
+      "id": "V0b",
+      "label": "FGP at 20 degC (d)",
+      "kind": "absolute",
+      "published": 51.6,
+      "ours": 51.587065760715255,
+      "error": -0.0002506635520299659,
+      "error_text": "-0.0 %",
+      "tolerance": "+-1 %",
+      "pass": true,
+      "source": "M02 p.258-259 Eq. 9.32, 9.39"
+    },
+    {
+      "id": "V0c",
+      "label": "T_Sum_End (degC d) vs 20 degC x FGP",
+      "kind": "absolute",
+      "published": 1035.0,
+      "ours": 1031.7413152143051,
+      "error": -0.0031484877156472153,
+      "error_text": "-0.3 %",
+      "tolerance": "+-1 %",
+      "pass": true,
+      "source": "M02 p.256, 271"
+    },
+    {
+      "id": "V0d",
+      "label": "g_Tcan24 at 20 degC",
+      "kind": "absolute",
+      "published": 1.0,
+      "ours": 1.0,
+      "error": 0.0,
+      "error_text": "+0.0 %",
+      "tolerance": "+-1e-07 %",
+      "pass": true,
+      "source": "M02 p.256 Eq. 9.28"
+    },
+    {
+      "id": "V0e",
+      "label": "h_Tcan24 = 0 at 12 and 27 degC, 1 on [18, 22] (hard form)",
+      "kind": "exact",
+      "published": "0 / 1",
+      "ours": "0 / 1",
+      "error": 0,
+      "error_text": "-",
+      "tolerance": "exact",
+      "pass": true,
+      "source": "M02 p.272 Table 9.1"
+    },
+    {
+      "id": "V1-14",
+      "label": "Adams chamber 14 degC, DM at week 26 (g DM m-2)",
+      "kind": "absolute",
+      "published": 188,
+      "ours": 177.2792186234678,
+      "error": -0.057025432853894616,
+      "error_text": "-5.7 %",
+      "tolerance": "+-5 %",
+      "pass": false,
+      "source": "M02 p.73 Table 3.4"
+    },
+    {
+      "id": "V1-18",
+      "label": "Adams chamber 18 degC, DM at week 26 (g DM m-2)",
+      "kind": "absolute",
+      "published": 919,
+      "ours": 896.9820818583021,
+      "error": -0.023958561634056495,
+      "error_text": "-2.4 %",
+      "tolerance": "+-5 %",
+      "pass": true,
+      "source": "M02 p.73 Table 3.4"
+    },
+    {
+      "id": "V1-22",
+      "label": "Adams chamber 22 degC, DM at week 26 (g DM m-2)",
+      "kind": "absolute",
+      "published": 1057,
+      "ours": 1029.3945017409014,
+      "error": -0.02611683846650763,
+      "error_text": "-2.6 %",
+      "tolerance": "+-5 %",
+      "pass": true,
+      "source": "M02 p.73 Table 3.4"
+    },
+    {
+      "id": "V1-26",
+      "label": "Adams chamber 26 degC, DM at week 26 (g DM m-2)",
+      "kind": "absolute",
+      "published": 340,
+      "ours": 319.2021954695005,
+      "error": -0.0611700133249985,
+      "error_text": "-6.1 %",
+      "tolerance": "+-5 %",
+      "pass": false,
+      "source": "M02 p.73 Table 3.4"
+    },
+    {
+      "id": "V1r-14",
+      "label": "Adams 14 degC relative to maximum (%)",
+      "kind": "ratio (%)",
+      "published": 18,
+      "ours": 17.22169861250036,
+      "error": -0.7783013874996385,
+      "error_text": "-0.8 pp",
+      "tolerance": "+-3 pp",
+      "pass": true,
+      "source": "M02 p.73 Table 3.4"
+    },
+    {
+      "id": "V1r-18",
+      "label": "Adams 18 degC relative to maximum (%)",
+      "kind": "ratio (%)",
+      "published": 87,
+      "ours": 87.13686349998326,
+      "error": 0.13686349998326364,
+      "error_text": "+0.1 pp",
+      "tolerance": "+-3 pp",
+      "pass": true,
+      "source": "M02 p.73 Table 3.4"
+    },
+    {
+      "id": "V1r-22",
+      "label": "Adams 22 degC relative to maximum (%)",
+      "kind": "ratio (%)",
+      "published": 100,
+      "ours": 100.0,
+      "error": 0.0,
+      "error_text": "+0.0 pp",
+      "tolerance": "+-3 pp",
+      "pass": true,
+      "source": "M02 p.73 Table 3.4"
+    },
+    {
+      "id": "V1r-26",
+      "label": "Adams 26 degC relative to maximum (%)",
+      "kind": "ratio (%)",
+      "published": 32,
+      "ours": 31.008733282494614,
+      "error": -0.9912667175053862,
+      "error_text": "-1.0 pp",
+      "tolerance": "+-3 pp",
+      "pass": true,
+      "source": "M02 p.73 Table 3.4"
+    },
+    {
+      "id": "V1-order",
+      "label": "ordering of yields",
+      "kind": "order",
+      "published": "22 > 18 > 26 > 14",
+      "ours": "22 > 18 > 26 > 14",
+      "error": 0,
+      "error_text": "-",
+      "tolerance": "same",
+      "pass": true,
+      "source": "M02 p.73"
+    },
+    {
+      "id": "V2-A1",
+      "label": "high PAR, mean 18 degC (Tmean D21/N15) (g DM m-2 week-1)",
+      "kind": "absolute",
+      "published": 129.1,
+      "ours": 103.99815219206505,
+      "error": -0.19443724095999185,
+      "error_text": "-19.4 %",
+      "tolerance": "+-5 %",
+      "pass": false,
+      "source": "M02 p.76"
+    },
+    {
+      "id": "V2-A2",
+      "label": "high PAR, 20/20 (TDIF D20/N20) (g DM m-2 week-1)",
+      "kind": "absolute",
+      "published": 124.4,
+      "ours": 100.07446928545414,
+      "error": -0.1955428514031018,
+      "error_text": "-19.6 %",
+      "tolerance": "+-5 %",
+      "pass": false,
+      "source": "M02 p.76"
+    },
+    {
+      "id": "V2-A3",
+      "label": "high PAR, D25/N15 (g DM m-2 week-1)",
+      "kind": "absolute",
+      "published": 123.1,
+      "ours": 101.2620934299149,
+      "error": -0.17739972843286025,
+      "error_text": "-17.7 %",
+      "tolerance": "+-5 %",
+      "pass": false,
+      "source": "M02 p.74"
+    },
+    {
+      "id": "V2-R1",
+      "label": "14 degC mean / 18 degC mean (high PAR)",
+      "kind": "ratio (%)",
+      "published": 32.0,
+      "ours": 37.20005296213169,
+      "error": 5.200052962131693,
+      "error_text": "+5.2 pp",
+      "tolerance": "+-3 pp",
+      "pass": false,
+      "source": "M02 p.76"
+    },
+    {
+      "id": "V2-R2",
+      "label": "26 degC mean / 18 degC mean (high PAR)",
+      "kind": "ratio (%)",
+      "published": 19.6,
+      "ours": 22.984017408169642,
+      "error": 3.3840174081696404,
+      "error_text": "+3.4 pp",
+      "tolerance": "+-3 pp",
+      "pass": false,
+      "source": "M02 p.76"
+    },
+    {
+      "id": "V2-R3",
+      "label": "D40/N15 / D25/N15 (high PAR)",
+      "kind": "ratio (%)",
+      "published": 54.5,
+      "ours": 67.72597881830026,
+      "error": 13.225978818300263,
+      "error_text": "+13.2 pp",
+      "tolerance": "+-3 pp",
+      "pass": false,
+      "source": "M02 p.75"
+    },
+    {
+      "id": "V2-R4",
+      "label": "DIF 35/5 / 20/20 (high PAR)",
+      "kind": "ratio (%)",
+      "published": 70.5,
+      "ours": 77.44203519881754,
+      "error": 6.9420351988175355,
+      "error_text": "+6.9 pp",
+      "tolerance": "+-3 pp",
+      "pass": false,
+      "source": "M02 p.76"
+    },
+    {
+      "id": "V2-R5",
+      "label": "low PAR D25/N15 / high PAR D25/N15",
+      "kind": "ratio (%)",
+      "published": 55.2,
+      "ours": 56.124312785233336,
+      "error": 0.924312785233333,
+      "error_text": "+0.9 pp",
+      "tolerance": "+-3 pp",
+      "pass": true,
+      "source": "M02 p.74"
+    },
+    {
+      "id": "V2-opt-low_par",
+      "label": "optimum night temperature, low par (degC)",
+      "kind": "class",
+      "published": "5",
+      "ours": "0",
+      "error": 0,
+      "error_text": "-",
+      "tolerance": "same class",
+      "pass": false,
+      "source": "M02 p.74"
+    },
+    {
+      "id": "V2-opt-high_par",
+      "label": "optimum night temperature, high par (degC)",
+      "kind": "class",
+      "published": "10/15",
+      "ours": "10",
+      "error": 0,
+      "error_text": "-",
+      "tolerance": "same class",
+      "pass": true,
+      "source": "M02 p.74"
+    }
+  ],
+  "tolerance": {
+    "absolute_rel": 0.05,
+    "ratio_pp": 3.0
+  },
+  "assumptions": {
+    "V1": "start 21 d after sowing, end week 26 after sowing (161 d), 12 h light 315 umol m-2 s-1 PAR above canopy, 1000 ppm CO2, constant T, LAI0 0.1, C_Leaf0 3.8e3, C_Stem0 2.5e3, T_CanSum0 -550, LAI_max 2.5; n_Plants 2.2 is not stated for the simulation [?]; chosen as [D] and independently supported by Adams 2001 (map tomato-094 p.2: 20 plants per 3x3 m room = 2.22 plants m-2)",
+    "V2": "100 d, harvest rate over the last 7 d, LAI_max 2.5, 370 ppm CO2, 12 h sine PAR_Can amplitude 460 or 920, sine temperature (Fig. 3.4); fully generative: T_CanSum0 = +1035 degC d and Grower A pools C_Leaf0 40e3, C_Stem0 30e3 are a [D] choice because the thesis does not print them [?]"
+  }
+}
