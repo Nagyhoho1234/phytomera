@@ -1,6 +1,6 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:26:41.5219879+01:00",
+    "updated_at":  "2026-12-03T02:27:57.6895639+01:00",
     "source_revision":  "d6cb45d (validated Wave 4 evidence integration); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
@@ -686,6 +686,17 @@
     "milestones":  [
                        {
                            "date":  "2026-12-03",
+                           "title":  "Live repository matches the reviewed archive",
+                           "summary":  "Checked the user-linked upstream repository: HEAD/main and both version tags point to2d727a3, exactly the source already examined. Existing evidence holds are unchanged.",
+                           "links":  [
+                                         {
+                                             "label":  "Repository check",
+                                             "href":  "#W4-11"
+                                         }
+                                     ]
+                       },
+                       {
+                           "date":  "2026-12-03",
                            "title":  "Wave 4 evidence pass accepted after medium work and high validation",
                            "summary":  "W4-01–04 andW4-09 completed. Supplied supplement recovers parameter/init/sampling tables, confirms published coefficient labels and exposes archive discrepancies. Potential arithmetic is verified; empirical and coupled physiology gates remain held.",
                            "links":  [
@@ -1076,6 +1087,29 @@
                                         ],
                          "summary":  "Feasibility checked: coefficient pairs and candidate archive conventions exist, but no independent same-organ mass/dimension reference is supplied. No unsupported numerical allometry checker was added.",
                          "gate":  "Requires source-matched coefficient units/routing, mass basis and independent paired observations."
+                     },
+                     {
+                         "id":  "W4-11",
+                         "wave":  "wave-4",
+                         "title":  "Check live upstream repository against archive",
+                         "status":  "accepted",
+                         "owner":  "Orchestrator — read-only identity check",
+                         "depends_on":  [
+                                            "User-supplied GitHub link",
+                                            "W4-04"
+                                        ],
+                         "summary":  "Live HEAD, main and both v1.0.0/v1.0.1 tags resolve to archived commit2d727a3. The audit already examined this exact source. No newer advertised code resolves its paper/supplement discrepancies.",
+                         "gate":  "Remote revision comparison completed; no source execution or production admission implied.",
+                         "links":  [
+                                       {
+                                           "label":  "Live check record",
+                                           "href":  "SINGLE_PLANT_EXECUTION_LEDGER.md"
+                                       },
+                                       {
+                                           "label":  "Validated source findings",
+                                           "href":  "handoffs/W4_VALIDATION.md"
+                                       }
+                                   ]
                      }
                  ]
 }
