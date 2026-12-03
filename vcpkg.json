@@ -18,7 +18,8 @@
     },
     "laszip",
     "miniz",
-    "tl-expected"
+    "tl-expected",
+    "boost-multiprecision"
   ],
   "features": {
     "tests": {

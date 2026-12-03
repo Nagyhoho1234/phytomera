@@ -2,7 +2,7 @@
 file(GLOB_RECURSE _unit_srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/*.cpp")
 add_executable(cropsim_tests ${_unit_srcs})
 cropsim_apply_warnings(cropsim_tests)
-target_link_libraries(cropsim_tests PRIVATE cropsim_core Catch2::Catch2WithMain)
+target_link_libraries(cropsim_tests PRIVATE cropsim_core Catch2::Catch2WithMain Boost::multiprecision)
 target_include_directories(cropsim_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/cpp")
 target_compile_definitions(cropsim_tests PRIVATE
   "CROPSIM_GOLDEN_DIR=\"${CMAKE_SOURCE_DIR}/tests/golden\""
@@ -45,6 +45,9 @@ if(_py AND EXISTS "${_py}")
   add_test(NAME cli.w4_plant COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/w4_plant_cli.py"
     "$<TARGET_FILE:cropsim>" "${CMAKE_CURRENT_SOURCE_DIR}/data/single_plant/w4_plant")
   set_tests_properties(cli.w4_plant PROPERTIES LABELS "unit")
+  add_test(NAME cli.derived_fruit COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/derived_fruit_cli.py"
+    "$<TARGET_FILE:cropsim>" "${CMAKE_SOURCE_DIR}")
+  set_tests_properties(cli.derived_fruit PROPERTIES LABELS "unit" TIMEOUT 120)
   add_test(NAME cli.w4_fruit_transport COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/w4_fruit_transport_cli.py"
     "$<TARGET_FILE:cropsim>" "${CMAKE_CURRENT_SOURCE_DIR}/data/single_plant/w4_fruit_transport")
   set_tests_properties(cli.w4_fruit_transport PROPERTIES LABELS "unit")
