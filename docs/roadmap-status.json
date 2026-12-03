@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T15:50:32.9380866+01:00",
+    "updated_at":  "2026-12-03T16:11:10.2306392+01:00",
     "source_revision":  "Research candidate ac736cc; independent managed 91/91 at Core-identical9d56d2d; producer93eee1d; prior playera18507a retained",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "W4-64 is accepted; W4-65/66 candidates passed91managed and39Unity checks plus hardware UI. Exact0fd4acc IL2CPP compiled but failed packaged startup on unsupported DriveInfo preflight. Owners are replacing both sites with a shared Windows disk-space query. No new player accepted; prior package retained. Public component W4-71/72 evaluation is accepted within its narrow scope.",
+    "current_summary":  "W4-64–66 authoring/catalog/continuation are independently accepted on corrected1247ec5:94managed,39Unity,actual relocated UI and measured depth4 replay passed. Legacy1572hashes/212rows passed. W4-67 final exact package awaits passive ordinary-startup DAT80 render observation and final compatibility/archive checks. No BIOpromotion; scoped public component evaluation accepted.",
     "current_gates":  [
                           "Controlled campaign W4-47/51/52 is complete. Retain the 141 sensitivity flags and changed shedding histories; a local endpoint pass does not establish a stable contrast or whole trajectory. No automatic finer-grid campaign or BIO promotion.",
                           "Public-data W4-71/72 bounded component evaluation accepted: seven outcomes, five failed transfers, one inconclusive screen, one no-incompatibility capacity screen. No whole-plant/BIO validation pass; original empirical gates remain.",
@@ -2830,12 +2830,12 @@
                          "id":  "W4-65",
                          "wave":  "wave-4",
                          "title":  "Research: edit scenarios in Unity",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "depends_on":  [
                                             "W4-64"
                                         ],
                          "owner":  "ui_authoring — Sol medium",
-                         "summary":  "Integrated UI2f8ecbc+7d300fb passed scientific/custody source review and Roslyn compilation of4newUnitytests. Actual UI and player authoring/save/reopen/management/provenance/contrast gate remains W4-67.",
+                         "summary":  "Accepted actual1247ec5Win64IL2CPP UI plus39Unitytests: save/reopen/230→143.5, exact snapshot digest inclquotedpaths, row provenance/orderedmanagement/nativevalidation, preservedA/B on failure/cancel, measuredfree-spacepreflight and renderedreadability/real3Dplant. Exact finalpackageacceptance remainsW4-67.",
                          "gate":  "Actual UI saves/reopens a changed-forcing scenario; native output and exports reflect it. Invalid input/cancellation preserves drafts and both loaded runs.",
                          "links":  [
                                        {
@@ -2852,13 +2852,13 @@
                          "id":  "W4-66",
                          "wave":  "wave-4",
                          "title":  "Research: continue native checkpoints",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "depends_on":  [
                                             "W4-63",
                                             "W4-64"
                                         ],
                          "owner":  "continuation — Sol medium",
-                         "summary":  "Integrated continuationf958f80 passed source reviews and independent91/91managed gate (Core-identical9d56d2d). Both families raw/gzipDAT2→3 parity, exact prefix/build, expected draft digest, cancellation and COMMITTED-file custody passed. Actual fine replay and player resource qualification remain open.",
+                         "summary":  "Accepted corrected1247ec5actualraw/gzipplant+controlledDAT2→3directparity, fullsource/prefix/build/receipt/marker, Cancel/Back/WM_CLOSE and retaineddepth4DAT68→80exactdirectreplay. Measured118.953s, maxcombined3.208GBRAM/scratch0.756GB for namedjob. 512MiB/depth≤4isapplicationguard, no universalresourceorbiologicalclaim.",
                          "gate":  "Same-build resumed and direct results match; retained depth-4 continuation agrees with its accepted direct result. Cancellation, changed input and unsupported combinations fail without altering the source or prior results.",
                          "links":  [
                                        {
@@ -2882,7 +2882,7 @@
                                             "W4-66"
                                         ],
                          "owner":  "release_verifier / workflow_tests — Sol medium, independent science review Astra medium",
-                         "summary":  "Managed91/91, Unity39/39 and hardware UI passed. Exact0fd4acc IL2CPP built with0errors and92ZIPmembers verified, but packaged startup failed before controls on unsupported DriveInfo.GetDriveFormat. Candidate is not releasable. Shared Win32 query fix and rebuilt exact-player/fine/compatibility gates pending.",
+                         "summary":  "Corrected1247package actualUI/fine/interruptiongates and legacy1572hashes/212rowspassed;92fileZIPcustodyverified. Passiveobserveradded toproveautomaticordinaryDAT80renderwithoutcontrols/targetsubstitution. Finalprobe-onlyexactbuild must repeat player/fine/compat/archive checks; no releasednewpointeryet.",
                          "gate":  "Independent user-workflow, native parity, cancellation, baseline and package checks pass at the exact released source; supported limits and guide agree.",
                          "links":  [
                                        {
