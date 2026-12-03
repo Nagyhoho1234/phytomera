@@ -628,7 +628,7 @@ def check_exports(report_root, report, depth):
                           ("contrasts.csv", "contrasts"), ("refinement.csv", "refinement"), ("events.csv", "events")):
         check_csv(report_root / filename, report[key])
     html = (report_root / "index.html").read_text(encoding="utf-8")
-    title = "Depth 1 exploration and regression" if depth == 1 else "Depth 4 endpoints and signed effects"
+    title = "Depth 1 exploration and regression" if depth == 1 else f"Depth {depth} endpoints and signed effects"
     require("Archived experiment evidence" in html and title in html
             and "whole-trajectory agreement require separate evidence" in html, "HTML coverage or scope missing")
     for row in report["dat80_endpoints"] + report["contrasts"]:

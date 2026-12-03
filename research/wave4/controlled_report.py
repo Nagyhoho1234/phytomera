@@ -1400,7 +1400,9 @@ summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
     for metric, unit in report["estimand_units"].items():
         rows = [r for r in report["refinement"] if r["metric"] == metric]
         parts.append(f'<details><summary>{html.escape(metric.replace("_", " "))} · {html.escape(unit)}</summary>')
-        for depth, title in ((1, "Depth 1 exploration and regression"), (4, "Depth 4 endpoints and signed effects")):
+        for depth, title in ((1, "Depth 1 exploration and regression"),
+                             (4, "Depth 4 endpoints and signed effects"),
+                             (5, "Depth 5 endpoints and signed effects")):
             measured = [
                 {"kind": "cell", "quantity": row["case_id"], "value": row["value"], "status": row["status"]}
                 for row in report["dat80_endpoints"] if row["depth"] == depth and row["metric"] == metric
