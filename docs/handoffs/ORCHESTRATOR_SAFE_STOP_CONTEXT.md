@@ -1,5 +1,8 @@
 # Orchestrator safe stop and fresh context
 
+> **Later completed assignments, 3 December 2026:** W4-71/72 dataset admission and seven component evaluations are integrated, with five failed transfers, one inconclusive screen and one no-incompatibility bound. W4-64–67 Research authoring/continuation/release are accepted at exact package 061f513 after the active-session passive startup gate passed; see W4_UNITY_ACTIVE_STARTUP_ACCEPTANCE.md and W4_UNITY_PROMOTION_RELEASE_HANDOFF.md in this directory. The current guide selects that release; a18507a remains rollback. Plan v2.0 and the live roadmap supersede historical counts below (60 accepted / 12 unfinished). No BIO promotion. Do not restart these completed tasks.
+
+
 Session closed at the user's explicit request on 3 December 2026. **Do not restart workers, old execution queues, experiments or builds. Read this handoff and wait for the user's next objective.** Earlier startup instructions to continue autonomously are superseded by this stop instruction until the user assigns new work.
 
 ## State at closure

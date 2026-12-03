@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T16:43:45.4300390+01:00",
-    "source_revision":  "Exact candidate061f513; managed94/Core-identical1247ec5; Unity39; dataset27c524b; native93eee1d; accepted rollbacka18507a retained",
+    "updated_at":  "2026-12-03T19:38:48.3047870+01:00",
+    "source_revision":  "Accepted Research release 061f513; startup verification d66d4e8 and independent acceptance f890c45; dataset 27c524b integrated; native 93eee1d; rollback a18507a retained",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "W4-64–66 are complete and independently accepted. Exact061f513 Windows IL2CPP candidate passed94managed,39Unity and15runnable verification gates, including real UI, retained fine replay, interruptions,1572legacyhashes/212rows and full ZIP custody. W4-67 release is held only by ordinary first rendering in an active Windows session: disconnected RDPsession2 supplies a0×0Unitydisplay. Prior accepted download remains selected. BIOW4-68/69 still conditional.",
+    "current_summary":  "W4-64–67 Research authoring, canonical cases, checkpoint continuation and the exact 061f513 Windows release are accepted. The fresh active-session passive startup rendered the automatic DAT80 plant and passed independent package/receipt review. W4-71/72 public-data component evaluations are integrated: five failed transfers, one inconclusive screen and one no-incompatibility bound. No BIO promotion or native physiology change.",
     "current_gates":  [
                           "Controlled campaign W4-47/51/52 is complete. Retain the 141 sensitivity flags and changed shedding histories; a local endpoint pass does not establish a stable contrast or whole trajectory. No automatic finer-grid campaign or BIO promotion.",
                           "Public-data W4-71/72 bounded component evaluation accepted: seven outcomes, five failed transfers, one inconclusive screen, one no-incompatibility capacity screen. No whole-plant/BIO validation pass; original empirical gates remain.",
-                          "Research W4-64–66 accepted. W4-67 exact candidate is verified offscreen, but ordinary first-render gate requires reconnecting admin RDPsession2 and a fresh passive non-batch receipt. Do not select the new accepted download until it passes. BIOW4-68/69 retain original empirical/native/profile gates."
+                          "Research W4-64–67 complete: active-session ordinary rendering passed on the unchanged exact release, supplementing 94 managed checks, 39 Unity tests and the prior 15 workflow/package gates. BIO W4-68/69 retain their original empirical/native/profile gates."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -34,7 +34,7 @@
                            "href":  "W4_UNITY_PROMOTION_RELEASE_PLAN.md"
                        },
                        {
-                           "href":  "file:///E:/cropsim_wt/research-execution-acceptance/out/release/CropSim-Research/CropSim.exe",
+                           "href":  "file:///E:/cropsim_wt/unity-release-build/out/exact-061f513/stage/CropSim-Research/CropSim.exe",
                            "label":  "Launch current Research application"
                        },
                        {
@@ -2875,27 +2875,27 @@
                          "id":  "W4-67",
                          "wave":  "wave-4",
                          "title":  "Research: verify and package the authoring workflow",
-                         "status":  "held",
+                         "status":  "accepted",
                          "depends_on":  [
                                             "W4-64",
                                             "W4-65",
                                             "W4-66"
                                         ],
-                         "owner":  "Independent verifier/custody reviewers — waiting for active Windows display",
-                         "summary":  "Exact061f513 candidate:94managed,39Unity,15runnable gates pass; 92 ZIP/relocation members match, actual UI/raw-gzip/fine/cancel/Back/close and all legacy compatibility pass. Ordinary passive DAT80 render is held because worker RDPsession2 is disconnected and Unity reports0×0display/panel. User asked to reconnect; prior accepted pointer unchanged.",
-                         "gate":  "Fresh unchanged candidate must pass passive automatic DAT80 rendering in an active Windows session (positive existing viewport/RT, hardware readback, no UI actions or substitute target), then independent receipt approval and accepted pointer update.",
+                         "owner":  "Independent release, custody and active-startup reviewers; host integration",
+                         "summary":  "Exact 061f513 Windows release accepted. Fresh active-session non-batch launch automatically displayed canonical DAT80 on RTX A2000 / Direct3D12 using its existing 928×645 plant target, with 4.76627% non-background pixels. Exit 0, correct source/state hashes and all 92 package members verified independently. Prior 94 managed checks, 39 Unity tests and 15 workflow/package gates remain valid; no rebuild was needed. Previous a18507a remains available for rollback.",
+                         "gate":  "Exact package and passive ordinary-render receipt independently accepted; supported workload limits and scientific scope remain explicit. No empirical BIO promotion.",
                          "links":  [
                                        {
-                                           "href":  "handoffs/W4_UNITY_PROMOTION_RELEASE_HANDOFF.md",
-                                           "label":  "Exact candidate and remaining external gate"
+                                           "label":  "Final ordinary-startup acceptance",
+                                           "href":  "handoffs/W4_UNITY_ACTIVE_STARTUP_ACCEPTANCE.md"
                                        },
                                        {
-                                           "href":  "handoffs/W4_UNITY_WORKFLOW_ACCEPTANCE.md",
-                                           "label":  "Full acceptance evidence and passive command"
+                                           "label":  "Research release handoff",
+                                           "href":  "handoffs/W4_UNITY_PROMOTION_RELEASE_HANDOFF.md"
                                        },
                                        {
-                                           "href":  "file:///E:/cropsim_wt/unity-release-build/out/exact-061f513/CropSim-Research-Windows-x64.zip",
-                                           "label":  "Candidate Windows ZIP"
+                                           "label":  "Accepted Windows ZIP",
+                                           "href":  "file:///E:/cropsim_wt/unity-release-build/out/exact-061f513/CropSim-Research-Windows-x64.zip"
                                        }
                                    ]
                      },
