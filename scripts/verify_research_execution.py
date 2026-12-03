@@ -64,8 +64,10 @@ def stage(package, revision, support):
 
 Open **Run a research scenario**, select a bundled whole-plant or controlled
 example or paste a local W4 scenario JSON path, and enter a target DAT supported
-by its forcing. DAT 0 displays the initialized transplant. Select **Run native
-research scenario**. The result opens as Run A after native execution and display
+by its forcing, from 0 through 80. DAT 0 displays the initialized transplant.
+The controlled example uses its prescribed forcing. Use the whole-plant scenario
+for custom forcing. Select **Run native research scenario**. The result opens
+as Run A after native execution and display
 validation. The status shows the committed DAT and path of the saved result.
 **Cancel research run** stops the current request.
 
@@ -174,7 +176,7 @@ def sample_peak(player):
     return peak
 
 
-def verify_shutdown(package, folder):
+def verify_shutdown(package, folder, scenario=None, day=1):
     """Close the packaged player while its own verified CLI is known to be active."""
     from ctypes import wintypes
 
@@ -184,8 +186,9 @@ def verify_shutdown(package, folder):
     folder.mkdir(parents=True, exist_ok=False)
     exe = package / "CropSim.exe"
     expected_child = package / "research-native/cropsim.exe"
-    command = [str(exe), "-batchmode", "-researchScenario", str(package / "examples/research/w4_controlled_v1.json"),
-               "-researchRunDays", "1", "-output", str(folder), "-logFile", str(folder / "player.log")]
+    scenario = scenario or package / "examples/research/w4_controlled_v1.json"
+    command = [str(exe), "-researchScenario", str(scenario), "-researchRunDays", str(day),
+               "-output", str(folder), "-logFile", str(folder / "player.log")]
     env = {k: v for k, v in os.environ.items() if not k.startswith("CROPSIM_")}
     startup = subprocess.STARTUPINFO()
     startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
@@ -196,8 +199,15 @@ def verify_shutdown(package, folder):
     user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
     user32.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
     user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel32.OpenProcess.restype = wintypes.HANDLE
+    kernel32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+    kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
     result = {"command": command}
     child = None
+    classes = set()
 
     def window_for(process_id):
         windows = []
@@ -209,6 +219,7 @@ def verify_shutdown(package, folder):
             if pid.value == process_id:
                 name = ctypes.create_unicode_buffer(128)
                 user32.GetClassNameW(window, name, len(name))
+                classes.add(name.value)
                 if name.value == "UnityWndClass":
                     windows.append(window)
             return True
@@ -222,35 +233,48 @@ def verify_shutdown(package, folder):
                               stdout=diagnostics, stderr=subprocess.STDOUT) as player:
             result["player_pid"] = player.pid
             process = psutil.Process(player.pid)
+            child_handle = None
             try:
                 deadline = time.monotonic() + 20
                 window = None
                 while time.monotonic() < deadline and player.poll() is None:
                     window = window or window_for(player.pid)
-                    for candidate in process.children():
-                        try:
-                            if Path(candidate.exe()) != expected_child:
+                    if child is None:
+                        for candidate in process.children():
+                            try:
+                                if Path(candidate.exe()) != expected_child:
+                                    continue
+                                # Hold only this owned test child until the player receives close.
+                                candidate.suspend()
+                                child = candidate
+                                break
+                            except psutil.NoSuchProcess:
                                 continue
-                            # Hold only this owned test child in its active phase until the player receives close.
-                            candidate.suspend()
-                            child = candidate
-                            break
-                        except psutil.NoSuchProcess:
-                            continue
                     if child is not None and window is not None:
                         break
-                    time.sleep(0.005)
+                    time.sleep(0.001)
+                result["owner_window_classes"] = sorted(classes)
+                result["player_window_found"] = window is not None
                 prior.require(child is not None and window is not None and child.is_running() and
                               child.status() == psutil.STATUS_STOPPED, "Failed to confirm an owned active native child")
                 result.update(child_pid=child.pid, child_exe=str(expected_child), child_state_at_close=child.status())
+                child_handle = kernel32.OpenProcess(0x00101000, False, child.pid)
+                prior.require(child_handle, "Unable to retain an exit-evidence handle for the verified child")
                 prior.require(user32.PostMessageW(window, 0x0010, 0, 0), "Could not close the owned Unity player window")
+                prior.require(kernel32.WaitForSingleObject(child_handle, 10000) == 0,
+                              "Owned native research child did not exit after closing its player")
+                exit_code = wintypes.DWORD()
+                prior.require(kernel32.GetExitCodeProcess(child_handle, ctypes.byref(exit_code)),
+                              "Unable to read the owned child exit code")
+                result["child_exit"] = exit_code.value
                 result["player_exit"] = player.wait(15)
-                result["child_exit"] = child.wait(10)
                 jobs = folder / "research" / "native-runs"
                 result["job_entries"] = sorted(item.name for item in jobs.iterdir()) if jobs.is_dir() else []
-                prior.require(player.returncode == 0 and not result["job_entries"] and
+                prior.require(player.returncode == 0 and result["child_exit"] == 1 and not result["job_entries"] and
                               not (folder / "research_selftest.json").exists(), "Shutdown left pending or published files")
             finally:
+                if child_handle:
+                    kernel32.CloseHandle(child_handle)
                 if player.poll() is None:
                     player.kill()
                     player.wait(10)
@@ -448,6 +472,9 @@ def main():
         action = actions.add_parser(name)
         for param in parameters:
             action.add_argument(f"--{param}", required=True, type=str if param == "revision" else Path)
+        if name == "shutdown":
+            action.add_argument("--scenario", type=Path)
+            action.add_argument("--days", type=int, choices=(1, 80), default=1)
     args = parser.parse_args()
     if args.action == "stage":
         print(stage(args.package.resolve(), args.revision, args.support.resolve()))
@@ -458,7 +485,8 @@ def main():
     elif args.action == "projection":
         verify_projection(args.fixtures.resolve(), args.exports.resolve())
     elif args.action == "shutdown":
-        verify_shutdown(args.package.resolve(), args.output.resolve())
+        verify_shutdown(args.package.resolve(), args.output.resolve(),
+                        args.scenario.resolve() if args.scenario else None, args.days)
     else:
         print(archive_package(args.package.resolve(), args.destination.resolve()))
 
