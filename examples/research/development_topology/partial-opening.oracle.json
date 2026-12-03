@@ -1,0 +1,15 @@
+{
+  "scenario_id": "partial-opening",
+  "frames": [
+    {"days": [null], "shoots": ["root"], "nodes": ["stem"], "trusses": ["truss"], "by_state": {"unknown": ["p1"], "bud": ["p2"], "floral_aborted": ["p3"], "green": ["p4"], "ripe": ["p5"], "harvested": ["p6"], "flower": ["p7"]}},
+    {"days": [7], "shoots": ["root"], "nodes": ["stem"], "trusses": ["truss"], "by_state": {"unknown": ["p1"], "floral_aborted": ["p2", "p3"], "ripe": ["p4"], "harvested": ["p5", "p6"], "green": ["p7"]}},
+    {"days": [8, 9], "shoots": ["root"], "nodes": ["stem"], "trusses": ["truss"], "by_state": {"unknown": ["p1"], "floral_aborted": ["p2", "p3"], "ripe": ["p4"], "harvested": ["p5", "p6", "p7"]}}
+  ],
+  "ledger": [
+    {"ids": ["e07-001"], "before": "green", "after": "ripe"},
+    {"ids": ["e07-002"], "before": "ripe", "after": "harvested"},
+    {"ids": ["e07-003"], "before": "flower", "after": "green"},
+    {"ids": ["e07-004"], "before": "bud", "after": "floral_aborted"},
+    {"ids": ["e08-001"], "before": "green", "after": "harvested"}
+  ]
+}

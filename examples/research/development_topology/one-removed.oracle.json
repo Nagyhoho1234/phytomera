@@ -1,0 +1,19 @@
+{
+  "scenario_id": "one-removed",
+  "frames": [
+    {"days": [null], "shoots": [], "nodes": [], "trusses": [], "by_state": {}},
+    {"days": [0], "shoots": ["root"], "nodes": ["stem"], "trusses": ["truss"], "by_state": {"bud": ["p1", "p2", "p3"]}},
+    {"days": [1], "shoots": ["root"], "nodes": ["stem"], "trusses": ["truss"], "by_state": {"flower": ["p1", "p2", "p3"]}},
+    {"days": [2], "shoots": ["root"], "nodes": ["stem"], "trusses": ["truss"], "by_state": {"flower": ["p3"], "green": ["p1", "p2"]}},
+    {"days": [3], "shoots": ["root"], "nodes": ["stem"], "trusses": ["truss"], "by_state": {"flower": ["p3"], "green": ["p2"], "removed": ["p1"]}}
+  ],
+  "ledger": [
+    {"ids": ["e00-001"], "before": "planned", "after": "appeared"},
+    {"ids": ["e00-002"], "before": "planned", "after": "appeared"},
+    {"ids": ["e00-003"], "before": "planned", "after": "appeared"},
+    {"ids": ["e00-004", "e00-005", "e00-006"], "before": "planned", "after": "bud"},
+    {"ids": ["e01-001", "e01-002", "e01-003"], "before": "bud", "after": "flower"},
+    {"ids": ["e02-001", "e02-002"], "before": "flower", "after": "green"},
+    {"ids": ["e03-001"], "before": "green", "after": "removed"}
+  ]
+}
