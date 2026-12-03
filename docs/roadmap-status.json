@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:50:00.2213087+01:00",
+    "updated_at":  "2026-12-03T02:54:46.9736702+01:00",
     "source_revision":  "d6cb45d (validated Wave 4 evidence integration); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Central source gaps are resolved: the supplied follow-up confirms structural growth A/ASR and a persistent carbohydrate reserve, independently validated at high reasoning. The native C++ research candidate is implemented and independent compiler/sanitizer/regression checks are underway. Empirical calibration and full-profile coupling remain distinct later gates.",
+    "current_summary":  "The corrected native internode experiment passed MSVC128/128 and focused CLI28/28; remaining compiler/sanitizer/full-Python gates are running. The free worker slot now independently reproduces leaf light response and carbohydrate-source units. Central growth-conversion and reserve-unit ambiguities are resolved.",
     "current_gates":  [
                           "Recover relevant primary evidence beyond the already reviewed paper, supplement and archive.",
                           "Freeze a dimensionally sound bounded C++ contract with explicit design conventions and independent acceptance cases.",
@@ -686,6 +686,17 @@
     "milestones":  [
                        {
                            "date":  "2026-12-03",
+                           "title":  "Free worker assigned to the next independent source task",
+                           "summary":  "User requested productive use of free slots. Sol medium now handles leaf-source reproduction while the corrected internode experiment finishes independent verification and high review.",
+                           "links":  [
+                                         {
+                                             "label":  "Leaf-source task",
+                                             "href":  "#W4-20"
+                                         }
+                                     ]
+                       },
+                       {
+                           "date":  "2026-12-03",
                            "title":  "Growth conversion and reserve-unit gaps resolved",
                            "summary":  "High-reviewed recovery14ccfa6 integrates later author equations and primary model lineage. Bounded C++ candidate333cb8d is implemented; independent acceptance is underway.",
                            "links":  [
@@ -1264,7 +1275,7 @@
                                             "W4-14",
                                             "W4-16"
                                         ],
-                         "summary":  "Independent analytical native and research-CLI tests are being written in a separate worktree. Native builds are serialized after the implementation candidate.",
+                         "summary":  "Correctedsource9f31f82 passed MSVC128/128 and focused CLI28/28. Independent clang, ASan and full-Python gates are underway. Extreme representability regressions are included.",
                          "gate":  "Targeted and relevant compiler/regression checks pass; release behavior remains unchanged."
                      },
                      {
@@ -1298,6 +1309,18 @@
                                            "href":  "science/W4_EVIDENCE_RECOVERY.md"
                                        }
                                    ]
+                     },
+                     {
+                         "id":  "W4-20",
+                         "wave":  "wave-4",
+                         "title":  "Reproduce leaf light response and carbohydrate source",
+                         "status":  "active",
+                         "owner":  "w4_leaf_source — Sol medium",
+                         "depends_on":  [
+                                            "W4-19"
+                                        ],
+                         "summary":  "Independently verify the published leaf response to absorbed PAR, surface/time conversion, net supply and ownership of maintenance/inhibition. Prepare an independently testable C++ source contract.",
+                         "gate":  "Cited equations/units, high-precision reference cases and declared scope; no native build contention or unsupported whole-plant calibration claim."
                      }
                  ]
 }
