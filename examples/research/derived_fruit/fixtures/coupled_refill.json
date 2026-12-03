@@ -1,0 +1,46 @@
+{
+  "contract": "derived-fruit/1",
+  "opening": {
+    "sucrose_umol": 0,
+    "hexose_umol": 2.5,
+    "repeat_umol": 0,
+    "water_g": 0.00390625
+  },
+  "parameters": {
+    "hydrolysis_per_min": 0.6931471805599453,
+    "maintenance_umol_per_min": 1,
+    "construction_umol_per_min": 1,
+    "growth_oxidation_per_repeat": 0.5
+  },
+  "forcing": [
+    {
+      "end_min": 1,
+      "accepted_sucrose_umol_per_min": 0,
+      "phloem_solvent_g_per_min": 0,
+      "xylem_solvent_g_per_min": -0.00048828125,
+      "evaporation_g_per_min": 0.00048828125,
+      "temperature_c": 20
+    },
+    {
+      "end_min": 2,
+      "accepted_sucrose_umol_per_min": 4,
+      "phloem_solvent_g_per_min": 0.001953125,
+      "xylem_solvent_g_per_min": 0.00048828125,
+      "evaporation_g_per_min": 0.0009765625,
+      "temperature_c": 30
+    }
+  ],
+  "sample_minutes": [
+    0,
+    0.17,
+    0.8,
+    1,
+    1.1,
+    1.25,
+    1.5,
+    1.7,
+    1.75,
+    1.92,
+    2
+  ]
+}
