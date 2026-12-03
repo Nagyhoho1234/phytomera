@@ -203,10 +203,19 @@ double feedback(double reserve, double capacity) {
   const int shift = reserve_exponent - capacity_exponent;
   if (shift <= -2) return 1.0;
   if (shift >= 2) return 0.0;
-  const double fraction = std::scalbn(reserve_mantissa / capacity_mantissa, shift);
-  if (fraction <= 0.7) return 1.0;
-  if (fraction >= 1.3) return 0.0;
-  return (1.3 - fraction) / 0.6;
+
+  // Use exact integer weights on a common binary scale. Dividing first can
+  // round a nearby reserve onto a threshold and lose a positive response.
+  const double scaled_reserve = std::scalbn(reserve_mantissa, shift);
+  const double weighted_reserve = 10.0 * scaled_reserve;
+  const double reserve_error = std::fma(10.0, scaled_reserve, -weighted_reserve);
+  const double until_upper = std::fma(13.0, capacity_mantissa, -weighted_reserve) - reserve_error;
+  if (until_upper <= 0.0) return 0.0;
+  const double past_lower = std::fma(-7.0, capacity_mantissa, weighted_reserve) + reserve_error;
+  if (past_lower <= 0.0) return 1.0;
+
+  const double span = 6.0 * capacity_mantissa;
+  return until_upper <= past_lower ? until_upper / span : 1.0 - past_lower / span;
 }
 
 DayResult evaluate_day(const ProfileConfig& config, const State& opening, const DayInput& forcing) {

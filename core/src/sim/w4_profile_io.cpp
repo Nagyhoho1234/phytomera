@@ -354,9 +354,17 @@ RunResult resume_to(const Json& bundle, unsigned target_day) {
   if (root.get("format").text() != bundle_format) reject("/format", "unsupported W4 run format");
   const auto implementation = root.get("implementation");
   implementation.fields({"profile_revision", "build"});
-  if (implementation.get("profile_revision").integer() != profile_version ||
-      !implementation.get("build").value.is_object())
+  if (implementation.get("profile_revision").integer() != profile_version)
     reject(implementation.path, "incompatible W4 implementation");
+  const auto build = implementation.get("build");
+  if (!build.value.is_object()) reject(build.path, "expected build identification");
+  for (const auto field : {"core_version", "git_hash", "compiler", "build_type"}) {
+    if (!build.value.contains(field))
+      reject(build.path + "/" + field, "required build identifier is missing");
+    const auto identifier = build.get(field);
+    if (identifier.text().find_first_not_of(" \t\r\n") == std::string::npos)
+      reject(identifier.path, "expected nonempty build identifier");
+  }
   const auto committed = root.get("committed_day").integer();
   const auto scenario = parse_scenario(root.get("scenario").value);
   if (target_day < committed || target_day > scenario.days.size())
