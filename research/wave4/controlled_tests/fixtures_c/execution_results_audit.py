@@ -292,11 +292,27 @@ def trajectory(bundle, receipt):
             and bundle["subdivision_depth"] == 1 and bundle["forcing_horizon"] == HORIZON
             and bundle["closing_state"] == snapshots[-1] and len(snapshots) == len(bundle["daily_hashes"]) == HORIZON + 1,
             "direct bundle identity or complete horizon mismatch")
+    source = "linear-beer-quantum-slope" if identifier.endswith("S0") else "patch-leaf-response"
+    demand = "absolute-headroom" if identifier[-3] == "0" else "daily-increment"
+    require(bundle["source_rule"] == scenario["source_rule"] == source
+            and bundle["demand_rule"] == scenario["demand_rule"] == demand, "case operator or selected source differs")
+    for dat, forcing in enumerate(scenario["days"], 1):
+        dose = 115. if "-SHA-" in identifier else 230.
+        intervention = [{"kind": "thin_fruit", "organ_id": 34}] if "-LOD-" in identifier and dat == 28 else []
+        require(forcing == {"day": dat, "mean_temperature_c": 21., "events": intervention,
+                "intervals": [{"start_hour": 0., "end_hour": 16., "beams": [
+                    {"toward_light": [0., 0., 1.], "normal_par_umol_photons_m2_s": dose}]}]},
+                f"DAT {dat} differs from preregistered treatment forcing")
     build = bundle["implementation"]["build"]
     require(REVISION.startswith(build["git_hash"]) and build["compiler"] == receipt["build"]["compiler"]
             and not build["git_dirty"], "direct archive build differs from accepted receipt")
     initial = snapshots[0]
-    opening, _ = stocks(initial)
+    opening, fruit = stocks(initial)
+    for category, expected in (("root", 148.715 / 9), ("stem", 82.5), ("leaf", 66.215),
+                               ("truss_support", 0), ("fruit", 0)):
+        close(opening[category], expected, "canonical transplant class inventory")
+    require(not fruit and initial["reserve_ch2o_mg"] == 0
+            and initial["relative_growth_rates_per_day"] == [0] * 5, "canonical transplant material state differs")
     zero_flux = dict.fromkeys(ledger_flux(initial["cumulative"]) | {
         "incident_par_mj_m2": 0, "beer_intercepted_par_mj_per_plant": 0, "beer_model_gross_ch2o_mg": 0,
         "leaf_model_gross_ch2o_mg": 0, "maintenance_requested_ch2o_mg": 0, "scheduled_delivery_count": 0}, 0)
