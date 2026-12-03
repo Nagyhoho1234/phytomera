@@ -76,7 +76,8 @@ namespace CropSim.Tests
             });
             var provenance = new JObject { ["used_parameters"] = new JObject
             {
-                ["fruit_mass_g"] = new JObject { ["conf"] = "E", ["rows"] = new JArray("paper:p4") }
+                ["fruit_mass_g"] = new JObject { ["conf"] = "E", ["rows"] = new JArray("paper:p4") },
+                ["fruit_dry_matter_fraction"] = new JObject { ["conf"] = "L", ["src"] = new JArray("located-study") }
             } };
             var prior = snapshot.DeepClone();
             var priorProvenance = provenance.DeepClone();
@@ -90,6 +91,7 @@ namespace CropSim.Tests
             Assert.IsTrue(events.Any(line => line.Contains("Management · harvest") && line.Contains("#4294967295") && line.Contains("1.25 gDM")));
             var evidence = panel.Q<Foldout>("organ-evidence").Query<Label>().ToList().Select(label => label.text);
             Assert.IsTrue(evidence.Any(line => line.Contains("Estimate [E]") && line.Contains("paper:p4")));
+            Assert.IsTrue(evidence.Any(line => line.Contains("Located [L]") && line.Contains("located-study")));
             Assert.IsTrue(JToken.DeepEquals(prior, snapshot) && JToken.DeepEquals(priorProvenance, provenance));
         }
 

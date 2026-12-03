@@ -74,7 +74,8 @@ static class OrganInspectionTests
             {"used_parameters":{
                 "leaf_senescence_days":{"v":80,"used_si_value":20,"conf":"E"},
                 "leaf_length_m":{"v":0.35,"conf":"M","rows":["paper-a:p4"]},
-                "leaf_width_m":{"v":0.2,"conf":"D"}
+                "leaf_width_m":{"v":0.2,"conf":"D"},
+                "leaf_dry_matter_fraction":{"v":0.2,"conf":"L","src":["located-study"]}
             }}
             """);
         var snapshotCopy = snapshot.DeepClone();
@@ -93,6 +94,8 @@ static class OrganInspectionTests
         Assert(change.TargetOrganId == 1 && change.AffectedOrganIds.Last() == uint.MaxValue);
         var mapped = model.Evidence(selected).Single(item => item.Key == "leaf_length_m");
         Assert(mapped.Confidence == "M" && mapped.References.Single() == "paper-a:p4");
+        var located = model.Evidence(selected).Single(item => item.Key == "leaf_dry_matter_fraction");
+        Assert(located.Confidence == "L" && located.References.Single() == "located-study");
         Assert(model.Evidence(selected).Any(item => item.Confidence == "E") && model.Evidence(selected).Any(item => item.Confidence == "D"));
         Assert(JToken.DeepEquals(snapshot, snapshotCopy) && JToken.DeepEquals(provenance, provenanceCopy));
         snapshot["organs"][1]["mass_g"] = 991;

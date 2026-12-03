@@ -209,7 +209,7 @@ namespace CropSim.Runtime
             if (evidence.Length == 0) _evidence.Add(Note("Parameter evidence unavailable for this organ."));
             foreach (var record in evidence)
             {
-                string confidence = record.Confidence switch { "M" => "Mapped [M]", "E" => "Estimate [E]", "D" => "Design [D]", _ => "Unknown [?]" };
+                string confidence = record.Confidence switch { "M" => "Mapped [M]", "L" => "Located [L]", "E" => "Estimate [E]", "D" => "Design [D]", _ => "Unknown [?]" };
                 string text = confidence + " · " + Humanize(record.Key);
                 if (record.References.Count > 0) text += " · " + string.Join(", ", record.References);
                 else if (record.Confidence == "M") text += " · citation unavailable";

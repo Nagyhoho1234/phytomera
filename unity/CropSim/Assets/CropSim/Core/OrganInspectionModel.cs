@@ -76,7 +76,7 @@ namespace CropSim.Core
             Key = key;
             string path = "/used_parameters/" + key;
             var confidence = Text(row?["conf"], path + "/conf");
-            Confidence = confidence == "M" || confidence == "E" || confidence == "D" ? confidence : "?";
+            Confidence = confidence == "M" || confidence == "L" || confidence == "E" || confidence == "D" ? confidence : "?";
             Note = Text(row?["note"], path + "/note");
             References = Array.AsReadOnly(ReferencesFrom(row?["rows"], path + "/rows")
                 .Concat(ReferencesFrom(row?["src"], path + "/src")).Distinct(StringComparer.Ordinal).ToArray());
