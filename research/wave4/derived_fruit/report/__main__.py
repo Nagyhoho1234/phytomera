@@ -7,7 +7,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 from .evidence import REPORT, inspect_path, load_reference, local_name
-from .release import load_release
+from .release import load_release, check_frozen_output
 from .render import native_report, release_custody, render
 
 
@@ -54,7 +54,7 @@ def main(argv=None):
     modes.add_argument("--check-reference-preview", metavar="HTML", type=Path,
                        help="verify an existing preview byte for byte without writing")
     args = parser.parse_args(argv)
-    canonical = local_name(f"{REPORT}/report.html")
+    canonical = local_name(f"{REPORT}/index.html")
     try:
         if args.check or args.output is not None:
             manifest, reference, native = load_release()
@@ -66,6 +66,8 @@ def main(argv=None):
                 custody=release_custody(manifest, reference[0], native[0]),
             )
             target = canonical if args.check else args.output
+            if args.check:
+                check_frozen_output(payload)
         else:
             payload = render(
                 "Derived fruit · reference evidence preview",

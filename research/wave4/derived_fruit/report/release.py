@@ -3,12 +3,13 @@
 from itertools import combinations
 
 from .evidence import CONTRACT, REFERENCE, REFERENCE_PAYLOADS, REPORT, REPORT_CODE
-from .evidence import load_outputs, load_reference, parse_json, read, tracked, verify_group
+from .evidence import digest, load_outputs, load_reference, parse_json, read, tracked, verify_group
 
 
 NATIVE = "examples/research/derived_fruit/native_evidence"
 RELEASE_SCHEMA = "derived-fruit-report/1"
 RELEASE_PATH = f"{REPORT}/manifest.json"
+OUTPUT_PATH = f"{REPORT}/outputs.json"
 SCIENCE = "docs/science/W4_DERIVED_FRUIT_"
 SHARED_BUILD_PATHS = (
     "CMakeLists.txt", "core/CMakeLists.txt", "cli/CMakeLists.txt", "cli/src/main.cpp", "tests/CMakeLists.txt",
@@ -34,8 +35,9 @@ RELEASE_GROUPS = {
     "reference_evidence": tuple(f"{REFERENCE}/{name}" for name in sorted(REFERENCE_PAYLOADS | {"manifest.json"})),
     "native_evidence": tuple(f"{NATIVE}/{name}" for name in sorted(REFERENCE_PAYLOADS | {"manifest.json"})),
     "native_source": NATIVE_SOURCE_PATHS + SHARED_BUILD_PATHS,
-    "native_numerics": (SCIENCE + "NATIVE_NUMERICAL_REVIEW.md",),
-    "native_engineering": (SCIENCE + "NATIVE_ENGINEERING_REVIEW.md",),
+    "native_numerics": (SCIENCE + "NATIVE_NUMERICAL_REVIEW.md", "research/wave4/derived_fruit/review_checks/native_audit.py"),
+    "native_engineering": (SCIENCE + "NATIVE_ENGINEERING_REVIEW.md",
+                           "research/wave4/derived_fruit/engineering_checks/probe_native.py"),
 }
 
 
@@ -105,3 +107,12 @@ def load_release():
     manifest = verify_release()
     reference = load_reference()
     return manifest, reference, load_native(manifest["pins"], reference[0], reference[1])
+
+
+def check_frozen_output(payload):
+    outputs = parse_json(read(OUTPUT_PATH))
+    expected = {"schema": RELEASE_SCHEMA, "sha256": {
+        "index.html": digest(payload), "manifest.json": digest(read(RELEASE_PATH)),
+    }}
+    if outputs != expected:
+        raise ValueError(f"W4-84 output SHA-256 receipts differ from the frozen manifest: {OUTPUT_PATH}")

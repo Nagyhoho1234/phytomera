@@ -75,8 +75,9 @@ def table(headings, rows):
     return f'<div class="scroll"><table><thead><tr>{heading}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def detail(title, body):
-    return f"<details><summary>{esc(title)}</summary>{body}</details>"
+def detail(title, body, expanded=False):
+    state = " open" if expanded else ""
+    return f"<details{state}><summary>{esc(title)}</summary>{body}</details>"
 
 
 def plot(rows, title, labels, fields):
@@ -133,7 +134,7 @@ def case_report(name, trace, checked):
                   rates_right=row["rates_right"]) for i, row in enumerate(rows, 1)
              if row["rates_left"] != row["rates_right"])
     info.append(detail("Incoming and outgoing rates at discontinuities and endpoints", json_block(list(sided))))
-    return detail(name, "".join(info))
+    return detail(name, "".join(info), expanded=name == "coupled_refill")
 
 
 def budget_table(checked):
@@ -271,7 +272,7 @@ Hydraulics, turgor, geometry, development and expansion, V27, oxygen limitation,
 whole-plant coupling are outside this model. Dry and fresh mass describe the declared constituents. Equivalence
 to laboratory whole-fruit assays, cultivar parameters and predictive performance remain unvalidated.</p>
 <p>All 23 registered cohorts are exposed and zero are blind. W4-75 remains without a qualified native
-operator. W4-77 preserves partial documentary evidence with complete full-fruit material closure held.
+operator. W4-77 preserves partial A2-012 documentary evidence with complete full-fruit material closure held.
 The W4-78 executable full-fruit reference and W4-79 full-fruit native module remain held. W4-80 remains a
 bounded documentary eligibility audit with numerical and empirical acceptance pending. Original BIO,
 A2-014, Twiggy paired-internode and exact-publication-run claims retain their holds.</p>
@@ -320,7 +321,10 @@ def native_report(manifest, trajectories, verification):
             f'<p>{run["cli_processes"]} CLI invocations and {run["same_runtime_byte_replay_cases"]} '
             'successful same-build byte replays.</p>' + detail("Executed build fingerprint", json_block(build)) +
             table(("Fixture", "Disposition", "Final time (min)", "Compared rows", "Events", "Budget windows",
-                   "Worst independent error / limit", "Worst reference error / limit"), rows) +
+                   "Worst independent check / limit", "Worst reference error / limit"), rows) +
+            detail("Native event certificates and independent time witnesses",
+                   json_block({case: checked["event_witnesses"] for case, checked in run["cases"].items()
+                               if checked["event_witnesses"]})) +
             detail("Independent native stock-change budgets", budget_table(run["cases"])) +
             detail("Sealed oxidation with enclosing gas reservoirs",
                    reservoir_table(trajectories[compiler]["sealed_oxidation_enlarged_boundary"])) +
@@ -338,12 +342,29 @@ def native_report(manifest, trajectories, verification):
         cross.append((" and ".join(pair["builds"]), pair["comparisons"], pair["rows_checked"], matches, largest))
     if cross:
         results.append("<h3>Cross-build comparisons</h3>" +
-                       table(("Build pair", "Fixtures", "Rows", "Identical parsed trajectories",
+                       table(("Build pair", "Fixtures", "Rows", "Fixtures with identical parsed rows",
                               "Worst error / limit"), cross))
+    native_hashes = [run["successful_trace_sha256"] for run in verification["builds"].values()]
+    if native_hashes and all(hashes == native_hashes[0] for hashes in native_hashes):
+        results.append(f"<p>All {len(native_hashes[0])} nominal raw result hashes matched across "
+                       f"{len(native_hashes)} builds.</p>")
+    results.append(
+        "<h3>Independent native reviews</h3>"
+        "<p>The independent numerical review checked 300 nominal rows and 297 endpoint windows across the three builds. "
+        "Its largest recomputed budget error consumed 3.548 × 10⁻⁶ of the allowed bound. Each build also passed "
+        "14 supplemental numerical cases spanning 71 rows.</p>"
+        "<p>Each Release build passed 209 registered checks, 100 independent CLI probes and 45 legacy regressions "
+        "with zero skips. The legacy checks included 1,572 frozen daily trajectory hashes. All 93 C API export "
+        "ordinal/name pairs matched the accepted baseline. The targeted AddressSanitizer suite passed 22 checks. "
+        f'{report_link("docs/science/W4_DERIVED_FRUIT_NATIVE_NUMERICAL_REVIEW.md")} · '
+        f'{report_link("docs/science/W4_DERIVED_FRUIT_NATIVE_ENGINEERING_REVIEW.md")}</p>'
+    )
     return (
         ("Native parity", "<p>Each compiler’s native traces are compared with the frozen reference. "
          "The comparison covers constituent states, projections, accepted fluxes, sided rates, "
-         "cumulative transfers, independent stock-change budgets and the ordered event stream.</p>" + "".join(results)),
+         "cumulative transfers, independent stock-change budgets and the ordered event stream. "
+         "The independent check column includes certified event-bracket widths alongside numerical errors.</p>"
+         + "".join(results)),
         ("Native failures", "".join(failures)),
     )
 
@@ -355,7 +376,8 @@ def release_custody(manifest, reference_manifest, native_manifest):
         groups.append(detail(f'{role.replace("_", " ")} · {pin["revision"]}', f"<ul>{files}</ul>"))
     return (
         "<p>Open the evidence next to the report in the repository checkout. "
-        f'{report_link(REPORT + "/manifest.json")}</p>'
+        f'{report_link(REPORT + "/manifest.json")} · {report_link(REPORT + "/outputs.json")} · '
+        f'{report_link("docs/science/W4_DERIVED_FRUIT_REPORT.md")}</p>'
         "<p>The recorded Git revision identifies the build-time bytes of shared files. The links open the "
         "corresponding files in this checkout.</p>"
         + "".join(groups)
