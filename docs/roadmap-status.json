@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:18:52.9742856+01:00",
-    "source_revision":  "f91623c (accepted internode experiment integration)",
+    "updated_at":  "2026-12-03T03:22:07.8486250+01:00",
+    "source_revision":  "96be42b (accepted internode and leaf native components)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Wave 4 is unfinished. Internode growth is accepted; leaf-source implementation has passed compiler, sanitizer and focused compatibility checks and awaits final integration. Next: define and implement a combined versioned profile, verify its daily accounting, then run the compatible 12-case demand/source comparison. W4-24 through W4-35 explicitly track the remaining work.",
+    "current_summary":  "Wave 4 remains in progress. Both native components are accepted: internode growth and leaf gross source. The next three workers are defining the combined profile contract (W4-24), auditing geometry/light interfaces (W4-27), and independently reviewing both. W4-24 through W4-35 show the full remaining queue; W4-06/07 are active parents, not completed profiles.",
     "current_gates":  [
-                          "Integrate the independently tested leaf-source component (W4-21 to W4-23).",
-                          "Freeze the combined profile contract and implement the daily coordinator (W4-24 and W4-25).",
-                          "Verify combined accounting, admit geometry/light inputs, and perform the 12-case comparison before Unity profile promotion (W4-26 to W4-32)."
+                          "Freeze the combined state, clock and resource contract in W4-24, with high admission review.",
+                          "Audit the native geometry and absorbed-light interface in W4-27 in parallel.",
+                          "Implement and verify the admitted combined profile (W4-25/26), then complete source integration and the compatible 12-case comparison before Unity promotion."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -145,7 +145,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Native internode growth accepted; leaf gross-source code independently tested. Original parent tasks W4-06 and W4-07 are in progress. Full profile integration, geometry-resolved source and demand/source experiments remain unfinished.",
+                      "summary":  "Native internode and leaf-source components accepted. Combined profile contract and geometry/light interface audit now run in parallel with high review. Full profile integration and the 12-case experiment remain unfinished.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -524,7 +524,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "Native internode growth accepted; leaf gross-source code independently tested. Original parent tasks W4-06 and W4-07 are in progress. Full profile integration, geometry-resolved source and demand/source experiments remain unfinished.",
+                         "summary":  "Native internode and leaf-source components accepted. Combined profile contract and geometry/light interface audit now run in parallel with high review. Full profile integration and the 12-case experiment remain unfinished.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -561,6 +561,25 @@
                                                             {
                                                                 "label":  "Supplement inventory",
                                                                 "href":  "science/W4_A2_008_SUPPLEMENT.md"
+                                                            }
+                                                        ]
+                                          },
+                                          {
+                                              "label":  "Native internode and leaf-source components accepted",
+                                              "revision":  "Internode9f31f82; leaf46e4592; combinedtestedf073972; integrated96be42b",
+                                              "result":  "Internode complete matrix128/128/126 andPython378. Latest additiveleaf:135MSVC/135clang,15targetedASan,112selectedPython, no skips/findings;1572legacyhashesmatch. Fullprofile/empiricalcalibration not claimed.",
+                                              "links":  [
+                                                            {
+                                                                "href":  "science/W4_KERNEL_USAGE.md",
+                                                                "label":  "Internode usage"
+                                                            },
+                                                            {
+                                                                "href":  "science/W4_LEAF_SOURCE_USAGE.md",
+                                                                "label":  "Leaf usage"
+                                                            },
+                                                            {
+                                                                "href":  "handoffs/W4_LEAF_NATIVE_REVIEW.md",
+                                                                "label":  "Leaf high review"
                                                             }
                                                         ]
                                           }
@@ -690,6 +709,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 03:22 +01:00",
+                           "title":  "Leaf component accepted; original profile follow-ups started",
+                           "summary":  "W4-21/22/23 accepted at96be42b. W4-24 combinedprofilecontract andW4-27 geometry/light audit now active with independenthighreview. HTML tracks all remaining W4-24..35 follow-ups."
+                       },
                        {
                            "date":  "2026-12-03 03:18 +01:00",
                            "title":  "Original Wave 4 tasks reconciled with explicit follow-ups",
@@ -1142,7 +1166,7 @@
                                         ],
                          "gate":  "Scientific contract frozen; no unresolved required source inputs or duplicate flux ownership.",
                          "status":  "active",
-                         "summary":  "Component implementation is underway: internode W4-16 accepted; leaf W4-21 independently tested. Still required: combined daily profile contract/coordinator (W4-24/25), geometry/light path (W4-27/28), and conditional Unity exposure (W4-32). This parent is not complete.",
+                         "summary":  "Internode W4-16 and leaf W4-21 implementations are accepted. Combined profile contract W4-24 and geometry/light audit W4-27 are now active. Daily coordinator W4-25 and conditional Unity exposure W4-32 remain unfinished. This parent is not complete.",
                          "links":  [
                                        {
                                            "href":  "#W4-16",
@@ -1182,7 +1206,7 @@
                                         ],
                          "gate":  "Independent reference and numerical checks pass with stated tolerances.",
                          "status":  "active",
-                         "summary":  "Internode verification W4-17 is accepted. Leaf verification W4-22 passes 135 MSVC, 135 clang, 15 targeted ASan and 112 selected Python tests at f073972. Combined-profile daily/cumulative closure, replay and state checks remain W4-26; integrated release checks are W4-35.",
+                         "summary":  "Component verification is accepted: internode W4-17 and leaf W4-22. Leaf evidence: 135 MSVC, 135 clang, 15 targeted ASan, 112 selected Python tests, all 1572 frozen daily hashes. Combined-profile accounting/replay W4-26 and release verification W4-35 remain queued.",
                          "links":  [
                                        {
                                            "href":  "#W4-17",
@@ -1467,51 +1491,73 @@
                          "id":  "W4-21",
                          "wave":  "wave-4",
                          "title":  "Implement native leaf gross-source experiment",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "owner":  "w4_kernel — Sol medium",
                          "depends_on":  [
                                             "W4-20"
                                         ],
-                         "summary":  "Native primitive and research-a2-008-leaf-source CLI committed at 7597cd7. MSVC Release/Werror and 19 reference cases passed developer checks, including subnormal amplification and midpoint rounding. Independent acceptance remains pending.",
-                         "gate":  "Exact contract behavior, robust finite-range arithmetic and clear gross-source semantics; existing production paths unchanged."
+                         "summary":  "Corrected native source46e4592 and usage5eb4b1c merged through96be42b. Pure C++ evaluator and JSON CLI are runnable; all seven inputs explicit. Numerical fixes and one extreme positive-subnormal one-ULP precision limit are documented.",
+                         "gate":  "Exact contract behavior, robust finite-range arithmetic and clear gross-source semantics; existing production paths unchanged.",
+                         "links":  [
+                                       {
+                                           "href":  "science/W4_LEAF_SOURCE_USAGE.md",
+                                           "label":  "Runnable usage"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_LEAF_NATIVE.md",
+                                           "label":  "Native handoff"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-22",
                          "wave":  "wave-4",
                          "title":  "Independently verify leaf source and material handoff",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_kernel_tests — Sol medium",
                          "depends_on":  [
                                             "W4-20",
                                             "W4-21"
                                         ],
-                         "summary":  "Check all95 oracle outputs, analytic limits, invalid/range cases, unit closure and source→one maintenance debit→internode growth with no duplicate reserve addition.",
-                         "gate":  "Relevant compiler/sanitizer/CLI and compatibility checks pass at exact candidate."
+                         "summary":  "Independent testedcombinedf073972 accepted: MSVC135/135, clang135/135, targetedASan15/15 with no findings, 1036 assertions/configuration, selectedPython112/112 no skips. All27 named comparator cases and1572 frozen hashes preserved. Source-to-maintenance-to-growth handoff checked.",
+                         "gate":  "Relevant compiler/sanitizer/CLI and compatibility checks pass at exact candidate.",
+                         "links":  [
+                                       {
+                                           "href":  "handoffs/W4_LEAF_TESTS.md",
+                                           "label":  "Independent test evidence"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-23",
                          "wave":  "wave-4",
                          "title":  "Review and integrate native leaf source",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_validation — Astra high",
                          "depends_on":  [
                                             "W4-21",
                                             "W4-22"
                                         ],
-                         "summary":  "Independent review of numerical robustness, units, scope and exact test evidence. Source corrections remain owned by implementer.",
-                         "gate":  "Reviewed and independently tested additive source component merged, with reproducible usage and explicit limitations."
+                         "summary":  "High review9a6bac6 approved correctedsource46e4592 and exacttestedf073972. Root integrated96be42b, verified source/test equivalence and ran the checked-in sample:175.66403372955963mgCH2O gross. Full-profile integration remains separate.",
+                         "gate":  "Reviewed and independently tested additive source component merged, with reproducible usage and explicit limitations.",
+                         "links":  [
+                                       {
+                                           "href":  "handoffs/W4_LEAF_NATIVE_REVIEW.md",
+                                           "label":  "High acceptance"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-24",
                          "wave":  "wave-4",
                          "title":  "Follow-up: freeze the combined native profile contract",
-                         "status":  "planned",
-                         "owner":  "Next available contract worker — medium; independent high review",
+                         "status":  "active",
+                         "owner":  "w4_profile_contract — Astra medium; w4_validation — Astra high review",
                          "depends_on":  [
                                             "W4-18",
                                             "W4-23"
                                         ],
-                         "summary":  "Parent W4-06. Specify a separately named profile joining leaf source and internode demand: opening state, absorbed-light/area inputs, feedback capacity, maintenance basis, daily event order, reserve ownership, unsupported organs and provenance. Next action: inspect existing runtime/profile interfaces and identify the smallest coherent implementable scope.",
+                         "summary":  "Parent W4-06. Worker audits actual runtime/profile interfaces and defines coherent multi-day state, prescribed absorbed light/area, reserve feedback capacity, maintenance basis, daily ordering and one owner per flux. Exact implementation/test ownership and route toward full native/Unity profile are required. No claim that internodes alone form a complete crop model.",
                          "gate":  "Reviewed state and flux contract, exact owned files and acceptance fixtures; explicit design choices separated from empirical claims."
                      },
                      {
@@ -1542,8 +1588,8 @@
                          "id":  "W4-27",
                          "wave":  "wave-4",
                          "title":  "Follow-up: define geometry and absorbed-light conventions",
-                         "status":  "planned",
-                         "owner":  "Source/geometry contract worker — queued",
+                         "status":  "active",
+                         "owner":  "w4_light_contract — Sol medium; w4_validation — Astra high review",
                          "depends_on":  [
                                             "W4-20",
                                             "W4-24"
