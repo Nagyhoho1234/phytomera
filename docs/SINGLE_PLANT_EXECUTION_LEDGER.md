@@ -291,3 +291,6 @@ W4-24 contractbf7ee095 andW4-27ec2f784 independentlyadmitted3a4776c, merged4c6a0
 
 Thirdslot /root/w4_profile_contract Astra medium nowW4-30 design in sp/w4-ablation-design E:/cropsim_wt/sp-w4-ablation-design base4c6a02e. Owns only docs/science/W4_ABLATION_DESIGN.md anddocs/handoffs/W4_ABLATION_DESIGN.md. AuditactuallegacyS/nativeunits, clocks, organsandcoefficients; specify12compatiblecases andclearlyseparateengineeringcontrols fromoriginalbiologicalcomparison. No buildsorproductionedits. W4-24/27accepted andW4-25/26/30activeimmediatelyinHTML.
 
+
+W4-26 initialtwo-dayfixturefindsroundoffreservecompositionfailure: G1.0805335200000001 lessmaintenance.08053352 yieldsN1.0000000000000002; day1B0=2,Q6,S1=3 leavesB1=2.220446049250313e-16; day2growthcannotrepresentthatincrement. Testerretainedfrozeninputs,no buildorfixtureedits, temporarilyinterruptedtofreeHIGHslot. /root/w4_validation ownsboundedamendment toW4_PROFILE_INTEGRATION_CONTRACT.md andW4_PROFILE_ADMISSION.md aftermergingmain985be02. Evaluate strictdeficitexactexhaustionroundoffrule, preservegenuinesurplus/subnormalstocks, noabsoluteepsilon/defaultchange. Sourceownercontinuesunrelatedimplementation; ablationdesigncontinues. ResumeindependenttesterafterHIGHgate.
+

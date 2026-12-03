@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:30:18.0106816+01:00",
+    "updated_at":  "2026-12-03T03:31:35.6071548+01:00",
     "source_revision":  "4c6a02e (accepted native components and combined-profile/light contracts)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Wave 4 is in progress. Native internode and leaf components are accepted, and the combined-profile and geometry/light contracts passed high review. Three workers now implement the multi-day coordinator (W4-25), prepare independent verification (W4-26), and design the compatible demand/source comparison (W4-30). The HTML lists every remaining follow-up through W4-35.",
+    "current_summary":  "Wave 4 is in progress. Both native primitives and the combined-profile/light contracts are accepted. W4-25 implementation and W4-30 comparison design are active. A two-day composition fixture exposed a rounding-reserve edge; the third slot temporarily performs high review of its accounting rule before W4-26 independent testing resumes.",
     "current_gates":  [
                           "Implement and independently verify the admitted multi-day native coordinator (W4-25/26).",
                           "Freeze the compatible comparison design (W4-30) while native implementation proceeds.",
@@ -1592,11 +1592,11 @@
                          "wave":  "wave-4",
                          "title":  "Follow-up: verify combined profile accounting and replay",
                          "status":  "active",
-                         "owner":  "w4_kernel_tests — Sol medium",
+                         "owner":  "w4_kernel_tests — Sol medium; temporary w4_validation — Astra high gate",
                          "depends_on":  [
                                             "W4-25"
                                         ],
-                         "summary":  "Parent W4-07. Independent fixtures/tests are being prepared for daily/cumulative carbohydrate closure, source feedback, maintenance, darkness, deactivation, invalid inputs, deterministic replay/resume, tamper rejection and legacy CLI compatibility. Native builds start after implementation releases the slot.",
+                         "summary":  "Independent two-day fixture exposed a day-1 roundoff reserve that triggers day-2 unrepresentable growth. High review is defining a bounded deficit-exhaustion rule while preserving genuine tiny stocks/surpluses. Tester temporarily interrupted to respect the three-worker limit; no fixture inputs changed and no verifier build is running. Full planned accounting/replay/compatibility checks resume after this gate.",
                          "gate":  "Conservation and reference tolerances pass, no duplicate flux or unexplained residual, relevant compiler/sanitizer and replay gates pass."
                      },
                      {
