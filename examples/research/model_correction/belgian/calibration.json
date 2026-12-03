@@ -1,0 +1,962 @@
+{
+  "assay_context": "measured_same_whole_fruit_fw_to_reported_total_dw",
+  "candidate": "fw_proportional",
+  "cultivar": null,
+  "endpoint": "hoogstraten_total_dw_given_measured_fw",
+  "fit_objective": "minimize sum of within-date mean squared gram residuals through origin",
+  "input_unit": "g",
+  "locked_fit": {
+    "coefficient": 0.04667795791950704,
+    "training_dates_count": 7,
+    "training_fw_interval_g": [
+      34.7,
+      206.52
+    ],
+    "training_rows_count": 82,
+    "training_source_rows_by_date": {
+      "2020-06-29": [
+        29,
+        30,
+        31,
+        35,
+        36,
+        37,
+        41,
+        42,
+        43,
+        47,
+        48,
+        49
+      ],
+      "2020-07-06": [
+        50,
+        51,
+        52,
+        56,
+        57,
+        58,
+        62,
+        63,
+        64,
+        68,
+        69,
+        70
+      ],
+      "2020-07-13": [
+        74,
+        75,
+        76,
+        80,
+        81,
+        82,
+        86,
+        87,
+        88,
+        92,
+        93,
+        94
+      ],
+      "2020-07-20": [
+        98,
+        99,
+        100,
+        104,
+        105,
+        106,
+        110,
+        111,
+        112,
+        116,
+        117,
+        118
+      ],
+      "2020-08-03": [
+        146,
+        147,
+        148,
+        152,
+        153,
+        154,
+        158,
+        159,
+        160,
+        164,
+        165,
+        166
+      ],
+      "2020-08-10": [
+        170,
+        171,
+        172,
+        176,
+        177,
+        178,
+        182,
+        183,
+        184,
+        188,
+        189,
+        190
+      ],
+      "2020-08-17": [
+        194,
+        195,
+        200,
+        201,
+        206,
+        207,
+        208,
+        212,
+        213,
+        214
+      ]
+    },
+    "weighted_fw_dw_g2": 5035.952858333333,
+    "weighted_fw_squared_g2": 107887.17165
+  },
+  "output_unit": "g",
+  "provenance": {
+    "code_revision": "0b78efb59c02e5044df7f01745e7304c4d48537c",
+    "code_sha256": {
+      "research/wave4/model_correction/belgian/run.py": "a04022d390816b4a2687b5b4ce39875387b44e09860feff4962f3c3679157de9",
+      "research/wave4/public_validation/custody.py": "367e8c0686ead560a65910fbe8c2653d75323a9bd6464b6a2e75a263eaa9877f",
+      "research/wave4/public_validation/fruit/extract.py": "6707bd7c4c7f75fc2d59d6989bffedcc55429859ca217ec64f42eb190d9c3686",
+      "research/wave4/public_validation/xlsx.py": "ade8365aba63ce8c44360ca3661b04cf9707380c9f08c5e45a15e24306e93ecb"
+    },
+    "contracts": {
+      "research/wave4/model_correction/contracts/endpoints-v1.json": {
+        "revision": "8278e9da4caadf89fe118a058cbb890250c021ef",
+        "sha256": "487bb747a3e784ca3e5d8d52d0cee218df951b0b6d7b17842d29b1b1f6ef2711"
+      },
+      "research/wave4/model_correction/contracts/exposure-v1.json": {
+        "revision": "6ebe4f21470c215f928dbd5b2b2b70553876df88",
+        "sha256": "87ad0e8e6dff0389d55b470ac754783fbea21be22b3fca9c03502b6bb13b7068"
+      }
+    },
+    "design_reviews": {
+      "high": "8a1b09142e440faba029737ace24309932587722",
+      "medium": "7b2cfb3bc2074aca351a7d991fa9aa5d97741b92"
+    },
+    "extraction_manifests": {
+      "examples/research/public_validation/fruit/observations.json": "d8c4625a88e942c250c503b18743e3dbc6ea6279e57621e7acce85e0b56a8e87",
+      "research/wave4/public_validation/manifests/inputs.json": "fb145ce5c2fc3aae7c1c10f49a691188b0ab59d760c33cefe424c474bca55b74"
+    },
+    "source": {
+      "archive": {
+        "path": "w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_9hyv69sm82-1.zip",
+        "sha256": "2cbe3ab35aea801321aa00d999addb8bb7b7343436e02c76fc982ec3b63ee332",
+        "size_bytes": 33125920
+      },
+      "creators": [
+        "Salagovic, Jakub",
+        "Verboven, Pieter",
+        "Hertog, Maarten",
+        "Van de Poel, Bram",
+        "Nicolai, Bart"
+      ],
+      "data_member": {
+        "path": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Fruit_2020.xlsx",
+        "sha256": "ecaa11bf575de436bffa23e2a3393e90f6c736ea2b562b691a0fe1a82062d129",
+        "size_bytes": 30039
+      },
+      "dataset_doi": "10.17632/9hyv69sm82.1",
+      "dictionary_member": {
+        "path": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Info.xlsx",
+        "sha256": "6ab5814e062477c73833ad4fc1e70d5d21d807f89619f0b7def333a5a2b62020",
+        "size_bytes": 9386
+      },
+      "licence": "CC BY 4.0",
+      "retained_archive_path": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_9hyv69sm82-1.zip",
+      "sheet": "Data"
+    }
+  },
+  "schema_version": 1,
+  "source_context": "hoogstraten-2020",
+  "summer_folds": [
+    {
+      "fit": {
+        "coefficient": 0.046252870989579246,
+        "training_dates_count": 6,
+        "training_fw_interval_g": [
+          72.74,
+          206.52
+        ],
+        "training_rows_count": 70,
+        "training_source_rows_by_date": {
+          "2020-07-06": [
+            50,
+            51,
+            52,
+            56,
+            57,
+            58,
+            62,
+            63,
+            64,
+            68,
+            69,
+            70
+          ],
+          "2020-07-13": [
+            74,
+            75,
+            76,
+            80,
+            81,
+            82,
+            86,
+            87,
+            88,
+            92,
+            93,
+            94
+          ],
+          "2020-07-20": [
+            98,
+            99,
+            100,
+            104,
+            105,
+            106,
+            110,
+            111,
+            112,
+            116,
+            117,
+            118
+          ],
+          "2020-08-03": [
+            146,
+            147,
+            148,
+            152,
+            153,
+            154,
+            158,
+            159,
+            160,
+            164,
+            165,
+            166
+          ],
+          "2020-08-10": [
+            170,
+            171,
+            172,
+            176,
+            177,
+            178,
+            182,
+            183,
+            184,
+            188,
+            189,
+            190
+          ],
+          "2020-08-17": [
+            194,
+            195,
+            200,
+            201,
+            206,
+            207,
+            208,
+            212,
+            213,
+            214
+          ]
+        },
+        "weighted_fw_dw_g2": 4851.953108333333,
+        "weighted_fw_squared_g2": 104900.58248333333
+      },
+      "held_out_date": "2020-06-29",
+      "held_out_source_rows": [
+        29,
+        30,
+        31,
+        35,
+        36,
+        37,
+        41,
+        42,
+        43,
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "fit": {
+        "coefficient": 0.04571213869586236,
+        "training_dates_count": 6,
+        "training_fw_interval_g": [
+          34.7,
+          206.52
+        ],
+        "training_rows_count": 70,
+        "training_source_rows_by_date": {
+          "2020-06-29": [
+            29,
+            30,
+            31,
+            35,
+            36,
+            37,
+            41,
+            42,
+            43,
+            47,
+            48,
+            49
+          ],
+          "2020-07-13": [
+            74,
+            75,
+            76,
+            80,
+            81,
+            82,
+            86,
+            87,
+            88,
+            92,
+            93,
+            94
+          ],
+          "2020-07-20": [
+            98,
+            99,
+            100,
+            104,
+            105,
+            106,
+            110,
+            111,
+            112,
+            116,
+            117,
+            118
+          ],
+          "2020-08-03": [
+            146,
+            147,
+            148,
+            152,
+            153,
+            154,
+            158,
+            159,
+            160,
+            164,
+            165,
+            166
+          ],
+          "2020-08-10": [
+            170,
+            171,
+            172,
+            176,
+            177,
+            178,
+            182,
+            183,
+            184,
+            188,
+            189,
+            190
+          ],
+          "2020-08-17": [
+            194,
+            195,
+            200,
+            201,
+            206,
+            207,
+            208,
+            212,
+            213,
+            214
+          ]
+        },
+        "weighted_fw_dw_g2": 4517.11379,
+        "weighted_fw_squared_g2": 98816.505175
+      },
+      "held_out_date": "2020-07-06",
+      "held_out_source_rows": [
+        50,
+        51,
+        52,
+        56,
+        57,
+        58,
+        62,
+        63,
+        64,
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "fit": {
+        "coefficient": 0.04602112269372121,
+        "training_dates_count": 6,
+        "training_fw_interval_g": [
+          34.7,
+          206.52
+        ],
+        "training_rows_count": 70,
+        "training_source_rows_by_date": {
+          "2020-06-29": [
+            29,
+            30,
+            31,
+            35,
+            36,
+            37,
+            41,
+            42,
+            43,
+            47,
+            48,
+            49
+          ],
+          "2020-07-06": [
+            50,
+            51,
+            52,
+            56,
+            57,
+            58,
+            62,
+            63,
+            64,
+            68,
+            69,
+            70
+          ],
+          "2020-07-20": [
+            98,
+            99,
+            100,
+            104,
+            105,
+            106,
+            110,
+            111,
+            112,
+            116,
+            117,
+            118
+          ],
+          "2020-08-03": [
+            146,
+            147,
+            148,
+            152,
+            153,
+            154,
+            158,
+            159,
+            160,
+            164,
+            165,
+            166
+          ],
+          "2020-08-10": [
+            170,
+            171,
+            172,
+            176,
+            177,
+            178,
+            182,
+            183,
+            184,
+            188,
+            189,
+            190
+          ],
+          "2020-08-17": [
+            194,
+            195,
+            200,
+            201,
+            206,
+            207,
+            208,
+            212,
+            213,
+            214
+          ]
+        },
+        "weighted_fw_dw_g2": 4366.445455,
+        "weighted_fw_squared_g2": 94879.15981666667
+      },
+      "held_out_date": "2020-07-13",
+      "held_out_source_rows": [
+        74,
+        75,
+        76,
+        80,
+        81,
+        82,
+        86,
+        87,
+        88,
+        92,
+        93,
+        94
+      ]
+    },
+    {
+      "fit": {
+        "coefficient": 0.04561848839621833,
+        "training_dates_count": 6,
+        "training_fw_interval_g": [
+          34.7,
+          206.52
+        ],
+        "training_rows_count": 70,
+        "training_source_rows_by_date": {
+          "2020-06-29": [
+            29,
+            30,
+            31,
+            35,
+            36,
+            37,
+            41,
+            42,
+            43,
+            47,
+            48,
+            49
+          ],
+          "2020-07-06": [
+            50,
+            51,
+            52,
+            56,
+            57,
+            58,
+            62,
+            63,
+            64,
+            68,
+            69,
+            70
+          ],
+          "2020-07-13": [
+            74,
+            75,
+            76,
+            80,
+            81,
+            82,
+            86,
+            87,
+            88,
+            92,
+            93,
+            94
+          ],
+          "2020-08-03": [
+            146,
+            147,
+            148,
+            152,
+            153,
+            154,
+            158,
+            159,
+            160,
+            164,
+            165,
+            166
+          ],
+          "2020-08-10": [
+            170,
+            171,
+            172,
+            176,
+            177,
+            178,
+            182,
+            183,
+            184,
+            188,
+            189,
+            190
+          ],
+          "2020-08-17": [
+            194,
+            195,
+            200,
+            201,
+            206,
+            207,
+            208,
+            212,
+            213,
+            214
+          ]
+        },
+        "weighted_fw_dw_g2": 4171.580091666667,
+        "weighted_fw_squared_g2": 91444.94345
+      },
+      "held_out_date": "2020-07-20",
+      "held_out_source_rows": [
+        98,
+        99,
+        100,
+        104,
+        105,
+        106,
+        110,
+        111,
+        112,
+        116,
+        117,
+        118
+      ]
+    },
+    {
+      "fit": {
+        "coefficient": 0.048176888647931036,
+        "training_dates_count": 6,
+        "training_fw_interval_g": [
+          34.7,
+          200.35
+        ],
+        "training_rows_count": 70,
+        "training_source_rows_by_date": {
+          "2020-06-29": [
+            29,
+            30,
+            31,
+            35,
+            36,
+            37,
+            41,
+            42,
+            43,
+            47,
+            48,
+            49
+          ],
+          "2020-07-06": [
+            50,
+            51,
+            52,
+            56,
+            57,
+            58,
+            62,
+            63,
+            64,
+            68,
+            69,
+            70
+          ],
+          "2020-07-13": [
+            74,
+            75,
+            76,
+            80,
+            81,
+            82,
+            86,
+            87,
+            88,
+            92,
+            93,
+            94
+          ],
+          "2020-07-20": [
+            98,
+            99,
+            100,
+            104,
+            105,
+            106,
+            110,
+            111,
+            112,
+            116,
+            117,
+            118
+          ],
+          "2020-08-10": [
+            170,
+            171,
+            172,
+            176,
+            177,
+            178,
+            182,
+            183,
+            184,
+            188,
+            189,
+            190
+          ],
+          "2020-08-17": [
+            194,
+            195,
+            200,
+            201,
+            206,
+            207,
+            208,
+            212,
+            213,
+            214
+          ]
+        },
+        "weighted_fw_dw_g2": 4264.1345,
+        "weighted_fw_squared_g2": 88509.96026666666
+      },
+      "held_out_date": "2020-08-03",
+      "held_out_source_rows": [
+        146,
+        147,
+        148,
+        152,
+        153,
+        154,
+        158,
+        159,
+        160,
+        164,
+        165,
+        166
+      ]
+    },
+    {
+      "fit": {
+        "coefficient": 0.048536233338950734,
+        "training_dates_count": 6,
+        "training_fw_interval_g": [
+          34.7,
+          206.52
+        ],
+        "training_rows_count": 70,
+        "training_source_rows_by_date": {
+          "2020-06-29": [
+            29,
+            30,
+            31,
+            35,
+            36,
+            37,
+            41,
+            42,
+            43,
+            47,
+            48,
+            49
+          ],
+          "2020-07-06": [
+            50,
+            51,
+            52,
+            56,
+            57,
+            58,
+            62,
+            63,
+            64,
+            68,
+            69,
+            70
+          ],
+          "2020-07-13": [
+            74,
+            75,
+            76,
+            80,
+            81,
+            82,
+            86,
+            87,
+            88,
+            92,
+            93,
+            94
+          ],
+          "2020-07-20": [
+            98,
+            99,
+            100,
+            104,
+            105,
+            106,
+            110,
+            111,
+            112,
+            116,
+            117,
+            118
+          ],
+          "2020-08-03": [
+            146,
+            147,
+            148,
+            152,
+            153,
+            154,
+            158,
+            159,
+            160,
+            164,
+            165,
+            166
+          ],
+          "2020-08-17": [
+            194,
+            195,
+            200,
+            201,
+            206,
+            207,
+            208,
+            212,
+            213,
+            214
+          ]
+        },
+        "weighted_fw_dw_g2": 3932.3274166666665,
+        "weighted_fw_squared_g2": 81018.38865833334
+      },
+      "held_out_date": "2020-08-10",
+      "held_out_source_rows": [
+        170,
+        171,
+        172,
+        176,
+        177,
+        178,
+        182,
+        183,
+        184,
+        188,
+        189,
+        190
+      ]
+    },
+    {
+      "fit": {
+        "coefficient": 0.04686039023622096,
+        "training_dates_count": 6,
+        "training_fw_interval_g": [
+          34.7,
+          206.52
+        ],
+        "training_rows_count": 72,
+        "training_source_rows_by_date": {
+          "2020-06-29": [
+            29,
+            30,
+            31,
+            35,
+            36,
+            37,
+            41,
+            42,
+            43,
+            47,
+            48,
+            49
+          ],
+          "2020-07-06": [
+            50,
+            51,
+            52,
+            56,
+            57,
+            58,
+            62,
+            63,
+            64,
+            68,
+            69,
+            70
+          ],
+          "2020-07-13": [
+            74,
+            75,
+            76,
+            80,
+            81,
+            82,
+            86,
+            87,
+            88,
+            92,
+            93,
+            94
+          ],
+          "2020-07-20": [
+            98,
+            99,
+            100,
+            104,
+            105,
+            106,
+            110,
+            111,
+            112,
+            116,
+            117,
+            118
+          ],
+          "2020-08-03": [
+            146,
+            147,
+            148,
+            152,
+            153,
+            154,
+            158,
+            159,
+            160,
+            164,
+            165,
+            166
+          ],
+          "2020-08-10": [
+            170,
+            171,
+            172,
+            176,
+            177,
+            178,
+            182,
+            183,
+            184,
+            188,
+            189,
+            190
+          ]
+        },
+        "weighted_fw_dw_g2": 4112.162788333333,
+        "weighted_fw_squared_g2": 87753.49005
+      },
+      "held_out_date": "2020-08-17",
+      "held_out_source_rows": [
+        194,
+        195,
+        200,
+        201,
+        206,
+        207,
+        208,
+        212,
+        213,
+        214
+      ]
+    }
+  ],
+  "training_cohort": "hoogstraten-2020-summer"
+}
