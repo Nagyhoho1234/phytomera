@@ -1,28 +1,40 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T22:15:55+01:00",
-    "source_revision":  "Accepted joint native source9fb08061/evidence077ca2a integrated1f2a246; final W4-84 report publication remains",
+    "updated_at":  "2026-12-03T22:35:45+01:00",
+    "source_revision":  "Joint source 9fb08061 / native evidence 077ca2a; final report 2f4783b; B delivery cebe499; plan v2.4 and final handoffs",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "W4-81/82/83 and W4-85/86/87/88 are accepted for their declared numerical/prescribed scope. The joint native implementation, exact three-build evidence and independent reviews are integrated. W4-84 final derived-fruit HTML publication and review remain active. All earlier scientific holds and accepted releases are preserved.",
+    "current_summary":  "W4-81–88 are complete and independently accepted for their authored numerical and prescribed-replay scopes. Roadmap: 71 accepted, 13 held and four planned. Exact joint source 9fb08061 passed MSVC 209 / clang 209 / targeted ASan 22. Final fruit publication 2f4783b and B delivery cebe499 are integrated; previous scientific holds and accepted releases are preserved.",
     "current_gates":  [
-                          "Publish the final derived-fruit HTML and frozen report manifest from accepted reference/native evidence, then independently verify exact presentation, metrics, links, claims and reproducibility.",
-                          "Complete the final handoff, roadmap/master status and clean-main verification, retaining original author/tested/evidence commit ancestry.",
-                          "Empirical validation and the original full-fruit, BIO, A2-014, Twiggy and exact-publication-run holds remain separate. No coupled module or default/Unity promotion is earned."
+                          "The executable assignments are complete. Preserve final handoffs, source/evidence/review ancestry, private tested binaries and all ignored outputs.",
+                          "Remaining held/planned work requires its own named admission. All 23 empirical cohorts remain exposed; no empirical, original full-fruit, BIO, A2-014, Twiggy or exact-publication-run claim is cleared.",
+                          "Future coupling or predictive validation is a separate assignment. Default physiology, Unity and installed releases are preserved; no new depth campaign ran."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
-                         "Next Agent A (derived fruit) is orchestration-only and sole shared-main/roadmap integrator. Next Agent B owns prescribed architecture/lifecycle and supplies reviewed commits.",
-                         "Current user ceiling: up to twelve active subagents per main agent, excluding coordinator but counting reviewers and descendants, subject to actual runtime capacity. Start Sol workers at medium reasoning; use high independent review when warranted.",
-                         "Exclusive worktrees/files; one shared registration owner. Initially one heavyweight native process per team, at most two combined with coordinated CPU/memory/scratch limits. No Unity release, RAM drive or default-model changes."
+                         "Agent A remained orchestration-only and exclusively integrated both reviewed tracks, shared main/status and build registration. Nine unique Sol workers, peak eight active, no descendants; independent high science/numerical review.",
+                         "Agent B supplied reviewed isolated inventory/lifecycle commits, seven unique workers and peak six active. Its final cebe499 delivery is fully integrated.",
+                         "The user ceiling was twelve active workers per coordinator subject to runtime capacity. Native jobs were serialized within each team, at most two combined with four compilation threads per team. All native and Unity workloads are released; no worktree or ignored evidence was removed."
                      ],
     "references":  [
                        {
-                           "label":  "Next Agent A: derived fruit model",
+                           "label":  "Derived-fruit numerical report",
+                           "href":  "../examples/research/derived_fruit/report/index.html"
+                       },
+                       {
+                           "label":  "Derived-fruit final handoff",
+                           "href":  "handoffs/W4_DERIVED_FRUIT.md"
+                       },
+                       {
+                           "label":  "Prescribed architecture final handoff",
+                           "href":  "handoffs/W4_DEVELOPMENT_TOPOLOGY.md"
+                       },
+                       {
+                           "label":  "Executed Agent A assignment",
                            "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
                        },
                        {
-                           "label":  "Next Agent B: prescribed architecture",
+                           "label":  "Executed Agent B assignment",
                            "href":  "prompts/PRESCRIBED_ARCHITECTURE_START.md"
                        },
                        {
@@ -225,7 +237,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Research release and controlled/public-data studies are accepted for their stated scope. Derived fruit W4-81–84 and prescribed architecture W4-85–88 are new planned executable tracks; original evidence, full-fruit and BIO holds remain separate.",
+                      "summary":  "Research releases, controlled and retrospective studies, and both executable W4-81–88 tracks are accepted for their stated scopes. Original empirical, complete full-fruit, publication-input and BIO holds remain separate.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -815,7 +827,7 @@
                                       ]
                      }
                  ],
-    "science_summary":  "Growth conversion, reserve units, full structural-inventory coupling, conditional fruit exchange and controlled demand/source contracts are resolved and implemented. Complete native verification is accepted. Actual experiment reporting, fine-resolution comparisons, exact publication inputs and empirical validation are separate remaining work; none reopens the accepted bounded native components.",
+    "science_summary":  "Admitted native components, controlled-campaign and retrospective reports retain their accepted scopes and limits. Derived-fruit material/reference/native/report W4-81–84 and prescribed architecture/lifecycle W4-85–88 are complete and independently verified. These authored or prescribed numerical results do not establish empirical validation or clear the original full-fruit, source-specific and BIO holds.",
     "scientific_holds":  [
                              {
                                  "id":  "A2-008",
@@ -3205,7 +3217,7 @@
                          "wave":  "wave-4",
                          "status":  "accepted",
                          "owner":  "Agent A — derived fruit",
-                         "summary":  "Admitted authored derived-fruit/1 material, boundary/rate and numerical contracts with exact source and SHA-256 pins; independent high science a0f6e1c and engineering 139f436. Closed constituent carbon/water/mass scope only, with no executable or empirical claim yet.",
+                         "summary":  "Admitted derived-fruit/1 material, boundary/rate, initialization and event contract. Independent high science a0f6e1c and engineering 139f436 verified the closed declared constituent, solvent and gas basis.",
                          "depends_on":  [
                                             "Reviewed bounded W4-77–80 evidence, without requiring those held gates"
                                         ],
@@ -3231,7 +3243,7 @@
                          "wave":  "wave-4",
                          "status":  "accepted",
                          "owner":  "Agent A — derived fruit",
-                         "summary":  "Exactreference76eed9a/oracle749d6fd/evidence5f0646a accepted by independent high numerics420a412 and engineering2628d80; integrated7dbc8bd. All18trajectories,100rows,99budgetwindows,8grid/6subdivision checks,11focused tests and34pins; three evidence artifacts independently byte-reproduced.",
+                         "summary":  "Executed reference 76eed9a and independent oracle 749d6fd; froze evidence 5f0646a. All 18 trajectories, 100 rows, 99 budget windows, grid/refinement and failure checks passed independent numerical and engineering acceptance.",
                          "depends_on":  [
                                             "W4-81"
                                         ],
@@ -3257,7 +3269,7 @@
                          "wave":  "wave-4",
                          "status":  "accepted",
                          "owner":  "Agent A — derived fruit",
-                         "summary":  "Exact native9fb08061 and three-build evidence077ca2a accepted by high numerics2c0c008 and engineering79f10fa. Joint MSVC209/clang209/ASan22 passed, 93exports and1572legacyhashes preserved;18native outputs byte-identical across3. Integrated with original ancestry.",
+                         "summary":  "Opt-in C++/CLI at joint source 9fb08061 with evidence 077ca2a, accepted by high numerics 2c0c008 and engineering 79f10fa. MSVC 209, clang 209 and targeted ASan 22 passed; all 18 artifacts match across builds. ABI and legacy hashes are preserved.",
                          "depends_on":  [
                                             "W4-82"
                                         ],
@@ -3281,9 +3293,9 @@
                          "id":  "W4-84",
                          "title":  "Accept derived fruit numerics and publish claim limits",
                          "wave":  "wave-4",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Agent A — derived fruit",
-                         "summary":  "Publish actual trajectories, independent material budgets, native parity, failure cases and reproducible evidence for the reduced model. Label authored assumptions and modeled mass scope; empirical comparison requires its own admission.",
+                         "summary":  "Final report source 34b5d05 / publication 2f4783b accepted by science ad3c882 and engineering 645d8b2. Actual trajectories, C/W/D/FW and gas budgets, event certificates, parity, failures and frozen manifests. Root main replay byte-matched the HTML, including default Windows Unicode-console handling.",
                          "depends_on":  [
                                             "W4-82",
                                             "W4-83"
@@ -3293,6 +3305,14 @@
                                        {
                                            "label":  "Agent A launch prompt",
                                            "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                                       },
+                                       {
+                                           "label":  "Final numerical report",
+                                           "href":  "../examples/research/derived_fruit/report/index.html"
+                                       },
+                                       {
+                                           "label":  "Final handoff",
+                                           "href":  "handoffs/W4_DERIVED_FRUIT.md"
                                        }
                                    ]
                      },
@@ -3302,7 +3322,7 @@
                          "wave":  "wave-4",
                          "status":  "accepted",
                          "owner":  "Agent B — prescribed architecture",
-                         "summary":  "Finite prescribed inventory/event contract357fa67 admitted by independent high science c3dab47 and engineering b8a98d7 with corrected receiptaaaedf1; B milestone3c5d8b8 clean-integrated4132def. Retained evidence audit independently rerun. No reference/native/predictive claim yet.",
+                         "summary":  "Finite prescribed inventory/event contract 357fa67 admitted by independent high science c3dab47 and engineering b8a98d7 with corrected receipt aaaedf1. Retained evidence and opening-history boundaries are explicit.",
                          "depends_on":  [
                                             "W4-73",
                                             "W4-74",
@@ -3330,7 +3350,7 @@
                          "wave":  "wave-4",
                          "status":  "accepted",
                          "owner":  "Agent B — prescribed architecture",
-                         "summary":  "Executed referencecf08fd9/tracesd5a2ca0 accepted by high science57ca514 and engineering6835cee. Seven hand-oracle traces,50 invalid/preservation cases,29 artifact pins and bounded stress verified. B2f129ab integrated1a5702b; root4/4 passed10.14s.",
+                         "summary":  "Executed reference cf08fd9 and frozen traces d5a2ca0 accepted by high science and engineering. Seven hand-derived scenarios, 347 ordered events, 50 rejected inputs, deterministic replay and inventory identities passed.",
                          "depends_on":  [
                                             "W4-85"
                                         ],
@@ -3352,7 +3372,7 @@
                          "wave":  "wave-4",
                          "status":  "accepted",
                          "owner":  "Agent B — prescribed architecture",
-                         "summary":  "B revised native05bb46b and registration42ac2c1 integrated and independently accepted. A joint9fb08061 matrix passed209MSVC/209clang/22targetedASan including both research CLIs; B source unchanged and93exports preserved. Prescribed inventory-only scope.",
+                         "summary":  "Revised native 05bb46b and shared registration 42ac2c1 are integrated and independently accepted. Joint source 9fb08061 passed both registered CLIs and 209 MSVC / 209 clang / 22 targeted ASan checks. Existing physiology and ABI are preserved.",
                          "depends_on":  [
                                             "W4-86"
                                         ],
@@ -3374,7 +3394,7 @@
                          "wave":  "wave-4",
                          "status":  "accepted",
                          "owner":  "Agent B — prescribed architecture",
-                         "summary":  "Actual conditional lifecycle reportd165c3e and retained capacity audit accepted by science90a21f4/engineering6df979a; integratedb9969fd. Root11tests+5subtests/reportbytecheck passed. Prescribed replay and retrospective capacity only;23exposed/0blind.",
+                         "summary":  "Published conditional report d165c3e and retained capacity audit, accepted by science 90a21f4 and engineering 6df979a. Eventual capacity 64 is distinct from dated issued limits 48/61/52. All 23 cohorts remain exposed; no predictive cultivar claim is earned.",
                          "depends_on":  [
                                             "W4-86",
                                             "W4-87 private native results; shared registration reported separately"

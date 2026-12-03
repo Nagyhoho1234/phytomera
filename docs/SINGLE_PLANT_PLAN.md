@@ -1,27 +1,27 @@
 # Single-plant model structure and follow-up work
 
-> **Agent A current execution, 3 December 2026:** W4-81/82 derived-fruit contracts and executable reference are independently accepted and integrated at7dbc8bd. W4-83 isolated native arithmetic/reducer/I/O/parity and W4-84 report tooling are active. B W4-85/86 are accepted and integrated at1a5702b; its native gate is under cross-compiler review. No new native candidate is accepted yet. Earlier scientific holds and accepted releases remain unchanged.
+Version 2.4, 3 December 2026. Executable derived-fruit and prescribed-architecture research deliveries are complete for their admitted scopes. [Previous v2.3](plan_history/SINGLE_PLANT_PLAN_v2.3_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
 
+## 0. Current status and remaining gates
 
-Version 2.3, 3 December 2026. Plans executable derived-fruit and prescribed-architecture research tracks. [Previous v2.2](plan_history/SINGLE_PLANT_PLAN_v2.2_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
+### Completed executable research assignments
 
-## 0. Current status and next execution sequence
+The roadmap has **88 subtasks: 71 accepted, 13 held and 4 planned**. W4-81–88 are accepted for the specific authored numerical or prescribed-replay scopes below. Original source-specific, empirical and BIO holds remain unchanged; no old cohort has become blind again.
 
-
-### Next two executable research assignments
-
-The roadmap has **88 subtasks: 63 accepted, 13 held and 12 planned**. W4-81–88 below are newly planned, not started. Earlier completed studies and original held gates retain their exact scope.
-
-| Track | Ordered work | Acceptance boundary |
+| Track | Accepted delivery | Scope boundary |
 |---|---|---|
-| [Agent A: derived fruit model](prompts/DERIVED_FRUIT_MODEL_START.md) | W4-81 reduced material contract; W4-82 executable independent reference; W4-83 isolated C++; W4-84 numerical acceptance/report | Authored carbon/water model under prescribed exchange. Material closure and numerical verification do not imply biological validity or A2-012 reconstruction. |
-| [Agent B: prescribed architecture](prompts/PRESCRIBED_ARCHITECTURE_START.md) | W4-85 finite graph/event contract; W4-86 executable reference; W4-87 isolated C++; W4-88 independent inventory/capacity audit | Conditional scenarios with explicit topology and dated lifecycle inputs. Prescribed histories do not identify or validate cultivar phenology. |
+| Agent A, W4-81–84 | Admitted four-pool material/rate contract; executable reference and reflected oracle; isolated C++/CLI; frozen trajectories, budgets, failure cases and local HTML report | Closed declared carbon/water/mass bookkeeping and bounded numerical verification under prescribed exchange. No empirical fitting, complete tissue composition, endogenous hydraulics or A2-012 reconstruction. |
+| Agent B, W4-85–88 | Finite explicit graph/event contract; independent lifecycle reference; isolated C++/CLI; capacity diagnosis and conditional replay report | Prescribed inventory accounting, not predictive cultivar phenology. Opening uncertainty, lifetime set, standing counts and exits remain distinct. |
 
-Each coordinator may dispatch up to **12 active Sol subagents**, excluding itself and including reviewers/descendants, subject to the actual runtime limit. This new request replaces the earlier eleven-worker ceiling for these new assignments. Start workers at medium; use high independent review for consequential scientific/numerical questions. A exclusively integrates main, roadmap and shared registration; B owns separate inventory-only paths and supplies reviewed commits. Initially allow one heavyweight native job per team, with coordinated resource bounds.
+[Derived-fruit report](../examples/research/derived_fruit/report/index.html) · [A handoff](handoffs/W4_DERIVED_FRUIT.md) · [Architecture report](../examples/research/development_topology/report/index.html) · [B handoff](handoffs/W4_DEVELOPMENT_TOPOLOGY.md)
 
-Both tracks have an executable first increment without relying on private measurements. A's reduced chemistry uses explicit authored closures, physically consistent constituent masses and independently checked boundary budgets; unknown A2-012 V27 is excluded, not invented. B's explicit finite inventory separates capacity, created IDs, fruit set and standing fruit, with opening-history and exit semantics. Its synthetic scenarios are not fits to exposed dwarf totals. No default changes, inter-module coupling, Unity release or new depth campaign are included.
+The exact joint native source is 9fb08061e506f8506f208c44fc0509448b5a5e40. MSVC Release and clang-cl Release each passed 209/209 CTests. Targeted MSVC Debug AddressSanitizer passed 22/22, including both research CLIs. Independent numerical supplements passed 14 cases per build; all 18 nominal fruit outputs are byte-identical across the three builds. Each Release also passed 100 independent CLI probes and 45 baseline/state tests with zero skips, preserving all 1,572 frozen F/B/S hashes and 93 C ABI export pairs. Exact build, source, environment and evidence pins are in the handoffs. Private research binaries are available; installed release packages were preserved.
 
-W4-77–80 are read-only source evidence for the new derived model, not gates that must first be cleared. Their original reconstruction claims remain held. Public datasets remain exposed. Reference/numerical acceptance and any future biological prediction require distinct decisions. Full launch files specify actual outputs, tests, independent review, ownership and delivery gates.
+The final derived-fruit report is source 34b5d05 / publication 2f4783b, independently accepted by science ad3c882 and engineering 645d8b2. The report distinguishes modeled constituent dry/fresh mass from laboratory assays, author choices from source facts, and open gas exchange from the sealed enclosing test. Its final Windows CLI also passes from the real Hungarian project path with default CP1252 or strict ASCII console encoding. Earlier draft artifacts and failed build receipts are retained in history.
+
+A used nine unique Sol workers, peak eight active, with no descendants; B reports seven unique workers, peak six. Initial implementation used medium reasoning and consequential independent reviews used high. A alone integrated shared main, roadmap and registration. Native jobs were serialized within each team, with at most two combined and four compilation threads per team. All native and Unity workloads are released. No RAM drive, machine setting, installed-binary replacement, new depth campaign or Unity release occurred.
+
+Remaining work is the existing 13 held and four planned tasks, governed by their original named evidence and admission gates. All 23 registered empirical cohorts remain exposed, with zero new blind cohorts. Numerical closure does not clear W4-75, W4-77–80, original BIO, A2-014, Twiggy paired-internode or exact-publication-run claims. Future predictive admission needs its own matched opening state, forcing, observation mapping and independent evidence. These new modules are uncoupled and do not change default physiology or Unity.
 
 ### Reviewed model correction and bounded full-fruit delivery
 
