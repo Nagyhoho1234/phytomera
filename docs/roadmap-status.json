@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T08:17:32.0146351+01:00",
-    "source_revision":  "Integration 973d30f: execution 748f171, streaming 820428a; accepted 3D player 72a4cad; depth-5 external cd01df4",
+    "updated_at":  "2026-12-03T08:29:43.2752673+01:00",
+    "source_revision":  "Fine import 820428a verified in player 86ca287; execution through 14bd2b3 pending Windows launcher correction",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Depth 5 is running externally; matched conclusions await final audited evidence. Native research run/cancel/load and complete fine-result streaming are integrated on main. Worker managed/native smoke checks passed, including a complete 404 MB depth-4 result. Independent Unity/player validation and a new package are in progress. The earlier accepted 3D player remains available.",
+    "current_summary":  "Depth 5 is running externally. Complete fine-result import (W4-62) is accepted: the IL2CPP player opened the full depth-4 result and independent readback matched every committed day, organ and event. Native scenario execution is integrated, but release validation exposed an IL2CPP process-launch limitation; a Windows-native launcher is being implemented and independently reviewed before W4-61/63 acceptance.",
     "current_gates":  [
                           "W4-51/52: external depth-5 execution is active. Review its final resource plan, durable evidence, and matched depth-4/5 magnitude, direction and event histories.",
                           "W4-61/62/63: integrate native research execution and complete fine-result import, then independently verify and package the Unity workflow. Original empirical BIO promotion remains W4-31/32/35."
@@ -2675,20 +2675,30 @@
                                             "W4-59",
                                             "W4-46"
                                         ],
-                         "summary":  "Implemented and merged at 748f171: scenario file execution via the pinned C++ CLI, separate package runtime, cancellation, semantic input/output matching and automatic result display. Worker managed checks include real plant DAT 0 and controlled depth-1 DAT 1. Independent Unity/player acceptance pending.",
+                         "summary":  "Scenario run/cancel/load code and semantic/native-build checks are integrated through 14bd2b3, with managed native smokes passed. Actual IL2CPP rejects the managed process API. A direct Windows launcher is being implemented and reviewed at high reasoning before packaged execution acceptance.",
                          "gate":  "Verified executable identity, bounded execution, safe cancellation, immutable successful results and baseline compatibility; no empirical promotion."
                      },
                      {
                          "id":  "W4-62",
                          "wave":  "wave-4",
                          "title":  "Open complete fine-resolution results in Unity",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Sol medium importer implementation",
                          "depends_on":  [
                                             "W4-59"
                                         ],
-                         "summary":  "Streaming importer merged through 820428a. A complete accepted 404,042,835-byte depth-4 result opened with matching digests, events and native stock/geometry checks. Managed suite peak was about 146 MB; real Unity/player verification remains pending.",
-                         "gate":  "Real accepted depth-4 result loads with bounded memory, equivalent displayed states and provenance; malformed and oversized inputs fail cleanly."
+                         "summary":  "Accepted streaming source 820428a in actual IL2CPP player 86ca287: full 404,042,835-byte depth-4 LOD archive opened through DAT 80, displayed/exported DAT 28, exit 0. Independent raw/gzip readback matched 81 daily, 5,350 organ and 204 event rows per representation. Actual player peak working set 461 MB; all twelve depth-4 direct imports also passed managed checks.",
+                         "gate":  "Real accepted depth-4 result loads with bounded memory, equivalent displayed states and provenance; malformed and oversized inputs fail cleanly.",
+                         "links":  [
+                                       {
+                                           "label":  "Full fine-result import handoff",
+                                           "href":  "handoffs/W4_RESEARCH_FINE_IMPORT.md"
+                                       },
+                                       {
+                                           "label":  "Independent player receipt",
+                                           "href":  "file:///E:/cropsim_wt/research-execution-acceptance/out/release-initial/fine-provisional/result.json"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-63",

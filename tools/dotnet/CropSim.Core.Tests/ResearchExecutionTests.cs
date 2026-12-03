@@ -137,28 +137,43 @@ static class ResearchExecutionTests
                     catch (OperationCanceledException) { }
                 }
             }));
+            check("research process closes launch handles on Windows startup failure", () => WithFiles(directory =>
+            {
+                var args = ProcessProbe(directory, "exit 17");
+                args.FileName = Path.Combine(directory, "missing.exe");
+                var failure = Throws<IOException>(() => ResearchExecutionProcess.Run(args, CancellationToken.None));
+                Assert(failure.Message.Contains("Windows error 2"), "Windows startup diagnostic was lost");
+                using var owner = Process.GetCurrentProcess();
+                int handlesBefore = owner.HandleCount;
+                for (int i = 0; i < 64; i++)
+                    Throws<IOException>(() => ResearchExecutionProcess.Run(args, CancellationToken.None));
+                owner.Refresh();
+                Assert(owner.HandleCount <= handlesBefore + 16, "failed startup leaked owned handles");
+            }));
         }
         string runtimeDir = Environment.GetEnvironmentVariable(ResearchExecutionRuntime.EditorDirectoryVariable);
         if (!string.IsNullOrEmpty(runtimeDir))
             check("verified plant and controlled native research publish complete bounded outputs", () => WithFiles(directory =>
             {
+                string runtimeCopy = Path.Combine(directory, "verified runtime");
+                ResearchExecutionRuntime.CopyVerified(runtimeDir, runtimeCopy);
                 string plant = Path.Combine(directory, "plant defaults.json");
                 var plantScenario = JObject.Parse(File.ReadAllText(Example("w4_plant_v1.json")));
                 ((JObject)plantScenario["initial"]).Remove("reserve_ch2o_mg");
                 ((JObject)plantScenario["provenance"]).Remove("/initial/reserve_ch2o_mg");
                 File.WriteAllText(plant, plantScenario.ToString(), new UTF8Encoding(false));
-                using var first = ResearchExecution.Prepare(runtimeDir, plant, 0, directory, CancellationToken.None);
+                using var first = ResearchExecution.Prepare(runtimeCopy, plant, 0, directory, CancellationToken.None);
                 VerifyPublication(first, plant, 0, ResearchRunImporter.PlantFormat);
                 string controlled = Path.Combine(directory, "controlled depth1.json");
                 var testScenario = JObject.Parse(File.ReadAllText(Example("w4_controlled_v1.json")));
                 testScenario["initial"]["subdivision_depth"] = 1;
                 File.WriteAllText(controlled, testScenario.ToString(), new UTF8Encoding(false));
-                using var second = ResearchExecution.Prepare(runtimeDir, controlled, 1, directory, CancellationToken.None);
+                using var second = ResearchExecution.Prepare(runtimeCopy, controlled, 1, directory, CancellationToken.None);
                 VerifyPublication(second, controlled, 1, ResearchRunImporter.ControlledFormat);
                 var invalid = (JObject)plantScenario["days"][0];
                 invalid.Remove("mean_temperature_c");
                 File.WriteAllText(plant, plantScenario.ToString(), new UTF8Encoding(false));
-                var failure = Throws<IOException>(() => ResearchExecution.Prepare(runtimeDir, plant, 0,
+                var failure = Throws<IOException>(() => ResearchExecution.Prepare(runtimeCopy, plant, 0,
                     directory, CancellationToken.None));
                 Assert(failure.Message.Contains("exited with code") && failure.Message.Contains("mean_temperature_c"),
                     "native scenario rejection lost its exit diagnostics");
