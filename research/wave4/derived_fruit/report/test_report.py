@@ -164,6 +164,18 @@ class EvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "differ from the frozen pin"):
                 verify_group(group)
 
+    def test_historical_shared_build_pin_uses_git_blob(self):
+        blob = b"tested CMake registration"
+        path = "tests/CMakeLists.txt"
+        group = {"revision": "a" * 40, "sha256": {path: digest(blob)}}
+        module = "research.wave4.derived_fruit.report.evidence"
+        with patch(module + ".git", return_value=blob), patch(module + ".read") as read:
+            verify_group(group, historical=(path,))
+            read.assert_not_called()
+            group["sha256"][path] = digest(b"changed")
+            with self.assertRaisesRegex(ValueError, "differ from the frozen pin"):
+                verify_group(group, historical=(path,))
+
     def test_short_revision_and_missing_required_path_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "full Git commit"):
             verify_group({"revision": "abc123", "sha256": {"evidence.json": "digest"}})

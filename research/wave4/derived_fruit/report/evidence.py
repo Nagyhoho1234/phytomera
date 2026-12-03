@@ -101,7 +101,7 @@ def tracked(revision, *directories):
     return set(git("ls-tree", "-r", "--name-only", revision, "--", *directories).decode().splitlines())
 
 
-def verify_group(group, required=()):
+def verify_group(group, required=(), historical=()):
     revision = group["revision"]
     if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("Evidence revisions require full Git commit SHAs")
@@ -111,8 +111,9 @@ def verify_group(group, required=()):
     if not isinstance(files, dict) or not files or not set(required) <= files.keys():
         raise ValueError(f"Incomplete evidence path pins for {revision}")
     for path, expected in sorted(files.items()):
-        actual = read(path)
-        if digest(actual) != expected or actual != git("show", f"{revision}:{path}"):
+        local_name(path)
+        blob = git("show", f"{revision}:{path}")
+        if digest(blob) != expected or (path not in historical and read(path) != blob):
             raise ValueError(f"Evidence bytes differ from the frozen pin: {revision}:{path}")
 
 

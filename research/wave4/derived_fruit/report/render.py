@@ -148,6 +148,13 @@ def budget_table(checked):
                   "Allowed error", "Fraction of limit"), rows)
 
 
+def reservoir_table(reservoirs):
+    channels = ("time_min", "oxygen_umol", "carbon_dioxide_umol", "total_mass_g", "carbon_umol",
+                "mass_residual_g", "carbon_residual_umol")
+    return table(("Time (min)", "O₂ (µmol)", "CO₂ (µmol)", "Mass (g)", "Carbon (µmol C)", "Mass residual (g)",
+                  "Carbon residual (µmol C)"), ([row[channel] for channel in channels] for row in reservoirs))
+
+
 def worst(metrics):
     if not metrics:
         return None
@@ -283,10 +290,7 @@ def reference_report(trajectories, verification):
             "and balance. The independent integral includes the relevant solvent, reaction and gas "
             "contributions. A dry opening has no elapsed balance window.</p>" + budget_table(cases) +
             "<h3>Sealed oxidation with enclosing gas reservoirs</h3>" +
-            table(("Time (min)", "O₂ (µmol)", "CO₂ (µmol)", "Mass (g)", "Carbon (µmol C)", "Mass residual (g)",
-                   "Carbon residual (µmol C)"),
-                  ((r["time_min"], r["oxygen_umol"], r["carbon_dioxide_umol"], r["total_mass_g"], r["carbon_umol"],
-                    r["mass_residual_g"], r["carbon_residual_umol"]) for r in reservoirs))),
+            reservoir_table(reservoirs)),
         "numerics": numerical_checks(verification),
         "failures": failures(verification),
     }
@@ -300,16 +304,22 @@ def native_report(manifest, trajectories, verification):
     results = []
     failures = []
     for compiler, build in manifest["builds"].items():
-        run = verification[compiler]
+        run = verification["builds"][compiler]
         rows = []
         for case, checked in run["cases"].items():
             native = trajectories[compiler][case]
             rows.append((case, native["status"], native["rows"][-1]["time_min"], checked["rows_checked"],
-                         checked["events_checked"], checked["checked_windows"], worst(checked["metrics"])))
+                         checked["events_checked"], checked["checked_windows"], worst(checked["metrics"]),
+                         worst(checked["python_reference_metrics"])))
         results.append(
-            f"<h3>{esc(compiler)}</h3>" + detail("Executed build fingerprint", json_block(build)) +
+            f"<h3>{esc(compiler)}</h3>"
+            f'<p>{run["cli_processes"]} CLI invocations and {run["same_runtime_byte_replay_cases"]} '
+            'successful same-build byte replays.</p>' + detail("Executed build fingerprint", json_block(build)) +
             table(("Fixture", "Disposition", "Final time (min)", "Compared rows", "Events", "Budget windows",
-                   "Worst fraction of limit"), rows) +
+                   "Worst independent error / limit", "Worst reference error / limit"), rows) +
+            detail("Independent native stock-change budgets", budget_table(run["cases"])) +
+            detail("Sealed oxidation with enclosing gas reservoirs",
+                   reservoir_table(trajectories[compiler]["sealed_oxidation_enlarged_boundary"])) +
             detail("Sampling-grid parity", json_block(run["sampling_grid_independence"])) +
             detail("Dimensional checks", json_block(run["dimensions"]))
         )
@@ -317,6 +327,15 @@ def native_report(manifest, trajectories, verification):
             f"<h3>{esc(compiler)}</h3>" + detail("Invalid requests", json_block(run["invalid_requests"])) +
             detail("Deliberate failures and artifact custody", json_block(run["artifact_custody"]))
         )
+    cross = []
+    for pair in verification["compiler_parity"]:
+        matches = sum(case["identical_parsed_rows"] for case in pair["cases"].values())
+        largest = max(worst(case["maximum_errors"]) for case in pair["cases"].values())
+        cross.append((" and ".join(pair["builds"]), pair["comparisons"], pair["rows_checked"], matches, largest))
+    if cross:
+        results.append("<h3>Cross-build comparisons</h3>" +
+                       table(("Build pair", "Fixtures", "Rows", "Identical parsed trajectories",
+                              "Worst error / limit"), cross))
     return (
         ("Native parity", "<p>Each compiler’s native traces are compared with the frozen reference. "
          "The comparison covers constituent states, projections, accepted fluxes, sided rates, "
@@ -333,6 +352,8 @@ def release_custody(manifest, reference_manifest, native_manifest):
     return (
         "<p>Open the evidence next to the report in the repository checkout. "
         f'{report_link(REPORT + "/manifest.json")}</p>'
+        "<p>The recorded Git revision identifies the build-time bytes of shared files. The links open the "
+        "corresponding files in this checkout.</p>"
         + "".join(groups)
         + detail("Reference input and output pins", json_block(reference_manifest))
         + detail("Native builds, input pins and output hashes", json_block(native_manifest))
