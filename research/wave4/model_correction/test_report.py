@@ -3,8 +3,10 @@
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import tempfile
 import unittest
@@ -17,7 +19,7 @@ class ReportTest(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
+        self.root = Path(temporary.name).resolve()
         self.repo = self.root / "repo"
         self.archive = self.root / "archive"
         self.output = self.repo / "example" / "report"
@@ -34,14 +36,23 @@ class ReportTest(unittest.TestCase):
             artifacts.append({"id": role, "role": role, "root": "archive" if external else "repo",
                               "path": path.name, "sha256": hashlib.sha256(payload).hexdigest(),
                               "size_bytes": len(payload)})
+        self._git("init", "--quiet")
+        self._git("add", ".")
+        self._commit("Fixture evidence")
+        revision = self._git("rev-parse", "HEAD")
+        for artifact in artifacts:
+            if artifact["root"] == "repo":
+                artifact["revision"] = revision
         self.data = {
             "schema_version": 1,
             "artifacts": artifacts,
             "candidates": [
                 {"id": "candidate", "endpoint": "Fixture & endpoint", "source": "Fixture crop",
-                 "revision": "a" * 40, "disposition": "selected", "decision": "Fixture decision"},
+                 "revision": revision, "disposition": "selected", "decision": "Fixture decision",
+                 "evidence": ["result"]},
                 {"id": "discarded", "endpoint": "Fixture & endpoint", "source": "Fixture crop",
-                 "revision": "b" * 40, "disposition": "rejected", "decision": "Rejected fixture"},
+                 "revision": revision, "disposition": "rejected", "decision": "Rejected fixture",
+                 "evidence": ["result"]},
             ],
             "assessments": [
                 {"id": "retro", "kind": "retrospective_transfer", "status": "reported",
@@ -69,6 +80,15 @@ class ReportTest(unittest.TestCase):
             ],
             "reproduction": ["python -m research.wave4.model_correction.report --help <fixture>"],
         }
+
+    def _git(self, *args):
+        return subprocess.run(
+            ["git", "-C", str(self.repo), *args], check=True, capture_output=True, text=True,
+        ).stdout.strip()
+
+    def _commit(self, message):
+        self._git("-c", "user.name=Report Test", "-c", "user.email=report-test@localhost",
+                  "commit", "--quiet", "--allow-empty", "-m", message)
 
     def _run(self, **kwargs):
         self.input.write_text(json.dumps(self.data), encoding="utf-8")
@@ -116,31 +136,96 @@ class ReportTest(unittest.TestCase):
         self.assertFalse(self.output.exists())
 
     def test_artifact_must_match_optional_pinned_git_blob(self):
-        def git(*args):
-            return subprocess.run(
-                ["git", "-C", str(self.repo), *args], check=True, capture_output=True, text=True,
-            ).stdout.strip()
-
-        git("init", "--quiet")
         artifact = self.data["artifacts"][0]
-        git("add", "--", artifact["path"])
-        git("-c", "user.name=Report Test", "-c", "user.email=report-test@localhost",
-            "commit", "--quiet", "-m", "Fixture evidence")
-        artifact["revision"] = git("rev-parse", "HEAD")
-        self._run()
         alternative = b"changed contract"
         (self.repo / artifact["path"]).write_bytes(alternative)
         artifact.update(sha256=hashlib.sha256(alternative).hexdigest(), size_bytes=len(alternative))
         with self.assertRaisesRegex(ValueError, "Git blob identity mismatch"):
             self._run()
 
+    def test_candidate_requires_existing_commit_and_evidence_at_that_revision(self):
+        candidate = self.data["candidates"][0]
+        original = candidate["revision"]
+        blob = self._git("rev-parse", f'{original}:{self.data["artifacts"][0]["path"]}')
+        for invalid in ("0" * 40, blob):
+            candidate["revision"] = invalid
+            with self.subTest(revision=invalid), self.assertRaisesRegex(ValueError, "available Git commit"):
+                self._run()
+        self._commit("Same artifacts at independent snapshot")
+        candidate["revision"] = self._git("rev-parse", "HEAD")
+        with self.assertRaisesRegex(ValueError, "requires an implementation, calibration or result pin at"):
+            self._run()
+        self.assertFalse(self.output.exists())
+
+    def test_reported_assessment_requires_candidate_evidence_reference(self):
+        candidate = self.data["candidates"][0]
+        candidate["evidence"] = ["calibration"]
+        with self.assertRaisesRegex(ValueError, "must reference evidence pinned to its candidate"):
+            self._run()
+        self.data["assessments"][0]["evidence"].append("calibration")
+        self._run()
+
+    def test_candidate_implementation_and_assessed_results_can_have_distinct_commits(self):
+        artifacts = {row["id"]: row for row in self.data["artifacts"]}
+        artifacts["native"].update(id="implementation", role="implementation")
+        for candidate in self.data["candidates"]:
+            candidate["evidence"] = ["implementation"]
+        self._commit("Assessment snapshot after the candidate freeze")
+        artifacts["result"]["revision"] = self._git("rev-parse", "HEAD")
+        self.data["assessments"][0]["evidence"].append("implementation")
+        self._run()
+        self._run(check=True)
+
     def test_output_cannot_replace_evidence_or_envelope(self):
         self.output.mkdir(parents=True)
         self.input = self.output / "index.html"
-        with self.assertRaisesRegex(ValueError, "overlaps evidence"):
+        with self.assertRaisesRegex(ValueError, "output directory already exists"):
             self._run()
         self.assertEqual(json.loads(self.input.read_bytes()), self.data)
         self.assertFalse((self.output / "custody.json").exists())
+
+    def test_build_rejects_existing_output_and_preserves_every_file(self):
+        unrelated = self.root / "historical-report"
+        unrelated.mkdir()
+        marker = unrelated / "index.html"
+        marker.write_bytes(b"pre-existing unrelated index")
+        with self.assertRaisesRegex(ValueError, "output directory already exists"):
+            self._run(output=unrelated)
+        self.assertEqual(list(unrelated.iterdir()), [marker])
+        self.assertEqual(marker.read_bytes(), b"pre-existing unrelated index")
+
+        self._run()
+        original = {name: (self.output / name).read_bytes() for name in OUTPUTS}
+        with self.assertRaisesRegex(ValueError, "output directory already exists"):
+            self._run()
+        self.assertEqual({name: (self.output / name).read_bytes() for name in OUTPUTS}, original)
+
+    def test_rejects_redirected_output_and_missing_child_under_redirect(self):
+        target = self.root / "junction-target"
+        target.mkdir()
+        marker = target / "index.html"
+        marker.write_bytes(b"protected index")
+        link = self.root / "redirect"
+        if os.name == "nt":
+            link_quoted = str(link).replace("'", "''")
+            target_quoted = str(target).replace("'", "''")
+            subprocess.run(
+                ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+                 f"New-Item -ItemType Junction -Path '{link_quoted}' -Target '{target_quoted}' | Out-Null"],
+                check=True, capture_output=True,
+            )
+            self.assertTrue(link.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+            self.addCleanup(link.rmdir)
+        else:
+            link.symlink_to(target, target_is_directory=True)
+            self.addCleanup(link.unlink)
+        for output in (link, link / "new-child"):
+            with self.subTest(output=output), self.assertRaisesRegex(ValueError, "redirected report output"):
+                self._run(output=output)
+        with self.assertRaisesRegex(ValueError, "redirected report output"):
+            self._run(output=link, check=True)
+        self.assertEqual(list(target.iterdir()), [marker])
+        self.assertEqual(marker.read_bytes(), b"protected index")
 
     def test_unsafe_artifact_path_and_duplicate_json_key(self):
         self.data["artifacts"][0]["path"] = "../contract & file.json"
@@ -195,7 +280,7 @@ class ReportTest(unittest.TestCase):
         assessment.update(kind="numerical_parity", prior_exposure=None, residuals=[])
         with self.assertRaisesRegex(ValueError, "requires a native witness"):
             self._run()
-        assessment["evidence"] = ["native"]
+        assessment["evidence"] = ["result", "native"]
         self._run()
 
 

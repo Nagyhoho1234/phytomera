@@ -10,21 +10,21 @@ assessment and source reconstruction are recorded in the accompanying reviews.
 ## Reproduce the report
 
 Use Python 3.10 or later from the repository root. Git is required for
-artifacts pinned to repository revisions. Restore the named roots and
+candidate commits and repository artifact pins. Restore the named roots and
 immutable input files specified in the reviewed evidence envelope.
 
 ```powershell
-python -m research.wave4.model_correction.report --input examples/research/model_correction/report/evidence.json --output examples/research/model_correction/report --evidence-root "project=E:/Paradicsom_fejlődés"
+python -m research.wave4.model_correction.report --input examples/research/model_correction/report/evidence.json --output out/model-correction-report-replay --link-dir examples/research/model_correction/report --evidence-root "project=E:/Paradicsom_fejlődés"
 python -m research.wave4.model_correction.report --input examples/research/model_correction/report/evidence.json --output examples/research/model_correction/report --evidence-root "project=E:/Paradicsom_fejlődés" --check
 python -m unittest -v research.wave4.model_correction.test_report
 ```
 
-The commands use the intended publication path. The evidence envelope is
-assembled when the reviewed endpoint results are available. For a replay into
-a scratch directory with byte-identical HTML links, set `--output` to that
-directory and set `--link-dir examples/research/model_correction/report`.
-To compare the published files without writing, use `--check` with the
-publication directory as the output directory.
+The evidence envelope is assembled when the reviewed endpoint results are
+available. Use a fresh directory for every build. The logical publication
+directory passed via `--link-dir` keeps the replay's HTML links byte-identical
+to the published report. The `--check` command compares existing files
+without writing. Supply canonical output paths if the working path includes
+a symlink or Windows junction.
 
 The generated files are `index.html`, `scores.json`, `residuals.csv` and
 `custody.json`. The custody manifest records the report envelope hash, tool
@@ -43,27 +43,30 @@ commands as evidence.
 | Record | Fields |
 |---|---|
 | Artifact | `id`, `role`, `root`, `path`, `sha256`, `size_bytes`, optional `revision` |
-| Candidate | `id`, `endpoint`, `source`, `revision`, `disposition`, `decision` |
+| Candidate | `id`, `endpoint`, `source`, `revision`, `disposition`, `decision`, `evidence` |
 | Assessment | `id`, `kind`, `status`, `candidate`, `endpoint`, `cohort`, `grouping`, `selection`, `prior_exposure`, `scope`, `finding`, `evidence`, `metrics`, `residuals` |
 | Metric | `metric`, `group`, `value`, `unit`, `n`, optional `criterion` and `met` together |
 | Residual | `sample`, `group`, `unit`, `observed`, `predicted`, `source_ref`, optional `in_support` and `reason` |
 
 Use unique lowercase IDs with digits, hyphens, underscores or periods.
-Artifact roles are `contract`, `exposure`, `calibration`, `input`, `result`,
-`review`, and `native`. Include the frozen contract and exposure register in
-every envelope. Use forward-slash paths relative to their declared named
-roots. `repo` is the repository root. Add external roots via
+Artifact roles are `contract`, `exposure`, `implementation`, `calibration`,
+`input`, `result`, `review`, and `native`. Include the frozen contract and
+exposure register in every envelope. Use forward-slash paths relative to
+their declared named roots. `repo` is the repository root. Add external roots via
 `--evidence-root NAME=PATH`. Repository artifacts may name a full lowercase
 Git revision, in which case both the file and the Git blob must match the pin.
 Provide calibration manifests, model results, review receipts and input
 archives as separate artifacts when available.
 
-Provide candidate revisions as full lowercase Git commits. Candidate
+Provide candidate revisions as full lowercase Git commits available in the
+repository. Each candidate evidence list includes an implementation,
+calibration or result artifact pinned to that exact revision. Candidate
 dispositions are `baseline`, `candidate`, `selected`, `rejected` and `held`.
 Use the decision field to preserve the reasons for selections, rejections,
-and holds. Each assessment refers to a matching candidate by ID or uses
-`null` when the assessment is pending or unsupported. The evidence list
-contains artifact IDs.
+and holds. Each reported assessment refers to a matching candidate by ID
+and cites at least one of its exact-revision artifacts. Pending or
+unsupported assessments may use `null` for the candidate. Evidence lists
+contain artifact IDs. Pin measured result artifacts to their own Git revisions.
 
 | Assessment kind | Requirements for reported results |
 |---|---|
