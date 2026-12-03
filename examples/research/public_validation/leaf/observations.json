@@ -1,0 +1,1058 @@
+{
+  "archive": {
+    "path": "w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_9hyv69sm82-1.zip",
+    "sha256": "2cbe3ab35aea801321aa00d999addb8bb7b7343436e02c76fc982ec3b63ee332",
+    "size_bytes": 33125920
+  },
+  "calibration_rows": [],
+  "dictionary_member": {
+    "path": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/Info.xlsx",
+    "sha256": "e762ef90576847fcacd7e6cd073187f7a3099177118fd88ced6769edc4179e1b",
+    "size_bytes": 8764
+  },
+  "doi": "10.17632/9hyv69sm82.1",
+  "evaluation_rows": [
+    {
+      "area_m2": "0.014206999999999999",
+      "dap": 46,
+      "dry_weight_g": "0.08",
+      "dry_weight_percent_as_reported": "3.6040000000000001",
+      "fresh_weight_g": "2.2200000000000002",
+      "fresh_weight_percent_as_reported": "96.396000000000001",
+      "group": "DAP46/Extra1",
+      "leaf": "a",
+      "plant": "Extra1",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/a",
+      "source_row": 2
+    },
+    {
+      "area_m2": "0.010916",
+      "dap": 46,
+      "dry_weight_g": "0.02",
+      "dry_weight_percent_as_reported": "0.69",
+      "fresh_weight_g": "2.9",
+      "fresh_weight_percent_as_reported": "99.31",
+      "group": "DAP46/Extra1",
+      "leaf": "b",
+      "plant": "Extra1",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/b",
+      "source_row": 3
+    },
+    {
+      "area_m2": "0.015654999999999999",
+      "dap": 46,
+      "dry_weight_g": "0.11",
+      "dry_weight_percent_as_reported": "3.8460000000000001",
+      "fresh_weight_g": "2.86",
+      "fresh_weight_percent_as_reported": "96.153999999999996",
+      "group": "DAP46/Extra1",
+      "leaf": "c",
+      "plant": "Extra1",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/c",
+      "source_row": 4
+    },
+    {
+      "area_m2": "0.011244000000000001",
+      "dap": 46,
+      "dry_weight_g": "0.06",
+      "dry_weight_percent_as_reported": "2.1429999999999998",
+      "fresh_weight_g": "2.8",
+      "fresh_weight_percent_as_reported": "97.856999999999999",
+      "group": "DAP46/Extra1",
+      "leaf": "d",
+      "plant": "Extra1",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/d",
+      "source_row": 5
+    },
+    {
+      "area_m2": "0.010044000000000001",
+      "dap": 46,
+      "dry_weight_g": "0.18",
+      "dry_weight_percent_as_reported": "6.2279999999999998",
+      "fresh_weight_g": "2.89",
+      "fresh_weight_percent_as_reported": "93.772000000000006",
+      "group": "DAP46/Extra1",
+      "leaf": "e",
+      "plant": "Extra1",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/e",
+      "source_row": 6
+    },
+    {
+      "area_m2": "0.010658000000000001",
+      "dap": 46,
+      "dry_weight_g": "0.02",
+      "dry_weight_percent_as_reported": "1.105",
+      "fresh_weight_g": "1.81",
+      "fresh_weight_percent_as_reported": "98.894999999999996",
+      "group": "DAP46/Extra1",
+      "leaf": "f",
+      "plant": "Extra1",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/f",
+      "source_row": 7
+    },
+    {
+      "area_m2": "0.015011",
+      "dap": 46,
+      "dry_weight_g": "0.16",
+      "dry_weight_percent_as_reported": "8.7430000000000003",
+      "fresh_weight_g": "1.83",
+      "fresh_weight_percent_as_reported": "91.257000000000005",
+      "group": "DAP46/Extra2",
+      "leaf": "a",
+      "plant": "Extra2",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra2/a",
+      "source_row": 8
+    },
+    {
+      "area_m2": "0.011039999999999999",
+      "dap": 46,
+      "dry_weight_g": "0.28000000000000003",
+      "dry_weight_percent_as_reported": "9.6549999999999994",
+      "fresh_weight_g": "2.9",
+      "fresh_weight_percent_as_reported": "90.344999999999999",
+      "group": "DAP46/Extra2",
+      "leaf": "b",
+      "plant": "Extra2",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra2/b",
+      "source_row": 9
+    },
+    {
+      "area_m2": "0.011091",
+      "dap": 46,
+      "dry_weight_g": "0.17",
+      "dry_weight_percent_as_reported": "5.8019999999999996",
+      "fresh_weight_g": "2.93",
+      "fresh_weight_percent_as_reported": "94.197999999999993",
+      "group": "DAP46/Extra2",
+      "leaf": "c",
+      "plant": "Extra2",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra2/c",
+      "source_row": 10
+    },
+    {
+      "area_m2": "0.0080940000000000005",
+      "dap": 46,
+      "dry_weight_g": "0.55000000000000004",
+      "dry_weight_percent_as_reported": "14.706",
+      "fresh_weight_g": "3.74",
+      "fresh_weight_percent_as_reported": "85.293999999999997",
+      "group": "DAP46/Extra2",
+      "leaf": "d",
+      "plant": "Extra2",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra2/d",
+      "source_row": 11
+    },
+    {
+      "area_m2": "0.0065550000000000001",
+      "dap": 46,
+      "dry_weight_g": "0.09",
+      "dry_weight_percent_as_reported": "3.6589999999999998",
+      "fresh_weight_g": "2.46",
+      "fresh_weight_percent_as_reported": "96.340999999999994",
+      "group": "DAP46/Extra2",
+      "leaf": "e",
+      "plant": "Extra2",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra2/e",
+      "source_row": 12
+    },
+    {
+      "area_m2": "0.011181",
+      "dap": 46,
+      "dry_weight_g": "0.070000000000000007",
+      "dry_weight_percent_as_reported": "2.8340000000000001",
+      "fresh_weight_g": "2.4700000000000002",
+      "fresh_weight_percent_as_reported": "97.165999999999997",
+      "group": "DAP46/Extra3",
+      "leaf": "a",
+      "plant": "Extra3",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra3/a",
+      "source_row": 13
+    },
+    {
+      "area_m2": "0.01059",
+      "dap": 46,
+      "dry_weight_g": "0.070000000000000007",
+      "dry_weight_percent_as_reported": "2.194",
+      "fresh_weight_g": "3.19",
+      "fresh_weight_percent_as_reported": "97.805999999999997",
+      "group": "DAP46/Extra3",
+      "leaf": "b",
+      "plant": "Extra3",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra3/b",
+      "source_row": 14
+    },
+    {
+      "area_m2": "0.011691999999999999",
+      "dap": 46,
+      "dry_weight_g": "0.37",
+      "dry_weight_percent_as_reported": "9.7629999999999999",
+      "fresh_weight_g": "3.79",
+      "fresh_weight_percent_as_reported": "90.236999999999995",
+      "group": "DAP46/Extra3",
+      "leaf": "c",
+      "plant": "Extra3",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra3/c",
+      "source_row": 15
+    },
+    {
+      "area_m2": "0.011016",
+      "dap": 46,
+      "dry_weight_g": "0.15",
+      "dry_weight_percent_as_reported": "5.6820000000000004",
+      "fresh_weight_g": "2.64",
+      "fresh_weight_percent_as_reported": "94.317999999999998",
+      "group": "DAP46/Extra3",
+      "leaf": "d",
+      "plant": "Extra3",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra3/d",
+      "source_row": 16
+    },
+    {
+      "area_m2": "0.0092350000000000002",
+      "dap": 46,
+      "dry_weight_g": "0.21",
+      "dry_weight_percent_as_reported": "7.1920000000000002",
+      "fresh_weight_g": "2.92",
+      "fresh_weight_percent_as_reported": "92.808000000000007",
+      "group": "DAP46/Extra3",
+      "leaf": "e",
+      "plant": "Extra3",
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra3/e",
+      "source_row": 17
+    },
+    {
+      "area_m2": "0.076452000000000006",
+      "dap": 57,
+      "dry_weight_g": "1.55",
+      "dry_weight_percent_as_reported": "7.9279999999999999",
+      "fresh_weight_g": "19.55",
+      "fresh_weight_percent_as_reported": "92.072000000000003",
+      "group": "DAP57/A8",
+      "leaf": "a",
+      "plant": "A8",
+      "role": "evaluation",
+      "sample_id": "DAP57/A8/a",
+      "source_row": 18
+    },
+    {
+      "area_m2": "0.045434000000000002",
+      "dap": 57,
+      "dry_weight_g": "0.95",
+      "dry_weight_percent_as_reported": "9.6639999999999997",
+      "fresh_weight_g": "9.83",
+      "fresh_weight_percent_as_reported": "90.335999999999999",
+      "group": "DAP57/A8",
+      "leaf": "b",
+      "plant": "A8",
+      "role": "evaluation",
+      "sample_id": "DAP57/A8/b",
+      "source_row": 19
+    },
+    {
+      "area_m2": "0.012272",
+      "dap": 57,
+      "dry_weight_g": "0.3",
+      "dry_weight_percent_as_reported": "6.1219999999999999",
+      "fresh_weight_g": "4.9000000000000004",
+      "fresh_weight_percent_as_reported": "93.878",
+      "group": "DAP57/A8",
+      "leaf": "c",
+      "plant": "A8",
+      "role": "evaluation",
+      "sample_id": "DAP57/A8/c",
+      "source_row": 20
+    },
+    {
+      "area_m2": "0.066542000000000004",
+      "dap": 57,
+      "dry_weight_g": "1.25",
+      "dry_weight_percent_as_reported": "6.8120000000000003",
+      "fresh_weight_g": "18.350000000000001",
+      "fresh_weight_percent_as_reported": "93.188000000000002",
+      "group": "DAP57/A9",
+      "leaf": "a",
+      "plant": "A9",
+      "role": "evaluation",
+      "sample_id": "DAP57/A9/a",
+      "source_row": 21
+    },
+    {
+      "area_m2": "0.122547",
+      "dap": 57,
+      "dry_weight_g": "3.59",
+      "dry_weight_percent_as_reported": "7.2779999999999996",
+      "fresh_weight_g": "49.33",
+      "fresh_weight_percent_as_reported": "92.721999999999994",
+      "group": "DAP57/A9",
+      "leaf": "b",
+      "plant": "A9",
+      "role": "evaluation",
+      "sample_id": "DAP57/A9/b",
+      "source_row": 22
+    },
+    {
+      "area_m2": "0.092521999999999993",
+      "dap": 57,
+      "dry_weight_g": "2.2200000000000002",
+      "dry_weight_percent_as_reported": "7.1589999999999998",
+      "fresh_weight_g": "31.01",
+      "fresh_weight_percent_as_reported": "92.840999999999994",
+      "group": "DAP57/A9",
+      "leaf": "c",
+      "plant": "A9",
+      "role": "evaluation",
+      "sample_id": "DAP57/A9/c",
+      "source_row": 23
+    },
+    {
+      "area_m2": "0.01865",
+      "dap": 57,
+      "dry_weight_g": "0.32",
+      "dry_weight_percent_as_reported": "7.5830000000000002",
+      "fresh_weight_g": "4.22",
+      "fresh_weight_percent_as_reported": "92.417000000000002",
+      "group": "DAP57/A9",
+      "leaf": "d",
+      "plant": "A9",
+      "role": "evaluation",
+      "sample_id": "DAP57/A9/d",
+      "source_row": 24
+    },
+    {
+      "area_m2": "0.11651400000000001",
+      "dap": 57,
+      "dry_weight_g": "3.17",
+      "dry_weight_percent_as_reported": "7.8449999999999998",
+      "fresh_weight_g": "40.409999999999997",
+      "fresh_weight_percent_as_reported": "92.155000000000001",
+      "group": "DAP57/A10",
+      "leaf": "a",
+      "plant": "A10",
+      "role": "evaluation",
+      "sample_id": "DAP57/A10/a",
+      "source_row": 25
+    },
+    {
+      "area_m2": "0.067851999999999996",
+      "dap": 57,
+      "dry_weight_g": "1.65",
+      "dry_weight_percent_as_reported": "7.51",
+      "fresh_weight_g": "21.97",
+      "fresh_weight_percent_as_reported": "92.49",
+      "group": "DAP57/A10",
+      "leaf": "b",
+      "plant": "A10",
+      "role": "evaluation",
+      "sample_id": "DAP57/A10/b",
+      "source_row": 26
+    },
+    {
+      "area_m2": "0.045231",
+      "dap": 57,
+      "dry_weight_g": "1.18",
+      "dry_weight_percent_as_reported": "7.633",
+      "fresh_weight_g": "15.46",
+      "fresh_weight_percent_as_reported": "92.367000000000004",
+      "group": "DAP57/A10",
+      "leaf": "c",
+      "plant": "A10",
+      "role": "evaluation",
+      "sample_id": "DAP57/A10/c",
+      "source_row": 27
+    },
+    {
+      "area_m2": "0.018841",
+      "dap": 71,
+      "dry_weight_g": "0.32",
+      "dry_weight_percent_as_reported": "7.0330000000000004",
+      "fresh_weight_g": "4.55",
+      "fresh_weight_percent_as_reported": "92.966999999999999",
+      "group": "DAP71/E10",
+      "leaf": "a",
+      "plant": "E10",
+      "role": "evaluation",
+      "sample_id": "DAP71/E10/a",
+      "source_row": 28
+    },
+    {
+      "area_m2": "0.17943899999999999",
+      "dap": 71,
+      "dry_weight_g": "5.17",
+      "dry_weight_percent_as_reported": "11.680999999999999",
+      "fresh_weight_g": "44.26",
+      "fresh_weight_percent_as_reported": "88.319000000000003",
+      "group": "DAP71/E10",
+      "leaf": "b",
+      "plant": "E10",
+      "role": "evaluation",
+      "sample_id": "DAP71/E10/b",
+      "source_row": 29
+    },
+    {
+      "area_m2": "0.21943199999999999",
+      "dap": 71,
+      "dry_weight_g": "6.46",
+      "dry_weight_percent_as_reported": "8.609",
+      "fresh_weight_g": "75.040000000000006",
+      "fresh_weight_percent_as_reported": "91.391000000000005",
+      "group": "DAP71/E10",
+      "leaf": "c",
+      "plant": "E10",
+      "role": "evaluation",
+      "sample_id": "DAP71/E10/c",
+      "source_row": 30
+    },
+    {
+      "area_m2": "0.119546",
+      "dap": 71,
+      "dry_weight_g": "3.19",
+      "dry_weight_percent_as_reported": "9.2680000000000007",
+      "fresh_weight_g": "34.42",
+      "fresh_weight_percent_as_reported": "90.731999999999999",
+      "group": "DAP71/E10",
+      "leaf": "d",
+      "plant": "E10",
+      "role": "evaluation",
+      "sample_id": "DAP71/E10/d",
+      "source_row": 31
+    },
+    {
+      "area_m2": "0.025167999999999999",
+      "dap": 71,
+      "dry_weight_g": "0.51",
+      "dry_weight_percent_as_reported": "13.784000000000001",
+      "fresh_weight_g": "3.7",
+      "fresh_weight_percent_as_reported": "86.215999999999994",
+      "group": "DAP71/F10",
+      "leaf": "a",
+      "plant": "F10",
+      "role": "evaluation",
+      "sample_id": "DAP71/F10/a",
+      "source_row": 32
+    },
+    {
+      "area_m2": "0.15768799999999999",
+      "dap": 71,
+      "dry_weight_g": "4.4000000000000004",
+      "dry_weight_percent_as_reported": "9.7349999999999994",
+      "fresh_weight_g": "45.2",
+      "fresh_weight_percent_as_reported": "90.265000000000001",
+      "group": "DAP71/F10",
+      "leaf": "b",
+      "plant": "F10",
+      "role": "evaluation",
+      "sample_id": "DAP71/F10/b",
+      "source_row": 33
+    },
+    {
+      "area_m2": "0.17565500000000001",
+      "dap": 71,
+      "dry_weight_g": "5.82",
+      "dry_weight_percent_as_reported": "9.4909999999999997",
+      "fresh_weight_g": "61.32",
+      "fresh_weight_percent_as_reported": "90.509",
+      "group": "DAP71/F10",
+      "leaf": "c",
+      "plant": "F10",
+      "role": "evaluation",
+      "sample_id": "DAP71/F10/c",
+      "source_row": 34
+    },
+    {
+      "area_m2": "0.121836",
+      "dap": 71,
+      "dry_weight_g": "3.42",
+      "dry_weight_percent_as_reported": "9.5500000000000007",
+      "fresh_weight_g": "35.81",
+      "fresh_weight_percent_as_reported": "90.45",
+      "group": "DAP71/F10",
+      "leaf": "d",
+      "plant": "F10",
+      "role": "evaluation",
+      "sample_id": "DAP71/F10/d",
+      "source_row": 35
+    },
+    {
+      "area_m2": "0.012496",
+      "dap": 71,
+      "dry_weight_g": "0.28999999999999998",
+      "dry_weight_percent_as_reported": "9.6349999999999998",
+      "fresh_weight_g": "3.01",
+      "fresh_weight_percent_as_reported": "90.364999999999995",
+      "group": "DAP71/F9",
+      "leaf": "a",
+      "plant": "F9",
+      "role": "evaluation",
+      "sample_id": "DAP71/F9/a",
+      "source_row": 36
+    },
+    {
+      "area_m2": "0.116963",
+      "dap": 71,
+      "dry_weight_g": "3.81",
+      "dry_weight_percent_as_reported": "9.48",
+      "fresh_weight_g": "40.19",
+      "fresh_weight_percent_as_reported": "90.52",
+      "group": "DAP71/F9",
+      "leaf": "b",
+      "plant": "F9",
+      "role": "evaluation",
+      "sample_id": "DAP71/F9/b",
+      "source_row": 37
+    },
+    {
+      "area_m2": "0.18616099999999999",
+      "dap": 71,
+      "dry_weight_g": "6.07",
+      "dry_weight_percent_as_reported": "9.1969999999999992",
+      "fresh_weight_g": "66",
+      "fresh_weight_percent_as_reported": "90.802999999999997",
+      "group": "DAP71/F9",
+      "leaf": "c",
+      "plant": "F9",
+      "role": "evaluation",
+      "sample_id": "DAP71/F9/c",
+      "source_row": 38
+    },
+    {
+      "area_m2": "0.142654",
+      "dap": 71,
+      "dry_weight_g": "4.5999999999999996",
+      "dry_weight_percent_as_reported": "9.8420000000000005",
+      "fresh_weight_g": "46.74",
+      "fresh_weight_percent_as_reported": "90.158000000000001",
+      "group": "DAP71/F9",
+      "leaf": "d",
+      "plant": "F9",
+      "role": "evaluation",
+      "sample_id": "DAP71/F9/d",
+      "source_row": 39
+    },
+    {
+      "area_m2": "0.13011",
+      "dap": 85,
+      "dry_weight_g": "3.48",
+      "dry_weight_percent_as_reported": "8.2080000000000002",
+      "fresh_weight_g": "42.4",
+      "fresh_weight_percent_as_reported": "91.792000000000002",
+      "group": "DAP85/A3",
+      "leaf": "a",
+      "plant": "A3",
+      "role": "evaluation",
+      "sample_id": "DAP85/A3/a",
+      "source_row": 40
+    },
+    {
+      "area_m2": "0.11136",
+      "dap": 85,
+      "dry_weight_g": "3.2",
+      "dry_weight_percent_as_reported": "13.734",
+      "fresh_weight_g": "23.3",
+      "fresh_weight_percent_as_reported": "86.266000000000005",
+      "group": "DAP85/A3",
+      "leaf": "b",
+      "plant": "A3",
+      "role": "evaluation",
+      "sample_id": "DAP85/A3/b",
+      "source_row": 41
+    },
+    {
+      "area_m2": "0.07467",
+      "dap": 85,
+      "dry_weight_g": "1.7",
+      "dry_weight_percent_as_reported": "10.429",
+      "fresh_weight_g": "16.3",
+      "fresh_weight_percent_as_reported": "89.570999999999998",
+      "group": "DAP85/A3",
+      "leaf": "c",
+      "plant": "A3",
+      "role": "evaluation",
+      "sample_id": "DAP85/A3/c",
+      "source_row": 42
+    },
+    {
+      "area_m2": "0.067239999999999994",
+      "dap": 85,
+      "dry_weight_g": "2.5",
+      "dry_weight_percent_as_reported": "7.2069999999999999",
+      "fresh_weight_g": "34.69",
+      "fresh_weight_percent_as_reported": "92.793000000000006",
+      "group": "DAP85/F2",
+      "leaf": "a",
+      "plant": "F2",
+      "role": "evaluation",
+      "sample_id": "DAP85/F2/a",
+      "source_row": 43
+    },
+    {
+      "area_m2": "0.14122000000000001",
+      "dap": 85,
+      "dry_weight_g": "3.7",
+      "dry_weight_percent_as_reported": "12.542",
+      "fresh_weight_g": "29.5",
+      "fresh_weight_percent_as_reported": "87.457999999999998",
+      "group": "DAP85/F2",
+      "leaf": "b",
+      "plant": "F2",
+      "role": "evaluation",
+      "sample_id": "DAP85/F2/b",
+      "source_row": 44
+    },
+    {
+      "area_m2": "0.085669999999999996",
+      "dap": 85,
+      "dry_weight_g": "2.1",
+      "dry_weight_percent_as_reported": "12.138999999999999",
+      "fresh_weight_g": "17.3",
+      "fresh_weight_percent_as_reported": "87.861000000000004",
+      "group": "DAP85/F2",
+      "leaf": "c",
+      "plant": "F2",
+      "role": "evaluation",
+      "sample_id": "DAP85/F2/c",
+      "source_row": 45
+    },
+    {
+      "area_m2": "0.035220000000000001",
+      "dap": 85,
+      "dry_weight_g": "1.03",
+      "dry_weight_percent_as_reported": "8.4429999999999996",
+      "fresh_weight_g": "12.2",
+      "fresh_weight_percent_as_reported": "91.557000000000002",
+      "group": "DAP85/F7",
+      "leaf": "a",
+      "plant": "F7",
+      "role": "evaluation",
+      "sample_id": "DAP85/F7/a",
+      "source_row": 46
+    },
+    {
+      "area_m2": "0.11433",
+      "dap": 85,
+      "dry_weight_g": "2.9",
+      "dry_weight_percent_as_reported": "7.4550000000000001",
+      "fresh_weight_g": "38.9",
+      "fresh_weight_percent_as_reported": "92.545000000000002",
+      "group": "DAP85/F7",
+      "leaf": "b",
+      "plant": "F7",
+      "role": "evaluation",
+      "sample_id": "DAP85/F7/b",
+      "source_row": 47
+    },
+    {
+      "area_m2": "0.13497999999999999",
+      "dap": 85,
+      "dry_weight_g": "3.8",
+      "dry_weight_percent_as_reported": "11.728",
+      "fresh_weight_g": "32.4",
+      "fresh_weight_percent_as_reported": "88.272000000000006",
+      "group": "DAP85/F7",
+      "leaf": "c",
+      "plant": "F7",
+      "role": "evaluation",
+      "sample_id": "DAP85/F7/c",
+      "source_row": 48
+    },
+    {
+      "area_m2": "0.023800000000000002",
+      "dap": 85,
+      "dry_weight_g": "0.86",
+      "dry_weight_percent_as_reported": "10",
+      "fresh_weight_g": "8.6",
+      "fresh_weight_percent_as_reported": "90",
+      "group": "DAP85/F8",
+      "leaf": "a",
+      "plant": "F8",
+      "role": "evaluation",
+      "sample_id": "DAP85/F8/a",
+      "source_row": 49
+    },
+    {
+      "area_m2": "0.12844",
+      "dap": 85,
+      "dry_weight_g": "3.8",
+      "dry_weight_percent_as_reported": "9.1349999999999998",
+      "fresh_weight_g": "41.6",
+      "fresh_weight_percent_as_reported": "90.864999999999995",
+      "group": "DAP85/F8",
+      "leaf": "b",
+      "plant": "F8",
+      "role": "evaluation",
+      "sample_id": "DAP85/F8/b",
+      "source_row": 50
+    },
+    {
+      "area_m2": "0.11716",
+      "dap": 85,
+      "dry_weight_g": "4.5",
+      "dry_weight_percent_as_reported": "10.417",
+      "fresh_weight_g": "43.2",
+      "fresh_weight_percent_as_reported": "89.582999999999998",
+      "group": "DAP85/F8",
+      "leaf": "c",
+      "plant": "F8",
+      "role": "evaluation",
+      "sample_id": "DAP85/F8/c",
+      "source_row": 51
+    },
+    {
+      "area_m2": "0.15928999999999999",
+      "dap": 85,
+      "dry_weight_g": "4.2",
+      "dry_weight_percent_as_reported": "8.5020000000000007",
+      "fresh_weight_g": "49.4",
+      "fresh_weight_percent_as_reported": "91.498000000000005",
+      "group": "DAP85/F8",
+      "leaf": "d",
+      "plant": "F8",
+      "role": "evaluation",
+      "sample_id": "DAP85/F8/d",
+      "source_row": 52
+    }
+  ],
+  "observations_member": {
+    "path": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/LA_2021.xlsx",
+    "sha256": "2324018abb816f911314b0c198eced9755d4b8cad7a1423f61121a25a50b56ed",
+    "size_bytes": 12646
+  },
+  "observations_sheet": "2021_LA",
+  "overlap_check_member": {
+    "path": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/Leaves_2021.xlsx",
+    "sha256": "a3740019cd8e409f75d2313f653c2f14ab4013742829e2a4432cd1624faccaae",
+    "size_bytes": 16990
+  },
+  "overlap_check_only": [
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "a",
+      "leaves_workbook_row": 2,
+      "sample_id": "DAP46/Extra1/a"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "b",
+      "leaves_workbook_row": 3,
+      "sample_id": "DAP46/Extra1/b"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "c",
+      "leaves_workbook_row": 4,
+      "sample_id": "DAP46/Extra1/c"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "d",
+      "leaves_workbook_row": 5,
+      "sample_id": "DAP46/Extra1/d"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "e",
+      "leaves_workbook_row": 6,
+      "sample_id": "DAP46/Extra1/e"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "f",
+      "leaves_workbook_row": 7,
+      "sample_id": "DAP46/Extra1/f"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "a",
+      "leaves_workbook_row": 8,
+      "sample_id": "DAP46/Extra2/a"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "b",
+      "leaves_workbook_row": 9,
+      "sample_id": "DAP46/Extra2/b"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "c",
+      "leaves_workbook_row": 10,
+      "sample_id": "DAP46/Extra2/c"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "d",
+      "leaves_workbook_row": 11,
+      "sample_id": "DAP46/Extra2/d"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "e",
+      "leaves_workbook_row": 12,
+      "sample_id": "DAP46/Extra2/e"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "a",
+      "leaves_workbook_row": 13,
+      "sample_id": "DAP46/Extra3/a"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "b",
+      "leaves_workbook_row": 14,
+      "sample_id": "DAP46/Extra3/b"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "c",
+      "leaves_workbook_row": 15,
+      "sample_id": "DAP46/Extra3/c"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "d",
+      "leaves_workbook_row": 16,
+      "sample_id": "DAP46/Extra3/d"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "e",
+      "leaves_workbook_row": 17,
+      "sample_id": "DAP46/Extra3/e"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "a",
+      "leaves_workbook_row": 18,
+      "sample_id": "DAP57/A8/a"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "b",
+      "leaves_workbook_row": 19,
+      "sample_id": "DAP57/A8/b"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "c",
+      "leaves_workbook_row": 20,
+      "sample_id": "DAP57/A8/c"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "a",
+      "leaves_workbook_row": 21,
+      "sample_id": "DAP57/A9/a"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "b",
+      "leaves_workbook_row": 22,
+      "sample_id": "DAP57/A9/b"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "c",
+      "leaves_workbook_row": 23,
+      "sample_id": "DAP57/A9/c"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "d",
+      "leaves_workbook_row": 24,
+      "sample_id": "DAP57/A9/d"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "a",
+      "leaves_workbook_row": 25,
+      "sample_id": "DAP57/A10/a"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "b",
+      "leaves_workbook_row": 26,
+      "sample_id": "DAP57/A10/b"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "c",
+      "leaves_workbook_row": 27,
+      "sample_id": "DAP57/A10/c"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "a1",
+      "leaves_workbook_row": 28,
+      "sample_id": "DAP71/E10/a"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "b1",
+      "leaves_workbook_row": 32,
+      "sample_id": "DAP71/E10/b"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "c1",
+      "leaves_workbook_row": 36,
+      "sample_id": "DAP71/E10/c"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "d1",
+      "leaves_workbook_row": 40,
+      "sample_id": "DAP71/E10/d"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "a1",
+      "leaves_workbook_row": 43,
+      "sample_id": "DAP71/F10/a"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "b1",
+      "leaves_workbook_row": 47,
+      "sample_id": "DAP71/F10/b"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "c1",
+      "leaves_workbook_row": 51,
+      "sample_id": "DAP71/F10/c"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "d1",
+      "leaves_workbook_row": 55,
+      "sample_id": "DAP71/F10/d"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "a1",
+      "leaves_workbook_row": 60,
+      "sample_id": "DAP71/F9/a"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "b1",
+      "leaves_workbook_row": 64,
+      "sample_id": "DAP71/F9/b"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "c1",
+      "leaves_workbook_row": 68,
+      "sample_id": "DAP71/F9/c"
+    },
+    {
+      "identity": "suffix candidate and matching masses",
+      "leaves_workbook_label": "d1",
+      "leaves_workbook_row": 72,
+      "sample_id": "DAP71/F9/d"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "a",
+      "leaves_workbook_row": 76,
+      "sample_id": "DAP85/A3/a"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "b",
+      "leaves_workbook_row": 77,
+      "sample_id": "DAP85/A3/b"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "c",
+      "leaves_workbook_row": 78,
+      "sample_id": "DAP85/A3/c"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "a",
+      "leaves_workbook_row": 79,
+      "sample_id": "DAP85/F2/a"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "b",
+      "leaves_workbook_row": 80,
+      "sample_id": "DAP85/F2/b"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "c",
+      "leaves_workbook_row": 81,
+      "sample_id": "DAP85/F2/c"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "a",
+      "leaves_workbook_row": 82,
+      "sample_id": "DAP85/F7/a"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "b",
+      "leaves_workbook_row": 83,
+      "sample_id": "DAP85/F7/b"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "c",
+      "leaves_workbook_row": 84,
+      "sample_id": "DAP85/F7/c"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "a",
+      "leaves_workbook_row": 85,
+      "sample_id": "DAP85/F8/a"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "b",
+      "leaves_workbook_row": 86,
+      "sample_id": "DAP85/F8/b"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "c",
+      "leaves_workbook_row": 87,
+      "sample_id": "DAP85/F8/c"
+    },
+    {
+      "identity": "exact key and masses",
+      "leaves_workbook_label": "d",
+      "leaves_workbook_row": 88,
+      "sample_id": "DAP85/F8/d"
+    }
+  ],
+  "provenance": {
+    "cultivar": "unverified in deposit",
+    "licence": "CC BY 4.0",
+    "location": "KU Leuven bioengineering greenhouse, Heverlee, Belgium",
+    "tissue": "sample labelled leaf; whole compound leaf, supporting axes and area convention unverified",
+    "year": 2021
+  },
+  "schema_version": 1,
+  "split": "all rows evaluation only; leaves workbook excluded"
+}
