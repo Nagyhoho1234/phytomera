@@ -1,0 +1,17 @@
+# W4-27 geometry and absorbed-light handoff
+
+The [geometry and absorbed-light contract](../science/W4_LIGHT_GEOMETRY_CONTRACT.md) defines one physical lamina area for photon density and leaf assimilation. It uses the combined profile's fixed patch registry and shared daily intervals. W4-25 can run with prescribed absorbed PAR. The W4-28 candidate generates the same rows from explicit direct beams, absorptance and native occlusion.
+
+## Findings and review scope
+
+- The tomato mesh builder already normalizes its blade area to `Organ::area`. Its display emitter writes two windings per lamina facet and assigns the same organ ID to blade, petiole and rachis. Reuse the lamina builder before float32 conversion and expose one physical face per facet. The scanner already builds a deterministic BVH for many rays. Its public accelerated wrapper rebuilds per query and its scan query lacks receiver primitive exclusion. Share the reusable structure while retaining scanner semantics. [Native geometry](../../core/src/sim/geometry.cpp)
+- Published optical measurements are available. A2-008 reports integrating-sphere measurements at DAT 48 for leaves at ranks four and six. Its supplement Fig. S4 gives wavelength- and side-specific means and standard errors. Fig. S3 gives a height gradient and Fig. S11 gives simulated rank-wise values. A2-004 publishes nominal forcing and an 80-day cumulative assimilation table. Numerical optics and daily leaf/plant traces tied to a specific publication run remain open under W4-29. The source pages and exact claims are in the contract. [A2-008 and supplement](https://doi.org/10.1093/insilicoplants/diaf024) · [A2-004 and supplement](https://doi.org/10.1093/insilicoplants/diag030)
+- The candidate uses one-sided facet area, a scenario-supplied scalar PAR absorptance, explicit directional beam PPFD, two-sided opaque visibility and fixed-depth centroid quadrature. Its synthetic runs measure sensitivity to the declared scene. The paper's nominal cube-height PPFD is a diagnostic plane irradiance when explicitly chosen for that use. The original implementation and archived model assets remain reference material.
+
+## Next implementation assignment
+
+After W4-24 and this contract pass review and W4-25 lands, assign one W4-28 native owner to extract the shared one-sided lamina and batched visibility path, generate the absorbed-PAR vectors for a fixed opening scene, and run those vectors through the same multi-day coordinator as prescribed forcing. Give the profile owner the intake adapter change and an independent reviewer the analytic fixtures listed in the contract. The first integrated fixture should resolve a same-leaf occluder, a partial shadow and a start-of-day source-leaf deactivation, then replay its resolved rows through the prescribed input and check equal gross CH₂O and daily reserve/structure. Require the scan and geometry regressions before using the provider for W4-30/31.
+
+## Audit record
+
+Audited native base `5eb4b1c3cf8d94538b48335c822a8b28afc8ecf0` and the W4-24–35 roadmap from `main:docs/roadmap-status.json`. Coordinated the opening leaf/patch and daily interval interface with the W4-24 contract owner. Rendered and inspected the relevant local PDF pages, and spot-checked analytic shadow/refinement and nonlinear response values independently of the native code. This audit changed two documents. Native builds, tests and runtime behavior are covered by the future implementation and acceptance assignments.
