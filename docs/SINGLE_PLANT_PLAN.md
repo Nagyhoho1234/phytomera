@@ -1,6 +1,6 @@
 # Single-plant model structure and follow-up work
 
-Version 1.6, 3 December 2026. Adds the independently reviewed conditional Unity promotion/release plan. [Previous v1.5](plan_history/SINGLE_PLANT_PLAN_v1.5_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
+Version 1.7, 3 December 2026. Adds the public measurement dataset route alongside the conditional Unity plan. [Previous v1.6](plan_history/SINGLE_PLANT_PLAN_v1.6_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
 
 ## 0. Current status and next execution sequence
 
@@ -20,6 +20,20 @@ The actual depth-1 experiment is accepted at external f7724f1 with host reviews 
 | W4-05/29, W4-33, remaining W4-34 and related source holds | Held only for their named evidence gaps | Exact publication traces, paired empirical allometry, full-fruit inputs and A2-014 supporting data close independently when recovered. |
 | W4-30/08/31 empirical evaluation | Held by named empirical inputs and evaluation gates | Controlled numerical consistency and viewer acceptance are not independent biological validation. |
 | W4-32/35 original BIO promotion and release | Conditional on W4-31 and their original dependencies | The separate research application is delivered; it does not silently promote the research model into baseline F/B/S. |
+
+### Public measurement datasets and independent benchmarks
+
+The full literature collection and linked deposits offer a separate empirical route. Missing author-private files or exact Twiggy run traces do not imply that public measurements are unavailable. The first-pass audit recovered actual 4TU dwarf growth/climate/yield files, Mendeley organ measurements, and second Autonomous Greenhouse Challenge fruit-quality records. This is a bounded positive inventory, not an exhaustive audit of every corpus paper.
+
+| Task | Next action | Completion boundary |
+|---|---|---|
+| W4-70 | Verify and retain actual dataset files, identities, units, examples and hashes | Bounded inventory accepted independently of any model validation claim. |
+| W4-71 | Admit endpoint-specific benchmarks; prioritize paired leaf area/dry weight and fruit diameter/dry weight, then dwarf growth/yield and Axiany fruit quality | Freeze cultivar/material definitions, data exclusions, initial state/forcing needs, calibration/held-out groups and metrics. No automatic equation or parameter transfer. |
+| W4-72 | Implement reproducible data adapters and run admitted C++ research benchmarks | Independently review exact model/data versions, residuals and uncertainty; retain failed and inconclusive outcomes. |
+
+Use the measured level of aggregation. Whole-fruit or leaf total dry mass is not automatically native structural dry mass; define the observation mapping explicitly. Whole-stem length/mass pairs do not establish internode allometry. Preserve documented source calibration/validation splits and identify any CropSim parameter-selection overlap. Public climate records can prescribe a single-plant experiment without implementing Project 2 climate equipment. No native model change or biological validation pass has been made by the dataset inventory.
+
+[Whole-plant dataset inventory](science/W4_WHOLEPLANT_DATASET_CANDIDATES.md) · [Paired measurement review](handoffs/W4_PUBLIC_DATASET_PAIRING_REVIEW.md) · [Fruit data audit](science/W4_PUBLIC_FRUIT_DATA_AUDIT.md)
 
 ### Planned application increment: conditional Unity promotion and release
 

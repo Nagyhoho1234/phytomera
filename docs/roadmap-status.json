@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T09:04:59.3244954+01:00",
-    "source_revision":  "Accepted Research release a18507a; next Unity plan 6e4a6d5 / review 6b5c8aa",
+    "updated_at":  "2026-12-03T09:52:43.2159316+01:00",
+    "source_revision":  "Accepted Research release a18507a; public measurement inventory cfe23ce / a8a64cb / 5c28bfb; benchmark admission planned",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The native Research execution and complete fine-result 3D release is accepted. Its next application increment is planned: scenario authoring, canonical case selection, checkpoint continuation and independent packaging (W4-64–67). Original BIO integration/release remains conditional (W4-68/69 under W4-32/35). Depth 5 continues externally. No application implementation was started in this planning step.",
+    "current_summary":  "Public measurement datasets have been recovered and are being reviewed across whole-plant growth, paired organ traits and fruit quality. W4-70 records verified inventory; W4-71/72 qualify and implement independent benchmarks. Exact publication replay remains a separate source-specific claim. The accepted Research release is unchanged; W4-64–67 application improvements remain planned and depth 5 continues externally.",
     "current_gates":  [
-                          "Ready application planning: freeze the W4-64 draft/catalog contract, then develop W4-65 editing and W4-66 continuation with exclusive file ownership; W4-67 verifies the actual integrated player.",
-                          "W4-68/69 require a positive scope-specific W4-31 decision and an accepted native profile. A no-promotion decision is valid; Research remains available.",
-                          "External W4-47/51/52 depth-5 completion, durable custody and matched refinement remain separate from application work and empirical validation."
+                          "Public-data route: verify archived payloads and endpoint definitions (W4-70), then freeze cultivar, material mapping, calibration/held-out split and metrics (W4-71) before implementing benchmarks (W4-72).",
+                          "Ready application plan: W4-64 draft/catalog interfaces precede W4-65 editing and W4-66 continuation; W4-67 verifies the integrated player. Original BIO W4-68/69 remains conditional on its scoped admission.",
+                          "External W4-47/51/52 depth-5 completion, durable custody and matched refinement remain separate. Exact-run files and private author measurements are not universal prerequisites for public-data validation."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -17,6 +17,10 @@
                          "At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner."
                      ],
     "references":  [
+                       {
+                           "label":  "Verified public measurement datasets",
+                           "href":  "science/W4_WHOLEPLANT_DATASET_CANDIDATES.md"
+                       },
                        {
                            "label":  "Next Unity promotion and release plan",
                            "href":  "W4_UNITY_PROMOTION_RELEASE_PLAN.md"
@@ -1980,8 +1984,18 @@
                                             "W4-03",
                                             "W4-19"
                                         ],
-                         "summary":  "Parent W4-10. Seek same-organ mass and length/width observations with cultivar, rank, tissue mass basis and units. Existing coefficient tables and geometry-derived mass are not independent validation pairs. Next action: check accessible thesis/data deposits through NOW; record a precise missing-data request if unavailable.",
-                         "gate":  "Independent paired measurements support a held-out allometry check; otherwise empirical calibration remains explicitly unresolved."
+                         "summary":  "Public paired leaf area/dry weight and fruit diameter/fresh/dry weight observations are recovered under W4-70. W4-71 qualifies separate cultivar/component benchmarks. The original Twiggy rank-specific internode claim still lacks matched independent internode dimensions and dry mass; whole-stem pairs cannot substitute. No author-private acquisition is assumed.",
+                         "gate":  "Independent paired measurements support a held-out allometry check; otherwise empirical calibration remains explicitly unresolved.",
+                         "links":  [
+                                       {
+                                           "label":  "Recovered public measurement pairs",
+                                           "href":  "handoffs/W4_PUBLIC_DATASET_PAIRING_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Public-data benchmark admission",
+                                           "href":  "#W4-71"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-34",
@@ -1992,7 +2006,7 @@
                          "depends_on":  [
                                             "W4-05"
                                         ],
-                         "summary":  "A2-012 acquisition (W4-39), the bounded exchange contract (W4-41) and native water/retained-carbon transport (W4-44) are accepted. Remaining A2-012 scope is the full coupled growth/composition model, its unresolved printed-code conventions, exact named-run forcing and independent load/shading validation. A2-014 Method S1 and matched forcing, initialization and evaluation inputs remain unavailable.",
+                         "summary":  "A2-012 acquisition (W4-39), the bounded exchange contract (W4-41) and native water/retained-carbon transport (W4-44) are accepted. Remaining A2-012 scope is the full coupled growth/composition model, its unresolved printed-code conventions, exact named-run forcing and independent load/shading validation. A2-014 Method S1 and matched forcing, initialization and evaluation inputs remain unavailable. Public Axiany quality summaries and Mendeley paired fruit measurements now offer separate comparison candidates under W4-70/71; their availability does not supply the missing A2-014 equations or resolve A2-012 printed-code conventions.",
                          "gate":  "Resolve the named missing inputs and full-model conventions before admitting those additional mechanisms or claims; accepted conditional exchange is not reopened.",
                          "links":  [
                                        {
@@ -2874,6 +2888,62 @@
                                            "label":  "Independent planning review",
                                            "href":  "handoffs/W4_UNITY_PROMOTION_PLAN_REVIEW.md"
                                        }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-70",
+                         "wave":  "wave-4",
+                         "title":  "Recover and verify public measurement datasets",
+                         "status":  "accepted",
+                         "owner":  "Sol medium whole-plant audit; Astra medium organ/fruit audits; host artifact review",
+                         "depends_on":  [
+                                            "Available literature corpus and linked public repositories"
+                                        ],
+                         "summary":  "Bounded first-pass inventory accepted: verified 4TU dwarf trials (42 CSVs), Mendeley measured organ data including 51 leaf area/DW pairs and 166 complete fruit diameter/FW/DW pairs, and six AGC fruit-quality tables (48 dated summaries). Archives and hashes retained. Source totals, repeated seedlings, missing fields and unverified Dryad payloads are documented. No model-validation result is claimed.",
+                         "gate":  "Traceable numerical payloads with checked examples and explicit applicability; inventory acceptance does not claim model validation or exhaustive corpus coverage.",
+                         "links":  [
+                                       {
+                                           "label":  "Whole-plant dataset inventory and artifacts",
+                                           "href":  "science/W4_WHOLEPLANT_DATASET_CANDIDATES.md"
+                                       },
+                                       {
+                                           "label":  "Independent paired-measurement review",
+                                           "href":  "handoffs/W4_PUBLIC_DATASET_PAIRING_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Fruit-quality measurements",
+                                           "href":  "science/W4_PUBLIC_FRUIT_DATA_AUDIT.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-71",
+                         "wave":  "wave-4",
+                         "title":  "Qualify public datasets for independent model benchmarks",
+                         "status":  "planned",
+                         "owner":  "Scientific contract owner and independent reviewer — queued",
+                         "depends_on":  [
+                                            "W4-70"
+                                        ],
+                         "summary":  "Prioritize Mendeley paired leaf area/dry weight and fruit diameter/dry weight, then 4TU dwarf growth/yield trajectories and measured AGC fruit quality. Define cultivar profiles, fresh/dry/structural mass mapping, sampling groups, forcing and initialization, data-quality exclusions, calibration use and held-out comparisons before fitting or model scoring.",
+                         "gate":  "Independently reviewed endpoint-specific contract, immutable data manifest, declared uncertainty and frozen split/metrics. Do not equate total dry mass with structural dry mass or count calibration observations as independent validation.",
+                         "links":  [
+
+                                   ]
+                     },
+                     {
+                         "id":  "W4-72",
+                         "wave":  "wave-4",
+                         "title":  "Implement and run admitted public-data benchmarks",
+                         "status":  "planned",
+                         "owner":  "Native benchmark implementation and independent validation — queued",
+                         "depends_on":  [
+                                            "W4-71"
+                                        ],
+                         "summary":  "Implement reproducible data adapters and separate cultivar/component cases in the C++ research workflow. Compare predictions with held-out measured organ traits and qualified growth/yield endpoints, retaining residuals, uncertainty, source provenance and failure cases. Keep existing defaults and controlled experiments intact.",
+                         "gate":  "Exact-version reproducible results and independent review for each admitted endpoint. Record supported, failed or inconclusive comparisons separately; no automatic original BIO promotion.",
+                         "links":  [
+
                                    ]
                      }
                  ]
