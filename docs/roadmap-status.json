@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:31:01.3608656+01:00",
+    "updated_at":  "2026-12-03T02:38:28.3715582+01:00",
     "source_revision":  "d6cb45d (validated Wave 4 evidence integration); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Wave 4 initial evidence work is complete: medium-reasoning audit and reproduction passed independent high validation, including the user-supplied supplement. W4-01–04 and W4-09 are accepted within their stated evidence scope. Potential-curve arithmetic passed; empirical allometry and coupled physiology remain held. Project 1 baseline is unchanged and accepted.",
+    "current_summary":  "Wave 4 gap resolution is active. Medium workers are recovering new primary evidence and defining an implementable source-derived C++ contract. High review distinguishes mathematical/engineering admission from exact-paper reproduction and empirical calibration. Unity and C++ remain the production stack; existing baseline remains accepted.",
     "current_gates":  [
-                          "Identify the publication-matched model revision, parameter vector and full initial state.",
-                          "Obtain source-matched organ mass/dimension or age/mass reference data and resolve coefficient units.",
-                          "Resolve thermal edge cases, growth/respiration basis and daily stock/flux traces before coupled implementation."
+                          "Recover relevant primary evidence beyond the already reviewed paper, supplement and archive.",
+                          "Freeze a dimensionally sound bounded C++ contract with explicit design conventions and independent acceptance cases.",
+                          "Implement and verify the admitted scope; retain only the limitations that genuinely require missing evidence."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -140,8 +140,8 @@
                       "id":  "wave-4",
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
-                      "status":  "held",
-                      "summary":  "Initial source audit, potential arithmetic, allometry inventory and supplement review are accepted after high validation. Physiological implementation remains evidence-held.",
+                      "status":  "active",
+                      "summary":  "Active gap resolution, primary evidence recovery and high-reviewed admission of bounded native C++ work. Prior evidence subtasks remain accepted.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -515,12 +515,12 @@
                      {
                          "id":  "SP-07",
                          "title":  "Bounded scientific improvements",
-                         "status":  "held",
+                         "status":  "active",
                          "depends_on":  [
                                             "SP-02"
                                         ],
                          "owner":  "Astra medium source audit and Sol medium independent reproduction; high validation when needed",
-                         "summary":  "The first evidence pass is complete and independently reviewed. A2-008 supplement recovered; isolated potential arithmetic is verified. Full physiological profiles, empirical allometry and source coupling remain held.",
+                         "summary":  "Working to resolve scientific and implementation gaps through additional source recovery and a separately versioned C++ research contract. Existing reduced S and Unity baseline remain unchanged.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -684,6 +684,17 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Wave 4 gap resolution resumed",
+                           "summary":  "User requested active resolution. Two medium workers pursue additional primary evidence and a concrete C++ contract; high validation reviews implementation admission. The work proceeds beyond documenting holds.",
+                           "links":  [
+                                         {
+                                             "label":  "Resolution tasks",
+                                             "href":  "#W4-13"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Unity and C++ architecture reaffirmed",
@@ -1139,6 +1150,45 @@
                                            "href":  "SINGLE_PLANT_EXECUTION_LEDGER.md"
                                        }
                                    ]
+                     },
+                     {
+                         "id":  "W4-13",
+                         "wave":  "wave-4",
+                         "title":  "Recover missing primary evidence",
+                         "status":  "active",
+                         "owner":  "w4_reproduction — Sol medium",
+                         "depends_on":  [
+                                            "W4-09",
+                                            "W4-11"
+                                        ],
+                         "summary":  "Search author thesis, follow-up publications and associated experimental records. Retrieve articles/supplements only through the authorized NOW suite.",
+                         "gate":  "Verified source identities and relevant evidence or precise remaining data limitations, with an auditable search record."
+                     },
+                     {
+                         "id":  "W4-14",
+                         "wave":  "wave-4",
+                         "title":  "Resolve an implementable native research contract",
+                         "status":  "active",
+                         "owner":  "w4_audit — Astra medium",
+                         "depends_on":  [
+                                            "W4-01",
+                                            "W4-02",
+                                            "W4-03"
+                                        ],
+                         "summary":  "Resolve units, stock/flux ownership and thermal edge cases for bounded original C++ functionality. Separate published definitions from declared design conventions.",
+                         "gate":  "Source-specific inputs, dimensions, clocks, output semantics and independent numerical acceptance cases; no invented measured coefficients."
+                     },
+                     {
+                         "id":  "W4-15",
+                         "wave":  "wave-4",
+                         "title":  "Validate implementation admission at high reasoning",
+                         "status":  "active",
+                         "owner":  "w4_validation — Astra high",
+                         "depends_on":  [
+                                            "W4-14"
+                                        ],
+                         "summary":  "Challenge overly broad holds and approve substantive bounded native functionality where correctness is independently testable. Keep exact-paper reproduction and empirical calibration claims separate.",
+                         "gate":  "Exact contract verdict and scoped implementation/test ownership; remaining limits must identify an actual missing requirement."
                      }
                  ]
 }
