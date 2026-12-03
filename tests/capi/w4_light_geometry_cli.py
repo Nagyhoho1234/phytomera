@@ -103,6 +103,12 @@ class OpticalCLI(unittest.TestCase):
         for field in ("snapshots", "days", "closing_state", "daily_hashes"):
             self.assertEqual(prescribed[field], original[field])
 
+        # An independently specified prescribed twin keeps the oracle usable without the provider.
+        _, analytic = self.run_bundle(FIXTURES / "stacked-three-day-prescribed.json", "analytic-prescribed.csrun")
+        for left, right in zip(original["days"], analytic["days"], strict=True):
+            for field in ("gross_ch2o_mg", "total_allocation_ch2o_mg", "closing_reserve_ch2o_mg"):
+                self.assertTrue(math.isclose(left[field], right[field], rel_tol=2e-12, abs_tol=0), field)
+
     def test_tampered_mapping_resolved_rows_or_scene_preserve_output(self):
         _, clean = self.run_bundle(self.scenario, "whole.csrun")
         destination = self.path / "accepted.csrun"
