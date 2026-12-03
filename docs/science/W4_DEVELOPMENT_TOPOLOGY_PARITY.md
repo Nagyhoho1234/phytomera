@@ -17,7 +17,9 @@ The receipt retains the exact result bytes, native binary hash, tested commit, c
 
 ## Tested build
 
-The private Release build used MSVC `19.51.36263.0` on x64 at `4da9e6a5cb3c3c3239e8cc58a9e570cb5a596703`. All seven emitted results were byte-identical to their frozen Python references. All 50 invalid cases returned validation exit `2` and preserved the last-good bytes. The executable SHA-256 is `4499f825f374180291b4f62acb01ef1fd7a68f325e231483bd233aa21246a8d3`. The standard CLI dispatcher ran the new command and the private CTest suite passed 193 tests, including `cli.prescribed_architecture`. The private source includes the proposed CTest registration for integration.
+The private Release build used MSVC `19.51.36263.0` on x64 at `05bb46b426b4de867fdb6c65800c19f72aa2685f`. All seven emitted results were byte-identical to their frozen Python references. All 50 invalid cases returned validation exit `2` and preserved the last-good bytes. The executable SHA-256 is `01f448f6577aa8436347e8d1e53d50b71dea2812d96538a36cd2c1eb969fb627`. The standard CLI dispatcher ran the new command and the private CTest suite passed 193 tests in 27.64 seconds, including `cli.prescribed_architecture`. The private source includes the proposed CTest registration for integration.
+
+The earlier private receipt at `bb1ea5a` remains in Git. Its parser timed out under Debug AddressSanitizer on a large rejected input. The refreshed candidate checks duplicate JSON members in a streaming validation pass before building the document. The seven result files and all fifty rejection diagnostics reproduced byte for byte.
 
 From that revision, use the existing vcpkg dependencies and private build directory. Set `CROPSIM_PYTHON` to the project Python executable before configuring if you also want the Python-driven CTest entries.
 

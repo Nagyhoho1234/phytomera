@@ -1,5 +1,5 @@
 {
-  "binary_sha256": "4499f825f374180291b4f62acb01ef1fd7a68f325e231483bd233aa21246a8d3",
+  "binary_sha256": "01f448f6577aa8436347e8d1e53d50b71dea2812d96538a36cd2c1eb969fb627",
   "build_scope": "private-harness",
   "commands": {
     "build": ". .\\scripts\\devshell.ps1\ncmake --preset ci-msvc -B out/build/prescribed-ci-msvc -DVCPKG_MANIFEST_INSTALL=OFF -DVCPKG_INSTALLED_DIR=E:/cropsim/out/vcpkg_installed\ncmake --build out/build/prescribed-ci-msvc --config Release --parallel 4",
@@ -10,7 +10,7 @@
   "contract_revision": "357fa6733a6ff0560e512949df37af1d274f2da0",
   "fixture_revision": "4c59ec14bb49a214799c2f1f1829bf112a391f11",
   "harness_sha256": "3ce323ad2ab615aa4d95e8c49f2fce36c2539c706820e08cfc6e7d2ce05ba6a5",
-  "implementation_revision": "4da9e6a5cb3c3c3239e8cc58a9e570cb5a596703",
+  "implementation_revision": "05bb46b426b4de867fdb6c65800c19f72aa2685f",
   "invalid_cases": {
     "abort-ripe": {
       "absent_target_preserved": true,
@@ -524,7 +524,7 @@
     "core/include/cropsim/research/prescribed_architecture.hpp": "39294b7febe0150f7ec3e6239fbe30b6f18c64186099e0c8e7c47f59647976b3",
     "core/src/foundation/status.cpp": "f646da0637920ae099cd76eb1ab915e91b5410a313734fb7a95817db968b02ee",
     "core/src/research/prescribed_architecture.cpp": "d29f1c2530a11ddf6014c71f313a04b34c1bcea3097a2f18ec2e3643e3e34687",
-    "core/src/research/prescribed_architecture_io.cpp": "c45167f33485434f89aed90e4ea6b15e13e4e6f988abbd91e0e93d5f545d96f1",
+    "core/src/research/prescribed_architecture_io.cpp": "e9788e67fe2d9300a51b465aab6b812e2cea4afe37cf52081e9c253decf8a5c9",
     "tests/CMakeLists.txt": "44cb3295e563706753c836ecf764bf2db0f8afa70da606dfad9d1be52946b879"
   },
   "valid_cases": {
