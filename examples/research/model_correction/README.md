@@ -1,0 +1,83 @@
+# W4 model correction report
+
+The report assembles reviewed evidence for the source-specific observation
+operators studied in W4-73–76. It presents fitted adequacy, retrospective
+transfer, prospective validation, numerical parity, and unsupported
+endpoints in separate sections. The renderer verifies file identities,
+checks assessment declarations, and computes signed residuals. Scientific
+assessment and source reconstruction are recorded in the accompanying reviews.
+
+## Reproduce the report
+
+Use Python 3.10 or later from the repository root. Git is required for
+artifacts pinned to repository revisions. Restore the named roots and
+immutable input files specified in the reviewed evidence envelope.
+
+```powershell
+python -m research.wave4.model_correction.report --input examples/research/model_correction/report/evidence.json --output examples/research/model_correction/report --evidence-root "project=E:/Paradicsom_fejlődés"
+python -m research.wave4.model_correction.report --input examples/research/model_correction/report/evidence.json --output examples/research/model_correction/report --evidence-root "project=E:/Paradicsom_fejlődés" --check
+python -m unittest -v research.wave4.model_correction.test_report
+```
+
+The commands use the intended publication path. The evidence envelope is
+assembled when the reviewed endpoint results are available. For a replay into
+a scratch directory with byte-identical HTML links, set `--output` to that
+directory and set `--link-dir examples/research/model_correction/report`.
+To compare the published files without writing, use `--check` with the
+publication directory as the output directory.
+
+The generated files are `index.html`, `scores.json`, `residuals.csv` and
+`custody.json`. The custody manifest records the report envelope hash, tool
+hashes, artifact identities, reproduction commands and hashes of the three
+data and presentation outputs. Repository evidence links are relative.
+External evidence paths are identified by their named roots.
+
+## Evidence envelope v1
+
+The JSON input contains `schema_version` (integer `1`), `artifacts`,
+`candidates`, `assessments` and `reproduction`. The last field is an ordered
+list of commands for recreating the evidence and report. Run the commands
+from their documented working directories. Report generation displays the
+commands as evidence.
+
+| Record | Fields |
+|---|---|
+| Artifact | `id`, `role`, `root`, `path`, `sha256`, `size_bytes`, optional `revision` |
+| Candidate | `id`, `endpoint`, `source`, `revision`, `disposition`, `decision` |
+| Assessment | `id`, `kind`, `status`, `candidate`, `endpoint`, `cohort`, `grouping`, `selection`, `prior_exposure`, `scope`, `finding`, `evidence`, `metrics`, `residuals` |
+| Metric | `metric`, `group`, `value`, `unit`, `n`, optional `criterion` and `met` together |
+| Residual | `sample`, `group`, `unit`, `observed`, `predicted`, `source_ref`, optional `in_support` and `reason` |
+
+Use unique lowercase IDs with digits, hyphens, underscores or periods.
+Artifact roles are `contract`, `exposure`, `calibration`, `input`, `result`,
+`review`, and `native`. Include the frozen contract and exposure register in
+every envelope. Use forward-slash paths relative to their declared named
+roots. `repo` is the repository root. Add external roots via
+`--evidence-root NAME=PATH`. Repository artifacts may name a full lowercase
+Git revision, in which case both the file and the Git blob must match the pin.
+Provide calibration manifests, model results, review receipts and input
+archives as separate artifacts when available.
+
+Provide candidate revisions as full lowercase Git commits. Candidate
+dispositions are `baseline`, `candidate`, `selected`, `rejected` and `held`.
+Use the decision field to preserve the reasons for selections, rejections,
+and holds. Each assessment refers to a matching candidate by ID or uses
+`null` when the assessment is pending or unsupported. The evidence list
+contains artifact IDs.
+
+| Assessment kind | Requirements for reported results |
+|---|---|
+| `fitted_adequacy` | Identify the fitted cohort and its grouping, scope, and exposure. Include the result artifact, metrics and residuals. |
+| `retrospective_transfer` | Declare exposure, explain the grouping and selection, and set `selection_within_training` to `true`. Include the result artifact, metrics and residuals. |
+| `prospective_validation` | Use `prior_exposure: false`, `candidate_frozen_before_assessment: true`, and an `independence` description of plant, trial or site disjointness. Include the result and independent review artifacts, metrics and residuals. |
+| `numerical_parity` | Include the native witness artifact and metrics. The prospective validation rows are reserved for measured data. |
+| `unsupported_endpoint` | Use `status: "unsupported"` and document the scope and evidence gap. |
+
+Assessment status is `reported`, `pending`, or `unsupported`. A reported
+measured assessment needs input and calibration artifacts in the envelope.
+Pending and unsupported rows carry an explanation and empty metric and
+residual lists. Use the same cohort label wherever a cohort is reused.
+Scores retain the declared metrics and any threshold decisions. Numeric
+residuals are prediction minus observation. Excluded and out-of-domain rows
+require an explanation. The CSV leaves a numerical cell blank when the
+corresponding observation or prediction is unavailable.
