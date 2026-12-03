@@ -1,0 +1,40 @@
+{
+  "scenario_id": "branched-complete",
+  "frames": [
+    {"days": [null], "shoots": ["main"], "nodes": ["n1"], "trusses": ["a"], "by_state": {"floral_aborted": ["a1"], "ripe": ["a2"], "removed": ["a3"], "bud": ["a4"]}},
+    {"days": [3], "shoots": ["main"], "nodes": ["n1", "n2"], "trusses": ["a", "b"], "by_state": {"floral_aborted": ["a1"], "shed": ["a2"], "removed": ["a3"], "green": ["a4", "a5"]}},
+    {"days": [4], "shoots": ["lateral", "main"], "nodes": ["n1", "n2", "n3"], "trusses": ["a", "b", "c"], "by_state": {"floral_aborted": ["a1"], "shed": ["a2"], "removed": ["a3"], "aborted": ["a4"], "ripe": ["a5"], "green": ["b1", "c1"], "flower": ["b2"]}},
+    {"days": [5, 6, 7], "shoots": ["lateral", "main"], "nodes": ["n1", "n2", "n3"], "trusses": ["a", "b", "c"], "by_state": {"floral_aborted": ["a1", "b3"], "shed": ["a2"], "removed": ["a3", "c1"], "aborted": ["a4"], "harvested": ["a5"], "ripe": ["b1"], "green": ["b2"]}}
+  ],
+  "ledger": [
+    {"ids": ["e00-001"], "before": "planned", "after": "appeared"},
+    {"ids": ["e00-002"], "before": "planned", "after": "appeared"},
+    {"ids": ["e00-003"], "before": "planned", "after": "appeared"},
+    {"ids": ["e00-004", "e00-005", "e00-006", "e00-007"], "before": "planned", "after": "bud"},
+    {"ids": ["e01-001", "e01-002", "e01-003"], "before": "bud", "after": "flower"},
+    {"ids": ["e01-004"], "before": "flower", "after": "floral_aborted"},
+    {"ids": ["e01-005", "e01-006"], "before": "flower", "after": "green"},
+    {"ids": ["e02-001"], "before": "green", "after": "ripe"},
+    {"ids": ["e02-002"], "before": "green", "after": "removed"},
+    {"ids": ["e03-001"], "before": "ripe", "after": "shed"},
+    {"ids": ["e03-002"], "before": "planned", "after": "bud"},
+    {"ids": ["e03-003", "e03-004"], "before": "bud", "after": "flower"},
+    {"ids": ["e03-005", "e03-006"], "before": "flower", "after": "green"},
+    {"ids": ["e03-007"], "before": "planned", "after": "appeared"},
+    {"ids": ["e03-008"], "before": "planned", "after": "appeared"},
+    {"ids": ["e04-001"], "before": "planned", "after": "appeared"},
+    {"ids": ["e04-002"], "before": "planned", "after": "appeared"},
+    {"ids": ["e04-003"], "before": "planned", "after": "appeared"},
+    {"ids": ["e04-004", "e04-005", "e04-006"], "before": "planned", "after": "bud"},
+    {"ids": ["e04-007", "e04-008", "e04-009"], "before": "bud", "after": "flower"},
+    {"ids": ["e04-010", "e04-011"], "before": "flower", "after": "green"},
+    {"ids": ["e04-012"], "before": "green", "after": "aborted"},
+    {"ids": ["e04-013"], "before": "green", "after": "ripe"},
+    {"ids": ["e05-001"], "before": "ripe", "after": "harvested"},
+    {"ids": ["e05-002"], "before": "green", "after": "removed"},
+    {"ids": ["e05-003"], "before": "green", "after": "ripe"},
+    {"ids": ["e05-004"], "before": "flower", "after": "green"},
+    {"ids": ["e05-005"], "before": "planned", "after": "bud"},
+    {"ids": ["e05-006"], "before": "bud", "after": "floral_aborted"}
+  ]
+}

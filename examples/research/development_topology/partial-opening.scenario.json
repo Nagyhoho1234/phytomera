@@ -1,0 +1,61 @@
+{
+  "schema": "cropsim.prescribed_architecture.v1",
+  "scenario_id": "partial-opening",
+  "start_day": 7,
+  "end_day": 9,
+  "provenance": [
+    {"id": "fixture", "kind": "synthetic", "source": "W4-86 hand-authored fixture [D]", "locator": "partial-opening; day 0 is the authored clock origin"}
+  ],
+  "schedule_provenance": "fixture",
+  "inventory": {
+    "shoots": [
+      {"id": "root", "parent_node_id": null, "provenance": "fixture"}
+    ],
+    "nodes": [
+      {"id": "stem", "shoot_id": "root", "provenance": "fixture"}
+    ],
+    "trusses": [
+      {"id": "truss", "node_id": "stem", "provenance": "fixture"}
+    ],
+    "positions": [
+      {"id": "p1", "truss_id": "truss", "provenance": "fixture"},
+      {"id": "p2", "truss_id": "truss", "provenance": "fixture"},
+      {"id": "p3", "truss_id": "truss", "provenance": "fixture"},
+      {"id": "p4", "truss_id": "truss", "provenance": "fixture"},
+      {"id": "p5", "truss_id": "truss", "provenance": "fixture"},
+      {"id": "p6", "truss_id": "truss", "provenance": "fixture"},
+      {"id": "p7", "truss_id": "truss", "provenance": "fixture"},
+      {"id": "p8", "truss_id": "truss", "provenance": "fixture"}
+    ]
+  },
+  "opening": {
+    "history": "partial",
+    "provenance": "fixture",
+    "shoots": [
+      {"id": "root", "provenance": "fixture"}
+    ],
+    "nodes": [
+      {"id": "stem", "provenance": "fixture"}
+    ],
+    "trusses": [
+      {"id": "truss", "provenance": "fixture"}
+    ],
+    "positions": [
+      {"id": "p1", "state": "unknown", "provenance": "fixture"},
+      {"id": "p2", "state": "bud", "provenance": "fixture"},
+      {"id": "p3", "state": "floral_aborted", "provenance": "fixture"},
+      {"id": "p4", "state": "green", "provenance": "fixture"},
+      {"id": "p5", "state": "ripe", "provenance": "fixture"},
+      {"id": "p6", "state": "harvested", "provenance": "fixture"},
+      {"id": "p7", "state": "flower", "provenance": "fixture"}
+    ],
+    "events": []
+  },
+  "events": [
+    {"id": "e07-001", "day": 7, "order": 1, "kind": "ripen", "target_id": "p4", "provenance": "fixture"},
+    {"id": "e07-002", "day": 7, "order": 2, "kind": "harvest", "target_id": "p5", "provenance": "fixture"},
+    {"id": "e07-003", "day": 7, "order": 3, "kind": "set", "target_id": "p7", "provenance": "fixture"},
+    {"id": "e07-004", "day": 7, "order": 4, "kind": "floral_abort", "target_id": "p2", "provenance": "fixture"},
+    {"id": "e08-001", "day": 8, "order": 1, "kind": "harvest", "target_id": "p7", "provenance": "fixture"}
+  ]
+}

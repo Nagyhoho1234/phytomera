@@ -1,0 +1,49 @@
+{
+  "schema": "cropsim.prescribed_architecture.v1",
+  "scenario_id": "one-removed",
+  "start_day": 0,
+  "end_day": 3,
+  "provenance": [
+    {"id": "fixture", "kind": "synthetic", "source": "W4-86 hand-authored fixture [D]", "locator": "one-removed; day 0 is the authored clock origin"}
+  ],
+  "schedule_provenance": "fixture",
+  "inventory": {
+    "shoots": [
+      {"id": "root", "parent_node_id": null, "provenance": "fixture"}
+    ],
+    "nodes": [
+      {"id": "stem", "shoot_id": "root", "provenance": "fixture"}
+    ],
+    "trusses": [
+      {"id": "truss", "node_id": "stem", "provenance": "fixture"}
+    ],
+    "positions": [
+      {"id": "p1", "truss_id": "truss", "provenance": "fixture"},
+      {"id": "p2", "truss_id": "truss", "provenance": "fixture"},
+      {"id": "p3", "truss_id": "truss", "provenance": "fixture"}
+    ]
+  },
+  "opening": {
+    "history": "complete",
+    "provenance": "fixture",
+    "shoots": [],
+    "nodes": [],
+    "trusses": [],
+    "positions": [],
+    "events": []
+  },
+  "events": [
+    {"id": "e00-001", "day": 0, "order": 1, "kind": "appear_shoot", "target_id": "root", "provenance": "fixture"},
+    {"id": "e00-002", "day": 0, "order": 2, "kind": "appear_node", "target_id": "stem", "provenance": "fixture"},
+    {"id": "e00-003", "day": 0, "order": 3, "kind": "appear_truss", "target_id": "truss", "provenance": "fixture"},
+    {"id": "e00-004", "day": 0, "order": 4, "kind": "appear_position", "target_id": "p1", "provenance": "fixture"},
+    {"id": "e00-005", "day": 0, "order": 5, "kind": "appear_position", "target_id": "p2", "provenance": "fixture"},
+    {"id": "e00-006", "day": 0, "order": 6, "kind": "appear_position", "target_id": "p3", "provenance": "fixture"},
+    {"id": "e01-001", "day": 1, "order": 1, "kind": "anthesis", "target_id": "p1", "provenance": "fixture"},
+    {"id": "e01-002", "day": 1, "order": 2, "kind": "anthesis", "target_id": "p2", "provenance": "fixture"},
+    {"id": "e01-003", "day": 1, "order": 3, "kind": "anthesis", "target_id": "p3", "provenance": "fixture"},
+    {"id": "e02-001", "day": 2, "order": 1, "kind": "set", "target_id": "p1", "provenance": "fixture"},
+    {"id": "e02-002", "day": 2, "order": 2, "kind": "set", "target_id": "p2", "provenance": "fixture"},
+    {"id": "e03-001", "day": 3, "order": 1, "kind": "remove", "target_id": "p1", "provenance": "fixture"}
+  ]
+}
