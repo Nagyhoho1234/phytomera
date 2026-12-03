@@ -45,6 +45,9 @@ namespace CropSim.Runtime
         OrganInspectorPanel _inspector;
         bool _captureView, _comparisonPlaying;
         VisualElement _root;
+        ScrollView _simulationSidebar;
+        ResearchPanel _researchPanel;
+        bool _researchVisible;
         Label _status, _day;
         SliderInt _slider;
         ScenarioEditorPanel _scenarioEditor;
@@ -125,6 +128,16 @@ namespace CropSim.Runtime
             var plant = new GameObject("Simulated plant"); _filter = plant.AddComponent<MeshFilter>(); _renderer = plant.AddComponent<MeshRenderer>();
             _mesh = new Mesh { name = "Daily native plant", indexFormat = IndexFormat.UInt32 }; _filter.sharedMesh = _mesh; _renderer.sharedMaterial = PlantMaterial;
             SetupUi();
+            if (HasArg("-researchA") || HasArg("-researchB") || HasArg("-researchDay")
+                || HasArg("-researchExport") || HasArg("-quitAfterResearch"))
+            {
+                yield return RunResearchArguments();
+                if (HasArg("-quitAfterResearch"))
+                {
+                    Application.Quit(0);
+                    yield break;
+                }
+            }
             try
             {
                 _core = NativeCore.Load(NativePaths.ResolveDll(), Application.isEditor ? NativeCore.DefaultShadowDir(NativePaths.ProjectRoot) : null);
@@ -177,6 +190,72 @@ namespace CropSim.Runtime
             if (string.IsNullOrWhiteSpace(value) || value.StartsWith("-", StringComparison.Ordinal))
                 throw new FormatException("Supply a value for " + name + ".");
             return value;
+        }
+
+        IEnumerator RunResearchArguments()
+        {
+            string pathA = Option("-researchA", required: true);
+            string pathB = Option("-researchB");
+            string day = Option("-researchDay");
+            SetResearchVisible(true);
+            var importedA = _researchPanel.ImportAsync(0, pathA);
+            while (!importedA.IsCompleted) yield return null;
+            if (!importedA.GetAwaiter().GetResult()) throw new InvalidDataException(_researchPanel.Status);
+            var exports = new JArray();
+            if (pathB != null)
+            {
+                var importedB = _researchPanel.ImportAsync(1, pathB);
+                while (!importedB.IsCompleted) yield return null;
+                if (!importedB.GetAwaiter().GetResult()) throw new InvalidDataException(_researchPanel.Status);
+                if (!_researchPanel.SelectComparison())
+                    throw new InvalidDataException("This pair cannot be compared in Research.");
+            }
+            if (day != null)
+            {
+                if (!int.TryParse(day, NumberStyles.None, CultureInfo.InvariantCulture, out int dat))
+                    throw new FormatException("Research DAT must be a nonnegative integer.");
+                _researchPanel.SelectDay(dat);
+            }
+            void Save(bool organRecords)
+            {
+                string path = _researchPanel.Export(organRecords);
+                if (path == null) throw new IOException(_researchPanel.Status);
+                exports.Add(path);
+            }
+            if (HasArg("-researchExport"))
+            {
+                Save(organRecords: false);
+                Save(organRecords: true);
+                if (pathB != null)
+                {
+                    _researchPanel.SelectRecordSlot(1);
+                    Save(organRecords: true);
+                    _researchPanel.SelectRecordSlot(0);
+                }
+            }
+            yield return null;
+            var runs = new JObject();
+            for (int slot = 0; slot < (pathB == null ? 1 : 2); slot++)
+            {
+                var run = _researchPanel.RunFor(slot);
+                runs[slot == 0 ? "A" : "B"] = new JObject
+                {
+                    ["format"] = run.Metadata.Format,
+                    ["file_sha256"] = run.Metadata.FileSha256,
+                    ["payload_sha256"] = run.Metadata.PayloadSha256,
+                    ["committed_dat"] = run.Metadata.CommittedDay,
+                    ["state_hash"] = run.Days[_researchPanel.Day].StateHash
+                };
+            }
+            File.WriteAllText(Path.Combine(OutputDirectory, "research_selftest.json"), new JObject
+            {
+                ["ok"] = true,
+                ["displayed_dat"] = _researchPanel.Day,
+                ["last_visible_dat"] = _researchPanel.LastVisibleDay,
+                ["adapter"] = SystemInfo.graphicsDeviceName,
+                ["runs"] = runs,
+                ["exports"] = exports
+            }.ToString());
         }
 
         IEnumerator RunComparisonArguments()
@@ -241,9 +320,11 @@ namespace CropSim.Runtime
             _root = document.rootVisualElement; _root.Clear(); _root.style.unityFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             _root.style.color = new Color(.88f, .94f, 1); _root.style.fontSize = 14;
             var side = new ScrollView(); side.style.width = 360; side.style.maxHeight = Length.Percent(95); side.style.backgroundColor = new Color(.035f, .055f, .09f, .95f); side.style.paddingLeft = 14; side.style.paddingRight = 14; side.style.paddingTop = 12; side.style.paddingBottom = 12; side.style.marginLeft = 12; side.style.marginTop = 12;
+            _simulationSidebar = side;
             _root.Add(side);
             var heading = new Label(Labels.Get("title", _language)); heading.style.fontSize = 20; heading.style.unityFontStyleAndWeight = FontStyle.Bold; side.Add(heading);
             side.Add(new Label(Labels.Get("evidence", _language)) { style = { whiteSpace = WhiteSpace.Normal, fontSize = 11 } });
+            side.Add(new Button(() => SetResearchVisible(true)) { text = "Open Research runs", name = "open-research" });
             var language = new DropdownField("Language / Nyelv", new List<string> { "en", "hu" }, _language == "hu" ? 1 : 0); language.RegisterValueChangedCallback(e => { _language = e.newValue; SetupUi(); }); side.Add(language);
             _comparisonPanel ??= new ComparisonPanel(this);
             side.Add(_comparisonPanel);
@@ -282,6 +363,22 @@ namespace CropSim.Runtime
             _comparisonPanel.Refresh();
             if (Comparing) PresentAligned();
             else if (Timeline.Days.Count != 0) PresentSelected(Timeline.Index);
+            if (_researchVisible) SetResearchVisible(true);
+        }
+
+        void SetResearchVisible(bool visible)
+        {
+            _researchVisible = visible;
+            _simulationSidebar.style.display = visible ? DisplayStyle.None : DisplayStyle.Flex;
+            if (visible)
+            {
+                _researchPanel ??= new ResearchPanel(() => SetResearchVisible(false), OutputDirectory);
+                if (_researchPanel.parent != _root) _root.Add(_researchPanel);
+            }
+            if (_researchPanel != null)
+                _researchPanel.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!visible) _researchPanel?.PausePlayback();
+            UpdateSceneLayout();
         }
         ScenarioEditorPanel EditorFor(ComparisonSlot slot)
         {
@@ -777,12 +874,14 @@ namespace CropSim.Runtime
             if (_renderer != null)
             {
                 _renderer.transform.position = -offset;
-                _renderer.enabled = !CloudVisible && (paired || SelectedSlot == ComparisonSlot.A) && _copyA != null;
+                _renderer.enabled = (!_researchVisible || _captureView) && !CloudVisible
+                    && (paired || SelectedSlot == ComparisonSlot.A) && _copyA != null;
             }
             if (_peerRenderer != null)
             {
                 _peerRenderer.transform.position = offset;
-                _peerRenderer.enabled = !CloudVisible && (paired || SelectedSlot == ComparisonSlot.B) && _copyB != null;
+                _peerRenderer.enabled = (!_researchVisible || _captureView) && !CloudVisible
+                    && (paired || SelectedSlot == ComparisonSlot.B) && _copyB != null;
             }
         }
 
@@ -953,6 +1052,7 @@ namespace CropSim.Runtime
         }
         void Update()
         {
+            if (_researchVisible) return;
             if (!Recording && !_busy && (Timeline.Days.Count != 0 || Comparing && ComparisonFrames.Count != 0) && Input.mousePosition.x > Screen.width * .26f)
             {
                 var target = ViewBounds().center;
@@ -981,6 +1081,7 @@ namespace CropSim.Runtime
         void Fail(Exception error) { Debug.LogError("[CropSim] " + error); if (_status != null) _status.text = error.Message; if (Application.isBatchMode) Application.Quit(20); }
         void OnDestroy()
         {
+            _researchPanel?.Dispose();
             _activeJob?.Dispose(); ResetScan(); _runB.Dispose(); _runA.Dispose(); _context?.Dispose(); _core?.Dispose();
             void Release(UnityEngine.Object value) { if (value != null) { if (Application.isPlaying) Destroy(value); else DestroyImmediate(value); } }
             Release(_mesh); Release(_peerMesh); Release(_peerRenderer == null ? null : _peerRenderer.gameObject);
