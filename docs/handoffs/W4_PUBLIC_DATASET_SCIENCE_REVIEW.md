@@ -1,6 +1,6 @@
 # Independent scientific review of the public measurements
 
-**Accept W4-72's numerical results for the seven admitted component comparisons at integration `f4cb7b19d05a590cc260dca00467e3e0cfae6884`.** Five transfers failed their frozen tests. The Leuven leaf screen was inconclusive and the Dutch foliage screen detected no incompatibility. No endpoint establishes positive predictive validation of whole-plant growth. All coefficients are unchanged. The review reconstructed source rows from the three retained archives and read native saved outputs directly. Independent calculations did not import the endpoint extractors, scorers or witness helpers. [Frozen decisions and source identities](W4_PUBLIC_DATASET_ADMISSION_REVIEW.md) · [Consolidated admission](../science/W4_PUBLIC_DATASET_ADMISSION.md)
+**Accept W4-72's numerical results for the seven admitted component comparisons in final report integration `973835a905acc75a6611a1c4cb98c69daa84e17d`.** Five transfers failed their frozen tests. The Leuven leaf screen was inconclusive and the Dutch foliage screen detected no incompatibility. No endpoint establishes positive predictive validation of whole-plant growth. All coefficients are unchanged. The review reconstructed source rows from the three retained archives and read native saved outputs directly. Independent calculations did not import the endpoint extractors, scorers or witness helpers. [Frozen decisions and source identities](W4_PUBLIC_DATASET_ADMISSION_REVIEW.md) · [Consolidated admission](../science/W4_PUBLIC_DATASET_ADMISSION.md)
 
 ## Outcomes and uncertainty
 
@@ -48,3 +48,7 @@ python -X utf8 out/public-science-review/dwarf.py
 ```
 
 Independent script SHA-256 digests are `ae4ae5d1270d4aea995be818a58f7c8785b3d652ce8f2d35ec5997e3d88b64a8` and `ee21cf4107b84525b3924d4446d41f6718a3c95d4a176432a100c179edeffb1`, respectively. No response was fitted to these errors. The records supply neither matched structural stocks nor a full source-to-sink budget, grade-matched marketable yield, sweetness physiology or species-wide accuracy.
+
+## Final report readback
+
+The reviewed numerical operands are at `f4cb7b19d05a590cc260dca00467e3e0cfae6884`. I checked the integrated report at `973835a905acc75a6611a1c4cb98c69daa84e17d` against those frozen operands. The individual result JSON, details, signed residual CSV, sensitivity files and contracts have identical Git content at both revisions. Each complete embedded result object equals its standalone JSON in the final tree. The report includes all four sources and 650 common-format residuals (51 Leuven, 332 Hoogstraten, 261 dwarf and six Axiany). The additional 612-row Leuven sensitivity CSV and low-DLI diagnostics remain accessible through the source artifacts. The updated dwarf account distinguishes the three primary next-midnight shortfalls from the reinstated-row sensitivity. [Final machine report](../../examples/research/public_validation/report/results.json) · [Local HTML report](../../examples/research/public_validation/report/index.html)
