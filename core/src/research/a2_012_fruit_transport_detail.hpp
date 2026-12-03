@@ -1,10 +1,14 @@
 #pragma once
 
 #include <array>
+#include <bit>
 #include <cmath>
+#include <cstdint>
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <utility>
+#include <vector>
 
 #include "cropsim/research/a2_012_fruit_transport.hpp"
 
@@ -128,43 +132,150 @@ inline constexpr std::array transfer_fields{
     TransferField{"growth_carbon_umol_c", "umol_C/fruit", &Transfers::growth_carbon_umol_c},
 };
 
-// Keep the low-order word through the stock updates and physical differences. A
-// rounded accessor is appropriate for output, but can hide a crossed boundary.
-struct Sum {
-  double sum = 0;
-  double correction = 0;
-
+// A nonoverlapping expansion of dyadic terms. Keep the exponent out of each
+// fraction so an exact low term can survive below the binary64 subnormal range.
+class Sum {
+ public:
   void add(double amount) {
-    const double next = sum + amount;
-    correction += std::abs(sum) >= std::abs(amount) ? (sum - next) + amount : (amount - next) + sum;
-    sum = next;
-    if (!std::isfinite(value())) throw std::invalid_argument("nonfinite accumulated fruit transport");
+    if (!std::isfinite(amount)) throw std::invalid_argument("nonfinite accumulated fruit transport");
+    grow(term(amount));
   }
+
   void add_scaled(const Sum& other, double factor) {
-    add_product(other.sum, factor);
-    add_product(other.correction, factor);
+    if (!std::isfinite(factor)) throw std::invalid_argument("nonfinite fruit transport scale");
+    add_scaled(other, term(factor));
   }
-  double value() const { return sum + correction; }
-  double bound(bool upper) const {
-    // Decompose the final addition to see on which side its exact value lies.
-    const double result = value();
-    const double tail =
-        std::abs(sum) >= std::abs(correction) ? (sum - result) + correction : (correction - result) + sum;
-    if (upper ? tail > 0 : tail < 0) {
-      constexpr auto inf = std::numeric_limits<double>::infinity();
-      return std::nextafter(result, upper ? inf : -inf);
-    }
-    return result;
+
+  void add_scaled(const Sum& other, const Sum& factor) {
+    for (const auto& tail : factor.tails_) add_scaled(other, tail);
+    add_scaled(other, factor.leading_);
   }
+
+  double value() const {
+    const auto [low, high] = bracket();
+    if (low == high) return low;
+    const bool finite_low = std::isfinite(low);
+    const double anchor = finite_low ? low : high;
+    constexpr double top_ulp = 0x1p971;
+    const double gap = std::isfinite(low) && std::isfinite(high) ? high - low : top_ulp;
+    auto delta = difference_from(anchor);
+    delta.add_product(term(gap), term(finite_low ? -.5 : .5));
+    const bool midpoint_odd = delta.sign() == 0 && (std::bit_cast<std::uint64_t>(low) & 1);
+    return delta.sign() > 0 || midpoint_odd ? high : low;
+  }
+
+  double bound(bool upper) const { return bracket()[upper ? 1 : 0]; }
 
   bool operator==(const Sum&) const = default;
 
  private:
-  void add_product(double a, double b) {
-    const double product = a * b;
-    add(product);
-    add(std::fma(a, b, -product));
+  struct Term {
+    double fraction = 0;
+    int exponent = 0;
+    bool operator==(const Term&) const = default;
+  };
+
+  static Term term(double fraction, int exponent = 0) {
+    if (fraction == 0) return {};
+    int shift = 0;
+    const double mantissa = std::frexp(fraction, &shift);
+    return {mantissa, exponent + shift};
   }
+
+  // Error-free addition aligned at a normal exponent. Beyond 54 places the
+  // smaller term is strictly inside the rounding cell of the larger one.
+  static std::array<Term, 2> add_terms(Term a, Term b) {
+    if (a.fraction == 0) return {b, {}};
+    if (b.fraction == 0) return {a, {}};
+    if (a.exponent < b.exponent) std::swap(a, b);
+    const int shift = a.exponent - b.exponent;
+    if (shift > std::numeric_limits<double>::digits + 1) return {a, b};
+    const double aligned = std::scalbn(b.fraction, -shift);
+    const double high = a.fraction + aligned;
+    const double low = std::abs(a.fraction) >= std::abs(aligned) ? (a.fraction - high) + aligned
+                                                                 : (aligned - high) + a.fraction;
+    return {term(high, a.exponent), term(low, a.exponent)};
+  }
+
+  void grow(Term amount) {
+    if (amount.fraction == 0) return;
+    std::size_t written = 0;
+    for (const auto tail : tails_) {
+      const auto [high, low] = add_terms(amount, tail);
+      amount = high;
+      if (low.fraction != 0) tails_[written++] = low;
+    }
+    const auto [high, low] = add_terms(amount, leading_);
+    tails_.resize(written);
+    if (low.fraction != 0) tails_.push_back(low);
+    leading_ = high;
+    if (leading_.fraction == 0 && !tails_.empty()) {
+      leading_ = tails_.back();
+      tails_.pop_back();
+    }
+  }
+
+  void add_scaled(const Sum& other, Term factor) {
+    for (const auto& tail : other.tails_) add_product(tail, factor);
+    add_product(other.leading_, factor);
+  }
+
+  void add_product(Term a, Term b) {
+    if (a.fraction == 0 || b.fraction == 0) return;
+    if (b.fraction == .5 && b.exponent == 1) {
+      grow(a);
+    } else if (b.fraction == -.5 && b.exponent == 1) {
+      grow({-a.fraction, a.exponent});
+    } else {
+      const double high = a.fraction * b.fraction;
+      const double low = std::fma(a.fraction, b.fraction, -high);
+      const int exponent = a.exponent + b.exponent;
+      grow(term(low, exponent));
+      grow(term(high, exponent));
+    }
+  }
+
+  int sign() const { return (leading_.fraction > 0) - (leading_.fraction < 0); }
+
+  std::array<double, 2> bracket() const {
+    // When cancellation leaves sparse adjacent bits, the leading term alone can
+    // be many ulps away. Fold the low terms into the estimate before comparing it.
+    Term estimate;
+    for (const auto& tail : tails_) estimate = add_terms(estimate, tail)[0];
+    estimate = add_terms(estimate, leading_)[0];
+    double endpoint = std::scalbn(estimate.fraction, estimate.exponent);
+    if (tails_.empty() && (leading_.fraction == 0 || std::isnormal(endpoint))) return {endpoint, endpoint};
+    if (!std::isfinite(endpoint)) {
+      endpoint = adjacent(endpoint, endpoint > 0 ? -1 : 1);
+    }
+    const int direction = difference_from(endpoint).sign();
+    if (direction == 0) return {endpoint, endpoint};
+    for (;;) {
+      const auto neighbor = adjacent(endpoint, direction);
+      if (!std::isfinite(neighbor))
+        return direction > 0 ? std::array{endpoint, neighbor} : std::array{neighbor, endpoint};
+      const int neighbor_direction = difference_from(neighbor).sign();
+      if (neighbor_direction == 0) return {neighbor, neighbor};
+      if (neighbor_direction != direction)
+        return direction > 0 ? std::array{endpoint, neighbor} : std::array{neighbor, endpoint};
+      endpoint = neighbor;
+    }
+  }
+
+  Sum difference_from(double endpoint) const {
+    auto difference = *this;
+    difference.add(-endpoint);
+    return difference;
+  }
+
+  static double adjacent(double endpoint, int direction) {
+    constexpr auto inf = std::numeric_limits<double>::infinity();
+    return std::nextafter(endpoint, direction > 0 ? inf : -inf);
+  }
+
+  Term leading_;
+  // Most operations have a single term. Keep that leading term inline.
+  std::vector<Term> tails_;
 };
 
 inline Sum signed_water(double xylem, double phloem, double respiratory, double evaporation) {

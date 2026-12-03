@@ -300,7 +300,16 @@ Channels channels_at(const Segment& segment, double minute) {
   return channels;
 }
 
-Channels simpson(double width, const Channels& a, const Channels& m, const Channels& b) {
+Sum duration_between(double start, double stop) {
+  Sum duration;
+  duration.add(stop);
+  duration.add(-start);
+  return duration;
+}
+
+Channels simpson(double start, double stop, const Channels& a, const Channels& m, const Channels& b) {
+  const double width = stop - start;
+  const auto duration = duration_between(start, stop);
   Channels integrals{};
   for (std::size_t i = 0; i < transfer_count; ++i) {
     const double first = a.transfers[i];
@@ -311,13 +320,16 @@ Channels simpson(double width, const Channels& a, const Channels& m, const Chann
   }
   for (std::size_t i = 0; i < net_count; ++i) {
     auto& integral = integrals.stocks[i];
-    if (a.stocks[i] == m.stocks[i] && a.stocks[i] == b.stocks[i]) {
-      integral.add_scaled(a.stocks[i], width);
-    } else {
-      integral.add_scaled(a.stocks[i], width / 6);
-      integral.add_scaled(m.stocks[i], width * (2.0 / 3));
-      integral.add_scaled(b.stocks[i], width / 6);
-    }
+    integral.add_scaled(m.stocks[i], duration);
+    if (a.stocks[i] == m.stocks[i] && a.stocks[i] == b.stocks[i]) continue;
+    // Simpson's mean is the midpoint plus one sixth of the two deviations.
+    // Keeping the midpoint coefficient implicit preserves a constant rate exactly.
+    auto deviation = a.stocks[i];
+    deviation.add_scaled(b.stocks[i], 1);
+    deviation.add_scaled(m.stocks[i], -2);
+    Sum weighted;
+    weighted.add_scaled(deviation, 1.0 / 6);
+    integral.add_scaled(weighted, duration);
   }
   return integrals;
 }
@@ -328,12 +340,13 @@ struct Step {
   bool accuracy_met = true;
 };
 
-Step step_estimate(double width, const Channels& a, const Channels& q1, const Channels& m, const Channels& q3,
-                   const Channels& b, const Request& r) {
-  const auto coarse = simpson(width, a, m, b);
-  const auto left = simpson(width / 2, a, q1, m);
-  const auto right = simpson(width / 2, m, q3, b);
-  const double absolute_budget = r.controls.absolute_tolerance * (width / (r.end_minute - r.start_minute));
+Step step_estimate(double start, double middle, double stop, const Channels& a, const Channels& q1,
+                   const Channels& m, const Channels& q3, const Channels& b, const Request& r) {
+  const auto coarse = simpson(start, stop, a, m, b);
+  const auto left = simpson(start, middle, a, q1, m);
+  const auto right = simpson(middle, stop, m, q3, b);
+  const double absolute_budget =
+      r.controls.absolute_tolerance * ((stop - start) / (r.end_minute - r.start_minute));
   const auto within_budget = [&](double fine, double discrepancy) {
     return std::isfinite(fine) &&
            discrepancy <= absolute_budget + r.controls.relative_tolerance * std::abs(fine);
@@ -372,8 +385,8 @@ struct Running {
   std::array<Sum, transfer_count> daily{};
   Sum water;
   Sum carbon;
-  double water_uncertainty = 0;
-  double carbon_uncertainty = 0;
+  Sum water_uncertainty;
+  Sum carbon_uncertainty;
 
   Inventory inventory() const { return {water.value(), carbon.value()}; }
 
@@ -384,8 +397,8 @@ struct Running {
     }
     water.add_scaled(step.increment.stocks[water_net], 1);
     carbon.add_scaled(step.increment.stocks[carbon_net], 1);
-    water_uncertainty += step.stock_discrepancy[water_net];
-    carbon_uncertainty += step.stock_discrepancy[carbon_net];
+    water_uncertainty.add(step.stock_discrepancy[water_net]);
+    carbon_uncertainty.add(step.stock_discrepancy[carbon_net]);
   }
 };
 
@@ -394,22 +407,26 @@ struct Running {
       fmt::format("fruit physical domain for {} in [{:.17g}, {:.17g}] min: {}", pool, a, b, reason));
 }
 
-std::array<double, 3> margins(const Sum& water, const Sum& carbon, double mass) {
-  auto headroom = mass_headroom(mass, water, carbon).bound(false);
-  if (headroom == 0 && carbon.value() > 0) {
-    Sum water_headroom;
-    water_headroom.add(mass);
-    water_headroom.add_scaled(water, -1);
-    // A positive carbon stock uses mass even when its conversion underflows.
-    if (water_headroom.value() == 0) headroom = -std::numeric_limits<double>::denorm_min();
-  }
-  return {water.bound(false), carbon.bound(false), headroom};
+std::array<double, 3> lower_margins(const Sum& water, const Sum& carbon, double mass) {
+  return {water.bound(false), carbon.bound(false), mass_headroom(mass, water, carbon).bound(false)};
+}
+
+std::array<double, 3> uncertainty_bounds(const Sum& water, const Sum& carbon) {
+  return {water.bound(true), carbon.bound(true), -mass_headroom(0, water, carbon).bound(false)};
+}
+
+// An inward enclosure line from an endpoint needs an outward arithmetic bound.
+double lower_line(double stock, double uncertainty, double slope = 0, const Sum& duration = {}) {
+  Sum line;
+  line.add(stock);
+  line.add(-uncertainty);
+  line.add_scaled(duration, slope);
+  return line.bound(false);
 }
 
 void check_point(const Running& sum, double mass, double minute) {
-  const auto point = margins(sum.water, sum.carbon, mass);
-  const std::array error{sum.water_uncertainty, sum.carbon_uncertainty,
-                         sum.water_uncertainty + carbon_g_per_umol * sum.carbon_uncertainty};
+  const auto point = lower_margins(sum.water, sum.carbon, mass);
+  const auto error = uncertainty_bounds(sum.water_uncertainty, sum.carbon_uncertainty);
   for (std::size_t i = 0; i < point.size(); ++i) {
     if (!std::isfinite(point[i]) || point[i] < 0 || (i == 2 && std::signbit(point[i])))
       physical_error(margin_names[i], minute, minute, "infeasible inventory or prescribed fresh mass");
@@ -425,8 +442,9 @@ void advance(const Segment& segment, Running& sum, double a, double b, const Cha
   const double q3 = std::midpoint(m, b);
   const auto first_quarter = channels_at(segment, q1);
   const auto last_quarter = channels_at(segment, q3);
-  const auto step = step_estimate(b - a, left, first_quarter, middle, last_quarter, right, segment.request);
+  const auto step = step_estimate(a, m, b, left, first_quarter, middle, last_quarter, right, segment.request);
   const auto rate = segment.bounds(a, b);
+  const auto duration = duration_between(a, b);
   Sum trial_water = sum.water;
   Sum trial_carbon = sum.carbon;
   if (step.accuracy_met) {
@@ -434,20 +452,22 @@ void advance(const Segment& segment, Running& sum, double a, double b, const Cha
     trial_carbon.add_scaled(step.increment.stocks[carbon_net], 1);
   }
   const auto mass = segment.held.tissue.prescribed_fresh_mass_g;
-  const auto opening = margins(sum.water, sum.carbon, mass);
-  const auto closing = margins(trial_water, trial_carbon, mass);
-  const std::array initial_error{sum.water_uncertainty, sum.carbon_uncertainty,
-                                 sum.water_uncertainty + carbon_g_per_umol * sum.carbon_uncertainty};
-  const double dw_error = step.stock_discrepancy[water_net];
-  const double dc_error = step.stock_discrepancy[carbon_net];
-  const std::array extra_error{dw_error, dc_error, dw_error + carbon_g_per_umol * dc_error};
+  const auto opening = lower_margins(sum.water, sum.carbon, mass);
+  const auto closing = lower_margins(trial_water, trial_carbon, mass);
+  const auto initial_error = uncertainty_bounds(sum.water_uncertainty, sum.carbon_uncertainty);
+  auto trial_water_error = sum.water_uncertainty;
+  auto trial_carbon_error = sum.carbon_uncertainty;
+  if (step.accuracy_met) {
+    trial_water_error.add(step.stock_discrepancy[water_net]);
+    trial_carbon_error.add(step.stock_discrepancy[carbon_net]);
+  }
+  const auto closing_error = uncertainty_bounds(trial_water_error, trial_carbon_error);
   const char* uncertain = nullptr;
   for (std::size_t i = 0; i < opening.size() && step.accuracy_met; ++i) {
     const auto bound = rate.margins[i];
-    const double from_left = opening[i] - initial_error[i];
-    const double from_right = closing[i] - (initial_error[i] + extra_error[i]);
-    if (closing[i] < -(initial_error[i] + extra_error[i]) ||
-        (i == 2 && closing[i] == 0 && std::signbit(closing[i])))
+    const double from_left = lower_line(opening[i], initial_error[i]);
+    const double from_right = lower_line(closing[i], closing_error[i]);
+    if (closing[i] < -closing_error[i] || (i == 2 && closing[i] == 0 && std::signbit(closing[i])))
       physical_error(margin_names[i], a, b, "crossing outside the feasible set");
     // Monotone intervals reach their minimum at an endpoint. With both rate signs, the two
     // inward endpoint bounds limit how far the stock can fall before recovering.
@@ -455,7 +475,8 @@ void advance(const Segment& segment, Running& sum, double a, double b, const Cha
     if (bound.high <= 0)
       lower = from_right;
     else if (bound.low < 0) {
-      lower = std::max(from_left + bound.low * (b - a), from_right - bound.high * (b - a));
+      lower = std::max(lower_line(opening[i], initial_error[i], bound.low, duration),
+                       lower_line(closing[i], closing_error[i], -bound.high, duration));
     }
     if (!std::isfinite(lower) || lower < 0) uncertain = margin_names[i];
   }
