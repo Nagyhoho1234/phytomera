@@ -46,7 +46,6 @@ double log_age_ratio(double age, double reference_age) {
 }
 
 double log_potential_fraction(double age, double end, double gap) {
-  if (age == 0.0) return -std::numeric_limits<double>::infinity();
   const double remaining = end - age;
   const double x = remaining / gap;
   const double exponent = end / gap;
@@ -57,12 +56,19 @@ double log_potential_fraction(double age, double end, double gap) {
   return log1p_minus_x(x) + exponent * log1p_minus_x(-h);
 }
 
-double potential_mass(double maximum, double log_fraction) {
-  if (log_fraction >= -512.0) return maximum * std::exp(log_fraction);
-
-  // Split a very small factor so it can still produce a representable mass with a large maximum.
-  const double factor = std::exp(0.5 * log_fraction);
-  return (maximum * factor) * factor;
+double potential_mass(double maximum, double age, double end, double gap) {
+  if (age == 0.0) return 0.0;
+  const double log_fraction = log_potential_fraction(age, end, gap);
+  double mass;
+  if (log_fraction >= -512.0) {
+    mass = maximum * std::exp(log_fraction);
+  } else {
+    // Split a very small factor so it can still produce a representable mass with a large maximum.
+    const double factor = std::exp(0.5 * log_fraction);
+    mass = (maximum * factor) * factor;
+  }
+  if (mass == 0.0) throw std::overflow_error("positive internode potential mass underflows");
+  return mass;
 }
 
 double potential_increment(double start, double stop, double end, double gap, double closing_potential) {
@@ -133,6 +139,8 @@ void realize_growth(const OrganInput& input, OrganResult& organ) {
                                : input.structural_dm_mg + organ.structural_gain_dm_mg;
   if (!std::isfinite(organ.structural_dm_mg) || organ.structural_dm_mg > input.maximum_structural_dm_mg)
     throw std::overflow_error("closing internode structure is not representable within growth bounds");
+  if (organ.structural_gain_dm_mg > 0.0 && organ.structural_dm_mg == input.structural_dm_mg)
+    throw std::overflow_error("closing internode structure cannot represent positive growth");
 
   const double booked = cost * (organ.structural_dm_mg - input.structural_dm_mg);
   const double tolerance = 1e-10 + 1e-10 * organ.allocation_ch2o_mg;
@@ -175,19 +183,22 @@ DayResult advance_day(double mean_temperature_c, double opening_reserve_ch2o_mg,
     organ.rank = input.rank;
     organ.age_degree_days =
         finite_result(input.age_degree_days + thermal_increment, "internode age overflows");
+    if (thermal_increment > 0.0 && organ.age_degree_days == input.age_degree_days)
+      throw std::overflow_error("closing internode age cannot represent the thermal advance");
+
     const double end = input.end_age_degree_days;
     const double gap = end - input.peak_age_degree_days;
     const double start = std::min(input.age_degree_days, end);
     const double stop = std::min(organ.age_degree_days, end);
-    organ.opening_potential_dm_mg =
-        potential_mass(input.maximum_structural_dm_mg, log_potential_fraction(start, end, gap));
-    organ.closing_potential_dm_mg =
-        potential_mass(input.maximum_structural_dm_mg, log_potential_fraction(stop, end, gap));
+    organ.opening_potential_dm_mg = potential_mass(input.maximum_structural_dm_mg, start, end, gap);
+    organ.closing_potential_dm_mg = potential_mass(input.maximum_structural_dm_mg, stop, end, gap);
     organ.potential_increment_dm_mg =
         finite_result(potential_increment(start, stop, end, gap, organ.closing_potential_dm_mg),
                       "internode potential overflows");
     if (organ.potential_increment_dm_mg < 0.0)
       throw std::overflow_error("internode potential decreases on a nonnegative thermal advance");
+    if (start < stop && organ.potential_increment_dm_mg == 0.0)
+      throw std::overflow_error("positive internode potential increment underflows");
     organ.eligible_growth_dm_mg =
         std::min(organ.potential_increment_dm_mg, input.maximum_structural_dm_mg - input.structural_dm_mg);
     organ.demand_ch2o_mg = finite_result(
