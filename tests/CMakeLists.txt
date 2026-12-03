@@ -57,6 +57,9 @@ if(_py AND EXISTS "${_py}")
   add_test(NAME cli.prescribed_architecture COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/prescribed_architecture_cli.py"
     "$<TARGET_FILE:cropsim>" "${CMAKE_SOURCE_DIR}/examples/research/development_topology")
   set_tests_properties(cli.prescribed_architecture PROPERTIES LABELS "unit")
+  add_test(NAME cli.dataset_smoke COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/dataset_cli.py"
+    "$<TARGET_FILE:cropsim>" "${CMAKE_SOURCE_DIR}/examples/dataset/smoke.json")
+  set_tests_properties(cli.dataset_smoke PROPERTIES LABELS "unit" TIMEOUT 600)
 endif()
 
 # CLI smoke tests.
