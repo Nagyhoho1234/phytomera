@@ -36,10 +36,26 @@ def verify_layout(package):
         relative = Path("examples/research") / filename
         prior.require(prior.file_sha256(package / relative) == prior.file_sha256(relative),
                       f"Packaged scenario differs from source {relative}")
+    package_identity = prior.read_json(package / "research-native/RUNTIME_SHA256.json")
+    prior.require(package_identity == {
+        "tested_revision": TESTED_NATIVE, "reported_revision": "93eee1d7aa49", "compiler": "msvc 19.51.36263.0",
+        "sha256": {Path(path).name: digest for path, digest in NATIVE.items()},
+    }, "Private native runtime manifest disagrees with custody")
     return observed
 
 
-def stage(package, revision):
+def stage(package, revision, support):
+    prior.require(not support.is_relative_to(package), "Build support must be outside the shipping directory")
+    support.mkdir(parents=True, exist_ok=False)
+    for relative in (
+        "CropSim_BackUpThisFolder_ButDontShipItWithYourGame",
+        "CropSim_BurstDebugInformation_DoNotShip",
+        "CropSim_Data/Plugins/x86_64/cropsim_native.pdb",
+    ):
+        item = (package / relative).resolve()
+        prior.require(item.is_relative_to(package), f"Invalid build support path {item}")
+        if item.exists():
+            shutil.move(item, support / item.name)
     visual.stage(package, revision)
     readme = package / "README.md"
     text = readme.read_text(encoding="utf-8")
@@ -196,6 +212,11 @@ def verify_execution(folder, scenario, day):
                   == (3 if native.get("case_sha256") else 2), "Input, bundle, and case evidence were conflated")
     prior.require(len(native["snapshots"]) == day + 1 and len(native["days"]) == day,
                   "Native DAT and retained trajectory lengths disagree")
+    build = native["implementation"]["build"]
+    prior.require(build["git_hash"] == "93eee1d7aa49" and build["git_dirty"] is False
+                  and build["compiler"] == "msvc 19.51.36263.0" and build["toolchain"] == "msvc"
+                  and build["core_version"] == "0.1.0" and build["build_type"] == "Release",
+                  "Embedded native producer identity contradicts custody")
     compare_scenario(prior.read_json(scenario), native["scenario"])
     return prior.verify_research(folder, [bundle], day), native
 
@@ -326,7 +347,7 @@ def archive_package(package, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
-    for name, parameters in (("stage", ("package", "revision")), ("prepare", ("output", "archive")),
+    for name, parameters in (("stage", ("package", "revision", "support")), ("prepare", ("output", "archive")),
                              ("verify", ("package", "fixtures", "output")),
                              ("projection", ("fixtures", "exports")), ("zip", ("package", "destination"))):
         action = actions.add_parser(name)
@@ -334,7 +355,7 @@ def main():
             action.add_argument(f"--{param}", required=True, type=str if param == "revision" else Path)
     args = parser.parse_args()
     if args.action == "stage":
-        print(stage(args.package.resolve(), args.revision))
+        print(stage(args.package.resolve(), args.revision, args.support.resolve()))
     elif args.action == "prepare":
         prepare(args.output.resolve(), args.archive.resolve())
     elif args.action == "verify":
