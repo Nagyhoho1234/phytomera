@@ -1,0 +1,216 @@
+{
+  "contract": "derived-fruit/1",
+  "task": "W4-81",
+  "provenance": "authored synthetic rate, initialization and boundary specification",
+  "request": {
+    "required_fields": [
+      "contract",
+      "opening",
+      "parameters",
+      "forcing",
+      "sample_minutes"
+    ],
+    "contract_field_value": "derived-fruit/1",
+    "encoding": "UTF-8",
+    "maximum_bytes": 4194304,
+    "maximum_nested_containers_including_root": 3,
+    "record_keys": "exact; duplicate, missing and unknown keys rejected",
+    "number_format": "finite binary64 JSON numbers only; reject overflow and nonzero literals rounded to zero; normalize signed zero",
+    "initial_time_min": 0,
+    "final_time": "last forcing end_min",
+    "samples": {
+      "minimum_count": 0,
+      "maximum_count": 16384,
+      "unit": "elapsed min",
+      "strictly_increasing": true,
+      "domain": "closed requested time interval"
+    }
+  },
+  "opening": {
+    "sucrose_umol": {
+      "unit": "umol sucrose/fruit",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "hexose_umol": {
+      "unit": "umol effective hexose/fruit",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "repeat_umol": {
+      "unit": "umol glucosyl repeat/fruit",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "water_g": {
+      "unit": "g free water/fruit",
+      "minimum": 0,
+      "maximum": 1000
+    }
+  },
+  "parameters": {
+    "hydrolysis_per_min": {
+      "unit": "1/min at 20 degC",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "maintenance_umol_per_min": {
+      "unit": "umol hexose/fruit/min at 20 degC",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "construction_umol_per_min": {
+      "unit": "umol repeat/fruit/min at 20 degC",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "growth_oxidation_per_repeat": {
+      "unit": "umol oxidized hexose/umol repeat",
+      "minimum": 0,
+      "maximum": 10
+    }
+  },
+  "synthetic_example": {
+    "opening": {
+      "sucrose_umol": 10,
+      "hexose_umol": 4,
+      "repeat_umol": 2,
+      "water_g": 0.5
+    },
+    "parameters": {
+      "hydrolysis_per_min": 0.1,
+      "maintenance_umol_per_min": 0.5,
+      "construction_umol_per_min": 0.2,
+      "growth_oxidation_per_repeat": 0.25
+    }
+  },
+  "forcing": {
+    "kind": "piecewise constant, right-continuous",
+    "minimum_segments": 1,
+    "maximum_segments": 1024,
+    "minimum_segment_duration_min": 0.000001,
+    "maximum_end_min": 10000,
+    "segment_start": "zero for first row, previous end_min otherwise",
+    "segment_fields": {
+      "end_min": {
+        "unit": "elapsed min",
+        "exclusive_minimum": 0,
+        "maximum": 10000
+      },
+      "accepted_sucrose_umol_per_min": {
+        "unit": "umol sucrose/fruit/min inward",
+        "minimum": 0,
+        "maximum": 10000
+      },
+      "phloem_solvent_g_per_min": {
+        "unit": "g solvent/fruit/min inward",
+        "minimum": 0,
+        "maximum": 16
+      },
+      "xylem_solvent_g_per_min": {
+        "unit": "g solvent/fruit/min, inward positive",
+        "minimum": -16,
+        "maximum": 16
+      },
+      "evaporation_g_per_min": {
+        "unit": "g solvent/fruit/min outward",
+        "minimum": 0,
+        "maximum": 16
+      },
+      "temperature_c": {
+        "unit": "degC",
+        "minimum": 0,
+        "maximum": 40
+      }
+    },
+    "independent_accepted_transactions": true,
+    "transfers_at_segment_change": false
+  },
+  "kinetics": {
+    "thermal_reference_c": 20,
+    "q10": 2,
+    "thermal_multiplier": "2^((T-20)/10)",
+    "elapsed_clock": "minutes",
+    "hydrolysis_rate": "q_h = f(T)*k0*S",
+    "maintenance_demand": "d_m = f(T)*m0",
+    "construction_demand": "d_r = f(T)*r0",
+    "hexose_delivery": "u = 2*q_h",
+    "full_hexose_request": "b = d_m+(1+gamma)*d_r",
+    "hexose_available": "a = b if H>0, min(b,u) if H=0",
+    "maintenance_oxidation": "q_m = min(d_m,a)",
+    "repeat_construction": "q_r = min(d_r,(a-q_m)/(1+gamma))",
+    "growth_oxidation": "q_g = gamma*q_r",
+    "full_supply_evaluation": "set q_m=d_m and q_r=d_r directly under H>0 or u>=b",
+    "unmet_maintenance": "d_m-q_m",
+    "unmet_construction": "d_r-q_r",
+    "unmet_growth_oxidation": "gamma*(d_r-q_r)",
+    "external_oxygen_in": "6*(q_m+q_g)",
+    "external_carbon_dioxide_out": "6*(q_m+q_g)",
+    "repeat_is_donor": false,
+    "oxygen_supply_and_carbon_dioxide_vent": "external, unbounded for realized oxidation"
+  },
+  "events": {
+    "water_depleted": "absorbing first contact W=0, including opening, tangency, forcing knots or horizon",
+    "hexose_zero_contact": "positive-to-zero transition, including grazing",
+    "hexose_release": "positive right neighborhood after a positive-duration interval with H=0",
+    "exact_coincidences": "one trace row with applicable markers, water termination suppresses all unused right-side rates and right-side release",
+    "endpoint": "completed if W>0 at requested horizon, water_depleted if first W=0 no later than horizon",
+    "clipping_or_compensation": false
+  },
+  "trace": {
+    "statuses": [
+      "completed",
+      "water_depleted"
+    ],
+    "timeline_markers": [
+      "opening",
+      "sample",
+      "forcing_knot",
+      "hexose_zero_contact",
+      "hexose_release",
+      "horizon",
+      "water_depleted"
+    ],
+    "time_unit": "elapsed min",
+    "time_field": "time_min",
+    "time_representation": "binary64; retain proven mathematical chronology in row order on rounding collision; record certified brackets for localized events",
+    "constituent_fields": [
+      "sucrose_umol",
+      "hexose_umol",
+      "repeat_umol",
+      "water_g"
+    ],
+    "derived_fields": [
+      "dry_mass_g",
+      "fresh_mass_g",
+      "carbon_umol"
+    ],
+    "forcing_rate_fields": [
+      "accepted_sucrose_umol_per_min",
+      "phloem_solvent_g_per_min",
+      "xylem_solvent_g_per_min",
+      "evaporation_g_per_min",
+      "temperature_c"
+    ],
+    "transaction_rate_fields": [
+      "hydrolysis_umol_per_min",
+      "repeat_construction_umol_per_min",
+      "maintenance_oxidation_umol_per_min",
+      "growth_oxidation_umol_per_min",
+      "oxygen_in_umol_per_min",
+      "carbon_dioxide_out_umol_per_min",
+      "unmet_maintenance_umol_per_min",
+      "unmet_construction_umol_per_min",
+      "unmet_growth_oxidation_umol_per_min"
+    ],
+    "cumulative": "all forcing and transaction rate fields with _per_min removed, except temperature_c; opening zero",
+    "rates": "one-sided actual trajectory values; null outside the committed trajectory"
+  },
+  "failure": {
+    "whole_request_validation_before_advance": true,
+    "recover_last_accepted_internal_state_and_ledger_on_rejected_trial": true,
+    "publish_partial_success": false,
+    "numerical_diagnostic": "failed channel or check, applicable time bracket, last internally accepted checkpoint",
+    "artifact_publication": "stage complete result; atomically publish on success; preserve previous successful result on failure"
+  }
+}
