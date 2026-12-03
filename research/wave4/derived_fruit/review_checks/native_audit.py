@@ -15,7 +15,9 @@ import tempfile
 
 from .. import reference
 from ..verification.checks import compare_rows
-from .audit import FEEDING, REACTIONS, STOCKS, W_MASS, close, require, segment, solver_request
+from .audit import (
+    FEEDING, REACTIONS, STOCKS, W_MASS, check_water_minima, close, require, segment, solver_request,
+)
 
 
 MIN_SUBNORMAL = math.ulp(0.0)
@@ -333,6 +335,13 @@ def main():
         for name in ("repeated_output_time", "triple_contact"):
             result, stats = dual_run(executable, name, fixture(name), scratch)
             results[name] = {**stats, **frozen_witness(name, result)}
+        minima_inputs = {}
+        minima_traces = {}
+        for name in ("water_minimum_positive", "water_minimum_negative"):
+            minima_inputs[name] = fixture(name)
+            minima_traces[name], results[name] = dual_run(executable, name, minima_inputs[name], scratch)
+        for name, measurements in check_water_minima(minima_traces, minima_inputs).items():
+            results[name].update(measurements)
         for name, payload in supplemental_payloads():
             result, stats = dual_run(executable, name, payload, scratch)
             results[name] = {**stats, **check_supplement(name, payload, result)}
