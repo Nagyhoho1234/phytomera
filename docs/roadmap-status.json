@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T20:54:53+01:00",
+    "updated_at":  "2026-12-03T20:56:19+01:00",
     "source_revision":  "Agent A launched from clean 6493201; W4-81 contract work active in isolated delegated trees",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Agent A has started W4-81 reduced fruit material/rate/numerical contracts with independent science and engineering review. W4-82 reference and W4-83 native remain gated. Agent B launch has not been observed. Earlier W4-73/74/76 retrospective scope and W4-75/77–80 holds remain unchanged.",
+    "current_summary":  "Agent A has started W4-81 reduced fruit contracts with independent science and engineering review; Agent B reports W4-85 prescribed topology/event contract work active. Both reference and native stages remain gated. Earlier retrospective scope and scientific holds remain unchanged.",
     "current_gates":  [
                           "Agent A: independently admit a reduced authored material contract, execute and freeze its reference, then port to isolated C++. Numerical acceptance is separate from predictive biology and original A2-012 reconstruction.",
                           "Agent B: independently admit finite prescribed topology/events, execute reference and native inventory/replay. Unknown cultivar histories are not guessed; input schedules cannot validate their own timing.",
@@ -3276,8 +3276,8 @@
                          "id":  "W4-85",
                          "title":  "Admit prescribed architecture and lifecycle semantics",
                          "wave":  "wave-4",
-                         "status":  "planned",
-                         "owner":  "Next Agent B — prescribed architecture, not launched",
+                         "status":  "active",
+                         "owner":  "Agent B — prescribed architecture",
                          "summary":  "Freeze finite explicit shoot/node/truss/position identities, opening inventory and dated set/ripening/exit events. Distinguish potential capacity, legacy issued IDs, actual set, standing counts and cumulative exits. Inputs remain prescribed, not inferred cultivar phenology.",
                          "depends_on":  [
                                             "W4-73",
@@ -3297,7 +3297,7 @@
                          "title":  "Execute the prescribed lifecycle reference",
                          "wave":  "wave-4",
                          "status":  "planned",
-                         "owner":  "Next Agent B — prescribed architecture, not launched",
+                         "owner":  "Agent B — prescribed architecture",
                          "summary":  "Implement an independent event/graph reference with hand-derived fixtures, stable IDs, deterministic ties, finite bounds and atomic failures. Demonstrate same-capacity/different-set and same-set/different-standing synthetic scenarios.",
                          "depends_on":  [
                                             "W4-85"
@@ -3315,7 +3315,7 @@
                          "title":  "Implement the isolated architecture C++ research entry",
                          "wave":  "wave-4",
                          "status":  "planned",
-                         "owner":  "Next Agent B — prescribed architecture, not launched",
+                         "owner":  "Agent B — prescribed architecture",
                          "summary":  "Add a separately versioned inventory-only native module, canonical snapshots and replay, preserving legacy physiology, ABI and saved runs. Verify exact reference parity and invalid-event handling; submit shared registration to Agent A.",
                          "depends_on":  [
                                             "W4-86"
@@ -3333,7 +3333,7 @@
                          "title":  "Audit architecture capacity and publish conditional results",
                          "wave":  "wave-4",
                          "status":  "planned",
-                         "owner":  "Next Agent B — prescribed architecture, not launched",
+                         "owner":  "Agent B — prescribed architecture",
                          "summary":  "Reconstruct the original eventual 64-position limit and next-midnight 48/61/52 issued counts with 27/80/19 median shortfalls. Publish new prescribed-scenario traces and count identities with preserved exposed-data/exclusion boundaries.",
                          "depends_on":  [
                                             "W4-86",
