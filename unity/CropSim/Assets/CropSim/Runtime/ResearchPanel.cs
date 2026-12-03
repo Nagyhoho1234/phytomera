@@ -27,6 +27,8 @@ namespace CropSim.Runtime
         static readonly Color Muted = new Color(.66f, .75f, .82f);
         readonly string _outputDirectory;
         readonly string _examplePath;
+        readonly string _runtimeDirectory;
+        readonly ResearchExecutionPanel _executionPanel;
         readonly Label _status = Note("");
         readonly Label _comparisonNote = Note("");
         readonly Label _overview = Note("");
@@ -56,9 +58,11 @@ namespace CropSim.Runtime
         readonly Label[] _runEvidence = { Note(""), Note("") };
         readonly Button[] _loadButtons = new Button[2];
         readonly string[] _loadedPaths = new string[2];
+        readonly string[] _executedScenarioHashes = new string[2];
         readonly ResearchRun[] _runs = new ResearchRun[2];
         ResearchRunComparison _comparison;
         CancellationTokenSource _import;
+        CancellationTokenSource _execution;
         bool _disposed;
         bool _refreshing;
         bool _playing;
@@ -112,8 +116,12 @@ namespace CropSim.Runtime
             _status.style.display = DisplayStyle.None;
             page.Add(_status);
             page.Add(_controls);
+            _runtimeDirectory = ResearchExecutionPanel.RuntimeDirectory();
+            _executionPanel = new ResearchExecutionPanel((path, day) => _ = ExecuteScenarioAsync(path, day),
+                CancelExecution, _runtimeDirectory);
+            page.Add(_executionPanel);
             _imports.AddToClassList("research-section");
-            _imports.Add(Note("Load a .csrun or .csrun.gz file. The file and its decoded data can each be up to 32 MiB."));
+            _imports.Add(Note("Load a local .csrun or .csrun.gz bundle."));
             for (int slot = 0; slot < _runs.Length; slot++) _imports.Add(BuildSlot(slot));
             _imports.Add(_comparisonNote);
             page.Add(_imports);
@@ -225,11 +233,10 @@ namespace CropSim.Runtime
         // Import a candidate off the UI thread, then swap only the requested slot on success.
         internal async Task<bool> ImportAsync(int slot, string path)
         {
-            if (_disposed || _import != null) return false;
+            if (_disposed || _import != null || _execution != null) return false;
             using var operation = new CancellationTokenSource();
             _import = operation;
-            foreach (var button in _loadButtons) button.SetEnabled(false);
-            _example.SetEnabled(false);
+            SetOperationControls();
             _cancelImport.SetEnabled(true);
             _cancelImport.style.display = DisplayStyle.Flex;
             string name = slot == 0 ? RunA : RunB;
@@ -241,15 +248,7 @@ namespace CropSim.Runtime
                 ResearchRun run = await Task.Run(() => ResearchRunImporter.Load(absolutePath, operation.Token));
                 operation.Token.ThrowIfCancellationRequested();
                 if (_disposed) return false;
-                _runs[slot] = run;
-                _loadedPaths[slot] = absolutePath;
-                ShowRun(slot);
-                RefreshComparison();
-                bool first = _view.choices.Count == 0;
-                RefreshView(resetDay: first);
-                _welcome.style.display = DisplayStyle.None;
-                _viewportPrompt.style.display = DisplayStyle.None;
-                _imports.value = false;
+                ShowLoadedRun(slot, absolutePath, run);
                 SetStatus("");
                 return true;
             }
@@ -270,8 +269,7 @@ namespace CropSim.Runtime
                 if (!_disposed)
                 {
                     _cancelImport.style.display = DisplayStyle.None;
-                    foreach (var button in _loadButtons) button.SetEnabled(true);
-                    _example.SetEnabled(true);
+                    SetOperationControls();
                 }
             }
         }
@@ -283,11 +281,90 @@ namespace CropSim.Runtime
             _cancelImport.SetEnabled(false);
         }
 
+        internal async Task<bool> ExecuteScenarioAsync(string path, string day)
+        {
+            if (_disposed || _import != null || _execution != null) return false;
+            using var operation = new CancellationTokenSource();
+            _execution = operation;
+            _executionPanel.value = true;
+            SetOperationControls();
+            try
+            {
+                int target = ResearchExecution.ReadRequestedDay(day);
+                SetStatus("Running and validating native research through DAT " + target + "…");
+                using var result = await Task.Run(() => ResearchExecution.Prepare(_runtimeDirectory, path,
+                    target, _outputDirectory, operation.Token));
+                operation.Token.ThrowIfCancellationRequested();
+                if (_disposed) return false;
+                string bundle = result.Commit(operation.Token);
+                ShowLoadedRun(0, bundle, result.Run, result.ScenarioSha256);
+                _executionPanel.value = false;
+                SetStatus("Requested DAT " + target + " · Run A committed DAT " + result.Run.Metadata.CommittedDay
+                    + " of " + result.Run.Metadata.ForcingHorizon + ". Saved " + bundle);
+                return true;
+            }
+            catch (OperationCanceledException) when (operation.IsCancellationRequested)
+            {
+                if (!_disposed) SetStatus("Research run cancelled.");
+                return false;
+            }
+            catch (Exception error) when (error is IOException || error is InvalidDataException || error is UnauthorizedAccessException
+                || error is ArgumentException || error is InvalidOperationException || error is NotSupportedException)
+            {
+                if (!_disposed) SetStatus("Research run failed. " + error.Message, error: true);
+                return false;
+            }
+            finally
+            {
+                _execution = null;
+                if (!_disposed) SetOperationControls();
+            }
+        }
+
+        internal void CancelExecution()
+        {
+            if (_execution == null || _execution.IsCancellationRequested) return;
+            _executionPanel.MarkCancelling();
+            if (!_disposed) SetStatus("Cancelling the native research run…");
+            try { _execution.Cancel(); }
+            catch (AggregateException error)
+            {
+                Debug.LogError("[CropSim] Cancelling native research: " + error.Flatten());
+                if (!_disposed) SetStatus("Could not stop the native research process. " + error.GetBaseException().Message, error: true);
+            }
+        }
+
+        void SetOperationControls()
+        {
+            bool ready = _import == null && _execution == null;
+            foreach (var button in _loadButtons) button.SetEnabled(ready);
+            _example.SetEnabled(ready);
+            _executionPanel.SetBusy(_import != null, _execution != null);
+        }
+
+        void ShowLoadedRun(int slot, string path, ResearchRun run, string executedScenarioHash = null)
+        {
+            _runs[slot] = run;
+            _loadedPaths[slot] = path;
+            _executedScenarioHashes[slot] = executedScenarioHash;
+            ShowRun(slot);
+            RefreshComparison();
+            bool first = _view.choices.Count == 0;
+            bool focus = executedScenarioHash != null;
+            if (focus) _view.SetValueWithoutNotify(slot == 0 ? RunA : RunB);
+            RefreshView(resetDay: first || focus);
+            _welcome.style.display = DisplayStyle.None;
+            _viewportPrompt.style.display = DisplayStyle.None;
+            _imports.value = false;
+        }
+
         internal string Status => _status.text;
         internal int Day => _days.value;
         internal int LastVisibleDay => _days.highValue;
         internal bool IsPlaying => _playing;
         internal ResearchRun RunFor(int slot) => _runs[slot];
+        internal string PathFor(int slot) => _loadedPaths[slot];
+        internal string ExecutedScenarioHashFor(int slot) => _executedScenarioHashes[slot];
 
         internal bool SelectComparison()
         {
@@ -356,6 +433,8 @@ namespace CropSim.Runtime
                 + "\nDeclared base file SHA-256  " + Available(data.BaseFileSha256)
                 + "\nComputed file SHA-256  " + data.FileSha256 + "\nComputed payload SHA-256  " + data.PayloadSha256
                 + "\nDeclared scenario provenance  " + Available(data.Provenance);
+            if (_executedScenarioHashes[slot] != null)
+                _runEvidence[slot].text += "\nComputed executed scenario file SHA-256  " + _executedScenarioHashes[slot];
         }
 
         void RefreshComparison()
@@ -570,6 +649,7 @@ namespace CropSim.Runtime
         {
             _disposed = true;
             _import?.Cancel();
+            CancelExecution();
             PausePlayback();
         }
     }
