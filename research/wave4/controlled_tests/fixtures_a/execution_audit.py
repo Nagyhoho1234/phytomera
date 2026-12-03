@@ -9,6 +9,8 @@ import math
 import re
 import stat
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 from pathlib import Path, PureWindowsPath
 
 REVISION = "93eee1d7aa49cd5258d836703181a02275f51895"
@@ -596,7 +598,7 @@ def compare_streams(left, right, wire_reader, case):
         compare_tolerant(left_record, right_record, f"{case}/{field}[{index}]")
 
 
-def verify_comparisons(verified, custody, selected):
+def verify_comparisons(verified, find_custody, selected):
     groups = {(record["case_id"], record["mode"], record["boundary"]): (record, summary)
               for record, summary in verified.values()}
     check(len(groups) == len(verified), "duplicate case/mode/boundary receipt")
@@ -650,8 +652,9 @@ def verify_comparisons(verified, custody, selected):
                   f"cross-compiler comparison changes the scenario or parameters: {case}")
             exact = all(summary["records"][key] == direct_summary["records"][key] for key in ("days", "snapshots"))
             if not exact:
+                custody = find_custody(receipt["run_id"])
                 left = custody.verify(receipt["artifacts"]["bundle"])
-                right = custody.verify(direct["artifacts"]["bundle"])
+                right = find_custody(direct["run_id"]).verify(direct["artifacts"]["bundle"])
                 compare_streams(left, right, custody.wire_reader, case)
             evidence["cross"] += 1
             evidence["cross_exact_records"] += exact
@@ -662,7 +665,7 @@ def verify_comparisons(verified, custody, selected):
     return complete_cases, preflights, exports, evidence
 
 
-def verify_telemetry(manifest, receipts, custody, live_manifest):
+def verify_telemetry(manifest, receipts, custody, live_manifest, budget_limit):
     telemetry = manifest["telemetry"]
     for key in ("sampled_peak_total_bytes", "sampled_peak_scratch_bytes", "sample_count"):
         check(type(telemetry[key]) is int and telemetry[key] > 0, f"invalid sampled telemetry {key}")
@@ -686,7 +689,7 @@ def verify_telemetry(manifest, receipts, custody, live_manifest):
     check(retained == telemetry["retained_evidence_bytes"] and archives == telemetry["retained_archive_bytes"],
           "measured retained bytes differ from the actual evidence directory")
     budget = manifest["storage"]["budget_bytes"]
-    check(budget == 10 * 1024**3, "the archived execution used a different disk budget")
+    check(budget == budget_limit, "the archived execution used a different disk budget")
     return telemetry | {
         "audited_unique_archive_count": len(indexed_archives),
         "unreferenced_archives": sorted(actual_archives - indexed_archives),
@@ -769,27 +772,20 @@ def compare_prior(manifest_path, evidence_root, newer, base, wire_reader):
     }
 
 
-def audit(manifest_path, base_path, wire_reader, depth, pilot_path=None, evidence_root=None,
-          reference_path=None, reference_root=None):
-    manifest_path = manifest_path.resolve(strict=True)
-    manifest = document(manifest_path.read_bytes())
+def verify_experiment_header(manifest):
     check(manifest["schema_version"] == "controlled-experiment-1" and manifest["synthetic"] is False,
           "expected actual controlled-experiment-1 evidence")
-    check(file_hash(base_path) == BASE_SHA, "reference base SHA-256 differs from frozen contract")
-    base = document(base_path.read_bytes())
-    for path, digest, _ in COMPILERS.values():
-        check(file_hash(Path(path)) == digest, f"verified runtime binary has changed: {path}")
     verify_build(manifest["build"], PRIMARY)
-    if manifest["cross_compiler_requested"]:
+    if manifest.get("cross_compiler_requested", manifest.get("cross_build") is not None):
         verify_build(manifest["cross_build"], SECONDARY)
-    if evidence_root is not None:
-        check(manifest["pilot_status"] == "valid" and manifest["stop_reason"] == "pilot-complete",
-              "explicit evidence root is only for a saved stopped-pilot manifest")
-    custody = Custody(evidence_root or manifest_path.parent, wire_reader)
+
+
+def scan_source(manifest, custody, base, depth):
+    verify_experiment_header(manifest)
     check(file_hash(custody.verify(manifest["validator_source"])) == manifest["validator_sha256"],
           "archived validator source differs from the manifest identity")
     cases = verify_case_inputs(manifest, custody, base, depth)
-    seen_paths, run_paths, verified, attempts = set(), {}, {}, []
+    seen_paths, run_paths, records, verified, attempts = set(), {}, {}, {}, []
     coverage, exclusions = Counter(), []
     plan = manifest["plan"]
     plan_by_id = {row["run_id"]: row for row in plan}
@@ -808,6 +804,7 @@ def audit(manifest_path, base_path, wire_reader, depth, pilot_path=None, evidenc
         run_paths[planned["run_id"]] = entry
         receipt = read_receipt(entry, manifest, custody, planned)
         attempts.append(receipt)
+        records[entry] = receipt
         if receipt["validation"]["status"] == "valid":
             summary = verify_valid_receipt(receipt, custody, cases)
             if planned["target_day"] is not None:
@@ -830,11 +827,243 @@ def audit(manifest_path, base_path, wire_reader, depth, pilot_path=None, evidenc
             reference = verified[receipt["depends_on"][0]][1]
             check(receipt["target_day"] == reference["first_ripe_day"] + (receipt["mode"] == "continuation"),
                   f"ripening checkpoint not tied to observed biology: {receipt['run_id']}")
-    direct, preflights, exports, comparisons = verify_comparisons(verified, custody, selected)
+    return {
+        "cases": cases, "selected": selected, "run_paths": run_paths, "records": records, "verified": verified,
+        "attempts": attempts, "coverage": coverage, "exclusions": exclusions,
+    }
+
+
+def scan_campaign_source(campaign, source, base):
+    relative = source["path"]
+    path = safe_path(campaign, relative)
+    check(file_hash(path) == source["sha256"], f"changed original manifest: {relative}")
+    local_manifest = document(path.read_bytes())
+    custody = Custody(path.parent, None)
+    local = scan_source(local_manifest, custody, base, 4)
+    local["manifest"] = local_manifest
+    local["root"] = path.parent
+    local["relative_root"] = path.parent.relative_to(campaign).as_posix()
+    local["relative_manifest"] = relative
+    is_pilot = local_manifest.get("stop_reason") == "pilot-complete"
+    if not is_pilot:
+        check(local_manifest["execution_status"] == "valid" and len(local["selected"]) == 1,
+              f"worker source is not a complete single-case recipe: {relative}")
+    budget = 10 * 1024**3 if is_pilot else 3 * 1024**3 // 2
+    local["storage"] = verify_telemetry(local_manifest, local["attempts"], custody, True, budget)
+    local["archive_checks"] = custody.artifacts
+    observed_counts = Counter(row["validation"]["status"] for row in local["records"].values())
+    observed_counts["planned"] = sum(isinstance(entry, dict) for entry in local_manifest["runs"])
+    check(all(value == observed_counts[key] for key, value in source["counts"].items())
+          and all(value == source["counts"].get(key, 0) for key, value in observed_counts.items()),
+          f"original receipt counts differ from the merge index: {relative}")
+    check(file_hash(path) == source["sha256"], f"original manifest changed during audit: {relative}")
+    return local
+
+
+def campaign_sources(campaign, manifest, base, wire_reader, workers):
+    sources, physical = {}, {}
+    pilot_source = None
+    canonical_cases = {case["case_id"]: case for case in manifest["cases"]}
+    metadata = manifest["aggregate"]
+    if workers == 1:
+        scanned = [scan_campaign_source(campaign, source, base) for source in metadata["sources"]]
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            scanned = list(pool.map(scan_campaign_source, repeat(campaign), metadata["sources"], repeat(base)))
+    for local in scanned:
+        relative, local_manifest = local["relative_manifest"], local["manifest"]
+        check(relative not in sources, f"duplicate original manifest: {relative}")
+        custody = Custody(local.pop("root"), wire_reader)
+        custody.artifacts = local.pop("archive_checks")
+        local["custody"] = custody
+        if local_manifest.get("stop_reason") == "pilot-complete":
+            check(pilot_source is None, "more than one original pilot source")
+            pilot_source = local
+        check(all(canonical_cases[row["case_id"]] == row for row in local_manifest["cases"]),
+              f"canonical case descriptor was altered in {relative}")
+        check(local_manifest["build"] == manifest["build"] and local_manifest["cross_build"] == manifest["cross_build"],
+              f"original build identity differs from the campaign: {relative}")
+        for latest, receipt in local["records"].items():
+            path = f"{local['relative_root']}/{latest}"
+            check(path not in physical, f"physical receipt is indexed twice: {path}")
+            physical[path] = (local, latest, receipt)
+        sources[relative] = local
+    check(pilot_source is not None, "missing original stopped pilot")
+    check(len(physical) == metadata["active_source_receipts"], "physical active-receipt count differs")
+    return sources, physical, pilot_source
+
+
+def verify_duplicate_preflights(manifest, physical, retained_paths):
+    extras = []
+    for pair in manifest["aggregate"]["extra_preflights"]:
+        entries = [pair[key] for key in ("retained", "duplicate")]
+        retained, duplicate = (entry["path"] for entry in entries)
+        check(retained in retained_paths and duplicate not in retained_paths and retained != duplicate,
+              "extra preflight points to the wrong original receipt")
+        observed = []
+        for entry in entries:
+            source, local_path, receipt = physical[entry["path"]]
+            check(receipt["mode"] == "preflight" and receipt["run_id"] == pair["run_id"]
+                  and receipt["validation"]["status"] == entry["status"] == "valid"
+                  and entry["sha256"] == source["manifest"]["receipt_sha256"][local_path]
+                  and entry["artifact_root"] == source["relative_root"]
+                  and entry["source_manifest"] == source["relative_manifest"],
+                  "extra preflight provenance differs from its original receipt")
+            archive = receipt["artifacts"]["bundle"]
+            check(archive["raw_sha256"] == pair["raw_sha256"] and archive["raw_size_bytes"] == pair["raw_size_bytes"],
+                  "duplicate preflight does not have identical raw native bytes")
+            observed.append(source["verified"][receipt["run_id"]][1]["records"])
+        check(observed[0] == observed[1], "duplicate REF preflights have different biological trajectories")
+        extras.append(duplicate)
+    check(len(extras) == len(set(extras)) and set(extras) == physical.keys() - retained_paths,
+          "physical active receipts were omitted without an exact duplicate-preflight proof")
+    return len(extras)
+
+
+def campaign_receipts(manifest, physical):
+    active, custody_for, exclusions = {}, {}, []
+    plan = manifest["plan"]
+    selected = {row["case_id"] for row in plan if row["mode"] == "direct"}
+    check(selected == set(CASE_IDS), "aggregate direct recipe does not contain all canonical cases")
+    verify_recipe(plan, selected, True, 4)
+    paths = set()
+    for planned, entry in zip(plan, manifest["runs"], strict=True):
+        run_id = planned["run_id"]
+        if isinstance(entry, dict):
+            check(entry == planned, "aggregate pending descriptor differs from the plan")
+            exclusions.append({"run_id": run_id, "validation": "pending", "errors": []})
+            continue
+        check(entry not in paths, f"aggregate selected a physical receipt twice: {entry}")
+        paths.add(entry)
+        source, local_path, receipt = physical[entry]
+        check(source["relative_root"] == manifest["receipt_artifact_roots"][entry]
+              and source["manifest"]["receipt_sha256"][local_path] == manifest["receipt_sha256"][entry],
+              f"aggregate changed original path or receipt SHA-256: {entry}")
+        for key in ("run_id", "case_id", "depth", "mode", "depends_on", "checkpoint_run_id", "boundary", "optional"):
+            check(receipt[key] == planned[key], f"aggregate chose a receipt with wrong {key}: {entry}")
+        if receipt["validation"]["status"] == "valid":
+            active[run_id] = source["verified"][run_id]
+            custody_for[run_id] = source["custody"]
+        else:
+            exclusions.append({"run_id": run_id, "validation": receipt["validation"]["status"],
+                               "errors": receipt["errors"]})
+    check(paths == manifest["receipt_artifact_roots"].keys() == manifest["receipt_sha256"].keys()
+          and len(paths) == manifest["aggregate"]["unique_active_receipts"],
+          "aggregate active receipt indexes do not describe the same paths")
+    duplicate_count = verify_duplicate_preflights(manifest, physical, paths)
+    return active, custody_for, exclusions, selected, duplicate_count
+
+
+def supervisor_evidence(campaign, sources, pilot):
+    relative = "parallel-cases/supervisor.json"
+    path = safe_path(campaign, relative)
+    record = document(path.read_bytes())
+    pilot_case = pilot["manifest"]["pilot"]["case_id"]
+    check(record["schema_version"] == "controlled-parallel-cases-1" and record["status"] == "completed"
+          and record["depth"] == 4 and record["pilot_excluded"] == pilot_case and record["stop_reason"] is None,
+          "parallel supervisor did not record a completed campaign")
+    check(record["global_budget_bytes"] == 10 * 1024**3 and record["per_case_budget_bytes"] == 3 * 1024**3 // 2,
+          "parallel supervisor used a different global or worker budget")
+    check(0 < record["peak_active_workers"] <= record["max_parallel"] <= 10
+          and record["storage_samples"] > 0 and record["elapsed_seconds"] > 0,
+          "unexpected concurrency or missing supervisor telemetry")
+    check(record["peak_sampled_global_bytes"] >= record["retained_global_bytes_before_supervisor_publish"] > 0,
+          "global disk peak is missing the final supervisor sample")
+    worker_cases = set(CASE_IDS) - {pilot_case}
+    check(record["cases"].keys() == worker_cases, "supervisor worker coverage differs from campaign")
+    for case, worker in record["cases"].items():
+        source = sources[f"parallel-cases/{worker['manifest']}"]
+        check(worker["status"] == "completed" and worker["exit_code"] == 0 and source["selected"] == {case},
+              f"supervisor did not complete the matching worker for {case}")
+    return {
+        "sha256": file_hash(path), "completed_workers": len(worker_cases),
+        "configured_max_parallel": record["max_parallel"], "peak_active_workers": record["peak_active_workers"],
+        "global_budget_bytes": record["global_budget_bytes"], "per_case_budget_bytes": record["per_case_budget_bytes"],
+        "sampled_peak_global_bytes": record["peak_sampled_global_bytes"],
+        "sampled_global_overage_bytes": max(0, record["peak_sampled_global_bytes"] - record["global_budget_bytes"]),
+        "retained_before_supervisor_publish_bytes": record["retained_global_bytes_before_supervisor_publish"],
+        "storage_samples": record["storage_samples"], "elapsed_seconds": record["elapsed_seconds"],
+        "host_cpu_samples": record["host_cpu_samples"], "mean_host_cpu_percent": record["mean_host_cpu_percent"],
+        "peak_host_cpu_percent": record["peak_host_cpu_percent"],
+    }
+
+
+def audit_aggregate(path, manifest, base, wire_reader, pilot_path, reference_path, reference_root, workers):
+    verify_experiment_header(manifest)
+    check(manifest["cross_build"] is not None, "required clang comparisons absent from campaign design")
+    check(manifest["base_revision"] == BASE_REVISION and manifest["base_file_sha256"] == BASE_SHA,
+          "aggregate base ancestry differs from original sources")
+    campaign = path.parent
+    sources, physical, pilot = campaign_sources(campaign, manifest, base, wire_reader, workers)
+    check(pilot["manifest"]["plan"] == manifest["plan"], "aggregate changed the original pilot campaign plan")
+    supervisor = supervisor_evidence(campaign, sources, pilot)
+    active, custody_for, exclusions, selected, duplicate_count = campaign_receipts(manifest, physical)
+    direct, preflights, exports, comparisons = verify_comparisons(active, custody_for.__getitem__, selected)
+    reused = None
+    if pilot_path is not None:
+        original = pilot["manifest"]
+        reused = verify_pilot(pilot_path, original["pilot"], original["plan"], pilot["run_paths"],
+                             original["receipt_sha256"], 4)
+        check(all(custody_for[run_id].root == pilot["custody"].root for run_id in original["pilot"]["run_ids"]),
+              "aggregate substituted a different origin for a pilot receipt")
+    comparison = None
+    if reference_path is not None:
+        newer = {receipt["case_id"]: summary for receipt, summary in active.values() if receipt["mode"] == "direct"}
+        comparison = compare_prior(reference_path, reference_root or reference_path.resolve(strict=True).parent,
+                                   newer, base, wire_reader)
+    source_storage = {relative: source["storage"] for relative, source in sources.items()}
+    storage = {key: sum(record[key] for record in source_storage.values()) for key in (
+        "audited_unique_archive_count", "audited_expanded_archive_bytes", "retained_archive_bytes",
+        "retained_evidence_bytes", "native_child_elapsed_seconds",
+    )}
+    storage["unreferenced_archives"] = [
+        f"{source['relative_root']}/{archive}" for source in sources.values()
+        for archive in source["storage"]["unreferenced_archives"]
+    ]
+    storage["campaign_observed_retained_bytes"] = scoped_size(campaign)
+    check(supervisor["retained_before_supervisor_publish_bytes"] >= storage["retained_evidence_bytes"],
+          "global retained sample does not cover the verified physical evidence")
+    check(storage["campaign_observed_retained_bytes"] <= 10 * 1024**3, "campaign retained more than its 10 GiB budget")
+    return {
+        "manifest_sha256": file_hash(path), "base_file_sha256": BASE_SHA, "tested_build_revision": REVISION,
+        "depth": 4, "archive_scan_workers": workers,
+        "executables": {compiler: {"path": executable, "sha256": digest}
+                        for compiler, (executable, digest, _) in COMPILERS.items()},
+        "canonical_cases": sorted(case["case_id"] for case in manifest["cases"]),
+        "selected_cases": sorted(selected), "valid_direct_cases": direct,
+        "valid_receipts_by_mode": dict(Counter(receipt["mode"] for receipt, _ in active.values())),
+        "receipt_exclusions": exclusions, "run_count_planned": len(manifest["plan"]), "valid_receipt_count": len(active),
+        "active_physical_receipts": len(physical), "extra_exact_preflights": duplicate_count,
+        "physical_attempt_receipts": sum(len(source["attempts"]) for source in sources.values()),
+        "reused_pilot_receipt_count": reused, "pilot_manifest_sha256": None if pilot_path is None else file_hash(pilot_path),
+        "preflights": preflights, "lod_exports": exports, "comparisons": comparisons, "storage": storage,
+        "supervisor": supervisor, "source_storage": source_storage, "descriptive_refinement": comparison,
+    }
+
+
+def audit(manifest_path, base_path, wire_reader, depth, pilot_path=None, evidence_root=None,
+          reference_path=None, reference_root=None, workers=1):
+    manifest_path = manifest_path.resolve(strict=True)
+    manifest = document(manifest_path.read_bytes())
+    check(file_hash(base_path) == BASE_SHA, "reference base SHA-256 differs from frozen contract")
+    base = document(base_path.read_bytes())
+    for path, digest, _ in COMPILERS.values():
+        check(file_hash(Path(path)) == digest, f"verified runtime binary has changed: {path}")
+    if "receipt_artifact_roots" in manifest:
+        check(evidence_root is None and depth == 4, "aggregate source audit requires depth 4 and its campaign root")
+        return audit_aggregate(manifest_path, manifest, base, wire_reader, pilot_path, reference_path, reference_root, workers)
+    if evidence_root is not None:
+        check(manifest["pilot_status"] == "valid" and manifest["stop_reason"] == "pilot-complete",
+              "explicit evidence root is only for a saved stopped-pilot manifest")
+    custody = Custody(evidence_root or manifest_path.parent, wire_reader)
+    source = scan_source(manifest, custody, base, depth)
+    verified, selected = source["verified"], source["selected"]
+    plan = manifest["plan"]
+    direct, preflights, exports, comparisons = verify_comparisons(verified, lambda _: custody, selected)
     reused = None if pilot_path is None else verify_pilot(
-        pilot_path, manifest["pilot"], plan, run_paths, manifest["receipt_sha256"], depth,
+        pilot_path, manifest["pilot"], plan, source["run_paths"], manifest["receipt_sha256"], depth,
     )
-    storage = verify_telemetry(manifest, attempts, custody, evidence_root is None)
+    storage = verify_telemetry(manifest, source["attempts"], custody, evidence_root is None, 10 * 1024**3)
     comparison = None
     if reference_path is not None:
         check(depth == 4, "reference-manifest comparison is for new depth-4 evidence")
@@ -845,8 +1074,8 @@ def audit(manifest_path, base_path, wire_reader, depth, pilot_path=None, evidenc
         "manifest_sha256": file_hash(manifest_path), "base_file_sha256": BASE_SHA, "tested_build_revision": REVISION,
         "depth": depth,
         "executables": {compiler: {"path": path, "sha256": digest} for compiler, (path, digest, _) in COMPILERS.items()},
-        "canonical_cases": sorted(cases), "selected_cases": sorted(selected), "valid_direct_cases": direct,
-        "valid_receipts_by_mode": dict(coverage), "receipt_exclusions": exclusions,
+        "canonical_cases": sorted(source["cases"]), "selected_cases": sorted(selected), "valid_direct_cases": direct,
+        "valid_receipts_by_mode": dict(source["coverage"]), "receipt_exclusions": source["exclusions"],
         "run_count_planned": len(plan), "valid_receipt_count": len(verified), "reused_pilot_receipt_count": reused,
         "pilot_manifest_sha256": None if pilot_path is None else file_hash(pilot_path),
         "preflights": preflights, "lod_exports": exports, "comparisons": comparisons, "storage": storage,
@@ -865,6 +1094,8 @@ def main():
     parser.add_argument("--pilot-manifest", type=Path)
     parser.add_argument("--reference-manifest", type=Path, help="completed depth-1 manifest for descriptive comparison")
     parser.add_argument("--reference-evidence-root", type=Path, help="depth-1 evidence root if using a manifest copy")
+    parser.add_argument("--workers", type=int, choices=range(1, 13), default=1,
+                        help="read-only original-source audit processes for an aggregate manifest")
     parser.add_argument("--require-matrix", action="store_true", help="require all 235 same-depth receipts including clang")
     args = parser.parse_args()
     try:
@@ -875,7 +1106,7 @@ def main():
             reference_root = reference_root.resolve(strict=True)
         evidence_root = args.evidence_root.resolve(strict=True) if args.evidence_root is not None else None
         result = audit(args.manifest, args.base, wire_reader, args.depth, args.pilot_manifest, evidence_root,
-                       args.reference_manifest, reference_root)
+                       args.reference_manifest, reference_root, args.workers)
         if args.require_matrix:
             check(set(result["valid_direct_cases"]) == set(CASE_IDS) and result["valid_receipt_count"] == 235
                   and result["run_count_planned"] == 235 and not result["receipt_exclusions"]
@@ -884,6 +1115,9 @@ def main():
                   and result["comparisons"]["split_at_27"] == 12 and not result["storage"]["unreferenced_archives"],
                   f"depth-{args.depth} coverage is incomplete")
             check(result["reused_pilot_receipt_count"] == 21, "complete audit requires the preserved pilot index")
+            if "active_physical_receipts" in result:
+                check(result["active_physical_receipts"] == 239 and result["extra_exact_preflights"] == 4,
+                      "full campaign must retain all four independently executed duplicate REF preflights")
     except (ValueError, KeyError, TypeError, OSError, EOFError) as error:
         parser.exit(2, f"execution audit: {error}\n")
     print(json.dumps(result, indent=2, allow_nan=False))
