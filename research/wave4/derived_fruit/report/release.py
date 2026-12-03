@@ -12,6 +12,15 @@ RELEASE_PATH = f"{REPORT}/manifest.json"
 SCIENCE = "docs/science/W4_DERIVED_FRUIT_"
 SHARED_BUILD_PATHS = (
     "CMakeLists.txt", "core/CMakeLists.txt", "cli/CMakeLists.txt", "cli/src/main.cpp", "tests/CMakeLists.txt",
+    "CMakePresets.json", "cmake/Version.cmake", "cmake/version.hpp.in", "vcpkg.json", "vcpkg-configuration.json",
+)
+NATIVE_SOURCE_PATHS = (
+    "cli/src/cmd_derived_fruit.cpp",
+    "core/include/cropsim/research/derived_fruit.hpp",
+    "core/include/cropsim/research/derived_fruit_io.hpp",
+    "core/src/research/derived_fruit.cpp",
+    "core/src/research/derived_fruit_certified.hpp",
+    "core/src/research/derived_fruit_io.cpp",
 )
 RELEASE_GROUPS = {
     "generator": (f"{REPORT_CODE}/__main__.py", f"{REPORT_CODE}/evidence.py",
@@ -24,8 +33,7 @@ RELEASE_GROUPS = {
                               "research/wave4/derived_fruit/engineering_checks/probe_reference.py"),
     "reference_evidence": tuple(f"{REFERENCE}/{name}" for name in sorted(REFERENCE_PAYLOADS | {"manifest.json"})),
     "native_evidence": tuple(f"{NATIVE}/{name}" for name in sorted(REFERENCE_PAYLOADS | {"manifest.json"})),
-    "native_source": ("core/include/cropsim/research/derived_fruit.hpp", "cli/src/cmd_derived_fruit.cpp",
-                      *SHARED_BUILD_PATHS),
+    "native_source": NATIVE_SOURCE_PATHS + SHARED_BUILD_PATHS,
     "native_numerics": (SCIENCE + "NATIVE_NUMERICAL_REVIEW.md",),
     "native_engineering": (SCIENCE + "NATIVE_ENGINEERING_REVIEW.md",),
 }
