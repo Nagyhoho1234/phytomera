@@ -1,6 +1,6 @@
 # Orchestrator safe stop and fresh context
 
-> **Agent A launched, 3 December 2026:** Base main `6493201` was clean. W4-81 is active in five isolated delegated lanes: material/provenance, rate/boundary, independent analytic fixtures, high scientific review and engineering review. W4-82 reference and W4-83 native remain gated. Agent A is orchestration-only and owns shared integration; no Agent B launch has been observed. Earlier holds and accepted releases are preserved.
+> **Agent A W4-81 admitted, 3 December 2026:** Exact material/rate/numerical contracts are independently admitted (high science a0f6e1c, engineering 139f436) and integrated at c4b62ef. W4-82 executable reference and separate oracle are active; native remains gated. B reports W4-85 admission and W4-86 reference work, pending A integration of its reviewed milestone. Earlier holds remain unchanged.
 
 
 > **Next executable assignments, 3 December 2026:** Plan v2.3 / roadmap: 63 accepted, 13 held, 12 planned. Start [derived fruit Agent A](../prompts/DERIVED_FRUIT_MODEL_START.md) or [prescribed architecture Agent B](../prompts/PRESCRIBED_ARCHITECTURE_START.md) only under the respective new user launch. Up to 12 subagents each, runtime permitting; A alone owns shared integration. These prompts are prepared, not running. Earlier W4-73–80 deliveries are complete for their bounded accepted/documentary scope; original holds remain.
