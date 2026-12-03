@@ -1,0 +1,1090 @@
+{
+  "component_only_additional_crossings": [
+    {
+      "component_only_next_midnight_median_excess": 39.5,
+      "component_only_observed_median": 91.5,
+      "component_only_plants": 6,
+      "eventual_capacity": 64,
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "initiated_trusses_previous_sampling_next_midnight": [
+        8,
+        8,
+        8
+      ],
+      "issued_previous_sampling_next_midnight": [
+        48,
+        51,
+        52
+      ],
+      "next_midnight_median_excess": 39.5,
+      "observed_median": 91.5,
+      "plants": 6,
+      "primary_plants": 0,
+      "role": "validation"
+    }
+  ],
+  "count_exclusions": [
+    {
+      "component_sum": 59,
+      "group": "Dataset1_Orange/2022-05-12/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "61",
+      "sample_id": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:27"
+    },
+    {
+      "component_sum": 68,
+      "group": "Dataset1_Orange/2022-05-12/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "69",
+      "sample_id": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:28"
+    },
+    {
+      "group": "Dataset1_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:32"
+    },
+    {
+      "group": "Dataset1_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:33"
+    },
+    {
+      "group": "Dataset1_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:34"
+    },
+    {
+      "group": "Dataset1_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:35"
+    },
+    {
+      "group": "Dataset1_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:36"
+    },
+    {
+      "group": "Dataset1_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:37"
+    },
+    {
+      "component_sum": 185,
+      "group": "Dataset1_Red/2022-05-19/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "187",
+      "sample_id": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:27"
+    },
+    {
+      "component_sum": 115,
+      "group": "Dataset1_Red/2022-05-19/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "120",
+      "sample_id": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:28"
+    },
+    {
+      "component_sum": 96,
+      "group": "Dataset1_Red/2022-05-19/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "98",
+      "sample_id": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:29"
+    },
+    {
+      "group": "Dataset1_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:33"
+    },
+    {
+      "group": "Dataset1_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:34"
+    },
+    {
+      "group": "Dataset1_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:35"
+    },
+    {
+      "group": "Dataset1_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:36"
+    },
+    {
+      "group": "Dataset1_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:37"
+    },
+    {
+      "group": "Dataset1_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:38"
+    },
+    {
+      "component_sum": 63,
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "65",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:27"
+    },
+    {
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:32"
+    },
+    {
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:33"
+    },
+    {
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:34"
+    },
+    {
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:35"
+    },
+    {
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:36"
+    },
+    {
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:37"
+    },
+    {
+      "component_sum": 168,
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "173",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:28"
+    },
+    {
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:32"
+    },
+    {
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:33"
+    },
+    {
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:34"
+    },
+    {
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:35"
+    },
+    {
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:36"
+    },
+    {
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:37"
+    },
+    {
+      "group": "Dataset2_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:32"
+    },
+    {
+      "group": "Dataset2_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:33"
+    },
+    {
+      "group": "Dataset2_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:34"
+    },
+    {
+      "group": "Dataset2_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:35"
+    },
+    {
+      "group": "Dataset2_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:36"
+    },
+    {
+      "group": "Dataset2_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:37"
+    },
+    {
+      "component_sum": 57,
+      "group": "Dataset2_Red/2022-04-25/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "65",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:26"
+    },
+    {
+      "component_sum": 76,
+      "group": "Dataset2_Red/2022-04-25/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "81",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:27"
+    },
+    {
+      "component_sum": 56,
+      "group": "Dataset2_Red/2022-04-25/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "65",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:28"
+    },
+    {
+      "component_sum": 59,
+      "group": "Dataset2_Red/2022-04-25/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "64",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:29"
+    },
+    {
+      "component_sum": 64,
+      "group": "Dataset2_Red/2022-04-25/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "77",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:30"
+    },
+    {
+      "component_sum": 76,
+      "group": "Dataset2_Red/2022-04-25/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "84",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:31"
+    },
+    {
+      "group": "Dataset2_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:32"
+    },
+    {
+      "group": "Dataset2_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:33"
+    },
+    {
+      "group": "Dataset2_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:34"
+    },
+    {
+      "group": "Dataset2_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:35"
+    },
+    {
+      "group": "Dataset2_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:36"
+    },
+    {
+      "group": "Dataset2_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:37"
+    },
+    {
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:32"
+    },
+    {
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:33"
+    },
+    {
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:34"
+    },
+    {
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:35"
+    },
+    {
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:36"
+    },
+    {
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:37"
+    },
+    {
+      "component_sum": 84,
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "91",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:26"
+    },
+    {
+      "component_sum": 104,
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "112",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:27"
+    },
+    {
+      "component_sum": 99,
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "108",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:28"
+    },
+    {
+      "component_sum": 83,
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "91",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:29"
+    },
+    {
+      "component_sum": 103,
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "106",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:30"
+    },
+    {
+      "component_sum": 66,
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "reason": "uses_different_reported_total_count",
+      "reported_total": "73",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:31"
+    },
+    {
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:32"
+    },
+    {
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:33"
+    },
+    {
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:34"
+    },
+    {
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:35"
+    },
+    {
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:36"
+    },
+    {
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:37"
+    },
+    {
+      "group": "Dataset3_Orange/2021-06-11/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:27"
+    },
+    {
+      "group": "Dataset3_Orange/2021-06-11/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:28"
+    },
+    {
+      "group": "Dataset3_Orange/2021-06-11/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:29"
+    },
+    {
+      "group": "Dataset3_Orange/2021-06-11/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:30"
+    },
+    {
+      "group": "Dataset3_Orange/2021-06-11/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:31"
+    },
+    {
+      "group": "Dataset3_Orange/2021-06-11/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:32"
+    },
+    {
+      "group": "Dataset3_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:26"
+    },
+    {
+      "group": "Dataset3_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:27"
+    },
+    {
+      "group": "Dataset3_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:28"
+    },
+    {
+      "group": "Dataset3_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:29"
+    },
+    {
+      "group": "Dataset3_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:30"
+    },
+    {
+      "group": "Dataset3_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:31"
+    },
+    {
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:27"
+    },
+    {
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:28"
+    },
+    {
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:29"
+    },
+    {
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:30"
+    },
+    {
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:31"
+    },
+    {
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:32"
+    },
+    {
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:26"
+    },
+    {
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:27"
+    },
+    {
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:28"
+    },
+    {
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:29"
+    },
+    {
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:30"
+    },
+    {
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:31"
+    },
+    {
+      "group": "Dataset4_Orange/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:27"
+    },
+    {
+      "group": "Dataset4_Orange/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:28"
+    },
+    {
+      "group": "Dataset4_Orange/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:29"
+    },
+    {
+      "group": "Dataset4_Orange/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:30"
+    },
+    {
+      "group": "Dataset4_Orange/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:31"
+    },
+    {
+      "group": "Dataset4_Orange/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:32"
+    },
+    {
+      "group": "Dataset4_Red/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:26"
+    },
+    {
+      "group": "Dataset4_Red/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:27"
+    },
+    {
+      "group": "Dataset4_Red/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:28"
+    },
+    {
+      "group": "Dataset4_Red/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:29"
+    },
+    {
+      "group": "Dataset4_Red/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:30"
+    },
+    {
+      "group": "Dataset4_Red/2021-07-12/V",
+      "reason": "incomplete_temperature_history",
+      "sample_id": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:31"
+    }
+  ],
+  "dry_mass_ambiguities": {
+    "absolute_disagreements_over_0_6_g": 25,
+    "complete_component_and_total_rows": 282,
+    "fruit_class_dw_above_paired_fw": {
+      "csv_header": 48,
+      "readme_swapped": 22
+    },
+    "maximum_absolute_disagreement_g": 14.95
+  },
+  "exposure": {
+    "exposed_cohorts": 23,
+    "new_blind_cohorts": 0,
+    "registered_cohort_ids": [
+      "Dataset1_Orange",
+      "Dataset1_Red",
+      "Dataset1a_Orange",
+      "Dataset1a_Red",
+      "Dataset2_Orange",
+      "Dataset2_Red",
+      "Dataset2a_Orange",
+      "Dataset2a_Red",
+      "Dataset3_Orange",
+      "Dataset3_Red",
+      "Dataset3a_Orange",
+      "Dataset3a_Red",
+      "Dataset4_Orange",
+      "Dataset4_Red",
+      "bleiswijk-agc2-AICU",
+      "bleiswijk-agc2-Automatoes",
+      "bleiswijk-agc2-Digilog",
+      "bleiswijk-agc2-IUACAAS",
+      "bleiswijk-agc2-Reference",
+      "bleiswijk-agc2-TheAutomators",
+      "hoogstraten-2020-fall",
+      "hoogstraten-2020-summer",
+      "leuven-2021-leaf"
+    ],
+    "registered_cohorts": 23
+  },
+  "legacy_topology": {
+    "eventual_capacity": 64,
+    "positions_per_truss": 8,
+    "transplant_thermal_age_degree_days": 390,
+    "truss_sites_axis_rank": [
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        7,
+        4
+      ]
+    ]
+  },
+  "native_readback": {
+    "cases": {
+      "trial-1-thermal": {
+        "bundle": {
+          "path": "trial-1-thermal.csrun",
+          "sha256": "3922192e3901cb357bed869e7921a2b40cf37c88d698390d13c653fc7da91ada",
+          "size_bytes": 6560906
+        },
+        "scenario": {
+          "path": "trial-1-thermal.json",
+          "sha256": "f4804a0595d1a68b92719c557b02422010ea74fae039f0509cd07ee9c096bbea",
+          "size_bytes": 10322
+        },
+        "snapshot_count": 81
+      },
+      "trial-1a-thermal": {
+        "bundle": {
+          "path": "trial-1a-thermal.csrun",
+          "sha256": "515337a5d4e07347bbceaae6aae24e15672bc5876498f35390fdce178685ab67",
+          "size_bytes": 5603440
+        },
+        "scenario": {
+          "path": "trial-1a-thermal.json",
+          "sha256": "84f89f973ba8d1703d353edde1d1bf6431f0a26e320c2facc9f6ca58ead70e50",
+          "size_bytes": 9496
+        },
+        "snapshot_count": 74
+      },
+      "trial-2-thermal": {
+        "bundle": {
+          "path": "trial-2-thermal.csrun",
+          "sha256": "72d749341a0fde0b23aee6af15b1a9ef82333485033810481a490af83407a110",
+          "size_bytes": 4166315
+        },
+        "scenario": {
+          "path": "trial-2-thermal.json",
+          "sha256": "fd74fd6301d942deae35a66c22796bc2a78ca7586f509612e04acb98f6a71402",
+          "size_bytes": 7752
+        },
+        "snapshot_count": 57
+      },
+      "trial-2a-nominal-light-parity": {
+        "bundle": {
+          "path": "trial-2a-nominal-light-parity.csrun",
+          "sha256": "8d07233ed765308e3bada389feb4650640460af490c3e8ec720fb69acffee46a",
+          "size_bytes": 7118289
+        },
+        "scenario": {
+          "path": "trial-2a-nominal-light-parity.json",
+          "sha256": "ff1409d403696292464e8c26d9cbb9e1f8d8588f6ff68c6dd5fe01d8a7e94502",
+          "size_bytes": 23177
+        },
+        "snapshot_count": 53
+      },
+      "trial-2a-thermal": {
+        "bundle": {
+          "path": "trial-2a-thermal.csrun",
+          "sha256": "1da3f3202dff09b7bcece6987511ce04d1e1ee81e3b18f657dee448c9c1cb3eb",
+          "size_bytes": 3640582
+        },
+        "scenario": {
+          "path": "trial-2a-thermal.json",
+          "sha256": "e9a9fd65ff3949db4e831b88873b932b7d23864815e2a27882ce593dec384374",
+          "size_bytes": 7273
+        },
+        "snapshot_count": 53
+      },
+      "trial-3-thermal": {
+        "bundle": {
+          "path": "trial-3-thermal.csrun",
+          "sha256": "cbe041712bb9e308f0e5c3d19db830977c0edadb72215bb73d487da47ed9cc42",
+          "size_bytes": 4472672
+        },
+        "scenario": {
+          "path": "trial-3-thermal.json",
+          "sha256": "56b49a70cebc44918e876af26f7b35a5053dcd7aad6a15fa7bd780e027bfafc7",
+          "size_bytes": 7776
+        },
+        "snapshot_count": 57
+      },
+      "trial-3a-thermal": {
+        "bundle": {
+          "path": "trial-3a-thermal.csrun",
+          "sha256": "bc373364c4f1c104b1f669072d4636ab6758d3b87f474ad6f5a92dafe1e11b52",
+          "size_bytes": 4746278
+        },
+        "scenario": {
+          "path": "trial-3a-thermal.json",
+          "sha256": "0fd268751a287a04fa66e0f712efb5ea6be179fa0066abc3e623ee1708dc899d",
+          "size_bytes": 8017
+        },
+        "snapshot_count": 59
+      },
+      "trial-4-thermal": {
+        "bundle": {
+          "path": "trial-4-thermal.csrun",
+          "sha256": "d1fd03ed1a1d5e4b3b2e28754b63005e3f6308afbfcb1dbbdbef7cef99beab59",
+          "size_bytes": 8351136
+        },
+        "scenario": {
+          "path": "trial-4-thermal.json",
+          "sha256": "d2efd29d9e2f4b12dab40bdb378aac09a2e62f2682db6912849b1eb181a41bf9",
+          "size_bytes": 13413
+        },
+        "snapshot_count": 105
+      }
+    },
+    "run_count": 8,
+    "snapshot_count": 539,
+    "trial_2a_dark_lit_snapshot_pairs": 53,
+    "trial_2a_gross_source_mg_ch2o": {
+      "dark": 0.0,
+      "lit": 54799.07101701611
+    }
+  },
+  "populations": {
+    "component_only": {
+      "groups": 36,
+      "high_dli_groups": 16,
+      "high_dli_plants": 96,
+      "plants": 216
+    },
+    "foliage_pairs": {
+      "groups": 50,
+      "high_dli_groups": 22,
+      "high_dli_plants": 132,
+      "plants": 299
+    },
+    "foliage_without_discrepant_dry_totals": {
+      "groups": 46,
+      "high_dli_groups": 21,
+      "high_dli_plants": 126,
+      "plants": 275
+    },
+    "high_dli_reported_count_disagreements": 8,
+    "high_dli_stage_v_foliage_pairs": 36,
+    "post_stage_i": {
+      "groups": 50,
+      "high_dli_groups": 22,
+      "high_dli_plants": 132,
+      "plants": 300
+    },
+    "primary_count": {
+      "groups": 34,
+      "high_dli_groups": 15,
+      "high_dli_plants": 88,
+      "plants": 197
+    },
+    "reported_count_disagreements": 19,
+    "stage_i_exact_signatures": 82,
+    "stage_i_initialization_only": 165,
+    "stage_i_signatures_shared_between_source_roles": 36,
+    "stage_v_chronology_exclusion_groups": 14,
+    "stage_v_chronology_exclusion_plants": 84
+  },
+  "primary_crossings": [
+    {
+      "component_only_next_midnight_median_excess": 24.0,
+      "component_only_observed_median": 72.0,
+      "component_only_plants": 6,
+      "eventual_capacity": 64,
+      "eventual_median_excess": 11,
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "initiated_trusses_previous_sampling_next_midnight": [
+        8,
+        8,
+        8
+      ],
+      "issued_previous_sampling_next_midnight": [
+        48,
+        48,
+        48
+      ],
+      "next_midnight_median_excess": 27,
+      "observed_median": 75,
+      "plants": 5,
+      "primary_source_rows": [
+        {
+          "green_fruit": 62,
+          "reported_average_fruit_per_truss": "9",
+          "reported_total": "69",
+          "reported_trusses": "14",
+          "ripe_fruit": 7,
+          "source_row": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:26"
+        },
+        {
+          "green_fruit": 38,
+          "reported_average_fruit_per_truss": "7",
+          "reported_total": "41",
+          "reported_trusses": "10",
+          "ripe_fruit": 3,
+          "source_row": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:28"
+        },
+        {
+          "green_fruit": 83,
+          "reported_average_fruit_per_truss": "9",
+          "reported_total": "86",
+          "reported_trusses": "16",
+          "ripe_fruit": 3,
+          "source_row": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:29"
+        },
+        {
+          "green_fruit": 70,
+          "reported_average_fruit_per_truss": "8",
+          "reported_total": "75",
+          "reported_trusses": "13",
+          "ripe_fruit": 5,
+          "source_row": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:30"
+        },
+        {
+          "green_fruit": 75,
+          "reported_average_fruit_per_truss": "8",
+          "reported_total": "82",
+          "reported_trusses": "14",
+          "ripe_fruit": 7,
+          "source_row": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:31"
+        }
+      ],
+      "role": "validation"
+    },
+    {
+      "component_only_next_midnight_median_excess": 85.5,
+      "component_only_observed_median": 146.5,
+      "component_only_plants": 6,
+      "eventual_capacity": 64,
+      "eventual_median_excess": 77,
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "initiated_trusses_previous_sampling_next_midnight": [
+        8,
+        8,
+        8
+      ],
+      "issued_previous_sampling_next_midnight": [
+        58,
+        58,
+        61
+      ],
+      "next_midnight_median_excess": 80,
+      "observed_median": 141,
+      "plants": 5,
+      "primary_source_rows": [
+        {
+          "green_fruit": 160,
+          "reported_average_fruit_per_truss": "11",
+          "reported_total": "165",
+          "reported_trusses": "23",
+          "ripe_fruit": 5,
+          "source_row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:26"
+        },
+        {
+          "green_fruit": 122,
+          "reported_average_fruit_per_truss": "9",
+          "reported_total": "130",
+          "reported_trusses": "23",
+          "ripe_fruit": 8,
+          "source_row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:27"
+        },
+        {
+          "green_fruit": 139,
+          "reported_average_fruit_per_truss": "10",
+          "reported_total": "152",
+          "reported_trusses": "18",
+          "ripe_fruit": 13,
+          "source_row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:29"
+        },
+        {
+          "green_fruit": 133,
+          "reported_average_fruit_per_truss": "10",
+          "reported_total": "141",
+          "reported_trusses": "26",
+          "ripe_fruit": 8,
+          "source_row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:30"
+        },
+        {
+          "green_fruit": 79,
+          "reported_average_fruit_per_truss": "11",
+          "reported_total": "86",
+          "reported_trusses": "13",
+          "ripe_fruit": 7,
+          "source_row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:31"
+        }
+      ],
+      "role": "validation"
+    },
+    {
+      "component_only_next_midnight_median_excess": 19.0,
+      "component_only_observed_median": 71.0,
+      "component_only_plants": 6,
+      "eventual_capacity": 64,
+      "eventual_median_excess": 7.0,
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "initiated_trusses_previous_sampling_next_midnight": [
+        8,
+        8,
+        8
+      ],
+      "issued_previous_sampling_next_midnight": [
+        48,
+        51,
+        52
+      ],
+      "next_midnight_median_excess": 19.0,
+      "observed_median": 71.0,
+      "plants": 6,
+      "primary_source_rows": [
+        {
+          "green_fruit": 50,
+          "reported_average_fruit_per_truss": "7",
+          "reported_total": "56",
+          "reported_trusses": "10",
+          "ripe_fruit": 6,
+          "source_row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:26"
+        },
+        {
+          "green_fruit": 59,
+          "reported_average_fruit_per_truss": "7",
+          "reported_total": "66",
+          "reported_trusses": "13",
+          "ripe_fruit": 7,
+          "source_row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:27"
+        },
+        {
+          "green_fruit": 76,
+          "reported_average_fruit_per_truss": "7",
+          "reported_total": "79",
+          "reported_trusses": "10",
+          "ripe_fruit": 3,
+          "source_row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:28"
+        },
+        {
+          "green_fruit": 68,
+          "reported_average_fruit_per_truss": "6",
+          "reported_total": "73",
+          "reported_trusses": "11",
+          "ripe_fruit": 5,
+          "source_row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:29"
+        },
+        {
+          "green_fruit": 70,
+          "reported_average_fruit_per_truss": "7",
+          "reported_total": "70",
+          "reported_trusses": "15",
+          "ripe_fruit": 0,
+          "source_row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:30"
+        },
+        {
+          "green_fruit": 67,
+          "reported_average_fruit_per_truss": "7",
+          "reported_total": "72",
+          "reported_trusses": "15",
+          "ripe_fruit": 5,
+          "source_row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:31"
+        }
+      ],
+      "role": "validation"
+    }
+  ],
+  "provenance": {
+    "dataset_doi": "10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c.v1",
+    "dataset_license": "CC BY 4.0",
+    "git_blobs": {
+      "core/src/sim/w4_plant.cpp": {
+        "revision": "93eee1d7aa49cd5258d836703181a02275f51895",
+        "sha256": "0d0f223c430ed22a2f5951d1da82c58cebd3273845f8eae9131cf4749c55a36f",
+        "size_bytes": 43182
+      },
+      "examples/research/model_correction/leaf_count/decision.json": {
+        "revision": "6493201195318747bd92acf636b59203e6ad2034",
+        "sha256": "6214e0110fc3d40d67c2eaec0868615866da93c6386fb9726bc282ebad3143ba",
+        "size_bytes": 13001
+      },
+      "examples/research/public_validation/dwarf/details.json": {
+        "revision": "6493201195318747bd92acf636b59203e6ad2034",
+        "sha256": "7b58c262771ff5823c6e3eed0f4f9536d5f293828c0c8c464bd0335465c5eae6",
+        "size_bytes": 611039
+      },
+      "examples/research/public_validation/dwarf/scenario_manifest.json": {
+        "revision": "6493201195318747bd92acf636b59203e6ad2034",
+        "sha256": "b8f68277b1d7688edbfd2fbe03bc57167ca8de869636bc4b8378c73ceaa6efc4",
+        "size_bytes": 1989
+      },
+      "examples/research/public_validation/dwarf/source_audit.json": {
+        "revision": "6493201195318747bd92acf636b59203e6ad2034",
+        "sha256": "80484add3be1cd2bb159f9286129e91516c1f6362c5d9346b6c488ff2947fe56",
+        "size_bytes": 135635
+      },
+      "examples/research/public_validation/dwarf/source_manifest.json": {
+        "revision": "6493201195318747bd92acf636b59203e6ad2034",
+        "sha256": "9d2051671785352684f3a11029418ed90954751cf9a3ad7b35f7a0bb3aac93e5",
+        "size_bytes": 33561
+      },
+      "examples/research/public_validation/dwarf/thermal_receipt.json": {
+        "revision": "6493201195318747bd92acf636b59203e6ad2034",
+        "sha256": "9d5c0763069c7f6bb7d1fec95df87b3f4af8dfd0831eac44143cce5e34bc86a9",
+        "size_bytes": 10205
+      },
+      "research/wave4/model_correction/contracts/exposure-v1.json": {
+        "revision": "6ebe4f21470c215f928dbd5b2b2b70553876df88",
+        "sha256": "87ad0e8e6dff0389d55b470ac754783fbea21be22b3fca9c03502b6bb13b7068",
+        "size_bytes": 61411
+      },
+      "research/wave4/public_validation/contracts/dwarf.json": {
+        "revision": "d38631169bc4399efaba2d02427eed19b6215d0b",
+        "sha256": "c53bbb5d8145f3d133ba595e629e380d2d98f1c27b6bd25c5e4143bcc08addef",
+        "size_bytes": 7102
+      }
+    },
+    "native_producer_revision": "93eee1d7aa49cd5258d836703181a02275f51895",
+    "paper_doi": "10.1016/j.biosystemseng.2026.104439",
+    "source_files": {
+      "4TU_Datacite.json": {
+        "sha256": "f913c1f252d2ff941fb5dac28c0f37bc7a1eec3e531a0aaf2a153fd758526499",
+        "size_bytes": 13112
+      },
+      "Data_dwarftomato.7z": {
+        "sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+        "size_bytes": 89112
+      },
+      "Righini_2026_104439_NOW.pdf": {
+        "sha256": "ef6d5df0b517fa9f58717e48632e3458b3bd6d029fd3546f029bd2ab024aada5",
+        "size_bytes": 8756654
+      },
+      "WUR_4TU_README.pdf": {
+        "sha256": "27086e742775e64518f5e102d20501038a6e3dfde2ce9cb461afbd0576c29ae8",
+        "size_bytes": 261824
+      }
+    },
+    "verified_csv_members": 42
+  },
+  "schema_version": 1,
+  "units": "fruit per plant unless specified"
+}
