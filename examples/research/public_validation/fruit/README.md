@@ -19,10 +19,10 @@ The archive is the retained Mendeley version 1 ZIP. The extractor reads the `Fru
 $archive = 'E:/Paradicsom_fejlődés/literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_9hyv69sm82-1.zip'
 $build = 'E:/cropsim_wt/sp-w4-controlled-tests/out/install/msvc/Release/bin'
 python -m research.wave4.public_validation.native_witness --build-root $build --out out/fruit-native-witness
-python -m research.wave4.public_validation.fruit.score --archive $archive --witness-root out/fruit-native-witness --evidence-root out/public-validation --out out/public-validation/fruit/results
+python -m research.wave4.public_validation.fruit.score --archive $archive --witness-root out/fruit-native-witness --evidence-root . --out out/public-validation/fruit/results
 ```
 
-The native command expects a new output directory. With the original native witness directory, rescoring regenerates the same three fruit artifacts. A fresh native run records new execution timing in its receipt.
+The native command expects a new output directory. With the original native witness directory and the same output layout, rescoring regenerates the same three fruit artifacts. A fresh native run records new execution timing in its receipt.
 
 - [Results and signed residuals](results/result.json) gives both operators and 332 residuals in original units.
 - [Details](results/details.json) gives native parity custody, target decisions, date and zone diagnostics, support flags and dry-fraction sensitivity.

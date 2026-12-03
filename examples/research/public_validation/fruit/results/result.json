@@ -1,12 +1,12 @@
 {
   "artifacts": [
     {
-      "path": "fruit/results/observations.json",
+      "path": "examples/research/public_validation/fruit/results/observations.json",
       "sha256": "6fb99974e154b79a0ba29830ea45cdc00b71e675baf4868b6e0b142341e808ae",
       "size_bytes": 213447
     },
     {
-      "path": "fruit/results/details.json",
+      "path": "examples/research/public_validation/fruit/results/details.json",
       "sha256": "694b527359454df4977aca986630f60b995129a0d747e819552c49f6c227041b",
       "size_bytes": 75946
     }
