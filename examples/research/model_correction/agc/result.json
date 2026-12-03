@@ -1,0 +1,1081 @@
+{
+  "assessment_scope": "All-date fit is descriptive adequacy. Six leave-one-date-out predictions, using the other five dates, give within-crop retrospective sensitivity only. Also delete consecutive pairs (43908,43922), (43936,43950), (43964,43980); score their six predictions as blocked sensitivity. Fit anew per split. No model selection, independent outer crop or held-out date extrapolation claim.",
+  "calibration_manifest": {
+    "admitted_base_revision": "cee5b557b95cbaffda1574ee8bebd9ec4a0a3564",
+    "assessments": {
+      "adjacent_pair_deletion": {
+        "splits": [
+          {
+            "fit_excel_days": [
+              43936,
+              43950,
+              43964,
+              43980
+            ],
+            "origin": "equal-date median",
+            "prediction_pct_fw": 9.03,
+            "score_excel_days": [
+              43908,
+              43922
+            ],
+            "split_id": "adjacent_pair_deletion/1"
+          },
+          {
+            "fit_excel_days": [
+              43908,
+              43922,
+              43964,
+              43980
+            ],
+            "origin": "equal-date median",
+            "prediction_pct_fw": 9.395,
+            "score_excel_days": [
+              43936,
+              43950
+            ],
+            "split_id": "adjacent_pair_deletion/2"
+          },
+          {
+            "fit_excel_days": [
+              43908,
+              43922,
+              43936,
+              43950
+            ],
+            "origin": "equal-date median",
+            "prediction_pct_fw": 8.765,
+            "score_excel_days": [
+              43964,
+              43980
+            ],
+            "split_id": "adjacent_pair_deletion/3"
+          }
+        ]
+      },
+      "all_date_fit": {
+        "splits": [
+          {
+            "fit_excel_days": [
+              43908,
+              43922,
+              43936,
+              43950,
+              43964,
+              43980
+            ],
+            "origin": "equal-date median",
+            "prediction_pct_fw": 9.055,
+            "score_excel_days": [
+              43908,
+              43922,
+              43936,
+              43950,
+              43964,
+              43980
+            ],
+            "split_id": "all_date_fit/1"
+          }
+        ]
+      },
+      "baseline_4_7": {
+        "splits": [
+          {
+            "fit_excel_days": [],
+            "origin": "fixed historical baseline",
+            "prediction_pct_fw": 4.7,
+            "score_excel_days": [
+              43908,
+              43922,
+              43936,
+              43950,
+              43964,
+              43980
+            ],
+            "split_id": "baseline_4_7/1"
+          }
+        ]
+      },
+      "baseline_5_6": {
+        "splits": [
+          {
+            "fit_excel_days": [],
+            "origin": "fixed historical baseline",
+            "prediction_pct_fw": 5.6,
+            "score_excel_days": [
+              43908,
+              43922,
+              43936,
+              43950,
+              43964,
+              43980
+            ],
+            "split_id": "baseline_5_6/1"
+          }
+        ]
+      },
+      "baseline_6_5": {
+        "splits": [
+          {
+            "fit_excel_days": [],
+            "origin": "fixed historical baseline",
+            "prediction_pct_fw": 6.5,
+            "score_excel_days": [
+              43908,
+              43922,
+              43936,
+              43950,
+              43964,
+              43980
+            ],
+            "split_id": "baseline_6_5/1"
+          }
+        ]
+      },
+      "leave_one_date_out": {
+        "splits": [
+          {
+            "fit_excel_days": [
+              43922,
+              43936,
+              43950,
+              43964,
+              43980
+            ],
+            "origin": "equal-date median",
+            "prediction_pct_fw": 8.79,
+            "score_excel_days": [
+              43908
+            ],
+            "split_id": "leave_one_date_out/1"
+          },
+          {
+            "fit_excel_days": [
+              43908,
+              43936,
+              43950,
+              43964,
+              43980
+            ],
+            "origin": "equal-date median",
+            "prediction_pct_fw": 9.32,
+            "score_excel_days": [
+              43922
+            ],
+            "split_id": "leave_one_date_out/2"
+          },
+          {
+            "fit_excel_days": [
+              43908,
+              43922,
+              43950,
+              43964,
+              43980
+            ],
+            "origin": "equal-date median",
+            "prediction_pct_fw": 9.32,
+            "score_excel_days": [
+              43936
+            ],
+            "split_id": "leave_one_date_out/3"
+          },
+          {
+            "fit_excel_days": [
+              43908,
+              43922,
+              43936,
+              43964,
+              43980
+            ],
+            "origin": "equal-date median",
+            "prediction_pct_fw": 9.32,
+            "score_excel_days": [
+              43950
+            ],
+            "split_id": "leave_one_date_out/4"
+          },
+          {
+            "fit_excel_days": [
+              43908,
+              43922,
+              43936,
+              43950,
+              43980
+            ],
+            "origin": "equal-date median",
+            "prediction_pct_fw": 8.79,
+            "score_excel_days": [
+              43964
+            ],
+            "split_id": "leave_one_date_out/5"
+          },
+          {
+            "fit_excel_days": [
+              43908,
+              43922,
+              43936,
+              43950,
+              43964
+            ],
+            "origin": "equal-date median",
+            "prediction_pct_fw": 8.79,
+            "score_excel_days": [
+              43980
+            ],
+            "split_id": "leave_one_date_out/6"
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "fit": "Equal-date median of observed percentage, midpoint for even n, valid if 0 < pct <= 100. No other fitted families, time terms, genotype, management or Weight covariates.",
+      "id": "reference_date_median",
+      "parameters": 1
+    },
+    "code": {
+      "files": [
+        {
+          "path": "research/wave4/model_correction/agc/__main__.py",
+          "sha256": "e8ce6fe83e870c0c567c427a63679ece79666123401140cbbf1c86a8f36103dd",
+          "size_bytes": 13637
+        },
+        {
+          "path": "research/wave4/public_validation/agc/observations.py",
+          "sha256": "0fcba5de235d803317ba5ac9b16020f853708461c601cccd1e66055f551fa1e0",
+          "size_bytes": 10614
+        },
+        {
+          "path": "research/wave4/public_validation/custody.py",
+          "sha256": "367e8c0686ead560a65910fbe8c2653d75323a9bd6464b6a2e75a263eaa9877f",
+          "size_bytes": 4670
+        },
+        {
+          "path": "research/wave4/public_validation/native_witness.py",
+          "sha256": "111e2baf018e41ec761597f49416c65ee849d0ed0720ff9f2701318990a8d5e7",
+          "size_bytes": 12138
+        },
+        {
+          "path": "research/wave4/public_validation/manifests.py",
+          "sha256": "2755ab9de57f2e6a7b873d6a77904e7ca442d4b955fe50f32876e3ed5a8098e5",
+          "size_bytes": 1278
+        }
+      ],
+      "revision": "5740d3b0f3dca480ab74249b4afb92857d1f2d33"
+    },
+    "contract": {
+      "path": "research/wave4/model_correction/contracts/endpoints-v1.json",
+      "revision": "8278e9da4caadf89fe118a058cbb890250c021ef",
+      "sha256": "487bb747a3e784ca3e5d8d52d0cee218df951b0b6d7b17842d29b1b1f6ef2711",
+      "size_bytes": 24544
+    },
+    "deletion_parameter_ranges": {
+      "adjacent_pair_deletion": {
+        "max_pct_fw": 9.395,
+        "min_pct_fw": 8.765
+      },
+      "all_deletions": {
+        "max_pct_fw": 9.395,
+        "min_pct_fw": 8.765
+      },
+      "leave_one_date_out": {
+        "max_pct_fw": 9.32,
+        "min_pct_fw": 8.79
+      }
+    },
+    "exposure_register": {
+      "path": "research/wave4/model_correction/contracts/exposure-v1.json",
+      "revision": "6ebe4f21470c215f928dbd5b2b2b70553876df88",
+      "sha256": "87ad0e8e6dff0389d55b470ac754783fbea21be22b3fca9c03502b6bb13b7068",
+      "size_bytes": 61411
+    },
+    "pre_fit_review_revisions": {
+      "high": "8a1b09142e440faba029737ace24309932587722",
+      "medium": "7b2cfb3bc2074aca351a7d991fa9aa5d97741b92"
+    }
+  },
+  "candidate_id": "reference_date_median",
+  "disposition": "offline_within_crop_adequate",
+  "domain": "Named archive and Reference compartment, six dated laboratory summaries with archived assay context. No individual-fruit or unknown-grading conversion and no forecast to new dates, teams, crops or seasons.",
+  "endpoint_id": "agc_reference_fruit_dmc",
+  "exclusions": {
+    "missing_reference_dates": [
+      {
+        "compartment": "Reference",
+        "excel_day": 43880,
+        "observed_on": "2020-02-19",
+        "reason": "missing laboratory DMC",
+        "source_field_name": "DMC_fruit",
+        "source_field_one_based": 8,
+        "source_line": 2,
+        "source_member": "Reference/TomQuality.csv",
+        "source_token": "nan"
+      },
+      {
+        "compartment": "Reference",
+        "excel_day": 43894,
+        "observed_on": "2020-03-04",
+        "reason": "missing laboratory DMC",
+        "source_field_name": "DMC_fruit",
+        "source_field_one_based": 8,
+        "source_line": 3,
+        "source_member": "Reference/TomQuality.csv",
+        "source_token": "nan"
+      }
+    ],
+    "other_compartments": [
+      "AICU",
+      "Automatoes",
+      "Digilog",
+      "IUACAAS",
+      "TheAutomators"
+    ],
+    "other_quality_fields": [
+      "Flavour",
+      "TSS",
+      "Acid",
+      "%Juice",
+      "Bite",
+      "Weight"
+    ],
+    "other_sources": [
+      "Production.csv and registered harvest counts and grades",
+      "CropParameters.csv and other management and forcing records",
+      "Published aggregate DMC, modeled yield and computed dry yield"
+    ]
+  },
+  "gate": {
+    "adjacent_pair_deletion_changes_disposition": false,
+    "apply_to": [
+      "all_date_fit",
+      "leave_one_date_out"
+    ],
+    "max_absolute_error_pp": 2,
+    "max_mae_pp": 1,
+    "passes": true,
+    "passes_with_adjacent_pair_deletion_substituted": true,
+    "required_dates": 6,
+    "scope": "Fitted and date-deletion adequacy within this Reference crop only.",
+    "sensitivity": "Report whether blocked sensitivity would change threshold disposition."
+  },
+  "identifiability": "One empirical level plus date-to-date variation; season, ripeness, grade and management effects confounded within one crop. No biological replicate variance or separation from date effects.",
+  "native_admission": false,
+  "native_hold": "Hold as offline within-crop summary. No native input maps to the lab batch/grade/ripeness boundary. A standalone output keyed to these six already observed dates offers no admitted native predictive scope.",
+  "prospective_eligible": false,
+  "residual_definition": "prediction minus observation",
+  "residuals": [
+    {
+      "assessment_id": "all_date_fit",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43908,
+      "observed_on": "2020-03-18",
+      "observed_pct_fw": 9.59,
+      "predicted_pct_fw": 9.055,
+      "residual_pp": -0.535,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 4,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.59",
+      "split_id": "all_date_fit/1"
+    },
+    {
+      "assessment_id": "all_date_fit",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43922,
+      "observed_on": "2020-04-01",
+      "observed_pct_fw": 8.79,
+      "predicted_pct_fw": 9.055,
+      "residual_pp": 0.265,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 5,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.79",
+      "split_id": "all_date_fit/1"
+    },
+    {
+      "assessment_id": "all_date_fit",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43936,
+      "observed_on": "2020-04-15",
+      "observed_pct_fw": 8.74,
+      "predicted_pct_fw": 9.055,
+      "residual_pp": 0.315,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 6,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.74",
+      "split_id": "all_date_fit/1"
+    },
+    {
+      "assessment_id": "all_date_fit",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43950,
+      "observed_on": "2020-04-29",
+      "observed_pct_fw": 8.14,
+      "predicted_pct_fw": 9.055,
+      "residual_pp": 0.915,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 7,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.14",
+      "split_id": "all_date_fit/1"
+    },
+    {
+      "assessment_id": "all_date_fit",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43964,
+      "observed_on": "2020-05-13",
+      "observed_pct_fw": 9.32,
+      "predicted_pct_fw": 9.055,
+      "residual_pp": -0.265,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 8,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.32",
+      "split_id": "all_date_fit/1"
+    },
+    {
+      "assessment_id": "all_date_fit",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43980,
+      "observed_on": "2020-05-29",
+      "observed_pct_fw": 9.47,
+      "predicted_pct_fw": 9.055,
+      "residual_pp": -0.415,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 9,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.47",
+      "split_id": "all_date_fit/1"
+    },
+    {
+      "assessment_id": "leave_one_date_out",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43908,
+      "observed_on": "2020-03-18",
+      "observed_pct_fw": 9.59,
+      "predicted_pct_fw": 8.79,
+      "residual_pp": -0.8,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 4,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.59",
+      "split_id": "leave_one_date_out/1"
+    },
+    {
+      "assessment_id": "leave_one_date_out",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43922,
+      "observed_on": "2020-04-01",
+      "observed_pct_fw": 8.79,
+      "predicted_pct_fw": 9.32,
+      "residual_pp": 0.53,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 5,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.79",
+      "split_id": "leave_one_date_out/2"
+    },
+    {
+      "assessment_id": "leave_one_date_out",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43936,
+      "observed_on": "2020-04-15",
+      "observed_pct_fw": 8.74,
+      "predicted_pct_fw": 9.32,
+      "residual_pp": 0.58,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 6,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.74",
+      "split_id": "leave_one_date_out/3"
+    },
+    {
+      "assessment_id": "leave_one_date_out",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43950,
+      "observed_on": "2020-04-29",
+      "observed_pct_fw": 8.14,
+      "predicted_pct_fw": 9.32,
+      "residual_pp": 1.18,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 7,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.14",
+      "split_id": "leave_one_date_out/4"
+    },
+    {
+      "assessment_id": "leave_one_date_out",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43964,
+      "observed_on": "2020-05-13",
+      "observed_pct_fw": 9.32,
+      "predicted_pct_fw": 8.79,
+      "residual_pp": -0.53,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 8,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.32",
+      "split_id": "leave_one_date_out/5"
+    },
+    {
+      "assessment_id": "leave_one_date_out",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43980,
+      "observed_on": "2020-05-29",
+      "observed_pct_fw": 9.47,
+      "predicted_pct_fw": 8.79,
+      "residual_pp": -0.68,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 9,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.47",
+      "split_id": "leave_one_date_out/6"
+    },
+    {
+      "assessment_id": "adjacent_pair_deletion",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43908,
+      "observed_on": "2020-03-18",
+      "observed_pct_fw": 9.59,
+      "predicted_pct_fw": 9.03,
+      "residual_pp": -0.56,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 4,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.59",
+      "split_id": "adjacent_pair_deletion/1"
+    },
+    {
+      "assessment_id": "adjacent_pair_deletion",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43922,
+      "observed_on": "2020-04-01",
+      "observed_pct_fw": 8.79,
+      "predicted_pct_fw": 9.03,
+      "residual_pp": 0.24,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 5,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.79",
+      "split_id": "adjacent_pair_deletion/1"
+    },
+    {
+      "assessment_id": "adjacent_pair_deletion",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43936,
+      "observed_on": "2020-04-15",
+      "observed_pct_fw": 8.74,
+      "predicted_pct_fw": 9.395,
+      "residual_pp": 0.655,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 6,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.74",
+      "split_id": "adjacent_pair_deletion/2"
+    },
+    {
+      "assessment_id": "adjacent_pair_deletion",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43950,
+      "observed_on": "2020-04-29",
+      "observed_pct_fw": 8.14,
+      "predicted_pct_fw": 9.395,
+      "residual_pp": 1.255,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 7,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.14",
+      "split_id": "adjacent_pair_deletion/2"
+    },
+    {
+      "assessment_id": "adjacent_pair_deletion",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43964,
+      "observed_on": "2020-05-13",
+      "observed_pct_fw": 9.32,
+      "predicted_pct_fw": 8.765,
+      "residual_pp": -0.555,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 8,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.32",
+      "split_id": "adjacent_pair_deletion/3"
+    },
+    {
+      "assessment_id": "adjacent_pair_deletion",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43980,
+      "observed_on": "2020-05-29",
+      "observed_pct_fw": 9.47,
+      "predicted_pct_fw": 8.765,
+      "residual_pp": -0.705,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 9,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.47",
+      "split_id": "adjacent_pair_deletion/3"
+    },
+    {
+      "assessment_id": "baseline_5_6",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43908,
+      "observed_on": "2020-03-18",
+      "observed_pct_fw": 9.59,
+      "predicted_pct_fw": 5.6,
+      "residual_pp": -3.99,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 4,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.59",
+      "split_id": "baseline_5_6/1"
+    },
+    {
+      "assessment_id": "baseline_5_6",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43922,
+      "observed_on": "2020-04-01",
+      "observed_pct_fw": 8.79,
+      "predicted_pct_fw": 5.6,
+      "residual_pp": -3.19,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 5,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.79",
+      "split_id": "baseline_5_6/1"
+    },
+    {
+      "assessment_id": "baseline_5_6",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43936,
+      "observed_on": "2020-04-15",
+      "observed_pct_fw": 8.74,
+      "predicted_pct_fw": 5.6,
+      "residual_pp": -3.14,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 6,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.74",
+      "split_id": "baseline_5_6/1"
+    },
+    {
+      "assessment_id": "baseline_5_6",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43950,
+      "observed_on": "2020-04-29",
+      "observed_pct_fw": 8.14,
+      "predicted_pct_fw": 5.6,
+      "residual_pp": -2.54,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 7,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.14",
+      "split_id": "baseline_5_6/1"
+    },
+    {
+      "assessment_id": "baseline_5_6",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43964,
+      "observed_on": "2020-05-13",
+      "observed_pct_fw": 9.32,
+      "predicted_pct_fw": 5.6,
+      "residual_pp": -3.72,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 8,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.32",
+      "split_id": "baseline_5_6/1"
+    },
+    {
+      "assessment_id": "baseline_5_6",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43980,
+      "observed_on": "2020-05-29",
+      "observed_pct_fw": 9.47,
+      "predicted_pct_fw": 5.6,
+      "residual_pp": -3.87,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 9,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.47",
+      "split_id": "baseline_5_6/1"
+    },
+    {
+      "assessment_id": "baseline_4_7",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43908,
+      "observed_on": "2020-03-18",
+      "observed_pct_fw": 9.59,
+      "predicted_pct_fw": 4.7,
+      "residual_pp": -4.89,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 4,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.59",
+      "split_id": "baseline_4_7/1"
+    },
+    {
+      "assessment_id": "baseline_4_7",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43922,
+      "observed_on": "2020-04-01",
+      "observed_pct_fw": 8.79,
+      "predicted_pct_fw": 4.7,
+      "residual_pp": -4.09,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 5,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.79",
+      "split_id": "baseline_4_7/1"
+    },
+    {
+      "assessment_id": "baseline_4_7",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43936,
+      "observed_on": "2020-04-15",
+      "observed_pct_fw": 8.74,
+      "predicted_pct_fw": 4.7,
+      "residual_pp": -4.04,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 6,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.74",
+      "split_id": "baseline_4_7/1"
+    },
+    {
+      "assessment_id": "baseline_4_7",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43950,
+      "observed_on": "2020-04-29",
+      "observed_pct_fw": 8.14,
+      "predicted_pct_fw": 4.7,
+      "residual_pp": -3.44,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 7,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.14",
+      "split_id": "baseline_4_7/1"
+    },
+    {
+      "assessment_id": "baseline_4_7",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43964,
+      "observed_on": "2020-05-13",
+      "observed_pct_fw": 9.32,
+      "predicted_pct_fw": 4.7,
+      "residual_pp": -4.62,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 8,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.32",
+      "split_id": "baseline_4_7/1"
+    },
+    {
+      "assessment_id": "baseline_4_7",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43980,
+      "observed_on": "2020-05-29",
+      "observed_pct_fw": 9.47,
+      "predicted_pct_fw": 4.7,
+      "residual_pp": -4.77,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 9,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.47",
+      "split_id": "baseline_4_7/1"
+    },
+    {
+      "assessment_id": "baseline_6_5",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43908,
+      "observed_on": "2020-03-18",
+      "observed_pct_fw": 9.59,
+      "predicted_pct_fw": 6.5,
+      "residual_pp": -3.09,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 4,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.59",
+      "split_id": "baseline_6_5/1"
+    },
+    {
+      "assessment_id": "baseline_6_5",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43922,
+      "observed_on": "2020-04-01",
+      "observed_pct_fw": 8.79,
+      "predicted_pct_fw": 6.5,
+      "residual_pp": -2.29,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 5,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.79",
+      "split_id": "baseline_6_5/1"
+    },
+    {
+      "assessment_id": "baseline_6_5",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43936,
+      "observed_on": "2020-04-15",
+      "observed_pct_fw": 8.74,
+      "predicted_pct_fw": 6.5,
+      "residual_pp": -2.24,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 6,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.74",
+      "split_id": "baseline_6_5/1"
+    },
+    {
+      "assessment_id": "baseline_6_5",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43950,
+      "observed_on": "2020-04-29",
+      "observed_pct_fw": 8.14,
+      "predicted_pct_fw": 6.5,
+      "residual_pp": -1.64,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 7,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "8.14",
+      "split_id": "baseline_6_5/1"
+    },
+    {
+      "assessment_id": "baseline_6_5",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43964,
+      "observed_on": "2020-05-13",
+      "observed_pct_fw": 9.32,
+      "predicted_pct_fw": 6.5,
+      "residual_pp": -2.82,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 8,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.32",
+      "split_id": "baseline_6_5/1"
+    },
+    {
+      "assessment_id": "baseline_6_5",
+      "compartment": "Reference",
+      "date_weight": 1,
+      "excel_day": 43980,
+      "observed_on": "2020-05-29",
+      "observed_pct_fw": 9.47,
+      "predicted_pct_fw": 6.5,
+      "residual_pp": -2.97,
+      "source_field_name": "DMC_fruit",
+      "source_field_one_based": 8,
+      "source_line": 9,
+      "source_member": "Reference/TomQuality.csv",
+      "source_token": "9.47",
+      "split_id": "baseline_6_5/1"
+    }
+  ],
+  "schema_version": 1,
+  "scores": {
+    "adjacent_pair_deletion": {
+      "bias_pp": 0.055,
+      "mae_pp": 0.6616666666666666,
+      "max_absolute_error_pp": 1.255,
+      "n_crops": 1,
+      "n_dates": 6,
+      "passes_thresholds": true,
+      "rmse_pp": 0.7280453282591682
+    },
+    "all_date_fit": {
+      "bias_pp": 0.04666666666666667,
+      "mae_pp": 0.45166666666666666,
+      "max_absolute_error_pp": 0.915,
+      "n_crops": 1,
+      "n_dates": 6,
+      "passes_thresholds": true,
+      "rmse_pp": 0.5058573580236495
+    },
+    "baseline_4_7": {
+      "bias_pp": -4.308333333333334,
+      "mae_pp": 4.308333333333334,
+      "max_absolute_error_pp": 4.89,
+      "n_crops": 1,
+      "n_dates": 6,
+      "passes_thresholds": false,
+      "rmse_pp": 4.337677950240197
+    },
+    "baseline_5_6": {
+      "bias_pp": -3.408333333333333,
+      "mae_pp": 3.408333333333333,
+      "max_absolute_error_pp": 3.99,
+      "n_crops": 1,
+      "n_dates": 6,
+      "passes_thresholds": false,
+      "rmse_pp": 3.445351941384218
+    },
+    "baseline_6_5": {
+      "bias_pp": -2.5083333333333333,
+      "mae_pp": 2.5083333333333333,
+      "max_absolute_error_pp": 3.09,
+      "n_crops": 1,
+      "n_dates": 6,
+      "passes_thresholds": false,
+      "rmse_pp": 2.558407707930853
+    },
+    "leave_one_date_out": {
+      "bias_pp": 0.04666666666666667,
+      "mae_pp": 0.7166666666666667,
+      "max_absolute_error_pp": 1.18,
+      "n_crops": 1,
+      "n_dates": 6,
+      "passes_thresholds": true,
+      "rmse_pp": 0.7519973404208289
+    }
+  },
+  "source": {
+    "archive": {
+      "path": "AutonomousGreenhouseChallenge_edition2.7z",
+      "publisher_md5": "2a0c7f3332881caef54ca8f4dc60c9a3",
+      "sha256": "b889e9ab1663fe3b8a90a3dab71d4340a6ecd49492532c43784cc82d799708ca",
+      "size_bytes": 8418715
+    },
+    "assay": "Laboratory DMC_fruit summary of harvested quality fruit, percent of fresh weight. Individual ripeness, grade, sample counts/weights and drying procedure unresolved. Output describes the source's aggregate assay only.",
+    "cohort": {
+      "analyst_exposures": [
+        "W4-70 inventory",
+        "W4-71 admission",
+        "W4-72 extraction and source review"
+      ],
+      "cohort_id": "bleiswijk-agc2-Reference",
+      "compartment": "Reference",
+      "crop_key": "bleiswijk-2019-2020/Reference",
+      "dmc_dates": [
+        "2020-03-18",
+        "2020-04-01",
+        "2020-04-15",
+        "2020-04-29",
+        "2020-05-13",
+        "2020-05-29"
+      ],
+      "prospective_eligible": false,
+      "publication_exposures": [
+        "Hemming et al. calibrated KASPRO-INTKAM yield comparison"
+      ],
+      "quality_dates": [
+        "2020-02-19",
+        "2020-03-04",
+        "2020-03-18",
+        "2020-04-01",
+        "2020-04-15",
+        "2020-04-29",
+        "2020-05-13",
+        "2020-05-29"
+      ],
+      "source_member": "Reference/TomQuality.csv",
+      "w4_72_published_residual_counts": {
+        "dry_matter_content_pct": 6
+      },
+      "w4_72_role": "reserved_reference"
+    },
+    "cultivar": "Axiany",
+    "data_dictionary": {
+      "path": "ReadMe.pdf",
+      "quality_table_physical_page": 14,
+      "sha256": "e884cc347088bac498b730eaf442ccb9593c7aa84d4f85090b1fe2927646509c",
+      "size_bytes": 733072
+    },
+    "dataset": "Autonomous Greenhouse Challenge, Second Edition (2019)",
+    "dataset_version": 2,
+    "doi": "10.4121/uuid:88d22c60-21b3-4ea8-90db-20249a5be2a7",
+    "drying_procedure": null,
+    "grade": null,
+    "input_manifest": {
+      "path": "examples/research/public_validation/agc/inputs.json",
+      "sha256": "5799eece1061943195fe92f4e9247e9fd324c234801cf4cc6834584482995413",
+      "size_bytes": 2560
+    },
+    "license": "CC0-1.0",
+    "merged_header_field": "Weight\tDMC_fruit",
+    "n_reference_crops": 1,
+    "record_url": "https://data.4tu.nl/articles/_/12764777/2",
+    "reference_member": {
+      "analysis_role": "reserved_reference",
+      "path": "Reference/TomQuality.csv",
+      "sha256": "7f15759110c8df57efb376fa6f0808d076fbe143e436059f21b6df2243ac0978",
+      "size_bytes": 395
+    },
+    "ripeness_subclass": null,
+    "rootstock": "Maxifort",
+    "sample_count": null,
+    "sample_weights": null,
+    "uncertainty": "Dated compartment laboratory summary, whole-fruit dry matter as percent FW. Reference is one managed crop. Individual assay sample size, dispersion, fruit selection, grade, ripeness subclass, storage and drying protocol are not recoverable from the CSV."
+  },
+  "units": {
+    "dmc": "percent of fresh weight",
+    "errors": "percentage points"
+  }
+}
