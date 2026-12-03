@@ -6,7 +6,21 @@ The optical provider validates declared faces, computes one-sided area and subdi
 
 The profile resolves a day's rows after applying its existing opening deactivation rules. It passes those rows to the same nonlinear leaf calculation and substrate coordinator as the prescribed mode. The bundle preserves the original optical inputs and provenance, maps leaf and patch identities to facets and children, and holds canonical resolved PAR in the daily diagnostics. Replays compare that mapping as well as the existing snapshots, diagnostics and optional hashes.
 
-## Developer verification
+## Final acceptance
+
+W4-28 native source `892618bca0ef94506ca5740606131c2b0efa3f1c` was accepted in `6868a2f` on independent build `56ad19894b24e9ba2d541818e0b7adf5f20cb1a4`. Its production and test inputs match integrated checkpoint `c46c8d2e300e97b75e4f5ed4f955a6c57e0083f5`. The final verification covers the corrected collinearity, exact and near tangency, blocker edges and grazing rays, unrepresentable beam directions, and compensated beam sums. [Independent tests](W4_LIGHT_TESTS.md) · [Final native review](W4_LIGHT_NATIVE_REVIEW.md)
+
+| Verification | Result |
+|---|---|
+| MSVC Release, clang-cl Release, targeted MSVC ASan | 156/156, 156/156 and 47/47, with no AddressSanitizer findings |
+| Focused geometry, profile and kernel checks | 17,049 assertions in 34 cases in each native configuration |
+| Full Python | 420/420, zero skips |
+| Baseline and compatibility | 1,572 legacy daily hashes and all 93 DLL exports matched. Legacy tomato F, B and S mesh and scanner PLY files were byte-identical. Prescribed v1 matched its accepted reference. |
+| Optical replay | All checkpoint cuts produced the uninterrupted bundle bytes. Prescribed replay of the resolved rows gave identical snapshots, daily diagnostics, closing state and biological hashes. |
+
+The accepted isolated CLI is `E:/cropsim_wt/sp-w4-light-tests/out/install/msvc/Release/bin/cropsim.exe`, SHA-256 `5431fdf425804251bccd8e1bc7f418ac7688c10b248edac34f079fe8182323ca`. Its DLL SHA-256 is `3f7e65467123426df3e4a64d2b199943136942d73cf6f0def09800773bb1722c`. Read the [verified run and resume guide](../science/W4_LIGHT_USAGE.md) for the current CLI workflow.
+
+## Historical developer verification
 
 The PowerShell session ran with profiles disabled. The repo's developer shell applied process-local crash-dialog suppression. The isolated Release CLI built with MSVC and warnings as errors using the existing vcpkg prefix in read-only manifest mode. Build, scene and scratch logs are local to this worktree. No install or deployment ran.
 
@@ -24,10 +38,10 @@ cmake --build out/build/msvc --config Release --target cropsim --parallel 8
 
 The logs are in `E:/cropsim_wt/sp-w4-light-native/out/logs/`, including `configure-msvc.log`, `build-msvc.log`, `light-smoke.log` and the complete geometry and prescribed bundles and legacy regression outputs. `light-smoke.py` reproduces the developer checks against the worktree executable using the project Python environment. Independent visibility and native verification belong to the separate W4-28 acceptance pass.
 
-## Optical predicate correction
+## Historical optical predicate correction
 
 Independent review of `5dfbaa2` found false positive area on collinear vertices, nonzero illumination on an exact oblique tangent, and leakage at an oblique blocker edge. The correction retains the high and residual terms of coordinate differences on a power-of-two scale through cross products. It evaluates near-cancelled normal projections against the scaled beam before converting to unit incidence. The optical query uses a signed ray-plane distance followed by projected edge checks at scene-length resolution. A lost nonzero direction component raises a range error before commit. The shared scanner traversal retains its original triangle and distance policies.
 
 The incremental MSVC Release build with warnings as errors succeeded. The developer checks reproduced exact area and tangent classification, positive irradiation for the adjacent binary64 beam direction on each side, opaque edge hits at four blocker thicknesses, and a grazing blocker with a resolvable forward hit distance. An extreme finite direction with a component outside the normalized range was rejected with status 2 and preserved the previous output. The original smoke passed again, including byte-identical legacy mesh and scanner output. Evidence is in `out/logs/predicates-build-msvc.log`, `predicate-smoke.py`, `predicate-smoke.log` and `light-smoke.log`.
 
-The follow-up accuracy changes use the expanded normal projection whenever cancellation could exceed the numerical tolerance. The simultaneous-beam sum retains its compensation when a larger contribution changes the sum's scale. Independent verification checks near-tangent positive flux and the sum of one unit beam with 32,768 half-ULP beams in either order. The developer build evidence above applies to the predicate correction; the independent verifier builds the complete follow-up revision.
+The follow-up accuracy changes use the expanded normal projection whenever cancellation could exceed the numerical tolerance. The simultaneous-beam sum retains its compensation when a larger contribution changes the sum's scale. Independent verification checks near-tangent positive flux and the sum of one unit beam with 32,768 half-ULP beams in either order. The developer build evidence above applies to the predicate correction. The final acceptance section records the independent build of the complete follow-up revision.

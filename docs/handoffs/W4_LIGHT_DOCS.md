@@ -1,0 +1,9 @@
+# W4-28 user and status documentation handoff
+
+The [geometry usage guide](../science/W4_LIGHT_USAGE.md) now uses the verified isolated CLI with the checked-in main-worktree example. It shows a full run, a one-day checkpoint, a resumed run and file-hash comparison. It identifies the original scenario, the derived patch mapping and the absorbed-PAR rows used for prescribed replay. The [implementation status](../IMPLEMENTATION_STATUS.md) records accepted native geometry with W4-37 full-plant work in progress. The [native handoff](W4_LIGHT_NATIVE.md) places the final matrix ahead of the historical developer logs.
+
+## Documentation smoke check
+
+On docs base `c46c8d2e300e97b75e4f5ed4f955a6c57e0083f5`, used `E:/cropsim_wt/sp-w4-light-tests/out/install/msvc/Release/bin/cropsim.exe`. The CLI reported clean `56ad19894b24`, MSVC 19.51.36263.0 Release and ABI 0.1. The input at `E:/cropsim/examples/research/w4_light_geometry_v1.json` matched this worktree's file, SHA-256 `fd3ecc0d3ec86e189330813efdd805a4701581ce8bb6097e10ff984eae9a780f`.
+
+The whole run and resume from day one both produced SHA-256 `e90a2daff09cf6101b5d9553016429eee3f2fb5e18e4438c8bc8a640caa18702`. The prescribed input from the verifier directory matched the geometry bundle's snapshots, diagnostics, closing state and daily hashes. The exact command blocks in the usage and status docs passed against the accepted binary. The smoke logs and outputs are in `E:/cropsim_wt/sp-w4-light-usage/out/w4-light-docs-5d7a4917d9b3454e954b56ad7992e580`. The compiler/test matrix belongs to independent build `56ad19894b24e9ba2d541818e0b7adf5f20cb1a4`. No shared installation, production sources, test files or roadmap changed in this documentation revision. [Independent matrix, commands and binary digests](W4_LIGHT_TESTS.md) · [Acceptance review](W4_LIGHT_NATIVE_REVIEW.md)
