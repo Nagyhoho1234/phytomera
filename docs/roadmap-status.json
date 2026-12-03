@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:22:09.1835529+01:00",
-    "source_revision":  "6701f4f (Wave 4 subtask dashboard); baseline 2f9c2cf",
+    "updated_at":  "2026-12-03T02:26:41.5219879+01:00",
+    "source_revision":  "d6cb45d (validated Wave 4 evidence integration); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The initial medium-reasoning audit and potential reproduction passed high validation. The user has now supplied the matching diaf024 supplementary PDF. Audit and allometry evidence checks are reopened against its 18 pages, with independent high validation. Baseline release remains accepted; production physiology remains gated.",
+    "current_summary":  "Wave 4 initial evidence work is complete: medium-reasoning audit and reproduction passed independent high validation, including the user-supplied supplement. W4-01–04 and W4-09 are accepted within their stated evidence scope. Potential-curve arithmetic passed; empirical allometry and coupled physiology remain held. Project 1 baseline is unchanged and accepted.",
     "current_gates":  [
-                          "Check the supplied supplement tables, initialization and allometry against the paper and archive.",
-                          "Reproduce any newly supported isolated numerical cases and validate revised findings at high reasoning.",
-                          "Keep unresolved source-run, thermal, respiration and coupling requirements explicit."
+                          "Identify the publication-matched model revision, parameter vector and full initial state.",
+                          "Obtain source-matched organ mass/dimension or age/mass reference data and resolve coefficient units.",
+                          "Resolve thermal edge cases, growth/respiration basis and daily stock/flux traces before coupled implementation."
                       ],
     "delivery":  "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
     "coordination":  [
@@ -140,8 +140,8 @@
                       "id":  "wave-4",
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
-                      "status":  "active",
-                      "summary":  "Source audit and independent isolated reproduction are running. This starts evidence work, not coupled production physiology.",
+                      "status":  "held",
+                      "summary":  "Initial source audit, potential arithmetic, allometry inventory and supplement review are accepted after high validation. Physiological implementation remains evidence-held.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -150,7 +150,17 @@
                                     "Sol medium: independent potential-curve reproduction and allometry evidence inventory",
                                     "High validation if needed; production mechanism work remains gated"
                                 ],
-                      "gate":  "Evidence work is active. No profile is admitted until source-specific reference, units, resource ownership and independent validation gates clear."
+                      "gate":  "Evidence pass accepted at d6cb45d. Missing matched run identity, reference data and unit/flux conventions still block production admission.",
+                      "links":  [
+                                    {
+                                        "label":  "High validation",
+                                        "href":  "handoffs/W4_VALIDATION.md"
+                                    },
+                                    {
+                                        "label":  "Supplement findings",
+                                        "href":  "science/W4_A2_008_SUPPLEMENT.md"
+                                    }
+                                ]
                   },
                   {
                       "id":  "wave-5",
@@ -505,12 +515,12 @@
                      {
                          "id":  "SP-07",
                          "title":  "Bounded scientific improvements",
-                         "status":  "active",
+                         "status":  "held",
                          "depends_on":  [
                                             "SP-02"
                                         ],
                          "owner":  "Astra medium source audit and Sol medium independent reproduction; high validation when needed",
-                         "summary":  "Initial Wave 4 evidence tasks are active. Existing reduced S is unchanged; production demand/source coupling, supplements and cultivar transfer remain held.",
+                         "summary":  "The first evidence pass is complete and independently reviewed. A2-008 supplement recovered; isolated potential arithmetic is verified. Full physiological profiles, empirical allometry and source coupling remain held.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -527,7 +537,28 @@
                                            "label":  "Scientific acceptance plan",
                                            "href":  "SINGLE_PLANT_PLAN.md#6-scientific-gates-and-experiment-design"
                                        }
-                                   ]
+                                   ],
+                         "evidence":  [
+                                          {
+                                              "label":  "Wave 4 evidence and supplement review accepted",
+                                              "revision":  "Audit f0471f2; reproduction d6efb42; high review aed04b6",
+                                              "result":  "Independent medium work followed by high validation. Eq.12 checker passed4105 thermal ages; higher-precision oracle verified all reference values. Supplement supplies S2/S3/S5 but does not settle publication-run identity, allometry reference pairs or daily resource fluxes.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "High validation",
+                                                                "href":  "handoffs/W4_VALIDATION.md"
+                                                            },
+                                                            {
+                                                                "label":  "Potential reproduction",
+                                                                "href":  "science/W4_POTENTIAL_REPRODUCTION.md"
+                                                            },
+                                                            {
+                                                                "label":  "Supplement inventory",
+                                                                "href":  "science/W4_A2_008_SUPPLEMENT.md"
+                                                            }
+                                                        ]
+                                          }
+                                      ]
                      },
                      {
                          "id":  "SP-08",
@@ -596,12 +627,12 @@
                                       ]
                      }
                  ],
-    "science_summary":  "Wave 0 audited promising mechanisms. These four items are evidence holds. The baseline uses the existing crop profiles and can advance while optional physiology stays held.",
+    "science_summary":  "Wave 4 initial evidence work is accepted after high validation. The A2-008 supplement is now reviewed; remaining scientific holds below still prevent profile promotion. The completed baseline retains current crop profiles and reduced S.",
     "scientific_holds":  [
                              {
                                  "id":  "A2-008",
                                  "title":  "Growth and respiration",
-                                 "reason":  "Reconcile allocation, respiration and reserves, carbohydrate and gDM units, clock increments and source version. Keep Twiggy Red reproduction distinct from any proposed high-wire transfer."
+                                 "reason":  "Supplement S2/S3/S5 is available. Resolve publication-run identity, archive coefficient/initial-state discrepancies, thermal edge cases, allometry mass/dimension references and growth-respiration/reserve units before adoption."
                              },
                              {
                                  "id":  "A2-012",
@@ -627,6 +658,14 @@
                           {
                               "label":  "Addendum-2 reconciliation",
                               "href":  "ADDENDUM_2_RECONCILIATION.md"
+                          },
+                          {
+                              "label":  "Wave 4 supplement review",
+                              "href":  "science/W4_A2_008_SUPPLEMENT.md"
+                          },
+                          {
+                              "label":  "Wave 4 high validation",
+                              "href":  "handoffs/W4_VALIDATION.md"
                           }
                       ],
     "project2":  {
@@ -645,6 +684,17 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Wave 4 evidence pass accepted after medium work and high validation",
+                           "summary":  "W4-01–04 andW4-09 completed. Supplied supplement recovers parameter/init/sampling tables, confirms published coefficient labels and exposes archive discrepancies. Potential arithmetic is verified; empirical and coupled physiology gates remain held.",
+                           "links":  [
+                                         {
+                                             "label":  "Independent review",
+                                             "href":  "handoffs/W4_VALIDATION.md"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "User supplied A2-008 supplementary evidence",
@@ -874,9 +924,9 @@
                          "depends_on":  [
                                             "Accepted baseline"
                                         ],
-                         "gate":  "Evidence audit accepted; daily demand, growth respiration and reserve integration remain held for missing source-matched reference evidence.",
-                         "status":  "active",
-                         "summary":  "Initial audit75cc402 passed high validation. Reassessing its missing-input and contract findings against the newly supplied diaf024 supplement.",
+                         "gate":  "Source contract and evidence holds documented; production resource coupling is not admitted.",
+                         "status":  "accepted",
+                         "summary":  "Audit and supplied supplement review accepted at f0471f2 after high validation. Published fruit/root ASR labels and minimal initialization differ from the candidate archive input.",
                          "links":  [
                                        {
                                            "label":  "Source contract and holds",
@@ -914,9 +964,15 @@
                          "depends_on":  [
                                             "Local A2-008 evidence"
                                         ],
-                         "gate":  "Every necessary input is cited or explicitly missing; no borrowed high-wire defaults.",
-                         "status":  "active",
-                         "summary":  "Initial allometry evidence inventory completed. Rechecking rank/dimension mappings, coefficients and measured pairs in newly supplied supplementary tables."
+                         "gate":  "Inventory accepted. Empirical allometry and publication-matched units/fit routing remain held.",
+                         "status":  "accepted",
+                         "summary":  "Allometry inventory complete: three internode coefficient pairs recovered, snapshot unit/rank conventions traced, and missing paired observations identified.",
+                         "links":  [
+                                       {
+                                           "label":  "Allometry evidence",
+                                           "href":  "science/W4_POTENTIAL_REPRODUCTION.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-04",
@@ -928,9 +984,15 @@
                                             "W4-02",
                                             "W4-03"
                                         ],
-                         "gate":  "Independent verdict on proposed contract and unresolved holds before production admission.",
-                         "status":  "active",
-                         "summary":  "Initial audit and reproduction passed independent high validation. Extend the review to revised supplement-based evidence and any isolated allometry checks."
+                         "gate":  "Initial and supplement-based scientific interpretations reviewed; unresolved production holds retained.",
+                         "status":  "accepted",
+                         "summary":  "Astra high independently checked physical pages, static source discrepancies, revised exact commits and a high-precision numeric oracle. Accepted bounded evidence work at aed04b6.",
+                         "links":  [
+                                       {
+                                           "label":  "Validation verdict",
+                                           "href":  "handoffs/W4_VALIDATION.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-05",
@@ -988,26 +1050,32 @@
                          "id":  "W4-09",
                          "wave":  "wave-4",
                          "title":  "Audit user-supplied diaf024 supplement",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_audit — Astra medium",
                          "depends_on":  [
                                             "User-supplied 18-page PDF"
                                         ],
-                         "summary":  "Verify file identity and visually inspect supplemental equations/tables, parameters, initial plant and sampling data. Determine exactly which prior holds change.",
-                         "gate":  "Physical-page citations, file hash, updated evidence inventory and independently reviewed gate decisions."
+                         "summary":  "Supplied 18-page PDF identified and visually reviewed. S2 parameters, S3 minimal seedling and S5 measurement schedule recovered; findings passed independent high review.",
+                         "gate":  "Accepted with physical-page citations and SHA256. Source-run and coupled accounting gaps remain explicit.",
+                         "links":  [
+                                       {
+                                           "label":  "Supplement inventory",
+                                           "href":  "science/W4_A2_008_SUPPLEMENT.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-10",
                          "wave":  "wave-4",
                          "title":  "Reproduce newly supported allometry cases",
-                         "status":  "active",
+                         "status":  "held",
                          "owner":  "w4_reproduction — Sol medium",
                          "depends_on":  [
                                             "User-supplied supplement",
                                             "W4-03"
                                         ],
-                         "summary":  "Assess published coefficients, rank mappings and reference observations. Add bounded isolated numerical checks only where sufficient inputs exist.",
-                         "gate":  "Independent checks with explicit units and source scope, or a documented missing-data hold. No fabricated measured pairs."
+                         "summary":  "Feasibility checked: coefficient pairs and candidate archive conventions exist, but no independent same-organ mass/dimension reference is supplied. No unsupported numerical allometry checker was added.",
+                         "gate":  "Requires source-matched coefficient units/routing, mass basis and independent paired observations."
                      }
                  ]
 }
