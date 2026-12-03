@@ -32,13 +32,13 @@ $directory = Join-Path (Get-Location).Path 'out/warmer-cooler-emergence'
   -comparisonA (Resolve-Path examples/single-plant/warmer.json).Path `
   -comparisonB (Resolve-Path examples/single-plant/cooler.json).Path `
   -comparisonDayB 42 -comparisonAlignment emergence `
-  -observationSeedA 0 -observationSeedB 18446744073709551614 -comparisonScans `
+  -observationSeedA 0 -observationSeedB 18446744073709551615 -comparisonScans `
   -output $directory -logFile "$directory.log" | Out-Null
 if ($LASTEXITCODE) { throw "Comparison player failed. See $directory.log." }
 & 'E:/Paradicsom_fejlődés/.venv/Scripts/python.exe' -I -X utf8 scripts/verify_single_plant_workflow.py `
   --native $native --artifacts $directory --alignment emergence `
   --spec-a examples/single-plant/warmer.json --spec-b examples/single-plant/cooler.json `
-  --day-b 42 --observation-seed-a 0 --observation-seed-b 18446744073709551614 --require-scans `
+  --day-b 42 --observation-seed-a 0 --observation-seed-b 18446744073709551615 --require-scans `
   --evidence-out "$directory/verification.json"
 ```
 
