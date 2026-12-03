@@ -1,6 +1,6 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:50:12.7435240+01:00",
+    "updated_at":  "2026-12-03T03:54:29.9840812+01:00",
     "source_revision":  "c73ad7f (accepted multi-day native profile and verification)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
@@ -18,8 +18,16 @@
                      ],
     "references":  [
                        {
-                           "href":  "#W4-24",
-                           "label":  "Next: combined profile and follow-up work"
+                           "href":  "#W4-28",
+                           "label":  "Active: geometry-driven lighting"
+                       },
+                       {
+                           "href":  "#W4-36",
+                           "label":  "Active: full-plant coverage contract"
+                       },
+                       {
+                           "href":  "science/W4_PROFILE_USAGE.md",
+                           "label":  "Accepted native run/save/resume guide"
                        },
                        {
                            "label":  "Release user guide",
@@ -157,12 +165,24 @@
                       "gate":  "Complete each admitted profile through its own reference, accounting, compatibility and comparison gates. Resolved A2-008 growth/reserve units no longer block native work. Missing fruit-model evidence does not block unrelated A2-008 mechanisms.",
                       "links":  [
                                     {
-                                        "label":  "High validation",
-                                        "href":  "handoffs/W4_VALIDATION.md"
+                                        "href":  "science/W4_PROFILE_USAGE.md",
+                                        "label":  "Accepted multi-day profile guide"
                                     },
                                     {
-                                        "label":  "Supplement findings",
-                                        "href":  "science/W4_A2_008_SUPPLEMENT.md"
+                                        "href":  "handoffs/W4_PROFILE_NATIVE_REVIEW.md",
+                                        "label":  "Latest native acceptance"
+                                    },
+                                    {
+                                        "href":  "#W4-28",
+                                        "label":  "Active geometry implementation"
+                                    },
+                                    {
+                                        "href":  "#W4-36",
+                                        "label":  "Active full-plant contract"
+                                    },
+                                    {
+                                        "href":  "science/W4_EVIDENCE_RECOVERY.md",
+                                        "label":  "Source and supplement evidence"
                                     }
                                 ]
                   },
@@ -667,7 +687,7 @@
                                       ]
                      }
                  ],
-    "science_summary":  "A2-008 growth-conversion intent and reserve stock units are now clarified by the supplied follow-up and verified primary lineage. Bounded original native C++ work is admitted and under test. Empirical whole-plant claims and the other source-specific mechanisms retain their separate requirements.",
+    "science_summary":  "The supplied follow-up and primary lineage resolve growth conversion and reserve-stock conventions. Native internode, leaf-source and multi-day prescribed-profile implementations are accepted. Geometry-driven light and a compatible full-plant continuation are being developed under explicit contracts; empirical calibration and exact published-run reproduction retain separate evidence gates.",
     "scientific_holds":  [
                              {
                                  "id":  "A2-008",
