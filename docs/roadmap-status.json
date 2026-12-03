@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:38:28.8991114+01:00",
+    "updated_at":  "2026-12-03T03:43:34.9609302+01:00",
     "source_revision":  "4c6a02e (accepted native components and combined-profile/light contracts)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Wave4 multi-day coordinator has passed developer compile and whole/split/atomic-output/legacy smokes; independent tests and high code review are in progress. Comparison design is independently reviewed:12 software-control cases are admitted, while the biological matrix still needs a compatible whole-plant inventory and material/load reference.",
+    "current_summary":  "Wave 4 coordinator candidate 29e0d44 passes independent MSVC tests (145/145) and high-review numerical/replay controls. Clang, sanitizer and full Python checks are finishing. The follow-up queue now explicitly includes full-plant organ coverage and implementation, plus the separate 12-case software-control run.",
     "current_gates":  [
                           "Implement and independently verify the admitted multi-day native coordinator (W4-25/26).",
                           "Freeze the compatible comparison design (W4-30) while native implementation proceeds.",
@@ -1171,7 +1171,7 @@
                                         ],
                          "gate":  "Scientific contract frozen; no unresolved required source inputs or duplicate flux ownership.",
                          "status":  "active",
-                         "summary":  "Internode and leaf components accepted. Combined profile contract W4-24 and geometry/light contract W4-27 passed high review. Daily coordinator W4-25 is being implemented; geometry provider W4-28 and conditional Unity promotion W4-32 remain. This parent is not complete.",
+                         "summary":  "Internode and leaf components and their integration contracts are accepted. The fixed-leaf/internode multi-day coordinator W4-25 is in verification. Geometry source W4-28 follows. Full-plant inventory and parameter admission W4-36, implementation W4-37, and conditional Unity promotion W4-32 remain explicit future work.",
                          "links":  [
                                        {
                                            "href":  "#W4-16",
@@ -1196,6 +1196,14 @@
                                        {
                                            "href":  "#W4-32",
                                            "label":  "Unity promotion"
+                                       },
+                                       {
+                                           "href":  "#W4-36",
+                                           "label":  "Full-plant coverage and parameters"
+                                       },
+                                       {
+                                           "href":  "#W4-37",
+                                           "label":  "Full-plant native implementation"
                                        }
                                    ]
                      },
@@ -1243,7 +1251,7 @@
                                         ],
                          "gate":  "One compatible cultivar/profile and parameter vector; evaluated improvement before promotion.",
                          "status":  "active",
-                         "summary":  "Comparison design W4-30 is active: audit actual legacy/new units, clocks, inventory and coefficients before freezing all12 cases. Execution W4-31 still waits for the combined profile and source. Engineering controls will not be relabelled as biological validation.",
+                         "summary":  "Comparison design is reviewed. The biological matrix still requires W4-36/37 full-plant qualification and implementation before W4-31 can run. W4-38 separately executes the admitted software controls; those results do not close the biological comparison or justify promotion.",
                          "links":  [
                                        {
                                            "href":  "#W4-30",
@@ -1252,6 +1260,10 @@
                                        {
                                            "href":  "#W4-31",
                                            "label":  "12-case experiment"
+                                       },
+                                       {
+                                           "href":  "#W4-38",
+                                           "label":  "Separate software-control execution"
                                        }
                                    ]
                      },
@@ -1579,12 +1591,12 @@
                          "id":  "W4-25",
                          "wave":  "wave-4",
                          "title":  "Follow-up: implement the combined daily coordinator",
-                         "status":  "active",
+                         "status":  "candidate",
                          "owner":  "w4_kernel — Sol medium",
                          "depends_on":  [
                                             "W4-24"
                                         ],
-                         "summary":  "Parent W4-06. Implementing high-admitted native multi-day stepping, strict scenario/bundle IO, normal run-command dispatch and atomic save/resume. Public header landed b1a4016. One owner holds all native/CLI integration files and initial build slot.",
+                         "summary":  "Native coordinator candidate 29e0d44 implements strict tagged run/save/resume, daily accounting and explicit roundoff diagnostics. Independent MSVC passes 145/145; high review passes 32 three-day trajectories, replay, invalid-history and atomic-output checks. Remaining compiler/sanitizer/Python evidence is pending.",
                          "gate":  "Runnable named profile with correct stock/flux ownership and atomic failure; no silent change to existing S or cultivar defaults."
                      },
                      {
@@ -1687,7 +1699,8 @@
                          "depends_on":  [
                                             "W4-26",
                                             "W4-28",
-                                            "W4-30"
+                                            "W4-30",
+                                            "W4-37"
                                         ],
                          "summary":  "Parent W4-08. Run the fixed 2-by-2-by-3 matrix, retain manifests and daily outputs, compare source/demand contributions and account for all material differences. Next action: execute the frozen design once the combined runtime is verified.",
                          "gate":  "Reproducible result table, closure/replay checks and a supported improvement or no-promotion decision; synthetic sensitivity is labelled separately from empirical validation."
@@ -1699,7 +1712,8 @@
                          "status":  "planned",
                          "owner":  "Unity/profile integration owner — conditional queue",
                          "depends_on":  [
-                                            "W4-31"
+                                            "W4-31",
+                                            "W4-37"
                                         ],
                          "summary":  "Parent W4-06. If the promotion gate passes, expose the named profile and valid inputs in scenario editing, native execution, committed playback, comparison and provenance exports. Unity remains presentation and interaction; C++ owns biology. Next action: act on the explicit promotion verdict.",
                          "gate":  "No unsupported UI promise; profile choice and units are clear, existing saved scenarios remain valid, read-only playback and export behavior pass."
@@ -1742,6 +1756,56 @@
                                         ],
                          "summary":  "Parent W4-07 and final SP-07 gate. Verify the exact integrated native/Unity revision, scenario compatibility, player/export behavior and reproducible user guide. Keep the existing accepted baseline available. Next action: scope the release checks to the actual promoted changes.",
                          "gate":  "Reviewed artifact identities, required tests and guide agree; remaining empirical limitations are visible before Wave 4 is marked accepted."
+                     },
+                     {
+                         "id":  "W4-36",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: admit full-plant organ coverage and parameters",
+                         "status":  "planned",
+                         "owner":  "Native architecture and source-contract owners — queued",
+                         "depends_on":  [
+                                            "W4-24",
+                                            "W4-27"
+                                        ],
+                         "summary":  "Parent W4-06. Specify how the native persistent organ graph represents leaf development and births, root/fruit competition, structural stocks, removals/exports, management and one compatible cultivar vector. Reuse supported existing organ behavior where its clocks and material basis agree. Explicitly identify evidence or declared research conventions for each added mechanism. Next action: derive a coherent continuation of the restricted leaf/internode profile from actual native interfaces and available sources.",
+                         "gate":  "Reviewed complete inventory, clocks, topology, stock/flux ownership and parameter provenance. No missing tissue disguised as a complete plant, no arbitrary gDM-to-CH2O conversion and no mandatory exact-paper scene for an original research mode."
+                     },
+                     {
+                         "id":  "W4-37",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: implement and verify the admitted full-plant profile",
+                         "status":  "planned",
+                         "owner":  "One native profile owner plus independent verifier — queued",
+                         "depends_on":  [
+                                            "W4-26",
+                                            "W4-28",
+                                            "W4-36"
+                                        ],
+                         "summary":  "Parents W4-06/07. Implement the organ/state extension admitted in W4-36, including persistent stable identities, development, competing sinks and explicit removal/export accounting. Preserve the accepted restricted research mode and existing F/B/S profiles. Next action: implement only the reviewed organ and parameter scope, with independent daily/cumulative and lifecycle fixtures.",
+                         "gate":  "Whole represented inventory and event semantics pass conservation, reference, topology, replay and compatibility checks. This is required before cultivar-level experiment execution and Unity profile promotion."
+                     },
+                     {
+                         "id":  "W4-38",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: execute the separate 12-case software controls",
+                         "status":  "planned",
+                         "owner":  "Independent experiment/test owner — queued",
+                         "depends_on":  [
+                                            "W4-26",
+                                            "W4-30 software-control admission"
+                                        ],
+                         "summary":  "Run all twelve CTL cases from the independently reviewed design: normalized old-source response versus native leaf source, headroom versus incremental demand, and reference/shading/synthetic internode-load treatments. Use actual native seams where available and label any test-side stand-in. Next action: add independent fixtures and a test harness without a new CLI or production profile.",
+                         "gate":  "All three-day endpoints, daily material ledgers, treatment deltas and replay controls agree with independent references. Keep CTL results separate from the twelve BIO cases and any empirical improvement claim.",
+                         "links":  [
+                                       {
+                                           "label":  "Exact CTL cases and endpoints",
+                                           "href":  "science/W4_ABLATION_DESIGN.md"
+                                       },
+                                       {
+                                           "label":  "Scoped independent admission",
+                                           "href":  "handoffs/W4_ABLATION_ADMISSION.md"
+                                       }
+                                   ]
                      }
                  ]
 }
