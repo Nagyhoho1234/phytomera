@@ -3,7 +3,6 @@
 import argparse
 import ctypes
 import gzip
-import hashlib
 import json
 import mmap
 import os
@@ -268,11 +267,40 @@ def verify_rejection(folder, message):
     return {"diagnostic": next(line for line in log.splitlines() if message.lower() in line.lower())}
 
 
+def verify_projection(fixtures, exports):
+    archive_path = Path(prior.read_json(fixtures / "fixtures.json")["archive"])
+    native, compressed = prior.read_native(archive_path)
+    uncompressed = {**compressed, "file_sha256": compressed["payload_sha256"],
+                    "file_bytes": compressed["payload_bytes"]}
+    frames = prior.native_frames(native)
+    prior.require(len(frames) == 81 and len(native["days"]) == 80, "Full native DAT horizon")
+    summary = {}
+    for kind, identity in (("gzip", compressed), ("raw", uncompressed)):
+        base = exports / kind
+        path = base / "daily.tsv"
+        metadata, (daily,) = prior.split_export(path)
+        prior.verify_metadata(metadata["run"], native, identity, path)
+        organ_count = 0
+        event_count = 0
+        for expected_dat, (row, frame) in enumerate(zip(daily, frames, strict=True)):
+            prior.compare_cell(row["DAT"], expected_dat, f"{kind} DAT order")
+            prior.compare_cell(row["declared_state_hash"], frame["native_state_hash"], f"{kind} DAT {expected_dat} hash")
+            for key, expected in prior.expected_columns(native, frame).items():
+                prior.compare_cell(row[key], expected, f"{kind} DAT {expected_dat} {key}")
+            counts = prior.verify_records(base / f"day-{expected_dat:02}.tsv", native, identity, frame)
+            organ_count += counts["organs"]
+            event_count += counts["events"]
+        summary[kind] = {"identity": identity, "daily_rows": len(daily), "organ_rows": organ_count,
+                         "event_rows": event_count, "exports": prior.payload_identity(base)}
+    prior.write_json(exports / "projection-verdict.json", summary)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     for name, parameters in (("stage", ("package", "revision")), ("prepare", ("output", "archive")),
-                             ("verify", ("package", "fixtures", "output"))):
+                             ("verify", ("package", "fixtures", "output")),
+                             ("projection", ("fixtures", "exports"))):
         action = actions.add_parser(name)
         for param in parameters:
             action.add_argument(f"--{param}", required=True, type=str if param == "revision" else Path)
@@ -281,8 +309,10 @@ def main():
         print(stage(args.package.resolve(), args.revision))
     elif args.action == "prepare":
         prepare(args.output.resolve(), args.archive.resolve())
-    else:
+    elif args.action == "verify":
         verify(args.package.resolve(), args.fixtures.resolve(), args.output.resolve())
+    else:
+        verify_projection(args.fixtures.resolve(), args.exports.resolve())
 
 
 if __name__ == "__main__":

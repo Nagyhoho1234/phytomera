@@ -133,6 +133,18 @@ namespace CropSim.Editor
             foreach (var frame in Settle()) yield return frame;
             Save(output, "execution-cancelled", surface.Texture, root, viewer, viewport, viewer.Q<Image>("research-plant-image"));
 
+            Start(scenario);
+            WaitForPreparedJob(JobDirectories);
+            Submit(viewer.Q<Button>("close-research"));
+            foreach (var frame in Until(() => JobDirectories().SequenceEqual(previous), "navigation cancellation"))
+                yield return frame;
+            Submit(root.Q<Button>("open-research"));
+            foreach (var frame in Until(() => run.enabledInHierarchy, "Research to reopen")) yield return frame;
+            Require(status.text.Contains("cancelled", StringComparison.OrdinalIgnoreCase),
+                "Leaving Research did not cancel its prepared run. " + status.text);
+            RequirePrevious();
+            Record("leaving Research cancelled the prepared request and preserved A/B");
+
             imports.value = true;
             pathA.value = bundle;
             Submit(loadA);
