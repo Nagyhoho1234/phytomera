@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:02:12.9220662+01:00",
+    "updated_at":  "2026-12-03T03:05:19.9550863+01:00",
     "source_revision":  "f91623c (accepted internode experiment integration)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The native C++ internode experiment is implemented, independently tested, high-reviewed and merged. It covers daily thermal growth, carbohydrate allocation, reserve carryover and dimensions. MSVC128/clang128/ASan126/Python378 passed; all1572 baseline hashes remain unchanged. Independent leaf-source reproduction is complete and under high admission review.",
+    "current_summary":  "The tested internode C++ experiment is accepted and runnable. The next leaf gross-source contract and independent oracle passed high review. Three workers now handle its native implementation, independent tests and high code review. Unity and existing crop profiles are preserved.",
     "current_gates":  [
-                          "Recover relevant primary evidence beyond the already reviewed paper, supplement and archive.",
-                          "Freeze a dimensionally sound bounded C++ contract with explicit design conventions and independent acceptance cases.",
-                          "Implement and verify the admitted scope; retain only the limitations that genuinely require missing evidence."
+                          "Finish additive native leaf-source calculation and research CLI against the high-admitted contract.",
+                          "Verify the leaf oracle, numeric edge cases and one-debit handoff into the accepted internode kernel.",
+                          "Review exact source/test candidates and integrate the next bounded native component."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -686,6 +686,17 @@
     "milestones":  [
                        {
                            "date":  "2026-12-03",
+                           "title":  "Leaf-source native implementation admitted and delegated",
+                           "summary":  "Contractff4c859 passed independent high admission27690fd. Implementation, tests and review now occupy allthreeworker slots, with serialized nativebuilds.",
+                           "links":  [
+                                         {
+                                             "label":  "Leaf source contract",
+                                             "href":  "science/W4_LEAF_SOURCE_CONTRACT.md"
+                                         }
+                                     ]
+                       },
+                       {
+                           "date":  "2026-12-03",
                            "title":  "Native internode experiment accepted and merged",
                            "summary":  "W4-16–18 accepted. Exact corrected C++ kernel and research CLI passed independent compiler/sanitizer/fullPython checks and high review. Ready example reproduces6.945197569413265mg structural growth and9.929463524350766mgCH2O closingreserve.",
                            "links":  [
@@ -1347,13 +1358,61 @@
                          "id":  "W4-20",
                          "wave":  "wave-4",
                          "title":  "Reproduce leaf light response and carbohydrate source",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "owner":  "w4_leaf_source — Sol medium",
                          "depends_on":  [
                                             "W4-19"
                                         ],
-                         "summary":  "Leaf-source contract/oracleff4c859 completed:19 leaf cases, five outputs each, monotonic/scaling/conversion and maintenance-floor controls. Independent high review is finalizing admission.",
-                         "gate":  "Cited equations/units, high-precision reference cases and declared scope; no native build contention or unsupported whole-plant calibration claim."
+                         "summary":  "Leaf-source contract/oracleff4c859 high-admitted at27690fd. Independent high-precision bisection matched all95 outputs; source, units, validation and single maintenance/reserve ownership are frozen.",
+                         "gate":  "Cited equations/units, high-precision reference cases and declared scope; no native build contention or unsupported whole-plant calibration claim.",
+                         "links":  [
+                                       {
+                                           "label":  "Leaf source contract",
+                                           "href":  "science/W4_LEAF_SOURCE_CONTRACT.md"
+                                       },
+                                       {
+                                           "label":  "High admission",
+                                           "href":  "handoffs/W4_LEAF_SOURCE_ADMISSION.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-21",
+                         "wave":  "wave-4",
+                         "title":  "Implement native leaf gross-source experiment",
+                         "status":  "active",
+                         "owner":  "w4_kernel — Sol medium",
+                         "depends_on":  [
+                                            "W4-20"
+                                        ],
+                         "summary":  "Add pure C++ leaf light-response/CH2O conversion and an opt-in JSON research CLI. Inputs explicitly prescribe absorbed PAR, active area, light hours and remaining photosynthesis fraction.",
+                         "gate":  "Exact contract behavior, robust finite-range arithmetic and clear gross-source semantics; existing production paths unchanged."
+                     },
+                     {
+                         "id":  "W4-22",
+                         "wave":  "wave-4",
+                         "title":  "Independently verify leaf source and material handoff",
+                         "status":  "active",
+                         "owner":  "w4_kernel_tests — Sol medium",
+                         "depends_on":  [
+                                            "W4-20",
+                                            "W4-21"
+                                        ],
+                         "summary":  "Check all95 oracle outputs, analytic limits, invalid/range cases, unit closure and source→one maintenance debit→internode growth with no duplicate reserve addition.",
+                         "gate":  "Relevant compiler/sanitizer/CLI and compatibility checks pass at exact candidate."
+                     },
+                     {
+                         "id":  "W4-23",
+                         "wave":  "wave-4",
+                         "title":  "Review and integrate native leaf source",
+                         "status":  "active",
+                         "owner":  "w4_validation — Astra high",
+                         "depends_on":  [
+                                            "W4-21",
+                                            "W4-22"
+                                        ],
+                         "summary":  "Independent review of numerical robustness, units, scope and exact test evidence. Source corrections remain owned by implementer.",
+                         "gate":  "Reviewed and independently tested additive source component merged, with reproducible usage and explicit limitations."
                      }
                  ]
 }
