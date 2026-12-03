@@ -1,0 +1,65 @@
+{
+  "contract": "derived-fruit/1",
+  "environment": {
+    "dependencies": "Python standard library",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.6",
+    "python_implementation": "CPython"
+  },
+  "input_pins": {
+    "contracts": {
+      "revision": "c4b62ef8949618b80c39bf1c3eea621046a860f9",
+      "sha256": {
+        "docs/science/W4_DERIVED_FRUIT_BOUNDARY_CONTRACT.md": "95927b6b61d9d91ed815d9ebabba981d1294746ffab85b98ccd952ccd4937041",
+        "docs/science/W4_DERIVED_FRUIT_MATERIAL_CONTRACT.md": "f458d4c00216967568093ae0ad1546cb64327dd92a1443768b031a98df55c027",
+        "docs/science/W4_DERIVED_FRUIT_NUMERICAL_CONTRACT.md": "ca250cec972285f674976e5de0407b88e1151ccc9be1396bba562310177055d9",
+        "research/wave4/derived_fruit/contracts/boundary_contract.json": "caa6a0d98c3aed028baec4604d5fae003559afaafbaefca308acfb8355c93e5c",
+        "research/wave4/derived_fruit/contracts/material_contract.json": "dea29d94872579a1b97c055beb2878b70c2d5ebdef37919bd7aec440f305b38a"
+      }
+    },
+    "reference": {
+      "revision": "76eed9a64df2bbfc77042f61af9f82daf1cd40e9",
+      "sha256": {
+        "research/wave4/derived_fruit/reference/__init__.py": "7694ca518eeecd581e5c2e9bea55a827198651c3f469848e998f8140c1e24c78",
+        "research/wave4/derived_fruit/reference/__main__.py": "20812c75dbfdf12684f23a40c3dfe0070f9e294682f18325068038402a607c77",
+        "research/wave4/derived_fruit/reference/certified.py": "59809933ee35badda029b16a246f3fad77bda2a05c71875df9e3022bca338d40",
+        "research/wave4/derived_fruit/reference/request.py": "ee85f59945cbf0fe42b428e0a8eed476ab27f181e571fa62d0b761f0c47dfe5e",
+        "research/wave4/derived_fruit/reference/solver.py": "edfeb9bb4f4d6208c6c046eb6aeb129848c46c87f182b466add9a796d8c0eb49"
+      }
+    },
+    "verification": {
+      "revision": "749d6fd97fabdc1a178207647d4133e1be651076",
+      "sha256": {
+        "examples/research/derived_fruit/fixtures/coupled_refill.json": "73e60886a0e43219fcc6e840e79ba5e573becee7c1d0c7974e20daa015185ad0",
+        "examples/research/derived_fruit/fixtures/dry_opening.json": "331508ff77e187e1be87a2eef960a5edf5901d53458222b149b0b0622e48f96b",
+        "examples/research/derived_fruit/fixtures/fast_hydrolysis.json": "2564bceaaeb20279712e2f61d2ce88627ed508eb210ac109720e4b1a2f7396d7",
+        "examples/research/derived_fruit/fixtures/feeding_and_drying.json": "dbe8ee2d73c266b82b627d86651ab3e89bfbb85f308f8a6b8718e78dfd799ae2",
+        "examples/research/derived_fruit/fixtures/hydrolysis_water_contact.json": "3e347f9730c466fa46193d23a3bd6ae7f486a717054d4e4ee468269e39dd6dbf",
+        "examples/research/derived_fruit/fixtures/index.json": "50a79474e0022fffa136309a828877e4fc861a7c89e6cfce6818b9118f7a7e7b",
+        "examples/research/derived_fruit/fixtures/late_unrepresentable_water.json": "c329853bf1b324070cd8731e7c09a0fe8743adc37e2e9fe983eeb3524250f474",
+        "examples/research/derived_fruit/fixtures/open_oxidation.json": "65b99407e1504a54ee9f16ccdf36304a445c3af5e05d61441aa46c8cd747d38b",
+        "examples/research/derived_fruit/fixtures/repeated_output_time.json": "466bceb1e8f3ff249ae75a244c8d7d91cf6494a82b41cd2d3fc8a42f5dddd904",
+        "examples/research/derived_fruit/fixtures/sealed_construction.json": "0370995dd6dd2f2a88e234e20b2f46c7c462cab9be1737034332a8042561f469",
+        "examples/research/derived_fruit/fixtures/sealed_hydrolysis.json": "5f4cae6b421826faed1f37508ef4388358db870294767a71cdda38a03254cddf",
+        "examples/research/derived_fruit/fixtures/small_hydrolysis.json": "d234fc4819a2ac054dfded29038e6176384fab22a931ba3d018b22b2d5d8d83a",
+        "examples/research/derived_fruit/fixtures/starvation.json": "9f5c992e5b763b05881b5a6826fe7d8ab9ce358a521ad86d3d990a2aea338159",
+        "examples/research/derived_fruit/fixtures/substrate_exhaustion.json": "5fbc368df210b7950130140c30640c06856371fb9a957f8cd10e535325783383",
+        "examples/research/derived_fruit/fixtures/triple_contact.json": "7b0530ee58fb1c7fdd6afa464047a7668f20c2c65e5863bc1d545f6ebb6ac4b5",
+        "examples/research/derived_fruit/fixtures/water_horizon_contact.json": "21f422673e2f5c77cba3c3ca0fe75ae1df163662ed14dd9f410c964d3eb5bf2c",
+        "examples/research/derived_fruit/fixtures/water_interior_contact.json": "9ec67884792987f46395d5703608bbe2aa8bb455464b7678459a95d230531b50",
+        "examples/research/derived_fruit/fixtures/water_knot_contact.json": "f6ff16bd7b5a051b3bd9932008d0410e4cf7f2511b4c637b794c2af7f972aee4",
+        "examples/research/derived_fruit/fixtures/water_minimum_negative.json": "15a7f012e7b1837cc38d3d7c5e31e1469990eb1ef98faa01fb411578d169d39e",
+        "examples/research/derived_fruit/fixtures/water_minimum_positive.json": "690b706918e7ab00c36e11b7bde3afeebabc9f4d6e666052f89bf6bd1d558776",
+        "research/wave4/derived_fruit/verification/checks.py": "24ac0fa7f4819d85dbc4a8fb350a4d504b2e1379ef2431d6b2a20a8519c31e20",
+        "research/wave4/derived_fruit/verification/oracle.py": "c82dda1c00dcce911efe1ffd1513b57ed3fc6d7c26831506cd2e3aec795c361e",
+        "research/wave4/derived_fruit/verification/run.py": "585fea744b25d6797d3e261fd102cf2e86697a3be8fed459df79e40a8d61d8c3",
+        "research/wave4/derived_fruit/verification/test_oracle.py": "69cf8120e5d3cec80dfcf18d2c0df7dcad1ebec7dc5731fc4b42a0807b1d0894"
+      }
+    }
+  },
+  "outputs": {
+    "trajectories.json": "3e652328567a083b1908afd8f0f3e6ce83e60a2eefaab1dc6ece63ff31dffd9d",
+    "verification.json": "9d546934bd13fe22f5cbff506814adb279b14da86df2445c46f882f7fd797702"
+  },
+  "schema": "derived-fruit-verification/1"
+}
