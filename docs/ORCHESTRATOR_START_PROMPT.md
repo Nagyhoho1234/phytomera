@@ -40,11 +40,12 @@ Respect current source-specific holds. A2-008 growth/reserve conventions and bou
 
 ## Delegation and models
 
-Use the plan's six-wave schedule with **at most four concurrent agents total: you plus three workers**, or fewer if the live environment imposes a lower limit. A reviewer consumes a worker slot. Do not oversubscribe builds, Unity projects, GPU jobs or output directories.
+Use the current unresolved queue in plan section 0 with **at most four concurrent agents total in this host team: you plus three workers**, or fewer if the live environment imposes a lower limit. A reviewer consumes a worker slot. Do not oversubscribe builds, Unity projects, GPU jobs or output directories.
 
 - Current user override: start new workers at **medium reasoning**. Use **Sol medium** for implementation/tests and **Astra medium** for bounded contract/scientific reviews.
 - Use **high independent validation** when numerical, scientific or compatibility questions warrant it. The orchestration lead remains Astra high preferred; do not claim to switch the current session.
 - Preserve exclusive ownership and the single shared machine resource owner. The external experiment has one serial native execution slot; host reviews may run read-only without duplicating those jobs.
+
 These are engineering assignments, not guarantees. Verify model/tool availability. In the current delegation API, explicit model/effort overrides require a fresh agent with `fork_turns="none"`; supply a complete task brief and file references. Never silently substitute models. If an assigned model is unavailable, report it and propose a workable allocation using available capacity.
 
 Give every worker an isolated worktree/branch and exact owned files, read-only dependencies, frozen contract version, model/effort, acceptance checks and excluded scope. A task may request another owner's interface change but cannot edit their files. One worker owns native coordinator/state files; geometry and independent tests use separate files. One named worker owns each shared Unity controller/report/native bridge file. Assign CMake/ABI/generated binding changes to an integration worker when needed; you do not implement them yourself.
