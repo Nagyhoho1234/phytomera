@@ -31,7 +31,7 @@ namespace CropSim.Runtime
             if (!File.Exists(ffmpeg)) ffmpeg = Path.Combine(Application.dataPath, "..", "ffmpeg", "ffmpeg.exe");
             if (!File.Exists(ffmpeg)) { Debug.LogError("[Capture] Set CROPSIM_FFMPEG to the compatible LGPL ffmpeg executable."); _recording = false; controller.Recording = false; controller.SetCaptureView(false); completed?.Invoke(false); yield break; }
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output)));
-            string encoder = GpuGate.ProbeNvenc(ffmpeg, "h264_nvenc") ? "h264_nvenc" : "h264_mf";
+            string forced = Environment.GetEnvironmentVariable("CROPSIM_ENCODER"); string encoder = !string.IsNullOrEmpty(forced) ? forced : (GpuGate.ProbeNvenc(ffmpeg, "h264_nvenc") ? "h264_nvenc" : "h264_mf");
             string arguments = "-hide_banner -loglevel warning -y -f rawvideo -pixel_format rgba -video_size " + width + "x" + height + " -framerate " + fps + " -i pipe:0 -vf vflip -an -c:v " + encoder + " -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -frames:v " + frames + " \"" + output + "\"";
             var clock = Stopwatch.StartNew(); FfmpegSink sink = null;
             var target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { name = "Off-screen growth capture" }; target.Create();

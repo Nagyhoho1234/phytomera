@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -81,6 +81,9 @@ namespace CropSim.Core
 
         public string Title(string language) => language == "hu" ? TitleHu : TitleEn;
         public string Body(string language) => language == "hu" ? BodyHu : BodyEn;
+        /// <summary>Lessons whose model behaviour is being corrected (Track E); flagged in the menu until re-baselined.</summary>
+        public bool Updating => Id == "temperature" || Id == "tomato-maize";
+        public string MenuTitle(string language) => Updating ? Title(language) + (language == "hu" ? " (frissítés alatt \u2013 modellkorrekció folyamatban)" : " (updating \u2013 model fix in progress)") : Title(language);
     }
 
     public static class LessonCatalog

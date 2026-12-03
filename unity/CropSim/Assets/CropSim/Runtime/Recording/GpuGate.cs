@@ -62,21 +62,12 @@ namespace CropSim.Runtime
             code = -1;
             try
             {
-                var psi = new ProcessStartInfo(exe, args)
+                var sb = new StringBuilder();
+                using (var p = NativeProcess.Start(exe, args, false, line => { lock (sb) sb.AppendLine(line); }))
                 {
-                    UseShellExecute = false, CreateNoWindow = true,
-                    RedirectStandardOutput = true, RedirectStandardError = true,
-                };
-                using (var p = Process.Start(psi))
-                {
-                    var sb = new StringBuilder();
-                    p.OutputDataReceived += (s, e) => { if (e.Data != null) sb.AppendLine(e.Data); };
-                    p.ErrorDataReceived += (s, e) => { if (e.Data != null) sb.AppendLine(e.Data); };
-                    p.BeginOutputReadLine(); p.BeginErrorReadLine();
-                    if (!p.WaitForExit(timeoutMs)) { try { p.Kill(); } catch { } return sb.ToString(); }
-                    p.WaitForExit();
+                    if (!p.WaitForExit(timeoutMs)) { p.Kill(); p.WaitForExit(2000); lock (sb) return sb.ToString(); }
                     code = p.ExitCode;
-                    return sb.ToString();
+                    lock (sb) return sb.ToString();
                 }
             }
             catch (Exception) { return null; }

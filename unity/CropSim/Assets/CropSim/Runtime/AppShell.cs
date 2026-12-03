@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -92,7 +92,7 @@ namespace CropSim.Runtime
 
             var spacer = new VisualElement { style = { flexGrow = 1 } };
             _top.Add(spacer);
-            _lessons = new Picker(T("Lessons", "Leckék"), LessonCatalog.All.Select(l => l.Title(_language)).ToList(), 0, menuRight: true, showValue: false)
+            _lessons = new Picker(T("Lessons", "Leckék"), LessonCatalog.All.Select(l => l.MenuTitle(_language)).ToList(), 0, menuRight: true, showValue: false)
             {
                 name = "shell-lessons",
                 tooltip = T("Guided lessons: two preset scenarios, an explanation and a fixed camera path", "Vezetett leckék: két előre beállított forgatókönyv, magyarázat és rögzített kamerapálya")
@@ -100,7 +100,7 @@ namespace CropSim.Runtime
             _lessons.Changed += value =>
             {
                 if (_syncing) return;
-                int index = LessonCatalog.All.ToList().FindIndex(l => l.Title(_language) == value);
+                int index = LessonCatalog.All.ToList().FindIndex(l => l.MenuTitle(_language) == value);
                 if (index >= 0) _owner.StartLesson(LessonCatalog.All[index].Id);
             };
             _top.Add(_lessons);
