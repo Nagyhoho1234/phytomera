@@ -6,6 +6,7 @@
 #include <fstream>
 #include <functional>
 #include <mutex>
+#include <optional>
 #include <unordered_map>
 
 #include "cropsim/sim/simulation.hpp"
@@ -22,6 +23,7 @@ struct cs_scan {
   std::mutex mutex;
   cropsim::sim::Json scanner;
   std::vector<cropsim::sim::Point> points;
+  std::optional<uint64_t> effective_observation_seed;
   bool fiction = false;
 };
 struct cs_job {
@@ -303,10 +305,17 @@ CS_API cs_status CS_CALL cs_scan_run(cs_scan* h, cs_sim* sim, int32_t day, int32
     try {
       std::lock_guard guard(scanner->mutex);
       if (!job->cancel) {
-        scanner->points = cropsim::sim::scan(mesh, scanner->scanner, day, seed);
-        scanner->fiction = below == 1;
+        auto points = cropsim::sim::scan(mesh, scanner->scanner, day, seed);
+        const auto explicit_seed = scanner->scanner.find("observation_seed");
+        const bool cancelled = job->cancel;
+        if (explicit_seed == scanner->scanner.end() || !cancelled) {
+          scanner->points = std::move(points);
+          scanner->fiction = below == 1;
+          if (explicit_seed != scanner->scanner.end())
+            scanner->effective_observation_seed = explicit_seed->get<uint64_t>();
+        }
         result.complete_progress = true;
-        result.status = job->cancel ? CS_E_CANCELLED : CS_OK;
+        result.status = cancelled ? CS_E_CANCELLED : CS_OK;
       }
     } catch (...) {
       auto error = cropsim::foundation::error_from_current_exception();
@@ -376,14 +385,12 @@ CS_API cs_status CS_CALL cs_scan_stats(cs_scan* h, char* buf, size_t cap, size_t
   if (!s) return cropsim::capi::fail(CS_E_INVALID_HANDLE, "invalid scanner");
   std::unique_lock lock(s->mutex, std::try_to_lock);
   if (!lock.owns_lock()) return CS_E_BUSY;
-  return copy(
-      Json{{"point_count", s->points.size()},
-           {"fiction", s->fiction},
-           {"scanner", s->scanner},
-           {"limits",
-            "Simulated opaque first-hit triangle TLS reference; no beam divergence or multiple returns"}}
-          .dump(),
-      buf, cap, needed);
+  Json stats{{"point_count", s->points.size()},
+             {"fiction", s->fiction},
+             {"scanner", s->scanner},
+             {"limits", "Simulated opaque first-hit triangle TLS reference; no beam divergence or multiple returns"}};
+  if (s->effective_observation_seed) stats["effective_observation_seed"] = *s->effective_observation_seed;
+  return copy(stats.dump(), buf, cap, needed);
   CS_GUARD_END
 }
 CS_API cs_status CS_CALL cs_export_cloud(cs_scan* h, const char* path, const char* format) {

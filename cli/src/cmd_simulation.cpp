@@ -131,7 +131,10 @@ int scan(const cropsim::cli::GlobalOptions&) {
   auto points = cropsim::sim::scan(s.mesh(scan_args.day, 0, 2), scanner, scan_args.day,
                                    s.spec().value("seed", uint64_t{42}));
   cropsim::sim::export_points(points, utf8path(scan_args.out), scan_args.format);
-  std::cout << Json{{"point_count", points.size()}, {"simulated_data", true}}.dump() << '\n';
+  Json summary{{"point_count", points.size()}, {"simulated_data", true}};
+  if (scanner.contains("observation_seed"))
+    summary["effective_observation_seed"] = scanner.at("observation_seed");
+  std::cout << summary.dump() << '\n';
   return 0;
 }
 } // namespace
