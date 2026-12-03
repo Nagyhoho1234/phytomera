@@ -1,0 +1,1193 @@
+{
+  "format": "cropsim-w4-ablation-method-control-1",
+  "design_commit": "9c7e4dd02295e67f6b54c5adb188e8d691a37bb7",
+  "admission_commit": "b0dc6bf53ea55a143fe024a99942bacf5030336a",
+  "claim": "CTL software controls with common allocator and maintenance only. No cultivar fit or whole legacy S equivalence.",
+  "reference_scenario": {
+    "format": "cropsim-w4-scenario-1",
+    "model_profile": {
+      "id": "twiggy-red-leaf-internode",
+      "version": 1
+    },
+    "parameter_context": "synthetic-control",
+    "provenance": {
+      "/config": {
+        "origin": "W4_ABLATION_DESIGN.md 9c7e4dd02295e67f6b54c5adb188e8d691a37bb7",
+        "confidence": "D",
+        "units": "Capacity in mg CH2O; response coefficients in field units.",
+        "description": "Synthetic saturation and feedback capacity."
+      },
+      "/initial": {
+        "origin": "W4_ABLATION_DESIGN.md 9c7e4dd02295e67f6b54c5adb188e8d691a37bb7",
+        "confidence": "D",
+        "units": "Day/IDs/ranks are counts; see mass, area and thermal-time field units.",
+        "description": "Zero opening stocks, fixed one-sided patch and synthetic internode curves."
+      },
+      "/days": {
+        "origin": "W4_ABLATION_DESIGN.md 9c7e4dd02295e67f6b54c5adb188e8d691a37bb7",
+        "confidence": "D",
+        "units": "Days/IDs are counts; hours, degrees Celsius, mg CH2O and absorbed photon flux density.",
+        "description": "Prescribed PAR from normal incidence on the unit-absorptance plate; no events."
+      }
+    },
+    "config": {
+      "capacity_ch2o_mg": 10,
+      "light_mode": "prescribed-absorbed",
+      "maintenance_mode": "prescribed-daily",
+      "quantum_efficiency_umol_co2_per_umol_photons": 1,
+      "convexity": 1,
+      "saturation_umol_co2_m2_s": 1
+    },
+    "initial": {
+      "day": 0,
+      "reserve_ch2o_mg": 0,
+      "source_leaves": [
+        {
+          "id": 1,
+          "patches": [
+            {
+              "patch_id": 1,
+              "active_area_m2": 0.01
+            }
+          ]
+        }
+      ],
+      "internodes": [
+        {
+          "id": 2,
+          "rank": 1,
+          "age_degree_days": 0,
+          "structural_dm_mg": 0,
+          "maximum_structural_dm_mg": 2,
+          "peak_age_degree_days": 0,
+          "end_age_degree_days": 2,
+          "cost_mg_ch2o_per_mg_structural_dm": 1
+        }
+      ]
+    },
+    "days": [
+      {
+        "day": 1,
+        "mean_temperature_c": 6.7,
+        "maintenance_requested_ch2o_mg": 0,
+        "deactivate_leaf_ids": [],
+        "intervals": [
+          {
+            "start_hour": 0,
+            "end_hour": 1,
+            "patches": [
+              {
+                "leaf_id": 1,
+                "patch_id": 1,
+                "absorbed_par_umol_photons_m2_s": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "mean_temperature_c": 6.7,
+        "maintenance_requested_ch2o_mg": 0,
+        "deactivate_leaf_ids": [],
+        "intervals": [
+          {
+            "start_hour": 0,
+            "end_hour": 1,
+            "patches": [
+              {
+                "leaf_id": 1,
+                "patch_id": 1,
+                "absorbed_par_umol_photons_m2_s": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "mean_temperature_c": 5.7,
+        "maintenance_requested_ch2o_mg": 0,
+        "deactivate_leaf_ids": [],
+        "intervals": [
+          {
+            "start_hour": 0,
+            "end_hour": 1,
+            "patches": [
+              {
+                "leaf_id": 1,
+                "patch_id": 1,
+                "absorbed_par_umol_photons_m2_s": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "optical_control": {
+    "confidence": "D",
+    "wavelength_nm": 600,
+    "toward_light": [
+      0,
+      0,
+      1
+    ],
+    "incidence_cosine": 1,
+    "par_absorptance": 1,
+    "blocker_count": 0,
+    "planck_j_s": 6.62607015e-34,
+    "light_speed_m_s": 299792458,
+    "avogadro_per_mol": 6.02214076e+23,
+    "units_source": "Exact SI defining constants; synthetic monochromatic control."
+  },
+  "legacy_source_probe": {
+    "confidence": "D",
+    "template": "data/crops/tomato/tomato.yaml",
+    "paramset": "rx958_managed_reference",
+    "variant": "S",
+    "seed": 42,
+    "warm_through_day": 20,
+    "warm_temperature_c": 20,
+    "warm_par_mj_m2_day": 0,
+    "prepared_leaf_id": 5,
+    "prepared_total_leaf_area_m2": 0.01,
+    "ground_area_m2": 0.4,
+    "light_extinction_coefficient": 0.65,
+    "assimilation_rue_g_mj": 2.5,
+    "water_stress": 1,
+    "nitrogen_stress": 1,
+    "source": "Legacy source algebra in core/src/sim/resources.cpp. Set opening area in a copied legacy checkpoint for a single source probe. S0 transfers only a dimensionless native gDM ratio."
+  },
+  "analytic_reference": {
+    "co2_umol": 36,
+    "co2_mg_per_umol": 0.04401,
+    "ch2o_mg_per_co2_mg": 0.682,
+    "ch2o_mg": 1.08053352,
+    "closing_potential_dm_mg": [
+      1.5,
+      2,
+      2
+    ],
+    "method": "60-digit Decimal incident dose and raw S; exact rational equal-sink per-organ budgets and contrasts."
+  },
+  "treatments": {
+    "REF": {
+      "photon_factor": 1.0,
+      "additional_internodes": [],
+      "incident_par_mj_m2_day": 0.001435518787664364,
+      "legacy_raw_gdm_per_plant_day": 2.313866944133433e-05,
+      "absorbed_par_umol_photons_m2_s": 2.0,
+      "absorbed_umol_photons_per_plant_day": 72.0
+    },
+    "SHA": {
+      "photon_factor": 0.5,
+      "additional_internodes": [],
+      "incident_par_mj_m2_day": 0.000717759393832182,
+      "legacy_raw_gdm_per_plant_day": 1.1569334720667166e-05,
+      "absorbed_par_umol_photons_m2_s": 1.0,
+      "absorbed_umol_photons_per_plant_day": 36.0
+    },
+    "LOD": {
+      "photon_factor": 1.0,
+      "additional_internodes": [
+        {
+          "id": 3,
+          "rank": 2,
+          "age_degree_days": 0,
+          "structural_dm_mg": 0,
+          "maximum_structural_dm_mg": 2,
+          "peak_age_degree_days": 0,
+          "end_age_degree_days": 2,
+          "cost_mg_ch2o_per_mg_structural_dm": 1
+        }
+      ],
+      "incident_par_mj_m2_day": 0.001435518787664364,
+      "legacy_raw_gdm_per_plant_day": 2.313866944133433e-05,
+      "absorbed_par_umol_photons_m2_s": 2.0,
+      "absorbed_umol_photons_per_plant_day": 72.0
+    }
+  },
+  "cases": [
+    {
+      "id": "CTL-REF-D0S0",
+      "treatment": "REF",
+      "demand": "D0",
+      "source": "S0",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 1.08053352, "structural_gain_dm_mg": 1.08053352, "closing_structural_dm_mg": 1.08053352}
+          ],
+          "total_demand_ch2o_mg": 1.5,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.91946648, "allocation_ch2o_mg": 0.91946648, "structural_gain_dm_mg": 0.91946648, "closing_structural_dm_mg": 2.0}
+          ],
+          "total_demand_ch2o_mg": 0.91946648,
+          "total_allocation_ch2o_mg": 0.91946648,
+          "closing_reserve_ch2o_mg": 0.16106704,
+          "standing_structural_dm_mg": 2.0,
+          "cumulative_gross_ch2o_mg": 2.16106704,
+          "cumulative_allocation_ch2o_mg": 2.0
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.16106704,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 2.0, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 2.0}
+          ],
+          "total_demand_ch2o_mg": 0.0,
+          "total_allocation_ch2o_mg": 0.0,
+          "closing_reserve_ch2o_mg": 1.24160056,
+          "standing_structural_dm_mg": 2.0,
+          "cumulative_gross_ch2o_mg": 3.24160056,
+          "cumulative_allocation_ch2o_mg": 2.0
+        }
+      ]
+    },
+    {
+      "id": "CTL-REF-D0S1",
+      "treatment": "REF",
+      "demand": "D0",
+      "source": "S1",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 1.08053352, "structural_gain_dm_mg": 1.08053352, "closing_structural_dm_mg": 1.08053352}
+          ],
+          "total_demand_ch2o_mg": 1.5,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.91946648, "allocation_ch2o_mg": 0.91946648, "structural_gain_dm_mg": 0.91946648, "closing_structural_dm_mg": 2.0}
+          ],
+          "total_demand_ch2o_mg": 0.91946648,
+          "total_allocation_ch2o_mg": 0.91946648,
+          "closing_reserve_ch2o_mg": 0.16106704,
+          "standing_structural_dm_mg": 2.0,
+          "cumulative_gross_ch2o_mg": 2.16106704,
+          "cumulative_allocation_ch2o_mg": 2.0
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.16106704,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 2.0, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 2.0}
+          ],
+          "total_demand_ch2o_mg": 0.0,
+          "total_allocation_ch2o_mg": 0.0,
+          "closing_reserve_ch2o_mg": 1.24160056,
+          "standing_structural_dm_mg": 2.0,
+          "cumulative_gross_ch2o_mg": 3.24160056,
+          "cumulative_allocation_ch2o_mg": 2.0
+        }
+      ]
+    },
+    {
+      "id": "CTL-REF-D1S0",
+      "treatment": "REF",
+      "demand": "D1",
+      "source": "S0",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 1.08053352, "structural_gain_dm_mg": 1.08053352, "closing_structural_dm_mg": 1.08053352}
+          ],
+          "total_demand_ch2o_mg": 1.5,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.5, "allocation_ch2o_mg": 0.5, "structural_gain_dm_mg": 0.5, "closing_structural_dm_mg": 1.58053352}
+          ],
+          "total_demand_ch2o_mg": 0.5,
+          "total_allocation_ch2o_mg": 0.5,
+          "closing_reserve_ch2o_mg": 0.58053352,
+          "standing_structural_dm_mg": 1.58053352,
+          "cumulative_gross_ch2o_mg": 2.16106704,
+          "cumulative_allocation_ch2o_mg": 1.58053352
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.58053352,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.58053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 1.58053352}
+          ],
+          "total_demand_ch2o_mg": 0.0,
+          "total_allocation_ch2o_mg": 0.0,
+          "closing_reserve_ch2o_mg": 1.66106704,
+          "standing_structural_dm_mg": 1.58053352,
+          "cumulative_gross_ch2o_mg": 3.24160056,
+          "cumulative_allocation_ch2o_mg": 1.58053352
+        }
+      ]
+    },
+    {
+      "id": "CTL-REF-D1S1",
+      "treatment": "REF",
+      "demand": "D1",
+      "source": "S1",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 1.08053352, "structural_gain_dm_mg": 1.08053352, "closing_structural_dm_mg": 1.08053352}
+          ],
+          "total_demand_ch2o_mg": 1.5,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.5, "allocation_ch2o_mg": 0.5, "structural_gain_dm_mg": 0.5, "closing_structural_dm_mg": 1.58053352}
+          ],
+          "total_demand_ch2o_mg": 0.5,
+          "total_allocation_ch2o_mg": 0.5,
+          "closing_reserve_ch2o_mg": 0.58053352,
+          "standing_structural_dm_mg": 1.58053352,
+          "cumulative_gross_ch2o_mg": 2.16106704,
+          "cumulative_allocation_ch2o_mg": 1.58053352
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.58053352,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.58053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 1.58053352}
+          ],
+          "total_demand_ch2o_mg": 0.0,
+          "total_allocation_ch2o_mg": 0.0,
+          "closing_reserve_ch2o_mg": 1.66106704,
+          "standing_structural_dm_mg": 1.58053352,
+          "cumulative_gross_ch2o_mg": 3.24160056,
+          "cumulative_allocation_ch2o_mg": 1.58053352
+        }
+      ]
+    },
+    {
+      "id": "CTL-SHA-D0S0",
+      "treatment": "SHA",
+      "demand": "D0",
+      "source": "S0",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 0.54026676,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 0.54026676}
+          ],
+          "total_demand_ch2o_mg": 1.5,
+          "total_allocation_ch2o_mg": 0.54026676,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 0.54026676,
+          "cumulative_gross_ch2o_mg": 0.54026676,
+          "cumulative_allocation_ch2o_mg": 0.54026676
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 0.54026676,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 0.54026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 1.45973324, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 1.08053352}
+          ],
+          "total_demand_ch2o_mg": 1.45973324,
+          "total_allocation_ch2o_mg": 0.54026676,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 0.54026676,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.91946648, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 1.62080028}
+          ],
+          "total_demand_ch2o_mg": 0.91946648,
+          "total_allocation_ch2o_mg": 0.54026676,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.62080028,
+          "cumulative_gross_ch2o_mg": 1.62080028,
+          "cumulative_allocation_ch2o_mg": 1.62080028
+        }
+      ]
+    },
+    {
+      "id": "CTL-SHA-D0S1",
+      "treatment": "SHA",
+      "demand": "D0",
+      "source": "S1",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 1.08053352, "structural_gain_dm_mg": 1.08053352, "closing_structural_dm_mg": 1.08053352}
+          ],
+          "total_demand_ch2o_mg": 1.5,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.91946648, "allocation_ch2o_mg": 0.91946648, "structural_gain_dm_mg": 0.91946648, "closing_structural_dm_mg": 2.0}
+          ],
+          "total_demand_ch2o_mg": 0.91946648,
+          "total_allocation_ch2o_mg": 0.91946648,
+          "closing_reserve_ch2o_mg": 0.16106704,
+          "standing_structural_dm_mg": 2.0,
+          "cumulative_gross_ch2o_mg": 2.16106704,
+          "cumulative_allocation_ch2o_mg": 2.0
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.16106704,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 2.0, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 2.0}
+          ],
+          "total_demand_ch2o_mg": 0.0,
+          "total_allocation_ch2o_mg": 0.0,
+          "closing_reserve_ch2o_mg": 1.24160056,
+          "standing_structural_dm_mg": 2.0,
+          "cumulative_gross_ch2o_mg": 3.24160056,
+          "cumulative_allocation_ch2o_mg": 2.0
+        }
+      ]
+    },
+    {
+      "id": "CTL-SHA-D1S0",
+      "treatment": "SHA",
+      "demand": "D1",
+      "source": "S0",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 0.54026676,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 0.54026676}
+          ],
+          "total_demand_ch2o_mg": 1.5,
+          "total_allocation_ch2o_mg": 0.54026676,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 0.54026676,
+          "cumulative_gross_ch2o_mg": 0.54026676,
+          "cumulative_allocation_ch2o_mg": 0.54026676
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 0.54026676,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 0.54026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.5, "allocation_ch2o_mg": 0.5, "structural_gain_dm_mg": 0.5, "closing_structural_dm_mg": 1.04026676}
+          ],
+          "total_demand_ch2o_mg": 0.5,
+          "total_allocation_ch2o_mg": 0.5,
+          "closing_reserve_ch2o_mg": 0.04026676,
+          "standing_structural_dm_mg": 1.04026676,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.04026676
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.04026676,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 0.54026676,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.04026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 1.04026676}
+          ],
+          "total_demand_ch2o_mg": 0.0,
+          "total_allocation_ch2o_mg": 0.0,
+          "closing_reserve_ch2o_mg": 0.58053352,
+          "standing_structural_dm_mg": 1.04026676,
+          "cumulative_gross_ch2o_mg": 1.62080028,
+          "cumulative_allocation_ch2o_mg": 1.04026676
+        }
+      ]
+    },
+    {
+      "id": "CTL-SHA-D1S1",
+      "treatment": "SHA",
+      "demand": "D1",
+      "source": "S1",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 1.08053352, "structural_gain_dm_mg": 1.08053352, "closing_structural_dm_mg": 1.08053352}
+          ],
+          "total_demand_ch2o_mg": 1.5,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.5, "allocation_ch2o_mg": 0.5, "structural_gain_dm_mg": 0.5, "closing_structural_dm_mg": 1.58053352}
+          ],
+          "total_demand_ch2o_mg": 0.5,
+          "total_allocation_ch2o_mg": 0.5,
+          "closing_reserve_ch2o_mg": 0.58053352,
+          "standing_structural_dm_mg": 1.58053352,
+          "cumulative_gross_ch2o_mg": 2.16106704,
+          "cumulative_allocation_ch2o_mg": 1.58053352
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.58053352,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.58053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 1.58053352}
+          ],
+          "total_demand_ch2o_mg": 0.0,
+          "total_allocation_ch2o_mg": 0.0,
+          "closing_reserve_ch2o_mg": 1.66106704,
+          "standing_structural_dm_mg": 1.58053352,
+          "cumulative_gross_ch2o_mg": 3.24160056,
+          "cumulative_allocation_ch2o_mg": 1.58053352
+        }
+      ]
+    },
+    {
+      "id": "CTL-LOD-D0S0",
+      "treatment": "LOD",
+      "demand": "D0",
+      "source": "S0",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 0.54026676},
+            {"id": 3, "rank": 2, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 0.54026676}
+          ],
+          "total_demand_ch2o_mg": 3.0,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 0.54026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 1.45973324, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 1.08053352},
+            {"id": 3, "rank": 2, "age_degree_days": 2, "opening_structural_dm_mg": 0.54026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 1.45973324, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 1.08053352}
+          ],
+          "total_demand_ch2o_mg": 2.91946648,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 2.16106704,
+          "cumulative_gross_ch2o_mg": 2.16106704,
+          "cumulative_allocation_ch2o_mg": 2.16106704
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.91946648, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 1.62080028},
+            {"id": 3, "rank": 2, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.91946648, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 1.62080028}
+          ],
+          "total_demand_ch2o_mg": 1.83893296,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 3.24160056,
+          "cumulative_gross_ch2o_mg": 3.24160056,
+          "cumulative_allocation_ch2o_mg": 3.24160056
+        }
+      ]
+    },
+    {
+      "id": "CTL-LOD-D0S1",
+      "treatment": "LOD",
+      "demand": "D0",
+      "source": "S1",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 0.54026676},
+            {"id": 3, "rank": 2, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 0.54026676}
+          ],
+          "total_demand_ch2o_mg": 3.0,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 0.54026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 1.45973324, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 1.08053352},
+            {"id": 3, "rank": 2, "age_degree_days": 2, "opening_structural_dm_mg": 0.54026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 1.45973324, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 1.08053352}
+          ],
+          "total_demand_ch2o_mg": 2.91946648,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 2.16106704,
+          "cumulative_gross_ch2o_mg": 2.16106704,
+          "cumulative_allocation_ch2o_mg": 2.16106704
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.91946648, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 1.62080028},
+            {"id": 3, "rank": 2, "age_degree_days": 2, "opening_structural_dm_mg": 1.08053352, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.91946648, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 1.62080028}
+          ],
+          "total_demand_ch2o_mg": 1.83893296,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 3.24160056,
+          "cumulative_gross_ch2o_mg": 3.24160056,
+          "cumulative_allocation_ch2o_mg": 3.24160056
+        }
+      ]
+    },
+    {
+      "id": "CTL-LOD-D1S0",
+      "treatment": "LOD",
+      "demand": "D1",
+      "source": "S0",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 0.54026676},
+            {"id": 3, "rank": 2, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 0.54026676}
+          ],
+          "total_demand_ch2o_mg": 3.0,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 0.54026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.5, "allocation_ch2o_mg": 0.5, "structural_gain_dm_mg": 0.5, "closing_structural_dm_mg": 1.04026676},
+            {"id": 3, "rank": 2, "age_degree_days": 2, "opening_structural_dm_mg": 0.54026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.5, "allocation_ch2o_mg": 0.5, "structural_gain_dm_mg": 0.5, "closing_structural_dm_mg": 1.04026676}
+          ],
+          "total_demand_ch2o_mg": 1.0,
+          "total_allocation_ch2o_mg": 1.0,
+          "closing_reserve_ch2o_mg": 0.08053352,
+          "standing_structural_dm_mg": 2.08053352,
+          "cumulative_gross_ch2o_mg": 2.16106704,
+          "cumulative_allocation_ch2o_mg": 2.08053352
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.08053352,
+          "gross_co2_umol": null,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.04026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 1.04026676},
+            {"id": 3, "rank": 2, "age_degree_days": 2, "opening_structural_dm_mg": 1.04026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 1.04026676}
+          ],
+          "total_demand_ch2o_mg": 0.0,
+          "total_allocation_ch2o_mg": 0.0,
+          "closing_reserve_ch2o_mg": 1.16106704,
+          "standing_structural_dm_mg": 2.08053352,
+          "cumulative_gross_ch2o_mg": 3.24160056,
+          "cumulative_allocation_ch2o_mg": 2.08053352
+        }
+      ]
+    },
+    {
+      "id": "CTL-LOD-D1S1",
+      "treatment": "LOD",
+      "demand": "D1",
+      "source": "S1",
+      "days": [
+        {
+          "day": 1,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 0.54026676},
+            {"id": 3, "rank": 2, "age_degree_days": 1, "opening_structural_dm_mg": 0.0, "closing_potential_dm_mg": 1.5, "potential_increment_dm_mg": 1.5, "demand_ch2o_mg": 1.5, "allocation_ch2o_mg": 0.54026676, "structural_gain_dm_mg": 0.54026676, "closing_structural_dm_mg": 0.54026676}
+          ],
+          "total_demand_ch2o_mg": 3.0,
+          "total_allocation_ch2o_mg": 1.08053352,
+          "closing_reserve_ch2o_mg": 0.0,
+          "standing_structural_dm_mg": 1.08053352,
+          "cumulative_gross_ch2o_mg": 1.08053352,
+          "cumulative_allocation_ch2o_mg": 1.08053352
+        },
+        {
+          "day": 2,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.0,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 0.54026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.5, "allocation_ch2o_mg": 0.5, "structural_gain_dm_mg": 0.5, "closing_structural_dm_mg": 1.04026676},
+            {"id": 3, "rank": 2, "age_degree_days": 2, "opening_structural_dm_mg": 0.54026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.5, "demand_ch2o_mg": 0.5, "allocation_ch2o_mg": 0.5, "structural_gain_dm_mg": 0.5, "closing_structural_dm_mg": 1.04026676}
+          ],
+          "total_demand_ch2o_mg": 1.0,
+          "total_allocation_ch2o_mg": 1.0,
+          "closing_reserve_ch2o_mg": 0.08053352,
+          "standing_structural_dm_mg": 2.08053352,
+          "cumulative_gross_ch2o_mg": 2.16106704,
+          "cumulative_allocation_ch2o_mg": 2.08053352
+        },
+        {
+          "day": 3,
+          "opening_q": 1,
+          "opening_reserve_ch2o_mg": 0.08053352,
+          "gross_co2_umol": 36,
+          "gross_ch2o_mg": 1.08053352,
+          "requested_maintenance_ch2o_mg": 0,
+          "paid_maintenance_ch2o_mg": 0,
+          "unpaid_maintenance_ch2o_mg": 0,
+          "events": [],
+          "structural_export_dm_mg": 0,
+          "reserve_export_ch2o_mg": 0,
+          "organs": [
+            {"id": 2, "rank": 1, "age_degree_days": 2, "opening_structural_dm_mg": 1.04026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 1.04026676},
+            {"id": 3, "rank": 2, "age_degree_days": 2, "opening_structural_dm_mg": 1.04026676, "closing_potential_dm_mg": 2.0, "potential_increment_dm_mg": 0.0, "demand_ch2o_mg": 0.0, "allocation_ch2o_mg": 0.0, "structural_gain_dm_mg": 0.0, "closing_structural_dm_mg": 1.04026676}
+          ],
+          "total_demand_ch2o_mg": 0.0,
+          "total_allocation_ch2o_mg": 0.0,
+          "closing_reserve_ch2o_mg": 1.16106704,
+          "standing_structural_dm_mg": 2.08053352,
+          "cumulative_gross_ch2o_mg": 3.24160056,
+          "cumulative_allocation_ch2o_mg": 2.08053352
+        }
+      ]
+    }
+  ],
+  "endpoint_contrasts": {
+    "standing_structural_dm_mg": {
+      "within_treatment": {
+        "REF": {
+          "source_at_d0": 0.0,
+          "source_at_d1": 0.0,
+          "demand_at_s0": -0.41946648,
+          "demand_at_s1": -0.41946648,
+          "interaction": 0.0
+        },
+        "SHA": {
+          "source_at_d0": 0.37919972,
+          "source_at_d1": 0.54026676,
+          "demand_at_s0": -0.58053352,
+          "demand_at_s1": -0.41946648,
+          "interaction": 0.16106704
+        },
+        "LOD": {
+          "source_at_d0": 0.0,
+          "source_at_d1": 0.0,
+          "demand_at_s0": -1.16106704,
+          "demand_at_s1": -1.16106704,
+          "interaction": 0.0
+        }
+      },
+      "between_treatment": {
+        "SHA_minus_REF": {
+          "D0S0": -0.37919972,
+          "D0S1": 0.0,
+          "D1S0": -0.54026676,
+          "D1S1": 0.0
+        },
+        "LOD_minus_REF": {
+          "D0S0": 1.24160056,
+          "D0S1": 1.24160056,
+          "D1S0": 0.5,
+          "D1S1": 0.5
+        }
+      }
+    },
+    "closing_reserve_ch2o_mg": {
+      "within_treatment": {
+        "REF": {
+          "source_at_d0": 0.0,
+          "source_at_d1": 0.0,
+          "demand_at_s0": 0.41946648,
+          "demand_at_s1": 0.41946648,
+          "interaction": 0.0
+        },
+        "SHA": {
+          "source_at_d0": 1.24160056,
+          "source_at_d1": 1.08053352,
+          "demand_at_s0": 0.58053352,
+          "demand_at_s1": 0.41946648,
+          "interaction": -0.16106704
+        },
+        "LOD": {
+          "source_at_d0": 0.0,
+          "source_at_d1": 0.0,
+          "demand_at_s0": 1.16106704,
+          "demand_at_s1": 1.16106704,
+          "interaction": 0.0
+        }
+      },
+      "between_treatment": {
+        "SHA_minus_REF": {
+          "D0S0": -1.24160056,
+          "D0S1": 0.0,
+          "D1S0": -1.08053352,
+          "D1S1": 0.0
+        },
+        "LOD_minus_REF": {
+          "D0S0": -1.24160056,
+          "D0S1": -1.24160056,
+          "D1S0": -0.5,
+          "D1S1": -0.5
+        }
+      }
+    }
+  }
+}
