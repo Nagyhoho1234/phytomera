@@ -83,8 +83,8 @@ TEST_CASE("Scanner ABI acknowledges only published explicit observation seeds", 
 
   options["observation_seed"] = true;
   auto* rejected = create_scan(options);
-  job = submit_scan(rejected, 60, 1);
-  REQUIRE(job_wait(job.get(), 30000) == CS_E_VALIDATION);
+  const auto rejected_job = submit_scan(rejected, 60, 1);
+  REQUIRE(job_wait(rejected_job.get(), 30000) == CS_E_VALIDATION);
   size_t needed = 0;
   char message[256]{};
   REQUIRE(last_error(message, sizeof(message), &needed) == CS_OK);
