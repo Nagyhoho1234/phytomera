@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:38:28.3715582+01:00",
+    "updated_at":  "2026-12-03T02:42:05.3077244+01:00",
     "source_revision":  "d6cb45d (validated Wave 4 evidence integration); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Wave 4 gap resolution is active. Medium workers are recovering new primary evidence and defining an implementable source-derived C++ contract. High review distinguishes mathematical/engineering admission from exact-paper reproduction and empirical calibration. Unity and C++ remain the production stack; existing baseline remains accepted.",
+    "current_summary":  "Wave 4 now has a high-admitted native research contract and delegated C++ implementation underway. The bounded experiment covers daily thermal internode growth, carbohydrate allocation, reserve carryover and dimensions. Additional primary evidence recovery continues. Unity and the existing production S profile remain unchanged.",
     "current_gates":  [
                           "Recover relevant primary evidence beyond the already reviewed paper, supplement and archive.",
                           "Freeze a dimensionally sound bounded C++ contract with explicit design conventions and independent acceptance cases.",
@@ -686,6 +686,17 @@
     "milestones":  [
                        {
                            "date":  "2026-12-03",
+                           "title":  "Substantive C++ implementation admitted and started",
+                           "summary":  "High review approved a bounded native research experiment. Medium implementationworker now owns additive kernel/CLI; independent verification follows. Exact-paper reproduction and calibration remain separate maturity gates.",
+                           "links":  [
+                                         {
+                                             "label":  "Native contract",
+                                             "href":  "science/W4_RESOLVED_CONTRACT.md"
+                                         }
+                                     ]
+                       },
+                       {
+                           "date":  "2026-12-03",
                            "title":  "Wave 4 gap resolution resumed",
                            "summary":  "User requested active resolution. Two medium workers pursue additional primary evidence and a concrete C++ contract; high validation reviews implementation admission. The work proceeds beyond documenting holds.",
                            "links":  [
@@ -1168,27 +1179,72 @@
                          "id":  "W4-14",
                          "wave":  "wave-4",
                          "title":  "Resolve an implementable native research contract",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_audit — Astra medium",
                          "depends_on":  [
                                             "W4-01",
                                             "W4-02",
                                             "W4-03"
                                         ],
-                         "summary":  "Resolve units, stock/flux ownership and thermal edge cases for bounded original C++ functionality. Separate published definitions from declared design conventions.",
-                         "gate":  "Source-specific inputs, dimensions, clocks, output semantics and independent numerical acceptance cases; no invented measured coefficients."
+                         "summary":  "Contractd1eb68a defines an original, versioned one-day internode experiment with explicit units, design conventions, pure inputs/outputs and independent numerical acceptance cases.",
+                         "gate":  "Source-specific inputs, dimensions, clocks, output semantics and independent numerical acceptance cases; no invented measured coefficients.",
+                         "links":  [
+                                       {
+                                           "label":  "Admitted C++ contract",
+                                           "href":  "science/W4_RESOLVED_CONTRACT.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-15",
                          "wave":  "wave-4",
                          "title":  "Validate implementation admission at high reasoning",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_validation — Astra high",
                          "depends_on":  [
                                             "W4-14"
                                         ],
-                         "summary":  "Challenge overly broad holds and approve substantive bounded native functionality where correctness is independently testable. Keep exact-paper reproduction and empirical calibration claims separate.",
+                         "summary":  "Astra high admitted exactcontractd1eb68a for additive native research functionality. No exact-paper or calibrated whole-plant claim is required for the explicitly declared bounded experiment.",
                          "gate":  "Exact contract verdict and scoped implementation/test ownership; remaining limits must identify an actual missing requirement."
+                     },
+                     {
+                         "id":  "W4-16",
+                         "wave":  "wave-4",
+                         "title":  "Implement native internode experiment and research CLI",
+                         "status":  "active",
+                         "owner":  "w4_kernel — Sol medium",
+                         "depends_on":  [
+                                            "W4-14",
+                                            "W4-15"
+                                        ],
+                         "summary":  "Add original pure C++ kernel and opt-in JSON research command with example and usage guide. Preserve all existing Simulation, C ABI, Unity and profile defaults.",
+                         "gate":  "Robust validation, pure failure behavior, numerical closure and source/design semantics match the frozen contract."
+                     },
+                     {
+                         "id":  "W4-17",
+                         "wave":  "wave-4",
+                         "title":  "Independently verify the C++ experiment",
+                         "status":  "planned",
+                         "owner":  "Independent Sol medium verifier",
+                         "depends_on":  [
+                                            "W4-14",
+                                            "W4-16"
+                                        ],
+                         "summary":  "Implement independent analytical/oracle tests for source curve, limiting/abundant supply, carryover, headroom, thermal boundaries, allometry and invalid/overflow cases.",
+                         "gate":  "Targeted and relevant compiler/regression checks pass; release behavior remains unchanged."
+                     },
+                     {
+                         "id":  "W4-18",
+                         "wave":  "wave-4",
+                         "title":  "Review and integrate native experiment",
+                         "status":  "planned",
+                         "owner":  "Astra high review and root integration",
+                         "depends_on":  [
+                                            "W4-16",
+                                            "W4-17"
+                                        ],
+                         "summary":  "Review exact source/test candidates against the frozen contract and integrate only the tested bounded scope.",
+                         "gate":  "Reviewed C++ feature, runnable example and independent evidence merged; scientific claim limitations remain explicit."
                      }
                  ]
 }
