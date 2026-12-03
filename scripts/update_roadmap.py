@@ -20,6 +20,8 @@ STATES = {
 }
 
 SUBTASK_LANES = (
+    ('Derived fruit carbon and water model', ('W4-81', 'W4-82', 'W4-83', 'W4-84')),
+    ('Explicit plant architecture and fruit lifecycle', ('W4-85', 'W4-86', 'W4-87', 'W4-88')),
     ('Cultivar-specific model correction', ('W4-73', 'W4-74', 'W4-75', 'W4-76')),
     ('Full-fruit model completion', ('W4-77', 'W4-78', 'W4-79', 'W4-80')),
     ('Controlled experiment', ('W4-47', 'W4-48', 'W4-49', 'W4-50')),
