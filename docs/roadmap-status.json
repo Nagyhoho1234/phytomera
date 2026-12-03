@@ -1,13 +1,13 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T07:30:01.1578743+01:00",
+    "updated_at":  "2026-12-03T07:39:40.3065896+01:00",
     "source_revision":  "Research viewer tested/released 55abcd8; native f853d0e; depth-1 experiment f7724f1 accepted",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The baseline, W4 native implementations and depth-1 experiment are accepted. The separate Unity research viewer is now implemented, independently verified and packaged for Windows (W4-53 through W4-56 accepted). External finer-resolution work is running with incoming evidence awaiting host review. Original empirical promotion remains conditional.",
+    "current_summary":  "The native research components, coarse experiment and initial data viewer are accepted. User feedback exposed a missing expected 3D plant view and poor button contrast. W4-57/58/59 now implement committed-state 3D, readable controls and a useful complete example, followed by actual offscreen-rendered verification and a rebuilt player. External fine experiments remain independently owned.",
     "current_gates":  [
-                          "W4-51/52: reconcile the external fine campaign plan and review its final receipts, coverage, storage and matched depth-4/5 evidence.",
-                          "Original BIO and Unity scientific promotion remain W4-31/32/35. The delivered research viewer reads existing native outputs; new scenario execution, geometry and large fine-bundle support are separate work."
+                          "W4-57/58/59: deliver the requested 3D research plant and readable controls, verify actual offscreen renders, rebuild and launch the corrected player.",
+                          "W4-51/52: review the external fine campaign independently; preserve empirical BIO promotion gates W4-31/32/35."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -2556,6 +2556,43 @@
                                            "label":  "High release review"
                                        }
                                    ]
+                     },
+                     {
+                         "id":  "W4-57",
+                         "wave":  "wave-4",
+                         "title":  "Display the committed research plant in 3D",
+                         "status":  "active",
+                         "owner":  "Sol medium — research plant geometry and renderer",
+                         "depends_on":  [
+                                            "W4-54"
+                                        ],
+                         "summary":  "User explicitly requested the missing 3D plant. Use committed native stem dimensions and leaf areas with stable graph attachment and recorded daily states. Add orbit/zoom and proper framing. Fruit/support shapes remain documented illustrations; no C# growth or changes to native experiments.",
+                         "gate":  "Actual modeled plant visible; native dimensions/areas and parent attachment verified, removed organs disappear at the right DAT, immutable playback and scientific scope preserved."
+                     },
+                     {
+                         "id":  "W4-58",
+                         "wave":  "wave-4",
+                         "title":  "Fix control contrast and make Research useful on opening",
+                         "status":  "active",
+                         "owner":  "Sol medium — Research layout and theme",
+                         "depends_on":  [
+                                            "W4-55"
+                                        ],
+                         "summary":  "Replace inherited light-text/light-button styling with explicit readable control states. Use a dominant 3D viewport with a compact data sidebar. Provide a one-click complete accepted 80-day depth-1 example with clear provenance; preserve import and baseline workflows.",
+                         "gate":  "Readable normal/hover/focus/disabled controls, nonempty useful initial workflow, layout fits tested windows, sample lineage and metrics preserved."
+                     },
+                     {
+                         "id":  "W4-59",
+                         "wave":  "wave-4",
+                         "title":  "Verify rendered Research UI and release the corrected player",
+                         "status":  "active",
+                         "owner":  "Sol medium — independent visual and player acceptance",
+                         "depends_on":  [
+                                            "W4-57",
+                                            "W4-58"
+                                        ],
+                         "summary":  "Check actual UI and 3D RenderTexture output, control contrast, framing, day scrubbing, event removals and baseline compatibility. Build a separately identified player with the full example and launch it for user review. Screen captures are prohibited; use offscreen rendering only.",
+                         "gate":  "Reviewed offscreen rendered views and meaningful interaction/data checks pass on the exact built source; previous release preserved."
                      }
                  ]
 }
