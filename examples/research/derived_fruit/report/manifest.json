@@ -15,12 +15,12 @@
       }
     },
     "generator": {
-      "revision": "3686c5b1c5683990da34c311913f69104659361d",
+      "revision": "d0e3604a65bba85c69a9c9c54322f3d91e9fbe83",
       "sha256": {
         "research/wave4/derived_fruit/report/__main__.py": "c825f4568340972a2de11e832ffbd18160dee98f2e6335e7bec41143201c1fe8",
         "research/wave4/derived_fruit/report/evidence.py": "b47ca52ee78f5d56b34b6ae33d56b0a295373316cc529af781531785c02ffe22",
         "research/wave4/derived_fruit/report/release.py": "de39bb60a9b67516f3b8546f45c21c31b18e3e841cff5c4a14a6daa4932a3918",
-        "research/wave4/derived_fruit/report/render.py": "842158917d1c9fda1ff7308be13344cd47fa79857d40358bede4aea878337611",
+        "research/wave4/derived_fruit/report/render.py": "ae255c3e75e42fb1a819bc9f66aced0db5b3746fa7ed00f6bc7d6a66c263184e",
         "research/wave4/derived_fruit/report/test_report.py": "0907f0b978912f882eaabc7a7aa408d5c15b431a4a585f4d20ddd1c1553ec8e5"
       }
     },
