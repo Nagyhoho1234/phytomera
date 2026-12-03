@@ -9,7 +9,14 @@
     "equation_page": 8,
     "cultivar_page": 9,
     "fit_context_page": 11,
-    "cultivar": "Heartbreakers F1 Twiggy Red"
+    "cultivar": "Heartbreakers F1 Twiggy Red",
+    "supplement": {
+      "local_path": "diaf024_supplementary_data.pdf",
+      "pdf_sha256": "e8d4132ba7724d4749cd3117f6d224f6eb32c3b0b78591c3281ed56f53e88d44",
+      "parameter_page": 3,
+      "parameter_printed_page": 44,
+      "parameter_table": "S2"
+    }
   },
   "parameters": {
     "provenance": "M",
