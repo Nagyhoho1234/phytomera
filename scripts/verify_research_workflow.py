@@ -299,7 +299,7 @@ def verify_player_draft(paths, fixtures):
             "Expected the same transplant and a changed DAT 1 biological hash")
     comparison = paths["edited-forcing-export"].read_text(encoding="utf-8-sig").splitlines()
     hashes = [row.split("\t")[:3] for row in comparison if row.startswith("1\t")]
-    require(["1", result["daily_hashes"][1], baseline["daily_hashes"][1]] in hashes,
+    require(["1", bytes(result["daily_hashes"][1]).hex(), bytes(baseline["daily_hashes"][1]).hex()] in hashes,
             "The actual comparison export does not identify the edited and baseline DAT 1 records")
     require(any(row.startswith("A\tdeclared_scenario_provenance_json\t") and BEAM_POINTER in row
                 and description in row for row in comparison), "The comparison export lacks beam provenance")
@@ -313,6 +313,7 @@ def verify_player_management(paths, fixtures):
     expected = load(fixtures / "management" / "eligible.csrun")
     actual = load(bundle)
     require(actual["daily_hashes"] == expected["daily_hashes"], "Displayed management hashes differ from native control")
+    day_hash = bytes(actual["daily_hashes"][1]).hex()
     native_removals = [item for item in actual["days"][0]["events"] if item["kind"] == "prune_leaf"]
     require([(item["organ_id"], item["exported_structural_dm_mg"]) for item in native_removals]
             == [(7, 25.2), (6, 25.2)], "Player run changed management order or export")
@@ -320,13 +321,13 @@ def verify_player_management(paths, fixtures):
     events = [row.split("\t") for row in records if row.startswith("1\tprune_leaf\t")]
     require([(int(event[2]), float(event[3])) for event in events] == [(7, 25.2), (6, 25.2)],
             "Player organ export changed event order or exported dry mass")
-    organs = [row.split("\t") for row in records if row.startswith(f"1\t{actual['daily_hashes'][1]}\t")]
+    organs = [row.split("\t") for row in records if row.startswith(f"1\t{day_hash}\t")]
     tombstones = [row for row in organs if int(row[2]) in (6, 7)]
     require(len(tombstones) == 2 and all(row[8] == "False" and row[11] == "1"
                                          and float(row[14]) == 25.2 for row in tombstones),
             "Player organ export lost an ordered removal's tombstone")
     daily = paths["management-export"].read_text(encoding="utf-8-sig")
-    require(actual["daily_hashes"][1] in daily and "exported_structure_mgDM" in daily,
+    require(day_hash in daily and "exported_structure_mgDM" in daily,
             "Player daily export lacks the managed record or export units")
     return receipt_for(bundle, {"format": "cropsim-research-execution-receipt-1", "requested_dat": 1,
                                 "scenario_sha256": sha(bundle.parent / "scenario.json")})
