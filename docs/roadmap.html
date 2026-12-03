@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CropSim implementation roadmap</title>
+<style>
+:root{color-scheme:light;--ink:#172825;--muted:#415853;--paper:#f5f6ef;--surface:#fff;--line:#cbd6cb;--leaf:#143d34;--light:#daf1a7;--focus:#2c6e4a;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;color:var(--ink);background:var(--paper)}
+a{color:#175b45;text-underline-offset:.2em;overflow-wrap:anywhere}a:hover{color:#0a3b2a}a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:4px}.skip{position:absolute;left:1rem;top:1rem;transform:translateY(-200%);background:var(--surface);padding:.5rem .85rem;z-index:2}.skip:focus{transform:none}
+.shell{width:min(77rem,calc(100% - 3rem));margin-inline:auto}.hero{background:#112e29;color:#f8faf2;padding:3rem 0 2.5rem;border-bottom:5px solid #99b968}.hero-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.35rem,4vw,4rem);align-items:end}.hero h1{font-size:clamp(2.4rem,5.6vw,4.7rem);font-weight:760;line-height:1.01;margin:.35rem 0 1rem;letter-spacing:-.05em;max-width:16ch}.hero .description{max-width:62ch;color:#e0e9e2;font-size:1.13rem;margin:0 0 1.15rem}.updated{color:#c1d5ca;font-size:.88rem;margin:0}.hero-status{border:1px solid #658777;border-radius:.9rem;padding:1.3rem 1.4rem;background:#1a3b33}.hero-status h2{color:#fff;font-size:1.48rem;margin:.5rem 0 .35rem;line-height:1.2}.hero-status p{color:#e1eae3;margin:.35rem 0 .9rem}.hero-status h3{font-size:.92rem;color:var(--light);margin:0}.hero-status ul{color:#edf4e9;margin:.3rem 0 0;padding-left:1.1rem}.hero-status li+li{margin-top:.25rem}
+.jump{background:#fff;border-bottom:1px solid var(--line)}.jump .shell{display:flex;flex-wrap:wrap;gap:.45rem 1.35rem;padding-block:.84rem}.jump a{font-weight:630;font-size:.89rem}.section{padding:2.6rem 0;border-bottom:1px solid var(--line)}.section h2{margin:0 0 1rem;font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.17;letter-spacing:-.035em}.section h3{margin:0;font-size:1.18rem;line-height:1.24;letter-spacing:-.018em}.section h4{margin:1rem 0 .32rem;font-size:.88rem}.section p{margin:.5rem 0 .7rem}.section ul{margin:.4rem 0 0;padding-left:1.16rem}.section li+li{margin-top:.34rem}.section .intro{color:var(--muted);max-width:75ch;margin:-.2rem 0 1.15rem}
+.status{display:inline-block;font-size:.74rem;line-height:1.2;font-weight:720;letter-spacing:.015em;text-transform:uppercase;border-radius:.25rem;padding:.27rem .5rem;white-space:nowrap}.accepted{color:#114c33;background:#daf2dd}.integration{color:#694000;background:#ffeac4}.active{color:#234960;background:#deedf5}.candidate{color:#45347d;background:#ece5fb}.planned{color:#42544f;background:#e8eeea}.held{color:#74394a;background:#f6e5eb}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1.8rem;margin:0}.legend div{padding:.45rem 0}.legend dd{margin:.35rem 0 0;font-size:.88rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:1.15rem 1.25rem;min-width:0}.card.highlight{border-top:4px solid #9a5f14;padding-top:calc(1.15rem - 3px)}.card-heading{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.55rem .8rem}.card-heading h3{flex:1 1 11rem}.card .meta,.card small{color:var(--muted);font-size:.86rem}.id{color:#326052;font-weight:730;font-size:.78rem;letter-spacing:.065em;text-transform:uppercase;display:block;margin-bottom:.3rem}.deps{display:flex;gap:.4rem .65rem;flex-wrap:wrap;margin:.6rem 0;font-size:.86rem}.deps a{font-weight:650}.evidence{border-left:3px solid #bbd0c2;margin:.75rem 0 0;padding:.1rem 0 .1rem .75rem}.evidence p{font-size:.91rem;margin:.22rem 0}.evidence p:first-child{font-weight:675}.links{display:flex;gap:.35rem .85rem;flex-wrap:wrap;list-style:none;padding:0!important;margin:.55rem 0 0!important;font-size:.87rem}.links li{margin:0!important}.links a::after{content:' ↗';font-size:.83em}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:1.1rem 2rem}.holds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}.hold{border-left:3px solid #a95f72;padding:.55rem .75rem;background:#fbf4f4;border-radius:.15rem}.hold h3{font-size:1.02rem}.hold p{font-size:.91rem}.timeline{list-style:none;padding:0!important;margin:0!important}.timeline li{display:grid;grid-template-columns:8.5rem 1fr;gap:.7rem 1rem;padding:1rem 0;margin:0!important;border-top:1px solid var(--line)}.timeline time{color:var(--muted);font-size:.84rem;font-weight:630}.timeline h3{font-size:1.04rem}.timeline p{margin:.33rem 0}.footer{padding:1rem 0 2rem;color:var(--muted);font-size:.88rem}.footer p{margin:.5rem 0}
+@media(max-width:54rem){.hero-layout,.split{grid-template-columns:1fr}.hero-layout{align-items:start}.hero h1{max-width:20ch}.hero-status{max-width:45rem}}
+@media(max-width:39rem){.shell{width:calc(100% - 1.6rem)}.hero{padding:1.8rem 0}.grid,.holds{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .85rem}.timeline li{grid-template-columns:1fr;gap:.25rem}.section{padding:1.8rem 0}.card,.hero-status{padding:1rem}.hero h1{max-width:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;font-size:10pt}.shell{width:auto}.hero,.hero-status{background:#fff;color:#111;padding:0 0 .5rem;border-color:#aaa}.hero p,.hero h1,.hero-status h2,.hero-status h3,.hero-status ul{color:#111}.hero h1{font-size:26pt;max-width:none}.hero-layout,.grid,.split,.holds{display:block}.jump,.skip{display:none}.section{padding:.85rem 0}.card,.hold,.timeline li{break-inside:avoid;margin-bottom:.55rem;border-color:#aaa}.section h2,.section h3{break-after:avoid}.status{border:1px solid #a1a1a1;color:#111;background:#fff}.hero-status{border:none}.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<a class="skip" href="#roadmap">Skip to roadmap</a>
+<header class="hero"><div class="shell hero-layout">
+<div><h1>CropSim implementation roadmap</h1><p class="description">Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.</p>
+<p class="updated">Last updated <time datetime="2026-12-03T01:03:58+01:00">2026-12-03 · 01:03 UTC+01:00</time> · Source snapshot <code>585c4c1</code></p></div>
+<section class="hero-status" aria-labelledby="current-wave"><span class="status integration">In integration</span><h2 id="current-wave">Wave 2 · Execute prescribed scenarios</h2>
+<p>The reviewed event runtime, editor, acceptance cases, tomato geometry and glTF URI correction are merged. MSVC, full Python and .NET pass on the merged revision. Clang, sanitizer and corrected-DLL Unity results are still required.</p><h3>Next acceptance gates</h3><ul><li>Complete clang and sanitizer verification on the same merged source revision.</li><li>Rerun all scenario editor EditMode cases against the corrected, merged native DLL.</li><li>Record exact binaries, results and review before accepting Wave 2 and opening comparison work.</li></ul></section>
+</div></header>
+<nav class="jump" aria-label="Roadmap sections"><div class="shell"><a href="#waves">Waves</a><a href="#packages">Work packages</a><a href="#research">Science and Project 2</a><a href="#history">Milestones</a><a href="#maintenance">Maintenance</a></div></nav>
+<main class="shell" id="roadmap">
+<section class="section" aria-labelledby="overview"><div class="split"><div><h2 id="overview">Delivery and ownership</h2>
+<p>The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.</p><ul><li>Astra high coordination and integration review. One coordinator assigns exact file ownership, integrates reviewed changes and maintains the ledger.</li><li>Sol high for implementation and independent acceptance. Astra high reviews cross-module contracts, state consistency and release evidence. Astra xhigh handles bounded source-equation, units and coupling investigations.</li><li>At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner.</li></ul><ul class="links"><li><a href="SINGLE_PLANT_PLAN.md">Single-plant plan</a></li><li><a href="SINGLE_PLANT_EXECUTION_LEDGER.md">Execution ledger</a></li><li><a href="SCENARIO_EDITOR.md">Scenario editor guide</a></li></ul></div>
+<div><h2>Status legend</h2><dl class="legend"><div><dt><span class="status accepted">Accepted</span></dt><dd>Reviewed and accepted for the stated scope.</dd></div><div><dt><span class="status integration">In integration</span></dt><dd>Components have evidence and the combined gate is open.</dd></div><div><dt><span class="status active">In progress</span></dt><dd>Implementation or verification is underway.</dd></div><div><dt><span class="status candidate">Candidate</span></dt><dd>Reviewed or tested in isolation, awaiting integration.</dd></div><div><dt><span class="status planned">Planned</span></dt><dd>Sequenced work with prerequisite gates.</dd></div><div><dt><span class="status held">Held</span></dt><dd>A named prerequisite or evidence decision is unresolved.</dd></div></dl></div></div></section>
+<section class="section" aria-labelledby="waves"><h2 id="waves">Six delivery waves</h2><div class="grid"><article class="card" id="wave-0"><div class="card-heading"><h3>Wave 0 · Establish contracts</h3><span class="status accepted">Accepted</span></div><p>Freeze v1 run and profile contracts, capture legacy compatibility and publish the scientific readiness audit.</p><div class="deps"><a href="#SP-01">SP-01</a> <a href="#SP-07">SP-07</a></div><h4>Worker roles</h4><ul><li>Sol high for contracts and examples</li><li>Sol high for independent baseline characterization</li><li>Astra xhigh for the read-only mechanism audit</li></ul><h4>Gate</h4><p>Accepted. V1 is frozen at 29f4a2a. Tested main d2a8c24 preserved the legacy trajectories and the frozen examples.</p><ul class="links"><li><a href="handoffs/W0_REVIEW.md">Contract review</a></li></ul></article><article class="card" id="wave-1"><div class="card-heading"><h3>Wave 1 · Separate state and build the editor shell</h3><span class="status accepted">Accepted</span></div><p>Extract native state and daily responsibilities, harden replay and publish the first v1 editor and forcing presets.</p><div class="deps"><a href="#SP-02">SP-02</a> <a href="#SP-04">SP-04</a></div><h4>Worker roles</h4><ul><li>Sol high for native extraction</li><li>Sol high for editor models and Unity UI</li><li>Sol high for graph, rollback, and resume tests</li></ul><h4>Gate</h4><p>Accepted. Final native matrix and targeted Unity gate passed on 171e71d after correcting async completion publication.</p><ul class="links"><li><a href="handoffs/W1_STATE.md">State handoff</a></li><li><a href="handoffs/W1_EDITOR.md">Editor handoff</a></li></ul></article><article class="card highlight" id="wave-2"><div class="card-heading"><h3>Wave 2 · Execute prescribed scenarios</h3><span class="status integration">In integration</span></div><p>Run versioned tomato management schedules, edit them in Unity and present the native graph with measured geometry and stable organ IDs.</p><div class="deps"><a href="#SP-03">SP-03</a> <a href="#SP-04">SP-04</a> <a href="#SP-05">SP-05</a> <a href="#SP-08">SP-08</a></div><h4>Worker roles</h4><ul><li>Sol high for event runtime and replay</li><li>Sol high for event editor and presets</li><li>Sol high for native geometry, followed by independent acceptance and Astra review</li></ul><h4>Gate</h4><p>Combined candidate evidence is recorded. Complete final merged compiler and corrected-DLL Unity checks, then record coordinator acceptance.</p><ul class="links"><li><a href="handoffs/W2_REVIEW.md">Independent review</a></li><li><a href="handoffs/W2_ACCEPTANCE.md">Independent acceptance</a></li></ul></article><article class="card" id="wave-3"><div class="card-heading"><h3>Wave 3 · Compare runs and inspect organs</h3><span class="status active">In progress</span></div><p>Organ inspector preparation is active in an isolated branch. Paired comparison and the independent scenario and observation cases remain planned.</p><div class="deps"><a href="#SP-05">SP-05</a> <a href="#SP-06">SP-06</a> <a href="#SP-08">SP-08</a></div><h4>Worker roles</h4><ul><li>Sol high for comparison and reporting</li><li>Sol high for Unity organ presentation</li><li>Sol high for independent scenario/observation tests or targeted Astra high review</li></ul><h4>Gate</h4><p>Integrate after Wave 2 acceptance with one owner for shared Unity controller/report paths. Verify separate run lifecycles, synchronized read-only playback and traceable exports.</p></article><article class="card" id="wave-4"><div class="card-heading"><h3>Wave 4 · Optional evidence-cleared physiology</h3><span class="status held">Held</span></div><p>Consider one mechanism at a time after source reproduction, units and resource ownership are resolved. Preserve current reduced S as the comparator.</p><div class="deps"><a href="#SP-07">SP-07</a></div><h4>Worker roles</h4><ul><li>Sol high for a mechanism that clears its contract</li><li>Sol high for independent source reproduction and experiments</li><li>Astra high review, with xhigh for unresolved equations or coupling</li></ul><h4>Gate</h4><p>Each admitted profile needs independent reference reproduction, ledger closure, stability and compatibility. Wave 5 can proceed with the baseline while these optional mechanisms remain held.</p></article><article class="card" id="wave-5"><div class="card-heading"><h3>Wave 5 · Verify and package the baseline release</h3><span class="status planned">Planned</span></div><p>Complete cross-toolchain and player checks, reproducible scenarios, observation and reporting workflows, performance measurements and the user guide.</p><div class="deps"><a href="#SP-03">SP-03</a> <a href="#SP-04">SP-04</a> <a href="#SP-05">SP-05</a> <a href="#SP-06">SP-06</a> <a href="#SP-08">SP-08</a></div><h4>Worker roles</h4><ul><li>Sol high for integrated verification</li><li>Sol high for the scenario pack and guide</li><li>Astra high for independent release review</li></ul><h4>Gate</h4><p>Accept the exact merged release after all baseline workflow checks pass. Record scientific and performance limits with the evidence.</p></article></div></section>
+<section class="section" aria-labelledby="packages"><h2 id="packages">Work packages</h2><p class="intro">Evidence stays attached to its tested revision and scope. Checkpoints may exercise overlapping tests.</p>
+<div class="grid"><article class="card" id="SP-01"><div class="card-heading"><h3><span class="id">SP-01</span>Contracts and baseline</h3><span class="status accepted">Accepted</span></div><div class="deps">Foundation package</div><p class="meta">Contracts and independent baseline workers · Sol high · Astra high review</p><p>V1 defines scenario, forcing, profile, evidence and resolved-input contracts. Frozen examples and trajectories provide backward-compatibility gates for later work.</p><h4>Deliverables</h4><ul><li>Schema, native parsing and Python validation</li><li>Three frozen F/B/S resolved-input examples, 27 named crop/set/variant combinations, and 1,572 frozen day hashes</li></ul><div class="evidence"><p>Accepted integrated baseline</p><p class="meta">V1 freeze 29f4a2a · tested main d2a8c24</p><p>92 native and 14 C# checks passed. The Python run and targeted recovery recorded 252 passing checks and two documented legacy expected failures. Wave 1 resolved those defects.</p><ul class="links"><li><a href="SINGLE_PLANT_BASELINE.md">Baseline evidence</a></li><li><a href="../out/logs/sp-w0-integrated/">Integration logs</a></li></ul></div><ul class="links"><li><a href="SINGLE_PLANT_CONTRACT_V1.md">Frozen v1 contract</a></li></ul></article><article class="card" id="SP-02"><div class="card-heading"><h3><span class="id">SP-02</span>Plant-state separation</h3><span class="status accepted">Accepted</span></div><div class="deps">Depends on <a href="#SP-01">SP-01</a></div><p class="meta">State and independent verification workers · Sol high · Astra high review</p><p>Separate clocks, development, resources and committed-state storage. Keep speculative state, RNG and used-parameter evidence atomic across day validation and resume.</p><h4>Deliverables</h4><ul><li>State ownership and portable checkpoint replay</li><li>Weather hash and budget fixes, fallback evidence restoration, and async completion publication after target unlock</li></ul><div class="evidence"><p>Accepted final Wave 1 matrix</p><p class="meta">Clean main 171e71d</p><p>MSVC 102/102, clang 102/102 and ASan 100/100. The selected Python rerun passed 31 checks including the frozen 1,572 hash comparisons. Earlier full Python coverage remains attached to runtime 966b96b.</p><ul class="links"><li><a href="handoffs/W1_STATE.md">State handoff</a></li><li><a href="../out/logs/sp-w1-final/">Final suite logs</a></li></ul></div><ul class="links"><li><a href="SINGLE_PLANT_STATE.md">State and codec design</a></li></ul></article><article class="card" id="SP-03"><div class="card-heading"><h3><span class="id">SP-03</span>Prescribed scenario execution</h3><span class="status integration">In integration</span></div><div class="deps">Depends on <a href="#SP-01">SP-01</a> <a href="#SP-02">SP-02</a></div><p class="meta">Wave 2 event runtime owner · Sol high · independent Astra high review</p><p>Reviewed implementation merged in 1b69319. Run spec v2 adds tomato topping, pruning and harvest with integer days, explicit phases and stable typed targets. V3 bundles retain checked event progress.</p><h4>Deliverables</h4><ul><li>Deterministic native ordering, crop and graph eligibility, gDM removal/export accounting and failed-day rollback</li><li>Exactly-once execution across resume and rejection of forged schedules, states and continuation</li></ul><h4>Remaining gates</h4><ul><li>Run the final merged compiler/sanitizer/Python checkpoint and verify the editor on the corrected DLL.</li></ul><div class="evidence"><p>Accepted corrected implementation, isolated checks</p><p class="meta">4702252 · verification handoff c08426e</p><p>108 native and 48 Python checks passed including the frozen 1,572 day hashes.</p><ul class="links"><li><a href="handoffs/W2_EVENTS.md">Native event handoff</a></li></ul></div><div class="evidence"><p>Independent combined candidate</p><p class="meta">Tested 0549879 · combined cases merged through 638f1ea</p><p>116 native and 113 Python checks passed with zero Python skips. The Python total includes 32 independent acceptance cases, including 12 corrupted checkpoint cases. Frozen 1,572 day hashes and 27 named combinations passed.</p><ul class="links"><li><a href="handoffs/W2_ACCEPTANCE.md">Independent acceptance evidence</a></li></ul></div><ul class="links"><li><a href="SINGLE_PLANT_EVENTS.md">Management and replay contract</a></li></ul></article><article class="card" id="SP-04"><div class="card-heading"><h3><span class="id">SP-04</span>Scenario editor</h3><span class="status integration">In integration</span></div><div class="deps">Depends on <a href="#SP-01">SP-01</a> <a href="#SP-03">SP-03</a></div><p class="meta">Editor worker · Sol high · Astra high native/UI boundary review</p><p>The v1 shell is accepted. The reviewed v2 event editor merged in c05090d, with native event targets shown from matching committed playback and explicit [D] exploratory inputs.</p><h4>Deliverables</h4><ul><li>Forcing presets, temperature/light/water/N schedules, lifecycle and evidence labels, lossless scenario files and separate partial requests</li><li>Event phases, stable target lookup and applied-event playback. Draft edits and failures preserve the last successful run.</li></ul><h4>Remaining gates</h4><ul><li>Rerun the Unity suite against the final corrected merged native DLL.</li></ul><div class="evidence"><p>Accepted v1 editor gate</p><p class="meta">Merged e1cba30 · corrected native 171e71d targeted retest</p><p>21 .NET checks, 20 Unity EditMode cases and four Mono player smokes passed at the recorded merged checkpoint. All 224 daily player rows matched the CLI. Six targeted Unity cases later passed on the corrected native DLL.</p><ul class="links"><li><a href="handoffs/W1_EDITOR.md">Wave 1 editor handoff</a></li></ul></div><div class="evidence"><p>V2 editor preview</p><p class="meta">Editor 9a89848 · native preview 173289b</p><p>25 .NET checks and all 21 Unity EditMode tests passed. Positive v3 replay matched 46 day hashes. Corrected-native retest is a separate gate.</p><ul class="links"><li><a href="handoffs/W2_EDITOR.md">Wave 2 editor handoff</a></li></ul></div><ul class="links"><li><a href="SCENARIO_EDITOR.md">Editor usage</a></li></ul></article><article class="card" id="SP-05"><div class="card-heading"><h3><span class="id">SP-05</span>Organ and lifecycle presentation</h3><span class="status integration">In integration</span></div><div class="deps">Depends on <a href="#SP-02">SP-02</a></div><p class="meta">Geometry and inspector owner · Sol high · Astra high review</p><p>Measured tomato geometry is accepted and merged through 32bed3b. The URI filename correction merged in e2eb3f7. The Wave 3 inspector is in isolated preparation and waits for Wave 2 acceptance before integration.</p><h4>Deliverables</h4><ul><li>Tomato compound leaf and fruit visuals from committed dimensions, growth and organ visibility</li><li>Stable IDs through scene geometry, OBJ/PLY/glTF and TLS, plus clearly labeled design morphology</li></ul><h4>Remaining gates</h4><ul><li>Verify the merged runtime and finish the read-only Unity inspector with event/cohort details and evidence labels.</li></ul><div class="evidence"><p>Accepted measured geometry</p><p class="meta">ed45c82 · merge 32bed3b</p><p>107 native and 34 frozen-baseline checks passed. Maximum measured leaf-area error was approximately 0.00362%. Independent maize and potato glTF geometry buffers matched their prior versions.</p><ul class="links"><li><a href="handoffs/W2_GEOMETRY.md">Measurement and export evidence</a></li></ul></div><div class="evidence"><p>Accepted portable glTF sidecar paths</p><p class="meta">bb94cd9 · handoff 88b3026 · merge e2eb3f7</p><p>108 isolated native cases passed. Independent URI decoding resolved the intended UTF-8 filenames and reproduced the original binary contents.</p><ul class="links"><li><a href="handoffs/W2_GEOMETRY.md">Geometry handoff</a></li></ul></div><ul class="links"><li><a href="SINGLE_PLANT_GEOMETRY.md">Geometry provenance</a></li></ul></article><article class="card" id="SP-06"><div class="card-heading"><h3><span class="id">SP-06</span>Paired comparison and exports</h3><span class="status planned">Planned</span></div><div class="deps">Depends on <a href="#SP-04">SP-04</a></div><p class="meta">Wave 3 comparison owner to be assigned · Sol high · Astra high review</p><p>Compare separately committed runs with synchronized playback, interpretable alignments, explicit input differences and paired reproducibility data.</p><h4>Deliverables</h4><ul><li>Two independent run slots and synchronized views over stored daily states</li><li>Aligned trait curves and differences, paired seeds and inputs, and exportable manifests/reports</li></ul><h4>Remaining gates</h4><ul><li>Open after Wave 2 acceptance. Verify unequal endpoints, unavailable-day reporting, independent cancellation/load and consistent native/report units.</li><li>Match comparison reports and summaries to both native sources and their provenance.</li></ul></article><article class="card" id="SP-07"><div class="card-heading"><h3><span class="id">SP-07</span>Bounded scientific improvements</h3><span class="status held">Held</span></div><div class="deps">Depends on <a href="#SP-02">SP-02</a></div><p class="meta">Astra xhigh for source and coupling audit · Sol high for cleared mechanisms and independent reproduction</p><p>Optional thermal organ demand, allometry, geometry-resolved light and compatible source mechanisms require mechanism-specific evidence. The reduced-S comparator remains the baseline.</p><h4>Deliverables</h4><ul><li>Explicit source versions, pages, dimensions and phase/clock definitions</li><li>Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile</li></ul><h4>Remaining gates</h4><ul><li>Resolve the four scientific holds below and any cultivar transfer questions before admitting a profile. Optional mechanisms can follow the baseline release.</li></ul><ul class="links"><li><a href="SINGLE_PLANT_SCIENTIFIC_AUDIT.md">Scientific audit</a></li><li><a href="SINGLE_PLANT_PLAN.md#6-scientific-gates-and-experiment-design">Scientific acceptance plan</a></li></ul></article><article class="card" id="SP-08"><div class="card-heading"><h3><span class="id">SP-08</span>Integrated acceptance and release</h3><span class="status active">In progress</span></div><div class="deps">Depends on <a href="#SP-03">SP-03</a> <a href="#SP-04">SP-04</a> <a href="#SP-05">SP-05</a> <a href="#SP-06">SP-06</a></div><p class="meta">Independent acceptance worker and release runners · Sol high · Astra high final review</p><p>Wave 2 acceptance fixtures already cover event, replay corruption, stable graph and geometry boundaries. The full baseline workflow and release matrix follow Wave 3.</p><h4>Deliverables</h4><ul><li>Reproducible tomato scenario pack, lifecycle cases, scans, paired exports, verified DOCX and off-screen growth video</li><li>Measurements for run time, state and comparison memory, rendering and scan/export time plus a user reproduction guide</li></ul><h4>Remaining gates</h4><ul><li>Review final native compiler and sanitizer results plus Python, C# and Unity suites.</li><li>Complete the 18-case Mono/IL2CPP player matrix and verify plant returns, reports and portable exports.</li><li>Verify unequal-endpoint comparisons, off-screen video and representative end-to-end performance. Document remaining scientific assumptions and reproduce the guide.</li></ul><div class="evidence"><p>Merged Wave 2 checkpoint, partial matrix</p><p class="meta">Clean main 585c4c1</p><p>MSVC 117/117, full Python 309/309 with zero skips, and .NET 25/25 passed. The clang, ASan and corrected-DLL Unity checks remain open at this checkpoint.</p><ul class="links"><li><a href="SINGLE_PLANT_EXECUTION_LEDGER.md">Execution ledger</a></li></ul></div><ul class="links"><li><a href="handoffs/W2_ACCEPTANCE.md">Wave 2 acceptance</a></li><li><a href="SINGLE_PLANT_PLAN.md#7-verification-and-release-gates">Baseline workflow gates</a></li></ul></article></div></section>
+<section class="section" aria-labelledby="research"><h2 id="research">Scientific holds and Project 2</h2><div class="split"><div>
+<h3>Optional scientific mechanisms</h3><p>Wave 0 audited promising mechanisms. These four items are evidence holds. The baseline uses the existing crop profiles and can advance while optional physiology stays held.</p><div class="holds"><article class="hold"><h3>A2-008 · Growth and respiration</h3><p>Reconcile allocation, respiration and reserves, carbohydrate and gDM units, clock increments and source version. Keep Twiggy Red reproduction distinct from any proposed high-wire transfer.</p></article><article class="hold"><h3>A2-012 · Mechanistic fruit growth</h3><p>Recover matching Supplementary Tables S1–S6 and Protocols S1–S2. Reproduce a fruit trajectory and an independent load or shading response.</p></article><article class="hold"><h3>A2-014 · Fruit water and nitrogen supply</h3><p>Recover Supporting Method S1 and its reference driving data. Resolve stage definitions, denominators and which model owns stress and import fluxes.</p></article><article class="hold"><h3>A2-026 · Maize root demand and nitrogen</h3><p>Table 1 labels a root mass input g/root while the figure labels it g/plant. Establish the original model and its root-count aggregation before adopting the coefficients.</p></article></div><ul class="links"><li><a href="SINGLE_PLANT_SCIENTIFIC_AUDIT.md">Scientific readiness audit</a></li><li><a href="ADDENDUM_2_RECONCILIATION.md">Addendum-2 reconciliation</a></li></ul></div>
+<div><h3>Project 2 · Preserved backlog</h3><p>The second project remains deferred. Preserve all plans, source literature, maps, code candidates and historic handoffs for its later scope and coupling decisions.</p><ul><li>Coupled greenhouse climate, equipment and operational energy</li><li>Detailed soil/substrate transport, fertigation and salinity</li><li>Plant stands, sensors, controls and resource/economic workflows</li><li>Later decisions on scale, boundary conditions, calibration and integration contracts</li></ul><ul class="links"><li><a href="SINGLE_PLANT_PLAN.md#8-preserved-second-project-backlog">Preserved Project 2 scope</a></li></ul></div></div></section>
+<section class="section" aria-labelledby="history"><h2 id="history">Milestone history</h2><ol class="timeline"><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Merged MSVC, Python and .NET checks pass</h3><p>Clean 585c4c1 passed 117 native MSVC, 309 Python and 25 managed checks. The remaining Wave 2 matrix and Unity checks are still required.</p><ul class="links"><li><a href="#SP-08">Acceptance package</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Wave 2 components merged</h3><p>Corrected events, independent acceptance, the event editor and the portable glTF sidecar correction reached main. The final integrated gate remains open.</p><ul class="links"><li><a href="#wave-2">Wave 2</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Tomato geometry accepted</h3><p>Reviewed native geometry ed45c82 merged through 32bed3b with independent measurements and preserved biological hashes.</p><ul class="links"><li><a href="handoffs/W2_GEOMETRY.md">Geometry evidence</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Wave 1 accepted</h3><p>State extraction, checkpoint fixes and the v1 editor passed the final recorded gate. Clean runtime 171e71d was checked across MSVC, clang and ASan.</p><ul class="links"><li><a href="#wave-1">Wave 1</a></li></ul></div></li><li><time datetime="2026-12-02">2026-12-02</time><div><h3>Wave 0 accepted and v1 frozen</h3><p>Native/Python/C# compatibility evidence and the frozen trajectory set anchored later regression checks for all three crops and F/B/S profiles.</p><ul class="links"><li><a href="#wave-0">Wave 0</a></li></ul></div></li></ol></section>
+</main>
+<footer class="shell footer" id="maintenance"><p>Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page.</p><p><a href="roadmap-status.json">Status data</a> · <a href="handoffs/ROADMAP.md">Maintenance instructions</a></p></footer>
+<script id="roadmap-data" type="application/json">
+{
+  "title": "CropSim implementation roadmap",
+  "updated_at": "2026-12-03T01:03:58+01:00",
+  "source_revision": "585c4c1",
+  "overview": "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
+  "current_wave": "wave-2",
+  "current_summary": "The reviewed event runtime, editor, acceptance cases, tomato geometry and glTF URI correction are merged. MSVC, full Python and .NET pass on the merged revision. Clang, sanitizer and corrected-DLL Unity results are still required.",
+  "current_gates": [
+    "Complete clang and sanitizer verification on the same merged source revision.",
+    "Rerun all scenario editor EditMode cases against the corrected, merged native DLL.",
+    "Record exact binaries, results and review before accepting Wave 2 and opening comparison work."
+  ],
+  "delivery": "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
+  "coordination": [
+    "Astra high coordination and integration review. One coordinator assigns exact file ownership, integrates reviewed changes and maintains the ledger.",
+    "Sol high for implementation and independent acceptance. Astra high reviews cross-module contracts, state consistency and release evidence. Astra xhigh handles bounded source-equation, units and coupling investigations.",
+    "At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner."
+  ],
+  "references": [
+    {
+      "label": "Single-plant plan",
+      "href": "SINGLE_PLANT_PLAN.md"
+    },
+    {
+      "label": "Execution ledger",
+      "href": "SINGLE_PLANT_EXECUTION_LEDGER.md"
+    },
+    {
+      "label": "Scenario editor guide",
+      "href": "SCENARIO_EDITOR.md"
+    }
+  ],
+  "waves": [
+    {
+      "id": "wave-0",
+      "label": "Wave 0",
+      "title": "Establish contracts",
+      "status": "accepted",
+      "summary": "Freeze v1 run and profile contracts, capture legacy compatibility and publish the scientific readiness audit.",
+      "packages": [
+        "SP-01",
+        "SP-07"
+      ],
+      "roles": [
+        "Sol high for contracts and examples",
+        "Sol high for independent baseline characterization",
+        "Astra xhigh for the read-only mechanism audit"
+      ],
+      "gate": "Accepted. V1 is frozen at 29f4a2a. Tested main d2a8c24 preserved the legacy trajectories and the frozen examples.",
+      "links": [
+        {
+          "label": "Contract review",
+          "href": "handoffs/W0_REVIEW.md"
+        }
+      ]
+    },
+    {
+      "id": "wave-1",
+      "label": "Wave 1",
+      "title": "Separate state and build the editor shell",
+      "status": "accepted",
+      "summary": "Extract native state and daily responsibilities, harden replay and publish the first v1 editor and forcing presets.",
+      "packages": [
+        "SP-02",
+        "SP-04"
+      ],
+      "roles": [
+        "Sol high for native extraction",
+        "Sol high for editor models and Unity UI",
+        "Sol high for graph, rollback, and resume tests"
+      ],
+      "gate": "Accepted. Final native matrix and targeted Unity gate passed on 171e71d after correcting async completion publication.",
+      "links": [
+        {
+          "label": "State handoff",
+          "href": "handoffs/W1_STATE.md"
+        },
+        {
+          "label": "Editor handoff",
+          "href": "handoffs/W1_EDITOR.md"
+        }
+      ]
+    },
+    {
+      "id": "wave-2",
+      "label": "Wave 2",
+      "title": "Execute prescribed scenarios",
+      "status": "integration",
+      "summary": "Run versioned tomato management schedules, edit them in Unity and present the native graph with measured geometry and stable organ IDs.",
+      "packages": [
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-08"
+      ],
+      "roles": [
+        "Sol high for event runtime and replay",
+        "Sol high for event editor and presets",
+        "Sol high for native geometry, followed by independent acceptance and Astra review"
+      ],
+      "gate": "Combined candidate evidence is recorded. Complete final merged compiler and corrected-DLL Unity checks, then record coordinator acceptance.",
+      "links": [
+        {
+          "label": "Independent review",
+          "href": "handoffs/W2_REVIEW.md"
+        },
+        {
+          "label": "Independent acceptance",
+          "href": "handoffs/W2_ACCEPTANCE.md"
+        }
+      ]
+    },
+    {
+      "id": "wave-3",
+      "label": "Wave 3",
+      "title": "Compare runs and inspect organs",
+      "status": "active",
+      "summary": "Organ inspector preparation is active in an isolated branch. Paired comparison and the independent scenario and observation cases remain planned.",
+      "packages": [
+        "SP-05",
+        "SP-06",
+        "SP-08"
+      ],
+      "roles": [
+        "Sol high for comparison and reporting",
+        "Sol high for Unity organ presentation",
+        "Sol high for independent scenario/observation tests or targeted Astra high review"
+      ],
+      "gate": "Integrate after Wave 2 acceptance with one owner for shared Unity controller/report paths. Verify separate run lifecycles, synchronized read-only playback and traceable exports."
+    },
+    {
+      "id": "wave-4",
+      "label": "Wave 4",
+      "title": "Optional evidence-cleared physiology",
+      "status": "held",
+      "summary": "Consider one mechanism at a time after source reproduction, units and resource ownership are resolved. Preserve current reduced S as the comparator.",
+      "packages": [
+        "SP-07"
+      ],
+      "roles": [
+        "Sol high for a mechanism that clears its contract",
+        "Sol high for independent source reproduction and experiments",
+        "Astra high review, with xhigh for unresolved equations or coupling"
+      ],
+      "gate": "Each admitted profile needs independent reference reproduction, ledger closure, stability and compatibility. Wave 5 can proceed with the baseline while these optional mechanisms remain held."
+    },
+    {
+      "id": "wave-5",
+      "label": "Wave 5",
+      "title": "Verify and package the baseline release",
+      "status": "planned",
+      "summary": "Complete cross-toolchain and player checks, reproducible scenarios, observation and reporting workflows, performance measurements and the user guide.",
+      "packages": [
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06",
+        "SP-08"
+      ],
+      "roles": [
+        "Sol high for integrated verification",
+        "Sol high for the scenario pack and guide",
+        "Astra high for independent release review"
+      ],
+      "gate": "Accept the exact merged release after all baseline workflow checks pass. Record scientific and performance limits with the evidence."
+    }
+  ],
+  "packages": [
+    {
+      "id": "SP-01",
+      "title": "Contracts and baseline",
+      "status": "accepted",
+      "depends_on": [],
+      "owner": "Contracts and independent baseline workers · Sol high · Astra high review",
+      "summary": "V1 defines scenario, forcing, profile, evidence and resolved-input contracts. Frozen examples and trajectories provide backward-compatibility gates for later work.",
+      "deliverables": [
+        "Schema, native parsing and Python validation",
+        "Three frozen F/B/S resolved-input examples, 27 named crop/set/variant combinations, and 1,572 frozen day hashes"
+      ],
+      "gates": [],
+      "evidence": [
+        {
+          "label": "Accepted integrated baseline",
+          "revision": "V1 freeze 29f4a2a · tested main d2a8c24",
+          "result": "92 native and 14 C# checks passed. The Python run and targeted recovery recorded 252 passing checks and two documented legacy expected failures. Wave 1 resolved those defects.",
+          "links": [
+            {
+              "label": "Baseline evidence",
+              "href": "SINGLE_PLANT_BASELINE.md"
+            },
+            {
+              "label": "Integration logs",
+              "href": "../out/logs/sp-w0-integrated/"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Frozen v1 contract",
+          "href": "SINGLE_PLANT_CONTRACT_V1.md"
+        }
+      ]
+    },
+    {
+      "id": "SP-02",
+      "title": "Plant-state separation",
+      "status": "accepted",
+      "depends_on": [
+        "SP-01"
+      ],
+      "owner": "State and independent verification workers · Sol high · Astra high review",
+      "summary": "Separate clocks, development, resources and committed-state storage. Keep speculative state, RNG and used-parameter evidence atomic across day validation and resume.",
+      "deliverables": [
+        "State ownership and portable checkpoint replay",
+        "Weather hash and budget fixes, fallback evidence restoration, and async completion publication after target unlock"
+      ],
+      "gates": [],
+      "evidence": [
+        {
+          "label": "Accepted final Wave 1 matrix",
+          "revision": "Clean main 171e71d",
+          "result": "MSVC 102/102, clang 102/102 and ASan 100/100. The selected Python rerun passed 31 checks including the frozen 1,572 hash comparisons. Earlier full Python coverage remains attached to runtime 966b96b.",
+          "links": [
+            {
+              "label": "State handoff",
+              "href": "handoffs/W1_STATE.md"
+            },
+            {
+              "label": "Final suite logs",
+              "href": "../out/logs/sp-w1-final/"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "State and codec design",
+          "href": "SINGLE_PLANT_STATE.md"
+        }
+      ]
+    },
+    {
+      "id": "SP-03",
+      "title": "Prescribed scenario execution",
+      "status": "integration",
+      "depends_on": [
+        "SP-01",
+        "SP-02"
+      ],
+      "owner": "Wave 2 event runtime owner · Sol high · independent Astra high review",
+      "summary": "Reviewed implementation merged in 1b69319. Run spec v2 adds tomato topping, pruning and harvest with integer days, explicit phases and stable typed targets. V3 bundles retain checked event progress.",
+      "deliverables": [
+        "Deterministic native ordering, crop and graph eligibility, gDM removal/export accounting and failed-day rollback",
+        "Exactly-once execution across resume and rejection of forged schedules, states and continuation"
+      ],
+      "gates": [
+        "Run the final merged compiler/sanitizer/Python checkpoint and verify the editor on the corrected DLL."
+      ],
+      "evidence": [
+        {
+          "label": "Accepted corrected implementation, isolated checks",
+          "revision": "4702252 · verification handoff c08426e",
+          "result": "108 native and 48 Python checks passed including the frozen 1,572 day hashes.",
+          "links": [
+            {
+              "label": "Native event handoff",
+              "href": "handoffs/W2_EVENTS.md"
+            }
+          ]
+        },
+        {
+          "label": "Independent combined candidate",
+          "revision": "Tested 0549879 · combined cases merged through 638f1ea",
+          "result": "116 native and 113 Python checks passed with zero Python skips. The Python total includes 32 independent acceptance cases, including 12 corrupted checkpoint cases. Frozen 1,572 day hashes and 27 named combinations passed.",
+          "links": [
+            {
+              "label": "Independent acceptance evidence",
+              "href": "handoffs/W2_ACCEPTANCE.md"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Management and replay contract",
+          "href": "SINGLE_PLANT_EVENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "SP-04",
+      "title": "Scenario editor",
+      "status": "integration",
+      "depends_on": [
+        "SP-01",
+        "SP-03"
+      ],
+      "owner": "Editor worker · Sol high · Astra high native/UI boundary review",
+      "summary": "The v1 shell is accepted. The reviewed v2 event editor merged in c05090d, with native event targets shown from matching committed playback and explicit [D] exploratory inputs.",
+      "deliverables": [
+        "Forcing presets, temperature/light/water/N schedules, lifecycle and evidence labels, lossless scenario files and separate partial requests",
+        "Event phases, stable target lookup and applied-event playback. Draft edits and failures preserve the last successful run."
+      ],
+      "gates": [
+        "Rerun the Unity suite against the final corrected merged native DLL."
+      ],
+      "evidence": [
+        {
+          "label": "Accepted v1 editor gate",
+          "revision": "Merged e1cba30 · corrected native 171e71d targeted retest",
+          "result": "21 .NET checks, 20 Unity EditMode cases and four Mono player smokes passed at the recorded merged checkpoint. All 224 daily player rows matched the CLI. Six targeted Unity cases later passed on the corrected native DLL.",
+          "links": [
+            {
+              "label": "Wave 1 editor handoff",
+              "href": "handoffs/W1_EDITOR.md"
+            }
+          ]
+        },
+        {
+          "label": "V2 editor preview",
+          "revision": "Editor 9a89848 · native preview 173289b",
+          "result": "25 .NET checks and all 21 Unity EditMode tests passed. Positive v3 replay matched 46 day hashes. Corrected-native retest is a separate gate.",
+          "links": [
+            {
+              "label": "Wave 2 editor handoff",
+              "href": "handoffs/W2_EDITOR.md"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Editor usage",
+          "href": "SCENARIO_EDITOR.md"
+        }
+      ]
+    },
+    {
+      "id": "SP-05",
+      "title": "Organ and lifecycle presentation",
+      "status": "integration",
+      "depends_on": [
+        "SP-02"
+      ],
+      "owner": "Geometry and inspector owner · Sol high · Astra high review",
+      "summary": "Measured tomato geometry is accepted and merged through 32bed3b. The URI filename correction merged in e2eb3f7. The Wave 3 inspector is in isolated preparation and waits for Wave 2 acceptance before integration.",
+      "deliverables": [
+        "Tomato compound leaf and fruit visuals from committed dimensions, growth and organ visibility",
+        "Stable IDs through scene geometry, OBJ/PLY/glTF and TLS, plus clearly labeled design morphology"
+      ],
+      "gates": [
+        "Verify the merged runtime and finish the read-only Unity inspector with event/cohort details and evidence labels."
+      ],
+      "evidence": [
+        {
+          "label": "Accepted measured geometry",
+          "revision": "ed45c82 · merge 32bed3b",
+          "result": "107 native and 34 frozen-baseline checks passed. Maximum measured leaf-area error was approximately 0.00362%. Independent maize and potato glTF geometry buffers matched their prior versions.",
+          "links": [
+            {
+              "label": "Measurement and export evidence",
+              "href": "handoffs/W2_GEOMETRY.md"
+            }
+          ]
+        },
+        {
+          "label": "Accepted portable glTF sidecar paths",
+          "revision": "bb94cd9 · handoff 88b3026 · merge e2eb3f7",
+          "result": "108 isolated native cases passed. Independent URI decoding resolved the intended UTF-8 filenames and reproduced the original binary contents.",
+          "links": [
+            {
+              "label": "Geometry handoff",
+              "href": "handoffs/W2_GEOMETRY.md"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Geometry provenance",
+          "href": "SINGLE_PLANT_GEOMETRY.md"
+        }
+      ]
+    },
+    {
+      "id": "SP-06",
+      "title": "Paired comparison and exports",
+      "status": "planned",
+      "depends_on": [
+        "SP-04"
+      ],
+      "owner": "Wave 3 comparison owner to be assigned · Sol high · Astra high review",
+      "summary": "Compare separately committed runs with synchronized playback, interpretable alignments, explicit input differences and paired reproducibility data.",
+      "deliverables": [
+        "Two independent run slots and synchronized views over stored daily states",
+        "Aligned trait curves and differences, paired seeds and inputs, and exportable manifests/reports"
+      ],
+      "gates": [
+        "Open after Wave 2 acceptance. Verify unequal endpoints, unavailable-day reporting, independent cancellation/load and consistent native/report units.",
+        "Match comparison reports and summaries to both native sources and their provenance."
+      ]
+    },
+    {
+      "id": "SP-07",
+      "title": "Bounded scientific improvements",
+      "status": "held",
+      "depends_on": [
+        "SP-02"
+      ],
+      "owner": "Astra xhigh for source and coupling audit · Sol high for cleared mechanisms and independent reproduction",
+      "summary": "Optional thermal organ demand, allometry, geometry-resolved light and compatible source mechanisms require mechanism-specific evidence. The reduced-S comparator remains the baseline.",
+      "deliverables": [
+        "Explicit source versions, pages, dimensions and phase/clock definitions",
+        "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
+      ],
+      "gates": [
+        "Resolve the four scientific holds below and any cultivar transfer questions before admitting a profile. Optional mechanisms can follow the baseline release."
+      ],
+      "links": [
+        {
+          "label": "Scientific audit",
+          "href": "SINGLE_PLANT_SCIENTIFIC_AUDIT.md"
+        },
+        {
+          "label": "Scientific acceptance plan",
+          "href": "SINGLE_PLANT_PLAN.md#6-scientific-gates-and-experiment-design"
+        }
+      ]
+    },
+    {
+      "id": "SP-08",
+      "title": "Integrated acceptance and release",
+      "status": "active",
+      "depends_on": [
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06"
+      ],
+      "owner": "Independent acceptance worker and release runners · Sol high · Astra high final review",
+      "summary": "Wave 2 acceptance fixtures already cover event, replay corruption, stable graph and geometry boundaries. The full baseline workflow and release matrix follow Wave 3.",
+      "deliverables": [
+        "Reproducible tomato scenario pack, lifecycle cases, scans, paired exports, verified DOCX and off-screen growth video",
+        "Measurements for run time, state and comparison memory, rendering and scan/export time plus a user reproduction guide"
+      ],
+      "evidence": [
+        {
+          "label": "Merged Wave 2 checkpoint, partial matrix",
+          "revision": "Clean main 585c4c1",
+          "result": "MSVC 117/117, full Python 309/309 with zero skips, and .NET 25/25 passed. The clang, ASan and corrected-DLL Unity checks remain open at this checkpoint.",
+          "links": [
+            {
+              "label": "Execution ledger",
+              "href": "SINGLE_PLANT_EXECUTION_LEDGER.md"
+            }
+          ]
+        }
+      ],
+      "gates": [
+        "Review final native compiler and sanitizer results plus Python, C# and Unity suites.",
+        "Complete the 18-case Mono/IL2CPP player matrix and verify plant returns, reports and portable exports.",
+        "Verify unequal-endpoint comparisons, off-screen video and representative end-to-end performance. Document remaining scientific assumptions and reproduce the guide."
+      ],
+      "links": [
+        {
+          "label": "Wave 2 acceptance",
+          "href": "handoffs/W2_ACCEPTANCE.md"
+        },
+        {
+          "label": "Baseline workflow gates",
+          "href": "SINGLE_PLANT_PLAN.md#7-verification-and-release-gates"
+        }
+      ]
+    }
+  ],
+  "science_summary": "Wave 0 audited promising mechanisms. These four items are evidence holds. The baseline uses the existing crop profiles and can advance while optional physiology stays held.",
+  "scientific_holds": [
+    {
+      "id": "A2-008",
+      "title": "Growth and respiration",
+      "reason": "Reconcile allocation, respiration and reserves, carbohydrate and gDM units, clock increments and source version. Keep Twiggy Red reproduction distinct from any proposed high-wire transfer."
+    },
+    {
+      "id": "A2-012",
+      "title": "Mechanistic fruit growth",
+      "reason": "Recover matching Supplementary Tables S1–S6 and Protocols S1–S2. Reproduce a fruit trajectory and an independent load or shading response."
+    },
+    {
+      "id": "A2-014",
+      "title": "Fruit water and nitrogen supply",
+      "reason": "Recover Supporting Method S1 and its reference driving data. Resolve stage definitions, denominators and which model owns stress and import fluxes."
+    },
+    {
+      "id": "A2-026",
+      "title": "Maize root demand and nitrogen",
+      "reason": "Table 1 labels a root mass input g/root while the figure labels it g/plant. Establish the original model and its root-count aggregation before adopting the coefficients."
+    }
+  ],
+  "science_links": [
+    {
+      "label": "Scientific readiness audit",
+      "href": "SINGLE_PLANT_SCIENTIFIC_AUDIT.md"
+    },
+    {
+      "label": "Addendum-2 reconciliation",
+      "href": "ADDENDUM_2_RECONCILIATION.md"
+    }
+  ],
+  "project2": {
+    "summary": "The second project remains deferred. Preserve all plans, source literature, maps, code candidates and historic handoffs for its later scope and coupling decisions.",
+    "items": [
+      "Coupled greenhouse climate, equipment and operational energy",
+      "Detailed soil/substrate transport, fertigation and salinity",
+      "Plant stands, sensors, controls and resource/economic workflows",
+      "Later decisions on scale, boundary conditions, calibration and integration contracts"
+    ],
+    "links": [
+      {
+        "label": "Preserved Project 2 scope",
+        "href": "SINGLE_PLANT_PLAN.md#8-preserved-second-project-backlog"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "date": "2026-12-03",
+      "title": "Merged MSVC, Python and .NET checks pass",
+      "summary": "Clean 585c4c1 passed 117 native MSVC, 309 Python and 25 managed checks. The remaining Wave 2 matrix and Unity checks are still required.",
+      "links": [
+        {
+          "label": "Acceptance package",
+          "href": "#SP-08"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Wave 2 components merged",
+      "summary": "Corrected events, independent acceptance, the event editor and the portable glTF sidecar correction reached main. The final integrated gate remains open.",
+      "links": [
+        {
+          "label": "Wave 2",
+          "href": "#wave-2"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Tomato geometry accepted",
+      "summary": "Reviewed native geometry ed45c82 merged through 32bed3b with independent measurements and preserved biological hashes.",
+      "links": [
+        {
+          "label": "Geometry evidence",
+          "href": "handoffs/W2_GEOMETRY.md"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Wave 1 accepted",
+      "summary": "State extraction, checkpoint fixes and the v1 editor passed the final recorded gate. Clean runtime 171e71d was checked across MSVC, clang and ASan.",
+      "links": [
+        {
+          "label": "Wave 1",
+          "href": "#wave-1"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Wave 0 accepted and v1 frozen",
+      "summary": "Native/Python/C# compatibility evidence and the frozen trajectory set anchored later regression checks for all three crops and F/B/S profiles.",
+      "links": [
+        {
+          "label": "Wave 0",
+          "href": "#wave-0"
+        }
+      ]
+    }
+  ],
+  "maintenance": "Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page."
+}
+</script>
+</body>
+</html>
