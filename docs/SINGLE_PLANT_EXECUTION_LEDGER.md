@@ -312,3 +312,8 @@ Next W4-28 /root/w4_kernel Solmedium in sp/w4-light-native E:/cropsim_wt/sp-w4-l
 
 Thirdworker /root/w4_profile_contract Astra medium in sp/w4-full-plant-contract E:/cropsim_wt/sp-w4-full-plant-contract samebase owns onlyW4_FULL_PLANT_CONTRACT.md science+handoff. Auditactualnativeorganstate/development andprimaryA2-008/diag030 sources, defineconcretefullinventory/parametercontract forW4-37, do notinventcalibrationormislabelrestrictedprofilecomplete. No production/build overlap; HIGH admissionreturnswhenneeded. Threeworkersactive.
 
+
+User requested a prompt for an independent agent to resolve W4-05/W4-29/W4-34. Created docs/W4_EVIDENCE_AGENT_PROMPT.txt atbc594c8 with exact titles/DOIs, existingfindings, NOWworkflow, isolatedworktree/two-owneddoc boundaries anditemizedgate handoff. No externalagent startedhere andnoownershipclaimedoverqueue. Linkedpromptfromroadmaptargetcards.
+
+Geometrysource5dfbaa2 independentcombined9c23028 passesMSVC155/clang155/ASan46,16996assertionsperconfig, exactwhole/split/prescribedcrossover, oldFBSmesh/scannerbytesand93exports; fullPythonpending. Dedicated /root/w4_light_review Astrahigh spawnedwithfreshfork, sp/w4-light-review E:/cropsim_wt/sp-w4-light-review at5dfbaa2, owns only W4_LIGHT_NATIVE_REVIEW.md. No builds; actualcandidateandtoolchain evidence review. Fullplantcontract40e1094 separatelyunder /root/w4_validation HIGH, ownsW4_FULL_PLANT_ADMISSION.md. Activefour root+tester+tworeviewers. Productionfixesremainoriginalsourceownerandrequireaslot transferwhenneeded.
+

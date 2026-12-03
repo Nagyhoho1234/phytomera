@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:54:29.9840812+01:00",
+    "updated_at":  "2026-12-03T04:05:30.8877914+01:00",
     "source_revision":  "c73ad7f (accepted multi-day native profile and verification)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The multi-day prescribed-light profile is accepted and runnable through cropsim run, with verified save/resume. Three workers now handle geometry-driven lighting implementation, independent optical/profile tests (W4-28), and full-plant coverage/parameter admission (W4-36). Wave 4 remains in progress; the full-plant and biological comparison gates are still open.",
+    "current_summary":  "Geometry-light candidate 5dfbaa2 passes independent MSVC 155/155, clang 155/155 and targeted ASan 46/46. Full Python and dedicated high code review are in progress. Full-plant contract candidate 40e1094 is separately under high review. The publication-recovery handoff prompt is ready for an independent external agent; that worker has not been started here.",
     "current_gates":  [
                           "Implement and verify the admitted geometry-resolved direct-light mode, preserving scanner and existing profile behavior (W4-28).",
                           "Define a supported full-plant inventory, clocks and compatible parameter vector with high admission review (W4-36).",
@@ -1196,6 +1196,10 @@
                                        {
                                            "href":  "#W4-34",
                                            "label":  "Fruit supplement follow-up"
+                                       },
+                                       {
+                                           "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
+                                           "label":  "Independent evidence-agent startup prompt"
                                        }
                                    ]
                      },
@@ -1702,13 +1706,13 @@
                          "id":  "W4-28",
                          "wave":  "wave-4",
                          "title":  "Follow-up: implement and verify the geometry-resolved source",
-                         "status":  "active",
-                         "owner":  "w4_kernel — Sol medium implementation; w4_kernel_tests — Sol medium verification",
+                         "status":  "candidate",
+                         "owner":  "w4_kernel — Sol medium source; w4_kernel_tests — Sol medium tests; w4_light_review — Astra high review",
                          "depends_on":  [
                                             "W4-27",
                                             "W4-25"
                                         ],
-                         "summary":  "Parents W4-06/07. Implementing fixed-scene direct-beam absorption and native occlusion with one-sided lamina facets and deterministic patch quadrature. The accepted coordinator retains all source and reserve accounting. Independent tests cover analytic light/shadow controls, scene validation, deactivation, exact prescribed replay and legacy mesh/scan behavior.",
+                         "summary":  "Candidate 5dfbaa2 independently tested at 9c23028: MSVC 155/155, clang 155/155, targeted ASan 46/46, with 16996 focused assertions per build. Whole/split and prescribed crossover match exactly; prior F/B/S mesh and scan bytes and all 93 exports match. Full Python and high review remain before acceptance.",
                          "gate":  "Known-light and occlusion controls, area/energy conventions, stability and deterministic replay verified before comparison use."
                      },
                      {
@@ -1721,7 +1725,13 @@
                                             "W4-05"
                                         ],
                          "summary":  "Parent W4-05. Recover version-matched scene, initialization, daily absorbed-light/area and stock/flux traces where available. The supplied papers resolve equations but do not provide these full traces. Next action: targeted NOW retrieval of accessible thesis/supporting deposits; list exact unavailable documents by title/DOI.",
-                         "gate":  "Traceable matched inputs and independent outputs for a published-run reproduction claim. This hold does not prevent explicit original research profiles."
+                         "gate":  "Traceable matched inputs and independent outputs for a published-run reproduction claim. This hold does not prevent explicit original research profiles.",
+                         "links":  [
+                                       {
+                                           "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
+                                           "label":  "Independent evidence-agent assignment"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-30",
@@ -1801,7 +1811,13 @@
                                             "W4-05"
                                         ],
                          "summary":  "Parent W4-05. A2-012 needs Supplementary Tables S1-S6 and Protocols S1-S2; A2-014 needs Supporting Method S1 and its reference driving data. Next action: identify exact titles/DOIs and recover matching supplements through NOW. These are separate model extensions, not blockers to accepted A2-008 components.",
-                         "gate":  "Version-matched supplements and inputs are available before those fruit mechanisms are admitted."
+                         "gate":  "Version-matched supplements and inputs are available before those fruit mechanisms are admitted.",
+                         "links":  [
+                                       {
+                                           "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
+                                           "label":  "Exact paper titles, DOIs and retrieval assignment"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-35",
@@ -1821,13 +1837,13 @@
                          "id":  "W4-36",
                          "wave":  "wave-4",
                          "title":  "Follow-up: admit full-plant organ coverage and parameters",
-                         "status":  "active",
-                         "owner":  "w4_profile_contract — Astra medium; high admission review follows",
+                         "status":  "candidate",
+                         "owner":  "w4_profile_contract — Astra medium; w4_validation — Astra high review",
                          "depends_on":  [
                                             "W4-24",
                                             "W4-27"
                                         ],
-                         "summary":  "Parent W4-06. Auditing native organ/development interfaces and the supplied primary papers to define full represented leaf, root and fruit stocks/sinks, births, topology, removals, clocks and a compatible parameter vector. Distinguish available published quantities, explicit research conventions and genuinely missing calibration evidence. Next deliverable: a concrete implementation/test contract for W4-37.",
+                         "summary":  "Contract candidate 40e1094 specifies an explicit Twiggy35 structural inventory, all tissue competitors, births, fruit events, maintenance, stock exports and daily changing leaf geometry. Primary parameters, sign interpretation and research simplifications are documented. High review is checking source attribution, clocks, topology, numeric controls and exact implementation scope.",
                          "gate":  "Reviewed complete inventory, clocks, topology, stock/flux ownership and parameter provenance. No missing tissue disguised as a complete plant, no arbitrary gDM-to-CH2O conversion and no mandatory exact-paper scene for an original research mode."
                      },
                      {
