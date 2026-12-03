@@ -1,14 +1,15 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T06:53:32.8648937+01:00",
+    "updated_at":  "2026-12-03T07:02:33.0366806+01:00",
     "source_revision":  "Native f853d0e; layout 0bf84d0; experiment f7724f1; host reviews c3d4c94 / 5194010",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Baseline application and W4 native implementations are accepted. The real depth-1 experiment is complete and host-reviewed: 12 cases, 235 passing receipts, 21 pilot receipts reused, 135 verified archives and 1,081 signed contrasts. W4-48/49/50 are accepted. Fine-resolution planning remains a candidate; no fine experiment has run. The next work is to freeze the bounded plan, execute and audit matched depths, then decide supported claims. Original empirical and Unity-release gates remain separate.",
+    "current_summary":  "Baseline application and W4 native implementations are accepted. The real depth-1 experiment is complete and host-reviewed: 12 cases, 235 passing receipts, 21 pilot receipts reused, 135 verified archives and 1,081 signed contrasts. W4-48/49/50 are accepted. Fine-resolution planning remains a candidate; no fine experiment has run. The next work is to freeze the bounded plan, execute and audit matched depths, then decide supported claims. Original empirical and Unity-release gates remain separate. In parallel, the user authorized a separate opt-in Unity research viewer. W4-53 scopes that exposure; W4-54/55 implement import, daily playback, comparison and provenance exports; W4-56 verifies and packages the separate player. Original empirical promotion stays conditional.",
     "current_gates":  [
                           "W4-51: finalize the four-cell REF-D1S0/S1 depth-4/5 plan with pinned build, conservative storage assumptions and an explicit serial owner.",
                           "W4-52: measure the first fine cell before continuing within 10 GiB; audit only complete matched operands. No fine runs have started.",
-                          "W4-53: decide supported controlled findings; original empirical BIO and Unity promotion remain W4-31/32/35."
+                          "W4-53: decide supported controlled findings; original empirical BIO and Unity promotion remain W4-31/32/35.",
+                          "Parallel W4-54/55/56: implement and independently verify the admitted Unity research viewer while the external experiment retains native execution ownership."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -1945,7 +1946,7 @@
                                             "W4-31",
                                             "W4-37"
                                         ],
-                         "summary":  "Parent W4-06. If the promotion gate passes, expose the named profile and valid inputs in scenario editing, native execution, committed playback, comparison and provenance exports. Unity remains presentation and interaction; C++ owns biology. Next action: act on the explicit promotion verdict.",
+                         "summary":  "Original BIO promotion remains dependent on W4-31. Independent research-viewer work is now active under W4-54/55: display committed native research runs with their actual limitations. This does not claim biological improvement or replace existing F/B/S profiles.",
                          "gate":  "No unsupported UI promise; profile choice and units are clear, existing saved scenarios remain valid, read-only playback and export behavior pass."
                      },
                      {
@@ -2006,7 +2007,7 @@
                                             "W4-31",
                                             "W4-32"
                                         ],
-                         "summary":  "Parent W4-07 and final SP-07 gate. Verify the exact integrated native/Unity revision, scenario compatibility, player/export behavior and reproducible user guide. Keep the existing accepted baseline available. Next action: scope the release checks to the actual promoted changes.",
+                         "summary":  "Original integrated optional-profile release remains conditional on BIO promotion. W4-56 separately verifies/packages the admitted research viewer and preserves the accepted baseline player. Passing the viewer release gate does not close empirical validation or all of Wave 4.",
                          "gate":  "Reviewed artifact identities, required tests and guide agree; remaining empirical limitations are visible before Wave 4 is marked accepted.",
                          "links":  [
                                        {
@@ -2445,14 +2446,53 @@
                          "id":  "W4-53",
                          "wave":  "wave-4",
                          "title":  "Review controlled findings and scope any research-profile exposure",
-                         "status":  "planned",
-                         "owner":  "Independent scientific/claim reviewer and host",
+                         "status":  "active",
+                         "owner":  "Astra medium research-UI admission reviewer; host integration",
                          "depends_on":  [
                                             "W4-48",
                                             "W4-50"
                                         ],
-                         "summary":  "Accept a bounded controlled report, retain inconclusive/no-promotion, or recommend a separately admitted research-only UI contract. Any fine quantitative claim requires its exact audited W4-52 operands. Original BIO improvement and Unity release remain W4-31/32/35. A recommendation does not authorize or implement a new adapter.",
+                         "summary":  "User authorized parallel Unity/release work. The accepted coarse findings support an explicitly labelled research viewer independently of empirical promotion. Admission is defining native bundle import, immutable daily inventory/events, descriptive comparisons and provenance export. W4-54/55/56 track implementation and separate player acceptance; fine quantitative claims still require W4-52.",
                          "gate":  "Claim-by-claim evidence and limitations are explicit. Any subsequent research UI needs a new scope/labels/provenance and unit/graph/playback/export/legacy contract before implementation."
+                     },
+                     {
+                         "id":  "W4-54",
+                         "wave":  "wave-4",
+                         "title":  "Import native research runs and expose immutable daily data",
+                         "status":  "active",
+                         "owner":  "Sol medium — research adapter",
+                         "depends_on":  [
+                                            "W4-46",
+                                            "W4-53"
+                                        ],
+                         "summary":  "Implement bounded import of committed native plant/controlled bundles, stable organ identities, explicit mgDM/mgCH2O units, daily inventory/events, compatible descriptive comparisons and provenance exports. No biological stepping in C#.",
+                         "gate":  "Admitted format and units; malformed inputs rejected; immutable playback and independent expected-value/legacy managed checks pass."
+                     },
+                     {
+                         "id":  "W4-55",
+                         "wave":  "wave-4",
+                         "title":  "Add the opt-in Unity research viewer",
+                         "status":  "active",
+                         "owner":  "Sol medium — Unity workflow",
+                         "depends_on":  [
+                                            "W4-53",
+                                            "W4-54"
+                                        ],
+                         "summary":  "Provide native run import, day scrubbing, inventory/events, descriptive comparison and provenance export in a separate research workflow. Keep baseline F/B/S workflows available and show evidence limits. External native experiments retain their execution slot.",
+                         "gate":  "Functional Unity integration with clear units and provenance; playback does not advance biology; malformed import preserves current state; required editor/player checks pass."
+                     },
+                     {
+                         "id":  "W4-56",
+                         "wave":  "wave-4",
+                         "title":  "Verify and package the separate research viewer",
+                         "status":  "planned",
+                         "owner":  "Independent application verifier and release reviewer",
+                         "depends_on":  [
+                                            "W4-54",
+                                            "W4-55"
+                                        ],
+                         "summary":  "Verify exact integrated research viewer in an isolated Unity project/player, check import/playback/comparison/export against native artifacts, preserve baseline compatibility and package a separately identified build with a reproducible guide. No experiment reruns or scientific promotion implied.",
+                         "gate":  "Artifact identities, independent checks and guide agree; UI labels accurately separate imported model results from empirical/fine validation; existing release is preserved."
                      }
                  ]
 }
