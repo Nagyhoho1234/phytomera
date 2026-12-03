@@ -26,7 +26,8 @@ $leafNative = Join-Path 'out' ('public-leaf-' + [guid]::NewGuid().ToString('N'))
 python -m research.wave4.public_validation.leaf.witness --out $leafNative --msvc-root $leafMsvc --clang-root $leafClang
 if ($LASTEXITCODE -ne 0) { throw 'Leaf witness failed' }
 
-python -m research.wave4.public_validation.leaf.evaluate --literature-root $leafWork --native-out $leafNative --msvc-root $leafMsvc --clang-root $leafClang
+$leafResults = Join-Path $leafNative 'results'
+python -m research.wave4.public_validation.leaf.evaluate --literature-root $leafWork --native-out $leafNative --msvc-root $leafMsvc --clang-root $leafClang --out $leafResults
 if ($LASTEXITCODE -ne 0) { throw 'Leaf scoring failed' }
 
 $env:CROPSIM_LEAF_LITERATURE_WORK = $leafWork
@@ -35,7 +36,7 @@ $env:CROPSIM_LEAF_NATIVE_OUT = $leafNative
 python -m unittest research.wave4.public_validation.test_xlsx research.wave4.public_validation.leaf.test_leaf
 ```
 
-By default the scorer writes the five result files under this example directory. The raw accepted bundles and logs from the initial execution remain in the leaf worktree at `out/public-validation-leaf-native/`. Their content identities appear in the readback receipt. For extraction alone, run the source module with an explicit destination.
+The replay writes five result files under the private run directory. The copies of the observations, native readback, residuals and sensitivity summaries can be compared byte for byte with this example. The replay result envelope records artifact paths relative to the repository, so those paths reflect the replay directory. The raw accepted bundles and logs from the initial execution remain in the leaf worktree at `out/public-validation-leaf-native/`. Their content identities appear in the readback receipt. For extraction alone, run the source module with an explicit destination.
 
 ```powershell
 python -m research.wave4.public_validation.leaf.source --literature-root $leafWork --out out/leaf-observations.json
