@@ -1286,7 +1286,18 @@ summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
     for metric, unit in report["estimand_units"].items():
         rows = [r for r in report["refinement"] if r["metric"] == metric]
         parts.append(f'<details><summary>{html.escape(metric.replace("_", " "))} · {html.escape(unit)}</summary>')
-        parts.append('<div class="scroll">')
+        coarse = [
+            {"kind": "cell", "quantity": row["case_id"], "value": row["value"], "status": row["status"]}
+            for row in report["dat80_endpoints"] if row["depth"] == 1 and row["metric"] == metric
+        ] + [
+            {"kind": "contrast", "quantity": row["contrast"], "value": row["value"], "status": row["status"]}
+            for row in report["contrasts"] if row["depth"] == 1 and row["metric"] == metric
+        ]
+        if any(row["value"] is not None for row in coarse):
+            parts.append('<h3>Depth 1 exploration and regression</h3><div class="scroll">')
+            parts.append(table(("kind", "quantity", "value", "status"), coarse))
+            parts.append("</div>")
+        parts.append('<h3>Depth 4 and 5 refinement</h3><div class="scroll">')
         parts.append(table(("kind", "quantity", "depth4", "depth5", "signed_change_4_minus_5",
                             "absolute_change", "tolerance", "magnitude_pass", "depth4_direction",
                             "depth5_direction", "direction_pass", "direction_unresolved",

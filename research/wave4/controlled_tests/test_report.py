@@ -316,6 +316,14 @@ def test_missing_cells_receipt_escape_and_report_no_clobber(tmp_path, capsys):
     assert len(result["cells"]) == 36
     assert all(counts["inconclusive"] == 12 for counts in result["coverage_by_depth"].values())
     assert all(row["value"] is None for row in result["dat80_endpoints"])
+    observed = next(row for row in result["dat80_endpoints"]
+                    if row["depth"] == 1 and row["metric"] == "attached_structure_dm_mg")
+    contrast = next(row for row in result["contrasts"] if row["depth"] == 1 and row["metric"] == observed["metric"])
+    observed.update(value=1234.125, status="valid")
+    contrast.update(value=-27.625, status="valid")
+    rendered = report.report_html(result, {})
+    assert "Depth 1 exploration and regression" in rendered
+    assert "<td>1234.125</td>" in rendered and "<td>-27.625</td>" in rendered
     html = (output / "index.html").read_text(encoding="utf-8")
     assert "Synthetic demonstration" in html
     assert "no completed bundle evidence" in html
