@@ -26,3 +26,14 @@ For each active patch in each interval, the optical provider sums simultaneous d
 
 The accepted scope of the underlying contract is fixed one-sided lamina geometry, explicit broadband absorptance, direct directional light and opaque blockers. Centroid classification approximates partial shade at the recorded depth. The scenario fixes the optical scene and uses explicit opening deactivation. Published-run reproduction, spectral scattering, leaf expansion and whole-plant yield require further inputs or model work.
 
+
+## Findings on the corrected optical predicates
+
+The first correction, `e24ca787f1241993bb3d33781360ce3e87acbc11`, passed the two collinearity controls as receivers and blockers in four vertex orders. Sixteen invalid day-zero CLI invocations preserved an existing destination byte for byte. It returned exact zero for both tangent directions, retained positive irradiance for the four adjoining one-ULP directions and distinguished the exact blocker edge from samples on either side. It also rejected an unrepresentable nonzero normalized beam component. Against the 360-ray oracle its worst relative error fell to 4.45 × 10⁻¹⁶, rounded up.
+
+A separate grazing control uses receiver (0,−1,−1), (0,1,0), (0,0,1), ray (1,0,h), and an opaque face (0.5,−0.5,h), (1.5,−0.5,h), (1,0.5,h) with h=2⁻⁴⁷. The origin-to-light ray crosses the blocker interior at (1,0,h). Its physical travel distance is approximately one metre. The initial candidate incorrectly returned full irradiance. The correction returned zero.
+
+Two additional numerical controls identified remaining work on that first correction.
+
+- With A=(0,0,0), B=(4,7,9), C=(2.500001,1.3,1.00001029) and direction B+(0,0,2⁻³⁰), the scalar triple product is exactly (4Cᵧ−7Cₓ)2⁻³⁰ for the binary64 inputs. With absorptance 1 and normal beam PPFD 100, the observed PAR was 4.175049452875341 × 10⁻⁹. The independent value is 4.175040434339673 × 10⁻⁹. The relative discrepancy was 2.16 × 10⁻⁶ and increased to 0.0366 at an offset of 2⁻⁴⁴. The adaptive dot product needed to protect relative magnitude throughout the near-tangent range.
+- For one horizontal patch of unit absorptance, an overhead beam with PPFD 1 plus 32,768 overhead beams at 2⁻⁵³ have an exactly representable sum of 1+2⁻³⁸. Listing the bright beam first yielded 1.0, while listing it last produced the correct 1.000000000003638. The exact result is independent of beam order. This fixture uses 32,769 of the 16 million allowed patch/beam work units.
