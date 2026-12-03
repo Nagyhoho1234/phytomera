@@ -248,19 +248,24 @@ TEST_CASE("A2-012 fruit integrates the analytic active equivalent and nonlinear 
 
   request = control(17940, 18060);
   const double cap = .0000085575;
-  const double uncapped_at_age_zero = cap * std::exp(.1521); // tau * (300 h)^2
+  const double switch_minute = 18000.375;
+  const double switch_hour = switch_minute / 60;
+  const double uncapped_at_age_zero = cap * std::exp(tau * switch_hour * switch_hour);
   const double pressure = 2 * uncapped_at_age_zero / .000019942695652173913;
   set(request.synthetic_climate->xylem_potential_mpa, pressure);
+  auto probe = quiet;
+  probe.climate.xylem_potential_mpa = pressure;
+  near(evaluateFruitExchange(probe, switch_hour, {0}).per_minute.raw_advection_sucrose_g, cap);
   const auto switched = integrateConditionalFruit(request);
   check_result(request, switched);
-  CHECK(switched.records.at(59).exchange.advection_capped);
+  CHECK(switched.records.at(60).exchange.advection_capped);
   CHECK_FALSE(switched.records.at(61).exchange.advection_capped);
-  near(switched.records.at(60).exchange.per_minute.raw_advection_sucrose_g, cap);
   for (const auto& sample : switched.records) {
     const auto raw = uncapped_at_age_zero * gaussian_minutes(299, sample.minute / 60.0);
-    const auto accepted = sample.minute <= 18000
+    const auto accepted = sample.minute <= switch_minute
                             ? cap * (sample.minute - 17940)
-                            : cap * 60 + uncapped_at_age_zero * gaussian_minutes(300, sample.minute / 60.0);
+                            : cap * (switch_minute - 17940) +
+                                  uncapped_at_age_zero * gaussian_minutes(switch_hour, sample.minute / 60.0);
     near(sample.cumulative.raw_advection_sucrose_g, raw, 3e-11);
     near(sample.cumulative.accepted_advection_sucrose_g, accepted, 3e-11);
     near(sample.cumulative.rejected_advection_sucrose_g, raw - accepted, 3e-11);
