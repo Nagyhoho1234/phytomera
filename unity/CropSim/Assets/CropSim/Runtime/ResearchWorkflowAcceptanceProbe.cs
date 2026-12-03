@@ -71,6 +71,11 @@ namespace CropSim.Runtime
                              document = Object.FindFirstObjectByType<SimulationController>()?.GetComponent<UIDocument>();
                              return document?.rootVisualElement?.Q<Button>("open-research") != null;
                          }, "the production document")) yield return frame;
+            if (task == "ordinary-render")
+            {
+                foreach (var frame in ObserveOrdinaryRender(document, output)) yield return frame;
+                yield break;
+            }
             var ui = new Journey(document, output, fixtures);
             ui.OpenResearch();
             if (requireBundledStartup)
@@ -90,6 +95,84 @@ namespace CropSim.Runtime
                 _ => throw new ArgumentException($"Unknown Research workflow acceptance case: {task}")
             };
             foreach (var frame in journey) yield return frame;
+        }
+
+        [Serializable]
+        sealed class StartupObservation
+        {
+            public string adapter, graphicsApi, source, storedSha256, payloadSha256, modelProfile, stateHash;
+            public int screenWidth, screenHeight, profileVersion, displayedDat = -1, committedDat = -1, width, height;
+            public bool researchPanelVisible, viewportVisible, imageVisible, hasPanelTarget, hasExistingPlantTarget;
+            public Rect viewportBounds, imageBounds;
+            public double nonBackgroundFraction;
+        }
+
+        static IEnumerable ObserveOrdinaryRender(UIDocument document, string output)
+        {
+            Require(!Application.isBatchMode, "The passive startup observer requires ordinary non-batch initialization.");
+            var observation = new StartupObservation
+            {
+                adapter = SystemInfo.graphicsDeviceName,
+                graphicsApi = SystemInfo.graphicsDeviceType.ToString(),
+            };
+            string path = Path.Combine(output, "ordinary-startup-observation.json");
+            float deadline = Time.realtimeSinceStartup + 40;
+            try
+            {
+                while (Time.realtimeSinceStartup < deadline)
+                {
+                    var panel = document.rootVisualElement.Q<ResearchPanel>("research-panel");
+                    var run = panel?.RunFor(0);
+                    var viewport = panel?.Viewport;
+                    var image = viewport?.Q<Image>("research-plant-image");
+                    var target = image?.image as RenderTexture;
+                    observation.screenWidth = Screen.width;
+                    observation.screenHeight = Screen.height;
+                    observation.displayedDat = panel?.Day ?? -1;
+                    observation.committedDat = run?.Metadata.CommittedDay ?? -1;
+                    observation.source = panel?.PathFor(0);
+                    observation.modelProfile = run?.Metadata.ModelProfile;
+                    observation.profileVersion = run?.Metadata.ProfileVersion ?? 0;
+                    observation.storedSha256 = run?.Metadata.FileSha256;
+                    observation.payloadSha256 = run?.Metadata.PayloadSha256;
+                    observation.stateHash = run != null ? run.Days[Math.Min(run.Metadata.CommittedDay, panel.Day)].StateHash : null;
+                    observation.researchPanelVisible = panel != null && panel.visible && panel.resolvedStyle.display == DisplayStyle.Flex;
+                    observation.viewportVisible = viewport != null && viewport.visible;
+                    observation.imageVisible = image != null && image.visible && image.resolvedStyle.display == DisplayStyle.Flex;
+                    observation.viewportBounds = viewport?.worldBound ?? default;
+                    observation.imageBounds = image?.worldBound ?? default;
+                    observation.hasPanelTarget = document.panelSettings.targetTexture != null;
+                    observation.hasExistingPlantTarget = target != null && target.IsCreated();
+                    observation.width = target?.width ?? 0;
+                    observation.height = target?.height ?? 0;
+                    if (observation.displayedDat == 80 && observation.committedDat == 80 && observation.researchPanelVisible &&
+                        observation.viewportVisible && observation.imageVisible && observation.hasExistingPlantTarget &&
+                        !observation.hasPanelTarget && observation.viewportBounds.width > 0 && observation.viewportBounds.height > 0 &&
+                        observation.imageBounds.width > 0 && observation.imageBounds.height > 0)
+                    {
+                        Require(observation.storedSha256 == "c5d75d24ae15394bf9718b0a2fa11c3193ed8801d20fa63ae0a06290c5fc5c91",
+                            "Ordinary startup selected a different bundle from the shipped demonstration.");
+                        var read = AsyncGPUReadback.Request(target, 0, TextureFormat.RGBA32);
+                        while (!read.done && Time.realtimeSinceStartup < deadline) yield return null;
+                        Require(read.done && !read.hasError, "Ordinary startup GPU readback failed.");
+                        var pixels = read.GetData<Color32>();
+                        Require(pixels.Length > 0, "Ordinary startup GPU readback returned no pixels.");
+                        var corner = pixels[0];
+                        int colored = 0;
+                        for (int i = 0; i < pixels.Length; ++i)
+                        {
+                            var pixel = pixels[i];
+                            if (Math.Abs(pixel.r - corner.r) + Math.Abs(pixel.g - corner.g) + Math.Abs(pixel.b - corner.b) > 30)
+                                ++colored;
+                        }
+                        observation.nonBackgroundFraction = (double)colored / pixels.Length;
+                        if (observation.nonBackgroundFraction > 0.01) yield break;
+                    }
+                    yield return null;
+                }
+                throw new InvalidOperationException("Ordinary automatic DAT 80 startup did not draw a nonblank existing plant target.");
+            }
+            finally { File.WriteAllText(path, JsonUtility.ToJson(observation, true)); }
         }
 
         sealed class Journey
