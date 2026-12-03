@@ -1,0 +1,64 @@
+# Controlled tooling interface v1
+
+Frozen before implementation, 2026-12-03. Coordinator baseline: main a5ee0f5.
+Standard library Python; no native execution is authorized in this assignment.
+
+## Ownership
+
+A owns controlled_cases.py, controlled_tests/test_cases.py and W4_CONTROLLED_CASES_TOOLING.md.
+B owns controlled_runner.py, controlled_tests/test_runner.py and W4_CONTROLLED_RUNNER_TOOLING.md.
+C owns controlled_report.py, controlled_tests/test_report.py and W4_CONTROLLED_REPORT_TOOLING.md.
+Coordinator owns this file, CONTROLLED_TOOLING_README.md and W4_CONTROLLED_TOOLING.md.
+All code/test paths above are under research/wave4; handoffs are under docs/handoffs.
+Additional fixture files, if required, are reserved exclusively under controlled_tests/fixtures_a,
+controlled_tests/fixtures_b or controlled_tests/fixtures_c for their corresponding worker.
+No package initializer or shared production changes.
+
+## Case manifest (controlled-cases-1)
+
+Generator emits manifest.json with schema_version="controlled-cases-1", base_file_sha256,
+base_revision, synthetic=false, and cases (list). Each descriptor has case_id,
+depth (integer), input_path (POSIX relative to manifest directory), input_raw_sha256,
+demand_rule, source_rule. A case is identified scientifically by case_id; the numerical
+identity additionally includes depth, input bytes and actual build. Generator API:
+generate_cases(base_path, output_root, case_ids=None, depths=(1,4,5)) -> manifest dict.
+CLI: --base PATH --out NEW_ROOT [--cases ID ...] [--depths 1 4 5].
+Do not equate Python JSON encoding with the native parsed-object digest.
+
+## Receipt (controlled-run-receipt-1)
+
+Each immutable receipt is a JSON object with schema_version="controlled-run-receipt-1",
+run_id, synthetic (boolean), case_id, depth, input_raw_sha256, case_sha256
+(native digest or null), build (object: executable_sha256, source_revision, compiler,
+plus available native metadata), mode, target_day, committed_day (integer or null),
+status (planned/running/completed/failed/interrupted), validation
+(object: status pending/valid/invalid/inconclusive, checks list), errors (list of
+objects with code and message), artifacts (object keyed by role; values have path,
+sha256, size_bytes). Paths are POSIX relative to the experiment root; reject escape
+or unsafe aliasing. Process details include command, exit_code, elapsed_seconds,
+stdout/stderr artifact roles. Completion alone never implies validation.
+
+Manifest schema_version="controlled-experiment-1" has synthetic, build, cases
+(original descriptors), runs (receipt relative paths or planned run descriptors).
+Runner API plan_experiment(input_root, cases=None, depths=None, **options) -> dict;
+CLI --input-root PATH --out NEW_ROOT [--exe PATH --source-revision REV --compiler NAME]
+[--cases ID ...] [--depths 1 4 5] [--dry-run]. Resume is explicit --resume and must
+rehash artifacts and enforce case/build identity. Native acceptance remains external.
+
+## Report
+
+Report CLI: --manifest EXPERIMENT_MANIFEST --out NEW_ROOT.
+Read receipt paths from runs, verify artifacts, extract one bundle at a time.
+Native bundle schema is the staged controlled-run-1, not a fictional summary.
+Report may expose an explicit synthetic fixture API but labels every synthetic result.
+Failed integrity/accounting/preflight/replay is invalid; missing evidence is
+inconclusive. Missing values remain null, never zero. Full-bundle checks and synthetic
+summary arithmetic checks have separate coverage. Report output: standalone HTML,
+CSV and JSON; 23 signed contrasts per estimand/depth and exact contract refinement.
+
+## Integration rule
+
+Workers can propose additive interface amendments through messages; coordinator edits
+this file and informs all workers. No silent divergent schemas. Each worker reads
+the full assignment and scientific contracts and cross-reviews another worker's
+interface and negative tests without editing the other worker's files.
