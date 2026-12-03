@@ -1,13 +1,13 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T07:39:40.3065896+01:00",
-    "source_revision":  "Research viewer tested/released 55abcd8; native f853d0e; depth-1 experiment f7724f1 accepted",
+    "updated_at":  "2026-12-03T07:58:33.3256558+01:00",
+    "source_revision":  "3D player72a4cad; depth4 delivery54070d1 / host63d3c35; native f853d0e",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The native research components, coarse experiment and initial data viewer are accepted. User feedback exposed a missing expected 3D plant view and poor button contrast. W4-57/58/59 now implement committed-state 3D, readable controls and a useful complete example, followed by actual offscreen-rendered verification and a rebuilt player. External fine experiments remain independently owned.",
+    "current_summary":  "The Research player now opens a visible3D plant from the complete80day example with readable controls; rendered and standalone acceptance passed. Depth1 and all12 depth4 experiment cases are accepted. Depth5 is not run, and the observed sign reversal prevents treating the coarse direction as stable. Original empirical promotion remains conditional.",
     "current_gates":  [
-                          "W4-57/58/59: deliver the requested 3D research plant and readable controls, verify actual offscreen renders, rebuild and launch the corrected player.",
-                          "W4-51/52: review the external fine campaign independently; preserve empirical BIO promotion gates W4-31/32/35."
+                          "W4-51/52: plan and execute the remaining depth5 operands, then review matched4/5 magnitude, direction and event histories.",
+                          "Original empirical BIO promotion remains W4-31/32/35; research scenario execution and large-fine-bundle support remain separate scope."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -17,8 +17,8 @@
                      ],
     "references":  [
                        {
-                           "href":  "file:///E:/cropsim_wt/w4-research-viewer-tests/out/55abcd8/players/research-il2cpp/CropSim.exe",
-                           "label":  "Launch Windows research viewer (IL2CPP)"
+                           "href":  "file:///E:/cropsim_wt/research-visual-acceptance/out/release/CropSim-Research/CropSim.exe",
+                           "label":  "Launch 3D Research player"
                        },
                        {
                            "href":  "W4_RESEARCH_VIEWER_GUIDE.md",
@@ -180,7 +180,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Native research capabilities, twelve-case depth-1 experiment and separate Unity research viewer are accepted. External fine experiments and host interpretation remain active. Source-specific empirical and original biological promotion gates remain open.",
+                      "summary":  "Native research capabilities, full depth1/depth4 campaigns and the corrected3D Unity research viewer are accepted. Depth5 refinement, named empirical inputs and original BIO promotion remain open.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -567,7 +567,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "Accepted native physiology/research components now have a separate verified Unity results viewer with Windows Mono and IL2CPP packages. Coarse experiment and viewer acceptance are complete. Fine validation, empirical inputs and original BIO promotion retain their named gates.",
+                         "summary":  "Accepted native physiology/research components have a verified3D Unity results viewer with a ready80day example and readable controls. Complete depth1/depth4 results are accepted. Depth5 and original empirical promotion retain separate gates.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -827,6 +827,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 07:58 +01:00",
+                           "title":  "3D plant and contrast corrected; depth4 campaign accepted",
+                           "summary":  "Verified actual offscreen-rendered plant, control contrast, playback and packaged launch.49 managed,35 Unity and20 player checks passed. Independently accepted complete depth4 experiment;5 remains unrun."
+                       },
                        {
                            "date":  "2026-12-03 07:30 +01:00",
                            "title":  "Unity research viewer accepted and packaged",
@@ -2325,7 +2330,7 @@
                                             "W4-45",
                                             "W4-46"
                                         ],
-                         "summary":  "Parent experiment: W4-48 tooling, W4-49 actual pilot and W4-50 twelve-case coarse results are accepted. All 235 receipts passed, with 1,081 audited signed contrasts and 21 pilot receipts reused. W4-51 fine plan is a candidate; W4-52 has not run and W4-53 claim decision remains open. Coarse completion does not close the original all-case refinement requirement.",
+                         "summary":  "Parent experiment: depth1 and complete depth4 campaign are accepted, with all12cases per depth. The depth4 LOD source effect at D1 reverses sign versus depth1. Depth5 has not run, so original matched4/5 refinement decisions remain inconclusive. W4-51 plans remaining work; W4-52 completes it. Separate research UI is delivered.",
                          "gate":  "Accepted exact tooling and actual audited cases/contrasts, with complete original depth-4/5 operand coverage for any all-case refinement claim. Resource-limited or untested operands stay inconclusive; empirical/Unity promotion remains separate.",
                          "links":  [
                                        {
@@ -2432,25 +2437,25 @@
                      {
                          "id":  "W4-51",
                          "wave":  "wave-4",
-                         "title":  "Freeze a bounded matched fine-resolution batch",
-                         "status":  "candidate",
+                         "title":  "Plan the remaining matched depth-5 validation",
+                         "status":  "planned",
                          "owner":  "Experiment planner and host reviewer",
                          "depends_on":  [
-                                            "W4-50"
+                                            "W4-60"
                                         ],
-                         "summary":  "The original four-cell proposal remains pending host operational reconciliation. Meanwhile the independently managed external branch advanced to 5a8efe7 and reports a verified depth-4 pilot plus a parallel campaign. Inspect its final assignment, build pins, storage controls and coverage before accepting an operational gate here. Preserve the frozen scientific criteria.",
-                         "gate":  "Reviewable exact case/depth list, complete contrast operands, evidence custody and measured resource plan fit the assigned constraints before execution."
+                         "summary":  "Use accepted depth4 measurements and evidence to define the remaining depth5 operands, concurrency, storage headroom and execution ownership. The original four-cell proposal is superseded by completed all-case depth4 work. Include the sign-reversed LOD comparison when scoping conclusions; keep coefficients and thresholds fixed.",
+                         "gate":  "Named depth5 inputs and complete required operands, pinned runtime, bounded resource plan and evidence ownership before execution; no parameter or tolerance tuning."
                      },
                      {
                          "id":  "W4-52",
                          "wave":  "wave-4",
-                         "title":  "Execute and review matched fine-depth results",
-                         "status":  "active",
+                         "title":  "Complete and review matched depth-4/5 refinement",
+                         "status":  "planned",
                          "owner":  "External experiment coordinator; host evidence acceptance pending",
                          "depends_on":  [
                                             "W4-51"
                                         ],
-                         "summary":  "External experiment execution is active. Branch 5a8efe7 includes a reported depth-4 REF-D1S1 pilot (21 receipts) and streamed readback at 00827ec; full campaign and depth-4/5 claim acceptance are not yet reviewed here. The prior coarse-only snapshot is historical. Keep physical evidence, complete matched operands and distinct invalid/sensitive/inconclusive classifications.",
+                         "summary":  "Depth4 is complete and host-accepted at W4-60. Depth5 has zero executed cases. All1,645 prescribed refinement decisions remain inconclusive until the relevant depth5 operands and independent checks exist. The accepted1-to4 comparison reports sensitivity, not convergence.",
                          "gate":  "Actual complete matched operands support only their named conclusions; invalid, resolution-sensitive and inconclusive outcomes remain distinct."
                      },
                      {
@@ -2561,38 +2566,104 @@
                          "id":  "W4-57",
                          "wave":  "wave-4",
                          "title":  "Display the committed research plant in 3D",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Sol medium — research plant geometry and renderer",
                          "depends_on":  [
                                             "W4-54"
                                         ],
-                         "summary":  "User explicitly requested the missing 3D plant. Use committed native stem dimensions and leaf areas with stable graph attachment and recorded daily states. Add orbit/zoom and proper framing. Fruit/support shapes remain documented illustrations; no C# growth or changes to native experiments.",
-                         "gate":  "Actual modeled plant visible; native dimensions/areas and parent attachment verified, removed organs disappear at the right DAT, immutable playback and scientific scope preserved."
+                         "summary":  "Accepted 3D research plant at tested72a4cad: committed native stem dimensions and leaf areas, stable graph attachment, recorded removal, orbit/zoom and consistent playback scale. Fruit size illustrates dry mass; truss/root shapes are declared illustrations. Rendering does not advance biology.",
+                         "gate":  "Actual modeled plant visible; native dimensions/areas and parent attachment verified, removed organs disappear at the right DAT, immutable playback and scientific scope preserved.",
+                         "links":  [
+                                       {
+                                           "href":  "W4_RESEARCH_VIEWER_GUIDE.md",
+                                           "label":  "3D viewer guide"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_RESEARCH_VISUAL_ACCEPTANCE.md",
+                                           "label":  "Rendered and player acceptance"
+                                       },
+                                       {
+                                           "href":  "science/W4_RESEARCH_GEOMETRY_CONTRACT.md",
+                                           "label":  "Geometry scope"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-58",
                          "wave":  "wave-4",
                          "title":  "Fix control contrast and make Research useful on opening",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Sol medium — Research layout and theme",
                          "depends_on":  [
                                             "W4-55"
                                         ],
-                         "summary":  "Replace inherited light-text/light-button styling with explicit readable control states. Use a dominant 3D viewport with a compact data sidebar. Provide a one-click complete accepted 80-day depth-1 example with clear provenance; preserve import and baseline workflows.",
-                         "gate":  "Readable normal/hover/focus/disabled controls, nonempty useful initial workflow, layout fits tested windows, sample lineage and metrics preserved."
+                         "summary":  "Accepted readable control theme and dominant 3D viewport with compact data sidebar. Normal packaged launch opens the verified complete80day depth1 example. Actual enabled/disabled/focus controls passed rendered contrast checks at960x720,1280x720 and1920x1080.",
+                         "gate":  "Readable normal/hover/focus/disabled controls, nonempty useful initial workflow, layout fits tested windows, sample lineage and metrics preserved.",
+                         "links":  [
+                                       {
+                                           "href":  "W4_RESEARCH_VIEWER_GUIDE.md",
+                                           "label":  "3D viewer guide"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_RESEARCH_VISUAL_ACCEPTANCE.md",
+                                           "label":  "Rendered and player acceptance"
+                                       },
+                                       {
+                                           "href":  "science/W4_RESEARCH_GEOMETRY_CONTRACT.md",
+                                           "label":  "Geometry scope"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-59",
                          "wave":  "wave-4",
                          "title":  "Verify rendered Research UI and release the corrected player",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Sol medium — independent visual and player acceptance",
                          "depends_on":  [
                                             "W4-57",
                                             "W4-58"
                                         ],
-                         "summary":  "Check actual UI and 3D RenderTexture output, control contrast, framing, day scrubbing, event removals and baseline compatibility. Build a separately identified player with the full example and launch it for user review. Screen captures are prohibited; use offscreen rendering only.",
-                         "gate":  "Reviewed offscreen rendered views and meaningful interaction/data checks pass on the exact built source; previous release preserved."
+                         "summary":  "Accepted and launched corrected Windows IL2CPP release72a4cad.49 managed,35 Unity,10 Research player and10 baseline player checks passed. Actual GPU offscreen UI/plant renders checked;1,572 baseline hashes and212 saved-run continuation rows matched. ZIP/manifest identities retained, previous releases preserved.",
+                         "gate":  "Reviewed offscreen rendered views and meaningful interaction/data checks pass on the exact built source; previous release preserved.",
+                         "links":  [
+                                       {
+                                           "href":  "W4_RESEARCH_VIEWER_GUIDE.md",
+                                           "label":  "3D viewer guide"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_RESEARCH_VISUAL_ACCEPTANCE.md",
+                                           "label":  "Rendered and player acceptance"
+                                       },
+                                       {
+                                           "href":  "science/W4_RESEARCH_GEOMETRY_CONTRACT.md",
+                                           "label":  "Geometry scope"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-60",
+                         "wave":  "wave-4",
+                         "title":  "Accept the complete depth-4 campaign and descriptive comparison",
+                         "status":  "accepted",
+                         "owner":  "External experiment team; Astra medium host review",
+                         "depends_on":  [
+                                            "W4-46",
+                                            "W4-48",
+                                            "W4-50"
+                                        ],
+                         "summary":  "Delivery54070d1 and host review63d3c35 accepted:12 complete80day cases,239 physical executions,235 canonical receipts,139 physical gzip archives.9 workers stayed below sampled4.87GB peak under10GiB. LOD source contrast at D1 changes from+89.242011 to−695.753454mg attached-plus-removed fruit structural DM/plant. Integrated tooling checks75passed plus78subtests.",
+                         "gate":  "Traceable executed evidence and descriptive changes independently checked. Depth5 not run; no depth4/5 stability or empirical validation claim.",
+                         "links":  [
+                                       {
+                                           "href":  "handoffs/W4_CONTROLLED_DEPTH4_HOST_REVIEW.md",
+                                           "label":  "Host depth4 review"
+                                       },
+                                       {
+                                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth4-execution-20261203/report/index.html",
+                                           "label":  "Actual depth4 report"
+                                       }
+                                   ]
                      }
                  ]
 }

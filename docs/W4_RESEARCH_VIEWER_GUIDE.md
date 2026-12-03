@@ -2,6 +2,8 @@
 
 Research opens committed Twiggy Red whole-plant and controlled outputs from the native CropSim CLI. It displays modeled structural dry matter and carbohydrate bookkeeping under the recorded forcing. The viewer checks the structure and consistency of imported records for display. The source bundle retains the full native diagnostics. [Research playback contract](science/W4_RESEARCH_UI_CONTRACT.md)
 
+[Launch the corrected Windows 3D player](<E:/cropsim_wt/research-visual-acceptance/out/release/CropSim-Research/CropSim.exe>) · [Downloadable ZIP](<E:/cropsim_wt/research-visual-acceptance/out/release/CropSim-Research-Windows-x64.zip>) · [Rendered acceptance](handoffs/W4_RESEARCH_VISUAL_ACCEPTANCE.md)
+
 Keep the Windows executable beside its data and `examples` directories. Opening the packaged player normally loads the included depth-1 `CTRLPLANT-REF-D1S1` controlled run. It contains every committed snapshot from DAT 0 through DAT 80. [Example provenance](handoffs/W4_RESEARCH_VIEWER_USABILITY.md#bundled-example)
 
 ## Open and play a run
