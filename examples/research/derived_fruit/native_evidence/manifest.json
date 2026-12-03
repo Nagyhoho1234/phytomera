@@ -1,0 +1,613 @@
+{
+  "builds": {
+    "ci-clang-release": {
+      "address_sanitizer": {},
+      "binary_sha256": "095c2489b4889e8b559a0353fd842bf48b56eb8626c3154478e4367896cf8096",
+      "build_cache": [
+        "CMAKE_CXX_COMPILER:STRING=C:/Program Files/LLVM/bin/clang-cl.exe",
+        "CMAKE_C_COMPILER:STRING=C:/Program Files/LLVM/bin/clang-cl.exe",
+        "CMAKE_MAKE_PROGRAM:FILEPATH=C:/Users/admin/AppData/Roaming/Python/Python311/Scripts/ninja.exe",
+        "CMAKE_TOOLCHAIN_FILE:FILEPATH=C:/Program Files/Microsoft Visual Studio/18/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "CROPSIM_ASAN:BOOL=OFF",
+        "CROPSIM_BUILD_SUFFIX:STRING=",
+        "CROPSIM_BUILD_TESTS:BOOL=ON",
+        "CROPSIM_LASZIP_INCLUDE:PATH=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed/x64-windows-static/include",
+        "CROPSIM_LASZIP_LIB:FILEPATH=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed/x64-windows-static/debug/lib/laszip3.lib",
+        "CROPSIM_WERROR:BOOL=ON",
+        "CROPSIM_WITH_EMBREE:BOOL=ON",
+        "CROPSIM_WITH_LASZIP:BOOL=ON",
+        "CROPSIM_WITH_TRACY:BOOL=OFF",
+        "VCPKG_HOST_TRIPLET:UNINITIALIZED=x64-windows",
+        "VCPKG_INSTALLED_DIR:PATH=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed",
+        "VCPKG_INSTALL_OPTIONS:STRING=--x-buildtrees-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/buildtrees;--x-packages-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/packages;--downloads-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/downloads",
+        "VCPKG_MANIFEST_FEATURES:UNINITIALIZED=tests",
+        "VCPKG_TARGET_TRIPLET:STRING=x64-windows-static",
+        "cropsim_BINARY_DIR:STATIC=E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-clang",
+        "cropsim_IS_TOP_LEVEL:STATIC=ON",
+        "cropsim_SOURCE_DIR:STATIC=E:/cropsim_wt/derived-fruit-native-candidate",
+        "CMAKE_GENERATOR:INTERNAL=Ninja Multi-Config"
+      ],
+      "build_record_sha256": "f04fb3d6c1429c0c7b35198ae4a973c2f4a6cc14e25bc170c9c840db0546e5b0",
+      "cmake": "cmake version 4.4.4",
+      "companion_artifacts": [
+        {
+          "path": "E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-clang/bin/Release/cropsim_native.dll",
+          "sha256": "cae08fdb1a5d1e1df036ce90d327673f381668bef35542ae0bafed33934862fa"
+        },
+        {
+          "path": "E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-clang/bin/Release/cropsim_tests.exe",
+          "sha256": "7d61fb53746d11678a282d4f25f5080a2b3b2172fae816d6ab6e10d645856f9c"
+        },
+        {
+          "path": "E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-clang/bin/Release/cropsim_capi_tests.exe",
+          "sha256": "0acd2aeeab902004aff46041c2d583388d5db47f4c633d6463c4b02e43274483"
+        }
+      ],
+      "compile_commands": "E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-clang/compile_commands.json",
+      "compile_commands_sha256": "ee5ead795eb3d6dd5704fc64c15e0eeee2f776f8ff9c28a1c8b9f77c4e04f22a",
+      "compiler": "clang-cl 23.1.7",
+      "configuration": "Release",
+      "dependency_registry": "d7174ea7ca8398c3aa270ce7d8e48470913fd71b",
+      "executable": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\build\\ci-clang\\bin\\Release\\cropsim.exe",
+      "id": "ci-clang-release",
+      "installed_package_status_sha256": "e8cda22c0c2d8a63170d2dd23aec71ee212deee65244163b888b9c8e29de0895",
+      "manifest_installation": "E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed",
+      "observed_version": {
+        "abi": "0.1",
+        "build_type": "Release",
+        "compiler": "clang-cl 23.1.7",
+        "core_version": "0.1.0",
+        "cxx_standard": 202002,
+        "features": {
+          "asan": false,
+          "embree": true,
+          "laszip": true,
+          "tracy": false
+        },
+        "git_dirty": false,
+        "git_hash": "9fb08061e506",
+        "schemas": {
+          "crop_template": "0.3"
+        },
+        "toolchain": "clang"
+      },
+      "packages": [
+        "Package: vcpkg-cmake-config, Version: 2026-07-21, Architecture: x64-windows",
+        "Package: vcpkg-cmake, Version: 2026-11-09, Architecture: x64-windows",
+        "Package: cli11, Version: 2.7.2, Architecture: x64-windows-static",
+        "Package: embree, Version: 4.5.0, Architecture: x64-windows-static",
+        "Package: fmt, Version: 12.2.1, Architecture: x64-windows-static",
+        "Package: glm, Version: 1.0.3, Architecture: x64-windows-static",
+        "Package: nlohmann-json, Version: 3.12.0, Port-Version: 2, Architecture: x64-windows-static",
+        "Package: json-schema-validator, Version: 2.4.0, Architecture: x64-windows-static",
+        "Package: laszip, Version: 3.5.0, Port-Version: 1, Architecture: x64-windows-static",
+        "Package: miniz, Version: 3.1.2, Architecture: x64-windows-static",
+        "Package: spdlog, Version: 1.17.0, Port-Version: 1, Architecture: x64-windows-static",
+        "Package: tl-expected, Version: 1.3.1, Architecture: x64-windows-static",
+        "Package: xxhash, Version: 0.8.4, Architecture: x64-windows-static",
+        "Package: yaml-cpp, Version: 0.9.0, Port-Version: 1, Architecture: x64-windows-static",
+        "Package: catch2, Version: 3.16.1, Architecture: x64-windows-static",
+        "Package: vcpkg-boost, Version: 2026-08-21, Port-Version: 1, Architecture: x64-windows",
+        "Package: boost-uninstall, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-cmake, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-headers, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-config, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-assert, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-throw-exception, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-type-traits, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-preprocessor, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-io, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-core, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-utility, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-predef, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-winapi, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-mp11, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-variant2, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-compat, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-system, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-integer, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-describe, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-container-hash, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-dynamic-bitset, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-random, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-move, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-intrusive, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-container, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-lexical-cast, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-concept-check, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-math, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-multiprecision, Version: 1.92.0, Architecture: x64-windows-static"
+      ],
+      "passes": [
+        {
+          "command": "cmake --preset ci-clang -B \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-clang\" -DVCPKG_INSTALLED_DIR=\"E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed\" \"-DVCPKG_INSTALL_OPTIONS=--x-buildtrees-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/buildtrees;--x-packages-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/packages;--downloads-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/downloads\"",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/ci-clang-configure.log",
+          "log_sha256": "c21b400687dcd16404fd433790ad7a3fbde99060d7566a8845c10f7f136e92a9",
+          "pass": "configure",
+          "result": []
+        },
+        {
+          "command": "cmake --build \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-clang\" --config Release --parallel 4",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/ci-clang-all.log",
+          "log_sha256": "28d650119d570bd8d763913a4df0a0934db9215c3e698f6cc3f1c5236450b5d0",
+          "pass": "all",
+          "result": []
+        },
+        {
+          "command": "ctest --test-dir \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-clang\" -C Release --output-on-failure --no-tests=error --parallel 1",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/ci-clang-ctest.log",
+          "log_sha256": "f74be3a81ddee8a60039c6105069a9f280fc8cd13d18084645bdd95fd6beadd5",
+          "pass": "ctest",
+          "result": [
+            "100% tests passed out of 209"
+          ]
+        }
+      ],
+      "source": {
+        "revision": "9fb08061e506f8506f208c44fc0509448b5a5e40",
+        "sha256": {
+          "CMakeLists.txt": "29078fb29ee78760a46dff5ac3dd5d041d4639fb99f833439be1e1dd53b637cb",
+          "CMakePresets.json": "eac68547f8bac29a6cf61b5d58659b2e2474e1b8cec507459d8549cd58499892",
+          "cli/CMakeLists.txt": "a4bfec34ec71e085eb3a8de0bf481628bed460b1e770dad98269ffa8fc00fccc",
+          "cli/src/cmd_derived_fruit.cpp": "7be7b7f7a8b0e6dde254f774a08ef1a51e019225244821512e846f5788334188",
+          "cli/src/main.cpp": "4445a83989ba02684c4984062c106636aa30536ff2c657fa8cf5a6f1d2b5134f",
+          "cmake/Version.cmake": "934dc7892f11216b3b7da424783ed5a984b868a842366bd19e212de88028e68a",
+          "cmake/version.hpp.in": "971307d80b88ac6943372b1ba6c8a9990313d93ca0c10edec5a792a0a4090d17",
+          "core/CMakeLists.txt": "c05b300cc59c21cfdb2bc12d90465850d8c91e6c604008274fbdc5d6117627ae",
+          "core/include/cropsim/research/derived_fruit.hpp": "66ec54f9eeedc58d8b6cc3c047c97810ea8ec99b37ed3a43e0a511e29f4e8949",
+          "core/include/cropsim/research/derived_fruit_io.hpp": "8c77617b1a0483259771f794f6df50f130709699104b0e7a66594e30ee3202d3",
+          "core/src/research/derived_fruit.cpp": "e99daff1d1f16248235d12d752ef01ed96412a4d8b4ae9202287ca20bb49c89f",
+          "core/src/research/derived_fruit_certified.hpp": "33c5507425fa561400b35a2d6e1ca9db8dd92a0be40de72e3c685862b34395f8",
+          "core/src/research/derived_fruit_io.cpp": "bb65f8fe0a904880b44ca1a8d48fc4179111db3f8694c3b30688c9b979509024",
+          "tests/CMakeLists.txt": "9d7cc872d776cdc11af164b7a89b498a3773d065fe839c52382cc6c9d65011ba",
+          "vcpkg-configuration.json": "06bf4d07f4945a83cc5c4deba0e34ca892a32da1d0a3848aa10893c7fda40f22",
+          "vcpkg.json": "055815c9acf034a8ff5305ad52c5ecbf3a3964ff98be11c135b69ed75ca86b7e"
+        }
+      },
+      "source_revision": "9fb08061e506f8506f208c44fc0509448b5a5e40",
+      "vcpkg_client_path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\vcpkg/vcpkg.exe",
+      "vcpkg_client_sha256": "13b8175e99a884c5ad34249218754b45541a1a63f216e92603aee57a285ac741",
+      "vcpkg_client_version": "vcpkg package management program version 2026-07-27-98d7cb0cf1f4686a3e43aa5672b6230c1d56bce8",
+      "vcpkg_toolchain": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake"
+    },
+    "ci-msvc-release": {
+      "binary_sha256": "a13a74a2bd8e02ea8e4623c9e6f5f4b006db68ace2e296833eb29ada19e4a7a7",
+      "build_cache": [
+        "CMAKE_CXX_COMPILER:UNINITIALIZED=cl",
+        "CMAKE_C_COMPILER:UNINITIALIZED=cl",
+        "CMAKE_MAKE_PROGRAM:FILEPATH=C:/Users/admin/AppData/Roaming/Python/Python311/Scripts/ninja.exe",
+        "CMAKE_TOOLCHAIN_FILE:FILEPATH=C:/Program Files/Microsoft Visual Studio/18/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "CROPSIM_ASAN:BOOL=OFF",
+        "CROPSIM_BUILD_SUFFIX:STRING=",
+        "CROPSIM_BUILD_TESTS:BOOL=ON",
+        "CROPSIM_LASZIP_INCLUDE:PATH=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed/x64-windows-static/include",
+        "CROPSIM_LASZIP_LIB:FILEPATH=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed/x64-windows-static/debug/lib/laszip3.lib",
+        "CROPSIM_WERROR:BOOL=ON",
+        "CROPSIM_WITH_EMBREE:BOOL=ON",
+        "CROPSIM_WITH_LASZIP:BOOL=ON",
+        "CROPSIM_WITH_TRACY:BOOL=OFF",
+        "VCPKG_HOST_TRIPLET:UNINITIALIZED=x64-windows",
+        "VCPKG_INSTALLED_DIR:PATH=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed",
+        "VCPKG_INSTALL_OPTIONS:STRING=--x-buildtrees-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/buildtrees;--x-packages-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/packages;--downloads-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/downloads",
+        "VCPKG_MANIFEST_FEATURES:UNINITIALIZED=tests",
+        "VCPKG_TARGET_TRIPLET:STRING=x64-windows-static",
+        "cropsim_BINARY_DIR:STATIC=E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-msvc",
+        "cropsim_IS_TOP_LEVEL:STATIC=ON",
+        "cropsim_SOURCE_DIR:STATIC=E:/cropsim_wt/derived-fruit-native-candidate",
+        "CMAKE_GENERATOR:INTERNAL=Ninja Multi-Config"
+      ],
+      "build_record_sha256": "3412ae5b38e2a8860d077c001ae2cf71918b3f1aa59f8f357331333fa2dabfc0",
+      "cmake": "cmake version 4.4.4",
+      "companion_artifacts": [
+        {
+          "path": "E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-msvc/bin/Release/cropsim_native.dll",
+          "sha256": "356de7c83fcaacec77a5872f2cbd0d3c4fb3a856f7550f770e70251da51687b3"
+        },
+        {
+          "path": "E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-msvc/bin/Release/cropsim_tests.exe",
+          "sha256": "52661545f4b0cf2de91fa16148ed66b8257cc7f7d5b9502ca507fc788e1ddc4a"
+        },
+        {
+          "path": "E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-msvc/bin/Release/cropsim_capi_tests.exe",
+          "sha256": "122af5dbb23da7635dc7a385008f65c908ec752997f76e62b53cc9b2d1ed5333"
+        }
+      ],
+      "compile_commands": "E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-msvc/compile_commands.json",
+      "compile_commands_sha256": "3a28064ceeb4cfa5f29b50fee76eb46e200120fe05444b965e8ea81684c95656",
+      "compiler": "msvc 19.51.36263.0",
+      "configuration": "Release",
+      "dependency_registry": "d7174ea7ca8398c3aa270ce7d8e48470913fd71b",
+      "executable": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\build\\ci-msvc\\bin\\Release\\cropsim.exe",
+      "id": "ci-msvc-release",
+      "installed_package_status_sha256": "e8cda22c0c2d8a63170d2dd23aec71ee212deee65244163b888b9c8e29de0895",
+      "manifest_installation": "E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed",
+      "observed_version": {
+        "abi": "0.1",
+        "build_type": "Release",
+        "compiler": "msvc 19.51.36263.0",
+        "core_version": "0.1.0",
+        "cxx_standard": 202002,
+        "features": {
+          "asan": false,
+          "embree": true,
+          "laszip": true,
+          "tracy": false
+        },
+        "git_dirty": false,
+        "git_hash": "9fb08061e506",
+        "schemas": {
+          "crop_template": "0.3"
+        },
+        "toolchain": "msvc"
+      },
+      "packages": [
+        "Package: vcpkg-cmake-config, Version: 2026-07-21, Architecture: x64-windows",
+        "Package: vcpkg-cmake, Version: 2026-11-09, Architecture: x64-windows",
+        "Package: cli11, Version: 2.7.2, Architecture: x64-windows-static",
+        "Package: embree, Version: 4.5.0, Architecture: x64-windows-static",
+        "Package: fmt, Version: 12.2.1, Architecture: x64-windows-static",
+        "Package: glm, Version: 1.0.3, Architecture: x64-windows-static",
+        "Package: nlohmann-json, Version: 3.12.0, Port-Version: 2, Architecture: x64-windows-static",
+        "Package: json-schema-validator, Version: 2.4.0, Architecture: x64-windows-static",
+        "Package: laszip, Version: 3.5.0, Port-Version: 1, Architecture: x64-windows-static",
+        "Package: miniz, Version: 3.1.2, Architecture: x64-windows-static",
+        "Package: spdlog, Version: 1.17.0, Port-Version: 1, Architecture: x64-windows-static",
+        "Package: tl-expected, Version: 1.3.1, Architecture: x64-windows-static",
+        "Package: xxhash, Version: 0.8.4, Architecture: x64-windows-static",
+        "Package: yaml-cpp, Version: 0.9.0, Port-Version: 1, Architecture: x64-windows-static",
+        "Package: catch2, Version: 3.16.1, Architecture: x64-windows-static",
+        "Package: vcpkg-boost, Version: 2026-08-21, Port-Version: 1, Architecture: x64-windows",
+        "Package: boost-uninstall, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-cmake, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-headers, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-config, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-assert, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-throw-exception, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-type-traits, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-preprocessor, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-io, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-core, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-utility, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-predef, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-winapi, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-mp11, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-variant2, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-compat, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-system, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-integer, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-describe, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-container-hash, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-dynamic-bitset, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-random, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-move, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-intrusive, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-container, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-lexical-cast, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-concept-check, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-math, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-multiprecision, Version: 1.92.0, Architecture: x64-windows-static"
+      ],
+      "passes": [
+        {
+          "command": "cmake --preset ci-msvc -B \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-msvc\" -DVCPKG_INSTALLED_DIR=\"E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed\" \"-DVCPKG_INSTALL_OPTIONS=--x-buildtrees-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/buildtrees;--x-packages-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/packages;--downloads-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/downloads\"",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/ci-msvc-configure.log",
+          "log_sha256": "2487b21180dcb3baee044344ba21494e2f8daf25f2d44d5171adf6e74e40e94f",
+          "pass": "configure",
+          "result": []
+        },
+        {
+          "command": "cmake --build \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-msvc\" --config Release --target cropsim --parallel 4",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/ci-msvc-cli.log",
+          "log_sha256": "aa385fc14c0022318ba35485290f57865a58ffcc37f7bfb7dc356b9848337191",
+          "pass": "cli",
+          "result": []
+        },
+        {
+          "command": "ctest --test-dir \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-msvc\" -C Release --no-tests=error --parallel 1 -V -R \"^cli\\.derived_fruit$\"",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/ci-msvc-ctest-fruit.log",
+          "log_sha256": "0991a9a899a068de4c063ed28f6df719bc666b4d8b54afd0ebf9c9e59e16c3d6",
+          "pass": "ctest-fruit",
+          "result": [
+            "8: Audited 18 native trajectories in 83 CLI invocations",
+            "The following tests passed:",
+            "100% tests passed out of 1"
+          ]
+        },
+        {
+          "command": "cmake --build \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-msvc\" --config Release --parallel 4",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/ci-msvc-all.log",
+          "log_sha256": "b48ee7a72663cdca06dd9311cd9fa3c812c7c291e866bff2964105a1f83c1aa7",
+          "pass": "all",
+          "result": []
+        },
+        {
+          "command": "ctest --test-dir \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/ci-msvc\" -C Release --output-on-failure --no-tests=error --parallel 1",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/ci-msvc-ctest.log",
+          "log_sha256": "867876072bf6dcd804c8be77059e2f6b277559dc1efdbc93c4e3cded43346522",
+          "pass": "ctest",
+          "result": [
+            "100% tests passed out of 209"
+          ]
+        }
+      ],
+      "source": {
+        "revision": "9fb08061e506f8506f208c44fc0509448b5a5e40",
+        "sha256": {
+          "CMakeLists.txt": "29078fb29ee78760a46dff5ac3dd5d041d4639fb99f833439be1e1dd53b637cb",
+          "CMakePresets.json": "eac68547f8bac29a6cf61b5d58659b2e2474e1b8cec507459d8549cd58499892",
+          "cli/CMakeLists.txt": "a4bfec34ec71e085eb3a8de0bf481628bed460b1e770dad98269ffa8fc00fccc",
+          "cli/src/cmd_derived_fruit.cpp": "7be7b7f7a8b0e6dde254f774a08ef1a51e019225244821512e846f5788334188",
+          "cli/src/main.cpp": "4445a83989ba02684c4984062c106636aa30536ff2c657fa8cf5a6f1d2b5134f",
+          "cmake/Version.cmake": "934dc7892f11216b3b7da424783ed5a984b868a842366bd19e212de88028e68a",
+          "cmake/version.hpp.in": "971307d80b88ac6943372b1ba6c8a9990313d93ca0c10edec5a792a0a4090d17",
+          "core/CMakeLists.txt": "c05b300cc59c21cfdb2bc12d90465850d8c91e6c604008274fbdc5d6117627ae",
+          "core/include/cropsim/research/derived_fruit.hpp": "66ec54f9eeedc58d8b6cc3c047c97810ea8ec99b37ed3a43e0a511e29f4e8949",
+          "core/include/cropsim/research/derived_fruit_io.hpp": "8c77617b1a0483259771f794f6df50f130709699104b0e7a66594e30ee3202d3",
+          "core/src/research/derived_fruit.cpp": "e99daff1d1f16248235d12d752ef01ed96412a4d8b4ae9202287ca20bb49c89f",
+          "core/src/research/derived_fruit_certified.hpp": "33c5507425fa561400b35a2d6e1ca9db8dd92a0be40de72e3c685862b34395f8",
+          "core/src/research/derived_fruit_io.cpp": "bb65f8fe0a904880b44ca1a8d48fc4179111db3f8694c3b30688c9b979509024",
+          "tests/CMakeLists.txt": "9d7cc872d776cdc11af164b7a89b498a3773d065fe839c52382cc6c9d65011ba",
+          "vcpkg-configuration.json": "06bf4d07f4945a83cc5c4deba0e34ca892a32da1d0a3848aa10893c7fda40f22",
+          "vcpkg.json": "055815c9acf034a8ff5305ad52c5ecbf3a3964ff98be11c135b69ed75ca86b7e"
+        }
+      },
+      "source_revision": "9fb08061e506f8506f208c44fc0509448b5a5e40",
+      "vcpkg_client_path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\vcpkg/vcpkg.exe",
+      "vcpkg_client_sha256": "13b8175e99a884c5ad34249218754b45541a1a63f216e92603aee57a285ac741",
+      "vcpkg_client_version": "vcpkg package management program version 2026-07-27-98d7cb0cf1f4686a3e43aa5672b6230c1d56bce8",
+      "vcpkg_toolchain": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake"
+    },
+    "msvc-asan-debug": {
+      "address_sanitizer": {
+        "options": "halt_on_error=1:abort_on_error=0",
+        "runtime_directory": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64",
+        "runtime_libraries": [
+          {
+            "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\clang_rt.asan_dbg_dynamic-x86_64.dll",
+            "sha256": "ffc75f33331223e5970bce1f90fc9f08ff5ae14096bc0414976174a6b21826b3"
+          },
+          {
+            "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\clang_rt.asan_dynamic-x86_64.dll",
+            "sha256": "7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f"
+          }
+        ]
+      },
+      "binary_sha256": "4989d88d84746d91f150f428bc31c3bd1a7ff641ddc6e30a149be3d25890d2a0",
+      "build_cache": [
+        "CMAKE_CXX_COMPILER:STRING=C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe",
+        "CMAKE_C_COMPILER:STRING=C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe",
+        "CMAKE_MAKE_PROGRAM:FILEPATH=C:/Users/admin/AppData/Roaming/Python/Python311/Scripts/ninja.exe",
+        "CMAKE_TOOLCHAIN_FILE:FILEPATH=C:/Program Files/Microsoft Visual Studio/18/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "CROPSIM_ASAN:BOOL=ON",
+        "CROPSIM_BUILD_SUFFIX:STRING=",
+        "CROPSIM_BUILD_TESTS:BOOL=ON",
+        "CROPSIM_LASZIP_INCLUDE:PATH=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed/x64-windows-static/include",
+        "CROPSIM_LASZIP_LIB:FILEPATH=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed/x64-windows-static/debug/lib/laszip3.lib",
+        "CROPSIM_WERROR:BOOL=OFF",
+        "CROPSIM_WITH_EMBREE:BOOL=ON",
+        "CROPSIM_WITH_LASZIP:BOOL=ON",
+        "CROPSIM_WITH_TRACY:BOOL=OFF",
+        "VCPKG_HOST_TRIPLET:UNINITIALIZED=x64-windows",
+        "VCPKG_INSTALLED_DIR:PATH=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed",
+        "VCPKG_INSTALL_OPTIONS:STRING=--x-buildtrees-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/buildtrees;--x-packages-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/packages;--downloads-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/downloads",
+        "VCPKG_MANIFEST_FEATURES:UNINITIALIZED=tests",
+        "VCPKG_TARGET_TRIPLET:STRING=x64-windows-static",
+        "cropsim_BINARY_DIR:STATIC=E:/cropsim_wt/derived-fruit-native-candidate/out/build/msvc-asan",
+        "cropsim_IS_TOP_LEVEL:STATIC=ON",
+        "cropsim_SOURCE_DIR:STATIC=E:/cropsim_wt/derived-fruit-native-candidate",
+        "CMAKE_GENERATOR:INTERNAL=Ninja Multi-Config"
+      ],
+      "build_record_sha256": "0382f9a2d548a9855bf6bd83480eb22deea0488ac754e3b0f26664c3c98a0c64",
+      "cmake": "cmake version 4.4.4",
+      "companion_artifacts": [
+        {
+          "path": "E:/cropsim_wt/derived-fruit-native-candidate/out/build/msvc-asan/bin/Debug/cropsim_tests.exe",
+          "sha256": "f557161124cb090d4f385b4af54c89114fcde5df5c02f272b28e90d1f5773e2b"
+        }
+      ],
+      "compile_commands": "E:/cropsim_wt/derived-fruit-native-candidate/out/build/msvc-asan/compile_commands.json",
+      "compile_commands_sha256": "1b74b97d35cda7546c92bcc84dad73f52c023156ca57ddc559952b3d9c95226e",
+      "compiler": "msvc 19.51.36263.0",
+      "configuration": "Debug",
+      "dependency_registry": "d7174ea7ca8398c3aa270ce7d8e48470913fd71b",
+      "executable": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\build\\msvc-asan\\bin\\Debug\\cropsim.exe",
+      "id": "msvc-asan-debug",
+      "installed_package_status_sha256": "e8cda22c0c2d8a63170d2dd23aec71ee212deee65244163b888b9c8e29de0895",
+      "manifest_installation": "E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed",
+      "observed_version": {
+        "abi": "0.1",
+        "build_type": "Debug",
+        "compiler": "msvc 19.51.36263.0",
+        "core_version": "0.1.0",
+        "cxx_standard": 202002,
+        "features": {
+          "asan": true,
+          "embree": true,
+          "laszip": true,
+          "tracy": false
+        },
+        "git_dirty": false,
+        "git_hash": "9fb08061e506",
+        "schemas": {
+          "crop_template": "0.3"
+        },
+        "toolchain": "msvc"
+      },
+      "packages": [
+        "Package: vcpkg-cmake-config, Version: 2026-07-21, Architecture: x64-windows",
+        "Package: vcpkg-cmake, Version: 2026-11-09, Architecture: x64-windows",
+        "Package: cli11, Version: 2.7.2, Architecture: x64-windows-static",
+        "Package: embree, Version: 4.5.0, Architecture: x64-windows-static",
+        "Package: fmt, Version: 12.2.1, Architecture: x64-windows-static",
+        "Package: glm, Version: 1.0.3, Architecture: x64-windows-static",
+        "Package: nlohmann-json, Version: 3.12.0, Port-Version: 2, Architecture: x64-windows-static",
+        "Package: json-schema-validator, Version: 2.4.0, Architecture: x64-windows-static",
+        "Package: laszip, Version: 3.5.0, Port-Version: 1, Architecture: x64-windows-static",
+        "Package: miniz, Version: 3.1.2, Architecture: x64-windows-static",
+        "Package: spdlog, Version: 1.17.0, Port-Version: 1, Architecture: x64-windows-static",
+        "Package: tl-expected, Version: 1.3.1, Architecture: x64-windows-static",
+        "Package: xxhash, Version: 0.8.4, Architecture: x64-windows-static",
+        "Package: yaml-cpp, Version: 0.9.0, Port-Version: 1, Architecture: x64-windows-static",
+        "Package: catch2, Version: 3.16.1, Architecture: x64-windows-static",
+        "Package: vcpkg-boost, Version: 2026-08-21, Port-Version: 1, Architecture: x64-windows",
+        "Package: boost-uninstall, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-cmake, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-headers, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-config, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-assert, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-throw-exception, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-type-traits, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-preprocessor, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-io, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-core, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-utility, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-predef, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-winapi, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-mp11, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-variant2, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-compat, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-system, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-integer, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-describe, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-container-hash, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-dynamic-bitset, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-random, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-move, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-intrusive, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-container, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-lexical-cast, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-concept-check, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-math, Version: 1.92.0, Architecture: x64-windows-static",
+        "Package: boost-multiprecision, Version: 1.92.0, Architecture: x64-windows-static"
+      ],
+      "passes": [
+        {
+          "command": "cmake --preset msvc-asan -B \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/msvc-asan\" -DVCPKG_INSTALLED_DIR=\"E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg_installed\" \"-DVCPKG_INSTALL_OPTIONS=--x-buildtrees-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/buildtrees;--x-packages-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/packages;--downloads-root=E:/cropsim_wt/derived-fruit-native-candidate/out/vcpkg-work/downloads\"",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/msvc-asan-configure.log",
+          "log_sha256": "8c9494432684f53bbe4834203bbb4da4a36737c932543b7daf278f68f0109d9c",
+          "pass": "configure",
+          "result": []
+        },
+        {
+          "command": "cmake --build \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/msvc-asan\" --config Debug --target cropsim cropsim_tests --parallel 4",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/msvc-asan-asan.log",
+          "log_sha256": "8d129d715b3ea3c8e29623e8c64889e9b8ea8a578dd7040398a60ecedeffeb6a",
+          "pass": "asan",
+          "result": []
+        },
+        {
+          "command": "ctest --test-dir \"E:/cropsim_wt/derived-fruit-native-candidate/out/build/msvc-asan\" -C Debug --output-on-failure --no-tests=error --parallel 1 -R \"derived fruit|[Pp]rescribed architecture|cli\\.(derived_fruit|prescribed_architecture)\"",
+          "log": "E:\\cropsim_wt\\derived-fruit-native-candidate\\out\\verification/msvc-asan-asan-test.log",
+          "log_sha256": "d8d0f42b114748e92558839cfde81600c73a2a3149aae5f1d9df521130836a5e",
+          "pass": "asan-test",
+          "result": [
+            "100% tests passed out of 22"
+          ]
+        }
+      ],
+      "source": {
+        "revision": "9fb08061e506f8506f208c44fc0509448b5a5e40",
+        "sha256": {
+          "CMakeLists.txt": "29078fb29ee78760a46dff5ac3dd5d041d4639fb99f833439be1e1dd53b637cb",
+          "CMakePresets.json": "eac68547f8bac29a6cf61b5d58659b2e2474e1b8cec507459d8549cd58499892",
+          "cli/CMakeLists.txt": "a4bfec34ec71e085eb3a8de0bf481628bed460b1e770dad98269ffa8fc00fccc",
+          "cli/src/cmd_derived_fruit.cpp": "7be7b7f7a8b0e6dde254f774a08ef1a51e019225244821512e846f5788334188",
+          "cli/src/main.cpp": "4445a83989ba02684c4984062c106636aa30536ff2c657fa8cf5a6f1d2b5134f",
+          "cmake/Version.cmake": "934dc7892f11216b3b7da424783ed5a984b868a842366bd19e212de88028e68a",
+          "cmake/version.hpp.in": "971307d80b88ac6943372b1ba6c8a9990313d93ca0c10edec5a792a0a4090d17",
+          "core/CMakeLists.txt": "c05b300cc59c21cfdb2bc12d90465850d8c91e6c604008274fbdc5d6117627ae",
+          "core/include/cropsim/research/derived_fruit.hpp": "66ec54f9eeedc58d8b6cc3c047c97810ea8ec99b37ed3a43e0a511e29f4e8949",
+          "core/include/cropsim/research/derived_fruit_io.hpp": "8c77617b1a0483259771f794f6df50f130709699104b0e7a66594e30ee3202d3",
+          "core/src/research/derived_fruit.cpp": "e99daff1d1f16248235d12d752ef01ed96412a4d8b4ae9202287ca20bb49c89f",
+          "core/src/research/derived_fruit_certified.hpp": "33c5507425fa561400b35a2d6e1ca9db8dd92a0be40de72e3c685862b34395f8",
+          "core/src/research/derived_fruit_io.cpp": "bb65f8fe0a904880b44ca1a8d48fc4179111db3f8694c3b30688c9b979509024",
+          "tests/CMakeLists.txt": "9d7cc872d776cdc11af164b7a89b498a3773d065fe839c52382cc6c9d65011ba",
+          "vcpkg-configuration.json": "06bf4d07f4945a83cc5c4deba0e34ca892a32da1d0a3848aa10893c7fda40f22",
+          "vcpkg.json": "055815c9acf034a8ff5305ad52c5ecbf3a3964ff98be11c135b69ed75ca86b7e"
+        }
+      },
+      "source_revision": "9fb08061e506f8506f208c44fc0509448b5a5e40",
+      "vcpkg_client_path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\vcpkg/vcpkg.exe",
+      "vcpkg_client_sha256": "13b8175e99a884c5ad34249218754b45541a1a63f216e92603aee57a285ac741",
+      "vcpkg_client_version": "vcpkg package management program version 2026-07-27-98d7cb0cf1f4686a3e43aa5672b6230c1d56bce8",
+      "vcpkg_toolchain": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake"
+    }
+  },
+  "contract": "derived-fruit/1",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.6"
+  },
+  "input_pins": {
+    "contracts": {
+      "revision": "c4b62ef8949618b80c39bf1c3eea621046a860f9",
+      "sha256": {
+        "docs/science/W4_DERIVED_FRUIT_BOUNDARY_CONTRACT.md": "95927b6b61d9d91ed815d9ebabba981d1294746ffab85b98ccd952ccd4937041",
+        "docs/science/W4_DERIVED_FRUIT_MATERIAL_CONTRACT.md": "f458d4c00216967568093ae0ad1546cb64327dd92a1443768b031a98df55c027",
+        "docs/science/W4_DERIVED_FRUIT_NUMERICAL_CONTRACT.md": "ca250cec972285f674976e5de0407b88e1151ccc9be1396bba562310177055d9",
+        "research/wave4/derived_fruit/contracts/boundary_contract.json": "caa6a0d98c3aed028baec4604d5fae003559afaafbaefca308acfb8355c93e5c",
+        "research/wave4/derived_fruit/contracts/material_contract.json": "dea29d94872579a1b97c055beb2878b70c2d5ebdef37919bd7aec440f305b38a"
+      }
+    },
+    "frozen_bundle": {
+      "revision": "5f0646a15581b8eef928852712d9427682b85fd4",
+      "sha256": {
+        "examples/research/derived_fruit/reference_evidence/manifest.json": "694c4b97fa49ea39aa6e37d5f9aa94712f8bd473a87517cffcf1b21149ff74bc",
+        "examples/research/derived_fruit/reference_evidence/trajectories.json": "3e652328567a083b1908afd8f0f3e6ce83e60a2eefaab1dc6ece63ff31dffd9d",
+        "examples/research/derived_fruit/reference_evidence/verification.json": "9d546934bd13fe22f5cbff506814adb279b14da86df2445c46f882f7fd797702"
+      }
+    },
+    "native_harness": {
+      "revision": "95f78c02c24caf7a4cb85b9efc148c4f27f09817",
+      "sha256": {
+        "research/wave4/derived_fruit/native_verification/parity.py": "16d530378bc4503ebc93d1760bf9705742f5817fa9e33d222fcefd12c6327260",
+        "research/wave4/derived_fruit/native_verification/run.py": "069c44cb8c731973791f0eb40710748ca0e9285ab7803d1da814cf4c5c3003bc",
+        "tests/capi/derived_fruit_cli.py": "8310dde993721ebe1d7d9655cd8a2b7f71857ad5759d1d5d436f7f39b1519806"
+      }
+    },
+    "reference": {
+      "revision": "76eed9a64df2bbfc77042f61af9f82daf1cd40e9",
+      "sha256": {
+        "research/wave4/derived_fruit/reference/__init__.py": "7694ca518eeecd581e5c2e9bea55a827198651c3f469848e998f8140c1e24c78",
+        "research/wave4/derived_fruit/reference/__main__.py": "20812c75dbfdf12684f23a40c3dfe0070f9e294682f18325068038402a607c77",
+        "research/wave4/derived_fruit/reference/certified.py": "59809933ee35badda029b16a246f3fad77bda2a05c71875df9e3022bca338d40",
+        "research/wave4/derived_fruit/reference/request.py": "ee85f59945cbf0fe42b428e0a8eed476ab27f181e571fa62d0b761f0c47dfe5e",
+        "research/wave4/derived_fruit/reference/solver.py": "edfeb9bb4f4d6208c6c046eb6aeb129848c46c87f182b466add9a796d8c0eb49"
+      }
+    },
+    "verification": {
+      "revision": "749d6fd97fabdc1a178207647d4133e1be651076",
+      "sha256": {
+        "examples/research/derived_fruit/fixtures/coupled_refill.json": "73e60886a0e43219fcc6e840e79ba5e573becee7c1d0c7974e20daa015185ad0",
+        "examples/research/derived_fruit/fixtures/dry_opening.json": "331508ff77e187e1be87a2eef960a5edf5901d53458222b149b0b0622e48f96b",
+        "examples/research/derived_fruit/fixtures/fast_hydrolysis.json": "2564bceaaeb20279712e2f61d2ce88627ed508eb210ac109720e4b1a2f7396d7",
+        "examples/research/derived_fruit/fixtures/feeding_and_drying.json": "dbe8ee2d73c266b82b627d86651ab3e89bfbb85f308f8a6b8718e78dfd799ae2",
+        "examples/research/derived_fruit/fixtures/hydrolysis_water_contact.json": "3e347f9730c466fa46193d23a3bd6ae7f486a717054d4e4ee468269e39dd6dbf",
+        "examples/research/derived_fruit/fixtures/index.json": "50a79474e0022fffa136309a828877e4fc861a7c89e6cfce6818b9118f7a7e7b",
+        "examples/research/derived_fruit/fixtures/late_unrepresentable_water.json": "c329853bf1b324070cd8731e7c09a0fe8743adc37e2e9fe983eeb3524250f474",
+        "examples/research/derived_fruit/fixtures/open_oxidation.json": "65b99407e1504a54ee9f16ccdf36304a445c3af5e05d61441aa46c8cd747d38b",
+        "examples/research/derived_fruit/fixtures/repeated_output_time.json": "466bceb1e8f3ff249ae75a244c8d7d91cf6494a82b41cd2d3fc8a42f5dddd904",
+        "examples/research/derived_fruit/fixtures/sealed_construction.json": "0370995dd6dd2f2a88e234e20b2f46c7c462cab9be1737034332a8042561f469",
+        "examples/research/derived_fruit/fixtures/sealed_hydrolysis.json": "5f4cae6b421826faed1f37508ef4388358db870294767a71cdda38a03254cddf",
+        "examples/research/derived_fruit/fixtures/small_hydrolysis.json": "d234fc4819a2ac054dfded29038e6176384fab22a931ba3d018b22b2d5d8d83a",
+        "examples/research/derived_fruit/fixtures/starvation.json": "9f5c992e5b763b05881b5a6826fe7d8ab9ce358a521ad86d3d990a2aea338159",
+        "examples/research/derived_fruit/fixtures/substrate_exhaustion.json": "5fbc368df210b7950130140c30640c06856371fb9a957f8cd10e535325783383",
+        "examples/research/derived_fruit/fixtures/triple_contact.json": "7b0530ee58fb1c7fdd6afa464047a7668f20c2c65e5863bc1d545f6ebb6ac4b5",
+        "examples/research/derived_fruit/fixtures/water_horizon_contact.json": "21f422673e2f5c77cba3c3ca0fe75ae1df163662ed14dd9f410c964d3eb5bf2c",
+        "examples/research/derived_fruit/fixtures/water_interior_contact.json": "9ec67884792987f46395d5703608bbe2aa8bb455464b7678459a95d230531b50",
+        "examples/research/derived_fruit/fixtures/water_knot_contact.json": "f6ff16bd7b5a051b3bd9932008d0410e4cf7f2511b4c637b794c2af7f972aee4",
+        "examples/research/derived_fruit/fixtures/water_minimum_negative.json": "15a7f012e7b1837cc38d3d7c5e31e1469990eb1ef98faa01fb411578d169d39e",
+        "examples/research/derived_fruit/fixtures/water_minimum_positive.json": "690b706918e7ab00c36e11b7bde3afeebabc9f4d6e666052f89bf6bd1d558776",
+        "research/wave4/derived_fruit/verification/checks.py": "24ac0fa7f4819d85dbc4a8fb350a4d504b2e1379ef2431d6b2a20a8519c31e20",
+        "research/wave4/derived_fruit/verification/oracle.py": "c82dda1c00dcce911efe1ffd1513b57ed3fc6d7c26831506cd2e3aec795c361e",
+        "research/wave4/derived_fruit/verification/run.py": "585fea744b25d6797d3e261fd102cf2e86697a3be8fed459df79e40a8d61d8c3",
+        "research/wave4/derived_fruit/verification/test_oracle.py": "69cf8120e5d3cec80dfcf18d2c0df7dcad1ebec7dc5731fc4b42a0807b1d0894"
+      }
+    }
+  },
+  "outputs": {
+    "trajectories.json": "080d22d779ad44598d7942126c7d1a3991e7cb4ba331f73e79c78668049304d4",
+    "verification.json": "7a883a4b88f2cd370e43c6981d1a19b472cdc39e4f69cc29aa77b471b169bc87"
+  },
+  "schema": "derived-fruit-native-verification/1"
+}
