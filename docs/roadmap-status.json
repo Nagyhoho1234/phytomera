@@ -1,13 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T01:10:43.4191397+01:00",
-    "source_revision":  "0afb2e9",
+    "updated_at":  "2026-12-03T01:12:43.6925014+01:00",
+    "source_revision":  "44107ed",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
-    "current_wave":  "wave-2",
-    "current_summary":  "Wave 2 implementation is merged. Exact runtime 585c4c1 passed MSVC and clang native suites (117 each), full Python (309) and managed checks (25). Sanitizer and corrected-DLL Unity verification remain. Isolated comparison and organ-inspector development is active.",
+    "current_wave":  "wave-3",
+    "current_summary":  "Waves 0, 1 and 2 are accepted. The merged scenario/event/geometry runtime passed every Wave 2 gate. Current work is paired comparison, read-only organ inspection and independently configurable observation seeds. Final baseline release validation remains ahead.",
     "current_gates":  [
-                          "Finish AddressSanitizer and the corrected-DLL Unity suite on the merged runtime.",
-                          "Record Wave 2 acceptance and integrate the independently reviewed comparison and inspector work."
+                          "Complete and independently review the two-run comparison workflow and read-only organ inspector.",
+                          "Verify the additive observation-seed option without changing biological state or legacy scan defaults.",
+                          "Run the final application/player, report, scan, off-screen video and performance release gates after Wave 3 integration."
                       ],
     "delivery":  "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
     "coordination":  [
@@ -84,7 +85,7 @@
                       "id":  "wave-2",
                       "label":  "Wave 2",
                       "title":  "Execute prescribed scenarios",
-                      "status":  "integration",
+                      "status":  "accepted",
                       "summary":  "Run versioned tomato management schedules, edit them in Unity and present the native graph with measured geometry and stable organ IDs.",
                       "packages":  [
                                        "SP-03",
@@ -97,7 +98,7 @@
                                     "Sol high for event editor and presets",
                                     "Sol high for native geometry, followed by independent acceptance and Astra review"
                                 ],
-                      "gate":  "Combined candidate evidence is recorded. Complete final merged compiler and corrected-DLL Unity checks, then record coordinator acceptance.",
+                      "gate":  "Accepted at runtime 585c4c1: MSVC 117/117, clang 117/117, AddressSanitizer 115/115, full Python 309/309 with no skips, .NET 25/25 and Unity 21/21. All 1,572 frozen day hashes and 46 Unity replay hashes match.",
                       "links":  [
                                     {
                                         "label":  "Independent review",
@@ -125,7 +126,7 @@
                                     "Sol high for Unity organ presentation",
                                     "Sol high for independent scenario/observation tests or targeted Astra high review"
                                 ],
-                      "gate":  "Integrate after Wave 2 acceptance with one owner for shared Unity controller/report paths. Verify separate run lifecycles, synchronized read-only playback and traceable exports."
+                      "gate":  "Wave 2 prerequisite is satisfied. Verify independent run lifecycles, synchronized read-only playback, organ selection and traceable paired exports before integration."
                   },
                   {
                       "id":  "wave-4",
@@ -248,7 +249,7 @@
                      {
                          "id":  "SP-03",
                          "title":  "Prescribed scenario execution",
-                         "status":  "integration",
+                         "status":  "accepted",
                          "depends_on":  [
                                             "SP-01",
                                             "SP-02"
@@ -260,7 +261,7 @@
                                               "Exactly-once execution across resume and rejection of forged schedules, states and continuation"
                                           ],
                          "gates":  [
-                                       "Run the final merged compiler/sanitizer/Python checkpoint and verify the editor on the corrected DLL."
+
                                    ],
                          "evidence":  [
                                           {
@@ -284,6 +285,17 @@
                                                                 "href":  "handoffs/W2_ACCEPTANCE.md"
                                                             }
                                                         ]
+                                          },
+                                          {
+                                              "label":  "Merged Wave 2 acceptance",
+                                              "revision":  "585c4c1",
+                                              "result":  "MSVC/clang 117 each; ASan 115; Python 309; .NET 25; Unity 21. Zero skipped Python or Unity checks; frozen biological and replay hashes match. These are overlapping suites, not a summed total.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "Integrated handoff",
+                                                                "href":  "handoffs/W2_INTEGRATED.md"
+                                                            }
+                                                        ]
                                           }
                                       ],
                          "links":  [
@@ -296,7 +308,7 @@
                      {
                          "id":  "SP-04",
                          "title":  "Scenario editor",
-                         "status":  "integration",
+                         "status":  "accepted",
                          "depends_on":  [
                                             "SP-01",
                                             "SP-03"
@@ -308,7 +320,7 @@
                                               "Event phases, stable target lookup and applied-event playback. Draft edits and failures preserve the last successful run."
                                           ],
                          "gates":  [
-                                       "Rerun the Unity suite against the final corrected merged native DLL."
+
                                    ],
                          "evidence":  [
                                           {
@@ -330,6 +342,17 @@
                                                             {
                                                                 "label":  "Wave 2 editor handoff",
                                                                 "href":  "handoffs/W2_EDITOR.md"
+                                                            }
+                                                        ]
+                                          },
+                                          {
+                                              "label":  "Merged Wave 2 acceptance",
+                                              "revision":  "585c4c1",
+                                              "result":  "MSVC/clang 117 each; ASan 115; Python 309; .NET 25; Unity 21. Zero skipped Python or Unity checks; frozen biological and replay hashes match. These are overlapping suites, not a summed total.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "Integrated handoff",
+                                                                "href":  "handoffs/W2_INTEGRATED.md"
                                                             }
                                                         ]
                                           }
@@ -355,7 +378,7 @@
                                               "Stable IDs through scene geometry, OBJ/PLY/glTF and TLS, plus clearly labeled design morphology"
                                           ],
                          "gates":  [
-                                       "Verify the merged runtime and finish the read-only Unity inspector with event/cohort details and evidence labels."
+                                       "Finish and review the read-only Unity inspector with event/cohort details, evidence labels and selection scoped to one run."
                                    ],
                          "evidence":  [
                                           {
@@ -402,7 +425,7 @@
                                               "Aligned trait curves and differences, paired seeds and inputs, and exportable manifests/reports"
                                           ],
                          "gates":  [
-                                       "Integrate after Wave 2 acceptance. Verify unequal endpoints, unavailable-day reporting, independent cancellation/load and consistent native/report units.",
+                                       "Verify unequal endpoints, unavailable-day reporting, independent cancellation/load and consistent native/report units.",
                                        "Match comparison reports and summaries to both native sources and their provenance."
                                    ]
                      },
@@ -528,6 +551,21 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Wave 2 accepted; scenario execution and event editor complete",
+                           "summary":  "The exact merged runtime 585c4c1 passed all compiler, sanitizer, Python, managed and Unity gates. SP-03 and SP-04 are accepted. Work advances to Wave 3 comparison and organ inspection; optional scientific profiles remain held.",
+                           "links":  [
+                                         {
+                                             "label":  "Acceptance evidence",
+                                             "href":  "handoffs/W2_INTEGRATED.md"
+                                         },
+                                         {
+                                             "label":  "Wave 3",
+                                             "href":  "#wave-3"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Comparison and organ inspection are in development",
