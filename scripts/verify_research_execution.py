@@ -109,10 +109,15 @@ def prepare(output, archive):
         stream.write(b"\x1f\x8b")
         stream.truncate(512 * CHUNK + 1)
 
-    original = prior.read_json(Path("examples/research/w4_controlled_v1.json"))
+    controlled_example = Path("examples/research/w4_controlled_v1.json")
+    shutil.copyfile(controlled_example, output / "controlled-valid.json")
+    original = prior.read_json(controlled_example)
     changed = json.loads(json.dumps(original))
     changed["days"][0]["intervals"][0]["beams"][0]["normal_par_umol_photons_m2_s"] = 143.5
-    prior.write_json(output / "changed-forcing.json", changed)
+    prior.write_json(output / "changed-controlled-forcing.json", changed)
+    plant = prior.read_json(Path("examples/research/w4_plant_v1.json"))
+    plant["days"][0]["intervals"][0]["beams"][0]["normal_par_umol_photons_m2_s"] = 143.5
+    prior.write_json(output / "changed-plant-forcing.json", plant)
     invalid = json.loads(json.dumps(original))
     invalid["days"][0]["intervals"][0]["beams"][0]["normal_par_umol_photons_m2_s"] = -1
     prior.write_json(output / "invalid-native-forcing.json", invalid)
@@ -167,6 +172,94 @@ def sample_peak(player):
             player.kill()
             player.wait(15)
     return peak
+
+
+def verify_shutdown(package, folder):
+    """Close the packaged player while its own verified CLI is known to be active."""
+    from ctypes import wintypes
+
+    import psutil
+
+    verify_layout(package)
+    folder.mkdir(parents=True, exist_ok=False)
+    exe = package / "CropSim.exe"
+    expected_child = package / "research-native/cropsim.exe"
+    command = [str(exe), "-batchmode", "-researchScenario", str(package / "examples/research/w4_controlled_v1.json"),
+               "-researchRunDays", "1", "-output", str(folder), "-logFile", str(folder / "player.log")]
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CROPSIM_")}
+    startup = subprocess.STARTUPINFO()
+    startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+    startup.wShowWindow = subprocess.SW_HIDE
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    enumerate_callback = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    user32.EnumWindows.argtypes = [enumerate_callback, wintypes.LPARAM]
+    user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+    user32.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+    user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+    result = {"command": command}
+    child = None
+
+    def window_for(process_id):
+        windows = []
+
+        @enumerate_callback
+        def find(window, _):
+            pid = wintypes.DWORD()
+            user32.GetWindowThreadProcessId(window, ctypes.byref(pid))
+            if pid.value == process_id:
+                name = ctypes.create_unicode_buffer(128)
+                user32.GetClassNameW(window, name, len(name))
+                if name.value == "UnityWndClass":
+                    windows.append(window)
+            return True
+
+        user32.EnumWindows(find, 0)
+        return windows[0] if windows else None
+
+    with (folder / "stdout-stderr.txt").open("wb") as diagnostics:
+        with subprocess.Popen(command, cwd=exe.parent, env=env, startupinfo=startup,
+                              creationflags=subprocess.CREATE_NO_WINDOW,
+                              stdout=diagnostics, stderr=subprocess.STDOUT) as player:
+            result["player_pid"] = player.pid
+            process = psutil.Process(player.pid)
+            try:
+                deadline = time.monotonic() + 20
+                window = None
+                while time.monotonic() < deadline and player.poll() is None:
+                    window = window or window_for(player.pid)
+                    for candidate in process.children():
+                        try:
+                            if Path(candidate.exe()) != expected_child:
+                                continue
+                            # Hold only this owned test child in its active phase until the player receives close.
+                            candidate.suspend()
+                            child = candidate
+                            break
+                        except psutil.NoSuchProcess:
+                            continue
+                    if child is not None and window is not None:
+                        break
+                    time.sleep(0.005)
+                prior.require(child is not None and window is not None and child.is_running() and
+                              child.status() == psutil.STATUS_STOPPED, "Failed to confirm an owned active native child")
+                result.update(child_pid=child.pid, child_exe=str(expected_child), child_state_at_close=child.status())
+                prior.require(user32.PostMessageW(window, 0x0010, 0, 0), "Could not close the owned Unity player window")
+                result["player_exit"] = player.wait(15)
+                result["child_exit"] = child.wait(10)
+                jobs = folder / "research" / "native-runs"
+                result["job_entries"] = sorted(item.name for item in jobs.iterdir()) if jobs.is_dir() else []
+                prior.require(player.returncode == 0 and not result["job_entries"] and
+                              not (folder / "research_selftest.json").exists(), "Shutdown left pending or published files")
+            finally:
+                if player.poll() is None:
+                    player.kill()
+                    player.wait(10)
+                    result["forced_player_cleanup"] = True
+                if child is not None and child.is_running():
+                    child.kill()
+                    child.wait(10)
+                    result["forced_child_cleanup"] = True
+                prior.write_json(folder / "result.json", result)
 
 
 def compare_scenario(submitted, embedded):
@@ -247,7 +340,7 @@ def verify(package, fixtures, output):
         ("plant-day-one", scenarios / EXAMPLES[0], 1),
         ("controlled-transplant", scenarios / EXAMPLES[1], 0),
         ("controlled-day-one", scenarios / EXAMPLES[1], 1),
-        ("controlled-changed-forcing", fixtures / "changed-forcing.json", 1),
+        ("plant-changed-forcing", fixtures / "changed-plant-forcing.json", 1),
     ):
         def verify_run(folder):
             evidence, runs[name] = verify_execution(folder, scenario, day)
@@ -256,17 +349,18 @@ def verify(package, fixtures, output):
         run(name, ["-researchScenario", scenario, "-researchRunDays", day,
                    "-researchExport", "-quitAfterResearch"], readback=verify_run)
 
-    original, changed = runs.get("controlled-day-one"), runs.get("controlled-changed-forcing")
+    original, changed = runs.get("plant-day-one"), runs.get("plant-changed-forcing")
     if original and changed:
-        prior.require(original["case_id"] == changed["case_id"] and
-                      original["case_sha256"] != changed["case_sha256"] and
-                      original["daily_hashes"][0] == changed["daily_hashes"][0] and
+        prior.require(original["daily_hashes"][0] == changed["daily_hashes"][0] and
                       original["daily_hashes"][1] != changed["daily_hashes"][1],
-                      "Forcing change under the same case did not propagate into the result")
+                      "Standalone plant forcing change did not propagate into the result")
 
     invalid = fixtures / "invalid-native-forcing.json"
     run("invalid-native-forcing", ["-researchScenario", invalid, "-researchRunDays", 1, "-quitAfterResearch"],
         20, lambda folder: verify_rejection(folder, "exited with code"))
+    changed_control = fixtures / "changed-controlled-forcing.json"
+    run("changed-controlled-forcing", ["-researchScenario", changed_control, "-researchRunDays", 1, "-quitAfterResearch"],
+        20, lambda folder: verify_rejection(folder, "differs from the canonical controlled case"))
     for name, path, day in (
         ("fine-gzip-transplant", archive, 0), ("fine-gzip-thinning", archive, 28),
         ("fine-gzip-endpoint", archive, 80), ("fine-raw-thinning", fixtures / "fine-equivalent.csrun", 28),
@@ -349,7 +443,8 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     for name, parameters in (("stage", ("package", "revision", "support")), ("prepare", ("output", "archive")),
                              ("verify", ("package", "fixtures", "output")),
-                             ("projection", ("fixtures", "exports")), ("zip", ("package", "destination"))):
+                             ("projection", ("fixtures", "exports")), ("zip", ("package", "destination")),
+                             ("shutdown", ("package", "output"))):
         action = actions.add_parser(name)
         for param in parameters:
             action.add_argument(f"--{param}", required=True, type=str if param == "revision" else Path)
@@ -362,6 +457,8 @@ def main():
         verify(args.package.resolve(), args.fixtures.resolve(), args.output.resolve())
     elif args.action == "projection":
         verify_projection(args.fixtures.resolve(), args.exports.resolve())
+    elif args.action == "shutdown":
+        verify_shutdown(args.package.resolve(), args.output.resolve())
     else:
         print(archive_package(args.package.resolve(), args.destination.resolve()))
 

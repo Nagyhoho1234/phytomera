@@ -64,7 +64,7 @@ namespace CropSim.Editor
             foreach (var frame in Settle()) yield return frame;
             Save(output, "execution-form", surface.Texture, root, viewer, viewport, viewer.Q<Image>("research-plant-image"));
 
-            string scenario = Path.Combine(fixtures, "changed-forcing.json");
+            string scenario = Path.Combine(fixtures, "controlled-valid.json");
             Start(scenario);
             Require(JobDirectories().All(path => path.EndsWith(".pending", StringComparison.Ordinal)),
                 "A run became visible before the UI could publish a validated result.");
@@ -80,8 +80,8 @@ namespace CropSim.Editor
             string bundleHash = Digest(bundle);
             Require(File.ReadAllBytes(Path.Combine(previous[0], "scenario.json")).SequenceEqual(File.ReadAllBytes(scenario)),
                 "Published scenario bytes changed.");
+            Require(timeline.highValue == 1 && timeline.value == 1, "The execution did not select the committed DAT 1.");
             timeline.value = 0;
-            Require(timeline.highValue == 1, "The execution did not expose a DAT 0–1 timeline.");
             Submit(viewer.Q<Button>("research-play"));
             foreach (var frame in Until(() => timeline.value == 1, "native result playback")) yield return frame;
             foreach (var frame in Settle()) yield return frame;
