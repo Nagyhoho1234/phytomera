@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 #include <string>
 
@@ -127,11 +128,62 @@ inline constexpr std::array transfer_fields{
     TransferField{"growth_carbon_umol_c", "umol_C/fruit", &Transfers::growth_carbon_umol_c},
 };
 
-inline double net_water(const Transfers& t) {
-  return ((t.xylem_water_g + t.phloem_water_g) + t.respiratory_water_g) - t.evaporated_water_g;
+// Keep the low-order word through the stock updates and physical differences. A
+// rounded accessor is appropriate for output, but can hide a crossed boundary.
+struct Sum {
+  double sum = 0;
+  double correction = 0;
+
+  void add(double amount) {
+    const double next = sum + amount;
+    correction += std::abs(sum) >= std::abs(amount) ? (sum - next) + amount : (amount - next) + sum;
+    sum = next;
+    if (!std::isfinite(value())) throw std::invalid_argument("nonfinite accumulated fruit transport");
+  }
+  void add_scaled(const Sum& other, double factor) {
+    add_product(other.sum, factor);
+    add_product(other.correction, factor);
+  }
+  double value() const { return sum + correction; }
+  double bound(bool upper) const {
+    // Decompose the final addition to see on which side its exact value lies.
+    const double result = value();
+    const double tail =
+        std::abs(sum) >= std::abs(correction) ? (sum - result) + correction : (correction - result) + sum;
+    if (upper ? tail > 0 : tail < 0) {
+      constexpr auto inf = std::numeric_limits<double>::infinity();
+      return std::nextafter(result, upper ? inf : -inf);
+    }
+    return result;
+  }
+
+  bool operator==(const Sum&) const = default;
+
+ private:
+  void add_product(double a, double b) {
+    const double product = a * b;
+    add(product);
+    add(std::fma(a, b, -product));
+  }
+};
+
+inline Sum signed_water(double xylem, double phloem, double respiratory, double evaporation) {
+  Sum result;
+  for (const double rate : {xylem, phloem, respiratory, -evaporation}) result.add(rate);
+  return result;
 }
-inline double net_carbon(const Transfers& t) {
-  return (t.imported_carbon_umol_c - t.maintenance_carbon_umol_c) - t.growth_carbon_umol_c;
+
+inline Sum signed_carbon(double imported, double maintenance, double growth) {
+  Sum result;
+  for (const double rate : {imported, -maintenance, -growth}) result.add(rate);
+  return result;
+}
+
+inline Sum net_water(const Transfers& t) {
+  return signed_water(t.xylem_water_g, t.phloem_water_g, t.respiratory_water_g, t.evaporated_water_g);
+}
+inline Sum net_carbon(const Transfers& t) {
+  return signed_carbon(t.imported_carbon_umol_c, t.maintenance_carbon_umol_c, t.growth_carbon_umol_c);
 }
 
 void validate_value(double value, Domain domain, const char* name);
