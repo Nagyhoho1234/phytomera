@@ -1,6 +1,6 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T08:07:16.7905317+01:00",
+    "updated_at":  "2026-12-03T08:13:58.6165541+01:00",
     "source_revision":  "3D player 72a4cad; depth-4 accepted 54070d1 / 63d3c35; external depth-5 update cd01df4",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
@@ -2694,13 +2694,13 @@
                          "id":  "W4-63",
                          "wave":  "wave-4",
                          "title":  "Verify and package the integrated research workflow",
-                         "status":  "planned",
-                         "owner":  "Independent verification and release owner",
+                         "status":  "active",
+                         "owner":  "Sol medium independent verification; sole host Unity/build owner",
                          "depends_on":  [
                                             "W4-61",
                                             "W4-62"
                                         ],
-                         "summary":  "Exercise native run/cancel/load, complete fine-result import, rendered plant playback and existing baseline workflows; deliver an isolated Windows player and usage guide.",
+                         "summary":  "Independent verification is preparing native run/cancel/load, complete fine-result import and baseline regression checks against the implementation branches. Initial scientific/interface contract review is accepted; production and packaged-player acceptance are still pending.",
                          "gate":  "Independent managed, Unity and player evidence at the exact packaged source; no duplicate external experiment campaign."
                      }
                  ]
