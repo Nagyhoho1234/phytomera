@@ -75,7 +75,8 @@ namespace CropSim.Core
     public sealed class ResearchOrgan
     {
         internal ResearchOrgan(int id, int parentId, int axisId, int rank, int slot, int birthDay, int? removalDay,
-            string kind, bool attached, bool ripe, double age, double mass, double exportedMass)
+            string kind, bool attached, bool ripe, double age, double mass, double exportedMass,
+            double? laminaArea, double? stemLength, double? stemDiameter)
         {
             Id = id;
             ParentId = parentId;
@@ -90,6 +91,9 @@ namespace CropSim.Core
             AgeDegreeDays = age;
             StructuralDmMg = mass;
             ExportedStructuralDmMg = exportedMass;
+            IntrinsicLaminaAreaM2 = laminaArea;
+            StemLengthM = stemLength;
+            StemDiameterM = stemDiameter;
         }
 
         public int Id { get; }
@@ -105,6 +109,9 @@ namespace CropSim.Core
         public double AgeDegreeDays { get; }
         public double StructuralDmMg { get; }
         public double ExportedStructuralDmMg { get; }
+        public double? IntrinsicLaminaAreaM2 { get; }
+        public double? StemLengthM { get; }
+        public double? StemDiameterM { get; }
     }
 
     public sealed class ResearchEvent
