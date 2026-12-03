@@ -5,6 +5,7 @@ from datetime import datetime
 from html import escape
 import json
 from pathlib import Path
+import sys
 from urllib.parse import urlsplit
 
 
@@ -191,4 +192,7 @@ def main():
 
 
 if __name__ == '__main__':
+    # A legacy Windows console may not encode every character in a checkout path.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(errors='backslashreplace')
     main()
