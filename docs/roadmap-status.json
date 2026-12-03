@@ -1,6 +1,6 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:42:05.3077244+01:00",
+    "updated_at":  "2026-12-03T02:43:05.6873066+01:00",
     "source_revision":  "d6cb45d (validated Wave 4 evidence integration); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
@@ -1205,7 +1205,13 @@
                                             "W4-14"
                                         ],
                          "summary":  "Astra high admitted exactcontractd1eb68a for additive native research functionality. No exact-paper or calibrated whole-plant claim is required for the explicitly declared bounded experiment.",
-                         "gate":  "Exact contract verdict and scoped implementation/test ownership; remaining limits must identify an actual missing requirement."
+                         "gate":  "Exact contract verdict and scoped implementation/test ownership; remaining limits must identify an actual missing requirement.",
+                         "links":  [
+                                       {
+                                           "label":  "High admission verdict",
+                                           "href":  "handoffs/W4_ADMISSION.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-16",
@@ -1224,13 +1230,13 @@
                          "id":  "W4-17",
                          "wave":  "wave-4",
                          "title":  "Independently verify the C++ experiment",
-                         "status":  "planned",
-                         "owner":  "Independent Sol medium verifier",
+                         "status":  "active",
+                         "owner":  "w4_kernel_tests — Sol medium",
                          "depends_on":  [
                                             "W4-14",
                                             "W4-16"
                                         ],
-                         "summary":  "Implement independent analytical/oracle tests for source curve, limiting/abundant supply, carryover, headroom, thermal boundaries, allometry and invalid/overflow cases.",
+                         "summary":  "Independent analytical native and research-CLI tests are being written in a separate worktree. Native builds are serialized after the implementation candidate.",
                          "gate":  "Targeted and relevant compiler/regression checks pass; release behavior remains unchanged."
                      },
                      {
