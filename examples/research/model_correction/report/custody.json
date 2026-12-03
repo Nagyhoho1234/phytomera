@@ -1,0 +1,508 @@
+{
+  "artifacts": [
+    {
+      "id": "contract",
+      "path": "research/wave4/model_correction/contracts/endpoints-v1.json",
+      "revision": "8278e9da4caadf89fe118a058cbb890250c021ef",
+      "role": "contract",
+      "root": "repo",
+      "sha256": "487bb747a3e784ca3e5d8d52d0cee218df951b0b6d7b17842d29b1b1f6ef2711",
+      "size_bytes": 24544
+    },
+    {
+      "id": "exposure",
+      "path": "research/wave4/model_correction/contracts/exposure-v1.json",
+      "revision": "6ebe4f21470c215f928dbd5b2b2b70553876df88",
+      "role": "exposure",
+      "root": "repo",
+      "sha256": "87ad0e8e6dff0389d55b470ac754783fbea21be22b3fca9c03502b6bb13b7068",
+      "size_bytes": 61411
+    },
+    {
+      "id": "contract-review",
+      "path": "docs/science/W4_MODEL_CORRECTION_CONTRACT_REVIEW.md",
+      "revision": "7b2cfb3bc2074aca351a7d991fa9aa5d97741b92",
+      "role": "review",
+      "root": "repo",
+      "sha256": "746cc9bc11626e2138ac561ae47625ba643d6f59159fd7bc8b744d989426bd61",
+      "size_bytes": 11177
+    },
+    {
+      "id": "design-review",
+      "path": "docs/science/W4_MODEL_CORRECTION_HIGH_REVIEW.md",
+      "revision": "8a1b09142e440faba029737ace24309932587722",
+      "role": "review",
+      "root": "repo",
+      "sha256": "97d684bda6bd416a85e296fe049e8d558ad3654b387418724a79276d93242a7e",
+      "size_bytes": 10953
+    },
+    {
+      "id": "science-review",
+      "path": "docs/science/W4_MODEL_CORRECTION_ASSESSMENT_REVIEW.md",
+      "revision": "241231eb1a3924097a4ff1a15b32f91ec27d18a5",
+      "role": "review",
+      "root": "repo",
+      "sha256": "d664dcd26b9c503a2fed3bbbd755c6de5b8b037288ceec5c9c27159ed3b3dcad",
+      "size_bytes": 10603
+    },
+    {
+      "id": "engineering-review",
+      "path": "docs/science/W4_MODEL_CORRECTION_ENGINEERING_REVIEW.md",
+      "revision": "703c06975702d817020151f4af8236091c91888d",
+      "role": "review",
+      "root": "repo",
+      "sha256": "0aaf7a69f87868dc68c5cad99568ad7290fbeb9f26c404d0732a37b32ca6b991",
+      "size_bytes": 5691
+    },
+    {
+      "id": "leaf-decision",
+      "path": "examples/research/model_correction/leaf_count/decision.json",
+      "revision": "226dfa177a45fc5ebcc4cbb463771f242dfa4cd0",
+      "role": "result",
+      "root": "repo",
+      "sha256": "6214e0110fc3d40d67c2eaec0868615866da93c6386fb9726bc282ebad3143ba",
+      "size_bytes": 13001
+    },
+    {
+      "id": "leaf-note",
+      "path": "docs/science/W4_MODEL_CORRECTION_LEAF_COUNT.md",
+      "revision": "226dfa177a45fc5ebcc4cbb463771f242dfa4cd0",
+      "role": "result",
+      "root": "repo",
+      "sha256": "5bd5da26e823cfe1e7731f4221808f5dbd0bed640ca26a179dc2eef0e08e6719",
+      "size_bytes": 11972
+    },
+    {
+      "id": "assembly-tool",
+      "path": "research/wave4/model_correction/assemble.py",
+      "revision": "fc5d29cde066e9c422cfc4112e09f9a8401c515a",
+      "role": "tool",
+      "root": "repo",
+      "sha256": "5c5e4c4f28ef30aba05c688c9fbff477cc64b8d79121eccf919822803f683c6d",
+      "size_bytes": 30669
+    },
+    {
+      "id": "report-tool",
+      "path": "research/wave4/model_correction/report.py",
+      "revision": "fc5d29cde066e9c422cfc4112e09f9a8401c515a",
+      "role": "tool",
+      "root": "repo",
+      "sha256": "b1749b4958b3209b3b0a5fa302ef7122abf06d6bec22d5f894d5d765e3765bba",
+      "size_bytes": 25954
+    },
+    {
+      "id": "red-implementation",
+      "path": "research/wave4/model_correction/red/protocol.py",
+      "revision": "497371a07bc47d41059eda50204b7e6507b519dc",
+      "role": "implementation",
+      "root": "repo",
+      "sha256": "af80c6469a63448e17a87cad3b5fd46a2bb7e071472209d707a9e8074428430b",
+      "size_bytes": 11449
+    },
+    {
+      "id": "red-scores",
+      "path": "examples/research/model_correction/red/scores.json",
+      "revision": "ed90b869b9489975c2b4165966e4ee45c54cf6d5",
+      "role": "result",
+      "root": "repo",
+      "sha256": "115f629ce16e1f16183d5aff5d0138434848f6a26c391673d7024a78e79eefa8",
+      "size_bytes": 93233
+    },
+    {
+      "id": "red-note",
+      "path": "docs/science/W4_MODEL_CORRECTION_RED.md",
+      "revision": "ed90b869b9489975c2b4165966e4ee45c54cf6d5",
+      "role": "result",
+      "root": "repo",
+      "sha256": "016b0d925dd49e60a881d337b489f58fe51c79ca233f93fbc3682c845903d9a3",
+      "size_bytes": 5460
+    },
+    {
+      "id": "red-calibration",
+      "path": "examples/research/model_correction/red/calibration-manifest.json",
+      "revision": "ed90b869b9489975c2b4165966e4ee45c54cf6d5",
+      "role": "calibration",
+      "root": "repo",
+      "sha256": "c7126441ac7d912f394d982fb6d333b8f2237e8610bf1ba834373e2cf35f00fc",
+      "size_bytes": 54553
+    },
+    {
+      "id": "red-residuals",
+      "path": "examples/research/model_correction/red/residuals.csv",
+      "revision": "ed90b869b9489975c2b4165966e4ee45c54cf6d5",
+      "role": "result",
+      "root": "repo",
+      "sha256": "722a306df6a7b1a44107d18f8f8350850b449dcd5ab946a67e5299bd429d2d5c",
+      "size_bytes": 248657
+    },
+    {
+      "id": "red-observations",
+      "path": "examples/research/model_correction/red/observations.json",
+      "revision": "ed90b869b9489975c2b4165966e4ee45c54cf6d5",
+      "role": "result",
+      "root": "repo",
+      "sha256": "986aa7b15b2e3ff58eea7cd4edc55ca12d0cb8d6019628d77eb6f1e568390ecc",
+      "size_bytes": 137398
+    },
+    {
+      "id": "orange-implementation",
+      "path": "research/wave4/model_correction/orange/model.py",
+      "revision": "75ba2a3ca94e8545149625702b9654027939baa0",
+      "role": "implementation",
+      "root": "repo",
+      "sha256": "792c66961b23d58851c839c7ffb81ce5ee2ba36612eb1731ff6808da4618a74c",
+      "size_bytes": 14669
+    },
+    {
+      "id": "orange-scores",
+      "path": "examples/research/model_correction/orange/scores.json",
+      "revision": "43137f7487009ef9d764b71eb6aae65d64b799ea",
+      "role": "result",
+      "root": "repo",
+      "sha256": "600f59c0a823e4cbb5d34250b97d50269b58cf980c598da9554aca8a95058622",
+      "size_bytes": 140718
+    },
+    {
+      "id": "orange-note",
+      "path": "docs/science/W4_MODEL_CORRECTION_ORANGE.md",
+      "revision": "43137f7487009ef9d764b71eb6aae65d64b799ea",
+      "role": "result",
+      "root": "repo",
+      "sha256": "854b1dd964e975ea30d8cd0e7fbb34d63868133fd9616b30282a6ba3d4830136",
+      "size_bytes": 5081
+    },
+    {
+      "id": "orange-calibration",
+      "path": "examples/research/model_correction/orange/calibration-manifest.json",
+      "revision": "43137f7487009ef9d764b71eb6aae65d64b799ea",
+      "role": "calibration",
+      "root": "repo",
+      "sha256": "acaf74a99678261372e9e5c0abb36caa54e3f289fef2cab30aa389f42ad01564",
+      "size_bytes": 72457
+    },
+    {
+      "id": "orange-residuals",
+      "path": "examples/research/model_correction/orange/residuals.csv",
+      "revision": "43137f7487009ef9d764b71eb6aae65d64b799ea",
+      "role": "result",
+      "root": "repo",
+      "sha256": "110c366329b651c15f0789ea9ac9d33fcdfc464c85c7c28e2327c74c7fb9a043",
+      "size_bytes": 260722
+    },
+    {
+      "id": "orange-observations",
+      "path": "examples/research/model_correction/orange/observations.json",
+      "revision": "43137f7487009ef9d764b71eb6aae65d64b799ea",
+      "role": "result",
+      "root": "repo",
+      "sha256": "a83c028993de07d2c36f339f5aa359a666e6ef60e932509c760c45512b5cec42",
+      "size_bytes": 146757
+    },
+    {
+      "id": "belgian-implementation",
+      "path": "research/wave4/model_correction/belgian/run.py",
+      "revision": "0b78efb59c02e5044df7f01745e7304c4d48537c",
+      "role": "implementation",
+      "root": "repo",
+      "sha256": "a04022d390816b4a2687b5b4ce39875387b44e09860feff4962f3c3679157de9",
+      "size_bytes": 21594
+    },
+    {
+      "id": "belgian-scores",
+      "path": "examples/research/model_correction/belgian/score.json",
+      "revision": "c3576573462356de23a3f7d223ca6ad33df62f38",
+      "role": "result",
+      "root": "repo",
+      "sha256": "27016ec46aecf27e8374f0c5c594b8685a6c4ebdcd0931ae3462b759f193a801",
+      "size_bytes": 107011
+    },
+    {
+      "id": "belgian-note",
+      "path": "docs/science/W4_MODEL_CORRECTION_BELGIAN.md",
+      "revision": "c3576573462356de23a3f7d223ca6ad33df62f38",
+      "role": "result",
+      "root": "repo",
+      "sha256": "dbf1ff97e94eb832258335b871a45008ee41e5cbcd28b94fa3845770d09febb6",
+      "size_bytes": 6849
+    },
+    {
+      "id": "belgian-calibration",
+      "path": "examples/research/model_correction/belgian/calibration.json",
+      "revision": "c3576573462356de23a3f7d223ca6ad33df62f38",
+      "role": "calibration",
+      "root": "repo",
+      "sha256": "6582985a9c7e5f161cdba422f31af50372ebb3021c5d1a5897ad5051e7b4d06e",
+      "size_bytes": 18747
+    },
+    {
+      "id": "belgian-residuals",
+      "path": "examples/research/model_correction/belgian/residuals.json",
+      "revision": "c3576573462356de23a3f7d223ca6ad33df62f38",
+      "role": "result",
+      "root": "repo",
+      "sha256": "3f3ab4b83936ed82305c72bd7389c019ec2450390477933be90db0ae94adf43a",
+      "size_bytes": 397038
+    },
+    {
+      "id": "belgian-exclusions",
+      "path": "examples/research/model_correction/belgian/exclusions.json",
+      "revision": "c3576573462356de23a3f7d223ca6ad33df62f38",
+      "role": "result",
+      "root": "repo",
+      "sha256": "4c384514ae9d06fb6763d458bcfd2a17fd3ebfc3936b678a775bcdf275922ccd",
+      "size_bytes": 176696
+    },
+    {
+      "id": "agc-implementation",
+      "path": "research/wave4/model_correction/agc/__main__.py",
+      "revision": "5740d3b0f3dca480ab74249b4afb92857d1f2d33",
+      "role": "implementation",
+      "root": "repo",
+      "sha256": "e8ce6fe83e870c0c567c427a63679ece79666123401140cbbf1c86a8f36103dd",
+      "size_bytes": 13637
+    },
+    {
+      "id": "agc-scores",
+      "path": "examples/research/model_correction/agc/result.json",
+      "revision": "ae1b56cc080db353c712a4c7752bb07c8b91e1c4",
+      "role": "result",
+      "root": "repo",
+      "sha256": "b90807b257bb13f1716d40264544cdb69942369d786eb238bc978019a98f23f8",
+      "size_bytes": 32930
+    },
+    {
+      "id": "agc-note",
+      "path": "docs/science/W4_MODEL_CORRECTION_AGC.md",
+      "revision": "ae1b56cc080db353c712a4c7752bb07c8b91e1c4",
+      "role": "result",
+      "root": "repo",
+      "sha256": "c28939410440eb17f5225c41b164eebb33166620c9dcf0193794d30fcaba7a03",
+      "size_bytes": 4455
+    },
+    {
+      "id": "raw-01",
+      "path": "literature/work/fruit_dataset_audit/AICU/TomQuality.csv",
+      "role": "input",
+      "root": "project",
+      "sha256": "c3c3a4acd378713014cebebab638ecff42cca7356db26920bbc0c74c93b00800",
+      "size_bytes": 350
+    },
+    {
+      "id": "raw-02",
+      "path": "literature/work/fruit_dataset_audit/Automatoes/TomQuality.csv",
+      "role": "input",
+      "root": "project",
+      "sha256": "455c1df31e013c8a60a7d21533f6934f5dd47b2cace110fc034abc15d76a418a",
+      "size_bytes": 348
+    },
+    {
+      "id": "raw-03",
+      "path": "literature/work/fruit_dataset_audit/AutonomousGreenhouseChallenge_edition2.7z",
+      "role": "input",
+      "root": "project",
+      "sha256": "b889e9ab1663fe3b8a90a3dab71d4340a6ecd49492532c43784cc82d799708ca",
+      "size_bytes": 8418715
+    },
+    {
+      "id": "raw-04",
+      "path": "literature/work/fruit_dataset_audit/Digilog/TomQuality.csv",
+      "role": "input",
+      "root": "project",
+      "sha256": "ceb23eef1e7a2498d7cd33492e28fb5b8d0a83f070ec4e8fd193c6145bdb5598",
+      "size_bytes": 349
+    },
+    {
+      "id": "raw-05",
+      "path": "literature/work/fruit_dataset_audit/IUACAAS/TomQuality.csv",
+      "role": "input",
+      "root": "project",
+      "sha256": "49daf76eb94383c29526913d9bfcbd68609202388bc84d443ef74d48789389d8",
+      "size_bytes": 345
+    },
+    {
+      "id": "raw-06",
+      "path": "literature/work/fruit_dataset_audit/ReadMe.pdf",
+      "role": "input",
+      "root": "project",
+      "sha256": "e884cc347088bac498b730eaf442ccb9593c7aa84d4f85090b1fe2927646509c",
+      "size_bytes": 733072
+    },
+    {
+      "id": "raw-07",
+      "path": "literature/work/fruit_dataset_audit/Reference/CropParameters.csv",
+      "role": "input",
+      "root": "project",
+      "sha256": "a7083f3355e2a61bc84510cd25e708ca2d833a69f45009e31be1e64010ecf392",
+      "size_bytes": 704
+    },
+    {
+      "id": "raw-08",
+      "path": "literature/work/fruit_dataset_audit/Reference/Production.csv",
+      "role": "input",
+      "root": "project",
+      "sha256": "5124bacfd527a155c7fde61762a793a3192546253e9f442b42b7583ba3a69b65",
+      "size_bytes": 1086
+    },
+    {
+      "id": "raw-09",
+      "path": "literature/work/fruit_dataset_audit/Reference/TomQuality.csv",
+      "role": "input",
+      "root": "project",
+      "sha256": "7f15759110c8df57efb376fa6f0808d076fbe143e436059f21b6df2243ac0978",
+      "size_bytes": 395
+    },
+    {
+      "id": "raw-10",
+      "path": "literature/work/fruit_dataset_audit/TheAutomators/TomQuality.csv",
+      "role": "input",
+      "root": "project",
+      "sha256": "e33a39f1a15186b02e5a19e0e25c995ac0632d27f61d3398039d95748f34333c",
+      "size_bytes": 345
+    },
+    {
+      "id": "raw-11",
+      "path": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/4TU_Datacite.json",
+      "role": "input",
+      "root": "project",
+      "sha256": "f913c1f252d2ff941fb5dac28c0f37bc7a1eec3e531a0aaf2a153fd758526499",
+      "size_bytes": 13112
+    },
+    {
+      "id": "raw-12",
+      "path": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Data_dwarftomato.7z",
+      "role": "input",
+      "root": "project",
+      "sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "size_bytes": 89112
+    },
+    {
+      "id": "raw-13",
+      "path": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_9hyv69sm82-1.zip",
+      "role": "input",
+      "root": "project",
+      "sha256": "2cbe3ab35aea801321aa00d999addb8bb7b7343436e02c76fc982ec3b63ee332",
+      "size_bytes": 33125920
+    },
+    {
+      "id": "raw-14",
+      "path": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_Datacite.json",
+      "role": "input",
+      "root": "project",
+      "sha256": "cd230fa1b7e0b714d9308d4be48e1d5cd6d17ce2fbc472df86a3cb7c3c85c452",
+      "size_bytes": 11993
+    },
+    {
+      "id": "raw-15",
+      "path": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Righini_2026_104439_NOW.pdf",
+      "role": "input",
+      "root": "project",
+      "sha256": "ef6d5df0b517fa9f58717e48632e3458b3bd6d029fd3546f029bd2ab024aada5",
+      "size_bytes": 8756654
+    },
+    {
+      "id": "raw-16",
+      "path": "literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/WUR_4TU_README.pdf",
+      "role": "input",
+      "root": "project",
+      "sha256": "27086e742775e64518f5e102d20501038a6e3dfde2ce9cb461afbd0576c29ae8",
+      "size_bytes": 261824
+    },
+    {
+      "id": "raw-17",
+      "path": "diag030_supplementary_data.pdf",
+      "role": "input",
+      "root": "project",
+      "sha256": "a1eef2ddb43edb19fd26b13bf328fb580f87211b22befba9711428e2b6b1ccbd",
+      "size_bytes": 8278452
+    },
+    {
+      "id": "raw-18",
+      "path": "diag030.pdf",
+      "role": "input",
+      "root": "project",
+      "sha256": "311df5dee2beb119ff8fb1de9b14c06c5a4cee1efce41a0fdd38937087d6a01a",
+      "size_bytes": 1750821
+    },
+    {
+      "id": "raw-19",
+      "path": "literature/addendum-2/accepted/A2-008.pdf",
+      "role": "input",
+      "root": "project",
+      "sha256": "399addf05fd1d4e397ef2dae79ee855d8036af880df0250a5afa0a7f34cb4656",
+      "size_bytes": 2230894
+    },
+    {
+      "id": "raw-20",
+      "path": "literature/work/recovery_2026-12-02/downloads_0/17947135e0cb - core_tomato-056 _ Development and dry matter distribution in glasshouse tomato _ a quantitative appr.pdf",
+      "role": "input",
+      "root": "project",
+      "sha256": "699212ee77083ab077b631afec902b946d00653b4fa3d97c893bb83c7138f52d",
+      "size_bytes": 8021488
+    },
+    {
+      "id": "raw-21",
+      "path": "literature/addendum/pdf/T4_tomato_models/Fink_2023_tomato_models_comparison.pdf",
+      "role": "input",
+      "root": "project",
+      "sha256": "b9720b1bc11d560ded242d1ffd3740b03cacf1f6b952a758caa8af2ee906614b",
+      "size_bytes": 200448
+    },
+    {
+      "id": "raw-22",
+      "path": "literature/work/agc_public_validation_now/downloads/9effdf09ed5f - Cherry Tomato Production in Intelligent Greenhouses.pdf",
+      "role": "input",
+      "root": "project",
+      "sha256": "f172855a9460b3ecec7ff7bad6c497895702a38de9fcc58bc23b1eccece5bad7",
+      "size_bytes": 13002462
+    }
+  ],
+  "outputs": [
+    {
+      "path": "index.html",
+      "sha256": "ae050d25396c7907d6d39dd9aed6a014a39b14e764ede6fdf85073a25b19c94e",
+      "size_bytes": 445062
+    },
+    {
+      "path": "scores.json",
+      "sha256": "beb347438a5b23b34454b86e5a6074e859823bc0d4a44b1c318a9884991f255c",
+      "size_bytes": 542059
+    },
+    {
+      "path": "residuals.csv",
+      "sha256": "c8fb56ba142b94850992e3b851fe31b4d91633464e9ec06a9c0de9b08f86126f",
+      "size_bytes": 792478
+    }
+  ],
+  "report_input": {
+    "path": "examples/research/model_correction/report/evidence.json",
+    "sha256": "121255b5c77d7f1df7a982f7935a9525fba7f0fb2c9046dbff095ec11029e9a7",
+    "size_bytes": 1818192
+  },
+  "reproduction": [
+    "$project = \"E:/Paradicsom_fejlődés\"",
+    "python -m research.wave4.model_correction.red --project-root $project --code-revision 497371a07bc47d41059eda50204b7e6507b519dc --output examples/research/model_correction/red --check",
+    "python -m research.wave4.model_correction.orange --project-root $project --code-revision 75ba2a3ca94e8545149625702b9654027939baa0 --output examples/research/model_correction/orange --check",
+    "$belgian = Join-Path $project 'literature/work/w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_9hyv69sm82-1.zip'",
+    "python -m research.wave4.model_correction.belgian.run calibrate --archive $belgian --code-revision 0b78efb59c02e5044df7f01745e7304c4d48537c --out out/hoogstraten-replay/calibration.json",
+    "python -m research.wave4.model_correction.belgian.run assess --archive $belgian --code-revision 0b78efb59c02e5044df7f01745e7304c4d48537c --calibration out/hoogstraten-replay/calibration.json --out out/hoogstraten-replay/assessment",
+    "$agc = Join-Path $project 'literature/work/fruit_dataset_audit/AutonomousGreenhouseChallenge_edition2.7z'",
+    "python -m research.wave4.model_correction.agc --archive $agc --seven-zip \"C:/Program Files/7-Zip/7z.exe\" --code-revision 5740d3b0f3dca480ab74249b4afb92857d1f2d33 --out out/model-correction/agc-replay",
+    "python -m research.wave4.model_correction.assemble --assembly-revision fc5d29cde066e9c422cfc4112e09f9a8401c515a --output examples/research/model_correction/report/evidence.json --check",
+    "python -m research.wave4.model_correction.report --input examples/research/model_correction/report/evidence.json --output examples/research/model_correction/report --evidence-root \"project=$project\" --check"
+  ],
+  "residual_view_note": "Assessment views may reuse the same underlying measurements.",
+  "residual_view_rows": 3536,
+  "schema_version": 1,
+  "tools": [
+    {
+      "path": "research/wave4/model_correction/report.py",
+      "sha256": "b1749b4958b3209b3b0a5fa302ef7122abf06d6bec22d5f894d5d765e3765bba",
+      "size_bytes": 25954
+    },
+    {
+      "path": "research/wave4/public_validation/custody.py",
+      "sha256": "367e8c0686ead560a65910fbe8c2653d75323a9bd6464b6a2e75a263eaa9877f",
+      "size_bytes": 4670
+    }
+  ]
+}
