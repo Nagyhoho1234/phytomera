@@ -1,6 +1,6 @@
 # W4-44 conditional fruit transport native handoff
 
-The implementation candidate is `431e209795dbe31811e4a7caf8b435598d19c1db` on `sp/w4-fruit-native`. The native API and initial request shape were frozen at `74a445342da3492744dd21067c99f8919689a852`. This handoff records source-side checks for independent numerical verification of `a2-012/conditional-fruit-transport/1`. [Admission](W4_FRUIT_NUMERICAL_ADMISSION.md) · [Usage and ledger](../science/W4_FRUIT_TRANSPORT_USAGE.md)
+The initial implementation candidate was `431e209795dbe31811e4a7caf8b435598d19c1db` on `sp/w4-fruit-native`. The corrected source `8b62faffd7525b344a1b3bd03c4c06667e2c4492` is now accepted and merged; see [final independent tests](W4_FRUIT_TRANSPORT_TESTS.md) and [high review](W4_FRUIT_TRANSPORT_REVIEW.md). The source-build details below preserve the initial development checkpoint and are superseded by that exact final verification. The native API and initial request shape were frozen at `74a445342da3492744dd21067c99f8919689a852`. This handoff records source-side checks for independent numerical verification of `a2-012/conditional-fruit-transport/1`. [Admission](W4_FRUIT_NUMERICAL_ADMISSION.md) · [Usage and ledger](../science/W4_FRUIT_TRANSPORT_USAGE.md)
 
 ## Implementation
 

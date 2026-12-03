@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T05:55:39.6954982+01:00",
-    "source_revision":  "a5ee0f5; fruit source 8b62faf; targeted verification 8c81a5c2",
+    "updated_at":  "2026-12-03T06:01:41.2209725+01:00",
+    "source_revision":  "27f6df4 (fruit implementation, independent tests and high acceptance merged)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The latest fruit precision correction passed independent targeted verification: 86,380 assertions and six CLI test methods. High review is active; final acceptance is pending. Controlled whole-plant native source remains committed but unbuilt. Independent controlled-tooling worktrees now exist for canonical cases, execution receipts and refinement reports, with a frozen interface.",
+    "current_summary":  "Conditional fruit transport is accepted and merged after corrected numerical boundaries, independent compiler/sanitizer/Python checks and high review. The controlled whole-plant runtime compiles and passed author equation, replay, thinning and 80-day compatibility checks; independent verification and high review are now active. External case/runner/report tooling continues separately.",
     "current_gates":  [
-                          "Complete fruit transport implementation, independent numerical tests and high review (W4-44).",
-                          "Implement and verify the admitted controlled source/demand selectors without changing existing profiles (W4-46).",
-                          "Run all twelve controlled cases and report treatment eligibility, accounting, replay and depth-4/5 sensitivity for each endpoint and contrast (W4-47)."
+                          "Independently verify and review the compiled controlled whole-plant runtime (W4-46).",
+                          "Complete external canonical generation, evidence runner and signed reporting tools (W4-47).",
+                          "Execute the controlled matrix on an accepted binary and report each endpoint and contrast with its depth-4/5 checks (W4-47)."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -2171,13 +2171,27 @@
                          "id":  "W4-44",
                          "wave":  "wave-4",
                          "title":  "Implement and independently verify conditional fruit transport",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_fruit_native - Sol medium implementation; w4_kernel_tests - Sol medium independent tests",
                          "depends_on":  [
                                             "W4-41"
                                         ],
-                         "summary":  "Latest corrected source 8b62faf passed independent targeted MSVC verification at 8c81a5c2: nine typed cases, 86,380 assertions and six CLI methods, including multi-scale accumulation, below-subnormal products, rollback and feasible boundary controls. High review is active. The earlier full matrix applies to an older candidate; final matrix and acceptance of this correction remain pending.",
-                         "gate":  "Exact implementation passes independent numeric, compiler, sanitizer and compatibility checks plus high review; no full fruit-growth or empirical prediction claim."
+                         "summary":  "Accepted and merged at 27f6df4: source 8b62faf, exact verifier 8c81a5c2, independent handoff d5ea91a and high review 1cd27d4. Passed 178 MSVC tests, 178 clang tests, 27 sanitizer tests and 432 Python tests with zero skips; 86,380 focused assertions per native configuration. All 1,572 historical hashes and 93 DLL exports match. Root main-input examples reproduce verified ledger hashes.",
+                         "gate":  "Exact implementation passes independent numeric, compiler, sanitizer and compatibility checks plus high review; no full fruit-growth or empirical prediction claim.",
+                         "links":  [
+                                       {
+                                           "label":  "Verified usage",
+                                           "href":  "science/W4_FRUIT_TRANSPORT_USAGE.md"
+                                       },
+                                       {
+                                           "label":  "Independent tests",
+                                           "href":  "handoffs/W4_FRUIT_TRANSPORT_TESTS.md"
+                                       },
+                                       {
+                                           "label":  "High acceptance",
+                                           "href":  "handoffs/W4_FRUIT_TRANSPORT_REVIEW.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-45",
@@ -2208,12 +2222,12 @@
                          "wave":  "wave-4",
                          "title":  "Implement and verify controlled whole-plant source and demand selectors",
                          "status":  "active",
-                         "owner":  "w4_controlled_native - Sol medium",
+                         "owner":  "w4_controlled_delivery - Sol medium; independent tests and high review",
                          "depends_on":  [
                                             "W4-37",
                                             "W4-45"
                                         ],
-                         "summary":  "Controlled source candidate eeb1dba and handoff 36782ff are committed in an isolated worktree. Static scenario and analytic checks passed. Native compilation, independent tests and high review remain pending the build slot; this is not an accepted runtime.",
+                         "summary":  "The source compiles with MSVC Release/Werror. Author checks passed day-1 equations across source/demand pairs, repeat/resume and failed-output preservation, day-27/28 fruit-removal preflights, and 80-day D1S1 projection parity for REF/SHA/LOD. Fruit main is being integrated into this candidate. Independent tests and high review are active; runtime acceptance remains pending.",
                          "gate":  "Exact runtime passes independent equations, material accounting, treatment and replay checks on required toolchains, with old profiles and artifacts preserved."
                      },
                      {
