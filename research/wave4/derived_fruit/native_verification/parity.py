@@ -66,6 +66,10 @@ def event_bounds(actual, expected, metrics):
                 close(metrics, "native_event_bracket_width_min", upper - lower, 0, limit=window)
                 miss = max(D(0), lower - oracle_time, oracle_time - upper)
                 close(metrics, "native_event_oracle_bracket_miss_min", miss, 0, limit=window)
+                # Check the solver's published localization width separately from output tolerance.
+                if "exact_time_min" not in cert:
+                    close(metrics, "localized_event_bracket_width_min", upper - lower, 0, limit=1.01e-44)
+                close(metrics, "independent_semantic_event_time_min", miss, 0, limit=2e-40)
                 if "exact_time_min" in cert:
                     instant = Fraction(cert["exact_time_min"])
                     if not lo <= instant <= hi or float(instant) != row["time_min"]:
