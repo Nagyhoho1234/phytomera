@@ -122,7 +122,7 @@ namespace CropSim.Runtime
             if (File.Exists(example)) row.Add(new Button(() => _path.value = example) { text = label });
         }
 
-        static string ExamplesDirectory()
+        internal static string ExamplesDirectory()
         {
 #if UNITY_EDITOR
             string root = NativePaths.RepoRoot;
