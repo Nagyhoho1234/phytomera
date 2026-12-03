@@ -1,5 +1,6 @@
 # C++ unit tests: one executable, tests per module directory (tests/cpp/<module>/*.cpp).
 file(GLOB_RECURSE _unit_srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/*.cpp")
+list(FILTER _unit_srcs EXCLUDE REGEX "/cpp/yield/")
 add_executable(cropsim_tests ${_unit_srcs})
 cropsim_apply_warnings(cropsim_tests)
 target_link_libraries(cropsim_tests PRIVATE cropsim_core Catch2::Catch2WithMain Boost::multiprecision)
@@ -11,6 +12,26 @@ catch_discover_tests(cropsim_tests
   TEST_PREFIX "unit."
   PROPERTIES LABELS "unit"
   DISCOVERY_MODE PRE_TEST)
+
+# Yield model Y (Vanthoor 2011) unit and reproduction tests, ctest label "yield" (tests/cpp/yield/*.cpp).
+file(GLOB _yield_srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/yield/*.cpp")
+add_executable(cropsim_yield_tests ${_yield_srcs})
+cropsim_apply_warnings(cropsim_yield_tests)
+target_link_libraries(cropsim_yield_tests PRIVATE cropsim_yield Catch2::Catch2WithMain)
+target_compile_definitions(cropsim_yield_tests PRIVATE "CROPSIM_SOURCE_DIR=\"${CMAKE_SOURCE_DIR}\"")
+catch_discover_tests(cropsim_yield_tests
+  TEST_PREFIX "yield."
+  PROPERTIES LABELS "yield"
+  DISCOVERY_MODE PRE_TEST)
+
+# V1/V2 reproduction of the published Vanthoor 2011 simulations through `cropsim run` (exits non-zero when a target fails).
+if(DEFINED ENV{CROPSIM_PYTHON} AND EXISTS "$ENV{CROPSIM_PYTHON}")
+  add_test(NAME yield.repro_v1_v2
+    COMMAND "$ENV{CROPSIM_PYTHON}" -I -X utf8 "${CMAKE_SOURCE_DIR}/research/yield/verify/compare.py"
+      --exe "$<TARGET_FILE:cropsim>" --runs "${CMAKE_BINARY_DIR}/yield_runs"
+      --report "${CMAKE_BINARY_DIR}/yield_report" --no-sensitivity)
+  set_tests_properties(yield.repro_v1_v2 PROPERTIES LABELS "yield;yield-repro" TIMEOUT 900)
+endif()
 
 # C ABI conformance: loads cropsim_native.dll dynamically (not linked).
 file(GLOB _capi_test_srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/capi/*.cpp")

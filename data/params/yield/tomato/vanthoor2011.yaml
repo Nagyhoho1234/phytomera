@@ -1,0 +1,95 @@
+# Vanthoor (2011) tomato yield model parameters (CropSim yield model Y, profile yield-vanthoor).
+# Every value: {v, unit, conf, src, page, note}.  conf: M mapped from a paper, E estimate, D design decision,
+# ? unknown.  src is the literature map id (addendum maps M02, M03); page is the PHYSICAL PDF page of the
+# source.  M02 = Vanthoor 2011 PhD thesis (Ch. 9 + Table 9.1 pp. 269-272, Table 9.2 p. 273);
+# M03 = Vanthoor et al. 2011 Biosyst. Eng. 110:378 Part 2 (Table 4 repeats the core values, p. 6).
+# Paper content is data.  Units are the thesis units: mg CH2O m-2 (ground), seconds.
+format: cropsim-yield-params-1
+model: vanthoor2011
+params:
+  # ---- photosynthesis, Eq. 9.10-9.23 --------------------------------------------------------------------------
+  alpha:            {v: 0.385,   unit: "umol e- umol-1 photons", conf: M, src: M02, page: 269, note: "Table 9.1; M03 p.6 Table 4"}
+  theta:            {v: 0.7,     unit: "-",                      conf: M, src: M02, page: 269, note: "Table 9.1"}
+  rho_can:          {v: 0.07,    unit: "-",                      conf: M, src: M02, page: 269, note: "Table 9.1 canopy PAR reflection"}
+  rho_flr:          {v: 0.5,     unit: "-",                      conf: M, src: M02, page: 269, note: "Table 9.1 floor PAR reflection (white mulch assumed); climate model uses 0.65 (Table 8.2) but the stand-alone yield model uses 0.5"}
+  eta_co2air_stom:  {v: 0.67,    unit: "-",                      conf: M, src: M02, page: 269, note: "Table 9.1 (unit printed umol mol-1, dimensionless)"}
+  eta_glob_par:     {v: 2.3,     unit: "umol photons J-1",        conf: M, src: M02, page: 269, note: "Table 9.1; I_Glob to PAR (Eq. 9.19), used only for forcing built from global radiation"}
+  tau_gh:           {v: 0.78,    unit: "-",                      conf: M, src: M02, page: 269, note: "Table 9.1 cover transmission, Dutch growers; used only for forcing built from global radiation"}
+  c_gamma:          {v: 1.7,     unit: "umol mol-1 K-1",          conf: M, src: M02, page: 269, note: "Table 9.1 Eq. 9.22-9.23"}
+  e_j:              {v: 37000,   unit: "J mol-1",                 conf: M, src: M02, page: 270, note: "Table 9.1 activation energy J_POT"}
+  h_deact:          {v: 220000,  unit: "J mol-1",                 conf: M, src: M02, page: 270, note: "Table 9.1 deactivation energy H"}
+  s_entropy:        {v: 710,     unit: "J mol-1 K-1",             conf: M, src: M02, page: 271, note: "Table 9.1 entropy term S"}
+  j25_leaf_max:     {v: 210,     unit: "umol e- m-2 leaf s-1",    conf: M, src: M02, page: 270, note: "Table 9.1 J_25,Leaf^MAX"}
+  k1:               {v: 0.7,     unit: "-",                      conf: M, src: M02, page: 271, note: "Table 9.1 PAR extinction"}
+  k2:               {v: 0.7,     unit: "-",                      conf: M, src: M02, page: 271, note: "Table 9.1 floor-reflected PAR extinction (= K1)"}
+  m_ch2o:           {v: 0.03,    unit: "mg umol-1",               conf: M, src: M02, page: 271, note: "Table 9.1 molar mass CH2O 30e-3"}
+  r_g:              {v: 8.314,   unit: "J mol-1 K-1",             conf: M, src: M02, page: 271, note: "Table 9.1 gas constant"}
+  t25_k:            {v: 298.15,  unit: "K",                      conf: M, src: M02, page: 271, note: "Table 9.1 reference temperature"}
+  sla:              {v: 2.66e-5, unit: "m2 leaf mg-1 CH2O",       conf: M, src: M02, page: 271, note: "Table 9.1 constant SLA; M03 p.6 Table 4"}
+  # ---- carbohydrate buffer and allocation, Eq. 9.11, 9.24-9.28 -------------------------------------------------
+  c_buf_max:        {v: 20000,   unit: "mg CH2O m-2",             conf: M, src: M02, page: 270, note: "Table 9.1 (assumed = daily potential photosynthesis)"}
+  c_buf_min:        {v: 1000,    unit: "mg CH2O m-2",             conf: M, src: M02, page: 270, note: "Table 9.1 (5% of C_Buf^Max)"}
+  rg_fruit:         {v: 0.328,   unit: "mg CH2O m-2 s-1",         conf: M, src: M02, page: 271, note: "Table 9.1, Appendix C p.267 (0.301 net + 0.027 maintenance)"}
+  rg_leaf:          {v: 0.095,   unit: "mg CH2O m-2 s-1",         conf: M, src: M02, page: 271, note: "Table 9.1, Appendix C p.267"}
+  rg_stem:          {v: 0.074,   unit: "mg CH2O m-2 s-1",         conf: M, src: M02, page: 271, note: "Table 9.1 stem including roots, Appendix C p.267"}
+  gt_slope:         {v: 0.047,   unit: "degC-1",                  conf: M, src: M02, page: 256, note: "Eq. 9.28 g_Tcan24 = 0.047*T24 + 0.060; text layer shows reversed decimals, g=1 at 20 degC confirms"}
+  gt_intercept:     {v: 0.060,   unit: "-",                      conf: M, src: M02, page: 256, note: "Eq. 9.28"}
+  t_sum_start:      {v: 0,       unit: "degC d",                  conf: M, src: M02, page: 255, note: "by definition: T_CanSum = 0 at start of the generative phase"}
+  t_sum_end:        {v: 1035,    unit: "degC d",                  conf: M, src: M02, page: 271, note: "Table 9.1 (one fruit growth period at 20 degC); M03 p.6 Table 4"}
+  t_base_24:        {v: 12,      unit: "degC",                    conf: M, src: M02, page: 272, note: "Table 9.1 24 h mean inhibition, Fig. 3.3"}
+  t_opt1_24:        {v: 18,      unit: "degC",                    conf: M, src: M02, page: 272, note: "Table 9.1"}
+  t_opt2_24:        {v: 22,      unit: "degC",                    conf: M, src: M02, page: 272, note: "Table 9.1"}
+  t_max_24:         {v: 27,      unit: "degC",                    conf: M, src: M02, page: 272, note: "Table 9.1"}
+  t_base_inst:      {v: 6,       unit: "degC",                    conf: M, src: M02, page: 272, note: "Table 9.1 instantaneous inhibition"}
+  t_opt1_inst:      {v: 14,      unit: "degC",                    conf: M, src: M02, page: 272, note: "Table 9.1"}
+  t_opt2_inst:      {v: 28,      unit: "degC",                    conf: M, src: M02, page: 272, note: "Table 9.1"}
+  t_max_inst:       {v: 40,      unit: "degC",                    conf: M, src: M02, page: 272, note: "Table 9.1"}
+  # ---- fruit set, development and Gompertz growth, Eq. 9.29-9.42 ---------------------------------------------
+  c1_fruit_set:     {v: -1.71e-7, unit: "fruits plant-1 s-1",       conf: M, src: M02, page: 269, note: "Table 9.1 (De Koning 1994, 9 fruits per truss); Eq. 9.30 p.257"}
+  c2_fruit_set:     {v: 7.31e-7,  unit: "fruits plant-1 s-1 degC-1", conf: M, src: M02, page: 270, note: "Table 9.1; Eq. 9.30 p.257"}
+  r_maxfrtset:      {v: 0.1,     unit: "mg CH2O m-2 s-1",         conf: M, src: M02, page: 271, note: "Table 9.1 flow to fruit above which fruit set is maximal"}
+  c_dev1:           {v: -7.64e-9, unit: "s-1",                    conf: M, src: M02, page: 270, note: "Table 9.1, Eq. 9.32 (De Koning 1994, valid 17-27 degC)"}
+  c_dev2:           {v: 1.16e-8,  unit: "s-1 degC-1",             conf: M, src: M02, page: 270, note: "Table 9.1, Eq. 9.32"}
+  g_max:            {v: 10000,   unit: "mg CH2O fruit-1",         conf: M, src: M02, page: 270, note: "Table 9.1 potential fruit weight at harvest, Eq. 9.38"}
+  gm_a:             {v: -4.93,   unit: "d",                       conf: M, src: M02, page: 259, note: "Eq. 9.40 M = -4.93 + 0.548*FGP (text layer reversed decimals; consistency check M(20 degC)=23.4 d, map section 4)"}
+  gm_b:             {v: 0.548,   unit: "-",                       conf: M, src: M02, page: 259, note: "Eq. 9.40"}
+  gb_a:             {v: 2.44,    unit: "d",                       conf: M, src: M02, page: 259, note: "Eq. 9.41 B = 1/(2.44 + 0.403*M); B(20 degC)=0.0843 d-1"}
+  gb_b:             {v: 0.403,   unit: "-",                       conf: M, src: M02, page: 259, note: "Eq. 9.41"}
+  n_dev:            {v: 50,      unit: "-",                       conf: M, src: M02, page: 271, note: "Table 9.1 (assumption of the thesis); compiled constant kNDev, the loader checks equality"}
+  # ---- respiration, Eq. 9.43-9.45 -----------------------------------------------------------------------------
+  c_fruit_m:        {v: 1.16e-7, unit: "mg mg-1 s-1",             conf: M, src: M02, page: 270, note: "Table 9.1 Heuvelink 1996"}
+  c_fruit_g:        {v: 0.27,    unit: "-",                      conf: M, src: M02, page: 270, note: "Table 9.1"}
+  c_leaf_m:         {v: 3.47e-7, unit: "mg mg-1 s-1",             conf: M, src: M02, page: 270, note: "Table 9.1"}
+  c_leaf_g:         {v: 0.28,    unit: "-",                      conf: M, src: M02, page: 270, note: "Table 9.1"}
+  c_stem_m:         {v: 1.47e-7, unit: "mg mg-1 s-1",             conf: M, src: M02, page: 270, note: "Table 9.1"}
+  c_stem_g:         {v: 0.30,    unit: "-",                      conf: M, src: M02, page: 270, note: "Table 9.1"}
+  q10_m:            {v: 2,       unit: "-",                      conf: M, src: M02, page: 272, note: "Table 9.1 maintenance Q10"}
+  c_rgr:            {v: 2.85e6,  unit: "s",                       conf: M, src: M02, page: 270, note: "Table 9.1; how RGR is computed is not printed [?]: frozen [D] in vanthoor.cpp as organ buffer inflow / organ carbohydrate, floored at 0"}
+  # ---- misc ---------------------------------------------------------------------------------------------------
+  eta_c_dm:         {v: 1,       unit: "mg DM mg-1 CH2O",         conf: M, src: M02, page: 269, note: "Table 9.1 (growth respiration explicit, no lignification)"}
+  tau_24:           {v: 86400,   unit: "s",                       conf: M, src: M02, page: 269, note: "Table 9.1 / Appendix A p.264"}
+  k_24:             {v: 1,       unit: "-",                      conf: M, src: M02, page: 270, note: "Table 9.1 filter gain"}
+  eta_dmfm:         {v: 1.595e-5, unit: "kg FM mg-1 DM",           conf: M, src: M02, page: 126, note: "Table 5.1 Ch.5 dry-to-fresh factor 15.95e-6 (about 6.27 % fruit DMC); reported fresh yield only, not used in the dynamics"}
+  # ---- smooth switch functions, Appendix B / Table 9.2 ---------------------------------------------------------
+  s_buf_airbuf:     {v: 5.0e-4,  unit: "mg-1 m2",                 conf: M, src: M02, page: 273, note: "Table 9.2 Eq. 9.11 (k_Switch = C_Buf^Max)"}
+  s_buf_buforg:     {v: -5.0e-3, unit: "mg-1 m2",                 conf: M, src: M02, page: 273, note: "Table 9.2 Eq. 9.26 (k_Switch = C_Buf^Min)"}
+  s_tsum_mn:        {v: -5.0e-2, unit: "degC-1 d-1",              conf: M, src: M02, page: 273, note: "Table 9.2 Eq. 9.33 (k_Switch = 0 degC d)"}
+  s_tcan_min:       {v: -0.8690, unit: "degC-1",                  conf: M, src: M02, page: 273, note: "Table 9.2 S_Tcan^Min"}
+  k_tcan_min:       {v: 10,      unit: "degC",                    conf: M, src: M02, page: 273, note: "Table 9.2"}
+  s_tcan_max:       {v: 0.5793,  unit: "degC-1",                  conf: M, src: M02, page: 273, note: "Table 9.2 S_Tcan^Max"}
+  k_tcan_max:       {v: 34,      unit: "degC",                    conf: M, src: M02, page: 273, note: "Table 9.2"}
+  s_tcan24_min:     {v: -1.1587, unit: "degC-1",                  conf: M, src: M02, page: 273, note: "Table 9.2 S_Tcan24^Min"}
+  k_tcan24_min:     {v: 15,      unit: "degC",                    conf: M, src: M02, page: 273, note: "Table 9.2"}
+  s_tcan24_max:     {v: 1.3904,  unit: "degC-1",                  conf: M, src: M02, page: 273, note: "Table 9.2 S_Tcan24^Max"}
+  k_tcan24_max:     {v: 24.5,    unit: "degC",                    conf: M, src: M02, page: 273, note: "Table 9.2"}
+  s_fruitset:       {v: -58.9,   unit: "mg-1 m2 s",               conf: M, src: M02, page: 273, note: "Table 9.2 Eq. B.4 fruit set switch"}
+  k_fruitset:       {v: 0.05,    unit: "mg CH2O m-2 s-1",         conf: M, src: M02, page: 273, note: "Table 9.2 switch point"}
+  smooth_eps_b6:    {v: 1.0e-4,  unit: "-",                      conf: M, src: M02, page: 266, note: "Eq. B.6 smoothing constant, bounded-linear ramp (Van Ooteghem 2007)"}
+  # ---- scenario defaults (the run spec overrides these) --------------------------------------------------------
+  n_plants:         {v: 2.5,     unit: "plants m-2",              conf: M, src: M02, page: 271, note: "Table 9.1 Dutch growers; Adams chambers 2.2 (p.69)"}
+  lai_max:          {v: 2.5,     unit: "m2 m-2",                  conf: D, src: M02, page: 69,  note: "management input; 2.5 is the value of the Adams chamber and synthetic runs (pp.69-70); 3.0/2.85/3.5 in the grower validations (Table 3.3 p.68)"}
+  # ---- numerics -----------------------------------------------------------------------------------------------
+  dt_s:             {v: 60,      unit: "s",                       conf: D, src: M02, page: 258, note: "fixed RK4 inner step (YIELD_MODEL_Y_CHOICE.md section 3); convergence check against 10 s in tests"}
+  rgr_const:        {v: 3.0e-6,  unit: "s-1",                      conf: D, src: "M12", page: "GreenLight crop_vanthoor_2011_chapter_9_simplified.json, parameter rgr", note: "[D] resolves the [?] of Eq. 9.45 (RGR not printed in the thesis): RGR constant 3e-6 s-1 as in the GreenLight reference code (greenlight 2.0.7, BSD-3-Clause-Clear, from davkat1/GreenLight setGlParams.m), so (1-exp(-c_RGR*RGR)) = 0.9998. Adopted AFTER the first V1/V2 run, which used the organ-inflow rule (rgr_const = 0) from the C1 memo; the memo required the GreenLight cross-check before freezing. 0 selects the organ-inflow rule."}
+  smooth_switches:  {v: 1,      unit: "flag",                    conf: D, src: M02, page: 265, note: "1 = smooth switches (the thesis results were produced with the smoothed model, map section 2); 0 = hard if/else"}
+  r_dev_floor:      {v: 1.0e-9,  unit: "s-1",                     conf: D, src: M02, page: 258, note: "numerical lower bound of r_Dev (Eq. 9.32 turns non-positive below 6.6 degC; valid range 17-27 degC); not biological"}

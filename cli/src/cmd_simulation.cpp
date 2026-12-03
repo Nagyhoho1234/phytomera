@@ -73,6 +73,8 @@ void setup_run(CLI::App& a) {
 int run(const cropsim::cli::GlobalOptions&) {
   const auto document = cropsim::cli::read_run_input(run_args.input);
   const auto target = run_days_option->count() ? std::optional<int>(run_args.days) : std::nullopt;
+  if (const auto yield_run = cropsim::cli::try_run_yield(document, run_args.input, target, run_args.out, run_args.hash))
+    return *yield_run;
   if (const auto controlled =
           cropsim::cli::try_run_w4_controlled(document, run_args.input, target, run_args.out))
     return *controlled;

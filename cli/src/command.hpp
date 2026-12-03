@@ -51,6 +51,10 @@ std::optional<int> try_run_w4_plant(const nlohmann::json& document, const std::s
 std::optional<int> try_run_w4(const nlohmann::json& document, const std::string& input,
                               std::optional<int> target, const std::string& output, bool hashes);
 
+// Yield model Y (profile "yield-vanthoor", core/models/yield); returns nullopt for other profiles.
+std::optional<int> try_run_yield(const nlohmann::json& document, const std::string& input,
+                                 std::optional<int> target, const std::string& output, bool hashes);
+
 struct CommandRegistrar {
   CommandRegistrar(const char* name, SetupFn setup, RunFn run) { command_registry().push_back({name, setup, run}); }
 };

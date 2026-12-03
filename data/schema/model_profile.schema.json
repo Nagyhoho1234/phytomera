@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["id", "version"],
   "properties": {
-    "id": { "enum": ["fractal-anchored", "botanical", "reduced-dm"] },
+    "id": { "enum": ["fractal-anchored", "botanical", "reduced-dm", "yield-vanthoor"] },
     "version": { "type": "integer", "const": 1 }
   },
   "x-cropsim-profiles": {
@@ -27,6 +27,12 @@
       "crops": ["tomato", "maize", "potato"],
       "architecture": "crop-specific botanical phytomers and reproductive anchors",
       "source": "reduced RUE and whole-plant dry-matter allocation"
+    },
+    "yield-vanthoor": {
+      "variant": "Y",
+      "crops": ["tomato"],
+      "architecture": "none (standalone stand model per m2 of ground; 3D coupling is track C3)",
+      "source": "Vanthoor 2011 carbohydrate-buffer yield model with 50 fruit age classes (M02 Ch. 9)"
     }
   }
 }

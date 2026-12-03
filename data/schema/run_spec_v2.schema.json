@@ -34,7 +34,36 @@
         "events": { "type": "array", "items": { "$ref": "#/definitions/event" } }
       }
     },
-    "environment": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/environment" }
+    "environment": { "$ref": "https://cropsim.invalid/schema/run_spec.schema.json#/properties/environment" },
+    "hourly_weather_file": { "type": "string", "minLength": 1 },
+    "yield": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["params"],
+      "properties": {
+        "coupling": { "const": "standalone" },
+        "params": { "type": "string", "minLength": 1 },
+        "n_plants_m2": { "type": "number", "exclusiveMinimum": 0 },
+        "lai_max": { "type": "number", "exclusiveMinimum": 0 },
+        "days": { "type": "integer", "minimum": 1 },
+        "dt_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 3600 },
+        "smooth_switches": { "type": "boolean" },
+        "cycle_forcing": { "type": "boolean" },
+        "overrides": { "type": "object", "additionalProperties": { "type": "number" } },
+        "initial": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "c_leaf_mg_m2": { "type": "number", "minimum": 0 },
+            "c_stem_mg_m2": { "type": "number", "minimum": 0 },
+            "c_buf_mg_m2": { "type": "number", "minimum": 0 },
+            "t_can_sum_degC_d": { "type": "number" },
+            "t_can24_degC": { "type": "number" },
+            "n_fruit1_m2": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    }
   },
   "definitions": {
     "primary_shoot_target": {
