@@ -214,25 +214,112 @@ void validate_config(const ProfileConfig& config) {
     throw std::invalid_argument("invalid plant subdivision depth or absorptance");
 }
 
+unsigned foliage_slots(const OrganRecord& stem) {
+  return stem.axis_id == 0 && stem.rank <= 1 ? 2u : 1u;
+}
+
+bool has_truss_slot(const OrganRecord& stem) {
+  return stem.axis_id == 0 ? stem.rank >= 6 : stem.rank == 4;
+}
+
+struct Topology {
+  struct Children {
+    unsigned foliage = 0;
+    unsigned supports = 0;
+  };
+
+  std::array<std::array<std::uint32_t, 11>, axis_ids.size()> stems{};
+  std::array<std::uint32_t, axis_ids.size()> largest_rank{};
+  std::vector<Children> children;
+
+  explicit Topology(std::size_t count) : children(count) {}
+
+  void record_stem(const OrganRecord& stem, std::size_t axis) {
+    const bool main = axis == 0;
+    if (!stem.attached || stem.slot != 0 || stem.rank > (main ? 10u : 4u) || (!main && stem.rank == 0))
+      throw std::invalid_argument("invalid internode attachment, rank or slot");
+    const bool basal = main && stem.rank == 0;
+    std::uint32_t predecessor = 0;
+    if (!basal) predecessor = !main && stem.rank == 1 ? stems[0][axis_ids[axis]] : stems[axis][stem.rank - 1];
+    auto& issued = stems[axis][stem.rank];
+    if (issued != 0 || (!basal && predecessor == 0) || stem.parent_id != predecessor)
+      throw std::invalid_argument("internode must follow its preceding rank or branch insertion");
+    issued = stem.id;
+    largest_rank[axis] = std::max(largest_rank[axis], stem.rank);
+  }
+
+  void record_child(const OrganRecord& child, const OrganRecord& parent) {
+    if (child.axis_id != parent.axis_id || child.rank != parent.rank || child.birth_day < parent.birth_day)
+      throw std::invalid_argument("organ does not inherit the axis, rank and chronology of its attachment");
+    if (child.kind == OrganKind::fruit) {
+      if (parent.kind != OrganKind::truss_support)
+        throw std::invalid_argument("fruit must attach to a truss support");
+      return;
+    }
+    if (parent.kind != OrganKind::internode)
+      throw std::invalid_argument("foliage and truss supports need an internode attachment");
+    auto& slots = children[parent.id - 1];
+    if (child.kind == OrganKind::truss_support) {
+      if (!child.attached || child.slot != 0 || !has_truss_slot(parent))
+        throw std::invalid_argument("invalid truss support attachment or slot");
+      ++slots.supports;
+      return;
+    }
+    const auto required_kind = parent.rank == 0 ? OrganKind::cotyledon : OrganKind::leaf;
+    if (child.kind != required_kind || child.slot == 0 || child.slot > foliage_slots(parent))
+      throw std::invalid_argument("invalid foliage type or sibling slot");
+    ++slots.foliage;
+  }
+
+  void verify(const State& state) const {
+    for (std::size_t i = 0; i < state.axes.size(); ++i) {
+      const auto& cursor = state.axes[i];
+      const auto attachment = i == 0 ? 0u : stems[0][axis_ids[i]];
+      if (cursor.axis_id != axis_ids[i] || cursor.attachment_id != attachment ||
+          cursor.largest_rank != largest_rank[i])
+        throw std::invalid_argument("axis cursor does not match contiguous internodes and branch insertion");
+    }
+    for (const auto& organ : state.organs)
+      if (organ.kind == OrganKind::internode) {
+        const auto slots = children[organ.id - 1];
+        if (slots.foliage != foliage_slots(organ) ||
+            slots.supports != static_cast<unsigned>(has_truss_slot(organ)))
+          throw std::invalid_argument("internode is missing an issued foliage or truss slot");
+      }
+  }
+};
+
+void validate_ledger(const Ledger& ledger) {
+  nonnegative(ledger.gross_ch2o_mg, "cumulative gross");
+  nonnegative(ledger.maintenance_paid_ch2o_mg, "cumulative paid maintenance");
+  nonnegative(ledger.maintenance_unpaid_ch2o_mg, "cumulative unpaid maintenance");
+  nonnegative(ledger.allocation_ch2o_mg, "cumulative allocation");
+  for (const auto field : mass_fields)
+    nonnegative(ledger.structural_gain.*field, "cumulative structural gain");
+  for (const auto* exported : {&ledger.harvest, &ledger.management, &ledger.shedding}) {
+    nonnegative(exported->reserve_ch2o_mg, "cumulative reserve export");
+    for (const auto field : mass_fields)
+      nonnegative(exported->structure.*field, "cumulative structural export");
+  }
+}
+
 void validate_state(const State& state) {
   nonnegative(state.plant_age_degree_days, "plant thermal age");
   nonnegative(state.reserve_ch2o_mg, "accessible reserve");
   for (const double rate : state.relative_growth_rates_per_day) nonnegative(rate, "relative growth rate");
+  validate_ledger(state.cumulative);
   if (state.organs.empty() || state.organs.front().kind != OrganKind::root ||
       !state.organs.front().attached || state.axes.size() != axis_ids.size())
     throw std::invalid_argument(
         "plant opening graph requires one attached root and four ordered axis cursors");
   std::map<std::uint32_t, std::uint32_t> fruit_positions;
   std::set<std::tuple<std::uint32_t, std::uint32_t, OrganKind, std::uint32_t>> sibling_slots;
-  std::set<std::pair<std::uint32_t, std::uint32_t>> stem_ranks;
-  for (std::size_t i = 0; i < state.axes.size(); ++i)
-    if (state.axes[i].axis_id != axis_ids[i] || state.axes[i].attachment_id > state.organs.size() ||
-        state.axes[i].largest_rank > (i == 0 ? 10u : 4u))
-      throw std::invalid_argument("invalid axis cursor");
+  Topology topology(state.organs.size());
   for (std::size_t i = 0; i < state.organs.size(); ++i) {
     const auto& organ = state.organs[i];
+    const auto axis = std::ranges::find(axis_ids, organ.axis_id);
     if (organ.id != i + 1 || organ.parent_id >= organ.id || organ.birth_day > state.day ||
-        std::ranges::find(axis_ids, organ.axis_id) == axis_ids.end() ||
+        axis == axis_ids.end() ||
         !sibling_slots.emplace(organ.parent_id, organ.axis_id, organ.kind, organ.slot).second)
       throw std::invalid_argument("invalid organ identity, parent, birth, axis or sibling slot");
     nonnegative(organ.age_degree_days, "organ thermal age");
@@ -243,7 +330,8 @@ void validate_state(const State& state) {
                              *organ.removal_day > state.day || organ.structural_dm_mg != 0.0)
       throw std::invalid_argument("inconsistent organ attachment and removal history");
     if (organ.kind == OrganKind::root) {
-      if (i != 0 || organ.curve || organ.parent_id != 0)
+      if (i != 0 || organ.curve || organ.parent_id != 0 || organ.axis_id != 0 || organ.rank != 0 ||
+          organ.slot != 0)
         throw std::invalid_argument("exactly one virtual whole-root compartment is permitted");
     } else {
       if (!organ.curve || (organ.parent_id == 0 && (organ.kind != OrganKind::internode || organ.rank != 0)))
@@ -257,10 +345,15 @@ void validate_state(const State& state) {
         throw std::invalid_argument("invalid structural mass or beta curve");
       if (organ.parent_id > 0 && !state.organs[organ.parent_id - 1].attached)
         throw std::invalid_argument("organ references a removed attachment");
+      if (organ.kind == OrganKind::internode) {
+        topology.record_stem(organ, static_cast<std::size_t>(axis - axis_ids.begin()));
+        if (organ.parent_id > 0 && organ.birth_day < state.organs[organ.parent_id - 1].birth_day)
+          throw std::invalid_argument("internode predates its parent");
+      } else {
+        topology.record_child(organ, state.organs[organ.parent_id - 1]);
+      }
     }
     if (organ.kind == OrganKind::truss_support) fruit_positions.emplace(organ.id, 0);
-    if (organ.kind == OrganKind::internode && !stem_ranks.emplace(organ.axis_id, organ.rank).second)
-      throw std::invalid_argument("duplicate internode rank within an axis");
     if (organ.kind == OrganKind::fruit) {
       auto parent = fruit_positions.find(organ.parent_id);
       if (parent == fruit_positions.end() || organ.slot != ++parent->second || organ.slot > 8)
@@ -272,6 +365,7 @@ void validate_state(const State& state) {
     }
     mass_field(organ.kind);
   }
+  topology.verify(state);
   if (state.trusses.size() != fruit_positions.size())
     throw std::invalid_argument("incomplete truss slot registry");
   auto issued = fruit_positions.begin();
@@ -413,6 +507,8 @@ void develop(State& state, DayDiagnostics& diagnostics) {
   }
   auto& main = state.axes.front();
   auto previous = axis_stem(state, 0, main.largest_rank);
+  // A typed root-only control has no issued shoot axis to extend.
+  if (previous == 0) return;
   const auto main_target = main_rank_target(state.plant_age_degree_days);
   for (auto rank = main.largest_rank + 1; rank <= main_target; ++rank)
     previous = emit_node(state, main, rank, previous, diagnostics);
