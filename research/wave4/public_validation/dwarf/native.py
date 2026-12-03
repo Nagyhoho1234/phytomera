@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from research.wave4.public_validation import custody, manifests
+from research.wave4.public_validation.native_witness import quiet_child_creation
 from research.wave4.public_validation.dwarf import extract as source
 
 
@@ -14,8 +15,18 @@ def run_logged(command, out, stem):
     stdout = out / f"{stem}.stdout.json"
     stderr = out / f"{stem}.stderr.txt"
     with stdout.open("xb") as output, stderr.open("xb") as errors:
-        subprocess.run(command, cwd=out, stdin=subprocess.DEVNULL, stdout=output, stderr=errors,
-                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=90, check=True)
+        with quiet_child_creation() as flags:
+            child = subprocess.Popen(command, cwd=out, stdin=subprocess.DEVNULL, stdout=output, stderr=errors,
+                                     creationflags=flags)
+        with child:
+            try:
+                status = child.wait(timeout=90)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait()
+                raise
+        if status:
+            raise subprocess.CalledProcessError(status, command)
     return [stdout, stderr]
 
 
