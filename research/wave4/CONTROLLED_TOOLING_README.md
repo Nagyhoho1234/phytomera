@@ -1,5 +1,11 @@
 # W4 controlled experiment tooling
 
+The finer **depth-4** matrix is now also complete: all twelve cases and 239 physical
+jobs passed (235 canonical receipts plus four retained duplicate preflights).
+Independent audits passed; nine concurrent case workers stayed within one global
+10 GiB budget. See the [depth-4 delivery](../../docs/handoffs/W4_CONTROLLED_DEPTH4_EXECUTION.md)
+and its descriptive comparison with depth 1. Depth 5 remains unrun.
+
 Actual depth-1 execution is complete: twelve DAT-80 cases and 235 receipts passed
 independent audits on the host-accepted binaries. Measured evidence was 72.8 MB,
 with a sampled experiment peak of 97.8 MB. See the

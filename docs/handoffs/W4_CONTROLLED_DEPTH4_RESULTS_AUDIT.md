@@ -1,5 +1,26 @@
 # Independent W4 depth-4 results readback
 
+## Completed matrix
+
+The complete actual readback passed all twelve depth-4 cases and the 235 canonical
+receipt recipes selected from 239 executed jobs. It independently checked 972
+daily rows, 2,431 ordered event records, 564 endpoints and 1,081 signed contrasts.
+All twelve same-build repeats, 60 checkpoints, 72 no-ops, 60 continuations, three
+plant-v1 comparisons and twelve cross-compiler comparisons passed.
+
+The final machine result is
+`out/w4-depth4-execution-20261203/independent-audit.json`. It also verified all
+1,645 descriptive cell/contrast changes between the archived depth-1 report and
+depth 4, including 65 changed event identities/dates across all twelve cases.
+The LOD source contrast at D1 for attached-plus-removed fruit structural DM changed
+from +89.24201052238823 mg to -695.7534539317749 mg per plant. This is a descriptive
+sign reversal, not a result of a depth-4/5 acceptance test.
+
+All 1,645 prospective depth-4/5 comparisons remain inconclusive. The full report
+and independent result agree in JSON, CSV and HTML. For exact runtime identities,
+storage measurements and reproducible commands, see
+[W4_CONTROLLED_DEPTH4_EXECUTION.md](W4_CONTROLLED_DEPTH4_EXECUTION.md).
+
 The depth-4 report uses the same canonical cases, admissible runtime and material equations as the depth-1 experiment. The readback reuses the runner’s bounded native record reader and computes the carbohydrate and structural accounting, photosynthesis, signed effects and intervention checks independently. It streams gzip verification and preserves the per-prefix comparison, with at most one patch-heavy day in memory per trajectory and two only for a trajectory-to-trajectory comparison.
 
 The report shows the measured depth-4 endpoints and signed effects directly in HTML. Its descriptive depth-1 to depth-4 tables use the signed difference depth 4 minus depth 1. They include actual event changes and do not assign a spatial pass or a continuum error bound. The depth-4/5 acceptance decisions remain inconclusive.

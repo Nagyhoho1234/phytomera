@@ -1,5 +1,9 @@
 # Actual W4 depth-1 experiment delivery
 
+This is the historical depth-1 delivery. The subsequently authorized finer matrix
+is recorded in [W4_CONTROLLED_DEPTH4_EXECUTION.md](W4_CONTROLLED_DEPTH4_EXECUTION.md).
+It ran depth 4 only, with all depth-5 conclusions still pending.
+
 All twelve canonical depth-1 cases completed DAT 80 on the accepted native binaries.
 All **235 actual receipts passed**, with zero failed or resource-limited receipts.
 Separate evidence/replay and results/accounting audits passed. Depth-4/5 resolution
