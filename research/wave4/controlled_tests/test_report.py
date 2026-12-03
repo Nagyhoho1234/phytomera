@@ -104,7 +104,7 @@ def seed_state():
     organs = [
         {"id": i, "parent_id": parent, "kind": kind, "rank": rank, "axis_id": 0, "slot": slot,
          "structural_dm_mg": mass, "age_degree_days": age, "birth_day": 0, "removal_day": None,
-         "curve": dict(zip(keys, curve)) if curve else None, "attached": True, "ripe": False,
+         "curve": dict(zip(keys, curve, strict=True)) if curve else None, "attached": True, "ripe": False,
          "exported_structural_dm_mg": 0., "leaf_tissues": None,
          "intrinsic_lamina_area_m2": mass * 21.72114e-6 if kind in ("leaf", "cotyledon") else 0.,
          "stem_length_m": 0., "stem_diameter_m": 0.}
@@ -162,6 +162,11 @@ def day1_fixture():
                         "gross_ch2o_mg": ngross})
     opening_patches = [{key: patch[key] for key in ("leaf_id", "patch_id", "facet_id", "child_path", "active_area_m2")}
                        for patch in patches]
+    def target(age, maximum, peak, end):
+        fraction = min(age / end, 1)
+        shape = end / (end - peak)
+        return maximum * (1 + shape * (1 - fraction)) * fraction ** shape
+
     rows = []
     class_gains = {"root_dm_mg": 0., "stem_dm_mg": 0., "leaf_dm_mg": 0.,
                    "truss_support_dm_mg": 0., "fruit_dm_mg": 0.}
@@ -170,12 +175,8 @@ def day1_fixture():
         organ["age_degree_days"] += 15.3
         old, new = 0., 0.
         if organ["curve"]:
-            maximum, peak, end = organ["curve"].values()
-            def target(age):
-                fraction = min(age / end, 1)
-                shape = end / (end - peak)
-                return maximum * (1 + shape * (1 - fraction)) * fraction ** shape
-            old, new = target(old_age), target(organ["age_degree_days"])
+            curve = tuple(organ["curve"].values())
+            old, new = target(old_age, *curve), target(organ["age_degree_days"], *curve)
         i = organ["id"]
         eligible = {1: 5.039612834998859, 2: 45.35651551498973}.get(i, 0.)
         cost = 1.45 if i == 2 else 1.39

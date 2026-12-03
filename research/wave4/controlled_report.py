@@ -18,7 +18,6 @@ from urllib.parse import quote
 
 from reliability_controls import curve_for, potential
 
-
 TREATMENTS = ("REF", "SHA", "LOD")
 OPERATORS = ("D0S0", "D0S1", "D1S0", "D1S1")
 DEPTHS = (1, 4, 5)
@@ -133,10 +132,6 @@ def strict_equal(left, right):
 
 def tissue(organ):
     return {"cotyledon": "leaf", "internode": "stem"}.get(organ["kind"], organ["kind"])
-
-
-def standing(organs):
-    return math.fsum(organ["structural_dm_mg"] for organ in organs if organ["attached"])
 
 
 def receipt_path(root, relative):
@@ -602,6 +597,7 @@ def audit_bundle(path, receipt, scenario, records=None, *, scenario_path=None):
                 if index < 27:
                     summary["prefix_digest"] = semantic_digest(value)
                 days.append(summary)
+                del value
             except (EvidenceError, KeyError, TypeError, ValueError, OverflowError) as error:
                 raise EvidenceError(f"DAT {index + 1}: {error}") from error
         elif field == "snapshots":
@@ -974,9 +970,7 @@ def cell_index(runs, descriptors, synthetic):
 def contrast_design():
     design = {}
     for treatment in TREATMENTS:
-        def cell(operator):
-            return f"CTRLPLANT-{treatment}-{operator}"
-        y00, y01, y10, y11 = map(cell, OPERATORS)
+        y00, y01, y10, y11 = (f"CTRLPLANT-{treatment}-{operator}" for operator in OPERATORS)
         design.update({f"{treatment} S at D0": ((y01, 1), (y00, -1)),
                        f"{treatment} S at D1": ((y11, 1), (y10, -1)),
                        f"{treatment} D at S0": ((y10, 1), (y00, -1)),
@@ -1114,7 +1108,7 @@ def compare_histories(cells, synthetic):
             for key in sorted(events4.keys() | events5.keys()) if events4.get(key) != events5.get(key)
         ]
         for metric, unit in DAY_UNITS.items():
-            measured = [(u[metric] - v[metric], u["dat"]) for u, v in zip(a["days"], b["days"])
+            measured = [(u[metric] - v[metric], u["dat"]) for u, v in zip(a["days"], b["days"], strict=False)
                         if u.get(metric) is not None and v.get(metric) is not None]
             if measured:
                 difference, dat = max(measured, key=lambda pair: abs(pair[0]))
