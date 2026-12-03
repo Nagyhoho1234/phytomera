@@ -1,6 +1,6 @@
 # W4 Research viewer usability
 
-The Research screen opens with a choice between the included tomato example and local run import. A plant viewport fills the workspace beside a scrollable sidebar. The sidebar retains the selected run and DAT while keeping the metrics, inventory, exports and import provenance within reach. The shared runtime theme pairs readable foreground and background colors for buttons, input fields and dropdowns, with separate hover, active, focus and disabled treatments.
+The packaged Windows player opens Research and loads the included tomato example on a normal interactive launch. A plant viewport fills the workspace beside a scrollable sidebar. The sidebar retains the selected run and DAT while keeping the metrics, inventory, exports and import provenance within reach. The shared runtime theme pairs readable foreground and background colors for buttons, input fields and dropdowns, with separate hover, active, focus and disabled treatments. Explicit command-line workflows keep their selected mode.
 
 ## Bundled example
 

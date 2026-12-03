@@ -2,12 +2,12 @@
 
 Research opens committed Twiggy Red whole-plant and controlled outputs from the native CropSim CLI. It displays modeled structural dry matter and carbohydrate bookkeeping under the recorded forcing. The viewer checks the structure and consistency of imported records for display. The source bundle retains the full native diagnostics. [Research playback contract](science/W4_RESEARCH_UI_CONTRACT.md)
 
-Keep the Windows executable beside its data and `examples` directories. **Open 80-day tomato example** loads the included depth-1 `CTRLPLANT-REF-D1S1` controlled run. It contains every committed snapshot from DAT 0 through DAT 80. [Example provenance](handoffs/W4_RESEARCH_VIEWER_USABILITY.md#bundled-example)
+Keep the Windows executable beside its data and `examples` directories. Opening the packaged player normally loads the included depth-1 `CTRLPLANT-REF-D1S1` controlled run. It contains every committed snapshot from DAT 0 through DAT 80. [Example provenance](handoffs/W4_RESEARCH_VIEWER_USABILITY.md#bundled-example)
 
 ## Open and play a run
 
-1. Open a CropSim Windows player that includes **Open Research runs**. Select that button in the main sidebar.
-2. Select **Open 80-day tomato example**. To use your own bundle, expand **Import runs and inspect provenance**, enter a local `.csrun` or `.csrun.gz` path under **Run A**, and select **Load run A**. The file and its decoded JSON can each be up to 32 MiB. **Cancel import** cancels a pending load and retains the previously loaded run.
+1. Open the packaged Windows player. The example plant opens at DAT 80. From the simulation sidebar, choose **Open Research runs**. If the example is available and the welcome screen is showing, select **Open 80-day tomato example**.
+2. To use your own bundle, expand **Import runs and inspect provenance**, enter a local `.csrun` or `.csrun.gz` path under **Run A**, and select **Load run A**. The file and its decoded JSON can each be up to 32 MiB. **Cancel import** cancels a pending load and retains the previously loaded run.
 3. Use the slider or its numeric field to set days after transplant (DAT). DAT 0 shows the initialized transplant. DAT 1 and later show the closing inventory. **Previous day** and **Next day** step through stored frames. **Play** advances to the endpoint, then stops. Press **Play** at the endpoint to start again at DAT 0.
 4. Drag across the plant to orbit and scroll to zoom. **Reset view** restores the camera. The stems and planar leaves follow the model's architecture. Fruit, truss supports and roots are schematic. The view shows the selected run and DAT.
 5. Expand **Daily metrics and ledger** for attached dry matter, fruit counts, reserves and daily transfers. Expand **Native inventory and events** for stable IDs, event order and removed organs. Opening management and closing developmental events can occur on the same DAT.
