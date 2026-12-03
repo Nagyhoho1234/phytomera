@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T20:56:19+01:00",
-    "source_revision":  "Agent A launched from clean 6493201; W4-81 contract work active in isolated delegated trees",
+    "updated_at":  "2026-12-03T21:02:59+01:00",
+    "source_revision":  "W4-81 reviewed contracts integrated c4b62ef; W4-82 execution active",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Agent A has started W4-81 reduced fruit contracts with independent science and engineering review; Agent B reports W4-85 prescribed topology/event contract work active. Both reference and native stages remain gated. Earlier retrospective scope and scientific holds remain unchanged.",
+    "current_summary":  "W4-81 derived fruit contract admitted by independent high science and engineering reviews and integrated at c4b62ef. W4-82 executable reference and independent oracle now active. Agent B reports W4-85 contract admission and W4-86 reference work active; A integration of B reviewed commits remains pending. Earlier scientific holds remain unchanged.",
     "current_gates":  [
                           "Agent A: independently admit a reduced authored material contract, execute and freeze its reference, then port to isolated C++. Numerical acceptance is separate from predictive biology and original A2-012 reconstruction.",
                           "Agent B: independently admit finite prescribed topology/events, execute reference and native inventory/replay. Unknown cultivar histories are not guessed; input schedules cannot validate their own timing.",
@@ -3203,9 +3203,9 @@
                          "id":  "W4-81",
                          "title":  "Admit the derived fruit carbon and water contract",
                          "wave":  "wave-4",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Agent A — derived fruit",
-                         "summary":  "Define a separately named reduced fruit model with explicit sucrose/hexose/repeat/water inventories, prescribed exchanges, donor-feasible construction and respiration, chemical water and gas boundaries. Author choices are explicit; no V27 guess, residual stock, full-tissue claim or endogenous hydraulics.",
+                         "summary":  "Admitted authored derived-fruit/1 material, boundary/rate and numerical contracts with exact source and SHA-256 pins; independent high science a0f6e1c and engineering 139f436. Closed constituent carbon/water/mass scope only, with no executable or empirical claim yet.",
                          "depends_on":  [
                                             "Reviewed bounded W4-77–80 evidence, without requiring those held gates"
                                         ],
@@ -3214,6 +3214,14 @@
                                        {
                                            "label":  "Agent A launch prompt",
                                            "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                                       },
+                                       {
+                                           "label":  "Scientific admission",
+                                           "href":  "science/W4_DERIVED_FRUIT_CONTRACT_SCIENCE_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Engineering admission",
+                                           "href":  "science/W4_DERIVED_FRUIT_CONTRACT_ENGINEERING_REVIEW.md"
                                        }
                                    ]
                      },
@@ -3221,7 +3229,7 @@
                          "id":  "W4-82",
                          "title":  "Execute and verify the derived fruit reference",
                          "wave":  "wave-4",
-                         "status":  "planned",
+                         "status":  "active",
                          "owner":  "Agent A — derived fruit",
                          "summary":  "Run independent reference trajectories and analytic fixtures for hydrolysis, construction, open-gas oxidation, feeding, drying, starvation and exhaustion. Check independently derived carbon/water/total-mass budgets, refinement and output-grid independence.",
                          "depends_on":  [
@@ -3296,7 +3304,7 @@
                          "id":  "W4-86",
                          "title":  "Execute the prescribed lifecycle reference",
                          "wave":  "wave-4",
-                         "status":  "planned",
+                         "status":  "active",
                          "owner":  "Agent B — prescribed architecture",
                          "summary":  "Implement an independent event/graph reference with hand-derived fixtures, stable IDs, deterministic ties, finite bounds and atomic failures. Demonstrate same-capacity/different-set and same-set/different-standing synthetic scenarios.",
                          "depends_on":  [
