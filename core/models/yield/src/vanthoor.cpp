@@ -134,7 +134,12 @@ void derivatives(const VanthoorParams& p, const VanthoorState& s, const HourlyFo
     const double ratio = p.j25_leaf_max / j25can;
     const double gamma = ratio * p.c_gamma * f.t_can + 20.0 * p.c_gamma * (1.0 - ratio);  // Eq. 9.23
     const double co2_stom = p.eta_co2air_stom * f.co2;                                  // Eq. 9.21
-    pg = j * (co2_stom - gamma) / (4.0 * (co2_stom + 2.0 * gamma));                      // Eq. 9.12
+    // Eq. 9.12 as printed, J(C-G)/(4(C+2G)), is the Farquhar (1980, 1988) electron-transport-limited rate that
+    // is already NET of photorespiratory CO2 release; subtracting Eq. 9.13 from it counts photorespiration twice.
+    // gross_mode 1 [D] uses the gross carboxylation J*C/(4(C+2G)), so that P - R (Eq. 9.10) equals the Farquhar
+    // net rate the thesis text describes ("net = gross minus photorespiration", M02 p. 246).  0 = literal print.
+    pg = p.gross_mode != 0.0 ? j * co2_stom / (4.0 * (co2_stom + 2.0 * gamma))
+                             : j * (co2_stom - gamma) / (4.0 * (co2_stom + 2.0 * gamma));  // Eq. 9.12
     rr = pg * gamma / co2_stom;                                                          // Eq. 9.13
   }
   const double h_airbuf = p.smooth ? sw(s.c_buf, p.s_buf_airbuf, p.c_buf_max) : (s.c_buf > p.c_buf_max ? 0.0 : 1.0);
@@ -181,21 +186,35 @@ void derivatives(const VanthoorParams& p, const VanthoorState& s, const HourlyFo
 
   // ---- respiration, Eq. 9.43-9.45 [M02 p. 260] -----------------------------------------------------------------
   const double q10f = std::pow(p.q10_m, 0.1 * (s.t_can24 - 25.0));
-  // [D] RGR = buffer inflow of the organ / standing organ carbohydrate, floored at 0 (RGR is not printed [?]).
+  // RGR of Eq. 9.45 is not defined in the thesis [?]; rgr_mode selects the [D] rule (see VanthoorParams).
+  const int rgr_mode = static_cast<int>(p.rgr_mode);
+  const double rgr_crop = std::max(s.rgr_avg, 0.0);
   auto maint = [&](double c_m, double c_org, double inflow) {
     if (c_org <= 1e-12) return 0.0;
-    const double rgr = p.rgr_const > 0.0 ? p.rgr_const : std::max(inflow / c_org, 0.0);
+    double rgr = p.rgr_const;
+    if (rgr_mode == 1) rgr = std::max(inflow / c_org, 0.0);
+    else if (rgr_mode == 2) rgr = rgr_crop;
     return c_m * q10f * c_org * (1.0 - std::exp(-p.c_rgr * rgr));
   };
   double maint_total = 0.0;
   std::array<double, kNDev> maint_f{};
+  double c_fruit_tot = 0.0;
   for (int j = 0; j < kNDev; ++j) {
     maint_f[j] = maint(p.c_fruit_m, s.c_fruit[j], alloc[j]);
     maint_total += maint_f[j];
+    c_fruit_tot += std::max(s.c_fruit[j], 0.0);
   }
   const double maint_leaf = maint(p.c_leaf_m, c_leaf, mc_leaf);
   const double maint_stem = maint(p.c_stem_m, s.c_stem, mc_stem);
   maint_total += maint_leaf + maint_stem;
+  if (rgr_mode == 2) {
+    // Net relative growth rate of the standing crop (organ inflow minus maintenance, per organ carbohydrate),
+    // averaged over the preceding tau_rgr; over the actual period while t < tau_rgr (Heuvelink 1996 p. 113, 237).
+    const double w = c_leaf + std::max(s.c_stem, 0.0) + c_fruit_tot;
+    const double rgr_inst = w > 1e-9 ? (mc_fruit + mc_leaf + mc_stem - maint_total) / w : 0.0;
+    const double tau = std::max(std::min(s.time_s, p.tau_rgr), 3600.0);
+    d.rgr_avg = (rgr_inst - s.rgr_avg) / tau;
+  }
   const double mc_buf_air = p.c_fruit_g * mc_fruit + p.c_leaf_g * mc_leaf + p.c_stem_g * mc_stem;  // 9.43-9.44
 
   // ---- state derivatives, Eq. 9.1-9.9 --------------------------------------------------------------------------

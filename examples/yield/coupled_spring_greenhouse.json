@@ -1,0 +1,29 @@
+{
+  "run_spec_version": 2,
+  "template": "../../data/crops/tomato/tomato.yaml",
+  "model_profile": { "id": "yield-vanthoor-botanical", "version": 1 },
+  "seed": 42,
+  "scenario_info": {
+    "id": "coupled_spring_greenhouse",
+    "label": "Coupled spring greenhouse (Y + B), synthetic demonstration",
+    "evidence": [
+      { "path": "/hourly_weather_file", "conf": "E", "note": "Synthetic spring greenhouse forcing: temperature clamped to an 18-26 degC band, 800 ppm CO2; not measured data." },
+      { "path": "/yield/start_day", "conf": "D", "note": "Y starts at the 28-day-old transplant; the architecture runs alone before it." },
+      { "path": "/yield/n_plants_m2", "conf": "E", "note": "Typical high-wire stem density, not a cultivar measurement." },
+      { "path": "/yield/lai_max", "conf": "E", "note": "Leaf-pruning management target." },
+      { "path": "/yield/initial/t_can_sum_degC_d", "conf": "E", "note": "Chosen so that Y's fruit set starts about when the architecture shows its first fruit." }
+    ]
+  },
+  "environment": { "mode": "chamber", "temperature": 22, "par_mj_m2_day": 8 },
+  "hourly_weather_file": "forcing/greenhouse_spring.csv",
+  "yield": {
+    "coupling": "architecture",
+    "params": "../../data/params/yield/tomato/vanthoor2011.yaml",
+    "start_day": 28,
+    "n_plants_m2": 2.5,
+    "lai_max": 3.0,
+    "days": 120,
+    "cycle_forcing": false,
+    "initial": { "t_can_sum_degC_d": -450.0 }
+  }
+}

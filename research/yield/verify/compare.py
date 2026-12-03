@@ -146,8 +146,12 @@ def derived(rate: dict, hi: int, lo: int) -> tuple[dict, dict]:
 
 # Sensitivity variants (disclosure only): each is another frozen-able [D] choice of the C1 memo or of this implementation.
 VARIANTS = [
+    ("eq912_as_printed", "Eq. 9.12 exactly as printed (photorespiration subtracted twice; the C2 implementation before the 2026-12-04 review; GreenLight 2.0.7 does the same)",
+     {"overrides": {"gross_mode": 0}}),
+    ("rgr_heuvelink", "RGR in Eq. 9.45 = net RGR of the standing crop averaged over 5 d (Heuvelink 1996, tomato-072 pp. 113, 237, the source cited for Eq. 9.45)",
+     {"overrides": {"rgr_mode": 2}}),
     ("rgr_inflow", "RGR in Eq. 9.45 = organ buffer inflow / organ C (C1-memo default, used in the FIRST run before the GreenLight cross-check)",
-     {"overrides": {"rgr_const": 0}}),
+     {"overrides": {"rgr_mode": 1}}),
     ("n_plants_2.5", "Adams chambers at 2.5 instead of 2.2 plants m-2 (memo sensitivity)", {"n_plants_m2": 2.5}),
     ("hard_switches", "hard if/else switches instead of the smooth forms", {"overrides": {"smooth_switches": 0}}),
     ("par_above", "V2 PAR amplitude fed as PAR above the canopy instead of PAR absorbed by the crop", {"par_above_as_absorbed_false": True}),
@@ -166,14 +170,23 @@ def main() -> int:
     ap.add_argument("--report-only", action="store_true", help="always exit 0 (used by ctest while V2 targets are open); failures stay in the report")
     args = ap.parse_args()
 
+    args.runs = args.runs.resolve()  # variant specs are written below runs/ and referenced by absolute path
     tg = load_json(args.targets)
     tol_abs, tol_pp = tg["tolerance"]["absolute_rel"], tg["tolerance"]["ratio_pp"]
     v1, v2 = tg["V1_adams"], tg["V2_diurnal"]
     hi, lo = v2["high_par_umol"], v2["low_par_umol"]
     params = read_params(ROOT / "data" / "params" / "yield" / "tomato" / "vanthoor2011.yaml")
 
-    base = collect(Runner(args.exe, args.examples, args.runs, args.no_run), V2_NEEDED)
+    fig = tg.get("V2_fig_bars", {}).get("g_dm_m2_week", {})
+    fig_names = [tuple(k.split("/")) for k in fig]
+    base = collect(Runner(args.exe, args.examples, args.runs, args.no_run), list(dict.fromkeys(list(V2_NEEDED) + fig_names)))
     adams, rate = base["adams"], base["rate"]
+    fig_rows = []
+    for k, v in fig.items():
+        fam, tid = k.split("/")
+        for amp in (lo, hi):
+            pub, ours = v[str(amp)], rate[(fam, tid, amp)]
+            fig_rows.append({"scenario": f"{fam} {tid}", "par": amp, "figure": pub, "ours": ours, "rel_error": ours / pub - 1.0})
 
     checks = v0_checks(params)
     for t in ("14", "18", "22", "26"):
@@ -210,12 +223,12 @@ def main() -> int:
     n_pass = sum(1 for c in checks if c["pass"])
     summary = {"format": "cropsim-yield-report-1", "n_checks": len(checks), "n_pass": n_pass, "n_fail": len(checks) - n_pass,
                "adams_dm_g_m2": adams, "diurnal_rates_g_dm_m2_week": {f"{a}|{b}|{c}": v for (a, b, c), v in rate.items()},
-               "transient_mean_days_51_100_g_dm_m2_week": transient, "sensitivity": sens,
+               "transient_mean_days_51_100_g_dm_m2_week": transient, "sensitivity": sens, "fig_bars": fig_rows,
                "checks": checks, "tolerance": tg["tolerance"],
                "assumptions": {"V1": v1["setup"]["text"], "V2": v2["setup"]["text"]}}
     args.report.mkdir(parents=True, exist_ok=True)
     (args.report / "report.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
-    svg = make_plot(adams, base["curves"], v1, rate, ser)
+    svg = make_plot(adams, base["curves"], v1, rate, ser, fig_rows)
     (args.report / "index.html").write_text(make_html(summary, svg, v1), encoding="utf-8", newline="\n")
     print(f"{n_pass}/{len(checks)} checks pass; report: {args.report / 'index.html'}")
     for c in checks:
@@ -225,7 +238,7 @@ def main() -> int:
     return 0 if (summary["n_fail"] == 0 or args.report_only) else 1
 
 
-def make_plot(adams, curves, v1, rate, series) -> str:
+def make_plot(adams, curves, v1, rate, series, fig_rows=()) -> str:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -252,6 +265,9 @@ def make_plot(adams, curves, v1, rate, series) -> str:
     ax[1].legend(fontsize=7)
     for amp, col in ((460, "#228833"), (920, "#aa3377")):
         ax[2].plot(NIGHTS, [rate[("tnight", f"D25N{n:02d}", amp)] for n in NIGHTS], "o-", color=col, label=f"ours, PAR {amp}")
+        pub = {r["scenario"]: r["figure"] for r in fig_rows if r["par"] == amp}
+        if all(f"tnight D25N{n:02d}" in pub for n in NIGHTS):
+            ax[2].plot(NIGHTS, [pub[f"tnight D25N{n:02d}"] for n in NIGHTS], "s--", color=col, mfc="none", label=f"published Fig. 3.8a, PAR {amp}")
     ax[2].set_xlabel("night temperature (°C), day max 25 °C")
     ax[2].set_ylabel("harvest rate, last 7 d (g DM m$^{-2}$ week$^{-1}$)")
     ax[2].set_title("V2 night-temperature response (ours)")
@@ -289,6 +305,10 @@ def make_html(summary, svg, v1) -> str:
             + " / ".join(f"{s['A'][k]:.1f}" for k in ("A1", "A2", "A3")) + "</td><td>"
             + " / ".join(f"{s['R'][k]:.1f}" for k in ("R1", "R2", "R3", "R4", "R5")) + "</td></tr>")
     tr = summary["transient_mean_days_51_100_g_dm_m2_week"]
+    fb = summary.get("fig_bars", [])
+    fig_trs = [f"<tr><td>{html.escape(r['scenario'])}</td><td>{r['par']}</td><td>{r['figure']:.1f}</td><td>{r['ours']:.1f}</td>"
+               f"<td>{100 * r['rel_error']:+.1f} %</td></tr>" for r in fb]
+    fig_mae = f"{100 * sum(abs(r['rel_error']) for r in fb) / len(fb):.1f} % over {len(fb)} bars" if fb else "n/a"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>CropSim yield model Y: reproduction of Vanthoor 2011</title>
 <style>body{{font-family:Segoe UI,Arial,sans-serif;margin:1.5em;max-width:1300px}}table{{border-collapse:collapse;width:100%;font-size:13px}}
@@ -299,8 +319,11 @@ tr.bad{{background:#fdeaea}}th{{background:#eee}}code{{background:#f3f3f3}}svg{{
 parameters from <code>data/params/yield/tomato/vanthoor2011.yaml</code> (every value carries conf and source map id + physical page). Targets: Vanthoor 2011
 thesis (map M02): Table 3.4 p.73 and the text of pp.74-76. Tolerance: &plusmn;{summary['tolerance']['absolute_rel'] * 100:g} % on absolute quantities,
 &plusmn;{summary['tolerance']['ratio_pp']:g} percentage points on ratios. <strong>No parameter was tuned to these targets.</strong>
-The one change made after the first run (RGR in Eq. 9.45, from the organ-inflow rule of the C1 memo to the GreenLight constant 3e-6 s<sup>-1</sup>) is logged
-as a [D] in the parameter file and shown in the sensitivity table below.</p>
+Two [D] choices were made after seeing results; both are logged in the parameter file and their alternatives are in the sensitivity table:
+(1) RGR in Eq. 9.45 is the GreenLight constant 3e-6 s<sup>-1</sup> (no Heuvelink maintenance reduction), replacing the organ-inflow rule of the first run;
+(2) the independent review of 2026-12-04 found that Eq. 9.12 as printed is already the Farquhar net rate, so subtracting Eq. 9.13 counts photorespiration
+twice (&minus;14 % assimilation at 370 ppm, 20 &deg;C); <code>gross_mode = 1</code> uses the gross carboxylation rate J&middot;C/(4(C+2&Gamma;)), so that
+P &minus; R is the Farquhar net rate the thesis text describes.</p>
 <p><strong>{summary['n_pass']} of {summary['n_checks']} checks pass</strong> ({summary['n_fail']} fail).</p>
 <h2>Published vs ours</h2>
 <table><tr><th>ID</th><th>Quantity</th><th>Published</th><th>Ours</th><th>Error</th><th>Tolerance</th><th>Result</th><th>Source</th></tr>
@@ -315,6 +338,10 @@ as a [D] in the parameter file and shown in the sensitivity table below.</p>
 {''.join(srows)}</table>
 <p>V2 transient: the harvest rate depends on the unprinted initial pools. Mean over days 51-100 instead of the last 7 days gives
 A1/A2/A3 = {tr['A1']:.1f} / {tr['A2']:.1f} / {tr['A3']:.1f} g DM m-2 week-1 (last-7-day values above); see the right-hand plot.</p>
+<h2>All diurnal bars of Figs. 3.8-3.9 (informational, not scored)</h2>
+<p>Bar heights read from the page images of M02 pp. 75-76 (reading uncertainty about &plusmn;1.5 g DM m-2 week-1). Mean absolute relative error {fig_mae}.</p>
+<table><tr><th>Scenario</th><th>PAR (umol m-2 s-1)</th><th>Figure</th><th>Ours</th><th>Error</th></tr>
+{''.join(fig_trs)}</table>
 <h2>Frozen assumptions (not printed in the thesis)</h2>
 <ul><li>V1: {html.escape(summary['assumptions']['V1'])}</li><li>V2: {html.escape(summary['assumptions']['V2'])}</li></ul>
 <p>Not covered here: the third verification target (Righini 2026 comparator, V3) waits for the Righini literature map.</p>

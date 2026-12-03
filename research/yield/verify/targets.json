@@ -29,5 +29,19 @@
     ],
     "optimum_night_temperature_degC": {"low_par": [5], "high_par": [10, 15], "page": 74},
     "setup": {"map": "M02", "pages": [69, 70, 68], "text": "100 d, harvest rate over the last 7 d, LAI_max 2.5, 370 ppm CO2, 12 h sine PAR_Can amplitude 460 or 920, sine temperature (Fig. 3.4); fully generative: T_CanSum0 = +1035 degC d and Grower A pools C_Leaf0 40e3, C_Stem0 30e3 are a [D] choice because the thesis does not print them [?]"}
+  },
+  "V2_fig_bars": {
+    "source": {"map": "M02", "pages": [75, 76], "figures": "Fig. 3.8 (Tnight, Tday), Fig. 3.9 (Tmean, TDIF)"},
+    "note": "INFORMATIONAL, not scored. Bar heights read from the page images (200 dpi render; axis 0-140 g DM m-2 week-1 spans 306 px; reading uncertainty about +-1.5 g). Values printed in the text (A1-A3 and the ratios) take precedence. Read by the independent C2 review, 2026-12-04.",
+    "g_dm_m2_week": {
+      "tnight/D25N00": {"460": 65.4, "920": 64.5}, "tnight/D25N05": {"460": 72.7, "920": 113.0}, "tnight/D25N10": {"460": 70.0, "920": 122.0},
+      "tnight/D25N15": {"460": 67.7, "920": 122.6}, "tnight/D25N20": {"460": 65.9, "920": 120.3},
+      "tday/D25N15": {"460": 68.0, "920": 123.1}, "tday/D30N15": {"460": 62.2, "920": 115.7}, "tday/D35N15": {"460": 52.1, "920": 100.2},
+      "tday/D40N15": {"460": 48.0, "920": 66.3},
+      "tmean/M14": {"460": 41.2, "920": 41.2}, "tmean/M18": {"460": 73.2, "920": 129.1}, "tmean/M22": {"460": 65.4, "920": 119.4},
+      "tmean/M26": {"460": 25.6, "920": 25.6},
+      "tdif/D15N25": {"460": 71.4, "920": 122.1}, "tdif/D20N20": {"460": 70.0, "920": 124.4}, "tdif/D25N15": {"460": 67.7, "920": 122.6},
+      "tdif/D30N10": {"460": 63.6, "920": 116.2}, "tdif/D35N05": {"460": 53.5, "920": 87.7}
+    }
   }
 }

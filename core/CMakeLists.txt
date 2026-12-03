@@ -42,6 +42,7 @@ foreach(_d ${_all_dirs})
 endforeach()
 
 target_link_libraries(cropsim_core PUBLIC yaml-cpp::yaml-cpp nlohmann_json_schema_validator::validator xxHash::xxhash)
+target_link_libraries(cropsim_core PUBLIC cropsim_coupling)  # yield-model coupling (track C3)
 
 cropsim_embed_file("${CMAKE_SOURCE_DIR}/data/schema/crop_template.schema.json" "${CMAKE_BINARY_DIR}/generated/crop_schema.hpp" crop_schema)
 cropsim_embed_file("${CMAKE_SOURCE_DIR}/data/schema/run_spec.schema.json" "${CMAKE_BINARY_DIR}/generated/run_spec_schema.hpp" run_spec_schema)

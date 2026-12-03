@@ -90,7 +90,7 @@ Json Simulation::snapshot(int day) const {
                       {"harvested", o.harvested},
                       {"removed", o.removed}});
   }
-  return {{"day", d.day},
+  Json frame = {{"day", d.day},
           {"crop", crop_},
           {"variant", variant_},
           {"variants", group_variants_},
@@ -141,6 +141,13 @@ Json Simulation::snapshot(int day) const {
           {"events", d.events},
           {"organs", organs},
           {"simulated_data", true}};
+  if (!d.yield.is_null()) {  // yield-coupled runs only (track C3); other runs keep their exact frame layout
+    frame["yield"] = d.yield;
+    if (d.yield.contains("metrics"))
+      for (auto it = d.yield["metrics"].begin(); it != d.yield["metrics"].end(); ++it)
+        frame["metrics"][it.key()] = it.value();
+  }
+  return frame;
 }
 Json Simulation::metrics() const {
   auto result = Json::array();
@@ -232,6 +239,7 @@ Simulation Simulation::from_bundle(const Json& bundle) {
     d.removed_dry_g = m.at("removed_dry_g");
     d.carbon_g = d.assimilated_dry_g;
     d.events = frame.at("events");
+    if (frame.contains("yield")) d.yield = frame.at("yield");
     if (!version3 && d.events.is_array() && std::any_of(d.events.begin(), d.events.end(), [](const auto& event) {
           return event.contains("kind") && event.at("kind") == "management";
         }))
@@ -294,6 +302,10 @@ Simulation Simulation::from_bundle(const Json& bundle) {
     s.restore_management(c.at("management"), resolved);
   }
   s.restore_parameters(manifest.at("used_parameters"));
+  if (manifest.contains("yield_coupling")) s.yield_manifest_ = manifest.at("yield_coupling");
+  if (s.coupled_ && s.yield_manifest_.contains("last_day"))  // the live run ended with the yield forcing
+    s.management_ = s.management_ > 0 ? std::min(s.management_, s.yield_manifest_.at("last_day").get<int>())
+                                      : s.yield_manifest_.at("last_day").get<int>();
   return s;
 }
 

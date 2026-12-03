@@ -35,6 +35,21 @@ cropsim::sim::Simulation load(const std::string& path, const Json& j) {
       spec["template"] = std::string(utf8.begin(), utf8.end());
     }
   }
+  // Yield-coupled profiles (track C3): file references are relative to the run spec.
+  const auto resolve_next_to_spec = [&](Json& holder, const char* key) {
+    if (!holder.is_object() || !holder.contains(key) || !holder[key].is_string()) return;
+    auto text = holder[key].get<std::string>();
+    auto p = std::filesystem::path(std::u8string(text.begin(), text.end()));
+    if (!p.is_relative()) return;
+    auto parent = std::filesystem::path(std::u8string(path.begin(), path.end())).parent_path();
+    auto utf8 = (parent / p).lexically_normal().u8string();
+    holder[key] = std::string(utf8.begin(), utf8.end());
+  };
+  if (spec.contains("model_profile") && spec["model_profile"].is_object() &&
+      spec["model_profile"].value("id", std::string{}).starts_with("yield-vanthoor-")) {
+    resolve_next_to_spec(spec, "hourly_weather_file");
+    if (spec.contains("yield")) resolve_next_to_spec(spec["yield"], "params");
+  }
   cropsim::sim::Simulation s(spec);
   if (j.contains("last_day")) s.run_to(j["last_day"].get<int>());
   return s;

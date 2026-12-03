@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <map>
+#include <memory>
 #include <optional>
 #include <span>
 #include <string>
@@ -10,6 +11,9 @@
 #include <vector>
 
 #include <nlohmann/json.hpp>
+namespace cropsim::coupling {
+class YieldArchitectureCoupler;
+}
 namespace cropsim::sim {
 using Json = nlohmann::json;
 Json read_document(const std::string& path_or_json);
@@ -51,6 +55,7 @@ struct Day {
   std::string stop_reason;
   std::vector<Organ> organs;
   Json events = Json::array();
+  Json yield;  // coupled yield-model block (track C3); null unless a yield-vanthoor+architecture profile runs
 };
 struct Vertex {
   float x, y, z, nx, ny, nz;
@@ -144,6 +149,13 @@ class Simulation {
   ParameterUpdates parameters_;
   std::vector<Day> days_;
   std::vector<ManagementEvent> management_events_;
+  std::shared_ptr<coupling::YieldArchitectureCoupler> coupler_;  // yield-vanthoor+architecture profiles only
+  bool coupled_ = false, coupled_frozen_ = false;
+  int coupled_start_day_ = 0;
+  void setup_yield_coupling(bool embedded);
+  void couple_yield(StepDraft& draft);
+  void finish_yield_day(Day& day) const;
+  Json yield_manifest_;
   const Json& parameter_block() const;
   std::string effective_leaf_clock() const;
   static void validate_parameter_value(std::string_view key, double value);
