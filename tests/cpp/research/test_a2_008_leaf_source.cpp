@@ -184,6 +184,16 @@ TEST_CASE("A2-008 leaf source keeps representable extreme rates and rounds each 
     near(amplified.gross_ch2o_mg, exact_umol * 44010 / 1e6 * 0.682);
   }
 
+  // Binary64 1/6 lies below the real midpoint, and its successor lies above it.
+  // At I=3*2^-1074 the two exact products straddle the midpoint between zero and the minimum result.
+  auto midpoint = LeafInput{3 * smallest, 0x1p1000, 1, 1, 0x1.5555555555555p-3, 1, 1};
+  CHECK_THROWS_AS(evaluate_day(midpoint), std::overflow_error);
+  midpoint.quantum_efficiency_umol_co2_per_umol_photons =
+      std::nextafter(midpoint.quantum_efficiency_umol_co2_per_umol_photons, 1.0);
+  const auto above_midpoint = evaluate_day(midpoint);
+  CHECK(above_midpoint.potential_umol_co2_m2_s == smallest);
+  near(above_midpoint.assimilated_co2_umol, 1800 * 0x1p-74);
+
   // Each number is derived directly at P=1/4 and S=2^-1074. In units of S, U=15975/128,
   // C=5.4926... and G=3.7460.... Converting the rounded U or rounded C gives different answers.
   const auto tiny = evaluate_day(LeafInput{0.25, smallest, 142.0 / 1024, 1, 1, 1, 2});
