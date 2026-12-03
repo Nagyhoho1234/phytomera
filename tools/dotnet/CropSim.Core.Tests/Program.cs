@@ -40,4 +40,5 @@ Check("DOCX rejects empty and unsupported language", () => { Throws<ArgumentExce
 ScenarioTests.Register(Check);
 OrganInspectionTests.Register(Check);
 ComparisonTests.Register(Check);
+ResearchRunTests.Register(Check);
 Console.WriteLine($"All {passed} C# functional checks passed.");
