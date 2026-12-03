@@ -406,6 +406,21 @@ TEST_CASE("W4 light geometry distinguishes exact degeneracy and tangent incidenc
         100 * 37 * std::abs(dz) / (std::hypot(20.0, -59.0, 37.0) * std::hypot(4.0, 7.0, z));
     optical_near(incident(z), expected);
   }
+
+  // A beam offset from the same edge by more than one ULP still needs accurate small projected PAR.
+  const Vec c{2.500001, 1.3, 1.00001029};
+  const LaminaFacet fractional{7, 1, {0, 0, 0}, {4, 7, 9}, c, 1};
+  const auto fractional_scene = build_scene(std::array{fractional}, {}, 0);
+  const double nx = 7 * c.z - 9 * c.y;
+  const double ny = 9 * c.x - 4 * c.z;
+  const double nz = 4 * c.y - 7 * c.x;
+  for (const double dz : {-0x1p-10, 0x1p-10, -0x1p-30, 0x1p-30, -0x1p-40, 0x1p-40}) {
+    CAPTURE(dz);
+    const double z = 9 + dz;
+    const auto rows = illuminate(fractional_scene, active, {{{4, 7, z}, 100}});
+    const double expected = 100 * std::abs(nz * dz) / (std::hypot(nx, ny, nz) * std::hypot(4.0, 7.0, z));
+    optical_near(rows.at(0).absorbed_par_umol_photons_m2_s, expected);
+  }
 }
 
 TEST_CASE("W4 light geometry preserves finite irradiance through large intermediate scales", "[w4-light]") {
