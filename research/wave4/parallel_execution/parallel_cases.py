@@ -14,9 +14,11 @@ import time
 import uuid
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from controlled_runner import _exclusive, safe_path  # noqa: E402
+
 GIB = 1024 ** 3
 HEADROOM = 512 * 1024 ** 2
-LIMIT = 10 * GIB
 POLL_SECONDS = 0.1
 PILOT = "CTRLPLANT-REF-D1S1"
 CASES = tuple(
@@ -181,8 +183,15 @@ def run(args):
     args.cross_exe = args.cross_exe.resolve(strict=True)
     if args.input_root == artifact_root or artifact_root.is_relative_to(args.input_root):
         raise ValueError("artifact root must be outside the canonical input root")
-    out = artifact_root / "parallel-cases"
+    out = safe_path(artifact_root, "parallel-cases")
     out.mkdir(exist_ok=args.resume)
+    # Resume reuses the same status and case roots. Hold this lock until the
+    # workers have stopped and the final status has been published.
+    with _exclusive(out):
+        return _supervise(args, artifact_root, out)
+
+
+def _supervise(args, artifact_root, out):
     logs = out / (f"supervisor-logs-resume-{uuid.uuid4().hex}" if args.resume else "supervisor-logs")
     logs.mkdir()
     manifest_path = out / "supervisor.json"

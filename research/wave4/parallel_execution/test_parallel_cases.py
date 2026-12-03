@@ -2,8 +2,10 @@
 
 import json
 import tempfile
+import threading
 import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -14,9 +16,12 @@ FAKE = """
 import json, sys, time
 from pathlib import Path
 out = Path(sys.argv[sys.argv.index('--out') + 1])
-out.mkdir()
-time.sleep(.12)
-(out / 'manifest.json').write_text(json.dumps({'synthetic': True, 'execution_status': 'valid'}))
+if '--resume' in sys.argv:
+    assert (out / 'manifest.json').is_file()
+else:
+    out.mkdir()
+    time.sleep(.12)
+    (out / 'manifest.json').write_text(json.dumps({'synthetic': True, 'execution_status': 'valid'}))
 """
 
 DISK_FAULT = """
@@ -47,7 +52,9 @@ class ParallelCasesTest(unittest.TestCase):
                                     exe=self.runner, cross_exe=self.runner,
                                     exe_sha256="synthetic", cross_exe_sha256="synthetic",
                                     source_revision="synthetic", cross_source_revision="synthetic",
-                                    compiler="synthetic", cross_compiler="synthetic", max_parallel=3)
+                                    compiler="synthetic", cross_compiler="synthetic", max_parallel=3,
+                                    depth=4, per_case_gib=1.5, global_gib=10, minimum_free_memory_gib=0,
+                                    resume=False)
         self.path = self.artifact / "parallel-cases" / "supervisor.json"
 
     def status(self):
@@ -74,8 +81,8 @@ class ParallelCasesTest(unittest.TestCase):
     def test_disk_watchdog_preserves_partial_and_stops_descendant(self):
         self.runner.write_text(DISK_FAULT, encoding="utf-8")
         self.args.max_parallel = 1
-        with patch.object(parallel_cases, "LIMIT", parallel_cases.HEADROOM + 256 * 1024):
-            self.assertEqual(parallel_cases.run(self.args), 1)
+        self.args.global_gib = (parallel_cases.HEADROOM + 256 * 1024) / parallel_cases.GIB
+        self.assertEqual(parallel_cases.run(self.args), 1)
         status = self.status()
         self.assertEqual(status["status"], "interrupted")
         self.assertIn("global disk watchdog", status["stop_reason"])
@@ -93,6 +100,42 @@ class ParallelCasesTest(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             parallel_cases.run(self.args)
         self.assertEqual(self.path.read_bytes(), b"existing supervisor")
+
+    def test_resume_rejects_a_concurrent_supervisor_and_then_recovers(self):
+        owner_ready = threading.Event()
+        release_owner = threading.Event()
+        spawn_case = parallel_cases.spawn_case
+
+        def held_spawn(*args):
+            owner_ready.set()
+            if not release_owner.wait(10):
+                raise TimeoutError("test did not release its supervisor")
+            return spawn_case(*args)
+
+        resume = SimpleNamespace(**{**vars(self.args), "resume": True})
+        with patch.object(parallel_cases, "spawn_case", side_effect=held_spawn), ThreadPoolExecutor(1) as pool:
+            owner = pool.submit(parallel_cases.run, self.args)
+            try:
+                self.assertTrue(owner_ready.wait(10))
+                with self.assertRaisesRegex(ValueError, "already locked"):
+                    parallel_cases.run(resume)
+                self.assertFalse(self.path.exists())
+                self.assertEqual(list(self.path.parent.glob("supervisor-logs-resume-*")), [])
+            finally:
+                release_owner.set()
+            self.assertEqual(owner.result(timeout=15), 0)
+        previous = self.path.read_bytes()
+        self.assertEqual(parallel_cases.run(resume), 0)
+        snapshots = list(self.path.parent.glob("supervisor-logs-resume-*/previous-supervisor.json"))
+        self.assertEqual(len(snapshots), 1)
+        self.assertEqual(snapshots[0].read_bytes(), previous)
+
+    def test_supervisor_releases_ownership_after_launch_error(self):
+        with patch.object(parallel_cases, "spawn_case", side_effect=OSError("synthetic launch failure")):
+            self.assertEqual(parallel_cases.run(self.args), 1)
+        self.assertIn("synthetic launch failure", self.status()["stop_reason"])
+        self.args.resume = True
+        self.assertEqual(parallel_cases.run(self.args), 0)
 
 
 if __name__ == "__main__":
