@@ -435,3 +435,16 @@ Corrected player: E:/cropsim_wt/research-visual-acceptance/out/release/CropSim-R
 The user supplied delivery 54070d1f8eaf9328b921066bf33ee54e1ca3b3ed while the 3D correction ran. Astra medium host reviewer independently accepted it in 63d3c3560ca8514623630432b5f0179077800caa. Root read that review and clean-merged the reviewed tooling and evidence. Integrated checks passed 72 controlled tooling tests plus 78 subtests and 3 parallel-execution tests (75 total). All 12 cases reached DAT80; all 239 physical receipts, 235 canonical selections and 139 compressed archives were checked. Nine workers used a sampled 4,868,490,051-byte peak under the 10 GiB budget. Host raw readback of four trajectories confirmed the LOD source contrast at D1 changes from +89.242011 to -695.753454 mg attached-plus-removed fruit structural DM per plant between depths 1 and 4.
 
 W4-60 records this accepted depth4 scope. Depth5 has not run: all 1,645 matched4/5 refinement decisions remain inconclusive. W4-51 now plans remaining depth5 operands/resources and W4-52 executes/reviews them. Source-specific empirical gates and original BIO promotion remain separate. The roadmap now has 47 accepted subtasks and 13 unfinished.
+
+## Active Unity integration — 3 December 2026, after cb84d31
+
+Depth 5 is running externally; cd01df4 documents the native RAM working store and pilot. Final durable evidence and matched depth-4/5 acceptance remain pending. The host does not alter external jobs, storage or inputs.
+
+| Subtask | Status | Owner / model | Branch and worktree | Owned paths and acceptance |
+|---|---|---|---|---|
+| W4-61 | running | research_native_execution / Sol medium | feature/research-native-execution; E:/cropsim_wt/research-native-execution | New Core/ResearchExecution files, Runtime/ResearchExecutionPanel files, ResearchPanel, SimulationController, BuildScript, test registration, guide, roadmap lane ordering. Native CLI run/cancel/load and isolated pinned packaging; preserve baseline. |
+| W4-62 | running | research_fine_import / Sol medium | feature/research-fine-import; E:/cropsim_wt/research-fine-import | ResearchRun importer/records and lexical validation, importer tests, additive reader contract and handoff. Bounded complete fine-result import, actual depth-4 readback, strict malformed-input handling. No Runtime ownership. |
+| W4-61/62 admission | running | research_integration_review / Astra medium | review/research-integration; E:/cropsim_wt/research-integration-review | New execution contract and independent review handoff only. Scope, units, provenance, execution isolation and preservation of scientific holds. |
+| W4-63 | planned | independent acceptance owner to be assigned | separate test/release worktree after implementation | Managed, Unity, native smoke and actual offscreen/player checks at exact packaged revision. No duplicate controlled campaign. |
+
+Main starting state cb84d31 was clean. Existing user player PID 22204 and four external native processes were observed and left untouched. No host Unity Editor job was running. Implementation workers may run managed tests; Unity/GPU builds require one named owner. No native parameter or equation changes are admitted.
