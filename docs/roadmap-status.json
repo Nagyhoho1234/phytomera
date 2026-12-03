@@ -1,13 +1,13 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T08:29:43.2752673+01:00",
-    "source_revision":  "Fine import 820428a verified in player 86ca287; execution through 14bd2b3 pending Windows launcher correction",
+    "updated_at":  "2026-12-03T08:41:06.8130635+01:00",
+    "source_revision":  "Research player a18507a; acceptance 6c1c828; native producer 93eee1d; external depth-5 update cd01df4",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Depth 5 is running externally. Complete fine-result import (W4-62) is accepted: the IL2CPP player opened the full depth-4 result and independent readback matched every committed day, organ and event. Native scenario execution is integrated, but release validation exposed an IL2CPP process-launch limitation; a Windows-native launcher is being implemented and independently reviewed before W4-61/63 acceptance.",
+    "current_summary":  "Unity integration is accepted: the Research app runs native scenarios, cancels safely, saves inputs/results/receipts and opens complete fine-resolution trajectories in 3D. W4-61/62/63 are complete. Depth 1 and depth 4 experiments are accepted; depth 5 is running externally and awaits durable evidence and matched review. Original empirical promotion remains conditional.",
     "current_gates":  [
-                          "W4-51/52: external depth-5 execution is active. Review its final resource plan, durable evidence, and matched depth-4/5 magnitude, direction and event histories.",
-                          "W4-61/62/63: integrate native research execution and complete fine-result import, then independently verify and package the Unity workflow. Original empirical BIO promotion remains W4-31/32/35."
+                          "W4-51/52: review final depth-5 resource/custody evidence, then matched depth-4/5 magnitudes, directions and event histories. W4-47 remains active until complete required coverage is accepted.",
+                          "Named publication inputs, empirical allometry, full-fruit inputs and original BIO promotion retain their own W4-05/08/10/29/30/31/32/33/34/35 gates. Accepted research execution and display remain available independently."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -17,8 +17,8 @@
                      ],
     "references":  [
                        {
-                           "href":  "file:///E:/cropsim_wt/research-visual-acceptance/out/release/CropSim-Research/CropSim.exe",
-                           "label":  "Launch 3D Research player"
+                           "href":  "file:///E:/cropsim_wt/research-execution-acceptance/out/release/CropSim-Research/CropSim.exe",
+                           "label":  "Launch current Research application"
                        },
                        {
                            "href":  "W4_RESEARCH_VIEWER_GUIDE.md",
@@ -180,7 +180,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Native research capabilities, full depth1/depth4 campaigns and the corrected3D Unity research viewer are accepted. Depth5 refinement, named empirical inputs and original BIO promotion remain open.",
+                      "summary":  "Native research capabilities, complete depth-1/depth-4 campaigns and the Unity research execution/3D playback release are accepted. Depth-5 refinement is active externally; named empirical inputs and original BIO promotion remain open.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -567,7 +567,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "Accepted native physiology/research components have a verified3D Unity results viewer with a ready80day example and readable controls. Complete depth1/depth4 results are accepted. Depth5 and original empirical promotion retain separate gates.",
+                         "summary":  "Accepted native research components now run from Unity through the verified C++ CLI, with cancellation, committed 3D playback, complete fine-result import and provenance exports. Depth-1/depth-4 campaigns are accepted; depth 5 is running externally. Original empirical promotion retains separate gates.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -575,7 +575,7 @@
                          "gates":  [
                                        "Versioned native profiles, units, clocks and single flux ownership: accepted for the implemented bounded components.",
                                        "Independent component/combined numerical, replay and compatibility checks: accepted through W4-44 and W4-46.",
-                                       "Actual controlled experiment/report acceptance and matched fine checks remain W4-47/48–53; original empirical BIO and any Unity promotion retain separate claim-specific gates."
+                                       "Depth-1 and depth-4 experiment acceptance is complete. Remaining matched refinement is W4-51/52 under W4-47; original empirical BIO promotion retains its separate evidence gates. W4-61/62/63 research execution and display are accepted."
                                    ],
                          "links":  [
                                        {
@@ -2669,14 +2669,24 @@
                          "id":  "W4-61",
                          "wave":  "wave-4",
                          "title":  "Run native research scenarios from Unity",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Sol medium implementation; host independent acceptance",
                          "depends_on":  [
                                             "W4-59",
                                             "W4-46"
                                         ],
-                         "summary":  "Scenario run/cancel/load code and semantic/native-build checks are integrated through 14bd2b3, with managed native smokes passed. Actual IL2CPP rejects the managed process API. A direct Windows launcher is being implemented and reviewed at high reasoning before packaged execution acceptance.",
-                         "gate":  "Verified executable identity, bounded execution, safe cancellation, immutable successful results and baseline compatibility; no empirical promotion."
+                         "summary":  "Accepted in Windows IL2CPP build a18507a: local scenario JSON runs through the pinned C++ CLI using a reviewed Windows launcher. Successful runs retain exact inputs, committed outputs and receipts. Actual UI cancellation, native failure, late completion and packaged live-child shutdown preserve prior results.",
+                         "gate":  "Verified executable identity, bounded execution, safe cancellation, immutable successful results and baseline compatibility; no empirical promotion.",
+                         "links":  [
+                                       {
+                                           "label":  "Native execution and player acceptance",
+                                           "href":  "handoffs/W4_RESEARCH_EXECUTION_ACCEPTANCE.md"
+                                       },
+                                       {
+                                           "label":  "High Windows launcher review",
+                                           "href":  "handoffs/W4_RESEARCH_WINDOWS_LAUNCH_REVIEW.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-62",
@@ -2687,7 +2697,7 @@
                          "depends_on":  [
                                             "W4-59"
                                         ],
-                         "summary":  "Accepted streaming source 820428a in actual IL2CPP player 86ca287: full 404,042,835-byte depth-4 LOD archive opened through DAT 80, displayed/exported DAT 28, exit 0. Independent raw/gzip readback matched 81 daily, 5,350 organ and 204 event rows per representation. Actual player peak working set 461 MB; all twelve depth-4 direct imports also passed managed checks.",
+                         "summary":  "Accepted in the final IL2CPP release: full 404,042,835-byte depth-4 results open through DAT 80. Independent raw/gzip readback matched 81 daily, 5,350 organ and 204 ordered event rows per representation. Final player peak working set was about 452 MB for gzip and 459 MB for raw; all twelve depth-4 direct imports also passed managed checks.",
                          "gate":  "Real accepted depth-4 result loads with bounded memory, equivalent displayed states and provenance; malformed and oversized inputs fail cleanly.",
                          "links":  [
                                        {
@@ -2704,14 +2714,24 @@
                          "id":  "W4-63",
                          "wave":  "wave-4",
                          "title":  "Verify and package the integrated research workflow",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Sol medium independent verification; sole host Unity/build owner",
                          "depends_on":  [
                                             "W4-61",
                                             "W4-62"
                                         ],
-                         "summary":  "Independent verification is preparing native run/cancel/load, complete fine-result import and baseline regression checks against the implementation branches. Initial scientific/interface contract review is accepted; production and packaged-player acceptance are still pending.",
-                         "gate":  "Independent managed, Unity and player evidence at the exact packaged source; no duplicate external experiment campaign."
+                         "summary":  "Windows IL2CPP player and ZIP accepted at exact build a18507a, handoff 6c1c828. Passed 68 managed checks, 35 Unity tests, 14 new player cases, 10 viewer cases, 10 baseline cases, rendered UI, normal startup and live-child shutdown. All 1,572 baseline hashes and 212 continuation rows matched.",
+                         "gate":  "Independent managed, Unity and player evidence at the exact packaged source; no duplicate external experiment campaign.",
+                         "links":  [
+                                       {
+                                           "label":  "Launch current Research application",
+                                           "href":  "file:///E:/cropsim_wt/research-execution-acceptance/out/release/CropSim-Research/CropSim.exe"
+                                       },
+                                       {
+                                           "label":  "Acceptance and reproduction evidence",
+                                           "href":  "handoffs/W4_RESEARCH_EXECUTION_ACCEPTANCE.md"
+                                       }
+                                   ]
                      }
                  ]
 }
