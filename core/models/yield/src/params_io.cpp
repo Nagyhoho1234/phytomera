@@ -28,7 +28,7 @@ const Entry kTable[] = {
     P(q10_m), P(c_rgr), P(eta_c_dm), P(tau_24), P(k_24), P(eta_dmfm), P(s_buf_airbuf), P(s_buf_buforg),
     P(s_tsum_mn), P(s_tcan_min), P(k_tcan_min), P(s_tcan_max), P(k_tcan_max), P(s_tcan24_min), P(k_tcan24_min),
     P(s_tcan24_max), P(k_tcan24_max), P(s_fruitset), P(k_fruitset), P(smooth_eps_b6), P(n_plants), P(lai_max),
-    P(r_dev_floor), P(dt_s), P(rgr_const)};
+    P(r_dev_floor), P(dt_s), P(rgr_const), P(rgr_mode), P(tau_rgr), P(gross_mode)};
 #undef P
 
 }  // namespace
