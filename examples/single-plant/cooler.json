@@ -1,0 +1,52 @@
+{
+  "run_spec_version": 2,
+  "template": "../../data/crops/tomato/tomato.yaml",
+  "paramset": "rx958_managed_reference",
+  "model_profile": {
+    "id": "reduced-dm",
+    "version": 1
+  },
+  "seed": 18446744073709551615,
+  "scenario": {
+    "harvest": "remove_ripe",
+    "leaf_removal": false
+  },
+  "environment": {
+    "mode": "chamber",
+    "temperature": 16,
+    "par_mj_m2_day": 6,
+    "water_stress": 1,
+    "nitrogen_stress": 1
+  },
+  "scenario_info": {
+    "id": "rx958-cooler",
+    "label": "RX958 cooler",
+    "evidence": [
+      {
+        "path": "/environment/temperature",
+        "conf": "D",
+        "note": "Exploratory chamber temperature from the in-app comparison presets, in degrees Celsius."
+      },
+      {
+        "path": "/environment/par_mj_m2_day",
+        "conf": "D",
+        "note": "Exploratory daily PAR prescribed by the in-app comparison presets, in MJ per square metre per day."
+      },
+      {
+        "path": "/environment/water_stress",
+        "conf": "D",
+        "note": "Dimensionless imposed water multiplier from the in-app comparison presets."
+      },
+      {
+        "path": "/environment/nitrogen_stress",
+        "conf": "D",
+        "note": "Dimensionless imposed nitrogen multiplier from the in-app comparison presets."
+      },
+      {
+        "path": "/seed",
+        "conf": "D",
+        "note": "The same exact uint64 seed pairs the six scenarios and exercises integer-preserving exchange."
+      }
+    ]
+  }
+}
