@@ -155,7 +155,13 @@ def test_repeated_builds_produce_the_same_complete_package(repeat_package, accep
 @pytest.fixture(scope="module")
 def delivery(repeat_package):
     external = os.environ.get("CROPSIM_W4_PACKAGE_ARTIFACT")
-    return Path(external).resolve(strict=True) if external else repeat_package[0]
+    rebuilt = repeat_package[0]
+    if not external:
+        return rebuilt
+    shipped = Path(external).resolve(strict=True)
+    for path in (ARCHIVE, "SHA256SUMS.txt", f"{NAME}/manifest.json"):
+        assert (shipped / path).read_bytes() == (rebuilt / path).read_bytes(), path
+    return shipped
 
 
 def test_delivered_archive_runs_after_relocation(delivery, accepted_install, tmp_path):
