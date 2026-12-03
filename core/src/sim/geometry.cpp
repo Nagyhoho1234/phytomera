@@ -600,6 +600,11 @@ Hit intersect_accelerated(const Mesh& mesh, Vec origin, Vec direction, double ma
   return ReferenceBvh(mesh).hit(origin, direction, maximum);
 }
 std::vector<Point> scan(const Mesh& mesh, const Json& scanner, int day, uint64_t seed) {
+  if (const auto option = scanner.find("observation_seed"); option != scanner.end()) {
+    if (!option->is_number_integer() || (!option->is_number_unsigned() && option->get<int64_t>() < 0))
+      detail::invalid("/observation_seed: expected an integer in [0, 18446744073709551615]");
+    seed = option->get<uint64_t>();
+  }
   const ReferenceBvh scene(mesh);
   std::vector<Point> points;
   auto positions = scanner.value("positions", Json::array({Json::array({2., 0., 1.})}));
