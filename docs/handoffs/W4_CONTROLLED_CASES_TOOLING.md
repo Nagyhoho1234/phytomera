@@ -60,3 +60,11 @@ $runArgs = @('--input-root', $caseRoot, '--out', 'out/w4-cross-review-synthetic'
 ```
 
 All 13 runner tests passed independently, including process failures, preflight and replay faults, tampered receipts and artifacts, and safe destination checks. The full-plan API check on the generated manifest scheduled 12 REF preflights first, 36 direct runs, 36 repeats, 36 DAT-27 to DAT-80 continuations, nine matched plant-v1 comparisons and 36 optional cross-compiler runs, plus the other boundary checkpoints and resumes.
+
+## Lossless archive and disk-budget cross-review
+
+The revised runner defaults to depth 1 and a 10 GiB budget. An independent CLI dry plan against all 36 generated inputs scheduled 223 depth-1 runs, with 0.17 GiB provisional gzip storage and 0.12 GiB temporary scratch. An explicit `--depths 4 5` dry plan scheduled 446 runs, estimated 6.85 GiB provisional gzip storage and 3.73 GiB temporary scratch, and reported that the default budget would block execution. Both commands produced plans without an executable.
+
+The synthetic LOD CLI execution and resume above were repeated with runner file SHA-256 `522ae32c33f3846a9cddfe504c1d4cd8f01cfbc90d9c6d2e66524792c4c37643`. All 20 receipts verified, with 12 unique gzip archives. The review independently decompressed each archive and matched both SHA-256 digests and byte lengths to its receipt. The unique archives occupied 64,196 bytes and expanded to 1,574,082 bytes. The direct, repeat, DAT-27-to-80 continuation and horizon no-op shared one archive. Resume retained all receipt paths and digests. It rejected appended bytes in a disposable copy of the experiment. No raw bundle or restore scratch remained in the valid experiment root.
+
+The first low-budget Windows test retained about 21 MB against a 4 MiB test budget. The revised watchdog measures current file sizes and reaps a spawned child when storage monitoring itself fails. All 20 runner tests then passed independently, including both watchdog regressions and budget-limited resume. Python gzip and restore writes enforce their byte limits directly. The native output path still uses periodic monitoring and a safety margin while the executable writes a raw bundle, so a sufficiently large native write between polls can exceed the remaining allowance. Native compression ratios and budget behavior remain pending verification.
