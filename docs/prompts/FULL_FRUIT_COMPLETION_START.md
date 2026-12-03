@@ -1,5 +1,7 @@
 # Agent B launch: full-fruit model completion (W4-77–80)
 
+> Historical completed assignment scope. Its bounded delivery is integrated; unresolved gates remain held. For the next assignments use DERIVED_FRUIT_MODEL_START.md and PRESCRIBED_ARCHITECTURE_START.md. Do not restart this queue automatically.
+
 ## Execution rules shared by both coordinators
 
 This is a new user assignment. It supersedes the earlier safe-stop instruction only for this track. Begin the authorized work; do not stop after another plan. You are orchestration-only: delegate all production code, analysis scripts, tests, build-file changes and substantive conflict resolution. You may inspect, assign, review, clean-integrate and maintain orchestration documents.

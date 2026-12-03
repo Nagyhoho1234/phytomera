@@ -1,12 +1,28 @@
 # Single-plant model structure and follow-up work
 
-Version 2.2, 3 December 2026. Records reviewed retrospective model correction and bounded full-fruit evidence. [Previous v2.1](plan_history/SINGLE_PLANT_PLAN_v2.1_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
+Version 2.3, 3 December 2026. Plans executable derived-fruit and prescribed-architecture research tracks. [Previous v2.2](plan_history/SINGLE_PLANT_PLAN_v2.2_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
 
 ## 0. Current status and next execution sequence
 
+
+### Next two executable research assignments
+
+The roadmap has **88 subtasks: 63 accepted, 13 held and 12 planned**. W4-81–88 below are newly planned, not started. Earlier completed studies and original held gates retain their exact scope.
+
+| Track | Ordered work | Acceptance boundary |
+|---|---|---|
+| [Agent A: derived fruit model](prompts/DERIVED_FRUIT_MODEL_START.md) | W4-81 reduced material contract; W4-82 executable independent reference; W4-83 isolated C++; W4-84 numerical acceptance/report | Authored carbon/water model under prescribed exchange. Material closure and numerical verification do not imply biological validity or A2-012 reconstruction. |
+| [Agent B: prescribed architecture](prompts/PRESCRIBED_ARCHITECTURE_START.md) | W4-85 finite graph/event contract; W4-86 executable reference; W4-87 isolated C++; W4-88 independent inventory/capacity audit | Conditional scenarios with explicit topology and dated lifecycle inputs. Prescribed histories do not identify or validate cultivar phenology. |
+
+Each coordinator may dispatch up to **12 active Sol subagents**, excluding itself and including reviewers/descendants, subject to the actual runtime limit. This new request replaces the earlier eleven-worker ceiling for these new assignments. Start workers at medium; use high independent review for consequential scientific/numerical questions. A exclusively integrates main, roadmap and shared registration; B owns separate inventory-only paths and supplies reviewed commits. Initially allow one heavyweight native job per team, with coordinated resource bounds.
+
+Both tracks have an executable first increment without relying on private measurements. A's reduced chemistry uses explicit authored closures, physically consistent constituent masses and independently checked boundary budgets; unknown A2-012 V27 is excluded, not invented. B's explicit finite inventory separates capacity, created IDs, fruit set and standing fruit, with opening-history and exit semantics. Its synthetic scenarios are not fits to exposed dwarf totals. No default changes, inter-module coupling, Unity release or new depth campaign are included.
+
+W4-77–80 are read-only source evidence for the new derived model, not gates that must first be cleared. Their original reconstruction claims remain held. Public datasets remain exposed. Reference/numerical acceptance and any future biological prediction require distinct decisions. Full launch files specify actual outputs, tests, independent review, ownership and delivery gates.
+
 ### Reviewed model correction and bounded full-fruit delivery
 
-The roadmap has 80 subtasks: 63 accepted and 17 unfinished (13 held, 4 planned). W4-73/74/76 accept the completed, independently reconstructed retrospective study; W4-75 remains held because no candidate qualifies for native implementation. Red and Orange fail trial 3a, the Belgian proportional DW conversion fails and worsens the fixed comparator, and the Axiany Reference median meets offline within-crop adequacy only. Twenty-three registered cohorts are exposed and none supports prospective validation. Leaf/count lanes admit no parameter changes. [Results](../examples/research/model_correction/report/index.html) · [Correction handoff](handoffs/W4_MODEL_CORRECTION.md)
+At the preceding delivery checkpoint the roadmap had 80 subtasks: 63 accepted and 17 unfinished (13 held, 4 planned). W4-73/74/76 accept the completed, independently reconstructed retrospective study; W4-75 remains held because no candidate qualifies for native implementation. Red and Orange fail trial 3a, the Belgian proportional DW conversion fails and worsens the fixed comparator, and the Axiany Reference median meets offline within-crop adequacy only. Twenty-three registered cohorts are exposed and none supports prospective validation. Leaf/count lanes admit no parameter changes. [Results](../examples/research/model_correction/report/index.html) · [Correction handoff](handoffs/W4_MODEL_CORRECTION.md)
 
 Agent B's reviewed delivery is integrated as bounded documentary evidence. W4-77 full material closure remains partial/held, W4-78 delivers a design only, W4-79 is held, and W4-80 delivers an eligibility audit without numerical or empirical acceptance. V27, downstream glycolytic/product/respiration-substrate routing, physical DM/water basis and realized hydraulic/cell coupling retain essential holds. Do not blanket-accept W4-34 or W4-77–80. [Full-fruit handoff](handoffs/W4_FULL_FRUIT_COMPLETION.md)
 

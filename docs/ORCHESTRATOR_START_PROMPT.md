@@ -1,5 +1,8 @@
 # Single-plant project: orchestrator start prompt
 
+> **Next executable assignments, 3 December 2026:** Plan v2.3 / roadmap: 63 accepted, 13 held, 12 planned. Start [derived fruit Agent A](prompts/DERIVED_FRUIT_MODEL_START.md) or [prescribed architecture Agent B](prompts/PRESCRIBED_ARCHITECTURE_START.md) only under the respective new user launch. Up to 12 subagents each, runtime permitting; A alone owns shared integration. These prompts are prepared, not running. Earlier W4-73–80 deliveries are complete for their bounded accepted/documentary scope; original holds remain.
+
+
 > **Next assignments prepared, 3 December 2026:** Plan v2.1 and the live roadmap add planned W4-73–80 (60 accepted / 20 unfinished). Use [Agent A: model correction](prompts/MODEL_CORRECTION_START.md) or [Agent B: full-fruit completion](prompts/FULL_FRUIT_COMPLETION_START.md) when the user launches the respective track. Each permits up to 12 subagents subject to runtime capacity; A exclusively integrates shared main/roadmap. This preparation launched no research implementation. The new launch assignment supersedes historical safe-stop instructions only for its own scope; earlier completed tracks must not restart.
 
 

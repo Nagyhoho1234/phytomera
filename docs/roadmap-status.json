@@ -1,22 +1,30 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T20:31:12.0469512+01:00",
-    "source_revision":  "Correction report 6dad38e / tools fc5d29c, independent science c9759f2 and engineering 2d2096a; reviewed bounded full-fruit delivery 046b1f4",
+    "updated_at":  "2026-12-03T20:51:29+01:00",
+    "source_revision":  "Reviewed deliveries integrated at a35ffd5; new derived-fruit and prescribed-architecture plans, renderer 826ee07",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "W4-73/74 contracts and bounded candidate assessments are accepted; three candidates fail, Reference fits only its observed crop, and W4-75 has no qualifying native operator. W4-76 publication is independently accepted for its retrospective/offline scope. Reviewed full-fruit documentary evidence is integrated, while W4-77–80 retain precise incomplete material, reference, native and numerical/empirical gates. Accepted physiology, release packages and frozen studies remain preserved.",
+    "current_summary":  "Prior W4-73/74/76 retrospective assessments are complete; W4-75 and original full-fruit W4-77–80 remain held. Next are two planned executable research tracks: derived fruit carbon/water model W4-81–84 and prescribed architecture/lifecycle W4-85–88. No new implementation has started. Accepted defaults and release packages remain preserved.",
     "current_gates":  [
-                          "Agent A: W4-73/74/76 are accepted for completed bounded retrospective work. W4-75 remains held with no qualifying native operator; no prospective validation or BIO promotion follows.",
-                          "Agent B: bounded source/material/forcing/eligibility evidence is delivered and reviewed. Complete material closure, executable reference, C++ port and numerical/empirical acceptance remain held. A2-014 and exact author runs retain separate holds.",
-                          "Research release 061f513 and all completed controlled/data studies remain accepted for their stated scope. BIO W4-30/31/68/69 and source-specific claims retain their individual gates. Agent A is the sole shared-main/roadmap integrator for both delivered tracks."
+                          "Agent A: independently admit a reduced authored material contract, execute and freeze its reference, then port to isolated C++. Numerical acceptance is separate from predictive biology and original A2-012 reconstruction.",
+                          "Agent B: independently admit finite prescribed topology/events, execute reference and native inventory/replay. Unknown cultivar histories are not guessed; input schedules cannot validate their own timing.",
+                          "Both new teams may dispatch up to 12 active Sol subagents including reviewers/descendants, subject to runtime capacity. Medium starts; high review for consequential questions. Agent A alone integrates shared main, roadmap and registration. Existing scientific holds remain specific."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
-                         "Agent A is orchestration-only and sole shared integrator. Eleven unique Sol workers were used, at most seven active; initial medium work and independent high scientific review had exclusive ownership.",
-                         "Current user override: start each Wave 4 worker at medium reasoning. Use high validation when ambiguity, disagreement or proposed scientific contract changes require it. Root remains orchestration-only.",
-                         "Agent A user ceiling is eleven active Sol subagents including reviewers and descendants, within the advertised thirteen total runtime slots. Each shared file, Unity Editor/build slot and application native child has one exclusive owner."
+                         "Next Agent A (derived fruit) is orchestration-only and sole shared-main/roadmap integrator. Next Agent B owns prescribed architecture/lifecycle and supplies reviewed commits.",
+                         "Current user ceiling: up to twelve active subagents per main agent, excluding coordinator but counting reviewers and descendants, subject to actual runtime capacity. Start Sol workers at medium reasoning; use high independent review when warranted.",
+                         "Exclusive worktrees/files; one shared registration owner. Initially one heavyweight native process per team, at most two combined with coordinated CPU/memory/scratch limits. No Unity release, RAM drive or default-model changes."
                      ],
     "references":  [
+                       {
+                           "label":  "Next Agent A: derived fruit model",
+                           "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                       },
+                       {
+                           "label":  "Next Agent B: prescribed architecture",
+                           "href":  "prompts/PRESCRIBED_ARCHITECTURE_START.md"
+                       },
                        {
                            "label":  "Reviewed model correction results",
                            "href":  "../examples/research/model_correction/report/index.html"
@@ -30,11 +38,11 @@
                            "href":  "handoffs/W4_FULL_FRUIT_COMPLETION.md"
                        },
                        {
-                           "label":  "Agent A launch scope: model correction",
+                           "label":  "Completed assignment scope: model correction",
                            "href":  "prompts/MODEL_CORRECTION_START.md"
                        },
                        {
-                           "label":  "Agent B launch scope: full-fruit completion",
+                           "label":  "Completed bounded assignment scope: full-fruit evidence",
                            "href":  "prompts/FULL_FRUIT_COMPLETION_START.md"
                        },
                        {
@@ -217,7 +225,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Accepted native controlled experiment, public-data component evaluation and Research application release. Two planned tracks now address source/cultivar component corrections and full-fruit model completion; empirical BIO and exact-source claims retain specific gates.",
+                      "summary":  "Research release and controlled/public-data studies are accepted for their stated scope. Derived fruit W4-81–84 and prescribed architecture W4-85–88 are new planned executable tracks; original evidence, full-fruit and BIO holds remain separate.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -3188,6 +3196,154 @@
                                        {
                                            "label":  "Agent B launch prompt",
                                            "href":  "prompts/FULL_FRUIT_COMPLETION_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-81",
+                         "title":  "Admit the derived fruit carbon and water contract",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Next Agent A — derived fruit, not launched",
+                         "summary":  "Define a separately named reduced fruit model with explicit sucrose/hexose/repeat/water inventories, prescribed exchanges, donor-feasible construction and respiration, chemical water and gas boundaries. Author choices are explicit; no V27 guess, residual stock, full-tissue claim or endogenous hydraulics.",
+                         "depends_on":  [
+                                            "Reviewed bounded W4-77–80 evidence, without requiring those held gates"
+                                        ],
+                         "gate":  "Independent scientific and engineering admission of closed equations, units, nonnegative opening inventories, boundaries and event/failure rules; this does not clear original A2-012 holds.",
+                         "links":  [
+                                       {
+                                           "label":  "Agent A launch prompt",
+                                           "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-82",
+                         "title":  "Execute and verify the derived fruit reference",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Next Agent A — derived fruit, not launched",
+                         "summary":  "Run independent reference trajectories and analytic fixtures for hydrolysis, construction, open-gas oxidation, feeding, drying, starvation and exhaustion. Check independently derived carbon/water/total-mass budgets, refinement and output-grid independence.",
+                         "depends_on":  [
+                                            "W4-81"
+                                        ],
+                         "gate":  "Actual reviewed executable results with frozen inputs, solver/environment, traces and scale-aware tolerances before native implementation; numerical consistency is not empirical validity.",
+                         "links":  [
+                                       {
+                                           "label":  "Agent A launch prompt",
+                                           "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-83",
+                         "title":  "Implement the opt-in derived fruit C++ module",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Next Agent A — derived fruit, not launched",
+                         "summary":  "Port the frozen reduced model into isolated research C++ and a CLI entry. Match states, accepted/cumulative fluxes, budgets, events and failures while preserving accepted native physiology, ABI, defaults, saved runs and Unity.",
+                         "depends_on":  [
+                                            "W4-82"
+                                        ],
+                         "gate":  "Independent exact-revision reference/native parity and regression acceptance; shared registration is serialized by Agent A.",
+                         "links":  [
+                                       {
+                                           "label":  "Agent A launch prompt",
+                                           "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-84",
+                         "title":  "Accept derived fruit numerics and publish claim limits",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Next Agent A — derived fruit, not launched",
+                         "summary":  "Publish actual trajectories, independent material budgets, native parity, failure cases and reproducible evidence for the reduced model. Label authored assumptions and modeled mass scope; empirical comparison requires its own admission.",
+                         "depends_on":  [
+                                            "W4-82",
+                                            "W4-83"
+                                        ],
+                         "gate":  "Bounded numerical acceptance can complete without private measurements; no prospective claim from exposed cohorts and no automatic full-fruit/BIO promotion.",
+                         "links":  [
+                                       {
+                                           "label":  "Agent A launch prompt",
+                                           "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-85",
+                         "title":  "Admit prescribed architecture and lifecycle semantics",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Next Agent B — prescribed architecture, not launched",
+                         "summary":  "Freeze finite explicit shoot/node/truss/position identities, opening inventory and dated set/ripening/exit events. Distinguish potential capacity, legacy issued IDs, actual set, standing counts and cumulative exits. Inputs remain prescribed, not inferred cultivar phenology.",
+                         "depends_on":  [
+                                            "W4-73",
+                                            "W4-74",
+                                            "W4-76"
+                                        ],
+                         "gate":  "Independent schema/semantic/provenance admission, explicit opening-history boundary and count invariants; no arbitrary slot inflation, mass coupling or weakening of legacy Twiggy validators.",
+                         "links":  [
+                                       {
+                                           "label":  "Agent B launch prompt",
+                                           "href":  "prompts/PRESCRIBED_ARCHITECTURE_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-86",
+                         "title":  "Execute the prescribed lifecycle reference",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Next Agent B — prescribed architecture, not launched",
+                         "summary":  "Implement an independent event/graph reference with hand-derived fixtures, stable IDs, deterministic ties, finite bounds and atomic failures. Demonstrate same-capacity/different-set and same-set/different-standing synthetic scenarios.",
+                         "depends_on":  [
+                                            "W4-85"
+                                        ],
+                         "gate":  "Actual reproducible snapshots and independently verified inventory/event identities, with frozen contract and fixtures before native port.",
+                         "links":  [
+                                       {
+                                           "label":  "Agent B launch prompt",
+                                           "href":  "prompts/PRESCRIBED_ARCHITECTURE_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-87",
+                         "title":  "Implement the isolated architecture C++ research entry",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Next Agent B — prescribed architecture, not launched",
+                         "summary":  "Add a separately versioned inventory-only native module, canonical snapshots and replay, preserving legacy physiology, ABI and saved runs. Verify exact reference parity and invalid-event handling; submit shared registration to Agent A.",
+                         "depends_on":  [
+                                            "W4-86"
+                                        ],
+                         "gate":  "Private native parity and reviewed delivery are distinct from A-owned CLI registration and integrated regression; pending integration is reported explicitly.",
+                         "links":  [
+                                       {
+                                           "label":  "Agent B launch prompt",
+                                           "href":  "prompts/PRESCRIBED_ARCHITECTURE_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-88",
+                         "title":  "Audit architecture capacity and publish conditional results",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Next Agent B — prescribed architecture, not launched",
+                         "summary":  "Reconstruct the original eventual 64-position limit and next-midnight 48/61/52 issued counts with 27/80/19 median shortfalls. Publish new prescribed-scenario traces and count identities with preserved exposed-data/exclusion boundaries.",
+                         "depends_on":  [
+                                            "W4-86",
+                                            "W4-87 private native results; shared registration reported separately"
+                                        ],
+                         "gate":  "Independent numerical/engineering acceptance for prescribed scenarios only; schedule replay is not predictive validation and cannot clear original BIO or W4-75.",
+                         "links":  [
+                                       {
+                                           "label":  "Agent B launch prompt",
+                                           "href":  "prompts/PRESCRIBED_ARCHITECTURE_START.md"
                                        }
                                    ]
                      }

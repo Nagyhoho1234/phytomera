@@ -1,5 +1,8 @@
 # Orchestrator safe stop and fresh context
 
+> **Next executable assignments, 3 December 2026:** Plan v2.3 / roadmap: 63 accepted, 13 held, 12 planned. Start [derived fruit Agent A](../prompts/DERIVED_FRUIT_MODEL_START.md) or [prescribed architecture Agent B](../prompts/PRESCRIBED_ARCHITECTURE_START.md) only under the respective new user launch. Up to 12 subagents each, runtime permitting; A alone owns shared integration. These prompts are prepared, not running. Earlier W4-73–80 deliveries are complete for their bounded accepted/documentary scope; original holds remain.
+
+
 > **Reviewed delivery, 3 December 2026:** Agent A completed W4-73/74/76 for bounded retrospective scope; W4-75 is held with no qualifying native operator. Three candidates fail, Reference meets offline single-crop adequacy only, and all23cohorts remain exposed. Final report6dad38e passed133tests/no skips and independent science/engineering readback. Agent B's reviewed046b1f4 documentary delivery is integrated; full W4-77–80 gates remain partial/held. Planv2.2 / roadmap63accepted,13held,4planned. Read [model correction](W4_MODEL_CORRECTION.md) and [full-fruit delivery](W4_FULL_FRUIT_COMPLETION.md). The earlier prepared/not-started entries below are historical. Defaults, accepted packages, frozen studies and all retained outputs are preserved; no native build or campaign ran.
 
 
