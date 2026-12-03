@@ -248,6 +248,10 @@ namespace CropSim.Runtime
                 Execution.value = true;
                 Click(Get<Button>("research-draft-new"));
                 Get<DropdownField>("research-draft-dat").value = "1";
+                string diskLine = Get<Label>("research-draft-preflight").text.Split('\n').SingleOrDefault(line =>
+                    line.StartsWith("Staging disk free", StringComparison.Ordinal) && line.EndsWith(" GiB", StringComparison.Ordinal));
+                Require(diskLine != null, "The authoring form did not measure free space for this Windows output path.");
+                Record("draft preflight | " + diskLine);
                 var beam = Get<TextField>("research-draft-interval-0-beam-0-par");
                 Require(double.TryParse(beam.value, System.Globalization.NumberStyles.Float,
                     System.Globalization.CultureInfo.InvariantCulture, out double original) && original == 230,
@@ -493,7 +497,9 @@ namespace CropSim.Runtime
                 foreach (var frame in Load("A", checkpoint)) yield return frame;
                 var jobs = Jobs();
                 SelectCheckpoint("A", 80);
-                Record("fine DAT 68 to 80 ready to begin");
+                string admission = Get<Label>("research-checkpoint-summary").text;
+                Require(Includes(admission, "MiB free"), "The continuation form did not measure staging disk space.");
+                Record("fine DAT 68 to 80 ready to begin | " + admission);
                 Click(Continue);
                 foreach (var frame in Until(() => !CancelContinuation.enabledInHierarchy, "retained fine continuation", 600))
                     yield return frame;

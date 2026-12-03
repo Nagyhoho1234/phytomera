@@ -115,7 +115,7 @@ draft, open an existing scenario, edit forcing or management, and save a new
 snapshot. The controlled catalog supplies 36 prescribed presets at depths 1, 4
 and 5. Their prescribed fields are read-only.
 
-Load a completed bundle into either slot and expand **Continue checkpoint**.
+Load a completed bundle into either slot and expand **Continue a checkpoint**.
 Choose the loaded slot and a later target DAT within its forcing horizon and
 the limits displayed by the form. The source remains available. A successful
 continuation opens a new validated bundle in Run A and retains a copy of the
