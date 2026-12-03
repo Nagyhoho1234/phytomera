@@ -8,6 +8,24 @@ From the software repository root `E:\cropsim`, open either verified Windows x64
 
 Right-drag over the view to orbit, scroll to zoom, or use **Fit plant in view**. In the single-run view, the day slider and **Play / pause** or **Next day** read stored days. [Build and launch instructions](USAGE.md)
 
+## Unified shell and guided lessons
+
+The window opens in one shell. The top bar has **Crop**, **Model profile**, **Scenario**, **Run** (open or run), **Copy table**, **Export** and **Lessons**; the bottom bar has the day slider, **Play / pause** and **Next day**. The shell drives the same controller as the detailed panels below, so every export and comparison works from either place.
+
+- **Model profile**: F, B and S are the baseline models. **W4 research (Twiggy Red)** is the tomato-only research model and keeps its own plant viewport and research panel. **Y (yield model)** is disabled until the coupled-yield profile ships (Track C).
+- **Lessons** (menu at the right of the top bar): each lesson loads two preset scenarios (A and B), shows a short bilingual explanation with a plainly worded honesty note, plots one key metric for A and B, and moves the camera along a fixed path. **Free camera** releases the path. The catalog has eight lessons: temperature, light, water and nitrogen, topping, ripe-fruit management, tomato versus maize, tomato versus potato, and two model profiles on the same tomato. The temperature and tomato-versus-maize lessons are marked "(updating)" while the baseline model fixes are in progress, and their outputs will be regenerated afterwards.
+- Lessons describe model behaviour, not measured crops. Each states which profile produced it.
+- The W4 research plant is drawn in its own viewport, not in the shared 3D view. It is built from committed research geometry (ResearchGeometry) and rendered by a dedicated orthographic camera on an unused layer into a UI image, which the verified research paths and acceptance probes read. Moving it into the shared camera would change those paths and the geometry conventions, so it is deferred.
+
+Batch options for the shell, all with `-batchmode` and graphics enabled:
+
+```powershell
+$player = './out/players/<build>/CropSim.exe'
+& $player -batchmode -lesson temperature -output ./out/lesson-temperature -logFile ./out/lesson-temperature.log   # writes lesson_selftest.json
+& $player -batchmode -shot ./out/shell.png -shotProgress 0.6 -shotLayers -output ./out/shot -logFile ./out/shot.log # off-screen shell screenshot
+& ./scripts/unity/lesson_matrix.ps1 -PlayerDirectory ./out/players/<build> -Output ./out/lessons -Shots   # every lesson, with checks
+```
+
 ## Set up and run the drafts
 
 1. Enable **Compare runs A and B** and use **Selected run** to choose A. In **Scenario draft**, set crop, named **Parameter set**, **Model profile** and **Seed (uint64)**. Tomato, maize and potato retain the F, B and S choices. Use **Scenario file and evidence** → **Scenario JSON path** → **Load scenario JSON** to fill the draft from a fixture. For the temperature example, load `examples/single-plant/warmer.json` into A.
@@ -43,7 +61,7 @@ Use **Save scenario JSON** for the selected draft. A native standalone bundle co
 
 In **Paired files**, choose **Paired manifest path**, then **Save both runs and paired manifest**. The `cropsim-comparison-1` manifest references both standalone bundles by relative path and carries bundle digests, exact seeds, and committed input and day metadata. Move the entire manifest directory to keep its relative bundle paths. **Load paired comparison** checks both saved runs before publishing them together and restores stored playback. **Export paired DOCX and aligned TSV** writes `comparison.docx`, `comparison.tsv`, `provenance-A.json` and `provenance-B.json` beside the manifest path. [Paired files and missing values](SCENARIO_COMPARISON.md#save-reload-and-export)
 
-For the selected run, **Copy table** copies the run's stored-day TSV. **Export report** writes `report_en.docx` or `report_hu.docx`, `metrics.tsv` and `provenance.json`. **Export current geometry and organs** writes the displayed day's OBJ and organ JSON. In paired mode individual exports, including scan and video, go under `A/` or `B/` in the session output directory. **Record growth video** writes a plant-camera view of the selected run's entire stored timeline to `growth.mp4` and `growth.mp4.manifest.json`. Capture uses off-screen camera rendering and needs a hardware graphics adapter and compatible ffmpeg. Set `CROPSIM_FFMPEG` in the launch environment when using a different installation. The default 300 frames at 30 fps are presentation settings. The verified recording is the RX958 S baseline through managed day 211 at 1280 × 720, with a ten-second H.264 file encoded by NVENC. [Recording setup](USAGE.md#ensembles-and-recording) · [Recording evidence](handoffs/W5_PLAYER.md#off-screen-growth-recording)
+For the selected run, **Copy table** copies the run's stored-day TSV. **Export report** writes `report_en.docx` or `report_hu.docx`, `metrics.tsv` and `provenance.json`. **Export current geometry and organs** writes the displayed day's OBJ and organ JSON. In paired mode individual exports, including scan and video, go under `A/` or `B/` in the session output directory. **Record growth video** writes a plant-camera view of the selected run's entire stored timeline to `growth.mp4` and `growth.mp4.manifest.json`. Capture uses off-screen camera rendering and needs a hardware graphics adapter and compatible ffmpeg. Set `CROPSIM_FFMPEG` in the launch environment when using a different installation, and `CROPSIM_ENCODER` (for example `h264_mf`) to force an encoder; the default tries NVENC first. ffmpeg is started through a Win32 launcher, because `System.Diagnostics.Process` fails in the IL2CPP player. Both the Mono and IL2CPP players record. The default 300 frames at 30 fps are presentation settings. The verified recording is the RX958 S baseline through managed day 211 at 1280 × 720, with a ten-second H.264 file encoded by NVENC. [Recording setup](USAGE.md#ensembles-and-recording) · [Recording evidence](handoffs/W5_PLAYER.md#off-screen-growth-recording)
 
 ## Reproduce from PowerShell
 
