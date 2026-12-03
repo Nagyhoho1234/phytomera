@@ -1257,53 +1257,53 @@
       }
     }
   },
-  "candidate_code_revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+  "candidate_code_revision": "497371a07bc47d41059eda50204b7e6507b519dc",
   "code_files": [
     {
       "path": "research/wave4/model_correction/red/__main__.py",
-      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
-      "sha256": "b915830792fe717da26bda00edf9e9b6dee230ff191c20d4bd2ec418cc50b3ed",
-      "size_bytes": 7378
+      "revision": "497371a07bc47d41059eda50204b7e6507b519dc",
+      "sha256": "193e14597161b9cde0a3aa1ddae7751231c02dc070846bf10b284bbc8a4991cc",
+      "size_bytes": 7386
     },
     {
       "path": "research/wave4/model_correction/red/source.py",
-      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "revision": "497371a07bc47d41059eda50204b7e6507b519dc",
       "sha256": "b4858ab45ddbccd65b20682e1ca4d69d8ad9e0e983df333b2acf9c4fa77d6cf6",
       "size_bytes": 10392
     },
     {
       "path": "research/wave4/model_correction/red/protocol.py",
-      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "revision": "497371a07bc47d41059eda50204b7e6507b519dc",
       "sha256": "af80c6469a63448e17a87cad3b5fd46a2bb7e071472209d707a9e8074428430b",
       "size_bytes": 11449
     },
     {
       "path": "research/wave4/model_correction/red/test_red.py",
-      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "revision": "497371a07bc47d41059eda50204b7e6507b519dc",
       "sha256": "252caeec02389e5a0cd410b264e4e0c6a7e379e52e58d940accfbe0d922fc7d3",
       "size_bytes": 12282
     },
     {
       "path": "research/wave4/public_validation/dwarf/extract.py",
-      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "revision": "497371a07bc47d41059eda50204b7e6507b519dc",
       "sha256": "23104651f991c916ee5a187c55b059f7d452d7a7816b6277e680dcdfdff4e1ef",
       "size_bytes": 21693
     },
     {
       "path": "research/wave4/public_validation/custody.py",
-      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "revision": "497371a07bc47d41059eda50204b7e6507b519dc",
       "sha256": "367e8c0686ead560a65910fbe8c2653d75323a9bd6464b6a2e75a263eaa9877f",
       "size_bytes": 4670
     },
     {
       "path": "research/wave4/public_validation/native_witness.py",
-      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "revision": "497371a07bc47d41059eda50204b7e6507b519dc",
       "sha256": "111e2baf018e41ec761597f49416c65ee849d0ed0720ff9f2701318990a8d5e7",
       "size_bytes": 12138
     },
     {
       "path": "research/wave4/public_validation/manifests.py",
-      "revision": "f4e03be2e60a7bb38fdf228cd5a31069d6b97262",
+      "revision": "497371a07bc47d41059eda50204b7e6507b519dc",
       "sha256": "2755ab9de57f2e6a7b873d6a77904e7ca442d4b955fe50f32876e3ed5a8098e5",
       "size_bytes": 1278
     }
@@ -1315,7 +1315,7 @@
   "historical_reference": "examples/research/public_validation/dwarf/details.json",
   "outputs": {
     "observations.json": {
-      "sha256": "4b17f09c39c22f0ca4e9af0a6d57c79ac5ffc6e6ce5fbf3c44c5dadcca5a1513",
+      "sha256": "986aa7b15b2e3ff58eea7cd4edc55ca12d0cb8d6019628d77eb6f1e568390ecc",
       "size_bytes": 137398
     },
     "residuals.csv": {
@@ -1323,7 +1323,7 @@
       "size_bytes": 248657
     },
     "scores.json": {
-      "sha256": "44d3be2a4b09d6b36286b89face6459b8b95c1d2c23f80070012fbb340874837",
+      "sha256": "115f629ce16e1f16183d5aff5d0138434848f6a26c391673d7024a78e79eefa8",
       "size_bytes": 93233
     }
   },
@@ -1545,7 +1545,7 @@
     "source": "dwarf",
     "target": "Whole ripe fruit dry matter content from production DMC, percent of fresh mass, scored in percentage points"
   },
-  "reproduction": "python -m research.wave4.model_correction.red --project-root \"<project root>\" --code-revision f4e03be2e60a7bb38fdf228cd5a31069d6b97262 --output examples/research/model_correction/red",
+  "reproduction": "python -m research.wave4.model_correction.red --project-root \"<project root>\" --code-revision 497371a07bc47d41059eda50204b7e6507b519dc --output examples/research/model_correction/red --check",
   "retrospective_only_evidence": true,
   "schema_version": 1,
   "source": "Righini 4TU dwarf tomato v1",
