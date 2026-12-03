@@ -101,7 +101,7 @@ namespace CropSim.Core
                         {
                             if (name != "days")
                             {
-                                scenario.Add(name, json.Token());
+                                scenario.Add(name, json.Token(name));
                                 return;
                             }
 
@@ -115,7 +115,7 @@ namespace CropSim.Core
                         closingState = json.Record();
                         break;
                     default:
-                        envelope.Add(key, json.Token());
+                        envelope.Add(key, json.Token(key));
                         break;
                 }
             });
@@ -368,12 +368,14 @@ namespace CropSim.Core
             if (recordStart < 0) return;
             if (++retainedTokens > MaximumRetainedTokens || retainedTokens - recordStart > MaximumRecordTokens)
                 throw new InvalidDataException("A retained research JSON record exceeds the import token budget.");
-            if (Value is string text)
-            {
-                retainedStringCharacters += text.Length;
-                if (retainedStringCharacters > MaximumRetainedStringCharacters)
-                    throw new InvalidDataException("Retained research JSON text exceeds the import character budget.");
-            }
+            if (Value is string text) RetainText(text);
+        }
+
+        void RetainText(string text)
+        {
+            retainedStringCharacters += text.Length;
+            if (retainedStringCharacters > MaximumRetainedStringCharacters)
+                throw new InvalidDataException("Retained research JSON text exceeds the import character budget.");
         }
 
         internal void ObjectProperties(Action<string> item)
@@ -414,14 +416,15 @@ namespace CropSim.Core
                 }
                 else
                 {
-                    result.Add(name, Token());
+                    result.Add(name, Token(name));
                 }
             });
             return result;
         }
 
-        internal JToken Token()
+        internal JToken Token(string key)
         {
+            RetainText(key);
             recordStart = retainedTokens;
             try
             {
