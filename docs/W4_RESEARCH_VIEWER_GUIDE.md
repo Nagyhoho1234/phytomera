@@ -1,6 +1,8 @@
-﻿# Inspect a committed W4 run in CropSim Research
+# Inspect a committed W4 run in CropSim Research
 
 Research opens committed Twiggy Red whole-plant and controlled outputs from the native CropSim CLI. It displays modeled structural dry matter and carbohydrate bookkeeping under the recorded forcing. The viewer checks the structure and consistency of imported records for display. The source bundle retains the full native diagnostics. [Research playback contract](science/W4_RESEARCH_UI_CONTRACT.md)
+
+The accepted Windows players are [IL2CPP](<E:/cropsim_wt/w4-research-viewer-tests/out/55abcd8/players/research-il2cpp/CropSim.exe>) and [Mono](<E:/cropsim_wt/w4-research-viewer-tests/out/55abcd8/players/research-mono/CropSim.exe>). Keep each executable beside its data directories. Each package includes a README and the sample `examples/research/ctrlplant-ref-d1s1-dat1.csrun.gz`: use its absolute path for the first import. The sample contains DAT 0 and DAT 1 of a declared depth-4 native run. [Release evidence](handoffs/W4_RESEARCH_VIEWER_TESTS.md)
 
 ## Open and play a run
 

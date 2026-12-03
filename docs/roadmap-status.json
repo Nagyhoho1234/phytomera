@@ -1,14 +1,13 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T07:20:40.8249132+01:00",
-    "source_revision":  "Native f853d0e; coarse experiment f7724f1 accepted; research UI admission c55975c; implementation active",
+    "updated_at":  "2026-12-03T07:30:01.1578743+01:00",
+    "source_revision":  "Research viewer tested/released 55abcd8; native f853d0e; depth-1 experiment f7724f1 accepted",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The baseline, W4 native implementations and twelve-case depth-1 experiment are accepted. External finer-resolution work is now running, with incoming depth-4 evidence awaiting host review. In parallel, the opt-in Unity research viewer is implemented and merged; final independent editor/player verification is running. Empirical promotion remains a separate conditional gate.",
+    "current_summary":  "The baseline, W4 native implementations and depth-1 experiment are accepted. The separate Unity research viewer is now implemented, independently verified and packaged for Windows (W4-53 through W4-56 accepted). External finer-resolution work is running with incoming evidence awaiting host review. Original empirical promotion remains conditional.",
     "current_gates":  [
-                          "W4-54/55/56: complete exact corrected-source Unity/player verification and release the separate research viewer.",
                           "W4-51/52: reconcile the external fine campaign plan and review its final receipts, coverage, storage and matched depth-4/5 evidence.",
-                          "Original BIO and Unity scientific promotion remain W4-31/32/35; research display does not assert empirical validation."
+                          "Original BIO and Unity scientific promotion remain W4-31/32/35. The delivered research viewer reads existing native outputs; new scenario execution, geometry and large fine-bundle support are separate work."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -17,6 +16,14 @@
                          "At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner."
                      ],
     "references":  [
+                       {
+                           "href":  "file:///E:/cropsim_wt/w4-research-viewer-tests/out/55abcd8/players/research-il2cpp/CropSim.exe",
+                           "label":  "Launch Windows research viewer (IL2CPP)"
+                       },
+                       {
+                           "href":  "W4_RESEARCH_VIEWER_GUIDE.md",
+                           "label":  "Research viewer guide"
+                       },
                        {
                            "label":  "Accepted full-plant run/save/resume",
                            "href":  "science/W4_PLANT_USAGE.md"
@@ -173,7 +180,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Native research implementations and the twelve-case depth-1 experiment are accepted. Fine-resolution planning/execution and claim decisions remain open, alongside separately held empirical and application-promotion gates.",
+                      "summary":  "Native research capabilities, twelve-case depth-1 experiment and separate Unity research viewer are accepted. External fine experiments and host interpretation remain active. Source-specific empirical and original biological promotion gates remain open.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -560,7 +567,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "Full structural plant inventory, geometry-resolved sources, conditional fruit transport and controlled demand/source selectors are accepted native capabilities. Exact tooling, actual depth-1 pilot and the twelve-case coarse experiment are now host-accepted. Matched fine validation and source-specific empirical/Unity gates remain open.",
+                         "summary":  "Accepted native physiology/research components now have a separate verified Unity results viewer with Windows Mono and IL2CPP packages. Coarse experiment and viewer acceptance are complete. Fine validation, empirical inputs and original BIO promotion retain their named gates.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -820,6 +827,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 07:30 +01:00",
+                           "title":  "Unity research viewer accepted and packaged",
+                           "summary":  "W4-54/55/56 accepted on exact55abcd8: 45 managed checks, 31 Unity tests, 53 player checks per backend, 3,144 baseline daily hashes. Raw/gzip import, immutable DAT playback, inventory/events, descriptive comparisons and provenance export are delivered. Existing baseline retained; empirical/fine conclusions remain separate."
+                       },
                        {
                            "date":  "2026-12-03 06:53 +01:00",
                            "title":  "Collapsed completed work; accepted actual depth-1 experiment",
@@ -1945,7 +1957,7 @@
                                             "W4-31",
                                             "W4-37"
                                         ],
-                         "summary":  "Original BIO promotion remains dependent on W4-31. Independent research-viewer work is now active under W4-54/55: display committed native research runs with their actual limitations. This does not claim biological improvement or replace existing F/B/S profiles.",
+                         "summary":  "Original BIO promotion remains dependent on W4-31. The independently admitted research viewer is delivered and accepted under W4-54/55/56: inspect committed native runs without changing existing F/B/S profiles. New research scenario authoring/execution and geometry remain separate work.",
                          "gate":  "No unsupported UI promise; profile choice and units are clear, existing saved scenarios remain valid, read-only playback and export behavior pass."
                      },
                      {
@@ -2006,7 +2018,7 @@
                                             "W4-31",
                                             "W4-32"
                                         ],
-                         "summary":  "Original integrated optional-profile release remains conditional on BIO promotion. W4-56 separately verifies/packages the admitted research viewer and preserves the accepted baseline player. Passing the viewer release gate does not close empirical validation or all of Wave 4.",
+                         "summary":  "Original promoted BIO release remains conditional on W4-31/32. The separate research-viewer Windows release is accepted at W4-56 with exact source, package identities, player tests and guide. This does not close empirical validation or all of Wave 4.",
                          "gate":  "Reviewed artifact identities, required tests and guide agree; remaining empirical limitations are visible before Wave 4 is marked accepted.",
                          "links":  [
                                        {
@@ -2468,40 +2480,82 @@
                          "id":  "W4-54",
                          "wave":  "wave-4",
                          "title":  "Import native research runs and expose immutable daily data",
-                         "status":  "integration",
+                         "status":  "accepted",
                          "owner":  "Sol medium — research adapter",
                          "depends_on":  [
                                             "W4-46",
                                             "W4-53"
                                         ],
-                         "summary":  "Adapter source 6d00e83 is merged, including strict JSON/gzip validation, immutable daily projection, comparison and provenance TSV. Producer 45 managed checks passed against all twelve accepted coarse archives and additional native fixtures. Final independent Unity/player acceptance is running on exact integrated 55abcd8.",
-                         "gate":  "Admitted format and units; malformed inputs rejected; immutable playback and independent expected-value/legacy managed checks pass."
+                         "summary":  "Accepted adapter at integrated 55abcd8: bounded raw/gzip import, strict JSON and duplicate-key validation, immutable daily records, units, descriptive comparison and provenance TSV. All 45 managed checks passed, including real native fixtures. Oversized integer and permissive syntax findings are corrected at 6d00e83.",
+                         "gate":  "Admitted format and units; malformed inputs rejected; immutable playback and independent expected-value/legacy managed checks pass.",
+                         "links":  [
+                                       {
+                                           "href":  "W4_RESEARCH_VIEWER_GUIDE.md",
+                                           "label":  "Research viewer guide"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_RESEARCH_VIEWER_TESTS.md",
+                                           "label":  "Independent player verification"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_RESEARCH_VIEWER_REVIEW.md",
+                                           "label":  "High release review"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-55",
                          "wave":  "wave-4",
                          "title":  "Add the opt-in Unity research viewer",
-                         "status":  "integration",
+                         "status":  "accepted",
                          "owner":  "Sol medium — Unity workflow",
                          "depends_on":  [
                                             "W4-53",
                                             "W4-54"
                                         ],
-                         "summary":  "Unity research workflow 805be35/3cc66af is merged: asynchronous cancellable import, DAT playback, organ/events, descriptive comparison and provenance exports. Research mode hides the unrelated baseline scene and preserves it on return. Final editor/player verification uses corrected importer pin 55abcd8.",
-                         "gate":  "Functional Unity integration with clear units and provenance; playback does not advance biology; malformed import preserves current state; required editor/player checks pass."
+                         "summary":  "Accepted Unity workflow at 55abcd8: cancellable import, DAT playback, organ/event inspection, comparison and provenance exports. Research mode hides the unrelated baseline scene and restores it on return. All 31 Unity tests passed; both Mono and IL2CPP real-player readbacks passed.",
+                         "gate":  "Functional Unity integration with clear units and provenance; playback does not advance biology; malformed import preserves current state; required editor/player checks pass.",
+                         "links":  [
+                                       {
+                                           "href":  "W4_RESEARCH_VIEWER_GUIDE.md",
+                                           "label":  "Research viewer guide"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_RESEARCH_VIEWER_TESTS.md",
+                                           "label":  "Independent player verification"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_RESEARCH_VIEWER_REVIEW.md",
+                                           "label":  "High release review"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-56",
                          "wave":  "wave-4",
                          "title":  "Verify and package the separate research viewer",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Sol medium — independent research viewer acceptance and package",
                          "depends_on":  [
                                             "W4-54",
                                             "W4-55"
                                         ],
-                         "summary":  "Verify exact integrated research viewer in an isolated Unity project/player, check import/playback/comparison/export against native artifacts, preserve baseline compatibility and package a separately identified build with a reproducible guide. No experiment reruns or scientific promotion implied.",
-                         "gate":  "Artifact identities, independent checks and guide agree; UI labels accurately separate imported model results from empirical/fine validation; existing release is preserved."
+                         "summary":  "Separate Windows x64 research players accepted at 55abcd8. Each backend passed 14 positive research cases, 29 expected input rejections and 10 baseline cases. All 3,144 full-matrix daily hashes matched; saved-run continuation matched across backends. Both packages contain a verified native sample, README and SHA-256 manifest. The earlier baseline release remains intact.",
+                         "gate":  "Artifact identities, independent checks and guide agree; UI labels accurately separate imported model results from empirical/fine validation; existing release is preserved.",
+                         "links":  [
+                                       {
+                                           "href":  "W4_RESEARCH_VIEWER_GUIDE.md",
+                                           "label":  "Research viewer guide"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_RESEARCH_VIEWER_TESTS.md",
+                                           "label":  "Independent player verification"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_RESEARCH_VIEWER_REVIEW.md",
+                                           "label":  "High release review"
+                                       }
+                                   ]
                      }
                  ]
 }
