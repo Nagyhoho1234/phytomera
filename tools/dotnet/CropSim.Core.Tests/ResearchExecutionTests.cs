@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using CropSim.Core;
@@ -81,11 +82,53 @@ static class ResearchExecutionTests
             Assert(args.WorkingDirectory == root && args.CreateNoWindow && !args.UseShellExecute
                 && args.RedirectStandardOutput && args.RedirectStandardError, "incorrect process isolation");
         });
+        if (OperatingSystem.IsWindows())
+        {
+            check("research process drains bounded diagnostics from both pipes", () => WithFiles(directory =>
+            {
+                var args = ProcessProbe(directory,
+                    "[Console]::Out.Write(('x' * 200000) + ' stdout-end'); [Console]::Error.Write(('y' * 200000) + ' stderr-end'); exit 17");
+                using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+                var result = ResearchExecutionProcess.Run(args, cancellation.Token);
+                Assert(result.exitCode == 17, "nonzero exit code lost");
+                Assert(result.stdout.EndsWith(" stdout-end") && result.stderr.EndsWith(" stderr-end"), "diagnostic tails lost");
+                Assert(result.stdout.Length == ResearchExecutionProcess.DiagnosticLimit
+                    && result.stderr.Length == ResearchExecutionProcess.DiagnosticLimit, "diagnostic buffering is unbounded");
+            }));
+            check("research process cancellation terminates an already running child", () => WithFiles(directory =>
+            {
+                var args = ProcessProbe(directory,
+                    "[IO.File]::WriteAllText([IO.Path]::Combine((Get-Location).Path, 'started.txt'), [string]$PID); Start-Sleep -Seconds 30");
+                using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+                var child = Task.Run(() => ResearchExecutionProcess.Run(args, cancellation.Token));
+                try
+                {
+                    string marker = Path.Combine(directory, "started.txt");
+                    int pid = 0;
+                    Assert(SpinWait.SpinUntil(() => File.Exists(marker) && int.TryParse(File.ReadAllText(marker), out pid),
+                        TimeSpan.FromSeconds(10)), "owned process did not start");
+                    using var process = Process.GetProcessById(pid);
+                    cancellation.Cancel();
+                    Throws<OperationCanceledException>(() => child.GetAwaiter().GetResult());
+                    Assert(process.HasExited, "the owned process was still running after cancellation");
+                }
+                finally
+                {
+                    cancellation.Cancel();
+                    try { child.GetAwaiter().GetResult(); }
+                    catch (OperationCanceledException) { }
+                }
+            }));
+        }
         string runtimeDir = Environment.GetEnvironmentVariable(ResearchExecutionRuntime.EditorDirectoryVariable);
         if (!string.IsNullOrEmpty(runtimeDir))
             check("verified plant and controlled native research publish complete bounded outputs", () => WithFiles(directory =>
             {
-                string plant = Example("w4_plant_v1.json");
+                string plant = Path.Combine(directory, "plant defaults.json");
+                var plantScenario = JObject.Parse(File.ReadAllText(Example("w4_plant_v1.json")));
+                ((JObject)plantScenario["initial"]).Remove("reserve_ch2o_mg");
+                ((JObject)plantScenario["provenance"]).Remove("/initial/reserve_ch2o_mg");
+                File.WriteAllText(plant, plantScenario.ToString(), new UTF8Encoding(false));
                 using var first = ResearchExecution.Prepare(runtimeDir, plant, 0, directory, CancellationToken.None);
                 VerifyPublication(first, plant, 0, ResearchRunImporter.PlantFormat);
                 string controlled = Path.Combine(directory, "controlled depth1.json");
@@ -94,8 +137,26 @@ static class ResearchExecutionTests
                 File.WriteAllText(controlled, testScenario.ToString(), new UTF8Encoding(false));
                 using var second = ResearchExecution.Prepare(runtimeDir, controlled, 1, directory, CancellationToken.None);
                 VerifyPublication(second, controlled, 1, ResearchRunImporter.ControlledFormat);
+                var invalid = (JObject)plantScenario["days"][0];
+                invalid.Remove("mean_temperature_c");
+                File.WriteAllText(plant, plantScenario.ToString(), new UTF8Encoding(false));
+                var failure = Throws<IOException>(() => ResearchExecution.Prepare(runtimeDir, plant, 0,
+                    directory, CancellationToken.None));
+                Assert(failure.Message.Contains("exited with code") && failure.Message.Contains("mean_temperature_c"),
+                    "native scenario rejection lost its exit diagnostics");
             }));
     }
+
+    static ProcessStartInfo ProcessProbe(string workingDirectory, string command) =>
+        new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "powershell.exe"),
+            "-NoProfile -NonInteractive -Command \"" + command + "\"")
+        {
+            WorkingDirectory = workingDirectory,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
 
     static void VerifyPublication(ResearchExecution job, string source, int dat, string format)
     {
