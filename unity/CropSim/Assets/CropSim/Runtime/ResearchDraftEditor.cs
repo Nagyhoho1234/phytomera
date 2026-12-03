@@ -682,15 +682,10 @@ namespace CropSim.Runtime
 
         static string DiskSpace(string outputDirectory)
         {
-            try
-            {
-                var drive = new DriveInfo(Path.GetPathRoot(Path.GetFullPath(outputDirectory)));
-                return "Staging disk free · " + (drive.AvailableFreeSpace / (1024d * 1024 * 1024)).ToString("F1", Invariant) + " GiB";
-            }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is ArgumentException)
-            {
-                return "Staging disk free · unavailable";
-            }
+            long? available = ResearchExecution.AvailableStagingBytes(outputDirectory);
+            return available.HasValue
+                ? "Staging disk free · " + (available.Value / (1024d * 1024 * 1024)).ToString("F1", Invariant) + " GiB"
+                : "Staging disk free · unavailable";
         }
 
         static string WorkloadReference(ResearchScenarioDraft draft, string target)
