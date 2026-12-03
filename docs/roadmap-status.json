@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T05:28:22.2988014+01:00",
-    "source_revision":  "eb453cd (accepted portable native research package)",
+    "updated_at":  "2026-12-03T05:55:39.6954982+01:00",
+    "source_revision":  "a5ee0f5; fruit source 8b62faf; targeted verification 8c81a5c2",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The portable native research package is accepted and downloadable, including depth1 regression and reviewed depth4 reliability controls. Fruittransport C++ implementation and independenttests areactive. Thecontrolled12casecomparison contract isbeingfrozen usingdeclaredinitialization andanalyticsourcescaling; empiricalBIOclaims remainseparate.",
+    "current_summary":  "The latest fruit precision correction passed independent targeted verification: 86,380 assertions and six CLI test methods. High review is active; final acceptance is pending. Controlled whole-plant native source remains committed but unbuilt. Independent controlled-tooling worktrees now exist for canonical cases, execution receipts and refinement reports, with a frozen interface.",
     "current_gates":  [
-                          "Complete the admitted conditionalfruittransport implementation and independentnumericalverification (W4-44).",
-                          "Freeze and review thecontrolledwhole-plant12casecontract, then implementits selectors andexecuteper-cellrefinement (W4-45).",
-                          "Keep author-runreproduction, empiricalvalidation andconditionalUnitypromotion separatelytracked; theydo notblock admittedcontrolledreliabilitytests."
+                          "Complete fruit transport implementation, independent numerical tests and high review (W4-44).",
+                          "Implement and verify the admitted controlled source/demand selectors without changing existing profiles (W4-46).",
+                          "Run all twelve controlled cases and report treatment eligibility, accounting, replay and depth-4/5 sensitivity for each endpoint and contrast (W4-47)."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -48,6 +48,10 @@
                        {
                            "label":  "Scenario editor guide",
                            "href":  "SCENARIO_EDITOR.md"
+                       },
+                       {
+                           "label":  "Parallel controlled tooling agent prompt",
+                           "href":  "W4_CONTROLLED_PARALLEL_AGENT_PROMPT.md"
                        }
                    ],
     "waves":  [
@@ -785,6 +789,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 05:33 +01:00",
+                           "title":  "Controlled twelve-case runtime implementation started",
+                           "summary":  "W4-45 contract accepted at 8649a6. W4-46 source implementation begins alongside W4-44 fruit implementation and independent tests. Large experiment execution is tracked separately as W4-47."
+                       },
                        {
                            "date":  "2026-12-03 05:28 +01:00",
                            "title":  "Portable native research package accepted",
@@ -2072,7 +2081,7 @@
                                             "W4-37",
                                             "W4-39"
                                         ],
-                         "summary":  "Qualificationa1b6636 and HIGH5dbbf639 integratedb8fa660. The complete declared initialization, exactheadroom/increment operators and prospectivefruit-load checks support an admitted S1-only controlled experiment. Fullcontrolledsourcecrossing now receives its own W4-45contract using independentanalytic slope scaling. OriginalempiricalBIOrequirements remain distinct.",
+                         "summary":  "Qualification a1b6636 and high review 5dbbf639 are accepted. The declared initialization, exact headroom/increment operators and prospective fruit-load checks support controlled experiments. W4-45 now extends the admitted demand subset to a fully specified synthetic source crossing; original empirical BIO requirements remain distinct.",
                          "gate":  "Every input needed by a biological runtime has a defensible material basis and frozen operator semantics; independent high review precedes implementation.",
                          "links":  [
                                        {
@@ -2095,7 +2104,7 @@
                                             "W4-34",
                                             "W4-39"
                                         ],
-                         "summary":  "Conditional fruit exchange contract342fcb6 passed high admission6cd4734 and is mergeda17925a. Native implementation may compute prescribed single-fruit water and retained carbohydrate-origin carbon exchange with physical-domain, clock, cap and numerical checks. Full fruit growth/sweetness and plant coupling are outside this admitted boundary.",
+                         "summary":  "Contract 342fcb6 passed high admission 6cd4734 and is merged. Native implementation may compute conditional single-fruit water and retained carbohydrate-origin carbon exchange with physical-domain, clock, cap and numerical checks. Full fruit growth, sweetness and plant coupling are outside this boundary.",
                          "gate":  "Scientific and numerical contract passes independent high review before implementation; unresolvable source details remain explicit.",
                          "links":  [
                                        {
@@ -2118,7 +2127,7 @@
                                             "W4-37",
                                             "W4-38"
                                         ],
-                         "summary":  "Producer2ffd3f9 and independentverifier191acf2 integratedeb453cd. All12tests passed withoutskips; two independentrebuilds matched the delivered2,106,860-byteZIP and44payloadhashes. Relocated depth1whole/resume anddepth4control matchedacceptedoutputs. Bothjunctiondirections, tampering andno-clobber failures passed. Thisnativepackage isavailable; conditionalUnityreleaseW4-35remains separate.",
+                         "summary":  "Producer 2ffd3f9 and verifier 191acf2 are accepted. All 12 independent checks passed; two rebuilds matched the delivered 2,106,860-byte ZIP and 44 payload hashes. Relocated depth-1 run/resume and depth-4 control matched their reference outputs. Junction, tampering and no-clobber checks passed. The native package is available; W4-35 Unity release remains separate.",
                          "gate":  "Independent checks verify exact binary/input identities, runtime dependencies, relocated execution, replay and failure behavior without modifying the shared installation.",
                          "links":  [
                                        {
@@ -2145,7 +2154,7 @@
                                             "W4-37",
                                             "External reliability30ad7a5"
                                         ],
-                         "summary":  "External30ad7a5 and independent high review1bdf20c integrated9244893. Verified63native commands, artifact identities, six corrupted-output detectors and depth4/5 results. Depth1 remains regression-only; depth4 is a selected controlled reference. Require per-treatment endpoint and contrast refinement before quantitative conclusions.",
+                         "summary":  "External study 30ad7a5 and independent review 1bdf20c are accepted. The review verified 63 native commands, artifact identities, six corrupted-output detectors and depth-4/5 results. Depth 1 remains the regression setting; depth 4 is a selected reference. Quantitative treatment comparisons require their own endpoint and contrast refinement checks.",
                          "gate":  "Accept only demonstrated accounting and numerical stability scope; require treatment-specific refinement for quantitative comparisons and preserve exact-run/empirical distinctions.",
                          "links":  [
                                        {
@@ -2167,22 +2176,59 @@
                          "depends_on":  [
                                             "W4-41"
                                         ],
-                         "summary":  "Typedheader and example74a4453 arefrozen. Source implements exchange, integration andstrictIO; independentverifier builds analytic andfailurecontrols againstthatseam. Full-history clocks, cap consistency, retainedcarbonledger andphysicalfeasibilitybetweensamples followHIGH6cd4734. Nativebuildslot belongs tosource untilcandidatehandoff.",
+                         "summary":  "Latest corrected source 8b62faf passed independent targeted MSVC verification at 8c81a5c2: nine typed cases, 86,380 assertions and six CLI methods, including multi-scale accumulation, below-subnormal products, rollback and feasible boundary controls. High review is active. The earlier full matrix applies to an older candidate; final matrix and acceptance of this correction remain pending.",
                          "gate":  "Exact implementation passes independent numeric, compiler, sanitizer and compatibility checks plus high review; no full fruit-growth or empirical prediction claim."
                      },
                      {
                          "id":  "W4-45",
                          "wave":  "wave-4",
                          "title":  "Freeze controlled whole-plant demand/source comparison contract",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_bio_qualification - Astra medium",
                          "depends_on":  [
                                             "W4-37",
                                             "W4-40",
                                             "W4-43"
                                         ],
-                         "summary":  "Specify a separate12case originalresearch comparison with declaredcommoninitialization, headroom/incrementdemand, acceptedleafsource versus analyticquantum-slope linearBeer control, REF/SHA/fruitthinning andprospectiveeligibility. Freeze units, inputhashes, outputcontrasts andper-cell/refinementcriteria before nativeimplementation. No empiricalyield fitting or author-run claim.",
-                         "gate":  "Independenthighreview accepts complete versionedruntimeinputs, source/demandownership and numericalinterpretation; doesnotreplaceempiricalBIOcases."
+                         "summary":  "Contract 48fed7c passed independent high admission 0e4f0bb and is integrated at 8649a6. One versioned family covers all twelve declared CTRLPLANT cases using headroom/increment demand and patch response/analytic linear Beer source. It freezes source units, treatment preflight, hash/replay semantics and prospective resolution classifications. No fitting or author-run recovery is required for this controlled experiment.",
+                         "gate":  "Independenthighreview accepts complete versionedruntimeinputs, source/demandownership and numericalinterpretation; doesnotreplaceempiricalBIOcases.",
+                         "links":  [
+                                       {
+                                           "label":  "Frozen controlled experiment",
+                                           "href":  "science/W4_CONTROLLED_COMPARISON_CONTRACT.md"
+                                       },
+                                       {
+                                           "label":  "Independent high admission",
+                                           "href":  "handoffs/W4_CONTROLLED_COMPARISON_ADMISSION.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-46",
+                         "wave":  "wave-4",
+                         "title":  "Implement and verify controlled whole-plant source and demand selectors",
+                         "status":  "active",
+                         "owner":  "w4_controlled_native - Sol medium",
+                         "depends_on":  [
+                                            "W4-37",
+                                            "W4-45"
+                                        ],
+                         "summary":  "Controlled source candidate eeb1dba and handoff 36782ff are committed in an isolated worktree. Static scenario and analytic checks passed. Native compilation, independent tests and high review remain pending the build slot; this is not an accepted runtime.",
+                         "gate":  "Exact runtime passes independent equations, material accounting, treatment and replay checks on required toolchains, with old profiles and artifacts preserved."
+                     },
+                     {
+                         "id":  "W4-47",
+                         "wave":  "wave-4",
+                         "title":  "Execute and report the twelve controlled comparison cases",
+                         "status":  "active",
+                         "owner":  "Independent controlled-tooling coordinator and three isolated worker branches",
+                         "depends_on":  [
+                                            "W4-43",
+                                            "W4-45",
+                                            "W4-46"
+                                        ],
+                         "summary":  "Independent worktrees for canonical cases, runner and reporting now exist. Coordinator 09f4079 freezes their interfaces and ownership. Tooling development is underway separately from native correction; no completed experiment is claimed. Actual twelve-case execution still requires the accepted controlled runtime and an assigned resource slot.",
+                         "gate":  "Actual cases, complete accounting/replay evidence and depth-4/5 metric and direction verdicts are independently reviewed. Controlled results do not replace the original empirical BIO matrix."
                      }
                  ]
 }
