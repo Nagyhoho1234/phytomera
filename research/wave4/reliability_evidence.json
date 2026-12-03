@@ -1,0 +1,234 @@
+{
+  "format": "cropsim-w4-reliability-evidence-1",
+  "scope": "software and equation verification; not empirical validation",
+  "source_main": "114c7e0",
+  "tested_native_revision": "503500591124",
+  "auditor_sha256": "82dc67d225417ef00f0755859845123093d99bc3c9956a3f910156df67ab7f4d",
+  "status": "accounting-and-equation-checks-passed; spatial sensitivity quantified",
+  "native_ctest": {
+    "compiler": "MSVC Release",
+    "passed": 168,
+    "total": 168
+  },
+  "cli_executions": 63,
+  "auditor_assertions": 19673605,
+  "broad_assertions": 5266639,
+  "fine_assertions": 14406966,
+  "binary": {
+    "path": "E:\\cropsim_wt\\sp-w4-plant-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+    "sha256": "ceb605f70acedb3e2f9135f93af14fa4c1a3fa34e56f450bc52570a76e8bc1cc"
+  },
+  "cross_binary": {
+    "path": "E:\\cropsim_wt\\sp-w4-plant-tests\\out\\build\\clang\\bin\\Release\\cropsim.exe",
+    "sha256": "89f473c2ab08697e39841ce779780d8cc57bf3a2e16b76fcda8267ccac346982"
+  },
+  "faults_detected": [
+    "source-unit-error",
+    "duplicate-maintenance",
+    "wrong-formation-cost",
+    "lost-reserve",
+    "wrong-ledger",
+    "wrong-cumulative-ledger"
+  ],
+  "checks": {
+    "cli-success": 61,
+    "cli-stdout": 61,
+    "horizon": 56,
+    "opening-reserve": 3295,
+    "feedback": 6590,
+    "thermal-clock": 6590,
+    "area": 6590,
+    "time": 4415,
+    "source-quadratic": 579396,
+    "source-feedback": 579396,
+    "source-units": 1738188,
+    "source-total": 3295,
+    "maintenance": 13180,
+    "curve-identity": 172224,
+    "demand": 175519,
+    "allocation": 175519,
+    "growth-coverage": 3295,
+    "potential-increment": 172224,
+    "formation-cost": 172224,
+    "organ-mass": 172224,
+    "serialized-ledger": 13180,
+    "class-gain": 16475,
+    "daily-structure": 16475,
+    "prefix-structure": 16475,
+    "serialized-cumulative": 26360,
+    "daily-carbohydrate": 3295,
+    "prefix-carbohydrate": 3295,
+    "rgr": 3295,
+    "history": 3295,
+    "stable-ids": 3295,
+    "physical-stock": 187769,
+    "topology": 187769,
+    "reserve-positive": 3295,
+    "birth-boundary": 3800,
+    "tombstone": 12065,
+    "removed-no-growth": 46980,
+    "fault-detection": 6,
+    "interval-splitting": 130093,
+    "beam-splitting": 130093,
+    "clock-shift": 130093,
+    "determinism": 1,
+    "restart": 2,
+    "restart-prefix": 2,
+    "provider-equivalence": 1,
+    "source-monotonicity": 1,
+    "source-concavity": 1,
+    "cross-compiler": 344886
+  },
+  "spatial_refinement": [
+    {
+      "depth": 0,
+      "first_day_gross_ch2o_mg": 25.307444460199342,
+      "days": 80,
+      "standing_structure_mg": 19121.269560446497,
+      "fruit_structure_mg": 13985.659192613484,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 31318.610186130038,
+      "issued_organs": 121,
+      "ripe_fruit": 17
+    },
+    {
+      "depth": 1,
+      "first_day_gross_ch2o_mg": 23.966286868559177,
+      "days": 80,
+      "standing_structure_mg": 12243.137195697127,
+      "fruit_structure_mg": 8815.089626660485,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 20073.39115122248,
+      "issued_organs": 121,
+      "ripe_fruit": 17
+    },
+    {
+      "depth": 2,
+      "first_day_gross_ch2o_mg": 24.63686566437926,
+      "days": 80,
+      "standing_structure_mg": 11556.223626064815,
+      "fruit_structure_mg": 8228.603862085034,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 18953.227122057695,
+      "issued_organs": 121,
+      "ripe_fruit": 17
+    },
+    {
+      "depth": 3,
+      "first_day_gross_ch2o_mg": 24.40442495876464,
+      "days": 80,
+      "standing_structure_mg": 11654.502548512728,
+      "fruit_structure_mg": 8319.892901149067,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 19106.11721248513,
+      "issued_organs": 121,
+      "ripe_fruit": 17
+    },
+    {
+      "depth": 4,
+      "first_day_gross_ch2o_mg": 24.65589200719717,
+      "days": 80,
+      "standing_structure_mg": 11684.052136273016,
+      "fruit_structure_mg": 8336.16346227381,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 19158.506851746624,
+      "issued_organs": 121,
+      "ripe_fruit": 17
+    },
+    {
+      "depth": 5,
+      "first_day_gross_ch2o_mg": 24.661130904039517,
+      "days": 80,
+      "standing_structure_mg": 11642.305709290831,
+      "fruit_structure_mg": 8301.614001636884,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 19091.46027891524,
+      "issued_organs": 121,
+      "ripe_fruit": 17
+    }
+  ],
+  "fixed_opening_refinement": [
+    {
+      "depth": 0,
+      "gross_ch2o_mg": 25.307444460199342
+    },
+    {
+      "depth": 1,
+      "gross_ch2o_mg": 23.966286868559177
+    },
+    {
+      "depth": 2,
+      "gross_ch2o_mg": 24.63686566437926
+    },
+    {
+      "depth": 3,
+      "gross_ch2o_mg": 24.40442495876464
+    },
+    {
+      "depth": 4,
+      "gross_ch2o_mg": 24.65589200719717
+    },
+    {
+      "depth": 5,
+      "gross_ch2o_mg": 24.661130904039517
+    }
+  ],
+  "recommended_control": {
+    "path": "examples/research/w4_reliability_v1.json",
+    "subdivision_depth": 4,
+    "rationale": "More practical than depth 5; final standing and fruit mass differ by <0.5% between these two tested levels. This is local stability evidence, not an error bound."
+  },
+  "artifacts": {
+    "broad": "out/reliability/final/report.json",
+    "fine_native": "out/reliability/fine-01/report.json",
+    "fine_final_audit": "out/reliability/fine-final-audit/report.json",
+    "native_log": "out/reliability/native-msvc-LastTest.log"
+  },
+  "selected_controls": {
+    "reference": {
+      "days": 80,
+      "standing_structure_mg": 12243.137195697127,
+      "fruit_structure_mg": 8815.089626660485,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 20073.39115122248,
+      "issued_organs": 121,
+      "ripe_fruit": 17
+    },
+    "dark-with-reserve": {
+      "days": 80,
+      "standing_structure_mg": 874.6985368948093,
+      "fruit_structure_mg": 0.0,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 0.0,
+      "issued_organs": 121,
+      "ripe_fruit": 17
+    },
+    "prune-and-thin": {
+      "days": 80,
+      "standing_structure_mg": 9760.750601439251,
+      "fruit_structure_mg": 7008.865748014233,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 15986.726370596993,
+      "issued_organs": 121,
+      "ripe_fruit": 16
+    },
+    "ripe-harvest": {
+      "days": 80,
+      "standing_structure_mg": 11996.406976437846,
+      "fruit_structure_mg": 8568.330150156618,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 20073.421617357482,
+      "issued_organs": 121,
+      "ripe_fruit": 16
+    },
+    "seeded-variable-forcing": {
+      "days": 80,
+      "standing_structure_mg": 14560.89762514934,
+      "fruit_structure_mg": 8167.36214934146,
+      "reserve_ch2o_mg": 0.0,
+      "gross_ch2o_mg": 25831.153131999778,
+      "issued_organs": 101,
+      "ripe_fruit": 0
+    }
+  }
+}
