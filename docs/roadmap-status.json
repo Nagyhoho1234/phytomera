@@ -1,15 +1,15 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T06:29:24.5438733+01:00",
-    "source_revision":  "f9fb788; external tooling d9a3142 delivered; execution assignment sent by user",
+    "updated_at":  "2026-12-03T06:35:12.3183391+01:00",
+    "source_revision":  "286d4bf plus current plan review; accepted native f853d0e, external tooling d9a3142",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "W4-44 fruit transport and W4-46 controlled whole-plant runtime are accepted and merged. The user has sent the external agent the actual experiment assignment: one depth-1 pilot, then twelve cases, compressed evidence and a monitored 10 GiB budget. Tooling d9a3142 reports 67 passing tests; host acceptance and actual experiment receipts are pending. The 0.3 GiB peak estimate is provisional. Plan and dependency review is active here.",
+    "current_summary":  "The baseline application and W4 native implementations are accepted. External actual depth-1 experiment execution is assigned: pilot, then twelve cases, audited reports and measured compressed storage within the monitored 10 GiB budget. Host acceptance of tooling/results and matched fine-resolution validation remain open. The reviewed plan now separates these steps as W4-48 through W4-53; it preserves original empirical and Unity-release holds without blocking controlled work.",
     "current_gates":  [
-                          "Review the delivered experiment tooling and its storage controls; keep reported tests distinct from host acceptance.",
-                          "External agent: execute and audit the real depth-1 pilot and twelve cases using pinned binaries within the monitored 10 GiB budget.",
-                          "Use measured storage and results to scope a matched depth-4/5 batch; missing finer operands stay inconclusive.",
-                          "Review promotion scope separately from numerical software acceptance and original empirical/publication evidence holds."
+                          "W4-48: host review of the exact experiment-tooling delivery and evidence/storage controls.",
+                          "W4-49/50: external actual pilot and twelve depth-1 cases, followed by independent report/evidence acceptance.",
+                          "W4-51/52: measured-storage plan and explicitly assigned matched fine-depth batch; incomplete coverage stays visible.",
+                          "W4-53: decide supported findings and any separately scoped research-profile exposure; original BIO/Unity promotion stays W4-31/32/35."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -61,6 +61,14 @@
                        {
                            "label":  "Assigned actual experiment execution",
                            "href":  "W4_CONTROLLED_EXECUTION_AGENT_PROMPT.md"
+                       },
+                       {
+                           "label":  "Scientific plan review",
+                           "href":  "handoffs/W4_CURRENT_SCIENTIFIC_PLAN_REVIEW.md"
+                       },
+                       {
+                           "label":  "Delivery plan review",
+                           "href":  "handoffs/W4_CURRENT_DELIVERY_PLAN_REVIEW.md"
                        }
                    ],
     "waves":  [
@@ -559,9 +567,9 @@
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
                                           ],
                          "gates":  [
-                                       "One versioned compatible profile with explicit units, state, clocks and a single owner of every flux.",
-                                       "Independent component and combined-profile reference, closure, replay and compatibility checks.",
-                                       "12 compatible demand/source cases and an evidence-based promotion decision. Empirical calibration and other-source holds remain separate."
+                                       "Versioned native profiles, units, clocks and single flux ownership: accepted for the implemented bounded components.",
+                                       "Independent component/combined numerical, replay and compatibility checks: accepted through W4-44 and W4-46.",
+                                       "Actual controlled experiment/report acceptance and matched fine checks remain W4-47/48–53; original empirical BIO and any Unity promotion retain separate claim-specific gates."
                                    ],
                          "links":  [
                                        {
@@ -669,6 +677,21 @@
                                                             {
                                                                 "label":  "High review",
                                                                 "href":  "handoffs/W4_PLANT_NATIVE_REVIEW.md"
+                                                            }
+                                                        ]
+                                          },
+                                          {
+                                              "label":  "Conditional fruit and controlled whole-plant runtimes accepted",
+                                              "revision":  "Fruit source 8b62faf; controlled source 1ebefa5; tested 93eee1d; integrated f853d0e",
+                                              "result":  "187 MSVC / 187 clang / 56 selected sanitizer / 432 Python checks passed, zero Python skips. Twelve full depth-1 trajectories and 972 hashes match across compilers. Native capability is accepted; external experiment reports and fine-depth interpretation remain separate.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "Verified runtime",
+                                                                "href":  "handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md"
+                                                            },
+                                                            {
+                                                                "label":  "Controlled tests",
+                                                                "href":  "handoffs/W4_CONTROLLED_TESTS.md"
                                                             }
                                                         ]
                                           }
@@ -798,6 +821,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 06:35 +01:00",
+                           "title":  "Current plan reconciled; actual experiment assignment sent",
+                           "summary":  "Preserved accepted baseline/native work, corrected obsolete evidence and worker claims, and added W4-48–53 for tooling, pilot, coarse audit, bounded fine work and claim review. The user sent the external execution prompt; receipts remain pending host acceptance."
+                       },
                        {
                            "date":  "2026-12-03 06:23 +01:00",
                            "summary":  "W4-44 and W4-46 accepted and merged. Fruit boundary fixes and controlled dose/JSON fixes passed independent verification and high review. The verified combined runtime is handed off for experiment execution.",
@@ -1281,7 +1309,7 @@
                                         ],
                          "gate":  "Close each source-specific gap independently; no blanket hold on evidence-cleared work.",
                          "status":  "held",
-                         "summary":  "Partly resolved and reviewed: dwarf growth conversion/reserve units and A2-012 supplement acquisition are accepted. Corrected evidence 2235cdc and high review 5f975dc merged at 7d170c9. W4-29 exact-run inputs and the distinct remaining W4-34 numerical, validation and A2-014 evidence requirements remain open.",
+                         "summary":  "Remaining source-specific evidence queue. Dwarf growth conversion/reserve conventions and A2-012 supplement acquisition are accepted; bounded fruit exchange is also implemented under W4-41/44. W4-29 exact-run traces, W4-33 paired allometry, full-fruit growth/composition evidence and A2-014 supporting inputs remain distinct unresolved targets. They do not block W4-47 controlled execution.",
                          "links":  [
                                        {
                                            "href":  "#W4-29",
@@ -1383,9 +1411,9 @@
                      },
                      {
                          "id":  "W4-08",
-                         "owner":  "w4_profile_contract — Astra medium, comparison design",
+                         "owner":  "Original BIO evaluation queue; controlled study tracked separately",
                          "wave":  "wave-4",
-                         "title":  "Evaluate demand and source contributions",
+                         "title":  "Evaluate original empirical demand/source improvement claims",
                          "depends_on":  [
                                             "W4-26",
                                             "W4-28",
@@ -1393,7 +1421,7 @@
                                         ],
                          "gate":  "One compatible cultivar/profile and parameter vector; evaluated improvement before promotion.",
                          "status":  "held",
-                         "summary":  "All twelve software-control cases are accepted under W4-38. The full structural runtime is now verified. Biological evaluation still needs a supported old-source substrate mapping and qualified cultivar/reference/fruit-load inputs before the distinct BIO matrix can run or justify promotion.",
+                         "summary":  "Original empirical comparison and promotion remain gated by W4-30/31. CTL software controls are accepted under W4-38. The separately admitted controlled source/demand runtime is accepted under W4-45/46 and its actual experiment is W4-47; this empirical hold does not block that workflow.",
                          "links":  [
                                        {
                                            "href":  "#W4-30",
@@ -1406,6 +1434,10 @@
                                        {
                                            "href":  "#W4-38",
                                            "label":  "Separate software-control execution"
+                                       },
+                                       {
+                                           "label":  "Separate active controlled experiment",
+                                           "href":  "#W4-47"
                                        }
                                    ]
                      },
@@ -1857,13 +1889,13 @@
                          "id":  "W4-30",
                          "wave":  "wave-4",
                          "title":  "Follow-up: qualify the biological 12-case comparison design",
-                         "status":  "active",
-                         "owner":  "w4_profile_contract — Astra medium; w4_validation — Astra high review",
+                         "status":  "held",
+                         "owner":  "Original BIO input qualification queue",
                          "depends_on":  [
                                             "W4-24",
                                             "W4-27"
                                         ],
-                         "summary":  "The design and software controls are accepted. W4-40 actively qualifies remaining biological material mappings, demand targets and load intervention using the accepted full-plant runtime. Native BIO implementation follows a concrete independently reviewed qualification decision.",
+                         "summary":  "The design and scoped qualification W4-40 are complete. Original empirical BIO still lacks a defensible old-source gross-substrate mapping and matched reference/load evaluation inputs; no qualification worker is currently assigned to recover them. The original controlled comparison has its own analytic source scale and accepted W4-45/46 contract/runtime, so W4-47 proceeds independently.",
                          "gate":  "Twelve fully specified deterministic inputs, metrics and acceptance interpretation; no unsupported cultivar transfer or fabricated empirical baseline.",
                          "links":  [
                                        {
@@ -1879,7 +1911,7 @@
                                            "label":  "Next experiment implementation"
                                        },
                                        {
-                                           "label":  "Active prerequisite work",
+                                           "label":  "Accepted scoped qualification",
                                            "href":  "#W4-40"
                                        }
                                    ]
@@ -1928,14 +1960,14 @@
                      {
                          "id":  "W4-34",
                          "wave":  "wave-4",
-                         "title":  "Follow-up: resolve remaining fruit-model evidence and numerical admission",
+                         "title":  "Resolve remaining full-fruit and A2-014 evidence",
                          "status":  "held",
                          "owner":  "Evidence recovery queue",
                          "depends_on":  [
                                             "W4-05"
                                         ],
-                         "summary":  "A2-012 acquisition is closed independently under W4-39: all S1-S6 and Protocols S1-S2 recovered and reviewed. Remaining A2-012 work: separate equation/forcing/solver admission, numerical reproduction and independent load/shading validation; both Cappricia temperatures were calibration data. A2-014 Method S1 and matched forcing, initialization and evaluation data remain unavailable.",
-                         "gate":  "Version-matched supplements and inputs are available before those fruit mechanisms are admitted.",
+                         "summary":  "A2-012 acquisition (W4-39), the bounded exchange contract (W4-41) and native water/retained-carbon transport (W4-44) are accepted. Remaining A2-012 scope is the full coupled growth/composition model, its unresolved printed-code conventions, exact named-run forcing and independent load/shading validation. A2-014 Method S1 and matched forcing, initialization and evaluation inputs remain unavailable.",
+                         "gate":  "Resolve the named missing inputs and full-model conventions before admitting those additional mechanisms or claims; accepted conditional exchange is not reopened.",
                          "links":  [
                                        {
                                            "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
@@ -1950,8 +1982,12 @@
                                            "href":  "#W4-39"
                                        },
                                        {
-                                           "label":  "Active prerequisite work",
+                                           "label":  "Accepted bounded exchange contract",
                                            "href":  "#W4-41"
+                                       },
+                                       {
+                                           "label":  "Accepted conditional native transport",
+                                           "href":  "#W4-44"
                                        }
                                    ]
                      },
@@ -1970,7 +2006,7 @@
                          "gate":  "Reviewed artifact identities, required tests and guide agree; remaining empirical limitations are visible before Wave 4 is marked accepted.",
                          "links":  [
                                        {
-                                           "label":  "Active prerequisite work",
+                                           "label":  "Earlier accepted native package (separate scope)",
                                            "href":  "#W4-42"
                                        }
                                    ]
@@ -2068,8 +2104,8 @@
                          "status":  "accepted",
                          "owner":  "Independent evidence recovery; w4_publication_review - Astra high",
                          "depends_on":  [
-                                            "W4-34",
-                                            "External evidence recovery 501abee"
+                                            "External evidence recovery 501abee",
+                                            "Verified A2-012 supplement payload"
                                         ],
                          "summary":  "Accepted at 7d170c9 after corrective evidence 2235cdc and independent review 5f975dc. All twelve manifest hashes and ten PDF page counts verified; the 39-page A2-012 file contains S1-S6 and Protocols S1-S2. Notes now explicitly separate calibration, actual forcing, equation/code disagreements and conservation requirements. Only document acquisition closes.",
                          "gate":  "Accept only verified S1-S6 / Protocols S1-S2 acquisition; retain every unresolved numerical, named-run and validation requirement.",
@@ -2091,12 +2127,12 @@
                          "status":  "accepted",
                          "owner":  "w4_bio_qualification - Astra medium",
                          "depends_on":  [
-                                            "W4-30",
+                                            "Accepted W4-30 design scope",
                                             "W4-37",
                                             "W4-39"
                                         ],
                          "summary":  "Qualification a1b6636 and high review 5dbbf639 are accepted. The declared initialization, exact headroom/increment operators and prospective fruit-load checks support controlled experiments. W4-45 now extends the admitted demand subset to a fully specified synthetic source crossing; original empirical BIO requirements remain distinct.",
-                         "gate":  "Every input needed by a biological runtime has a defensible material basis and frozen operator semantics; independent high review precedes implementation.",
+                         "gate":  "Reviewed qualification distinguishes supported controlled operators/initialization from unresolved original empirical BIO inputs; it does not claim all BIO requirements are closed.",
                          "links":  [
                                        {
                                            "label":  "Qualification",
@@ -2115,8 +2151,8 @@
                          "status":  "accepted",
                          "owner":  "w4_fruit_contract - Astra medium",
                          "depends_on":  [
-                                            "W4-34",
-                                            "W4-39"
+                                            "W4-39",
+                                            "Explicit bounded conditional-exchange scope"
                                         ],
                          "summary":  "Contract 342fcb6 passed high admission 6cd4734 and is merged. Native implementation may compute conditional single-fruit water and retained carbohydrate-origin carbon exchange with physical-domain, clock, cap and numerical checks. Full fruit growth, sweetness and plant coupling are outside this boundary.",
                          "gate":  "Scientific and numerical contract passes independent high review before implementation; unresolvable source details remain explicit.",
@@ -2273,8 +2309,92 @@
                                             "W4-45",
                                             "W4-46"
                                         ],
-                         "summary":  "External tooling d9a3142 is delivered with 67 reported passing tests. The user confirmed sending the actual execution prompt: depth-1 REF-D1S1 pilot, then all twelve cases with independent accounting/report checks, compression/deduplication and a monitored 10 GiB budget. No execution receipts have yet been accepted here. The estimated 0.3 GiB peak remains provisional; fine-depth results are still absent.",
-                         "gate":  "Actual cases, complete accounting/replay evidence and depth-4/5 metric and direction verdicts are independently reviewed. Controlled results do not replace the original empirical BIO matrix."
+                         "summary":  "Parent controlled experiment. Tooling d9a3142 reports 67 passing tests and the user sent the real depth-1 execution assignment. Native compatibility tests are accepted, but external experiment receipts and reports are not yet host-accepted. W4-48 through W4-53 separate tooling acceptance, pilot, coarse matrix/report, bounded fine planning/execution and claim decisions. The original full refinement gate is not closed by a coarse or partial fine result.",
+                         "gate":  "Accepted exact tooling and actual audited cases/contrasts, with complete original depth-4/5 operand coverage for any all-case refinement claim. Resource-limited or untested operands stay inconclusive; empirical/Unity promotion remains separate.",
+                         "links":  [
+                                       {
+                                           "label":  "Execution assignment",
+                                           "href":  "W4_CONTROLLED_EXECUTION_AGENT_PROMPT.md"
+                                       },
+                                       {
+                                           "label":  "Current plan and sequence",
+                                           "href":  "SINGLE_PLANT_PLAN.md#0-current-status-and-next-execution-sequence"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-48",
+                         "wave":  "wave-4",
+                         "title":  "Review and integrate exact experiment tooling",
+                         "status":  "planned",
+                         "owner":  "Host independent tooling reviewer and integration owner",
+                         "depends_on":  [
+                                            "W4-46",
+                                            "External tooling delivery d9a3142"
+                                        ],
+                         "summary":  "Ready for host review alongside external execution. Check the exact final generation/runner/report tip, native-format compatibility, archive/restore identities, negative tests, disk monitoring and report classifications. Delivery reports 67 tests; host acceptance is still pending. Corrections stay with the external file owners.",
+                         "gate":  "Reviewed exact code and meaningful evidence pass; accepted fixes are committed and integrated without changing native science or conflicting with external jobs."
+                     },
+                     {
+                         "id":  "W4-49",
+                         "wave":  "wave-4",
+                         "title":  "Execute and validate the actual depth-1 pilot",
+                         "status":  "active",
+                         "owner":  "External controlled experiment coordinator — assignment sent by user",
+                         "depends_on":  [
+                                            "W4-46"
+                                        ],
+                         "summary":  "Assigned REF-D1S1 pilot on pinned accepted binaries with one serial process, new output root, compression/deduplication and a monitored 10 GiB budget. Confirm 80-day completion, native digest compatibility, archive recovery, replay, accounting/report extraction and measured retained/peak storage. Execution receipts have not yet been accepted here.",
+                         "gate":  "Actual pilot evidence and measured storage pass before expanding the external run. Synthetic tests or process exit alone do not satisfy the gate."
+                     },
+                     {
+                         "id":  "W4-50",
+                         "wave":  "wave-4",
+                         "title":  "Complete and independently audit twelve depth-1 cases",
+                         "status":  "planned",
+                         "owner":  "External runner and independent result auditors; host acceptance",
+                         "depends_on":  [
+                                            "W4-49"
+                                        ],
+                         "summary":  "External execution is authorized after the pilot. Preserve all required REF/LOD preflights, whole/repeat/resume receipts, material ledgers and cross-compiler coverage. Produce actual HTML/CSV/JSON endpoints and 23 signed contrasts per estimand. Host result acceptance additionally requires W4-48 or equivalent exact tooling review.",
+                         "gate":  "All twelve actual depth-1 operands, custody, accounting and report interpretation reviewed; missing fine-depth checks explicitly inconclusive. No resolution or empirical-validation claim from coarse results."
+                     },
+                     {
+                         "id":  "W4-51",
+                         "wave":  "wave-4",
+                         "title":  "Freeze a bounded matched fine-resolution batch",
+                         "status":  "planned",
+                         "owner":  "Experiment planner and host reviewer",
+                         "depends_on":  [
+                                            "W4-50"
+                                        ],
+                         "summary":  "Use measured compression, scratch and runtime from actual coarse evidence to name a manageable depth-4/5 batch. Include every operator/treatment operand needed for each selected contrast, fixed criteria, storage headroom and an explicit serial resource assignment. Do not silently enlarge the 10 GiB budget or change plant density.",
+                         "gate":  "Reviewable exact case/depth list, complete contrast operands, evidence custody and measured resource plan fit the assigned constraints before execution."
+                     },
+                     {
+                         "id":  "W4-52",
+                         "wave":  "wave-4",
+                         "title":  "Execute and review matched fine-depth results",
+                         "status":  "planned",
+                         "owner":  "Separately assigned serial runner and independent reviewer",
+                         "depends_on":  [
+                                            "W4-51"
+                                        ],
+                         "summary":  "Run the frozen matched fine batch and classify each valid cell/contrast using the unchanged magnitude and direction criteria. Audit treatment delivery, accounting, replay and discrete histories. Retain all untested or failed operands explicitly; a limited batch does not close the original all-case W4-47 refinement requirement.",
+                         "gate":  "Actual complete matched operands support only their named conclusions; invalid, resolution-sensitive and inconclusive outcomes remain distinct."
+                     },
+                     {
+                         "id":  "W4-53",
+                         "wave":  "wave-4",
+                         "title":  "Review controlled findings and scope any research-profile exposure",
+                         "status":  "planned",
+                         "owner":  "Independent scientific/claim reviewer and host",
+                         "depends_on":  [
+                                            "W4-48",
+                                            "W4-50"
+                                        ],
+                         "summary":  "Accept a bounded controlled report, retain inconclusive/no-promotion, or recommend a separately admitted research-only UI contract. Any fine quantitative claim requires its exact audited W4-52 operands. Original BIO improvement and Unity release remain W4-31/32/35. A recommendation does not authorize or implement a new adapter.",
+                         "gate":  "Claim-by-claim evidence and limitations are explicit. Any subsequent research UI needs a new scope/labels/provenance and unit/graph/playback/export/legacy contract before implementation."
                      }
                  ]
 }

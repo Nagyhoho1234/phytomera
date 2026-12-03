@@ -1,6 +1,6 @@
 # Addendum-2 reconciliation and project sequence
 
-Recorded 2 December 2026 against software checkpoint `99b1233`. This review changes planning and scope records; it does not change model coefficients or runtime behavior.
+Originally recorded 2 December 2026 against `99b1233`; reconciled 3 December against accepted native integration `f853d0e` and the assigned external experiment. This changes planning and scope records, not coefficients or runtime behavior. [Preserved original](plan_history/ADDENDUM_2_RECONCILIATION_before_2026-12-03_review.md) · [Current execution sequence](SINGLE_PLANT_PLAN.md#0-current-status-and-next-execution-sequence)
 
 ## Two retained projects in this branch
 
@@ -20,19 +20,18 @@ The dossier's point-in-time implementation snapshot predates `99b1233`. Current 
 
 ## Implementation order for Project 1
 
-1. Retain the tested baseline and improve the complete tomato scenario workflow: presets, temperature/light schedules, declared resource assumptions, management events, explicit time origin and endpoint. Native/CLI forcing exists; the full interactive scenario editor remains to implement.
-2. Add side-by-side or overlay scenario/model comparison with shared playback, trait curves, source explanations and reproducible scenario exports. Preserve deterministic seeds and distinct cultivar/propagule clocks.
-3. Improve organ readability and fidelity through flowering, fruit cohorts, roots, senescence and harvest; validate the same organ IDs/topology across states and exports. Retain existing scanner/export/recording workflows and off-screen capture.
-4. Evaluate source-specific thermal organ demand/allometry, then geometry-resolved light and leaf source coupling as bounded plant-model upgrades. Keep current reduced S as a comparator; version new profiles and identify assumptions. Detailed fruit and root submodels are optional plant improvements after evidence and numerical gates, not a requirement to build a greenhouse simulator.
-
+1. Preserve the accepted Project 1 baseline: scenario/editor, native event execution, organ presentation, paired comparison, exports and both Windows players. SP-01 through SP-06 and SP-08 are complete for that release.
+2. Preserve accepted native research additions: thermal internode demand, leaf source, coupled fixed inventory, direct-light geometry, complete structural inventory, conditional fruit exchange (W4-44) and controlled source/demand selectors (W4-46). They are separately named capabilities; current F/B/S defaults remain intact.
+3. Complete W4-47 through its explicit W4-48–53 follow-ups: host tooling review, external real depth-1 pilot and twelve cases, audited reports, measured-storage fine-batch planning and matched resolution checks. The user has sent the execution prompt; acceptance requires actual receipts. Use one serial native process and the assigned monitored 10 GiB budget.
+4. Review the evidence and exact claim before any application promotion. Original empirical BIO inputs and W4-31 remain separate from controlled exploration. W4-32/35 retain their original promotion/release dependencies. A proposed research-only presentation path requires its own admission and adapter/units/graph/playback/export checks; native correctness alone does not provide it.
 The dossier's C0-C9 combinations are alternatives to evaluate, not ten mandatory implementations. Its latest [software catalog scope](../../literature/addendum-2/planning_2026-12-02/SOFTWARE_CATALOG.md) supersedes earlier recommendations to prioritize commercial cost/control features.
 
 ## Scientific gates before adoption
 
 | Source / proposal | Required resolution |
 |---|---|
-| A2-008, thermal organ demand and allometry | Named determinate Twiggy Red dwarf scope; do not transfer its clock or node counts into high-wire tomato defaults. Resolve printed growth-respiration equations 15-16 and assimilate-requirement units against versioned source/supplements. Define thermal versus daily integration explicitly. |
-| A2-012, fruit water/carbon/cell dynamics | Obtain and check missing supplementary tables/protocols and complete inputs. Establish carbon/water conservation and stable internal substeps before claiming a faithful port. |
+| A2-008, thermal organ demand and allometry | Growth conversion, reserve units and bounded native contracts are resolved and implemented. Exact publication-run scene/initial-state/flux traces and independent paired allometry remain held. Preserve Twiggy Red scope; no high-wire transfer follows. |
+| A2-012, fruit water/carbon/cell dynamics | Supplement acquisition, the conditional exchange contract and native numerical verification are accepted (W4-39/41/44). Full coupled growth/composition, named-run inputs and independent load/shade validation remain separate holds. |
 | A2-014, fruit source/sink response | Resolve rate versus normalized ratio, zero/pre-fruit dry-mass policy and supporting method; prevent double application of stress. Its TOM-GRO fruit model is distinct from classic whole-crop TOMGRO. |
 | A2-026, root ideotypes | Resolve g/root versus root-system/plant aggregation. Ideotype bounds are not measured cultivar defaults; nonlimiting-water nitrogen experiments do not establish drought response. |
 | A2-001 / A2-011, potato temperature responses | Separate initiation/bulking, cultivar and day/night processes. Daily mean forcing alone cannot substantiate a day/night model. |
