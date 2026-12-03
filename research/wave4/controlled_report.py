@@ -866,7 +866,16 @@ def receipt_index(manifest, descriptors, root):
                 if expected:
                     need(bool(fallback), "receipt appears outside the experiment plan")
                     same_plan(receipt, fallback)
-                status, paths = validate_receipt(receipt, manifest, descriptors, root, verified_archives)
+                artifact_root = root
+                relative_root = manifest.get("receipt_artifact_roots", {}).get(entry)
+                need("aggregate" not in manifest or relative_root is not None,
+                     "aggregate receipt is missing its original artifact root")
+                if relative_root is not None:
+                    artifact_root = receipt_path(root, relative_root)
+                    need(artifact_root.is_dir() and path.is_relative_to(artifact_root),
+                         "aggregate receipt lies outside its original artifact root")
+                    run["artifact_root"] = relative_root
+                status, paths = validate_receipt(receipt, manifest, descriptors, artifact_root, verified_archives)
                 run["audit_status"] = status
                 if status == "valid" and receipt["mode"] in ("direct", "preflight"):
                     scenario = load_small(paths["scenario"])
@@ -1386,9 +1395,23 @@ summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
                   f'<p>Cross build <code>{html.escape(json.dumps(report["cross_build"], ensure_ascii=False))}</code></p>',
                   '<div class="scroll">',
                   table(("run_id", "mode", "target_day", "committed_day", "audit_status", "audit_error",
-                         "input_raw_sha256", "case_sha256", "receipt_path", "artifacts"),
+                         "input_raw_sha256", "case_sha256", "receipt_path", "artifact_root", "artifacts"),
                         report["evidence_receipts"], links),
-                  "</div></main></html>"))
+                  "</div>"))
+    if "aggregate_provenance" in report:
+        provenance = report["aggregate_provenance"]
+        parts.extend((
+            "<h3>Original case evidence</h3>",
+            f'<p>{provenance["active_source_receipts"]} source receipts and '
+            f'{provenance["unique_active_receipts"]} unique active receipt IDs.</p>',
+            '<div class="scroll">',
+            table(("path", "sha256", "counts"), provenance["sources"]),
+            "</div><details><summary>Byte-identical duplicate preflight evidence</summary>",
+            '<div class="scroll">',
+            table(("run_id", "raw_sha256", "raw_size_bytes", "retained", "duplicate"), provenance["extra_preflights"]),
+            "</div></details>",
+        ))
+    parts.append("</main></html>")
     return "\n".join(parts)
 
 
@@ -1471,6 +1494,8 @@ def build_report(manifest_path, output, coarse_report_path=None):
     synthetic = manifest["synthetic"]
     cells = cell_index(runs, descriptors, synthetic)
     report = assemble_report(cells, runs, synthetic, manifest.get("build"), manifest.get("cross_build"), unmatched)
+    if "aggregate" in manifest:
+        report["aggregate_provenance"] = manifest["aggregate"]
     if coarse_report_path is not None:
         coarse_path = Path(coarse_report_path).resolve(strict=True)
         report["depth1_vs_depth4"] = compare_coarse_reports(load_small(coarse_path), report, digest_file(coarse_path))

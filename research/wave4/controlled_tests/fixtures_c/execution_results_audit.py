@@ -93,6 +93,17 @@ def load_receipts(root, manifest, depth):
         actual = identity(run["build"])
         expected = manifest["cross_build"] if run["mode"] == "cross-compiler" else manifest["build"]
         require(actual == identity(expected), f"run uses unpinned compiler {key}")
+        relative_root = manifest.get("receipt_artifact_roots", {}).get(reference)
+        require("aggregate" not in manifest or relative_root is not None, "aggregate receipt root is missing")
+        if relative_root is not None:
+            prefix = PurePosixPath(relative_root)
+            require(prefix.as_posix() == relative_root and not prefix.is_absolute()
+                    and ".." not in prefix.parts and ":" not in relative_root and chr(92) not in relative_root,
+                    "unsafe aggregate artifact root")
+            original = root.joinpath(*prefix.parts)
+            require(original.resolve() == original and original.is_dir() and path.is_relative_to(original),
+                    "aggregate receipt is outside its original artifact directory")
+            run["_original_artifact_root"] = original
         receipts[key] = run
     return receipts, planned
 
@@ -102,8 +113,8 @@ class Archives:
         self.root = root
         self.verified = {}
 
-    def verified_path(self, artifact):
-        path = safe_path(self.root, artifact["path"])
+    def verified_path(self, artifact, root=None):
+        path = safe_path(root or self.root, artifact["path"])
         require(path.stat().st_size == artifact["size_bytes"], f"stored size mismatch for {path.name}")
         require(artifact.get("compression") == "gzip" and
                 path.name == f"{artifact['raw_sha256']}.csrun.gz", f"archive layout mismatch for {path.name}")
@@ -124,7 +135,7 @@ class Archives:
 
     def records(self, run):
         """Keep small snapshots and byte fingerprints. Release each large day record."""
-        path = self.verified_path(run["artifacts"]["bundle"])
+        path = self.verified_path(run["artifacts"]["bundle"], run.get("_original_artifact_root"))
         envelope = {"snapshots": [], "daily_hashes": [], "day_digests": []}
         for field, index, value in iter_bundle(path, raw_fields={"days"}):
             if index is None:
@@ -137,7 +148,7 @@ class Archives:
         return envelope
 
     def days(self, run):
-        path = self.verified_path(run["artifacts"]["bundle"])
+        path = self.verified_path(run["artifacts"]["bundle"], run.get("_original_artifact_root"))
         for field, index, value in iter_bundle(path, raw_fields={"days"}):
             if field == "days":
                 yield index, value
@@ -438,7 +449,7 @@ def check_controls(bundle, direct, related, archives, receipts):
         else:
             raise ValueError(f"{CONTEXT}: unknown control mode {mode}")
         if mode == "noop" or mode == "repeat" or (mode == "continuation" and target == HORIZON):
-            archives.verified_path(run["artifacts"]["bundle"])
+            archives.verified_path(run["artifacts"]["bundle"], run.get("_original_artifact_root"))
         day_count[mode] += 1
     return day_count
 
@@ -583,9 +594,16 @@ def check_tables(report, rows_by_case, wanted, depth):
     finer = [row for table in ("contrasts", "dat80_endpoints") for row in report[table] if row["depth"] != depth]
     require(len(finer) == 2 * (12 + 23) * 47 and
             all(r["status"] == "inconclusive" and r["value"] is None for r in finer), "missing finer estimates report values")
-    require(len(report["refinement"]) == 35 * 47 and all(row["status"] == "inconclusive"
-            and (depth == 4 or row["depth4"] is None) and row["depth5"] is None and row["magnitude_pass"] is None
-            and row["direction_pass"] is None for row in report["refinement"]), "missing finer pair classified as tested")
+    require(len(report["refinement"]) == 35 * 47, "depth-4/5 refinement coverage differs")
+    for row in report["refinement"]:
+        expected = None
+        if depth == 4:
+            lookup_key = (row["quantity"], row["metric"]) if row["kind"] == "cell" else (row["metric"], row["quantity"])
+            expected = (ends if row["kind"] == "cell" else effects)[lookup_key]["value"]
+        require(row["depth4"] == expected and row["depth5"] is None
+                and row["status"] == "inconclusive" and row["magnitude_pass"] is None
+                and row["direction_pass"] is None and row["signed_change_4_minus_5"] is None,
+                "missing finer pair classified as tested")
     return valid_effects
 
 
@@ -688,6 +706,12 @@ def execute(manifest_path, report_root, pilot, artifact_root=None, depth=1, coar
     require(report["schema_version"] == "controlled-report-1" and report["synthetic"] is False,
             "expected actual controlled report")
     require(identity(report["build"]) == identity(manifest["build"]), "report primary build identity differs")
+    if "aggregate" in manifest:
+        aggregate = manifest["aggregate"]
+        require(report["aggregate_provenance"] == aggregate, "report aggregate source custody differs")
+        require(aggregate["active_source_receipts"] ==
+                aggregate["unique_active_receipts"] + len(aggregate["extra_preflights"]),
+                "aggregate source receipt and duplicate counts do not reconcile")
     for build in (manifest["build"], manifest["cross_build"]):
         if build is not None:
             compiler, sha = identity(build)
@@ -709,7 +733,7 @@ def execute(manifest_path, report_root, pilot, artifact_root=None, depth=1, coar
                 "case receipt failed or remained unavailable")
         direct, = [run for run in run_group if run["mode"] == "direct"]
         scenario = direct["artifacts"]["scenario"]
-        ar = safe_path(root, scenario["path"])
+        ar = safe_path(direct.get("_original_artifact_root", root), scenario["path"])
         require(file_hash(ar) == scenario["sha256"] == direct["input_raw_sha256"],
                 "direct original input differs from archived input")
         bundle = archives.records(direct)
