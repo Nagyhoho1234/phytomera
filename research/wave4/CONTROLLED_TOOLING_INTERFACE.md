@@ -62,6 +62,15 @@ original manifest/receipt hashes and per-receipt artifact roots; it must not rew
 the original evidence or hide redundant REF preflights. The existing REF-D1S1 pilot
 is retained and reused. No depth-5 execution is authorized.
 
+## RAM-I/O feasibility follow-up
+
+The user subsequently requested depth-5 RAM-I/O feasibility. Coordinator owns
+docs/handoffs/W4_DEPTH5_RAM_IO_FEASIBILITY.md and ignored probe artifacts under
+out/w4-ram-io-probe-20261203. One real canonical depth-5 DAT-1 control is allowed
+to verify native filesystem compatibility; it is not an 80-day experiment or a
+completed matrix/refinement operand. Preserve accepted binaries and scientific
+parameters. No new filesystem driver or machine-wide configuration is installed.
+
 ## Case manifest (controlled-cases-1)
 
 Generator emits manifest.json with schema_version="controlled-cases-1", base_file_sha256,

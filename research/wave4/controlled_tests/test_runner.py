@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -22,6 +23,28 @@ FIXTURE = Path(__file__).parent / "fixtures_b" / "fake_cropsim.py"
 
 
 class RunnerTest(unittest.TestCase):
+    def test_waiting_observer_cannot_enter_an_active_experiment(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            acquired = threading.Event()
+            errors = []
+
+            def contender():
+                try:
+                    with runner._exclusive(root, wait_seconds=2):
+                        acquired.set()
+                except (OSError, runner.EvidenceError) as error:
+                    errors.append(error)
+
+            with runner._exclusive(root):
+                thread = threading.Thread(target=contender)
+                thread.start()
+                self.assertFalse(acquired.wait(.2))
+            thread.join(3)
+            self.assertFalse(thread.is_alive())
+            self.assertTrue(acquired.is_set())
+            self.assertEqual(errors, [])
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -133,8 +156,10 @@ class RunnerTest(unittest.TestCase):
         self.assertFalse(any(self.output.rglob("checkpoint.input.csrun")))
         self.assertEqual(len([v for key, _, v in runner.iter_bundle(retained) if key == "daily_hashes"]), 81)
         self.assertEqual(direct["artifacts"]["scenario"]["sha256"], direct["input_raw_sha256"])
+        completed_manifest_bytes = (self.output / "manifest.json").read_bytes()
         with patch.object(runner, "_invoke", side_effect=AssertionError("resumed valid evidence was executed again")):
             resumed = self.run_recipe(LOD, resume=True)
+        self.assertEqual((self.output / "manifest.json").read_bytes(), completed_manifest_bytes)
         self.assertEqual(manifest["runs"], resumed["runs"])
         self.assertEqual(resumed["history"], [])
 

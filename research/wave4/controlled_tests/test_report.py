@@ -324,6 +324,12 @@ def test_missing_cells_receipt_escape_and_report_no_clobber(tmp_path, capsys):
     rendered = report.report_html(result, {})
     assert "Depth 1 exploration and regression" in rendered
     assert "<td>1234.125</td>" in rendered and "<td>-27.625</td>" in rendered
+    depth5 = next(row for row in result["dat80_endpoints"]
+                  if row["depth"] == 5 and row["metric"] == observed["metric"])
+    depth5.update(value=5678.25, status="valid")
+    rendered = report.report_html(result, {})
+    assert "Depth 5 endpoints and signed effects" in rendered
+    assert "<td>5678.25</td>" in rendered
     html = (output / "index.html").read_text(encoding="utf-8")
     assert "Synthetic demonstration" in html
     assert "no completed bundle evidence" in html
