@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <initializer_list>
 #include <stdexcept>
 #include <utility>
 
@@ -47,11 +48,16 @@ double checked_positive(double value, const char* field) {
 }
 
 // Scale the operands together to avoid losing tiny factors before the full product is known.
-double product(double a, double b, double c, const char* field) {
-  if (a == 0.0 || b == 0.0 || c == 0.0) return 0.0;
-  int ea, eb, ec;
-  const double ma = std::frexp(a, &ea), mb = std::frexp(b, &eb), mc = std::frexp(c, &ec);
-  return checked_positive(std::scalbn((ma * mb) * mc, ea + eb + ec), field);
+double product(std::initializer_list<double> factors, const char* field) {
+  double mantissa = 1.0;
+  int exponent = 0;
+  for (const double factor : factors) {
+    if (factor == 0.0) return 0.0;
+    int scale;
+    mantissa *= std::frexp(factor, &scale);
+    exponent += scale;
+  }
+  return checked_positive(std::scalbn(mantissa, exponent), field);
 }
 
 double horizontal_projection(const plant::optics::Beam& beam) {
@@ -77,8 +83,8 @@ double incident_dose(const plant::ProfileConfig& config, const plant::DayInput& 
     if (!prescribed.empty()) throw std::invalid_argument("geometry mode derives incident dose from beams");
     for (const auto& interval : forcing.intervals)
       for (const auto& beam : interval.beams)
-        dose.add(product(beam.normal_par_umol_photons_m2_s, horizontal_projection(beam),
-                         (interval.end_hour - interval.start_hour) * 0.0036, "incident dose"));
+        dose.add(product({beam.normal_par_umol_photons_m2_s, horizontal_projection(beam),
+                          interval.end_hour - interval.start_hour, 0.0036}, "incident dose"));
   }
   return dose.total();
 }
@@ -106,13 +112,13 @@ void require_load_preflight(const plant::State& prior) {
 BeerDiagnostics evaluate_beer_source(double incident_par_mol_m2, double opening_lamina_area_m2) {
   nonnegative(incident_par_mol_m2, "incident dose");
   nonnegative(opening_lamina_area_m2, "opening lamina area");
-  const double incident = product(incident_par_mol_m2, mj_per_mol, 1.0, "incident PAR energy");
+  const double incident = product({incident_par_mol_m2, mj_per_mol}, "incident PAR energy");
   // For optical depth >= 40 the intercept is already indistinguishable from one at double precision.
   constexpr double optical_depth_per_m2 = extinction / footprint_m2;
   const double fraction = opening_lamina_area_m2 >= 40.0 / optical_depth_per_m2
                               ? 1.0 : -std::expm1(-opening_lamina_area_m2 * optical_depth_per_m2);
-  const double intercepted = product(incident, footprint_m2, fraction, "Beer-intercepted PAR energy");
-  return {incident, intercepted, product(intercepted, beer_eta, 1.0, "Beer gross substrate")};
+  const double intercepted = product({incident, footprint_m2, fraction}, "Beer-intercepted PAR energy");
+  return {incident, intercepted, product({intercepted, beer_eta}, "Beer gross substrate")};
 }
 
 DayResult advance_day(const plant::ProfileConfig& config, const plant::State& opening,
