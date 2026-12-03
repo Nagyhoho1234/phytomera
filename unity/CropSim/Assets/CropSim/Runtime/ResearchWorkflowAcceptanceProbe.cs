@@ -102,8 +102,14 @@ namespace CropSim.Runtime
         {
             public string adapter, graphicsApi, source, storedSha256, payloadSha256, modelProfile, stateHash;
             public string researchStatus, plantStatus;
+            public string documentPosition, documentWidth, documentHeight, documentLeft, documentRight, documentTop, documentBottom;
             public int screenWidth, screenHeight, profileVersion, displayedDat = -1, committedDat = -1, width, height;
+            public int targetDisplay, displayCount, renderingWidth, renderingHeight;
+            public int mainSystemWidth, mainSystemHeight, mainRenderingWidth, mainRenderingHeight;
+            public float pixelsPerPoint, configuredPanelScale;
+            public bool mainDisplayActive;
             public bool researchPanelVisible, viewportVisible, imageVisible, hasPanelTarget, hasExistingPlantTarget;
+            public Rect panelTreeBounds, documentRootBounds, documentParentBounds, researchPanelBounds, workspaceBounds;
             public Rect viewportBounds, imageBounds;
             public double nonBackgroundFraction;
         }
@@ -122,13 +128,34 @@ namespace CropSim.Runtime
             {
                 while (Time.realtimeSinceStartup < deadline)
                 {
-                    var panel = document.rootVisualElement.Q<ResearchPanel>("research-panel");
+                    var root = document.rootVisualElement;
+                    var panel = root.Q<ResearchPanel>("research-panel");
                     var run = panel?.RunFor(0);
                     var viewport = panel?.Viewport;
                     var image = viewport?.Q<Image>("research-plant-image");
                     var target = image?.image as RenderTexture;
                     observation.screenWidth = Screen.width;
                     observation.screenHeight = Screen.height;
+                    observation.targetDisplay = document.panelSettings.targetDisplay;
+                    observation.configuredPanelScale = document.panelSettings.scale;
+                    observation.displayCount = Display.displays.Length;
+                    var mainDisplay = Display.main;
+                    if (mainDisplay != null)
+                    {
+                        observation.mainSystemWidth = mainDisplay.systemWidth;
+                        observation.mainSystemHeight = mainDisplay.systemHeight;
+                        observation.mainRenderingWidth = mainDisplay.renderingWidth;
+                        observation.mainRenderingHeight = mainDisplay.renderingHeight;
+                        observation.mainDisplayActive = mainDisplay.active;
+                    }
+                    if (observation.targetDisplay >= 0 && observation.targetDisplay < observation.displayCount)
+                    {
+                        var display = Display.displays[observation.targetDisplay];
+                        observation.renderingWidth = display.renderingWidth;
+                        observation.renderingHeight = display.renderingHeight;
+                    }
+                    float scale = root.scaledPixelsPerPoint;
+                    observation.pixelsPerPoint = float.IsNaN(scale) || float.IsInfinity(scale) ? 0 : scale;
                     observation.displayedDat = panel?.Day ?? -1;
                     observation.committedDat = run?.Metadata.CommittedDay ?? -1;
                     observation.source = panel?.PathFor(0);
@@ -142,6 +169,18 @@ namespace CropSim.Runtime
                     observation.researchPanelVisible = panel != null && panel.visible && panel.resolvedStyle.display == DisplayStyle.Flex;
                     observation.viewportVisible = viewport != null && viewport.visible;
                     observation.imageVisible = image != null && image.visible && image.resolvedStyle.display == DisplayStyle.Flex;
+                    observation.panelTreeBounds = root.panel?.visualTree?.worldBound ?? default;
+                    observation.documentRootBounds = root.worldBound;
+                    observation.documentParentBounds = root.parent?.worldBound ?? default;
+                    observation.documentPosition = root.style.position.value.ToString();
+                    observation.documentWidth = root.style.width.ToString();
+                    observation.documentHeight = root.style.height.ToString();
+                    observation.documentLeft = root.style.left.ToString();
+                    observation.documentRight = root.style.right.ToString();
+                    observation.documentTop = root.style.top.ToString();
+                    observation.documentBottom = root.style.bottom.ToString();
+                    observation.researchPanelBounds = panel?.worldBound ?? default;
+                    observation.workspaceBounds = viewport?.parent?.worldBound ?? default;
                     observation.viewportBounds = viewport?.worldBound ?? default;
                     observation.imageBounds = image?.worldBound ?? default;
                     observation.hasPanelTarget = document.panelSettings.targetTexture != null;
