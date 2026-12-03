@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T01:32:40.0662979+01:00",
-    "source_revision":  "c2eb2d8",
+    "updated_at":  "2026-12-03T01:36:22.8578657+01:00",
+    "source_revision":  "1aec225",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-3",
-    "current_summary":  "Waves 0, 1 and 2 are accepted. The updated native runtime has passed its full compiler/sanitizer/Python gate, and the six-scenario tomato pack is verified and merged. The remaining Wave 3 work is comparison/controller acceptance and independent readback of production paired outputs.",
+    "current_summary":  "Waves 0, 1 and 2 are accepted. Comparison candidate 96e30d9 passed 34 managed and 27 Unity checks, but independent review found two open acceptance issues: numeric PAR differences in reports and cancellation during stored-bundle readback. Corrections and production artifact verification are active.",
     "current_gates":  [
-                          "Complete and independently review the two-run comparison controller and integrated organ inspector.",
-                          "Verify production A/B manifests, aligned tables, reports and portable reload against independent native runs.",
-                          "Run final Mono/IL2CPP player, scan, off-screen video and performance release gates after Wave 3 integration."
+                          "Correct trusted executed-forcing differences so paired reports include numeric PAR values.",
+                          "Make cancellation cover stored-bundle readback and staged publication, preserving the previous runs.",
+                          "Review the corrected candidate and verify actual production pair exports, then complete final player/video/performance release gates."
                       ],
     "delivery":  "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
     "coordination":  [
@@ -372,7 +372,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Geometry and inspector owner · Sol high · Astra high review",
-                         "summary":  "Native geometry and the read-only inspector component are accepted and merged. The inspector preserves located-source evidence, stable IDs and historical organ states. Mounting it in the active comparison slot and mesh highlighting remain in progress.",
+                         "summary":  "Native geometry and the read-only inspector component are accepted and merged. The comparison candidate includes active-slot mounting, highlighting and the corrected Located [L] label, with 27 Unity tests passing. Final workflow acceptance follows the corrected comparison review.",
                          "deliverables":  [
                                               "Tomato compound leaf and fruit visuals from committed dimensions, growth and organ visibility",
                                               "Stable IDs through scene geometry, OBJ/PLY/glTF and TLS, plus clearly labeled design morphology"
@@ -429,19 +429,20 @@
                      {
                          "id":  "SP-06",
                          "title":  "Paired comparison and exports",
-                         "status":  "active",
+                         "status":  "candidate",
                          "depends_on":  [
                                             "SP-04"
                                         ],
                          "owner":  "Wave 3 comparison owner to be assigned · Sol high · Astra high review",
-                         "summary":  "Implementation is active: independently owned A/B runs, synchronized chronological or emergence alignment, explicit unavailable days, paired manifests/reports and per-run cancellation/export.",
+                         "summary":  "A/B controller, aligned playback, paired save/load, reports and a production export driver are implemented. The candidate passed application tests; independent review is correcting executed-forcing reporting and bundle-readback cancellation before package acceptance.",
                          "deliverables":  [
                                               "Two independent run slots and synchronized views over stored daily states",
                                               "Aligned trait curves and differences, paired seeds and inputs, and exportable manifests/reports"
                                           ],
                          "gates":  [
-                                       "Verify unequal endpoints, unavailable-day reporting, independent cancellation/load and consistent native/report units.",
-                                       "Match comparison reports and summaries to both native sources and their provenance."
+                                       "Correct numeric PAR reporting from trustworthy executed inputs and verify live/load parity.",
+                                       "Correct cancellation throughout single-slot and paired stored-bundle readback, with deterministic rollback tests.",
+                                       "Validate the corrected production player artifacts against independent native runs and complete review."
                                    ],
                          "evidence":  [
                                           {
@@ -462,6 +463,11 @@
                                                                 "href":  "handoffs/W3_NATIVE_GATE.md"
                                                             }
                                                         ]
+                                          },
+                                          {
+                                              "label":  "Comparison candidate application checks",
+                                              "revision":  "96e30d9 / native 1fa4dd8",
+                                              "result":  "Root verified 34 managed checks and Unity XML with 27 passed, zero failed/skipped. These tests do not clear the subsequently discovered PAR-reporting and bundle-readback cancellation issues."
                                           }
                                       ]
                      },
@@ -591,6 +597,17 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Comparison candidate tested; independent review found two open gates",
+                           "summary":  "The candidate passed 34 managed and 27 Unity checks. Review then identified missing numeric PAR differences and cancellation that could publish a stored-bundle replacement. Both corrections are assigned; SP-06 remains a candidate.",
+                           "links":  [
+                                         {
+                                             "label":  "Current comparison gates",
+                                             "href":  "#SP-06"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Full native gate and reproducible scenario pack accepted",
