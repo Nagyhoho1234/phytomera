@@ -136,8 +136,12 @@ Json read_run_input(const std::string& input) {
     if (w4_document(legacy)) throw std::invalid_argument(input + ": W4 runs require strict JSON");
     return legacy;
   }
-  if ((saw_w4_format || w4_document(document)) && !duplicate.empty())
-    throw std::invalid_argument(input + ": duplicate W4 JSON member " + duplicate);
+  if (saw_w4_format || w4_document(document)) {
+    // The JSON lexer can treat a literal NUL as EOF even with trailing bytes.
+    if (source.find('\0') != std::string::npos)
+      throw std::invalid_argument(input + ": invalid W4 JSON: literal NUL byte");
+    if (!duplicate.empty()) throw std::invalid_argument(input + ": duplicate W4 JSON member " + duplicate);
+  }
   return document;
 }
 
