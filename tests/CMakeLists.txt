@@ -54,6 +54,9 @@ if(_py AND EXISTS "${_py}")
   add_test(NAME cli.w4_controlled COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/w4_controlled_cli.py"
     "$<TARGET_FILE:cropsim>" "${CMAKE_CURRENT_SOURCE_DIR}/data/single_plant/w4_controlled")
   set_tests_properties(cli.w4_controlled PROPERTIES LABELS "unit")
+  add_test(NAME cli.prescribed_architecture COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/prescribed_architecture_cli.py"
+    "$<TARGET_FILE:cropsim>" "${CMAKE_SOURCE_DIR}/examples/research/development_topology")
+  set_tests_properties(cli.prescribed_architecture PROPERTIES LABELS "unit")
 endif()
 
 # CLI smoke tests.

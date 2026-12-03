@@ -1,0 +1,10 @@
+{
+  "scenario_id": "boundary-clock",
+  "frames": [
+    {"days": [null], "shoots": [], "nodes": [], "trusses": [], "by_state": {}},
+    {"days": [4095], "shoots": ["root"], "nodes": [], "trusses": [], "by_state": {}}
+  ],
+  "ledger": [
+    {"ids": ["e4095-001"], "before": "planned", "after": "appeared"}
+  ]
+}

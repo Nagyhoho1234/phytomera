@@ -1,0 +1,454 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CropSim prescribed architecture input v1",
+  "description": "Structural constraints. The W4 development topology contract also specifies lexical parsing, bounds, graph relationships, histories and legal transitions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "scenario_id",
+    "start_day",
+    "end_day",
+    "provenance",
+    "schedule_provenance",
+    "inventory",
+    "opening",
+    "events"
+  ],
+  "properties": {
+    "schema": {
+      "const": "cropsim.prescribed_architecture.v1"
+    },
+    "scenario_id": {
+      "$ref": "#/$defs/id"
+    },
+    "start_day": {
+      "$ref": "#/$defs/day"
+    },
+    "end_day": {
+      "$ref": "#/$defs/day"
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/provenance"
+      }
+    },
+    "schedule_provenance": {
+      "$ref": "#/$defs/id"
+    },
+    "inventory": {
+      "$ref": "#/$defs/inventory"
+    },
+    "opening": {
+      "$ref": "#/$defs/opening"
+    },
+    "events": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 32768,
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
+    },
+    "day": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4095
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32767
+    },
+    "evidenceText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[^\\u0000-\\u001F\\u007F]+(?![\\s\\S])"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "source",
+        "locator"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "synthetic",
+            "user_prescribed",
+            "measured",
+            "derived"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/evidenceText"
+        },
+        "locator": {
+          "$ref": "#/$defs/evidenceText"
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "derived"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "inputs"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "inputs"
+          ]
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shoots",
+        "nodes",
+        "trusses",
+        "positions"
+      ],
+      "properties": {
+        "shoots": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/shoot"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2048,
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "trusses": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2048,
+          "items": {
+            "$ref": "#/$defs/truss"
+          }
+        },
+        "positions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/position"
+          }
+        }
+      }
+    },
+    "shoot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "parent_node_id",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "parent_node_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "shoot_id",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "shoot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "provenance": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "truss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "node_id",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "node_id": {
+          "$ref": "#/$defs/id"
+        },
+        "provenance": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "truss_id",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "truss_id": {
+          "$ref": "#/$defs/id"
+        },
+        "provenance": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "history",
+        "provenance",
+        "shoots",
+        "nodes",
+        "trusses",
+        "positions",
+        "events"
+      ],
+      "properties": {
+        "history": {
+          "enum": [
+            "complete",
+            "partial"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/id"
+        },
+        "shoots": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/openingOrgan"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2048,
+          "items": {
+            "$ref": "#/$defs/openingOrgan"
+          }
+        },
+        "trusses": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2048,
+          "items": {
+            "$ref": "#/$defs/openingOrgan"
+          }
+        },
+        "positions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/openingPosition"
+          }
+        },
+        "events": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32768,
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "history": {
+            "const": "partial"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "events": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "positions": {
+            "items": {
+              "properties": {
+                "state": {
+                  "not": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openingOrgan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "provenance": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "openingPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "state",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "bud",
+            "flower",
+            "floral_aborted",
+            "green",
+            "ripe",
+            "aborted",
+            "shed",
+            "removed",
+            "harvested",
+            "unknown"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "day",
+        "order",
+        "kind",
+        "target_id",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "day": {
+          "$ref": "#/$defs/day"
+        },
+        "order": {
+          "$ref": "#/$defs/order"
+        },
+        "kind": {
+          "enum": [
+            "appear_shoot",
+            "appear_node",
+            "appear_truss",
+            "appear_position",
+            "anthesis",
+            "set",
+            "ripen",
+            "floral_abort",
+            "abort",
+            "shed",
+            "remove",
+            "harvest"
+          ]
+        },
+        "target_id": {
+          "$ref": "#/$defs/id"
+        },
+        "provenance": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    }
+  }
+}

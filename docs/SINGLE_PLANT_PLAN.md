@@ -1,6 +1,6 @@
 # Single-plant model structure and follow-up work
 
-> **Agent A launched, 3 December 2026:** Base main `6493201` was clean. W4-81 is active in five isolated delegated lanes: material/provenance, rate/boundary, independent analytic fixtures, high scientific review and engineering review. W4-82 reference and W4-83 native remain gated. Agent A is orchestration-only and owns shared integration; no Agent B launch has been observed. Earlier holds and accepted releases are preserved.
+> **Agent A current execution, 3 December 2026:** W4-81/82 derived-fruit contracts and executable reference are independently accepted and integrated at7dbc8bd. W4-83 isolated native arithmetic/reducer/I/O/parity and W4-84 report tooling are active. B W4-85/86 are accepted and integrated at1a5702b; its native gate is under cross-compiler review. No new native candidate is accepted yet. Earlier scientific holds and accepted releases remain unchanged.
 
 
 Version 2.3, 3 December 2026. Plans executable derived-fruit and prescribed-architecture research tracks. [Previous v2.2](plan_history/SINGLE_PLANT_PLAN_v2.2_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)

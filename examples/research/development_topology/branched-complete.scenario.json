@@ -1,0 +1,105 @@
+{
+  "schema": "cropsim.prescribed_architecture.v1",
+  "scenario_id": "branched-complete",
+  "start_day": 3,
+  "end_day": 7,
+  "provenance": [
+    {"id": "fixture", "kind": "synthetic", "source": "W4-86 hand-authored fixture [D]", "locator": "branched-complete; day 0 is the authored clock origin"},
+    {"id": "z-policy", "kind": "synthetic", "source": "W4-86 hand-authored fixture [D]", "locator": "Sequence choices within each authored scenario day"},
+    {"id": "clock", "kind": "derived", "source": "W4-86 hand-authored fixture [D]", "locator": "Origin at scenario day 0; sequence by ordinal; opening before day 3", "inputs": ["z-policy", "fixture"]}
+  ],
+  "schedule_provenance": "clock",
+  "inventory": {
+    "shoots": [
+      {"id": "main", "parent_node_id": null, "provenance": "fixture"},
+      {"id": "lateral", "parent_node_id": "n2", "provenance": "fixture"}
+    ],
+    "nodes": [
+      {"id": "n1", "shoot_id": "main", "provenance": "fixture"},
+      {"id": "n2", "shoot_id": "main", "provenance": "fixture"},
+      {"id": "n3", "shoot_id": "lateral", "provenance": "fixture"}
+    ],
+    "trusses": [
+      {"id": "a", "node_id": "n1", "provenance": "fixture"},
+      {"id": "b", "node_id": "n2", "provenance": "fixture"},
+      {"id": "c", "node_id": "n3", "provenance": "fixture"}
+    ],
+    "positions": [
+      {"id": "c2", "truss_id": "c", "provenance": "fixture"},
+      {"id": "c1", "truss_id": "c", "provenance": "fixture"},
+      {"id": "b3", "truss_id": "b", "provenance": "fixture"},
+      {"id": "b2", "truss_id": "b", "provenance": "fixture"},
+      {"id": "b1", "truss_id": "b", "provenance": "fixture"},
+      {"id": "a5", "truss_id": "a", "provenance": "fixture"},
+      {"id": "a4", "truss_id": "a", "provenance": "fixture"},
+      {"id": "a3", "truss_id": "a", "provenance": "fixture"},
+      {"id": "a2", "truss_id": "a", "provenance": "fixture"},
+      {"id": "a1", "truss_id": "a", "provenance": "fixture"}
+    ]
+  },
+  "opening": {
+    "history": "complete",
+    "provenance": "fixture",
+    "shoots": [
+      {"id": "main", "provenance": "fixture"}
+    ],
+    "nodes": [
+      {"id": "n1", "provenance": "fixture"}
+    ],
+    "trusses": [
+      {"id": "a", "provenance": "fixture"}
+    ],
+    "positions": [
+      {"id": "a1", "state": "floral_aborted", "provenance": "fixture"},
+      {"id": "a2", "state": "ripe", "provenance": "fixture"},
+      {"id": "a3", "state": "removed", "provenance": "fixture"},
+      {"id": "a4", "state": "bud", "provenance": "fixture"}
+    ],
+    "events": [
+      {"id": "e02-002", "day": 2, "order": 2, "kind": "remove", "target_id": "a3", "provenance": "fixture"},
+      {"id": "e02-001", "day": 2, "order": 1, "kind": "ripen", "target_id": "a2", "provenance": "fixture"},
+      {"id": "e01-006", "day": 1, "order": 6, "kind": "set", "target_id": "a3", "provenance": "fixture"},
+      {"id": "e01-005", "day": 1, "order": 5, "kind": "set", "target_id": "a2", "provenance": "fixture"},
+      {"id": "e01-004", "day": 1, "order": 4, "kind": "floral_abort", "target_id": "a1", "provenance": "fixture"},
+      {"id": "e01-003", "day": 1, "order": 3, "kind": "anthesis", "target_id": "a3", "provenance": "fixture"},
+      {"id": "e01-002", "day": 1, "order": 2, "kind": "anthesis", "target_id": "a2", "provenance": "fixture"},
+      {"id": "e01-001", "day": 1, "order": 1, "kind": "anthesis", "target_id": "a1", "provenance": "fixture"},
+      {"id": "e00-007", "day": 0, "order": 7, "kind": "appear_position", "target_id": "a4", "provenance": "fixture"},
+      {"id": "e00-006", "day": 0, "order": 6, "kind": "appear_position", "target_id": "a3", "provenance": "fixture"},
+      {"id": "e00-005", "day": 0, "order": 5, "kind": "appear_position", "target_id": "a2", "provenance": "fixture"},
+      {"id": "e00-004", "day": 0, "order": 4, "kind": "appear_position", "target_id": "a1", "provenance": "fixture"},
+      {"id": "e00-003", "day": 0, "order": 3, "kind": "appear_truss", "target_id": "a", "provenance": "fixture"},
+      {"id": "e00-002", "day": 0, "order": 2, "kind": "appear_node", "target_id": "n1", "provenance": "fixture"},
+      {"id": "e00-001", "day": 0, "order": 1, "kind": "appear_shoot", "target_id": "main", "provenance": "fixture"}
+    ]
+  },
+  "events": [
+    {"id": "e05-006", "day": 5, "order": 6, "kind": "floral_abort", "target_id": "b3", "provenance": "fixture"},
+    {"id": "e05-005", "day": 5, "order": 5, "kind": "appear_position", "target_id": "b3", "provenance": "fixture"},
+    {"id": "e05-004", "day": 5, "order": 4, "kind": "set", "target_id": "b2", "provenance": "fixture"},
+    {"id": "e05-003", "day": 5, "order": 3, "kind": "ripen", "target_id": "b1", "provenance": "fixture"},
+    {"id": "e05-002", "day": 5, "order": 2, "kind": "remove", "target_id": "c1", "provenance": "fixture"},
+    {"id": "e05-001", "day": 5, "order": 1, "kind": "harvest", "target_id": "a5", "provenance": "fixture"},
+    {"id": "e04-013", "day": 4, "order": 13, "kind": "ripen", "target_id": "a5", "provenance": "fixture"},
+    {"id": "e04-012", "day": 4, "order": 12, "kind": "abort", "target_id": "a4", "provenance": "fixture"},
+    {"id": "e04-011", "day": 4, "order": 11, "kind": "set", "target_id": "c1", "provenance": "fixture"},
+    {"id": "e04-010", "day": 4, "order": 10, "kind": "set", "target_id": "b1", "provenance": "fixture"},
+    {"id": "e04-009", "day": 4, "order": 9, "kind": "anthesis", "target_id": "c1", "provenance": "fixture"},
+    {"id": "e04-008", "day": 4, "order": 8, "kind": "anthesis", "target_id": "b2", "provenance": "fixture"},
+    {"id": "e04-007", "day": 4, "order": 7, "kind": "anthesis", "target_id": "b1", "provenance": "fixture"},
+    {"id": "e04-006", "day": 4, "order": 6, "kind": "appear_position", "target_id": "c1", "provenance": "fixture"},
+    {"id": "e04-005", "day": 4, "order": 5, "kind": "appear_position", "target_id": "b2", "provenance": "fixture"},
+    {"id": "e04-004", "day": 4, "order": 4, "kind": "appear_position", "target_id": "b1", "provenance": "fixture"},
+    {"id": "e04-003", "day": 4, "order": 3, "kind": "appear_truss", "target_id": "c", "provenance": "fixture"},
+    {"id": "e04-002", "day": 4, "order": 2, "kind": "appear_node", "target_id": "n3", "provenance": "fixture"},
+    {"id": "e04-001", "day": 4, "order": 1, "kind": "appear_shoot", "target_id": "lateral", "provenance": "fixture"},
+    {"id": "e03-008", "day": 3, "order": 8, "kind": "appear_truss", "target_id": "b", "provenance": "fixture"},
+    {"id": "e03-007", "day": 3, "order": 7, "kind": "appear_node", "target_id": "n2", "provenance": "fixture"},
+    {"id": "e03-006", "day": 3, "order": 6, "kind": "set", "target_id": "a5", "provenance": "fixture"},
+    {"id": "e03-005", "day": 3, "order": 5, "kind": "set", "target_id": "a4", "provenance": "fixture"},
+    {"id": "e03-004", "day": 3, "order": 4, "kind": "anthesis", "target_id": "a5", "provenance": "fixture"},
+    {"id": "e03-003", "day": 3, "order": 3, "kind": "anthesis", "target_id": "a4", "provenance": "fixture"},
+    {"id": "e03-002", "day": 3, "order": 2, "kind": "appear_position", "target_id": "a5", "provenance": "fixture"},
+    {"id": "e03-001", "day": 3, "order": 1, "kind": "shed", "target_id": "a2", "provenance": "fixture"}
+  ]
+}

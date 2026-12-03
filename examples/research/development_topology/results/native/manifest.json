@@ -1,0 +1,623 @@
+{
+  "binary_sha256": "01f448f6577aa8436347e8d1e53d50b71dea2812d96538a36cd2c1eb969fb627",
+  "build_scope": "private-harness",
+  "commands": {
+    "build": ". .\\scripts\\devshell.ps1\ncmake --preset ci-msvc -B out/build/prescribed-ci-msvc -DVCPKG_MANIFEST_INSTALL=OFF -DVCPKG_INSTALLED_DIR=E:/cropsim/out/vcpkg_installed\ncmake --build out/build/prescribed-ci-msvc --config Release --parallel 4",
+    "run": "cropsim prescribed-architecture SCENARIO --out RESULT",
+    "verify": "python -I tests/capi/prescribed_architecture_cli.py CROPSIM examples/research/development_topology"
+  },
+  "compiler": "MSVC 19.51.36263.0 (x64 Release)",
+  "contract_revision": "357fa6733a6ff0560e512949df37af1d274f2da0",
+  "fixture_revision": "4c59ec14bb49a214799c2f1f1829bf112a391f11",
+  "harness_sha256": "3ce323ad2ab615aa4d95e8c49f2fce36c2539c706820e08cfc6e7d2ce05ba6a5",
+  "implementation_revision": "05bb46b426b4de867fdb6c65800c19f72aa2685f",
+  "invalid_cases": {
+    "abort-ripe": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event e07-002: transition from ripe is not permitted",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "6ad95a5fa7847d2c7de514789356d1c755c8b8b36947d0c64633415cf6c012eb",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "boolean-day": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: envelope.start_day: expected nonnegative integer within bounds",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "24e94d3ebadaea810866bf5777f471c467a5e5b20c40edaced81935bd06a4bb4",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "child-before-parent": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event e00-003: parent has not appeared",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "481e528c983316e2c7e82d1ffcfac56e8f7cb31ffb37c5b9141d9f2cc880d1db",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "complete-opening-mismatch": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: opening: prefix disagrees with state of a2",
+      "exit_code": 2,
+      "expected_context": "opening",
+      "input_sha256": "8cc3bcf1c8ba2f5ae794e2a3144d9fc928d3ca8e2c1cbe6e4ae4ed1bf1047d70",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "complete-opening-unknown": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: opening: invalid position state for a2",
+      "exit_code": 2,
+      "expected_context": "opening",
+      "input_sha256": "e5f1ab43161e59517593a15ac796f86f697d0218e74fd0cb7ce4c0b976ebc4ed",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "conflicting-event-key": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event: duplicate (day, order) at day 0, order 4",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "c082e7fc65019702b45904932c6b7d5c39ef21ccf8db90373f2dcf7c1e09e70c",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "cyclic-provenance": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: envelope.provenance: cyclic dependencies",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "54b20671c45a8711015cbc427bcb96fa873ac461cae59a6e7381f735639f6aa6",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "cyclic-shoot-parent": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: topology.inventory: cyclic dependencies",
+      "exit_code": 2,
+      "expected_context": "topology",
+      "input_sha256": "41eba328721a7c3d0b4d917826643a6432af09614e183e56e1ec910cf35d2b53",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "day-above-limit": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: envelope.end_day: expected nonnegative integer within bounds",
+      "exit_code": 2,
+      "expected_context": "bounds",
+      "input_sha256": "f2c8a9eaaa7bfd4d272e809ab0ec3e88466067175cc8c058d7073391ad37b307",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "decoded-duplicate-key": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: duplicate object key \"start_day\"",
+      "exit_code": 2,
+      "expected_context": "parse",
+      "input_sha256": "9829d97ce0093e61b2afc0bc453698089c357595b466dd68e5637baab9cb4f41",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "double-terminal-exit": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event second-exit: transition from removed is not permitted",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "2ee6efd91bb9ee256330c2b5d0245030e25d1b6ac4ab9e3fea44a2a559a699c7",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "duplicate-event-id": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event e00-001: duplicate ID",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "59fcb5a66664e8c6df52db032e0ec7aa14965904f157b769f2ba1bfbd4ec4eb3",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "duplicate-opening-position": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: opening: duplicate ID p4",
+      "exit_code": 2,
+      "expected_context": "opening",
+      "input_sha256": "12c0b2e4dfe3f57d33ac0f4e19acf6b6a346b49a717070f89280b1ec19a3f0f7",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "duplicate-organ-id": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: topology.inventory: duplicate ID root",
+      "exit_code": 2,
+      "expected_context": "topology",
+      "input_sha256": "bf4d4d28d0b34e5f4d3c416896a4aa1e5f1ca0e9254c7e407a8246247df99549",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "event-after-window": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event appear-after-end: day outside phase",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "b0c3987ad36a688c73bb2f560a274204b112c1d39244b8e75abcfae02164fe77",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "event-before-window": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event e07-001: day outside phase",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "558ecb7e7a17c21fd4be0bf34c591365febed842a0cb4b057f962f303df258f4",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "event-targets-frozen-unknown": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event anthesis-unknown: transition from unknown is not permitted",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "b17bbc9f5b0f8b8edc631e4b66ce41f7c3cc18efbea9469c7110637d2503de37",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "events-above-combined-limit": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: events: expected array within item bounds",
+      "exit_code": 2,
+      "expected_context": "bounds",
+      "input_sha256": "a7e8fc9a8e9b28a7219c4f9deb64d107045b1cf17871ba10e022eb5d761976ba",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "exponent-day": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: expected unsigned integer token",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "8f2b70930681aa10d7c1bf59aa25431b4b2d09145bcfbc0264773b669306861c",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "fractional-day": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: expected unsigned integer token",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "1f058b8f55db864be08de219fb7a3b3cbead065078bc468d1b24faf0ff234ef2",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "input-bytes-above-limit": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: input exceeds 16777216 bytes",
+      "exit_code": 2,
+      "expected_context": "bounds",
+      "input_sha256": "d2ec9e0d4028d2abbe6f5b321e230de12850a44122db94f4c11259919b3e08e2",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "integral-decimal-day": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: expected unsigned integer token",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "f1a16181c3ca10d08d5d7130f2f4578bb3e259f7fdb256adcc49ade01545b56d",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "invalid-utf8": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: invalid UTF-8 JSON near byte 7: \"[json.exception.parse_error.101] parse error at line 1, column 7: syntax error while parsing value - invalid string: ill-formed UTF-8 byte; last read: '\\\"\\ufffd'\"",
+      "exit_code": 2,
+      "expected_context": "parse",
+      "input_sha256": "36781faac995a68b69aab7d540747e0c70efed427e66a608cdf64fc4feaaff12",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "missing-provenance": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: envelope.schedule_provenance: unknown reference missing",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "56af30599924affb843b10e3a18c5dced6575b644b1918dd4b9e2b1aae3c0aac",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "missing-required-field": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: envelope: missing field schedule_provenance",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "03c27d472730527bad1c81f23b1389dc08ce6b9f12dfab54637e61b78e450be0",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "missing-shoot-parent": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: topology.parent of lateral: unknown reference n-missing",
+      "exit_code": 2,
+      "expected_context": "topology",
+      "input_sha256": "4ad090250821a353ad45163709673c992af67e157102fe509a58e8966dcf45d4",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "nested-above-limit": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: container depth exceeds eight",
+      "exit_code": 2,
+      "expected_context": "bounds",
+      "input_sha256": "6a2e1a62f972eeaf729b02474a85ec7547010a18db1f676c61eac678af1a4ba9",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "nonappeared-shoot-parent": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event e04-001: parent has not appeared",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "956218f1fc460abdac5229c87e7dc914a12f0feec1f428fccb451d8c6ec19886",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "opening-closure": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: opening: parent has not appeared for stem",
+      "exit_code": 2,
+      "expected_context": "opening",
+      "input_sha256": "3b1e3d54e6772edfe952a15088ec6789bf375208f146a8de1769ded20443f62f",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "opening-event-on-start": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: opening event e02-002: day outside phase",
+      "exit_code": 2,
+      "expected_context": "opening",
+      "input_sha256": "c411816c9737d151ee8fde1f60660668718bca4d80726f24369530d166b5c1dc",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "opening-unknown-parent": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: opening: parent has not appeared for p1",
+      "exit_code": 2,
+      "expected_context": "opening",
+      "input_sha256": "8b2c51ab1c086c58a5063d9c06a8844180dc400aff06ae45887872a7bdce9d71",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "order-above-limit": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: integer token exceeds 32767",
+      "exit_code": 2,
+      "expected_context": "bounds",
+      "input_sha256": "0c09954efe4fe56d9d6ece844c9ba7f8f96f7bafa86814a4853b29f2c6685d56",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "partial-with-prefix": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: opening.events: opening history events are unavailable in this mode or day window",
+      "exit_code": 2,
+      "expected_context": "opening",
+      "input_sha256": "dc6a5467ef164567f05e249818ff5fdf63d5a577db0be2b73f76b005a9b9e482",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "position-outside-inventory": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event e02-001: unknown reference p4",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "a8f5247350624e91a90b98cb88f391ef6996581494252c5ecfb07c7ae257e351",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "positions-above-limit": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: topology.positions: expected array within item bounds",
+      "exit_code": 2,
+      "expected_context": "bounds",
+      "input_sha256": "d3dfc9df1f6cbf07f98cbcb18aa57294b6be71ddc0a2a65b3a8bfcfe7277d1d3",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "repeat-set": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event duplicate-set: transition from green is not permitted",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "215dadd76fa3cc916f7cda976aeee09abdf9a270229f98eb9215649719b1ead7",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "reversed-window": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: envelope: end_day is before start_day",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "2d0a3d2750a5f819dc8acaf0f9036bb876343e0077d53265ed7f0d580b017406",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "set-after-floral-abortion": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event set-after-abort: transition from floral_aborted is not permitted",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "e8a8bbe169d1b92c7b78c5c70e99c8241faecd8b93e73c52940224421e5c7d5f",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "set-after-removal": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event set-removed: transition from removed is not permitted",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "2a1abf28d2f2c6bceb77906eb1b74f72de78da524be0adb3f0edb872e410e1ed",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "set-on-bud": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event set-bud: transition from bud is not permitted",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "bc397cbc1ec285aacca4c3c50ce148b817bd374b33d1e3a37f4e95f6d7fb17f8",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "signed-zero-day": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: expected unsigned integer token",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "f24024d26f19b154a8b69491f3f0ee15cdabb695c43b89a61de317a4b5ab6fc1",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "trailing-comma": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: invalid UTF-8 JSON near byte 8: \"[json.exception.parse_error.101] parse error at line 1, column 8: syntax error while parsing object key - unexpected '}'; expected string literal\"",
+      "exit_code": 2,
+      "expected_context": "parse",
+      "input_sha256": "769b3e90def1f2d9713a343eb85e2f81a76fc8c0dee20ccef702b7c0af6714a2",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "trailing-value": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: invalid UTF-8 JSON near byte 4: \"[json.exception.parse_error.101] parse error at line 1, column 4: syntax error while parsing value - unexpected '['; expected end of input\"",
+      "exit_code": 2,
+      "expected_context": "parse",
+      "input_sha256": "6c1bd26e549ea058bfb8f4be8dcc58632031fde4c153afa7474579c66013a238",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "truncated-json": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: invalid UTF-8 JSON near byte 11: \"[json.exception.parse_error.101] parse error at line 1, column 11: syntax error while parsing value - unexpected end of input; expected '[', '{', or a literal\"",
+      "exit_code": 2,
+      "expected_context": "parse",
+      "input_sha256": "7e3eb5fc8da3096692ed52e9ff2a99e4f5bcb43640259131f8ab783a7723862a",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "unexpected-field": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: envelope: unexpected fields",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "ecbab020d8cddf7eb4a5d3d86942dce6840381035cad2a1c3b08d81c1ad07e00",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "unpaired-surrogate": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: invalid UTF-8 JSON near byte 13: \"[json.exception.parse_error.101] parse error at line 1, column 13: syntax error while parsing value - invalid string: surrogate U+D800..U+DBFF must be followed by U+DC00..U+DFFF; last read: '\\\"\\\\ud800\\\"'\"",
+      "exit_code": 2,
+      "expected_context": "parse",
+      "input_sha256": "7f3c6b6b4a88409efe4d2fba1cb3cf2b79b682fe4387678cba2e6b9645b58221",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "utf8-bom": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: parse: UTF-8 BOM and raw NUL are prohibited",
+      "exit_code": 2,
+      "expected_context": "parse",
+      "input_sha256": "aa25e978046d680ef8740d837e6de5bc1e2a2dc6089dbda1012544b538d53f65",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "version-discriminator": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: envelope: unsupported schema",
+      "exit_code": 2,
+      "expected_context": "envelope",
+      "input_sha256": "e1cfbf55b4f3fb39d826f37ab4f65452cd129775358ed1a430422c360f594f0b",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "wrong-event-target-kind": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: run event e00-004: target has wrong kind",
+      "exit_code": 2,
+      "expected_context": "event",
+      "input_sha256": "862313db8d200ae0c856886153bbeee77d92ea2842d75c193983528dc027dfcc",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    },
+    "wrong-shoot-parent-kind": {
+      "absent_target_preserved": true,
+      "diagnostic": "error: topology.inventory: parent has wrong kind for lateral",
+      "exit_code": 2,
+      "expected_context": "topology",
+      "input_sha256": "f09f08089845ca75d3ca283a4fce7309da4e6ab9b1542036a975b63e931794a3",
+      "last_good_preserved": true,
+      "stdout_empty": true,
+      "temporary_files_absent": true
+    }
+  },
+  "reference_revision": "cf08fd9ad8bc4d1fa8518384c58fa45bf09e580a",
+  "schema": "cropsim.prescribed_architecture.native_receipt.v1",
+  "source_sha256": {
+    "CMakePresets.json": "eac68547f8bac29a6cf61b5d58659b2e2474e1b8cec507459d8549cd58499892",
+    "cli/src/cmd_prescribed_architecture.cpp": "33e5389c849e5dafe8002be35bef6b630cdbd3c55c4214abf89d813cac90ed05",
+    "cli/src/cmd_w4_profile.cpp": "76808920b7716c9298df29d398fce4c951f8270169c27b2cb49f23ed47bd3ae0",
+    "cli/src/command.hpp": "62662ccc56d4aa40ee2ba9cd8b4e7ec18574bfba18453dcce640f372f63daa25",
+    "cli/src/main.cpp": "4445a83989ba02684c4984062c106636aa30536ff2c657fa8cf5a6f1d2b5134f",
+    "core/include/cropsim/research/prescribed_architecture.hpp": "39294b7febe0150f7ec3e6239fbe30b6f18c64186099e0c8e7c47f59647976b3",
+    "core/src/foundation/status.cpp": "f646da0637920ae099cd76eb1ab915e91b5410a313734fb7a95817db968b02ee",
+    "core/src/research/prescribed_architecture.cpp": "d29f1c2530a11ddf6014c71f313a04b34c1bcea3097a2f18ec2e3643e3e34687",
+    "core/src/research/prescribed_architecture_io.cpp": "e9788e67fe2d9300a51b465aab6b812e2cea4afe37cf52081e9c253decf8a5c9",
+    "tests/CMakeLists.txt": "44cb3295e563706753c836ecf764bf2db0f8afa70da606dfad9d1be52946b879"
+  },
+  "valid_cases": {
+    "boundary-clock": {
+      "independent_check": "pass",
+      "input_sha256": "6d8836e741ca4484a3f3ccb8a1a2066fc29297cc913f8092c62371dd8acc9d54",
+      "oracle": "examples/research/development_topology/boundary-clock.oracle.json",
+      "output_sha256": "e23349e3005fa469d4bf6cee4deafc94d873d2b8b1c87f6dd6341d37b6824fa4",
+      "reference_output_sha256": "e23349e3005fa469d4bf6cee4deafc94d873d2b8b1c87f6dd6341d37b6824fa4",
+      "reference_parity": "parsed-equal",
+      "replay": "byte-identical",
+      "result": "examples/research/development_topology/results/native/boundary-clock.result.json",
+      "scenario": "examples/research/development_topology/boundary-clock.scenario.json",
+      "shuffled_replay": "parsed-equal",
+      "stdout_parity": "parsed-equal"
+    },
+    "branched-complete": {
+      "independent_check": "pass",
+      "input_sha256": "b074bfcbe9e558533537b3eeb7674465f11f0a7800284203e5b877e54e08e948",
+      "oracle": "examples/research/development_topology/branched-complete.oracle.json",
+      "output_sha256": "161cfa59783c38094cf4b979a5bbbcf31054776ecdbdf3e920b526c68804da33",
+      "reference_output_sha256": "161cfa59783c38094cf4b979a5bbbcf31054776ecdbdf3e920b526c68804da33",
+      "reference_parity": "parsed-equal",
+      "replay": "byte-identical",
+      "result": "examples/research/development_topology/results/native/branched-complete.result.json",
+      "scenario": "examples/research/development_topology/branched-complete.scenario.json",
+      "shuffled_replay": "parsed-equal",
+      "stdout_parity": "parsed-equal"
+    },
+    "one-removed": {
+      "independent_check": "pass",
+      "input_sha256": "a1a330142a91fdce3b9f82e441b129dfbc34bd5d23a39c646855fbbe2f5ad45c",
+      "oracle": "examples/research/development_topology/one-removed.oracle.json",
+      "output_sha256": "adb4e4090c033f90ede1dc98746a4728ff6e44721694e0f613aa79c3ea5120fe",
+      "reference_output_sha256": "adb4e4090c033f90ede1dc98746a4728ff6e44721694e0f613aa79c3ea5120fe",
+      "reference_parity": "parsed-equal",
+      "replay": "byte-identical",
+      "result": "examples/research/development_topology/results/native/one-removed.result.json",
+      "scenario": "examples/research/development_topology/one-removed.scenario.json",
+      "shuffled_replay": "parsed-equal",
+      "stdout_parity": "parsed-equal"
+    },
+    "one-set": {
+      "independent_check": "pass",
+      "input_sha256": "ee93a3a3c39a6d3d7ee75fa181ad1568a8e9e9025d3f2fa3513f743ff321d01c",
+      "oracle": "examples/research/development_topology/one-set.oracle.json",
+      "output_sha256": "9522c51c79dc0bc6a53783d4d328dad377df936e277a1a2a2fd776c47a15987f",
+      "reference_output_sha256": "9522c51c79dc0bc6a53783d4d328dad377df936e277a1a2a2fd776c47a15987f",
+      "reference_parity": "parsed-equal",
+      "replay": "byte-identical",
+      "result": "examples/research/development_topology/results/native/one-set.result.json",
+      "scenario": "examples/research/development_topology/one-set.scenario.json",
+      "shuffled_replay": "parsed-equal",
+      "stdout_parity": "parsed-equal"
+    },
+    "partial-opening": {
+      "independent_check": "pass",
+      "input_sha256": "e9c30e055fa5d4538838ffb71d6a2bdfc991e61d7c1259448e3956c3bd62c9b9",
+      "oracle": "examples/research/development_topology/partial-opening.oracle.json",
+      "output_sha256": "ffeeea6089f87098667920ee1b8a3a3cd25fc0bf0be744b04cc037ea5309bf8b",
+      "reference_output_sha256": "ffeeea6089f87098667920ee1b8a3a3cd25fc0bf0be744b04cc037ea5309bf8b",
+      "reference_parity": "parsed-equal",
+      "replay": "byte-identical",
+      "result": "examples/research/development_topology/results/native/partial-opening.result.json",
+      "scenario": "examples/research/development_topology/partial-opening.scenario.json",
+      "shuffled_replay": "parsed-equal",
+      "stdout_parity": "parsed-equal"
+    },
+    "synthetic-capacity-85": {
+      "independent_check": "pass",
+      "input_sha256": "13271d6488bb9a9747c49c94353cf9540bddcc6af8ddb6d9c42e9bd619f0f433",
+      "oracle": "examples/research/development_topology/synthetic-capacity-85.oracle.json",
+      "output_sha256": "cb946bbec72d51c04d1bc7e4fded7706398e4df55e05823fd2929575cfc1eeae",
+      "reference_output_sha256": "cb946bbec72d51c04d1bc7e4fded7706398e4df55e05823fd2929575cfc1eeae",
+      "reference_parity": "parsed-equal",
+      "replay": "byte-identical",
+      "result": "examples/research/development_topology/results/native/synthetic-capacity-85.result.json",
+      "scenario": "examples/research/development_topology/synthetic-capacity-85.scenario.json",
+      "shuffled_replay": "parsed-equal",
+      "stdout_parity": "parsed-equal"
+    },
+    "two-retained": {
+      "independent_check": "pass",
+      "input_sha256": "d2ad2e97f7d339a4763d1f3c941de7a839a28ce09094fe006d54e39cc3636db4",
+      "oracle": "examples/research/development_topology/two-retained.oracle.json",
+      "output_sha256": "3a81c1db8efc7ebf178ebdd14ef7857ec42d755a800e06d3020c19b00c0f7f5a",
+      "reference_output_sha256": "3a81c1db8efc7ebf178ebdd14ef7857ec42d755a800e06d3020c19b00c0f7f5a",
+      "reference_parity": "parsed-equal",
+      "replay": "byte-identical",
+      "result": "examples/research/development_topology/results/native/two-retained.result.json",
+      "scenario": "examples/research/development_topology/two-retained.scenario.json",
+      "shuffled_replay": "parsed-equal",
+      "stdout_parity": "parsed-equal"
+    }
+  }
+}
