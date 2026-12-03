@@ -1,6 +1,6 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T01:24:47.7264060+01:00",
+    "updated_at":  "2026-12-03T01:25:39.0704312+01:00",
     "source_revision":  "1fa4dd8",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-3",
@@ -442,7 +442,24 @@
                          "gates":  [
                                        "Verify unequal endpoints, unavailable-day reporting, independent cancellation/load and consistent native/report units.",
                                        "Match comparison reports and summaries to both native sources and their provenance."
-                                   ]
+                                   ],
+                         "evidence":  [
+                                          {
+                                              "label":  "Independent observation-seed component",
+                                              "revision":  "e3886e9 / 5031b8d",
+                                              "result":  "8 focused native and 18 Python checks passed, including frozen biological hashes, CLI/C ABI point equality and unchanged saved state. Legacy omitted-seed scans reproduced the prior 401-point output byte for byte. Clean integrated 1fa4dd8 now passed 120 MSVC native and 30 managed checks; remaining native matrix is running.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "Observation seed contract",
+                                                                "href":  "OBSERVATION_SEEDS.md"
+                                                            },
+                                                            {
+                                                                "label":  "Independent review",
+                                                                "href":  "handoffs/W3_REVIEW.md"
+                                                            }
+                                                        ]
+                                          }
+                                      ]
                      },
                      {
                          "id":  "SP-07",
