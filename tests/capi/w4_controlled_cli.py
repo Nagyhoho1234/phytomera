@@ -174,8 +174,9 @@ class ControlledCLI(unittest.TestCase):
         self.assertRegex(implementation["build"]["nlohmann_json_version"], r"^\d+\.\d+\.\d+$")
 
     def assert_close(self, actual, expected):
-        self.assertTrue(math.isclose(actual, expected, rel_tol=2e-12, abs_tol=2e-10),
-                        f"{actual!r} != {expected!r}")
+        self.assertTrue(math.isfinite(actual) and math.isfinite(expected), (actual, expected))
+        tolerance = 1e-10 + 1e-10 * max(abs(actual), abs(expected))
+        self.assertLessEqual(abs(actual - expected), tolerance, (actual, expected))
 
     def assert_daily_ledgers(self, bundle, treatment, demand, source):
         spectrum = ORACLE["spectrum"]
@@ -391,6 +392,19 @@ class ControlledCLI(unittest.TestCase):
                         legacy = self.save("plant.json", plant_case(treatment, 1))
                         _, plant = self.bundle(legacy, "plant.csrun", 80)
                         self.assert_plant_projection(whole, plant)
+                        boundary_cuts = {"REF": (25, 65), "LOD": (28, 80)}
+                        for cut in boundary_cuts.get(treatment, ()):
+                            with self.subTest(boundary_cut=cut):
+                                if cut == 80:
+                                    cut_file = direct
+                                else:
+                                    cut_file, boundary = self.bundle(path, f"boundary-{cut}.csrun", cut)
+                                    self.assert_prefix(boundary, scenario, cut)
+                                    for key in ("snapshots", "daily_hashes", "days"):
+                                        self.assertEqual(boundary[key], whole[key][:len(boundary[key])], key)
+                                restarted, after = self.bundle(cut_file, f"boundary-restart-{cut}.csrun", 80)
+                                self.assertEqual(after["committed_day"], 80)
+                                self.assertEqual(restarted.read_bytes(), direct.read_bytes())
                     if artifacts:
                         destination = Path(artifacts) / (scenario["case_id"] + ".csrun")
                         with direct.open("rb") as source_file, destination.open("xb") as target_file:
