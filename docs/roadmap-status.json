@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:54:46.9736702+01:00",
-    "source_revision":  "d6cb45d (validated Wave 4 evidence integration); baseline 2f9c2cf",
+    "updated_at":  "2026-12-03T03:02:12.9220662+01:00",
+    "source_revision":  "f91623c (accepted internode experiment integration)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The corrected native internode experiment passed MSVC128/128 and focused CLI28/28; remaining compiler/sanitizer/full-Python gates are running. The free worker slot now independently reproduces leaf light response and carbohydrate-source units. Central growth-conversion and reserve-unit ambiguities are resolved.",
+    "current_summary":  "The native C++ internode experiment is implemented, independently tested, high-reviewed and merged. It covers daily thermal growth, carbohydrate allocation, reserve carryover and dimensions. MSVC128/clang128/ASan126/Python378 passed; all1572 baseline hashes remain unchanged. Independent leaf-source reproduction is complete and under high admission review.",
     "current_gates":  [
                           "Recover relevant primary evidence beyond the already reviewed paper, supplement and archive.",
                           "Freeze a dimensionally sound bounded C++ contract with explicit design conventions and independent acceptance cases.",
@@ -686,6 +686,21 @@
     "milestones":  [
                        {
                            "date":  "2026-12-03",
+                           "title":  "Native internode experiment accepted and merged",
+                           "summary":  "W4-16–18 accepted. Exact corrected C++ kernel and research CLI passed independent compiler/sanitizer/fullPython checks and high review. Ready example reproduces6.945197569413265mg structural growth and9.929463524350766mgCH2O closingreserve.",
+                           "links":  [
+                                         {
+                                             "label":  "Usage",
+                                             "href":  "science/W4_KERNEL_USAGE.md"
+                                         },
+                                         {
+                                             "label":  "Acceptance",
+                                             "href":  "handoffs/W4_KERNEL_TESTS.md"
+                                         }
+                                     ]
+                       },
+                       {
+                           "date":  "2026-12-03",
                            "title":  "Free worker assigned to the next independent source task",
                            "summary":  "User requested productive use of free slots. Sol medium now handles leaf-source reproduction while the corrected internode experiment finishes independent verification and high review.",
                            "links":  [
@@ -1256,40 +1271,58 @@
                          "id":  "W4-16",
                          "wave":  "wave-4",
                          "title":  "Implement native internode experiment and research CLI",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "owner":  "w4_kernel — Sol medium",
                          "depends_on":  [
                                             "W4-14",
                                             "W4-15"
                                         ],
-                         "summary":  "Candidate333cb8d compiled with MSVC warnings-as-errors and passed owner example/restart checks. Independent numerical, compiler/sanitizer and regression validation is in progress.",
-                         "gate":  "Robust validation, pure failure behavior, numerical closure and source/design semantics match the frozen contract."
+                         "summary":  "Corrected kernel9f31f82 and opt-in JSON research CLI accepted and merged. Pure daily thermal/material calculation, validated input/restart and guarded nonrepresentable computations.",
+                         "gate":  "Robust validation, pure failure behavior, numerical closure and source/design semantics match the frozen contract.",
+                         "links":  [
+                                       {
+                                           "label":  "Run the C++ experiment",
+                                           "href":  "science/W4_KERNEL_USAGE.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-17",
                          "wave":  "wave-4",
                          "title":  "Independently verify the C++ experiment",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_kernel_tests — Sol medium",
                          "depends_on":  [
                                             "W4-14",
                                             "W4-16"
                                         ],
-                         "summary":  "Correctedsource9f31f82 passed MSVC128/128 and focused CLI28/28. Independent clang, ASan and full-Python gates are underway. Extreme representability regressions are included.",
-                         "gate":  "Targeted and relevant compiler/regression checks pass; release behavior remains unchanged."
+                         "summary":  "Independent accepted matrix: MSVC128/128, clang128/128, ASan126/126 with no findings, fullPython378/378 zero skips, 693 research assertions and all1572 frozen day hashes/27 named cases.",
+                         "gate":  "Targeted and relevant compiler/regression checks pass; release behavior remains unchanged.",
+                         "links":  [
+                                       {
+                                           "label":  "Independent verification",
+                                           "href":  "handoffs/W4_KERNEL_TESTS.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-18",
                          "wave":  "wave-4",
                          "title":  "Review and integrate native experiment",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Astra high review and root integration",
                          "depends_on":  [
                                             "W4-16",
                                             "W4-17"
                                         ],
-                         "summary":  "Astra high is reviewing exact native kernel/CLI code and independent evidence. Source recovery already accepted; final code acceptance awaits test results and any corrections.",
-                         "gate":  "Reviewed C++ feature, runnable example and independent evidence merged; scientific claim limitations remain explicit."
+                         "summary":  "Astra high reviewf0610c0 accepted the corrected source and exact independent tests. Merged mainf91623c retains baseline production paths and separately exposes the research experiment.",
+                         "gate":  "Reviewed C++ feature, runnable example and independent evidence merged; scientific claim limitations remain explicit.",
+                         "links":  [
+                                       {
+                                           "label":  "High code review",
+                                           "href":  "handoffs/W4_KERNEL_REVIEW.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-19",
@@ -1314,12 +1347,12 @@
                          "id":  "W4-20",
                          "wave":  "wave-4",
                          "title":  "Reproduce leaf light response and carbohydrate source",
-                         "status":  "active",
+                         "status":  "candidate",
                          "owner":  "w4_leaf_source — Sol medium",
                          "depends_on":  [
                                             "W4-19"
                                         ],
-                         "summary":  "Independently verify the published leaf response to absorbed PAR, surface/time conversion, net supply and ownership of maintenance/inhibition. Prepare an independently testable C++ source contract.",
+                         "summary":  "Leaf-source contract/oracleff4c859 completed:19 leaf cases, five outputs each, monotonic/scaling/conversion and maintenance-floor controls. Independent high review is finalizing admission.",
                          "gate":  "Cited equations/units, high-precision reference cases and declared scope; no native build contention or unsupported whole-plant calibration claim."
                      }
                  ]
