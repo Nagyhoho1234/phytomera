@@ -15,6 +15,8 @@ namespace CropSim.Core
         internal static (int exitCode, string stdout, string stderr) Run(
             ProcessStartInfo startInfo, CancellationToken cancellationToken)
         {
+            if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+                return ResearchExecutionWindowsProcess.Run(startInfo, cancellationToken);
             using var process = new Process { StartInfo = startInfo };
             object gate = new object();
             bool started = false;
@@ -59,16 +61,29 @@ namespace CropSim.Core
 
         static async Task<string> DrainAsync(StreamReader stream)
         {
-            var tail = new StringBuilder(DiagnosticLimit);
+            var tail = new DiagnosticTail();
             var buffer = new char[1024];
             int count;
             while ((count = await stream.ReadAsync(buffer, 0, buffer.Length).ConfigureAwait(false)) != 0)
             {
-                int excess = tail.Length + count - DiagnosticLimit;
-                if (excess > 0) tail.Remove(0, excess);
-                tail.Append(buffer, 0, count);
+                tail.Append(buffer, count);
             }
-            return tail.ToString().Trim();
+            return tail.Text;
+        }
+
+        internal sealed class DiagnosticTail
+        {
+            readonly StringBuilder _text = new StringBuilder(DiagnosticLimit);
+
+            internal void Append(char[] buffer, int count)
+            {
+                int retain = Math.Min(DiagnosticLimit, count);
+                int excess = _text.Length + retain - DiagnosticLimit;
+                if (excess > 0) _text.Remove(0, excess);
+                _text.Append(buffer, count - retain, retain);
+            }
+
+            internal string Text => _text.ToString().Trim();
         }
     }
 }
