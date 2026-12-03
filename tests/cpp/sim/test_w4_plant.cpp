@@ -23,7 +23,6 @@ using namespace cropsim::sim::w4_plant_v1;
 constexpr double plant_mass = 148.715 + 148.715 / 9;
 constexpr double sla = 21.72114e-6;
 constexpr double max_double = std::numeric_limits<double>::max();
-constexpr double inf = std::numeric_limits<double>::infinity();
 
 constexpr std::array classes{&StructuralMass::root_dm_mg, &StructuralMass::stem_dm_mg,
                              &StructuralMass::leaf_dm_mg, &StructuralMass::truss_support_dm_mg,
@@ -225,6 +224,45 @@ TEST_CASE("W4 plant initializes its independent transplant inventory and determi
     CHECK(new_organ.structural_dm_mg == 0);
   }
   verify_budget(opening, several.closing_state, several.diagnostics);
+}
+
+TEST_CASE("W4 plant rejects malformed typed axis topology before committing", "[w4-plant]") {
+  const auto scenario = dark_calendar(1);
+  auto opening = initialize(scenario);
+  const DayInput forcing{1, 5.7, {{EventKind::prune_leaf, 6}}, {}};
+  REQUIRE(opening.axes.at(0).largest_rank == 2);
+  REQUIRE(opening.axes.at(1).attachment_id == 5);
+  REQUIRE(opening.organs.at(7).parent_id == 5);
+  REQUIRE(opening.organs.at(7).rank == 2);
+  const auto valid = advance_day(scenario.config, opening, forcing);
+  REQUIRE_FALSE(valid.closing_state.organs.at(5).attached);
+
+  SECTION("cursor cannot claim unissued ranks") {
+    opening.axes.at(0).largest_rank = 10;
+    CHECK_THROWS_AS(advance_day(scenario.config, opening, forcing), std::invalid_argument);
+    CHECK(opening.axes.at(0).largest_rank == 10);
+  }
+  SECTION("attachment must identify the branch insertion rank") {
+    opening.axes.at(1).attachment_id = 8;
+    CHECK_THROWS_AS(advance_day(scenario.config, opening, forcing), std::invalid_argument);
+    CHECK(opening.axes.at(1).attachment_id == 8);
+  }
+  SECTION("rank-two stem must point to its predecessor") {
+    opening.organs.at(7).parent_id = 1;
+    CHECK_THROWS_AS(advance_day(scenario.config, opening, forcing), std::invalid_argument);
+    CHECK(opening.organs.at(7).parent_id == 1);
+  }
+  SECTION("issued ranks must be contiguous and consistent with the cursor") {
+    opening.organs.at(7).rank = 3;
+    CHECK_THROWS_AS(advance_day(scenario.config, opening, forcing), std::invalid_argument);
+    CHECK(opening.organs.at(7).rank == 3);
+  }
+  CHECK(opening.day == 0);
+  CHECK(opening.organs.size() == 9);
+  CHECK(opening.organs.at(5).attached);
+  CHECK(opening.organs.at(5).structural_dm_mg == 25.2);
+  CHECK_FALSE(opening.organs.at(5).removal_day.has_value());
+  CHECK(opening.cumulative.management.structure.leaf_dm_mg == 0);
 }
 
 TEST_CASE("W4 plant pools root, reproductive and vegetative demand with one debit", "[w4-plant]") {
