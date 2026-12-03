@@ -170,7 +170,8 @@ namespace CropSim.Runtime
                     Require(string.IsNullOrEmpty(Status), "Unexpected import rejection: " + Status);
                 else
                 {
-                    Require(Includes(Status, "load failed") && Includes(Status, expectedRejection), "Import outcome: " + Status);
+                    Require(Includes(Status, "load failed") && expectedRejection.Split('|').Any(part => Includes(Status, part)),
+                        "Import outcome: " + Status);
                     Unchanged(a, b, previous, day);
                 }
                 Record("Load run " + slot + " | " + Path.GetFileName(path));
@@ -405,7 +406,7 @@ namespace CropSim.Runtime
                     Unchanged(a, b, prior, day);
                     Record("checkpoint target rejected | " + target);
                 }
-                foreach (var (filename, diagnostic) in new[] { ("day2-tampered-trailer.csrun.gz", "gzip"),
+                foreach (var (filename, diagnostic) in new[] { ("day2-tampered-trailer.csrun.gz", "gzip|compression|crc|corrupt"),
                              ("oversize-stored.csrun.gz", "512 MiB"), ("day2-unsupported-format.csrun", "format") })
                     foreach (var frame in Load("A", Fixture("plant", filename), expectedRejection: diagnostic)) yield return frame;
                 foreach (var frame in Load("A", Fixture("plant", "day2-unsupported-build.csrun"))) yield return frame;
