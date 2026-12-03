@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T21:10:12+01:00",
-    "source_revision":  "W4-81c4b62ef; W4-85 4132def; W4-86 1a5702b; fruit execution and B native gates active",
+    "updated_at":  "2026-12-03T21:21:36+01:00",
+    "source_revision":  "Fruit W4-82 exact reviewed reference integrated7dbc8bd; native port and final report gates active",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Derived fruit W4-81 and prescribed architecture W4-85/86 are independently accepted and integrated. W4-82 fruit executable verification is active; B W4-87 isolated native work is active. Shared registration is delegated to one exclusive owner and awaits reviewed harness/native integration. Earlier scientific holds remain unchanged.",
+    "current_summary":  "Derived fruit W4-81/82 and prescribed architecture W4-85/86 are accepted and integrated. A W4-83 native arithmetic/reducer/IO/parity are separately delegated; W4-84 report tooling active with final publication gated. B W4-87 actual MSVC results are under final cross-compiler review. Existing scientific holds and accepted releases remain unchanged.",
     "current_gates":  [
                           "Agent A: independently admit a reduced authored material contract, execute and freeze its reference, then port to isolated C++. Numerical acceptance is separate from predictive biology and original A2-012 reconstruction.",
                           "Agent B: independently admit finite prescribed topology/events, execute reference and native inventory/replay. Unknown cultivar histories are not guessed; input schedules cannot validate their own timing.",
@@ -3229,9 +3229,9 @@
                          "id":  "W4-82",
                          "title":  "Execute and verify the derived fruit reference",
                          "wave":  "wave-4",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Agent A — derived fruit",
-                         "summary":  "Run independent reference trajectories and analytic fixtures for hydrolysis, construction, open-gas oxidation, feeding, drying, starvation and exhaustion. Check independently derived carbon/water/total-mass budgets, refinement and output-grid independence.",
+                         "summary":  "Exactreference76eed9a/oracle749d6fd/evidence5f0646a accepted by independent high numerics420a412 and engineering2628d80; integrated7dbc8bd. All18trajectories,100rows,99budgetwindows,8grid/6subdivision checks,11focused tests and34pins; three evidence artifacts independently byte-reproduced.",
                          "depends_on":  [
                                             "W4-81"
                                         ],
@@ -3240,6 +3240,14 @@
                                        {
                                            "label":  "Agent A launch prompt",
                                            "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                                       },
+                                       {
+                                           "label":  "Numerical acceptance",
+                                           "href":  "science/W4_DERIVED_FRUIT_REFERENCE_NUMERICAL_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Frozen reference evidence",
+                                           "href":  "../examples/research/derived_fruit/reference_evidence/manifest.json"
                                        }
                                    ]
                      },
@@ -3247,7 +3255,7 @@
                          "id":  "W4-83",
                          "title":  "Implement the opt-in derived fruit C++ module",
                          "wave":  "wave-4",
-                         "status":  "planned",
+                         "status":  "active",
                          "owner":  "Agent A — derived fruit",
                          "summary":  "Port the frozen reduced model into isolated research C++ and a CLI entry. Match states, accepted/cumulative fluxes, budgets, events and failures while preserving accepted native physiology, ABI, defaults, saved runs and Unity.",
                          "depends_on":  [
@@ -3265,7 +3273,7 @@
                          "id":  "W4-84",
                          "title":  "Accept derived fruit numerics and publish claim limits",
                          "wave":  "wave-4",
-                         "status":  "planned",
+                         "status":  "active",
                          "owner":  "Agent A — derived fruit",
                          "summary":  "Publish actual trajectories, independent material budgets, native parity, failure cases and reproducible evidence for the reduced model. Label authored assumptions and modeled mass scope; empirical comparison requires its own admission.",
                          "depends_on":  [
