@@ -153,6 +153,15 @@ class OpticalCLI(unittest.TestCase):
                     obj = obj[field]
                 obj[fields[-1]] = value
                 self.assert_rejected(self.save("invalid.json", invalid))
+        degenerate = {"a_m": [0, 0, 0], "b_m": [1, 2, 3], "c_m": [3, 6, 9]}
+        for kind in ("laminae", "blockers"):
+            with self.subTest(collinear=kind):
+                invalid = copy.deepcopy(BASE)
+                if kind == "laminae":
+                    invalid["light_scene"][kind][0].update(degenerate)
+                else:
+                    invalid["light_scene"][kind] = [degenerate | {"blocker_id": 1}]
+                self.assert_rejected(self.save("collinear.json", invalid), "--days", 0)
         invalid = copy.deepcopy(BASE)
         invalid["config"]["light_mode"] = "prescribed-absorbed"
         self.assert_rejected(self.save("wrong-mode.json", invalid))

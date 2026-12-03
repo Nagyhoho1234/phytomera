@@ -350,6 +350,35 @@ TEST_CASE("W4 light geometry rejects ambiguous or invalid inputs and preflights 
   CHECK_THROWS(illuminate(fine, active, too_many));
 }
 
+TEST_CASE("W4 light geometry distinguishes exact degeneracy and tangent incidence from nearby positives",
+          "[w4-light]") {
+  const LaminaFacet collinear{7, 1, {0, 0, 0}, {1, 2, 3}, {3, 6, 9}, 1};
+  CHECK_THROWS_AS(build_scene(std::array{collinear}, {}, 0), std::invalid_argument);
+  const OpaqueFacet opaque_line{1, collinear.a_m, collinear.b_m, collinear.c_m};
+  CHECK_THROWS_AS(build_scene(std::array{receiver()}, std::array{opaque_line}, 0), std::invalid_argument);
+  auto shallow = collinear;
+  shallow.c_m.z += 0x1p-10;
+  // Replacing 9 by 9+d produces cross product (2d,-d,0).
+  const auto shallow_scene = build_scene(std::array{shallow}, {}, 0);
+  optical_near(shallow_scene.patches().front().active_area_m2, std::sqrt(5.0) * 0x1p-11);
+
+  const LaminaFacet tilted{7, 1, {0, 0, 0}, {4, 7, 9}, {-3, 4, 8}, 1};
+  const auto tilted_scene = build_scene(std::array{tilted}, {}, 0);
+  const std::array<std::uint32_t, 1> active{7};
+  const auto incident = [&](double z) {
+    return illuminate(tilted_scene, active, {{{4, 7, z}, 100}}).at(0).absorbed_par_umol_photons_m2_s;
+  };
+  CHECK(incident(9) == 0);
+  // The exact normal numerator is (20,-59,37). An axial one-ULP perturbation yields dot = 37*dz.
+  for (const double dz : {-0x1p-49, 0x1p-49}) {
+    CAPTURE(dz);
+    const double z = 9 + dz;
+    const double expected =
+        100 * 37 * std::abs(dz) / (std::hypot(20.0, -59.0, 37.0) * std::hypot(4.0, 7.0, z));
+    optical_near(incident(z), expected);
+  }
+}
+
 TEST_CASE("W4 light geometry preserves finite irradiance through large intermediate scales", "[w4-light]") {
   const std::array<std::uint32_t, 1> active{7};
   const auto scene = build_scene(std::array{receiver(7, 2, 0, .25)}, {}, 0);
