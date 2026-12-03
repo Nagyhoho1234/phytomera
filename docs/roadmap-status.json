@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T04:05:30.8877914+01:00",
+    "updated_at":  "2026-12-03T04:09:12.8206598+01:00",
     "source_revision":  "c73ad7f (accepted multi-day native profile and verification)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Geometry-light candidate 5dfbaa2 passes independent MSVC 155/155, clang 155/155 and targeted ASan 46/46. Full Python and dedicated high code review are in progress. Full-plant contract candidate 40e1094 is separately under high review. The publication-recovery handoff prompt is ready for an independent external agent; that worker has not been started here.",
+    "current_summary":  "The full-plant contract passed high review and is ready for staged implementation. Geometry-light candidate remains under correction: independent high review found degenerate-triangle, tangent-light and edge-hit boundary defects; all three now have permanent independent regressions. The prior native/Python matrix is preliminary until the corrected candidate passes.",
     "current_gates":  [
                           "Implement and verify the admitted geometry-resolved direct-light mode, preserving scanner and existing profile behavior (W4-28).",
                           "Define a supported full-plant inventory, clocks and compatible parameter vector with high admission review (W4-36).",
@@ -1712,7 +1712,7 @@
                                             "W4-27",
                                             "W4-25"
                                         ],
-                         "summary":  "Candidate 5dfbaa2 independently tested at 9c23028: MSVC 155/155, clang 155/155, targeted ASan 46/46, with 16996 focused assertions per build. Whole/split and prescribed crossover match exactly; prior F/B/S mesh and scan bytes and all 93 exports match. Full Python and high review remain before acceptance.",
+                         "summary":  "Candidate 5dfbaa2 passed its initial 155/155/46/420 matrix, but high review found three optical-predicate defects: exact collinearity, exact tangency and edge-inclusive shadowing. Source owner is correcting them; permanent independent regressions are committed at 3237afe. Acceptance requires a corrected source revision and final verification.",
                          "gate":  "Known-light and occlusion controls, area/energy conventions, stability and deterministic replay verified before comparison use."
                      },
                      {
@@ -1837,14 +1837,28 @@
                          "id":  "W4-36",
                          "wave":  "wave-4",
                          "title":  "Follow-up: admit full-plant organ coverage and parameters",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "owner":  "w4_profile_contract — Astra medium; w4_validation — Astra high review",
                          "depends_on":  [
                                             "W4-24",
                                             "W4-27"
                                         ],
-                         "summary":  "Contract candidate 40e1094 specifies an explicit Twiggy35 structural inventory, all tissue competitors, births, fruit events, maintenance, stock exports and daily changing leaf geometry. Primary parameters, sign interpretation and research simplifications are documented. High review is checking source attribution, clocks, topology, numeric controls and exact implementation scope.",
-                         "gate":  "Reviewed complete inventory, clocks, topology, stock/flux ownership and parameter provenance. No missing tissue disguised as a complete plant, no arbitrary gDM-to-CH2O conversion and no mandatory exact-paper scene for an original research mode."
+                         "summary":  "Contract 40e1094 accepted with normative clarifications in high review 73b339f. Full structural inventory, all tissue competitors, dynamic opening geometry, clocks, events and one carbohydrate ledger are specified. Independent reference calendar: 121 stable organ IDs and 64 fruit positions, with 17 ripe fruits by day 80. Leaf-only source remains an explicit research approximation.",
+                         "gate":  "Reviewed complete inventory, clocks, topology, stock/flux ownership and parameter provenance. No missing tissue disguised as a complete plant, no arbitrary gDM-to-CH2O conversion and no mandatory exact-paper scene for an original research mode.",
+                         "links":  [
+                                       {
+                                           "href":  "science/W4_FULL_PLANT_CONTRACT.md",
+                                           "label":  "Full-plant contract and parameters"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_FULL_PLANT_ADMISSION.md",
+                                           "label":  "Signed admission and independent controls"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_FULL_PLANT_CONTRACT.md",
+                                           "label":  "Implementation ownership"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-37",

@@ -317,3 +317,8 @@ User requested a prompt for an independent agent to resolve W4-05/W4-29/W4-34. C
 
 Geometrysource5dfbaa2 independentcombined9c23028 passesMSVC155/clang155/ASan46,16996assertionsperconfig, exactwhole/split/prescribedcrossover, oldFBSmesh/scannerbytesand93exports; fullPythonpending. Dedicated /root/w4_light_review Astrahigh spawnedwithfreshfork, sp/w4-light-review E:/cropsim_wt/sp-w4-light-review at5dfbaa2, owns only W4_LIGHT_NATIVE_REVIEW.md. No builds; actualcandidateandtoolchain evidence review. Fullplantcontract40e1094 separatelyunder /root/w4_validation HIGH, ownsW4_FULL_PLANT_ADMISSION.md. Activefour root+tester+tworeviewers. Productionfixesremainoriginalsourceownerandrequireaslot transferwhenneeded.
 
+
+W4-36 contract40e1094 acceptedwithnormativeclarificationsbyHIGH73b339f, merged. Exact80dayreference has121IDs/64fruits/17ripe, completeinventory/parameter/clock/sourcecontractpreservesleaf-onlyapproximation. W4-37stagedtypedgraph/accountingadmitted; integratedgatewaitsverifiedW4-28 and80dayrun/replay. AcceptedstatusupdatedHTML.
+
+GeometryHIGHfound3blockersafterinitialpassingmatrix: arbitrarynormalizationspuriouslyacceptsexactcollineartriangle, normalizeddotproducespositivePARatexacttangency, andexactedgehitsmissanopaqueoccluder. Independentregressions3237afe coverallplusnearbyvalid/inside/outsidecontrols; initial9c23028logsarchivedpre-fix. Sourceownerreactivatedafterfullplantreviewerfinished, fouractive root+source+tester+lightHIGH. Originalsourceownsfixedcandidate; no arbitraryfluxclippingorlegacyscannerbehaviorchange. RoadmapW4-28candidateexplicitlyrequirescorrectedmatrix.
+
