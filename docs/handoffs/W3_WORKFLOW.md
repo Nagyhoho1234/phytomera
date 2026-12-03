@@ -19,4 +19,8 @@ $workflowPython = 'E:/Paradicsom_fejlődés/.venv/Scripts/python.exe'
 & $workflowPython -I -X utf8 -c "import pathlib, sys, pytest; sys.path.insert(0, 'tools/py'); import cropsim_tools; assert pathlib.Path(cropsim_tools.__file__).resolve().is_relative_to(pathlib.Path('tools/py').resolve()); raise SystemExit(pytest.main(['tools/py/tests/test_single_plant_workflow.py', '-v', '--junitxml=out/logs/sp-w3-acceptance/scenarios.xml']))"
 ```
 
-The production paired export and independent readback evidence will follow in a separate commit after the exact comparison player emits its artifacts.
+## Artifact verifier preparation
+
+The [verification script](../../scripts/verify_single_plant_workflow.py) reads outputs from the production driver and independently invokes the native CLI on the caller's original specifications. It validates both bundled histories before and after relocation, A/B availability and differences, run-specific and paired reports, and explicitly seeded scans. The 18 [verifier rejection checks](../../tools/py/tests/test_comparison_artifacts.py) passed without skips. These exercise malformed paths and tables, invalid uint64 tokens, absent player evidence, a reversed B − A sign, shifted calendar days and fabricated values. Logs are `verifier.log`, `verifier.xml` and `verifier-ruff.log`.
+
+An early real Unity EditMode pair supplied 66+43 native frames. Both bundled runs matched fresh CLI hashes, and the 70-row emergence TSV had four unavailable A rows and 27 unavailable B rows, matching the native frame ranges. This readback covered the pair bundle and TSV. Full player, paired DOCX, individual report and scan readback remain pending the exact production driver artifacts. [Player and verifier commands](../SINGLE_PLANT_ACCEPTANCE.md#read-back-a-player-comparison)
