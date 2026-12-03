@@ -1,0 +1,430 @@
+{
+  "id": "a2_008_leaf_source_v1",
+  "provenance": {
+    "mapped_response": "diaf024 p. 5 Table 1 and supplement p. 8 Table S2",
+    "mapped_equation": "diaf024 p. 6 Eq. 5 and diag030 supplement p. 4 Eq. 8",
+    "mapped_conversion": "diaf024 supplement p. 7 and diag030 supplement p. 5",
+    "designed_inputs": "Prescribed absorbed PAR, area, light hours and feedback fraction",
+    "precision": "Decimal strings rounded to at most 43 significant digits"
+  },
+  "conversion": {
+    "co2_mg_per_umol": "0.044010",
+    "ch2o_mg_per_co2_mg": "0.682",
+    "seconds_per_hour": 3600
+  },
+  "leaf_cases": [
+    {
+      "id": "darkness",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "0",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "0",
+        "adjusted_umol_co2_m2_s": "0",
+        "assimilated_co2_umol": "0",
+        "assimilated_co2_mg": "0",
+        "gross_ch2o_mg": "0"
+      }
+    },
+    {
+      "id": "tiny_light",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "1e-300",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "6.000000000000000000000000000000000000000000e-302",
+        "adjusted_umol_co2_m2_s": "6.000000000000000000000000000000000000000000e-302",
+        "assimilated_co2_umol": "3.456000000000000000000000000000000000000000e-299",
+        "assimilated_co2_mg": "1.520985600000000000000000000000000000000000e-300",
+        "gross_ch2o_mg": "1.037312179200000000000000000000000000000000e-300"
+      }
+    },
+    {
+      "id": "initial_slope",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "1e-12",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "5.999999999999995999999999999996444444444444e-14",
+        "adjusted_umol_co2_m2_s": "5.999999999999995999999999999996444444444444e-14",
+        "assimilated_co2_umol": "3.455999999999997695999999999997952000000000e-11",
+        "assimilated_co2_mg": "1.520985599999998986009599999999098675200000e-12",
+        "gross_ch2o_mg": "1.037312179199999308458547199999385296486400e-12"
+      }
+    },
+    {
+      "id": "low_light",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "25",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "1.474449128519824905209377607417713717240876",
+        "adjusted_umol_co2_m2_s": "1.474449128519824905209377607417713717240876",
+        "assimilated_co2_umol": "849.2826980274191454006015018726031011307447",
+        "assimilated_co2_mg": "37.37693154018671658908047209741326248076407",
+        "gross_ch2o_mg": "25.49106731040734071375288197043584501188110"
+      }
+    },
+    {
+      "id": "published_parameters_controlled_light",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "200",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "adjusted_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "assimilated_co2_umol": "5852.576618135961398040677829378474951204398",
+        "assimilated_co2_mg": "257.5718969641636611277702312709466826025055",
+        "gross_ch2o_mg": "175.6640337295596168891392977267856375349088"
+      }
+    },
+    {
+      "id": "high_light",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "2000",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "25.02232454347918828497967062378639651199513",
+        "adjusted_umol_co2_m2_s": "25.02232454347918828497967062378639651199513",
+        "assimilated_co2_umol": "14412.85893704401245214829027930096439090919",
+        "assimilated_co2_mg": "634.3099218193069880190462551920354428439136",
+        "gross_ch2o_mg": "432.5993666807673658289895460409681720195491"
+      }
+    },
+    {
+      "id": "saturation_limit",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "1e300",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "27.00000000000000000000000000000000000000000",
+        "adjusted_umol_co2_m2_s": "27.00000000000000000000000000000000000000000",
+        "assimilated_co2_umol": "15552.00000000000000000000000000000000000000",
+        "assimilated_co2_mg": "684.4435200000000000000000000000000000000000",
+        "gross_ch2o_mg": "466.7904806400000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "zero_area",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "200",
+        "active_area_m2": "0",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "adjusted_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "assimilated_co2_umol": "0",
+        "assimilated_co2_mg": "0",
+        "gross_ch2o_mg": "0"
+      }
+    },
+    {
+      "id": "zero_photoperiod",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "200",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "0",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "adjusted_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "assimilated_co2_umol": "0",
+        "assimilated_co2_mg": "0",
+        "gross_ch2o_mg": "0"
+      }
+    },
+    {
+      "id": "eight_hours",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "200",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "8",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "adjusted_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "assimilated_co2_umol": "2926.288309067980699020338914689237475602199",
+        "assimilated_co2_mg": "128.7859484820818305638851156354733413012528",
+        "gross_ch2o_mg": "87.83201686477980844456964886339281876745439"
+      }
+    },
+    {
+      "id": "continuous_light",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "200",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "24",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "adjusted_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "assimilated_co2_umol": "8778.864927203942097061016744067712426806597",
+        "assimilated_co2_mg": "386.3578454462454916916553469064200239037583",
+        "gross_ch2o_mg": "263.4960505943394253337089465901784563023632"
+      }
+    },
+    {
+      "id": "double_area",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "200",
+        "active_area_m2": "0.02",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "adjusted_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "assimilated_co2_umol": "11705.15323627192279608135565875694990240880",
+        "assimilated_co2_mg": "515.1437939283273222555404625418933652050111",
+        "gross_ch2o_mg": "351.3280674591192337782785954535712750698176"
+      }
+    },
+    {
+      "id": "half_remaining",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "200",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "0.5",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "adjusted_umol_co2_m2_s": "5.080361647687466491354755060224370617364929",
+        "assimilated_co2_umol": "2926.288309067980699020338914689237475602199",
+        "assimilated_co2_mg": "128.7859484820818305638851156354733413012528",
+        "gross_ch2o_mg": "87.83201686477980844456964886339281876745439"
+      }
+    },
+    {
+      "id": "fully_inhibited",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "200",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "0",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "10.16072329537493298270951012044874123472986",
+        "adjusted_umol_co2_m2_s": "0",
+        "assimilated_co2_umol": "0",
+        "assimilated_co2_mg": "0",
+        "gross_ch2o_mg": "0"
+      }
+    },
+    {
+      "id": "zero_quantum_efficiency",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "200",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "0",
+        "adjusted_umol_co2_m2_s": "0",
+        "assimilated_co2_umol": "0",
+        "assimilated_co2_mg": "0",
+        "gross_ch2o_mg": "0"
+      }
+    },
+    {
+      "id": "zero_convexity",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "200",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "8.307692307692307692307692307692307692307692",
+        "adjusted_umol_co2_m2_s": "8.307692307692307692307692307692307692307692",
+        "assimilated_co2_umol": "4785.230769230769230769230769230769230769231",
+        "assimilated_co2_mg": "210.5980061538461538461538461538461538461538",
+        "gross_ch2o_mg": "143.6278401969230769230769230769230769230769"
+      }
+    },
+    {
+      "id": "unit_convexity_at_kink",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "450",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "16",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "1",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "27.00",
+        "adjusted_umol_co2_m2_s": "27.00",
+        "assimilated_co2_umol": "15552.0000",
+        "assimilated_co2_mg": "684.4435200000",
+        "gross_ch2o_mg": "466.7904806400000"
+      }
+    },
+    {
+      "id": "exact_conversion_control",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "1",
+        "active_area_m2": "0.01",
+        "photoperiod_hours": "1",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "1",
+        "convexity": "1",
+        "saturation_umol_co2_m2_s": "2"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "1",
+        "adjusted_umol_co2_m2_s": "1",
+        "assimilated_co2_umol": "36.00",
+        "assimilated_co2_mg": "1.58436000",
+        "gross_ch2o_mg": "1.08053352000"
+      }
+    },
+    {
+      "id": "representable_after_scaling",
+      "input": {
+        "absorbed_par_umol_photons_m2_s": "1e300",
+        "active_area_m2": "1e308",
+        "photoperiod_hours": "1e-8",
+        "remaining_photosynthesis_fraction": "1",
+        "quantum_efficiency_umol_co2_per_umol_photons": "0.06",
+        "convexity": "0.7",
+        "saturation_umol_co2_m2_s": "27"
+      },
+      "expected": {
+        "potential_umol_co2_m2_s": "27.00000000000000000000000000000000000000000",
+        "adjusted_umol_co2_m2_s": "27.00000000000000000000000000000000000000000",
+        "assimilated_co2_umol": "9.720000000000000000000000000000000000000000e+304",
+        "assimilated_co2_mg": "4.277772000000000000000000000000000000000000e+303",
+        "gross_ch2o_mg": "2.917440504000000000000000000000000000000000e+303"
+      }
+    }
+  ],
+  "plant_floor_controls": [
+    {
+      "id": "fully_paid",
+      "gross_ch2o_mg": 12,
+      "requested_maintenance_ch2o_mg": 4,
+      "opening_reserve_ch2o_mg": 3,
+      "paid_maintenance_ch2o_mg": 4,
+      "unpaid_maintenance_ch2o_mg": 0,
+      "net_input_ch2o_mg": 8,
+      "available_before_growth_ch2o_mg": 11
+    },
+    {
+      "id": "exhausted",
+      "gross_ch2o_mg": 4,
+      "requested_maintenance_ch2o_mg": 4,
+      "opening_reserve_ch2o_mg": 3,
+      "paid_maintenance_ch2o_mg": 4,
+      "unpaid_maintenance_ch2o_mg": 0,
+      "net_input_ch2o_mg": 0,
+      "available_before_growth_ch2o_mg": 3
+    },
+    {
+      "id": "partially_paid",
+      "gross_ch2o_mg": 4,
+      "requested_maintenance_ch2o_mg": 10,
+      "opening_reserve_ch2o_mg": 3,
+      "paid_maintenance_ch2o_mg": 4,
+      "unpaid_maintenance_ch2o_mg": 6,
+      "net_input_ch2o_mg": 0,
+      "available_before_growth_ch2o_mg": 3
+    },
+    {
+      "id": "dark_with_reserve",
+      "gross_ch2o_mg": 0,
+      "requested_maintenance_ch2o_mg": 4,
+      "opening_reserve_ch2o_mg": 3,
+      "paid_maintenance_ch2o_mg": 0,
+      "unpaid_maintenance_ch2o_mg": 4,
+      "net_input_ch2o_mg": 0,
+      "available_before_growth_ch2o_mg": 3
+    },
+    {
+      "id": "none_requested",
+      "gross_ch2o_mg": 4,
+      "requested_maintenance_ch2o_mg": 0,
+      "opening_reserve_ch2o_mg": 3,
+      "paid_maintenance_ch2o_mg": 0,
+      "unpaid_maintenance_ch2o_mg": 0,
+      "net_input_ch2o_mg": 4,
+      "available_before_growth_ch2o_mg": 7
+    }
+  ]
+}
