@@ -10,11 +10,12 @@ import math
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 from urllib.parse import quote
 
 from ..public_validation.custody import (
-    REVISION, decode_json, evidence_path, file_identity, verify_file, write_text,
+    REVISION, decode_json, evidence_path, file_identity, verify_file,
 )
 
 
@@ -27,7 +28,7 @@ KINDS = {
     "unsupported_endpoint": "Unsupported endpoints",
 }
 ARTIFACT_ROLES = {
-    "contract", "exposure", "calibration", "input", "result", "review", "native",
+    "contract", "exposure", "implementation", "calibration", "input", "result", "review", "native",
 }
 OUTPUTS = ("index.html", "scores.json", "residuals.csv", "custody.json")
 RESIDUAL_FIELDS = (
@@ -89,17 +90,22 @@ def _revision(value, label):
     return value
 
 
-def _check_git_blob(repo, row):
-    revision = _revision(row["revision"], "artifact revision")
-    locator = f'{revision}^{{commit}}:{row["path"]}'
+def _git_query(repo, *args, error):
     result = subprocess.run(
-        ["git", "-C", str(repo), "cat-file", "blob", locator],
+        ["git", "--no-replace-objects", "-C", str(repo), "cat-file", *args],
         capture_output=True, timeout=15, check=False,
     )
     if result.returncode:
-        raise ValueError(f"unavailable pinned Git blob: {locator}")
+        raise ValueError(error)
+    return result.stdout
+
+
+def _check_git_blob(repo, row):
+    revision = _revision(row["revision"], "artifact revision")
+    locator = f'{revision}^{{commit}}:{row["path"]}'
+    data = _git_query(repo, "blob", locator, error=f"unavailable pinned Git blob: {locator}")
     expected = {"sha256": row["sha256"], "size_bytes": row["size_bytes"]}
-    if _identity(result.stdout) != expected:
+    if _identity(data) != expected:
         raise ValueError(f"Git blob identity mismatch: {locator}")
 
 
@@ -127,21 +133,43 @@ def _artifact_paths(rows, roots, input_path):
     return paths
 
 
-def _candidate_endpoints(rows):
-    endpoints = {}
+def _evidence_refs(value, artifacts, label, *, required=False):
+    refs = set()
+    for ref in _list(value, f"{label} evidence", required=required):
+        _choice(ref, artifacts, f"{label} evidence artifact")
+        _add_unique(ref, refs, f"{label} evidence reference")
+    return refs
+
+
+def _check_candidates(rows, artifacts, repo):
+    candidates = {}
+    checked_commits = set()
     for row in _list(rows, "candidates"):
-        _records(row, ("id", "endpoint", "source", "revision", "disposition", "decision"),
+        _records(row, ("id", "endpoint", "source", "revision", "disposition", "decision", "evidence"),
                  "candidate")
         name = _identifier(row["id"], "candidate id")
-        if name in endpoints:
+        if name in candidates:
             raise ValueError(f"duplicate candidate id: {name!r}")
         for field in ("endpoint", "source", "decision"):
             _text(row[field], f"{name} {field}")
-        _revision(row["revision"], f"{name} candidate revision")
+        revision = _revision(row["revision"], f"{name} candidate revision")
+        if revision not in checked_commits:
+            error = f"{name} candidate revision is not an available Git commit: {revision}"
+            if _git_query(repo, "-t", revision, error=error).strip() != b"commit":
+                raise ValueError(error)
+            checked_commits.add(revision)
         _choice(row["disposition"], ("baseline", "candidate", "selected", "rejected", "held"),
                 "candidate disposition")
-        endpoints[name] = row["endpoint"]
-    return endpoints
+        refs = _evidence_refs(row["evidence"], artifacts, f"{name} candidate", required=True)
+        pinned = {
+            ref for ref in refs
+            if artifacts[ref]["role"] in {"implementation", "result", "calibration"}
+            and artifacts[ref].get("revision") == revision
+        }
+        if not pinned:
+            raise ValueError(f"{name} candidate requires an implementation, calibration or result pin at {revision}")
+        candidates[name] = (row["endpoint"], pinned)
+    return candidates
 
 
 def _check_metric(metric, seen):
@@ -182,7 +210,7 @@ def _normalize_residual(row, assessment_id, seen):
     return {**row, "assessment": assessment_id, "residual": residual}
 
 
-def _assessment_evidence(row, roles, candidates):
+def _assessment_evidence(row, artifacts, candidates):
     name = row["id"]
     kind = _choice(row["kind"], KINDS, "assessment kind")
     status = _choice(row["status"], ("reported", "pending", "unsupported"), "assessment status")
@@ -194,28 +222,29 @@ def _assessment_evidence(row, roles, candidates):
     candidate = row["candidate"]
     if candidate is not None:
         _choice(candidate, candidates, f"{name} candidate")
-        if candidates[candidate] != row["endpoint"]:
+        if candidates[candidate][0] != row["endpoint"]:
             raise ValueError(f"{name} endpoint differs from its candidate endpoint")
     if "independence" in row:
         _text(row["independence"], f"{name} independence")
-    refs = set()
-    for ref in _list(row["evidence"], f"{name} evidence"):
-        _choice(ref, roles, f"{name} evidence artifact")
-        _add_unique(ref, refs, "assessment evidence reference")
-    evidence_roles = {roles[ref] for ref in refs}
+    refs = _evidence_refs(row["evidence"], artifacts, f"{name} assessment")
+    evidence_roles = {artifacts[ref]["role"] for ref in refs}
     if (kind == "unsupported_endpoint") != (status == "unsupported"):
         raise ValueError(f"{name} unsupported scope must use the unsupported category and status")
     if status != "reported":
         return
     if candidate is None:
         raise ValueError(f"{name} reported assessment requires a versioned candidate")
+    if not refs.intersection(candidates[candidate][1]):
+        raise ValueError(f"{name} assessment must reference evidence pinned to its candidate revision")
     if kind == "numerical_parity":
         if "native" not in evidence_roles:
             raise ValueError(f"{name} numerical parity requires a native witness")
         return
-    if exposed is None or "result" not in evidence_roles:
-        raise ValueError(f"{name} measured assessment requires declared exposure and a result artifact")
-    if not {"calibration", "input"}.issubset(roles.values()):
+    pinned_results = any(artifacts[ref]["role"] == "result" and "revision" in artifacts[ref]
+                         for ref in refs)
+    if exposed is None or not pinned_results:
+        raise ValueError(f"{name} measured assessment requires declared exposure and a pinned result")
+    if not {"calibration", "input"}.issubset(artifact["role"] for artifact in artifacts.values()):
         raise ValueError(f"{name} measured assessment requires calibration and input artifacts")
     if kind == "retrospective_transfer" and row.get("selection_within_training") is not True:
         raise ValueError(f"{name} retrospective transfer requires selection within training folds")
@@ -227,7 +256,7 @@ def _assessment_evidence(row, roles, candidates):
             raise ValueError(f"{name} prospective validation requires a review artifact")
 
 
-def _assessment_rows(rows, roles, candidates):
+def _assessment_rows(rows, artifacts, candidates):
     scores = []
     residuals = []
     seen = set()
@@ -242,7 +271,7 @@ def _assessment_rows(rows, roles, candidates):
         for flag in ("selection_within_training", "candidate_frozen_before_assessment"):
             if flag in row and type(row[flag]) is not bool:
                 raise ValueError(f"{name} {flag} must be a boolean")
-        _assessment_evidence(row, roles, candidates)
+        _assessment_evidence(row, artifacts, candidates)
         reported = row["status"] == "reported"
         metrics = _list(row["metrics"], f"{name} metrics", required=reported)
         measured = reported and row["kind"] != "numerical_parity"
@@ -340,8 +369,10 @@ def _report_html(scores, artifacts, links, commands, input_link):
     lines.append("<section><h2>Candidate decisions</h2>")
     if scores["candidates"]:
         candidates = [(row["id"], row["endpoint"], row["source"], row["disposition"],
-                       row["decision"], row["revision"]) for row in scores["candidates"]]
-        headings = ("Candidate", "Endpoint", "Source", "Disposition", "Decision", "Revision")
+                       row["decision"], row["revision"], ", ".join(row["evidence"]))
+                      for row in scores["candidates"]]
+        headings = ("Candidate", "Endpoint", "Source", "Disposition", "Decision", "Revision",
+                    "Evidence IDs")
         lines.append(f'<div class="table">{_table(headings, candidates)}</div>')
     else:
         lines.append("<p>No candidate decisions were supplied.</p>")
@@ -365,9 +396,66 @@ def _relative_href(path, link_dir):
     return quote(Path(os.path.relpath(path, link_dir)).as_posix())
 
 
+def _output_entry(path):
+    try:
+        entry = path.lstat()
+    except FileNotFoundError:
+        return None
+    attributes = getattr(entry, "st_file_attributes", 0)
+    if stat.S_ISLNK(entry.st_mode) or attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        raise ValueError(f"redirected report output path: {path}")
+    return entry
+
+
+def _check_output_tree(output, *, check):
+    for path in (*reversed(output.parents), output):
+        entry = _output_entry(path)
+        if entry is None:
+            if check:
+                raise ValueError(f"report output directory is missing: {path}")
+            return
+        if not stat.S_ISDIR(entry.st_mode):
+            raise ValueError(f"report output path is not a directory: {path}")
+    if not check:
+        raise ValueError(f"report output directory already exists: {output}")
+    for name in OUTPUTS:
+        path = output / name
+        entry = _output_entry(path)
+        if entry is None or not stat.S_ISREG(entry.st_mode):
+            raise ValueError(f"report output is missing or not a regular file: {path}")
+
+
+def _output_path(value):
+    path = Path(value)
+    if ".." in path.parts or (path.anchor and not path.is_absolute()):
+        raise ValueError(f"invalid report output path: {value}")
+    if os.name == "nt" and any(
+        part.rstrip(" .") != part or ":" in part or Path(part).is_reserved()
+        for part in path.parts if part != path.anchor
+    ):
+        raise ValueError(f"invalid Windows report output path: {value}")
+    return path if path.is_absolute() else Path.cwd().resolve() / path
+
+
+def _publish(rendered, output, *, check):
+    _check_output_tree(output, check=check)
+    if check:
+        for name, content in rendered.items():
+            path = output / name
+            if path.read_bytes() != content.encode("utf-8"):
+                raise ValueError(f"report output differs: {path}")
+        return
+    output.mkdir(parents=True, exist_ok=False)
+    for name, content in rendered.items():
+        with (output / name).open("xb") as stream:
+            stream.write(content.encode("utf-8"))
+
+
 def build_report(input_path, output, *, repo=REPO, evidence_roots=None, link_dir=None, check=False):
-    """Render a report or check exact published bytes without changing the report."""
-    input_path, output, repo = Path(input_path).resolve(), Path(output).resolve(), Path(repo).resolve()
+    """Render into a fresh directory or check an existing report read-only."""
+    output = _output_path(output)
+    _check_output_tree(output, check=check)
+    input_path, repo = Path(input_path).resolve(), Path(repo).resolve()
     link_dir = output if link_dir is None else Path(link_dir).resolve()
     if "repo" in (evidence_roots or {}):
         raise ValueError("repo is reserved for the repository root")
@@ -381,11 +469,11 @@ def build_report(input_path, output, *, repo=REPO, evidence_roots=None, link_dir
     commands = [_text(command, "reproduction command") for command in
                 _list(data["reproduction"], "reproduction", required=True)]
     artifact_paths = _artifact_paths(data["artifacts"], roots, input_path)
-    roles = {row["id"]: row["role"] for row in data["artifacts"]}
-    if not {"contract", "exposure"}.issubset(roles.values()):
+    artifacts = {row["id"]: row for row in data["artifacts"]}
+    if not {"contract", "exposure"}.issubset(row["role"] for row in artifacts.values()):
         raise ValueError("contract and exposure artifacts are required")
-    candidates = _candidate_endpoints(data["candidates"])
-    assessments, residuals = _assessment_rows(data["assessments"], roles, candidates)
+    candidates = _check_candidates(data["candidates"], artifacts, repo)
+    assessments, residuals = _assessment_rows(data["assessments"], artifacts, candidates)
     scores = {"schema_version": 1, "candidates": data["candidates"], "assessments": assessments}
     links = {
         row["id"]: _relative_href(artifact_paths[row["id"]], link_dir)
@@ -414,26 +502,14 @@ def build_report(input_path, output, *, repo=REPO, evidence_roots=None, link_dir
         "outputs": [{"path": name, **_identity(content.encode("utf-8"))}
                     for name, content in rendered.items()],
     })
-    protected = {input_path, *artifact_paths.values(), Path(__file__).resolve(), custody_source}
-    for name in OUTPUTS:
-        path = output / name
-        if path.resolve() != path or path in protected:
-            raise ValueError(f"report output overlaps evidence or is redirected: {path}")
-        if path.exists() and not path.is_file():
-            raise ValueError(f"report output is not a file: {path}")
-    for name, content in rendered.items():
-        path = output / name
-        if check:
-            if not path.is_file() or path.read_bytes() != content.encode("utf-8"):
-                raise ValueError(f"report output differs: {path}")
-        else:
-            write_text(path, content)
+    _publish(rendered, output, check=check)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True, help="reviewed report evidence envelope")
-    parser.add_argument("--output", type=Path, required=True, help="directory for report files")
+    parser.add_argument("--output", type=Path, required=True,
+                        help="fresh report directory, or published directory with --check")
     parser.add_argument("--repo", type=Path, default=REPO, help="repository evidence root")
     parser.add_argument("--evidence-root", action="append", default=[], metavar="NAME=PATH",
                         help="external custody root, repeatable")
