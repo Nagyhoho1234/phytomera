@@ -1,6 +1,11 @@
 # Implementation and verification status
 
 Updated 3 December 2026. [Single-plant guide](SINGLE_PLANT_GUIDE.md) · [Roadmap](roadmap.html)
+**Latest accepted native additions.** Conditional fruit transport (W4-44) and the controlled whole-plant demand/source runtime (W4-46) are implemented, independently verified and merged. The fruit command integrates prescribed water and retained-carbon exchanges with strict physical-domain checks. The controlled profile provides the two admitted demand rules and two source rules through normal run/save/resume, with one plant resource budget and unchanged existing profiles. [Fruit usage](science/W4_FRUIT_TRANSPORT_USAGE.md) · [Controlled usage](science/W4_CONTROLLED_USAGE.md)
+
+The final combined runtime is source `1ebefa5`, tested at clean `93eee1d` and integrated at `f853d0e`. It passed 187 MSVC Release, 187 clang Release, 56 targeted AddressSanitizer and 432 Python checks with zero skips, plus the documented focused CLI checks. All twelve 80-day depth-1 trajectories matched across compilers, including 972 daily biological hashes. The 1,572 historical hashes and 93 DLL exports remain unchanged. Root reproduced the exact main-example direct/resumed bundle hash. [Independent verification](handoffs/W4_CONTROLLED_TESTS.md) · [High acceptance](handoffs/W4_CONTROLLED_NATIVE_REVIEW.md) · [Pinned executable paths and experiment handoff](handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md)
+
+These are accepted native research capabilities. Full depth-4/5 experiment reporting, empirical validation and Unity profile promotion retain their separate gates. The previously delivered portable research ZIP remains pinned to its earlier runtime; use the verified isolated executables in the handoff for these additions.
 
 **Verified native research feature.** The C++ CLI command `research-a2-008-internode` advances the supplied main-stem internodes one day. It reports structural growth, dimensions, substrate allocation and closing reserve. To run the checked-in example using the verified MSVC Release binary on this machine:
 

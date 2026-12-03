@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T06:16:06.7279141+01:00",
-    "source_revision":  "ddaf2f4; controlled source 1ebefa5 under final independent matrix",
+    "updated_at":  "2026-12-03T06:23:16.8780905+01:00",
+    "source_revision":  "f853d0e (controlled runtime, independent tests and high acceptance merged)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Fruit transport is accepted and merged. The controlled whole-plant runtime has passed independent typed and normal-CLI checks, including all twelve depth-1 trajectories and restart/accounting checks. The dose-rounding and raw-NUL input findings are corrected. Final compiler, sanitizer, Python and cross-compiler trajectory verification is underway before integration. External fine-depth experiment tooling remains separate.",
+    "current_summary":  "Fruit transport (W4-44) and the controlled whole-plant runtime (W4-46) are accepted and merged. The final combined build passed 187 tests on each Release compiler, 56 sanitizer tests and 432 Python tests. All twelve 80-day depth-1 trajectories matched across compilers. Verified executable identities are handed off to the separate experiment tooling; full depth-4/5 refinement and experiment-report acceptance remain open.",
     "current_gates":  [
-                          "Independently verify and review the compiled controlled whole-plant runtime (W4-46).",
-                          "Complete external canonical generation, evidence runner and signed reporting tools (W4-47).",
-                          "Execute the controlled matrix on an accepted binary and report each endpoint and contrast with its depth-4/5 checks (W4-47)."
+                          "Review and integrate the separate controlled case/runner/report tooling and its current storage policy (W4-47).",
+                          "Execute the declared experiment with pinned binaries, complete evidence and independent accounting/report checks (W4-47).",
+                          "Report depth-4/5 comparisons only for complete verified operands; retain inconclusive labels where finer evidence is absent."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -52,6 +52,10 @@
                        {
                            "label":  "Parallel controlled tooling agent prompt",
                            "href":  "W4_CONTROLLED_PARALLEL_AGENT_PROMPT.md"
+                       },
+                       {
+                           "label":  "Verified controlled runtime for experiment agent",
+                           "href":  "handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md"
                        }
                    ],
     "waves":  [
@@ -789,6 +793,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 06:23 +01:00",
+                           "summary":  "W4-44 and W4-46 accepted and merged. Fruit boundary fixes and controlled dose/JSON fixes passed independent verification and high review. The verified combined runtime is handed off for experiment execution.",
+                           "title":  "Fruit and controlled native runtimes accepted"
+                       },
                        {
                            "date":  "2026-12-03 05:33 +01:00",
                            "title":  "Controlled twelve-case runtime implementation started",
@@ -2221,14 +2230,32 @@
                          "id":  "W4-46",
                          "wave":  "wave-4",
                          "title":  "Implement and verify controlled whole-plant source and demand selectors",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_controlled_delivery - Sol medium; independent tests and high review",
                          "depends_on":  [
                                             "W4-37",
                                             "W4-45"
                                         ],
-                         "summary":  "Corrected source 1ebefa5 fixes representable tiny-interval light dose and rejects raw NUL bytes in strict W4 JSON. Independent typed controls passed 3,712 assertions; all seven normal-CLI methods passed, including twelve depth-1 runs, accounting, replay and atomic failures. High review cleared both findings. The exact combined final toolchain/Python matrix and trajectory comparison are pending; no acceptance or merge yet.",
-                         "gate":  "Exact runtime passes independent equations, material accounting, treatment and replay checks on required toolchains, with old profiles and artifacts preserved."
+                         "summary":  "Accepted and merged at f853d0e: source 1ebefa5, exact verifier 93eee1d, final test handoff 6aefcd7 and HIGH 8355198. Passed 187 MSVC, 187 clang, 56 sanitizer and 432 Python tests with zero skips, plus 3,712 focused assertions per native configuration. All twelve full depth-1 trajectories and 972 daily hashes matched across compilers. Main source/test equivalence and exact example restart hash verified. Fine-depth quantitative interpretation remains W4-47.",
+                         "gate":  "Exact runtime passes independent equations, material accounting, treatment and replay checks on required toolchains, with old profiles and artifacts preserved.",
+                         "links":  [
+                                       {
+                                           "label":  "Verified runtime handoff",
+                                           "href":  "handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md"
+                                       },
+                                       {
+                                           "label":  "Usage",
+                                           "href":  "science/W4_CONTROLLED_USAGE.md"
+                                       },
+                                       {
+                                           "label":  "Independent tests",
+                                           "href":  "handoffs/W4_CONTROLLED_TESTS.md"
+                                       },
+                                       {
+                                           "label":  "High acceptance",
+                                           "href":  "handoffs/W4_CONTROLLED_NATIVE_REVIEW.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-47",
@@ -2241,7 +2268,7 @@
                                             "W4-45",
                                             "W4-46"
                                         ],
-                         "summary":  "Independent worktrees for canonical cases, runner and reporting now exist. Coordinator 09f4079 freezes their interfaces and ownership. Tooling development is underway separately from native correction; no completed experiment is claimed. Actual twelve-case execution still requires the accepted controlled runtime and an assigned resource slot.",
+                         "summary":  "The native prerequisite is accepted and pinned MSVC/clang executables are available through the runtime handoff. Separate canonical generation, evidence runner and report tooling has progressed in isolated external branches; its latest handoff and storage-policy changes need host review. Native tests verified all twelve depth-1 trajectories, but experiment receipts, final reports and full fine-depth refinement acceptance remain separate and open.",
                          "gate":  "Actual cases, complete accounting/replay evidence and depth-4/5 metric and direction verdicts are independently reviewed. Controlled results do not replace the original empirical BIO matrix."
                      }
                  ]
