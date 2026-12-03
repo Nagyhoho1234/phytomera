@@ -8,6 +8,7 @@
 
 #include "cropsim/foundation/build_info.hpp"
 #include "cropsim/sim/w4_plant.hpp"
+#include "w4_controlled_detail.hpp"
 
 namespace cropsim::sim::w4_plant_v1 {
 namespace detail {
@@ -532,6 +533,14 @@ Json resolved_parameters(const Scenario& scenario) {
 }
 
 } // namespace
+
+namespace detail {
+
+Json state_json(const State& state) { return write_state(state); }
+Json diagnostics_json(const DayDiagnostics& day) { return write_diagnostics(day); }
+Json resolved_parameters_json(const Scenario& scenario) { return resolved_parameters(scenario); }
+
+} // namespace detail
 
 Scenario parse_scenario(const Json& document) {
   const Record root{document, ""};
