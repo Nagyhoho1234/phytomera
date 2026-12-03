@@ -1,8 +1,24 @@
 ﻿# W4-37 plant and W4-38 method-control review
 
-## Initial decision
+## Final independent decision
 
-Hold W4-37 source `d78157a70de7c22f0ab06784af9d338a1e8da6eb` for one correction in the public typed day transaction. W4-38 has independent three-day controls for all twelve software cases. Its final disposition awaits the verifier's integrated matrix. Biological calibration, promotion, and the twelve BIO cases remain separate decisions.
+Accept W4-37 corrected source `eacdaa2788df10fcd69fe3d8251fa84eaa64422b` and W4-38's twelve software controls on integrated verifier revision `503500591124280a19e5a4fe34ea9bf4d273f5d0`. The two revisions have identical core, CLI and C API source trees. The topology defect in the original candidate is closed. Verifier handoff `870d535e5e81f638e84727e1353941f2d3485c39` records the tested binaries, commands and evidence. [Independent matrix](W4_PLANT_TESTS.md)
+
+The repair derives each axis cursor from the issued contiguous stem chain. A main segment must attach to its predecessor and a first branch segment to the declared insertion stem. The validator also checks inherited local rank, axis and attachment order, unique sibling slots, all expected foliage and support positions, and fruit parent/slot identity. Tombstoned foliage still occupies its issued slot. Both boundaries validate graph structure, and opening validation precedes management. The coherent root-only control retains zero emitting area. The six independently committed corruption cases at `506f42a3e047d66b877bbf924a371983593beebf` and `e146b5b1d8c95ef029ce4b94945764a9c06a2d52` each preserve the submitted state when a valid prune follows the malformed opening.
+
+| Final verification | Result |
+|---|---|
+| MSVC Release and clang-cl Release, complete native suites | 168/168 passed on each. Each included the typed corrections, CTL cases, new plant CLI and retained profiles. |
+| MSVC Debug AddressSanitizer, selected native and CLI cases | 59/59 passed in 223.21 s with no reported sanitizer finding. |
+| Python against the final installed native DLL | 420 passed, zero skipped. |
+| Twelve CTL cells | Each Release build passed 4,870 assertions across the twelve cells and their contrasts. The focused plant and prior research checks separately passed 92,494 assertions across 44 cases per Release build. |
+| Legacy outputs and exports | All 1,572 frozen legacy hashes across nine trajectories and the 27 named crop/variant cases passed. F/B/S day-50 mesh and LiDAR PLY bytes matched the baseline. Both prior fixed-inventory modes preserved snapshots, ledgers and hashes. All 93 DLL export names and ordinals matched, including 45 `cs_` names. |
+
+I invoked the corrected, clean MSVC CLI on the named 80-day scenario and compared stdout to the stored bundle. I independently checked cumulative substrate and the five structural-class identities on all 81 frames. The whole bundle has SHA-256 `52a5535b105547b87d6420fd4985820874b5b521563c3383ce2d10ba034c6857`. Verifier cut points 0, 25, 64 and 80 matched the whole run byte for byte. Prescribed replay matched resolved biological states, emitted rows and ledgers. The final state held 109 attached organs among 121 issued, with 64 issued fruits and 17 ripe. The area/light and fruit-load mechanisms qualify as a bounded structural research experiment. The twelve BIO cases remain held pending compatible source calibration, matched biological inputs and outcomes.
+
+## Initial review record
+
+I held source `d78157a70de7c22f0ab06784af9d338a1e8da6eb` for one correction in the public typed day transaction. The findings below document the original source and the evidence available before the correction.
 
 ## Typed graph integrity
 
@@ -27,4 +43,4 @@ Check these invariants before opening management or light, as well as on the clo
 - For W4-38, compared design `9c7e4dd02295e67f6b54c5adb188e8d691a37bb7` and admission `b0dc6bf53ea55a143fe024a99942bacf5030336a` with CTL fixture/harness `167ab9eca6549f75f4a778790a5d03febcc12aa6`. S0 runs a real controlled legacy S step and checks raw reference and shade gDM against the analytic dose and optical expression before applying their dimensionless ratio to the independent reference CH2O. D0 is headroom on shared synthetic targets, D1 expires unfilled increments. Native D1S1 exercises all checkpoint cuts for each treatment. SHA halves the legacy source but leaves the saturated synthetic S1 source fixed. These prescribed tests establish software responses only.
 - The original combined verifier tip `111ed92a6162b103dddcf697ef2bcf801a052d3b` had two test failures. Test-only fix `0cbe18c99f4690c3018955dcf29bc6c5668acda8` passes exact native registry areas from a discarded cold geometry probe while separately checking analytical area. Test-only fix `1e4ed10c7878373364b3316d97bd0f65d441e7cb` reads the existing between-treatment contrast group. The resulting recorded MSVC focused checks passed 75,367 assertions across nine plant cases and 4,870 across the twelve-cell CTL harness. Those checks predate the new corruption cases.
 
-This changing-inventory experiment uses a declared leaf-only scene and literature-derived and chosen coefficients. Its arithmetic and calendar controls do not establish original publication-run reproduction, calibrated yield, fruit water transport or sugar composition. The remaining decision requires repaired source, passing corruption regressions, and exact integrated verification evidence.
+This changing-inventory experiment uses a declared leaf-only scene and literature-derived and chosen coefficients. Its arithmetic and calendar controls do not establish original publication-run reproduction, calibrated yield, fruit water transport or sugar composition. The final matrix and correction above close the native software gate.
