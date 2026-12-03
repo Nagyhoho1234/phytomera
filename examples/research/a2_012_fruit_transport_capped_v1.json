@@ -1,0 +1,30 @@
+{
+  "experiment_id": "a2-012/conditional-fruit-transport/1",
+  "forcing_id": "synthetic-piecewise-constant",
+  "start_minute": 0,
+  "end_minute": 60,
+  "opening": {
+    "water_g": 0.8,
+    "retained_carbohydrate_origin_carbon_umol_c": 100,
+    "provenance": "[D] Synthetic opening water and carbon inventories"
+  },
+  "parameters": {"active_b": 0.9799},
+  "climate": {
+    "temperature_c": {"unit":"degC","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":21},{"minute":60,"value":21}]},
+    "sap_sucrose_mass_fraction": {"unit":"g_sucrose/g_sap","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":0.08},{"minute":60,"value":0.08}]},
+    "xylem_potential_mpa": {"unit":"MPa","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":2},{"minute":60,"value":2}]},
+    "ambient_relative_humidity": {"unit":"1","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":0.75},{"minute":60,"value":0.75}]},
+    "saturation_vapour_pressure_pa": {"unit":"Pa","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":1000},{"minute":60,"value":1000}]}
+  },
+  "tissue": {
+    "prescribed_fresh_mass_g": {"unit":"g_FW/fruit","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":1},{"minute":60,"value":1}]},
+    "skin_area_cm2": {"unit":"cm2/fruit","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":1},{"minute":60,"value":1}]},
+    "fruit_turgor_mpa": {"unit":"MPa","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":0},{"minute":60,"value":0}]},
+    "fruit_osmotic_mpa": {"unit":"MPa","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":0},{"minute":60,"value":0}]},
+    "phloem_osmotic_mpa": {"unit":"MPa","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":0},{"minute":60,"value":0}]},
+    "receiving_sucrose_mass_fraction": {"unit":"g_sucrose/g_solution","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":0.01},{"minute":60,"value":0.01}]},
+    "maintenance_umol_c_per_min": {"unit":"umol_C/fruit/min","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":0.1},{"minute":60,"value":0.1}]},
+    "growth_umol_c_per_min": {"unit":"umol_C/fruit/min","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":0.02},{"minute":60,"value":0.02}]},
+    "respiratory_water_g_per_min": {"unit":"g_water/fruit/min","provenance":"[D] Prescribed synthetic transport demonstration","knots":[{"minute":0,"value":0},{"minute":60,"value":0}]}
+  }
+}

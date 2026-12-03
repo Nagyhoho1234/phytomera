@@ -1,0 +1,231 @@
+{
+  "experiment_id": "a2-012/conditional-fruit-transport/1",
+  "forcing_id": "synthetic-piecewise-constant",
+  "start_minute": 1439,
+  "end_minute": 1441,
+  "opening": {
+    "water_g": 0.42,
+    "retained_carbohydrate_origin_carbon_umol_c": 27,
+    "provenance": "[D] Controlled opening inventories"
+  },
+  "parameters": {
+    "active_b": 0
+  },
+  "controls": {
+    "max_step_min": 1,
+    "absolute_tolerance": 1e-10,
+    "relative_tolerance": 1e-08
+  },
+  "climate": {
+    "temperature_c": {
+      "unit": "degC",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 0,
+          "value": 21
+        },
+        {
+          "minute": 1441,
+          "value": 21
+        }
+      ]
+    },
+    "sap_sucrose_mass_fraction": {
+      "unit": "g_sucrose/g_sap",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 0.08
+        },
+        {
+          "minute": 1441,
+          "value": 0.08
+        }
+      ]
+    },
+    "xylem_potential_mpa": {
+      "unit": "MPa",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 2
+        },
+        {
+          "minute": 1440.25,
+          "value": -0.5
+        },
+        {
+          "minute": 1441,
+          "value": -0.5
+        }
+      ]
+    },
+    "ambient_relative_humidity": {
+      "unit": "1",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 0.75
+        },
+        {
+          "minute": 1441,
+          "value": 0.75
+        }
+      ]
+    },
+    "saturation_vapour_pressure_pa": {
+      "unit": "Pa",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 1000
+        },
+        {
+          "minute": 1441,
+          "value": 1000
+        }
+      ]
+    }
+  },
+  "tissue": {
+    "prescribed_fresh_mass_g": {
+      "unit": "g_FW/fruit",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 1
+        },
+        {
+          "minute": 1441,
+          "value": 1
+        }
+      ]
+    },
+    "skin_area_cm2": {
+      "unit": "cm2/fruit",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 1
+        },
+        {
+          "minute": 1441,
+          "value": 1
+        }
+      ]
+    },
+    "fruit_turgor_mpa": {
+      "unit": "MPa",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 0
+        },
+        {
+          "minute": 1441,
+          "value": 0
+        }
+      ]
+    },
+    "fruit_osmotic_mpa": {
+      "unit": "MPa",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 0.4
+        },
+        {
+          "minute": 1441,
+          "value": 0.4
+        }
+      ]
+    },
+    "phloem_osmotic_mpa": {
+      "unit": "MPa",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 0.4
+        },
+        {
+          "minute": 1441,
+          "value": 0.4
+        }
+      ]
+    },
+    "receiving_sucrose_mass_fraction": {
+      "unit": "g_sucrose/g_solution",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 0.08
+        },
+        {
+          "minute": 1440.25,
+          "value": 0.04
+        },
+        {
+          "minute": 1441,
+          "value": 0.04
+        }
+      ]
+    },
+    "maintenance_umol_c_per_min": {
+      "unit": "umol_C/fruit/min",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 1
+        },
+        {
+          "minute": 1440.5,
+          "value": 2
+        },
+        {
+          "minute": 1441,
+          "value": 2
+        }
+      ]
+    },
+    "growth_umol_c_per_min": {
+      "unit": "umol_C/fruit/min",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 0.25
+        },
+        {
+          "minute": 1441,
+          "value": 0.25
+        }
+      ]
+    },
+    "respiratory_water_g_per_min": {
+      "unit": "g_water/fruit/min",
+      "provenance": "[D] Independent prescribed partial-day transport control",
+      "knots": [
+        {
+          "minute": 1439,
+          "value": 2e-06
+        },
+        {
+          "minute": 1441,
+          "value": 0.1
+        }
+      ]
+    }
+  }
+}
