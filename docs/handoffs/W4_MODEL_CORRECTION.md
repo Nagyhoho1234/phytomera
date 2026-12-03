@@ -44,3 +44,19 @@ Agent B's complete reviewed branch `046b1f4` was clean-merged at `aa5f6669f61d45
 The Git diff from the initiation base is empty for native code, crop data, Unity, existing tests and the frozen public-validation code/examples. Measured total DW is an assay output; it does not redefine structural substrate or Agent B's conserved carbon/water pools. Research release `061f513`, native producer `93eee1d`, rollback `a18507a`, F/B/S defaults, saved runs, ignored evidence, installed binaries, retained datasets and older worktrees are preserved. No Unity release, depth campaign, exact-author-run or BIO promotion was launched.
 
 The report has 53 verified artifact pins, 20 candidate/comparator records, 75 assessments, 2,358 metrics and 3,536 report residual views. Repeated selected-policy, estimator, comparator and sensitivity views reuse underlying assays; they are not independent observations. All 40 HTML links resolve. HTML SHA-256 is ae050d25396c7907d6d39dd9aed6a014a39b14e764ede6fdf85073a25b19c94e. The evidence, scores, residuals and custody hashes are in the separate final review tables.
+
+## Final integrator receipt
+
+Root independently ran the delegated integrated runner on clean revision `1f97df052770563c3767aaa41b8bbf191b177fb6`: **133 passed, zero skips, 23.180 seconds**. Root also reran both read-only report checks, regenerated the envelope and four rendered files into fresh scratch paths, checked all artifact and candidate pins and all 3,536 operand/source-locator views, and reproduced B's three payloads byte for byte. Roadmap generation/check and Git whitespace checks passed. The protected native/crop/Unity/existing-test/frozen-study paths still have no diff against `167f613`.
+
+The original reviewed author/reviewer commits are retained as ancestors through history-only merge `1f97df0`, including the candidate code/result, contract/exposure, review and earlier renderer guard pins. The merge's before/after tree was identical: `5ab8ee89394499200500a17fdca35e7207f155e9`. All fourteen audited evidence tips plus report/code pins are ancestral. A normal non-shallow clone of main therefore retains the Git objects required for report replay; the external immutable datasets must still be restored at the declared roots. No old branch or worktree was removed.
+
+Root logs are under `E:/cropsim_wt/model-correction/out/model-correction-final/`:
+
+| Receipt | SHA-256 |
+|---|---|
+| `root-integrated-1f97df0.log` | `401f219bc6206e9e4a011f46c9cb98fb760f7ef8bf5d80b5c757003c9cdbd27f` |
+| `root-publication-1f97df0.log` | `b194eec76a7881abb6b502453b23f3fabe25a098bd05d9663bb668a4d06a5b53` |
+| `root-full-fruit-1f97df0.log` | `f363e2835f30ad87995fff78167558ae7e28c844d085308df3caca09a807f363` |
+
+The final receipt changes orchestration documentation only; tested implementation and report bytes remain unchanged. The final main pointer and both teams' integration disposition are recorded in `E:/cropsim_coordination/model-correction-status.md`. All delegated jobs completed; no native, Unity or campaign job remains assigned.
