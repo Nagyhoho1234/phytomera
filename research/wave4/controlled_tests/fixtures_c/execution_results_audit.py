@@ -8,6 +8,8 @@ import json
 import math
 import sys
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
@@ -695,7 +697,33 @@ def check_descriptive_comparison(coarse_path, report_root, report):
     return {"matched_endpoint_and_contrast_changes": matched, "event_changes_by_case": dict(changes)}
 
 
-def execute(manifest_path, report_root, pilot, artifact_root=None, depth=1, coarse_report=None):
+def audit_case(root, case_id, run_group, report_events, depth, reference=None):
+    global CONTEXT
+    CONTEXT = case_id
+    archives = Archives(root)
+    require(all(run["status"] == "completed" and run["validation"]["status"] == "valid"
+                and run["committed_day"] == run["target_day"] and run["process"]["exit_code"] == 0 for run in run_group),
+            "case receipt failed or remained unavailable")
+    direct, = [run for run in run_group if run["mode"] == "direct"]
+    scenario = direct["artifacts"]["scenario"]
+    ar = safe_path(direct.get("_original_artifact_root", root), scenario["path"])
+    require(file_hash(ar) == scenario["sha256"] == direct["input_raw_sha256"],
+            "direct original input differs from archived input")
+    bundle = archives.records(direct)
+    require(read_json(ar) == bundle["scenario"], "embedded native input differs from archived input")
+    daily, event_days = trajectory(bundle, direct, archives.days(direct))
+    count = check_events(report_events, bundle, case_id, depth, event_days)
+    controls = check_controls(bundle, direct, run_group, archives, {run["run_id"]: run for run in run_group})
+    ref_result, removal = None, None
+    if "-REF-" in case_id:
+        ref, = [run for run in run_group if run["mode"] == "preflight"]
+        ref_result = preflight(bundle, ref, archives, event_days)
+    elif "-LOD-" in case_id:
+        removal = load_export(bundle, reference, event_days)
+    return daily, count, controls, ref_result, removal, set(archives.verified)
+
+
+def execute(manifest_path, report_root, pilot, artifact_root=None, depth=1, coarse_report=None, workers=1):
     global CONTEXT
     root = artifact_root.resolve() if artifact_root else manifest_path.resolve().parent
     CONTEXT = str(root)
@@ -723,31 +751,29 @@ def execute(manifest_path, report_root, pilot, artifact_root=None, depth=1, coar
     require(measured == wanted, f"direct case coverage differs: {sorted(measured)}")
     if not pilot:
         require(planned == 0, "matrix still includes planned receipts")
-    archives = Archives(root)
+    verified_archives = set()
     event_count, days_by_case, refs, removals, controls = 0, {}, {}, {}, Counter()
-    for case_id in sorted(wanted, key=lambda identifier: ("-LOD-" in identifier, identifier)):
-        CONTEXT = case_id
-        run_group = [run for run in receipts.values() if run["case_id"] == case_id]
-        require(all(run["status"] == "completed" and run["validation"]["status"] == "valid"
-                    and run["committed_day"] == run["target_day"] and run["process"]["exit_code"] == 0 for run in run_group),
-                "case receipt failed or remained unavailable")
-        direct, = [run for run in run_group if run["mode"] == "direct"]
-        scenario = direct["artifacts"]["scenario"]
-        ar = safe_path(direct.get("_original_artifact_root", root), scenario["path"])
-        require(file_hash(ar) == scenario["sha256"] == direct["input_raw_sha256"],
-                "direct original input differs from archived input")
-        bundle = archives.records(direct)
-        require(read_json(ar) == bundle["scenario"], "embedded native input differs from archived input")
-        days_by_case[case_id], event_days = trajectory(bundle, direct, archives.days(direct))
-        event_count += check_events(report["events"], bundle, case_id, depth, event_days)
-        crossed = check_controls(bundle, direct, run_group, archives, receipts)
-        controls.update(crossed)
-        if "-REF-" in case_id:
-            ref, = [run for run in run_group if run["mode"] == "preflight"]
-            refs[case_id] = preflight(bundle, ref, archives, event_days)
-        elif "-LOD-" in case_id:
-            removals[case_id] = load_export(bundle, refs[case_id.replace("-LOD-", "-REF-")], event_days)
-        del bundle
+    groups = [{case_id: [run for run in receipts.values() if run["case_id"] == case_id]
+               for case_id in sorted(wanted) if ("-LOD-" in case_id) == loads} for loads in (False, True)]
+    with ProcessPoolExecutor(max_workers=workers) if workers > 1 else nullcontext() as pool:
+        for group in groups:
+            pending = {}
+            for case_id, runs in group.items():
+                reference = refs.get(case_id.replace("-LOD-", "-REF-"))
+                require("-LOD-" not in case_id or reference is not None, "corresponding REF preflight is absent")
+                events = [row for row in report["events"] if row["case_id"] == case_id and row["depth"] == depth]
+                args = (root, case_id, runs, events, depth, reference)
+                pending[case_id] = pool.submit(audit_case, *args) if pool else audit_case(*args)
+            for case_id, result in pending.items():
+                daily, count, checks, preflight_record, removal, archives = result.result() if pool else result
+                days_by_case[case_id] = daily
+                event_count += count
+                controls.update(checks)
+                verified_archives.update(archives)
+                if preflight_record is not None:
+                    refs[case_id] = preflight_record
+                if removal is not None:
+                    removals[case_id] = removal
     CONTEXT = "actual report artifacts"
     require(controls["plant-v1"] == (1 if pilot else 3), "matched D1S1 plant-v1 parity is incomplete")
     if manifest["cross_build"] is not None:
@@ -758,7 +784,7 @@ def execute(manifest_path, report_root, pilot, artifact_root=None, depth=1, coar
     return {"synthetic": False, "depth": depth, "cases": sorted(wanted), "daily_rows": sum(map(len, days_by_case.values())),
             "event_rows": event_count, "endpoint_checks": 47 * len(wanted), "signed_contrast_checks": effect_count,
             "receipt_counts": dict(Counter(run["mode"] for run in receipts.values())), "planned_receipts": planned,
-            "same_build_plant_and_cross_checks": dict(controls), "unique_verified_archives": len(archives.verified),
+            "same_build_plant_and_cross_checks": dict(controls), "unique_verified_archives": len(verified_archives),
             "preflights": {key: {k: v for k, v in record.items() if k != "prefix"} for key, record in refs.items()},
             "thinning": removals, "unresolved_depth45_pairs": len(report["refinement"]),
             "descriptive_depth1_to_depth4": descriptive,
@@ -774,9 +800,12 @@ def main():
     parser.add_argument("--pilot", action="store_true", help="audit only the initial complete REF-D1S1 recipe")
     parser.add_argument("--depth", type=int, choices=(1, 4), default=1)
     parser.add_argument("--coarse-report", type=Path, help="archived depth-1 report.json")
+    parser.add_argument("--workers", type=int, default=1, help="parallel read-only case audits")
     args = parser.parse_args()
+    require(1 <= args.workers <= 61, "audit worker count must be between 1 and 61")
     require(not args.out.exists(), "audit output already exists")
-    findings = execute(args.manifest, args.report, args.pilot, args.artifact_root, args.depth, args.coarse_report)
+    findings = execute(args.manifest, args.report, args.pilot, args.artifact_root, args.depth,
+                       args.coarse_report, args.workers)
     with args.out.open("x", encoding="utf-8") as file:
         json.dump(findings, file, indent=2, allow_nan=False)
         file.write("\n")

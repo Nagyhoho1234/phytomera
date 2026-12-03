@@ -12,6 +12,8 @@ import os
 import re
 import zlib
 from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from contextlib import nullcontext
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
@@ -148,7 +150,7 @@ def receipt_path(root, relative):
     return candidate
 
 
-def checked_artifacts(root, receipt, verified_archives=None):
+def checked_artifacts(root, receipt, verified_archives=None, archive_executor=None, archive_checks=None):
     if verified_archives is None:
         verified_archives = {}
     paths = {}
@@ -172,10 +174,20 @@ def checked_artifacts(root, receipt, verified_archives=None):
             need(record["path"] == f"archives/{raw_sha}.csrun.gz", f"noncanonical path for {role} archive")
             fingerprint = stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino, stat.st_size
             identity = json.dumps(record, sort_keys=True, allow_nan=False)
-            if verified_archives.get(path) != (fingerprint, identity):
+            cached = verified_archives.get(path)
+            if cached is None or cached[:2] != (fingerprint, identity):
                 from controlled_runner import verify_bundle_archive
-                verify_bundle_archive(path, record)
-                verified_archives[path] = fingerprint, identity
+                future = None
+                if archive_executor:
+                    future = archive_executor.submit(verify_bundle_archive, path, record)
+                else:
+                    verify_bundle_archive(path, record)
+                cached = verified_archives[path] = fingerprint, identity, future
+            if cached[2] is not None:
+                if archive_checks is None:
+                    cached[2].result()
+                else:
+                    archive_checks.append(cached[2])
         else:
             need("raw_sha256" not in record and "raw_size_bytes" not in record,
                  f"unexpected archived raw identity for {role} artifact")
@@ -791,7 +803,8 @@ def effective_status(receipt):
     return "inconclusive"
 
 
-def validate_receipt(receipt, manifest, descriptors, root, verified_archives=None):
+def validate_receipt(receipt, manifest, descriptors, root, verified_archives=None, archive_executor=None,
+                     archive_checks=None):
     status = effective_status(receipt)
     need(receipt["schema_version"] == "controlled-run-receipt-1", "unknown receipt schema")
     need(type(receipt["synthetic"]) is bool and receipt["synthetic"] == manifest["synthetic"],
@@ -802,7 +815,7 @@ def validate_receipt(receipt, manifest, descriptors, root, verified_archives=Non
          "receipt case/input identity mismatch")
     build = manifest.get("cross_build") if receipt["mode"] == "cross-compiler" else manifest.get("build")
     need(build_identity(receipt["build"]) == build_identity(build), "receipt build differs from experiment")
-    paths = checked_artifacts(root, receipt, verified_archives)
+    paths = checked_artifacts(root, receipt, verified_archives, archive_executor, archive_checks)
     if status == "valid":
         need(receipt["mode"] in ("direct", "preflight", "repeat", "checkpoint", "continuation", "noop",
                                  "plant-v1", "cross-compiler"), "unknown run mode")
@@ -837,14 +850,30 @@ def same_plan(actual, expected):
             need(actual.get(key) == expected[key], f"receipt differs from its plan: {key}")
 
 
-def receipt_index(manifest, descriptors, root):
+def audit_receipt_bundle(receipt, bundle_path, scenario_path):
+    scenario = load_small(scenario_path)
+    audit = audit_bundle(bundle_path, receipt, scenario, scenario_path=scenario_path)
+    if receipt["mode"] == "preflight":
+        need(audit["load_preflight"]["valid"], "preflight fruit 34 lineage or stock failed")
+    return audit
+
+
+def receipt_index(manifest, descriptors, root, audit_workers=1):
     """Report each planned run, including missing and malformed receipts."""
+    need(type(audit_workers) is int and 1 <= audit_workers <= 61, "audit worker count must be between 1 and 61")
+    with ThreadPoolExecutor(max_workers=audit_workers) if audit_workers > 1 else nullcontext() as archive_pool:
+        return index_receipts(manifest, descriptors, root, audit_workers, archive_pool)
+
+
+def index_receipts(manifest, descriptors, root, audit_workers, archive_pool):
     plan = manifest.get("plan", [])
     expected = {item["run_id"]: item for item in plan}
     need(len(expected) == len(plan), "duplicate run ID in plan")
     results = {}
     unmatched = []
     verified_archives = {}
+    archive_checkpoints = {}
+    bundle_jobs = {}
     for index, entry in enumerate(manifest["runs"]):
         fallback = plan[index] if index < len(plan) else {}
         run = dict(entry) if isinstance(entry, dict) else dict(fallback)
@@ -875,15 +904,14 @@ def receipt_index(manifest, descriptors, root):
                     need(artifact_root.is_dir() and path.is_relative_to(artifact_root),
                          "aggregate receipt lies outside its original artifact root")
                     run["artifact_root"] = relative_root
-                status, paths = validate_receipt(receipt, manifest, descriptors, artifact_root, verified_archives)
+                checks = []
+                archive_checkpoints.setdefault(receipt["run_id"], []).append(checks)
+                status, paths = validate_receipt(receipt, manifest, descriptors, artifact_root, verified_archives,
+                                                 archive_pool, checks)
                 run["audit_status"] = status
+                run["audit_scope"] = "receipt and artifacts"
                 if status == "valid" and receipt["mode"] in ("direct", "preflight"):
-                    scenario = load_small(paths["scenario"])
-                    run["bundle_audit"] = audit_bundle(paths["bundle"], receipt, scenario,
-                                                       scenario_path=paths["scenario"])
-                    if receipt["mode"] == "preflight":
-                        need(run["bundle_audit"]["load_preflight"]["valid"], "preflight fruit 34 lineage or stock failed")
-                run["audit_scope"] = "bundle accounting and artifacts" if "bundle_audit" in run else "receipt and artifacts"
+                    bundle_jobs[receipt["run_id"]] = (receipt, paths["bundle"], paths["scenario"])
             else:
                 need(isinstance(entry, dict) and entry["status"] == "planned", "unexpected planned run entry")
                 if expected:
@@ -910,6 +938,26 @@ def receipt_index(manifest, descriptors, root):
     for run_id, descriptor in expected.items():
         results.setdefault(run_id, dict(descriptor, receipt_path=None, audit_error=None,
                                         audit_status="inconclusive"))
+    for run_id, checkpoint_groups in archive_checkpoints.items():
+        run = results.get(run_id)
+        if run is None:
+            continue
+        try:
+            for checks in checkpoint_groups:
+                for future in checks:
+                    future.result()
+        except (EOFError, OSError, KeyError, TypeError, ValueError, OverflowError, zlib.error) as error:
+            run.update(audit_status="invalid", audit_error=str(error))
+    audits = {run_id: job for run_id, job in bundle_jobs.items() if results[run_id]["audit_status"] == "valid"}
+    with ProcessPoolExecutor(max_workers=audit_workers) if audit_workers > 1 and audits else nullcontext() as pool:
+        pending = {run_id: pool.submit(audit_receipt_bundle, *job) for run_id, job in audits.items()} if pool else {}
+        for run_id, job in audits.items():
+            run = results[run_id]
+            try:
+                run["bundle_audit"] = pending[run_id].result() if pool else audit_receipt_bundle(*job)
+                run["audit_scope"] = "bundle accounting and artifacts"
+            except (EOFError, OSError, KeyError, TypeError, ValueError, OverflowError, zlib.error) as error:
+                run.update(audit_status="invalid", audit_error=str(error))
     check_exact_replays(results)
     return results, unmatched
 
@@ -1474,7 +1522,7 @@ def publish_report(report, root, output):
             path.rename(output / path.name)
 
 
-def build_report(manifest_path, output, coarse_report_path=None):
+def build_report(manifest_path, output, coarse_report_path=None, audit_workers=1):
     path = Path(manifest_path).resolve(strict=True)
     manifest = load_small(path)
     need(manifest["schema_version"] == "controlled-experiment-1" and type(manifest["synthetic"]) is bool,
@@ -1490,7 +1538,7 @@ def build_report(manifest_path, output, coarse_report_path=None):
     root = path.parent
     output = Path(output)
     need(not output.exists() and not output.is_symlink(), "report output root already exists")
-    runs, unmatched = receipt_index(manifest, descriptors, root)
+    runs, unmatched = receipt_index(manifest, descriptors, root, audit_workers)
     synthetic = manifest["synthetic"]
     cells = cell_index(runs, descriptors, synthetic)
     report = assemble_report(cells, runs, synthetic, manifest.get("build"), manifest.get("cross_build"), unmatched)
@@ -1508,9 +1556,10 @@ def main(argv=None):
     parser.add_argument("--manifest", type=Path, required=True, help="controlled experiment manifest")
     parser.add_argument("--out", type=Path, required=True, help="new report directory")
     parser.add_argument("--coarse-report", type=Path, help="depth-1 report.json for descriptive depth comparison")
+    parser.add_argument("--audit-workers", type=int, default=1, help="parallel archive checks and bundle audits")
     args = parser.parse_args(argv)
     try:
-        report = build_report(args.manifest, args.out, args.coarse_report)
+        report = build_report(args.manifest, args.out, args.coarse_report, args.audit_workers)
     except (EvidenceError, OSError, KeyError, TypeError, ValueError, OverflowError) as error:
         parser.error(str(error))
     label = "experiment evidence report" if has_completed_bundle(report) else "coverage report"
