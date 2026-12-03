@@ -3,6 +3,7 @@
 import argparse
 import ctypes
 import gzip
+import hashlib
 import json
 import mmap
 import os
@@ -10,6 +11,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
+import zipfile
 
 import verify_research_visuals as visual
 import verify_w4_research_viewer as prior
@@ -295,12 +297,38 @@ def verify_projection(fixtures, exports):
     prior.write_json(exports / "projection-verdict.json", summary)
 
 
+def archive_package(package, destination):
+    observed = verify_layout(package)
+    identities = prior.payload_identity(package)
+    manifest_path = package / prior.PACKAGE_MANIFEST
+    identities[prior.PACKAGE_MANIFEST] = {
+        "sha256": prior.file_sha256(manifest_path), "size_bytes": manifest_path.stat().st_size,
+    }
+    prefix = package.name + "/"
+    with zipfile.ZipFile(destination, "x", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        for relative in sorted(identities):
+            archive.write(package / relative, prefix + relative)
+    with zipfile.ZipFile(destination) as archive:
+        prior.require(sorted(archive.namelist()) == [prefix + relative for relative in sorted(identities)],
+                      "Released ZIP file names differ from the manifest")
+        for relative, expected in identities.items():
+            member = prefix + relative
+            with archive.open(member) as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            prior.require(digest == expected["sha256"] and archive.getinfo(member).file_size == expected["size_bytes"],
+                          f"Released ZIP payload mismatch for {member}")
+    observed["archive"] = {"path": str(destination), "sha256": prior.file_sha256(destination),
+                           "size_bytes": destination.stat().st_size}
+    prior.write_json(destination.parent / "shipping-identity.json", observed)
+    return observed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     for name, parameters in (("stage", ("package", "revision")), ("prepare", ("output", "archive")),
                              ("verify", ("package", "fixtures", "output")),
-                             ("projection", ("fixtures", "exports"))):
+                             ("projection", ("fixtures", "exports")), ("zip", ("package", "destination"))):
         action = actions.add_parser(name)
         for param in parameters:
             action.add_argument(f"--{param}", required=True, type=str if param == "revision" else Path)
@@ -311,8 +339,10 @@ def main():
         prepare(args.output.resolve(), args.archive.resolve())
     elif args.action == "verify":
         verify(args.package.resolve(), args.fixtures.resolve(), args.output.resolve())
-    else:
+    elif args.action == "projection":
         verify_projection(args.fixtures.resolve(), args.exports.resolve())
+    else:
+        print(archive_package(args.package.resolve(), args.destination.resolve()))
 
 
 if __name__ == "__main__":
