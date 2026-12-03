@@ -210,6 +210,13 @@ namespace CropSim.Editor
             if (!string.IsNullOrEmpty(executionFixtures))
                 foreach (var frame in ExerciseExecution(output, executionFixtures, document, settings))
                     yield return frame;
+            string workflowFixtures = SimulationController.Arg("-researchWorkflowFixtures");
+            if (!string.IsNullOrEmpty(workflowFixtures))
+            {
+                using var journey = ResearchWorkflowAcceptanceProbe.Exercise("journey", controller.OutputDirectory,
+                    workflowFixtures, requireBundledStartup: false);
+                while (journey.MoveNext()) yield return journey.Current;
+            }
             Object.Destroy(settings);
         }
 

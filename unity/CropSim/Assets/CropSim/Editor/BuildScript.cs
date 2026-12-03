@@ -80,6 +80,9 @@ namespace CropSim.Editor
             Directory.CreateDirectory(examples);
             foreach (string file in new[] { "w4_plant_v1.json", "w4_controlled_v1.json" })
                 File.Copy(Path.Combine(NativePaths.RepoRoot, "examples", "research", file), Path.Combine(examples, file), true);
+            const string catalog = "controlled-catalog";
+            CopyDirectory(Path.Combine(NativePaths.RepoRoot, "examples", "research", catalog),
+                Path.Combine(examples, catalog));
             const string demo = "ctrlplant-ref-d1s1-dat80-depth1.csrun.gz";
             File.Copy(Path.Combine(NativePaths.RepoRoot, "tests", "data", "single_plant", "research", demo),
                 Path.Combine(examples, demo), true);

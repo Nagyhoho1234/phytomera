@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 import zipfile
 
@@ -25,6 +26,16 @@ FINE_STORED = "bc5631f52381880530131e81ca4882817ec155b2377ad5597aa731dfcf1d490f"
 FINE_RAW = "25e26893f9131c1e6834d5c4022a918cca8c51f50e9fed1ea78104861cc9d4e1"
 CHUNK = 1024 * 1024
 EXAMPLES = ("w4_plant_v1.json", "w4_controlled_v1.json")
+CATALOG = Path("examples/research/controlled-catalog")
+CATALOG_MANIFEST_SHA = "7d48a9734658b4cf4cd4964855f1c2c86a9e3ecc6510260120c195496ee7698e"
+
+
+def verify_catalog(package):
+    source = prior.payload_identity(CATALOG)
+    copied = prior.payload_identity(package / CATALOG)
+    prior.require(len(source) == 37 and copied == source, "Packaged catalog does not match all 36 frozen presets")
+    prior.require(copied["manifest.json"]["sha256"] == CATALOG_MANIFEST_SHA, "Frozen catalog manifest mismatch")
+    return copied
 
 
 def verify_layout(package):
@@ -36,6 +47,8 @@ def verify_layout(package):
         relative = Path("examples/research") / filename
         prior.require(prior.file_sha256(package / relative) == prior.file_sha256(relative),
                       f"Packaged scenario differs from source {relative}")
+    if (package / CATALOG).exists():
+        observed["controlled_catalog"] = verify_catalog(package)
     package_identity = prior.read_json(package / "research-native/RUNTIME_SHA256.json")
     prior.require(package_identity == {
         "tested_revision": TESTED_NATIVE, "reported_revision": "93eee1d7aa49", "compiler": "msvc 19.51.36263.0",
@@ -46,7 +59,18 @@ def verify_layout(package):
 
 def stage(package, revision, support):
     prior.require(not support.is_relative_to(package), "Build support must be outside the shipping directory")
+    workflow_package = (package / CATALOG).exists()
+    if workflow_package or CATALOG.exists():
+        verify_catalog(package)
     support.mkdir(parents=True, exist_ok=False)
+    if workflow_package:
+        regenerated = support / "regenerated-controlled-catalog"
+        command = [sys.executable, "research/wave4/controlled_cases.py", "--base", "examples/research/w4_plant_v1.json",
+                   "--out", str(regenerated)]
+        with (support / "controlled-catalog-generation.log").open("wb") as diagnostics:
+            subprocess.run(command, stdout=diagnostics, stderr=subprocess.STDOUT, check=True, timeout=60)
+        prior.require(prior.payload_identity(regenerated) == verify_catalog(package),
+                      "Catalog regeneration from the pinned base differs from the stage")
     for relative in (
         "CropSim_BackUpThisFolder_ButDontShipItWithYourGame",
         "CropSim_BurstDebugInformation_DoNotShip",
@@ -75,6 +99,21 @@ Use **Import settings** to load an existing bundle into either slot. The importe
 accepts raw JSON up to 3 GiB and gzip up to 512 MiB stored and 3 GiB decoded,
 subject to retained-data, token and nesting limits. The private verified research
 CLI and its adjacent DLL ship under research-native.
+"""
+    if workflow_package:
+        text += """
+## Author a draft or continue a checkpoint
+
+Use the draft editor in **Run a research scenario** to start a new whole-plant
+draft, open an existing scenario, edit forcing or management, and save a new
+snapshot. The controlled catalog supplies 36 prescribed presets at depths 1, 4
+and 5. Their prescribed fields are read-only.
+
+Load a completed bundle into either slot and expand **Continue checkpoint**.
+Choose the loaded slot and a later target DAT within its forcing horizon and
+the limits displayed by the form. The source remains available. A successful
+continuation opens a new validated bundle in Run A and retains a copy of the
+source checkpoint and a continuation receipt.
 """
     readme.write_text(text, encoding="utf-8")
     manifest_path = package / prior.PACKAGE_MANIFEST
@@ -436,7 +475,7 @@ def verify_projection(fixtures, exports):
     prior.write_json(exports / "projection-verdict.json", summary)
 
 
-def archive_package(package, destination):
+def archive_package(package, destination, extraction=None):
     observed = verify_layout(package)
     identities = prior.payload_identity(package)
     manifest_path = package / prior.PACKAGE_MANIFEST
@@ -444,6 +483,10 @@ def archive_package(package, destination):
         "sha256": prior.file_sha256(manifest_path), "size_bytes": manifest_path.stat().st_size,
     }
     prefix = package.name + "/"
+    if extraction is not None:
+        prior.require(not extraction.is_relative_to(package) and not package.is_relative_to(extraction),
+                      "Relocation requires a new directory outside the staged package")
+        prior.require(not extraction.exists(), f"Relocation already exists: {extraction}")
     with zipfile.ZipFile(destination, "x", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for relative in sorted(identities):
             archive.write(package / relative, prefix + relative)
@@ -456,6 +499,17 @@ def archive_package(package, destination):
                 digest = hashlib.file_digest(stream, "sha256").hexdigest()
             prior.require(digest == expected["sha256"] and archive.getinfo(member).file_size == expected["size_bytes"],
                           f"Released ZIP payload mismatch for {member}")
+        if extraction is not None:
+            extraction.mkdir()
+            for relative in identities:
+                target = extraction / package.name / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with archive.open(prefix + relative) as source, target.open("xb") as stream:
+                    shutil.copyfileobj(source, stream, CHUNK)
+            relocated = verify_layout(extraction / package.name)
+            prior.require({k: v for k, v in observed.items() if k != "path"} ==
+                          {k: v for k, v in relocated.items() if k != "path"}, "Relocated extraction differs from stage")
+            observed["relocated_path"] = relocated["path"]
     observed["archive"] = {"path": str(destination), "sha256": prior.file_sha256(destination),
                            "size_bytes": destination.stat().st_size}
     prior.write_json(destination.parent / "shipping-identity.json", observed)
@@ -475,6 +529,8 @@ def main():
         if name == "shutdown":
             action.add_argument("--scenario", type=Path)
             action.add_argument("--days", type=int, choices=(1, 80), default=1)
+        if name == "zip":
+            action.add_argument("--extraction", type=Path)
     args = parser.parse_args()
     if args.action == "stage":
         print(stage(args.package.resolve(), args.revision, args.support.resolve()))
@@ -488,7 +544,8 @@ def main():
         verify_shutdown(args.package.resolve(), args.output.resolve(),
                         args.scenario.resolve() if args.scenario else None, args.days)
     else:
-        print(archive_package(args.package.resolve(), args.destination.resolve()))
+        print(archive_package(args.package.resolve(), args.destination.resolve(),
+                              args.extraction.resolve() if args.extraction else None))
 
 
 if __name__ == "__main__":
