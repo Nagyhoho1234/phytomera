@@ -48,7 +48,7 @@ The checked-in depth-four `CTRLPLANT-REF-D1S1` example and its resumed day-one b
 | `out/install/msvc/Release/bin/cropsim_native.dll` · MSVC | `17e949683bd1b9996f3f9534708b1536542f8fa32c99612f4c0c5f665b1c58fb` |
 | `out/build/clang/bin/Release/cropsim.exe` · clang-cl 23.1.7 | `de28e00cc114cfc196b2e7700c226f900e2dfcd5344747861552369895012d88` |
 
-Both paths resolve under `E:/cropsim_wt/sp-w4-controlled-tests`. Both executables report clean build `93eee1d7aa49`. Their absolute paths and exact source revisions are recorded in `release-toolchain-receipts.json`.
+The listed paths resolve under `E:/cropsim_wt/sp-w4-controlled-tests`. Both executables report clean build `93eee1d7aa49`. Their absolute paths and exact source revisions are recorded in `release-toolchain-receipts.json`.
 
 ## Reproduction
 
