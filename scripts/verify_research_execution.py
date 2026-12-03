@@ -9,6 +9,7 @@ import mmap
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -39,7 +40,12 @@ def verify_catalog(package):
 
 
 def verify_layout(package):
+    entries = list(package.rglob("*"))
+    prior.require(not any(path.is_symlink() or getattr(path.lstat(), "st_file_attributes", 0) &
+                          stat.FILE_ATTRIBUTE_REPARSE_POINT for path in entries), "Staged package contains an aliased member")
     observed = prior.check_package(package, Path("data"), "il2cpp")
+    prior.require(sum(path.is_file() for path in entries) == observed["payload_files"] + 1,
+                  "Every staged file must be uniquely inventoried")
     for relative, expected in NATIVE.items():
         prior.require(prior.file_sha256(package / relative) == expected, f"Incorrect pinned native file {relative}")
         observed["artifacts"][relative] = expected
