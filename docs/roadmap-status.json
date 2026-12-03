@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T05:33:22.6843043+01:00",
-    "source_revision":  "8649a6 (controlled comparison contract admitted)",
+    "updated_at":  "2026-12-03T05:50:30.8233988+01:00",
+    "source_revision":  "4c6d294; fruit review cb04d3a; controlled source eeb1dba unbuilt",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The verified portable native package is available. Two C++ workers now implement conditional fruit transport and the controlled whole-plant demand/source comparison. An independent verifier tests fruit transport first. The controlled experiment uses a declared initialization and analytic source scale; its numerical results will be reported separately from empirical validation.",
+    "current_summary":  "The verified portable native package is available. Fruit transport remains under correction: high review found residual sign loss beyond the first passing regression matrix. The controlled whole-plant source candidate is committed but unbuilt. A separate three-worker assignment is prepared for canonical cases, execution receipts and refinement reporting; it has not been launched here.",
     "current_gates":  [
                           "Complete fruit transport implementation, independent numerical tests and high review (W4-44).",
                           "Implement and verify the admitted controlled source/demand selectors without changing existing profiles (W4-46).",
@@ -48,6 +48,10 @@
                        {
                            "label":  "Scenario editor guide",
                            "href":  "SCENARIO_EDITOR.md"
+                       },
+                       {
+                           "label":  "Parallel controlled tooling agent prompt",
+                           "href":  "W4_CONTROLLED_PARALLEL_AGENT_PROMPT.md"
                        }
                    ],
     "waves":  [
@@ -2172,7 +2176,7 @@
                          "depends_on":  [
                                             "W4-41"
                                         ],
-                         "summary":  "Header and example 74a4453 are frozen. The source owner implements exchange, integration and strict IO while the independent verifier builds analytic and failure controls. Full-history clocks, cap consistency, the carbon ledger and physical feasibility between samples follow high admission 6cd4734. The source owner holds the initial native build slot.",
+                         "summary":  "Source 8e7222d passed the first four boundary regressions and 178 MSVC, 178 clang and 27 sanitizer tests. High review cb04d3a then found three-scale accumulation and subnormal-product sign loss. Additional permanent regressions are committed at 8ade2a3; the source owner is correcting them. Acceptance and final review remain pending.",
                          "gate":  "Exact implementation passes independent numeric, compiler, sanitizer and compatibility checks plus high review; no full fruit-growth or empirical prediction claim."
                      },
                      {
@@ -2209,7 +2213,7 @@
                                             "W4-37",
                                             "W4-45"
                                         ],
-                         "summary":  "Implement the strict versioned controlled scenario/run family, shared plant day evaluator, two demand rules, two source rules and a runnable depth-4 reference. Preserve existing native APIs, v1 output and one owner for every material transfer. Independent tests and high review follow the frozen header.",
+                         "summary":  "Controlled source candidate eeb1dba and handoff 36782ff are committed in an isolated worktree. Static scenario and analytic checks passed. Native compilation, independent tests and high review remain pending the build slot; this is not an accepted runtime.",
                          "gate":  "Exact runtime passes independent equations, material accounting, treatment and replay checks on required toolchains, with old profiles and artifacts preserved."
                      },
                      {
@@ -2223,7 +2227,7 @@
                                             "W4-45",
                                             "W4-46"
                                         ],
-                         "summary":  "Generate the exact twelve inputs, verify each operator pair fruit-thinning preflight, run common-depth matrices and retain complete reproducible outputs. Report 23 signed contrasts per endpoint and separate valid, invalid, resolution-sensitive and inconclusive results. Bound fine-run memory and archive outputs losslessly.",
+                         "summary":  "Prepared an independent-agent prompt with three parallel, non-overlapping tasks: canonical case generation, execution/evidence receipts, and signed refinement reporting. Tooling can be developed with synthetic tests now. Actual twelve-case execution waits for the verified controlled runtime and an assigned resource slot. No external agent launch is claimed.",
                          "gate":  "Actual cases, complete accounting/replay evidence and depth-4/5 metric and direction verdicts are independently reviewed. Controlled results do not replace the original empirical BIO matrix."
                      }
                  ]
