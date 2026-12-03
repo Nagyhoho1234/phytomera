@@ -1,0 +1,146 @@
+"""Exercise deterministic report custody and no-clobber publication."""
+
+import os
+from pathlib import Path
+import stat
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from .__main__ import compare, publish
+from .evidence import local_name, parse_json
+from .render import plot, table
+
+
+class PublicationTests(unittest.TestCase):
+    def setUp(self):
+        area = tempfile.TemporaryDirectory()
+        self.addCleanup(area.cleanup)
+        self.work = Path(area.name).resolve()
+        self.report = self.work / "report.html"
+        self.payload = b"<!doctype html>\n"
+
+    def test_exact_bytes_and_read_only_verification(self):
+        publish(self.report, self.payload)
+        before = self.report.stat()
+        compare(self.report, self.payload)
+        with self.assertRaises(ValueError):
+            compare(self.report, b"other")
+        self.assertEqual(self.report.read_bytes(), self.payload)
+        self.assertEqual(self.report.stat().st_mtime_ns, before.st_mtime_ns)
+        self.assertEqual(list(self.work.iterdir()), [self.report])
+
+    def test_no_clobber_existing_file_or_directory(self):
+        self.report.write_bytes(b"prior report")
+        with self.assertRaises(FileExistsError):
+            publish(self.report, self.payload)
+        self.assertEqual(self.report.read_bytes(), b"prior report")
+        destination = self.work / "directory"
+        destination.mkdir()
+        marker = destination / "marker.txt"
+        marker.write_bytes(b"keep")
+        with self.assertRaises(FileExistsError):
+            publish(destination, self.payload)
+        self.assertEqual(list(destination.iterdir()), [marker])
+        self.assertEqual(marker.read_bytes(), b"keep")
+
+    def test_competing_publication_preserves_winner(self):
+        def competitor(source, destination):
+            self.assertEqual(Path(source).read_bytes(), self.payload)
+            Path(destination).write_bytes(b"other publisher")
+            raise FileExistsError(destination)
+
+        with patch("os.link", side_effect=competitor), self.assertRaises(FileExistsError):
+            publish(self.report, self.payload)
+        self.assertEqual(self.report.read_bytes(), b"other publisher")
+        self.assertEqual(list(self.work.iterdir()), [self.report])
+
+    def test_publication_error_cleans_staging_and_keeps_destination_absent(self):
+        with patch("os.link", side_effect=PermissionError("injected")), self.assertRaises(PermissionError):
+            publish(self.report, self.payload)
+        self.assertEqual(list(self.work.iterdir()), [])
+
+    def test_requires_existing_parent_and_forbids_parent_traversal(self):
+        child = self.work / "absent"
+        with self.assertRaises(FileNotFoundError):
+            publish(child / "report.html", self.payload)
+        child.mkdir()
+        with self.assertRaises(ValueError):
+            publish(child / ".." / self.report.name, self.payload)
+        self.assertEqual(list(self.work.iterdir()), [child])
+
+    def test_symlink_ancestor_and_dangling_destination_are_preserved(self):
+        actual = self.work / "actual"
+        actual.mkdir()
+        alias = self.work / "alias"
+        try:
+            alias.symlink_to(actual, target_is_directory=True)
+            self.report.symlink_to(actual / "absent.html")
+        except OSError as error:
+            self.skipTest(f"Local symlink creation unavailable: {error}")
+        with self.assertRaises(OSError):
+            publish(alias / self.report.name, self.payload)
+        with self.assertRaises(FileExistsError):
+            publish(self.report, self.payload)
+        self.assertTrue(alias.is_symlink())
+        self.assertTrue(self.report.is_symlink())
+        self.assertEqual(list(actual.iterdir()), [])
+
+    def test_windows_reparse_ancestor_is_rejected(self):
+        from types import SimpleNamespace
+
+        actual = self.work / "actual"
+        actual.mkdir()
+        original = Path.lstat
+
+        def lstat(path):
+            if path == actual:
+                return SimpleNamespace(st_mode=stat.S_IFDIR, st_file_attributes=stat.FILE_ATTRIBUTE_REPARSE_POINT)
+            return original(path)
+
+        with patch.object(Path, "lstat", lstat), self.assertRaisesRegex(OSError, "reparse point"):
+            publish(actual / "report.html", self.payload)
+        self.assertEqual(list(actual.iterdir()), [])
+
+    @unittest.skipUnless(os.name == "nt", "Windows junction semantics")
+    def test_windows_junction_preserves_target_and_link(self):
+        actual = self.work / "actual"
+        actual.mkdir()
+        alias = self.work / "junction"
+        env = dict(os.environ, DERIVED_FRUIT_TEST_ALIAS=str(alias), DERIVED_FRUIT_TEST_TARGET=str(actual))
+        subprocess.run(
+            ("powershell", "-NoProfile", "-NonInteractive", "-Command",
+             "New-Item -ItemType Junction -Path $env:DERIVED_FRUIT_TEST_ALIAS -Target "
+             "$env:DERIVED_FRUIT_TEST_TARGET -ErrorAction Stop | Out-Null"),
+            env=env, check=True, capture_output=True,
+        )
+        self.addCleanup(alias.rmdir)
+        with self.assertRaisesRegex(OSError, "reparse point"):
+            publish(alias / self.report.name, self.payload)
+        self.assertTrue(alias.exists())
+        self.assertEqual(list(actual.iterdir()), [])
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_paths_stay_repository_relative(self):
+        for path in ("../manifest.json", "sub/../manifest.json", "/manifest.json", "C:/manifest.json",
+                     "sub//manifest.json", "sub/./manifest.json", ".", "file:stream", "sub\\manifest.json"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                local_name(path)
+
+    def test_json_duplicate_keys_and_invalid_constants_are_rejected(self):
+        for payload in (b'{"key":1,"key":2}', b'{"value":NaN}', b'{"value":Infinity}'):
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                parse_json(payload)
+
+    def test_html_escapes_payload_and_plot_retains_points_with_shared_times(self):
+        self.assertIn("&lt;script&gt;", table(("Name",), [("<script>",)]))
+        rows = [{"time_min": 1, "stock": 0.1}, {"time_min": 1, "stock": 0.2}]
+        svg = plot(rows, "<stock>", ("Stock",), ("stock",))
+        self.assertIn("&lt;stock&gt;", svg)
+        self.assertEqual(svg.count("<circle"), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
