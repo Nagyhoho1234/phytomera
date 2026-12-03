@@ -44,6 +44,8 @@ std::vector<CommandSpec>& command_registry();
 
 nlohmann::json read_run_input(const std::string& input);
 void write_w4_bundle_atomically(const std::string& output, const std::string& serialized);
+std::optional<int> try_run_w4_controlled(const nlohmann::json& document, const std::string& input,
+                                        std::optional<int> target, const std::string& output);
 std::optional<int> try_run_w4_plant(const nlohmann::json& document, const std::string& input,
                                      std::optional<int> target, const std::string& output, bool hashes);
 std::optional<int> try_run_w4(const nlohmann::json& document, const std::string& input,

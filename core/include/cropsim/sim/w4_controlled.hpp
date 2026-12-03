@@ -26,6 +26,7 @@ struct BeerDiagnostics {
 
 struct SourceDiagnostics : BeerDiagnostics {
   double leaf_model_gross_ch2o_mg{};
+  double beer_opening_lamina_area_m2{};
 };
 
 struct DayResult {
@@ -49,7 +50,7 @@ public:
 
 private:
   friend Scenario parse_scenario(const Json& document);
-  Scenario(plant::Scenario plant, Operators operators, std::string case_id,
+  Scenario(plant::Scenario base, Operators operators, std::string case_id,
            std::string case_sha256, Json document);
 
   plant::Scenario plant_;
