@@ -9,7 +9,7 @@ The local Heuvelink thesis, *Tomato growth and yield: quantitative analysis and 
 | Source and scope | Leaf | Stem / internode | Root | Fruit |
 |---|---:|---:|---:|---:|
 | Heuvelink 1995, reproduced in thesis Chapter 4.2, Table 1, physical p. 114 | 1.39 | 1.45 | 1.39 | 1.37 |
-| Berlin and Heuvelink 1993, reproduced in thesis Chapter 4.3, Table 1, physical p. 131 | 1.39 | 1.45 | 1.37 | 1.39 |
+| Bertin and Heuvelink 1993, reproduced in thesis Chapter 4.3, Table 1, physical p. 131 | 1.39 | 1.45 | 1.37 | 1.39 |
 | Heuvelink thesis Chapter 6.1, Table 1, physical p. 236 (printed 238) | 1.39 | 1.45 | 1.39 | 1.37 |
 | A2-008, main Table 1 p. 5 and supplement Table S2 p. 7 | 1.39 | 1.45 | 1.39 | 1.37 |
 | Dwarf software release, dynamic-50 input | 1.39 | 1.45 | 1.37 | 1.39 |
