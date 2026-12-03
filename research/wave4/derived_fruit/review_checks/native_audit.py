@@ -285,7 +285,7 @@ def run_native(executable, request, output):
     return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 
-def native_version(executable, revision):
+def native_version(executable, revision, configuration):
     require(len(revision) == 40 and all(character in "0123456789abcdef" for character in revision),
             "expected the full native Git revision")
     completed = subprocess.run([str(executable), "version", "--json"], capture_output=True,
@@ -294,8 +294,8 @@ def native_version(executable, revision):
     version = json.loads(completed.stdout)
     reported_hash = version["git_hash"]
     require(len(reported_hash) >= 7 and revision.startswith(reported_hash)
-            and not version["git_dirty"] and version["build_type"] == "Release",
-            "binary does not report the expected clean Release source")
+            and not version["git_dirty"] and version["build_type"] == configuration,
+            f"binary does not report the expected clean {configuration} source")
     return version
 
 
@@ -337,6 +337,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable", type=Path, required=True)
     parser.add_argument("--source-revision", required=True)
+    parser.add_argument("--configuration", choices=("Release", "Debug"), default="Release")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if sys.platform == "win32":
@@ -344,7 +345,7 @@ def main():
         ctypes.windll.kernel32.SetErrorMode(0x8003)
     executable = args.executable.resolve(strict=True)
     reference_version, manifest_hash = frozen_environment()
-    version = native_version(executable, args.source_revision)
+    version = native_version(executable, args.source_revision, args.configuration)
     results = {}
     with tempfile.TemporaryDirectory(prefix="cropsim-native-review-") as directory:
         scratch = Path(directory)
