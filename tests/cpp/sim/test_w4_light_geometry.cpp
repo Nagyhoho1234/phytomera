@@ -404,6 +404,15 @@ TEST_CASE("W4 light geometry preserves finite irradiance through large intermedi
   CHECK_THROWS_AS(illuminate(full, active, {extreme, extreme}), std::overflow_error);
   const auto oblique = illuminate(full, active, {{{largest, 0, largest}, 100}});
   optical_near(oblique.at(0).absorbed_par_umol_photons_m2_s, 100 / std::numbers::sqrt2);
+
+  // The normalized z component is below binary64 range, but the specified final PAR is 2^-80.
+  // An explicit range failure is acceptable if the provider cannot represent the intermediate direction.
+  try {
+    const auto grazing = illuminate(full, active, {{{0x1p550, 0, 0x1p-550}, 0x1p1020}});
+    optical_near(grazing.at(0).absorbed_par_umol_photons_m2_s, 0x1p-80);
+  } catch (const std::overflow_error&) {
+    SUCCEED("unrepresentable direction failed before returning a false dark patch");
+  }
 }
 
 TEST_CASE("W4 light geometry reads one physical tomato lamina from admitted native poses", "[w4-light]") {
