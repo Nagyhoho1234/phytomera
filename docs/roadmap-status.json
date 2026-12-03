@@ -1,7 +1,7 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T07:02:33.0366806+01:00",
-    "source_revision":  "Native f853d0e; layout 0bf84d0; experiment f7724f1; host reviews c3d4c94 / 5194010",
+    "updated_at":  "2026-12-03T07:05:12.3727853+01:00",
+    "source_revision":  "Native f853d0e; coarse experiment f7724f1 accepted; research UI admission c55975c; implementation active",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
     "current_summary":  "Baseline application and W4 native implementations are accepted. The real depth-1 experiment is complete and host-reviewed: 12 cases, 235 passing receipts, 21 pilot receipts reused, 135 verified archives and 1,081 signed contrasts. W4-48/49/50 are accepted. Fine-resolution planning remains a candidate; no fine experiment has run. The next work is to freeze the bounded plan, execute and audit matched depths, then decide supported claims. Original empirical and Unity-release gates remain separate. In parallel, the user authorized a separate opt-in Unity research viewer. W4-53 scopes that exposure; W4-54/55 implement import, daily playback, comparison and provenance exports; W4-56 verifies and packages the separate player. Original empirical promotion stays conditional.",
@@ -2446,14 +2446,24 @@
                          "id":  "W4-53",
                          "wave":  "wave-4",
                          "title":  "Review controlled findings and scope any research-profile exposure",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Astra medium research-UI admission reviewer; host integration",
                          "depends_on":  [
                                             "W4-48",
                                             "W4-50"
                                         ],
-                         "summary":  "User authorized parallel Unity/release work. The accepted coarse findings support an explicitly labelled research viewer independently of empirical promotion. Admission is defining native bundle import, immutable daily inventory/events, descriptive comparisons and provenance export. W4-54/55/56 track implementation and separate player acceptance; fine quantitative claims still require W4-52.",
-                         "gate":  "Claim-by-claim evidence and limitations are explicit. Any subsequent research UI needs a new scope/labels/provenance and unit/graph/playback/export/legacy contract before implementation."
+                         "summary":  "Admission c55975c accepts a bounded research-display decision: native whole-plant and controlled bundle import, immutable DAT inventory/events, descriptive compatible-run comparisons and provenance export. No empirical improvement or fine-resolution classification is claimed. User-authorized implementation proceeds as W4-54/55 and separate player acceptance W4-56; original BIO promotion remains held.",
+                         "gate":  "Claim-by-claim evidence and limitations are explicit. Any subsequent research UI needs a new scope/labels/provenance and unit/graph/playback/export/legacy contract before implementation.",
+                         "links":  [
+                                       {
+                                           "href":  "science/W4_RESEARCH_UI_CONTRACT.md",
+                                           "label":  "Admitted research viewer contract"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_RESEARCH_UI_ADMISSION.md",
+                                           "label":  "Admission and release gates"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-54",
@@ -2485,8 +2495,8 @@
                          "id":  "W4-56",
                          "wave":  "wave-4",
                          "title":  "Verify and package the separate research viewer",
-                         "status":  "planned",
-                         "owner":  "Independent application verifier and release reviewer",
+                         "status":  "active",
+                         "owner":  "Sol medium — independent research viewer acceptance and package",
                          "depends_on":  [
                                             "W4-54",
                                             "W4-55"

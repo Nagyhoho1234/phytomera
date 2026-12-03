@@ -1,12 +1,12 @@
 # Single-plant model structure and follow-up work
 
-Version 1.2, 3 December 2026. Current execution plan [D], reconciled against accepted native integration `f853d0e`, its exact tested build `93eee1d`, the delivered external tooling `d9a3142` and the user-sent experiment assignment. Documentation review adds no runtime test result. [Previous v1.1](plan_history/SINGLE_PLANT_PLAN_v1.1_2026-12-02.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
+Version 1.3, 3 December 2026. Current execution plan [D], updated for the user-authorized Unity research viewer running in parallel with controlled experiments. Native source and coarse experiment acceptance remain unchanged. [Previous v1.2](plan_history/SINGLE_PLANT_PLAN_v1.2_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
 
 ## 0. Current status and next execution sequence
 
 The Project 1 baseline is accepted: SP-01 through SP-06 and SP-08, Waves 0–3 and Wave 5. Preserve the existing Windows players, F/B/S profiles, saved-run compatibility and package identities. SP-07 / Wave 4 remains active for optional research extensions. Its internode, leaf-source, coupled daily profile, direct-light geometry and whole-plant structural inventory are already accepted. W4-44 conditional single-fruit exchange and W4-46 controlled whole-plant source/demand selectors are also implemented, verified and merged. Do not restart these packages from their original planning descriptions below.
 
-The current native build passed 187 MSVC, 187 clang, 56 targeted sanitizer and 432 Python checks. All twelve 80-day depth-1 controlled trajectories match across compilers. This establishes software and coarse regression evidence. It does not complete the experiment runner's separate receipts, report audit or full depth-4/5 interpretation. [Accepted runtime and exact executables](handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md)
+The current native build passed 187 MSVC, 187 clang, 56 targeted sanitizer and 432 Python checks. All twelve 80-day depth-1 controlled trajectories match across compilers. This establishes software and coarse regression evidence. The separately accepted experiment receipts/report are recorded below; full depth-4/5 interpretation remains independent. [Accepted runtime and exact executables](handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md)
 
 The actual depth-1 experiment is now host-accepted at external revision f7724f1, tooling review c3d4c94 and scientific review 5194010. All 12 cases and 235 receipts passed, including 21 unchanged reused pilot receipts, 135 archive identities, 564 endpoints and 1,081 signed contrasts. Integrated tooling verification passed 70 tests plus 78 subtests. Retained evidence is 72.8 MB and sampled experiment-root peak 97.8 MB; reports/logs outside that root are excluded. W4-48/49/50 are accepted. W4-51 remains a four-cell fine-plan candidate: pin builds, reconcile the 5% dry estimate with the conservative 10.5051% overlay, define cross-compiler coverage and serial ownership, and measure the first cell before continuing within 10 GiB. W4-52 has not run; W4-53 interpretation remains pending. Original empirical and Unity promotion gates are unchanged.
 
@@ -22,6 +22,17 @@ The actual depth-1 experiment is now host-accepted at external revision f7724f1,
 W4-47 remains the parent experiment task. It is not complete when tooling alone, a coarse pilot, or a partial fine batch succeeds. W4-29 exact publication traces, W4-31 original empirical BIO evaluation, W4-33 paired allometry observations and the remaining W4-34 full-fruit/A2-014 inputs apply to their named claims. They do not block these explicit controlled experiments. W4-32 and W4-35 retain the original BIO promotion and integrated Unity-release dependencies. Any separate research-only exposure requires its own scientific scope, labels/provenance, adapter, unit/graph, playback/export and compatibility admission before implementation.
 
 Next execution work is W4-51 operational admission of the four-cell REF-D1S0/S1 depth-4/5 proposal, followed by W4-52 measurement and matched validation. Host tooling/results reviews are complete. No fine job has launched. The earlier portable research ZIP still predates fruit/controlled additions; Unity and Project 2 scope are unchanged.
+
+### Parallel Unity research viewer — authorized 3 December
+
+The user requested useful Unity/release work while the external controlled experiments run. The admitted independent scope is a separate opt-in reader of committed native whole-plant and controlled bundles: immutable daily playback, organ inventory/events, descriptive matching-day comparisons and exports carrying units and provenance. C++ remains the producer. This viewer does not change model defaults or claim empirical promotion. [Viewer contract](science/W4_RESEARCH_UI_CONTRACT.md)
+
+- W4-53: admit the explicit research-display and claim scope.
+- W4-54: implement and verify bounded native bundle import and immutable managed data.
+- W4-55: implement the Unity import/playback/comparison/export workflow while preserving F/B/S.
+- W4-56: independently verify and package the exact separate research player and reproduction guide.
+
+These tasks can finish without W4-31 empirical BIO promotion or W4-52 fine results. Original W4-32/35 promotion and final Wave-4 acceptance keep their named prerequisites. Import verifies display structure and computes file identities; it does not confer native replay or scientific acceptance on arbitrary files. The initial reader's 32 MiB decoded limit admits ordinary coarse runs and small fine prefixes; large complete fine bundles require later streaming/extraction support. New research scenario execution and geometry are separate follow-ups. External experiment ownership and artifacts are preserved; the host uses isolated Unity projects and output directories.
 
 ## 1. Deliverable and completion boundary
 
