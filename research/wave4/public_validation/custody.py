@@ -97,9 +97,12 @@ def _invalid_constant(value):
     raise ValueError(f"invalid JSON number: {value}")
 
 
+def decode_json(data):
+    return json.loads(data, object_pairs_hook=_unique_pairs, parse_constant=_invalid_constant)
+
+
 def read_json(path):
-    return json.loads(Path(path).read_bytes(), object_pairs_hook=_unique_pairs,
-                      parse_constant=_invalid_constant)
+    return decode_json(Path(path).read_bytes())
 
 
 def write_text(path, value):

@@ -1,11 +1,14 @@
 """Check legacy tomato F/B/S observation operators against accepted native output."""
 
 import argparse
+import ctypes
 import hashlib
 import math
+import os
 import shutil
 import subprocess
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from .custody import evidence_path, file_identity, read_json, verify_bytes, verify_file, write_json
@@ -34,14 +37,34 @@ def _artifact(root, path):
     return {"path": path.relative_to(root).as_posix(), **file_identity(path)}
 
 
+@contextmanager
+def _native_creation():
+    if os.name != "nt":
+        yield 0
+        return
+    kernel = ctypes.windll.kernel32
+    previous = kernel.GetErrorMode()
+    kernel.SetErrorMode(previous | 0x0001 | 0x0002 | 0x8000)
+    try:
+        yield subprocess.CREATE_NO_WINDOW
+    finally:
+        kernel.SetErrorMode(previous)
+
+
 def _run(command, cwd, stdout, stderr):
     start = time.perf_counter()
     with stdout.open("xb") as output, stderr.open("xb") as errors:
-        result = subprocess.run(command, cwd=cwd, stdout=output, stderr=errors,
-                                timeout=TIMEOUT_SECONDS, check=False,
-                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    if result.returncode:
-        raise ValueError(f"native status {result.returncode}: see {stderr}")
+        with _native_creation() as flags:
+            child = subprocess.Popen(command, cwd=cwd, stdout=output, stderr=errors, creationflags=flags)
+        with child:
+            try:
+                status = child.wait(timeout=TIMEOUT_SECONDS)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait()
+                raise
+    if status:
+        raise ValueError(f"native status {status}: see {stderr}")
     return time.perf_counter() - start
 
 

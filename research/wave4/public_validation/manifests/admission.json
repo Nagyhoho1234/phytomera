@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "review_path": "docs/handoffs/W4_PUBLIC_DATASET_ADMISSION_REVIEW.md",
+  "endpoints": {
+    "leaf": {
+      "path": "research/wave4/public_validation/contracts/leaf.json",
+      "source_commit": "4e0788ecb77f40f364dec3ba8afa6ecbd6bdbdb1",
+      "review_commit": "af754c222ea419d012f8c812f6953218c710cffc"
+    },
+    "fruit": {
+      "path": "research/wave4/public_validation/contracts/fruit.json",
+      "source_commit": "593be81ec118ffc5fea70c8109933df3d4782d71",
+      "review_commit": "a4d6f2574790c7fa4cadf73da748cec0f9c72c96"
+    },
+    "agc": {
+      "path": "research/wave4/public_validation/contracts/agc.json",
+      "source_commit": "a16c0c19ba938cce0c80d88fadef0e9836ba1f07",
+      "review_commit": "5a81a72aa7df67bc0be6875a2cab27d447a7cc7d"
+    },
+    "dwarf": {
+      "path": "research/wave4/public_validation/contracts/dwarf.json",
+      "source_commit": "d38631169bc4399efaba2d02427eed19b6215d0b",
+      "review_commit": "30131ee0bcaa1b74ffd8256c6a0497ffa718bc81"
+    }
+  }
+}
