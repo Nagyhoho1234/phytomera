@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T21:36:07+01:00",
-    "source_revision":  "Reviewed B native/report integratedb9969fd; joint A+B native acceptance gates pending",
+    "updated_at":  "2026-12-03T22:15:55+01:00",
+    "source_revision":  "Accepted joint native source9fb08061/evidence077ca2a integrated1f2a246; final W4-84 report publication remains",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Fruit W4-81/82 and architecture W4-85/86/88 are accepted. Reviewed B native code/report are integrated at b9969fd; W4-87 awaits A-owned joint regression. A native candidate is configuring private pinned dependencies, with joint source integration prepared before compilation. W4-83/84 remain active; earlier scientific holds and releases are preserved.",
+    "current_summary":  "W4-81/82/83 and W4-85/86/87/88 are accepted for their declared numerical/prescribed scope. The joint native implementation, exact three-build evidence and independent reviews are integrated. W4-84 final derived-fruit HTML publication and review remain active. All earlier scientific holds and accepted releases are preserved.",
     "current_gates":  [
-                          "Execute exact joint A+B native builds, full regression, cross-compiler parity, bounded AddressSanitizer and independent numerical/engineering probes. Reference and material gates are already accepted.",
-                          "Publish actual derived-fruit native/reference budgets and parity with frozen source/build/input/trace/review pins, then independently accept W4-84 numerical report. Empirical validation remains separate.",
-                          "Retain all prior W4-75/77–80, original BIO, A2-014, Twiggy and exact-publication-run holds. No module coupling, default changes, Unity release or new depth campaign."
+                          "Publish the final derived-fruit HTML and frozen report manifest from accepted reference/native evidence, then independently verify exact presentation, metrics, links, claims and reproducibility.",
+                          "Complete the final handoff, roadmap/master status and clean-main verification, retaining original author/tested/evidence commit ancestry.",
+                          "Empirical validation and the original full-fruit, BIO, A2-014, Twiggy and exact-publication-run holds remain separate. No coupled module or default/Unity promotion is earned."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -3255,9 +3255,9 @@
                          "id":  "W4-83",
                          "title":  "Implement the opt-in derived fruit C++ module",
                          "wave":  "wave-4",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Agent A — derived fruit",
-                         "summary":  "Port the frozen reduced model into isolated research C++ and a CLI entry. Match states, accepted/cumulative fluxes, budgets, events and failures while preserving accepted native physiology, ABI, defaults, saved runs and Unity.",
+                         "summary":  "Exact native9fb08061 and three-build evidence077ca2a accepted by high numerics2c0c008 and engineering79f10fa. Joint MSVC209/clang209/ASan22 passed, 93exports and1572legacyhashes preserved;18native outputs byte-identical across3. Integrated with original ancestry.",
                          "depends_on":  [
                                             "W4-82"
                                         ],
@@ -3266,6 +3266,14 @@
                                        {
                                            "label":  "Agent A launch prompt",
                                            "href":  "prompts/DERIVED_FRUIT_MODEL_START.md"
+                                       },
+                                       {
+                                           "label":  "Native numerical acceptance",
+                                           "href":  "science/W4_DERIVED_FRUIT_NATIVE_NUMERICAL_REVIEW.md"
+                                       },
+                                       {
+                                           "label":  "Native engineering acceptance",
+                                           "href":  "science/W4_DERIVED_FRUIT_NATIVE_ENGINEERING_REVIEW.md"
                                        }
                                    ]
                      },
@@ -3342,9 +3350,9 @@
                          "id":  "W4-87",
                          "title":  "Implement the isolated architecture C++ research entry",
                          "wave":  "wave-4",
-                         "status":  "integration",
+                         "status":  "accepted",
                          "owner":  "Agent B — prescribed architecture",
-                         "summary":  "Revised native05bb46b accepted by independent science/engineering after193MSVC/193clang/38serializedASan tests and93preservedexports. Deliverycebe499 integratedb9969fd with originalregistration42ac2c1. Final A-owned joint native regression remains open.",
+                         "summary":  "B revised native05bb46b and registration42ac2c1 integrated and independently accepted. A joint9fb08061 matrix passed209MSVC/209clang/22targetedASan including both research CLIs; B source unchanged and93exports preserved. Prescribed inventory-only scope.",
                          "depends_on":  [
                                             "W4-86"
                                         ],
