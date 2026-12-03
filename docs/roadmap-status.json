@@ -1,15 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T06:35:12.3183391+01:00",
-    "source_revision":  "Plan v1.2; independent reviews 71d3986 / 457e776; accepted native f853d0e",
+    "updated_at":  "2026-12-03T06:53:32.8648937+01:00",
+    "source_revision":  "Native f853d0e; layout 0bf84d0; experiment f7724f1; host reviews c3d4c94 / 5194010",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The baseline application and W4 native implementations are accepted. External actual depth-1 experiment execution is assigned: pilot, then twelve cases, audited reports and measured compressed storage within the monitored 10 GiB budget. Host acceptance of tooling/results and matched fine-resolution validation remain open. The reviewed plan now separates these steps as W4-48 through W4-53; it preserves original empirical and Unity-release holds without blocking controlled work.",
+    "current_summary":  "Baseline application and W4 native implementations are accepted. The real depth-1 experiment is complete and host-reviewed: 12 cases, 235 passing receipts, 21 pilot receipts reused, 135 verified archives and 1,081 signed contrasts. W4-48/49/50 are accepted. Fine-resolution planning remains a candidate; no fine experiment has run. The next work is to freeze the bounded plan, execute and audit matched depths, then decide supported claims. Original empirical and Unity-release gates remain separate.",
     "current_gates":  [
-                          "W4-48: host review of the exact experiment-tooling delivery and evidence/storage controls.",
-                          "W4-49/50: external actual pilot and twelve depth-1 cases, followed by independent report/evidence acceptance.",
-                          "W4-51/52: measured-storage plan and explicitly assigned matched fine-depth batch; incomplete coverage stays visible.",
-                          "W4-53: decide supported findings and any separately scoped research-profile exposure; original BIO/Unity promotion stays W4-31/32/35."
+                          "W4-51: finalize the four-cell REF-D1S0/S1 depth-4/5 plan with pinned build, conservative storage assumptions and an explicit serial owner.",
+                          "W4-52: measure the first fine cell before continuing within 10 GiB; audit only complete matched operands. No fine runs have started.",
+                          "W4-53: decide supported controlled findings; original empirical BIO and Unity promotion remain W4-31/32/35."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -174,7 +173,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Native full-plant, conditional fruit and controlled source/demand implementations are accepted. Actual controlled experiment execution and reporting are assigned externally. Host plan/dependency review and subsequent result acceptance remain active; empirical and application-promotion gates are tracked separately.",
+                      "summary":  "Native research implementations and the twelve-case depth-1 experiment are accepted. Fine-resolution planning/execution and claim decisions remain open, alongside separately held empirical and application-promotion gates.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -561,7 +560,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Sol medium implementation and independent tests; Astra high validation",
-                         "summary":  "Accepted native research capabilities now include full structural plant inventory, geometry-resolved sources, conditional fruit transport and controlled demand/source selectors. Experiment tooling is delivered separately and real depth-1 execution is assigned. Fine-resolution results, source-specific empirical inputs and any new Unity promotion remain distinct gates.",
+                         "summary":  "Full structural plant inventory, geometry-resolved sources, conditional fruit transport and controlled demand/source selectors are accepted native capabilities. Exact tooling, actual depth-1 pilot and the twelve-case coarse experiment are now host-accepted. Matched fine validation and source-specific empirical/Unity gates remain open.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -821,6 +820,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 06:53 +01:00",
+                           "title":  "Collapsed completed work; accepted actual depth-1 experiment",
+                           "summary":  "Merged unfinished-first roadmap and reviewed f7724f1. W4-48/49/50 accepted: 12 cases, 235 receipts and 1,081 contrasts. Fine plan remains candidate; no fine execution or empirical/Unity promotion."
+                       },
                        {
                            "date":  "2026-12-03 06:35 +01:00",
                            "title":  "Current plan reconciled; actual experiment assignment sent",
@@ -2309,7 +2313,7 @@
                                             "W4-45",
                                             "W4-46"
                                         ],
-                         "summary":  "Parent controlled experiment. Tooling d9a3142 reports 67 passing tests and the user sent the real depth-1 execution assignment. Native compatibility tests are accepted, but external experiment receipts and reports are not yet host-accepted. W4-48 through W4-53 separate tooling acceptance, pilot, coarse matrix/report, bounded fine planning/execution and claim decisions. The original full refinement gate is not closed by a coarse or partial fine result.",
+                         "summary":  "Parent experiment: W4-48 tooling, W4-49 actual pilot and W4-50 twelve-case coarse results are accepted. All 235 receipts passed, with 1,081 audited signed contrasts and 21 pilot receipts reused. W4-51 fine plan is a candidate; W4-52 has not run and W4-53 claim decision remains open. Coarse completion does not close the original all-case refinement requirement.",
                          "gate":  "Accepted exact tooling and actual audited cases/contrasts, with complete original depth-4/5 operand coverage for any all-case refinement claim. Resource-limited or untested operands stay inconclusive; empirical/Unity promotion remains separate.",
                          "links":  [
                                        {
@@ -2326,49 +2330,103 @@
                          "id":  "W4-48",
                          "wave":  "wave-4",
                          "title":  "Review and integrate exact experiment tooling",
-                         "status":  "planned",
+                         "status":  "accepted",
                          "owner":  "Host independent tooling reviewer and integration owner",
                          "depends_on":  [
                                             "W4-46",
-                                            "External tooling delivery d9a3142"
+                                            "External tooling delivery f7724f1"
                                         ],
-                         "summary":  "Ready for host review alongside external execution. Check the exact final generation/runner/report tip, native-format compatibility, archive/restore identities, negative tests, disk monitoring and report classifications. Delivery reports 67 tests; host acceptance is still pending. Corrections stay with the external file owners.",
-                         "gate":  "Reviewed exact code and meaningful evidence pass; accepted fixes are committed and integrated without changing native science or conflicting with external jobs."
+                         "summary":  "Exact f7724f1 tooling reviewed and integrated. Host checks passed 70 tests plus 78 subtests, canonical regeneration, receipt/build binding, all 135 stored and expanded archive identities, and 235 report evidence rows. Native source and scientific contract are unchanged.",
+                         "gate":  "Reviewed exact code and meaningful evidence pass; accepted fixes are committed and integrated without changing native science or conflicting with external jobs.",
+                         "links":  [
+                                       {
+                                           "href":  "handoffs/W4_CONTROLLED_TOOLING_HOST_REVIEW.md",
+                                           "label":  "Host tooling and custody review"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_CONTROLLED_RESULTS_HOST_REVIEW.md",
+                                           "label":  "Host scientific results review"
+                                       },
+                                       {
+                                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/report/index.html",
+                                           "label":  "Actual experiment report"
+                                       },
+                                       {
+                                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/independent-audit.json",
+                                           "label":  "Independent result audit"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-49",
                          "wave":  "wave-4",
                          "title":  "Execute and validate the actual depth-1 pilot",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "External controlled experiment coordinator — assignment sent by user",
                          "depends_on":  [
                                             "W4-46"
                                         ],
-                         "summary":  "Assigned REF-D1S1 pilot on pinned accepted binaries with one serial process, new output root, compression/deduplication and a monitored 10 GiB budget. Confirm 80-day completion, native digest compatibility, archive recovery, replay, accounting/report extraction and measured retained/peak storage. Execution receipts have not yet been accepted here.",
-                         "gate":  "Actual pilot evidence and measured storage pass before expanding the external run. Synthetic tests or process exit alone do not satisfy the gate."
+                         "summary":  "Actual REF-D1S1 depth-1 pilot accepted: 21 passing receipts, archive recovery, replay, accounting and report extraction. All 21 paths and digests remained unchanged when reused by the full matrix. Pilot sampled peak was 30,116,760 bytes.",
+                         "gate":  "Actual pilot evidence and measured storage pass before expanding the external run. Synthetic tests or process exit alone do not satisfy the gate.",
+                         "links":  [
+                                       {
+                                           "href":  "handoffs/W4_CONTROLLED_TOOLING_HOST_REVIEW.md",
+                                           "label":  "Host tooling and custody review"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_CONTROLLED_RESULTS_HOST_REVIEW.md",
+                                           "label":  "Host scientific results review"
+                                       },
+                                       {
+                                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/report/index.html",
+                                           "label":  "Actual experiment report"
+                                       },
+                                       {
+                                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/independent-audit.json",
+                                           "label":  "Independent result audit"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-50",
                          "wave":  "wave-4",
                          "title":  "Complete and independently audit twelve depth-1 cases",
-                         "status":  "planned",
+                         "status":  "accepted",
                          "owner":  "External runner and independent result auditors; host acceptance",
                          "depends_on":  [
                                             "W4-49"
                                         ],
-                         "summary":  "External execution is authorized after the pilot. Preserve all required REF/LOD preflights, whole/repeat/resume receipts, material ledgers and cross-compiler coverage. Produce actual HTML/CSV/JSON endpoints and 23 signed contrasts per estimand. Host result acceptance additionally requires W4-48 or equivalent exact tooling review.",
-                         "gate":  "All twelve actual depth-1 operands, custody, accounting and report interpretation reviewed; missing fine-depth checks explicitly inconclusive. No resolution or empirical-validation claim from coarse results."
+                         "summary":  "All 12 actual 80-day depth-1 cases and 235 receipts passed host custody and scientific review. Independent readback verified 972 daily rows, 2,444 events, 564 endpoints and 1,081 signed contrasts, with HTML/CSV/JSON parity. Retained evidence 72.8 MB; sampled experiment-root peak 97.8 MB; runner 158 seconds. Storage excludes sibling reports/logs; all 1,645 fine comparisons remain inconclusive.",
+                         "gate":  "All twelve actual depth-1 operands, custody, accounting and report interpretation reviewed; missing fine-depth checks explicitly inconclusive. No resolution or empirical-validation claim from coarse results.",
+                         "links":  [
+                                       {
+                                           "href":  "handoffs/W4_CONTROLLED_TOOLING_HOST_REVIEW.md",
+                                           "label":  "Host tooling and custody review"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_CONTROLLED_RESULTS_HOST_REVIEW.md",
+                                           "label":  "Host scientific results review"
+                                       },
+                                       {
+                                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/report/index.html",
+                                           "label":  "Actual experiment report"
+                                       },
+                                       {
+                                           "href":  "file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/independent-audit.json",
+                                           "label":  "Independent result audit"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-51",
                          "wave":  "wave-4",
                          "title":  "Freeze a bounded matched fine-resolution batch",
-                         "status":  "planned",
+                         "status":  "candidate",
                          "owner":  "Experiment planner and host reviewer",
                          "depends_on":  [
                                             "W4-50"
                                         ],
-                         "summary":  "Use measured compression, scratch and runtime from actual coarse evidence to name a manageable depth-4/5 batch. Include every operator/treatment operand needed for each selected contrast, fixed criteria, storage headroom and an explicit serial resource assignment. Do not silently enlarge the 10 GiB budget or change plant density.",
+                         "summary":  "Proposed four cells: REF-D1S0 and REF-D1S1, each at depths 4 and 5. This can support 141 of 1,645 refinement comparisons, leaving 1,504 missing. Finalize the executable plan: build pins are absent, dry-plan compression is 5% versus the conservative 10.5051% overlay (~6.25 GiB), and serial ownership/first-cell measurement must be explicit. No fine run has started.",
                          "gate":  "Reviewable exact case/depth list, complete contrast operands, evidence custody and measured resource plan fit the assigned constraints before execution."
                      },
                      {

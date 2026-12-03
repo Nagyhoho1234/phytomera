@@ -37,14 +37,14 @@ Neither installation was rebuilt or replaced. Native execution was serial.
 Evidence root: `E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/`.
 Large artifacts remain outside Git.
 
-- [Actual standalone report](../../out/w4-depth1-execution-20261203/report/index.html)
-- [Complete report JSON](../../out/w4-depth1-execution-20261203/report/report.json)
-- [DAT-80 CSV](../../out/w4-depth1-execution-20261203/report/endpoints.csv)
-- [Daily CSV](../../out/w4-depth1-execution-20261203/report/days.csv)
-- [Signed contrast CSV](../../out/w4-depth1-execution-20261203/report/contrasts.csv)
-- [Execution manifest](../../out/w4-depth1-execution-20261203/experiment/manifest.json)
-- [Independent result audit](../../out/w4-depth1-execution-20261203/independent-audit.json)
-- [Independent custody audit](../../out/w4-depth1-execution-20261203/evidence-audit.txt)
+- [Actual standalone report](file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/report/index.html)
+- [Complete report JSON](file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/report/report.json)
+- [DAT-80 CSV](file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/report/endpoints.csv)
+- [Daily CSV](file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/report/days.csv)
+- [Signed contrast CSV](file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/report/contrasts.csv)
+- [Execution manifest](file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/experiment/manifest.json)
+- [Independent result audit](file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/independent-audit.json)
+- [Independent custody audit](file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth1-execution-20261203/evidence-audit.txt)
 
 The completed manifest SHA-256 is
 `b9a0dec92590cfbd8e404915a3702c743863c26f4dbf7a64d31bd2709c7249ab`.
