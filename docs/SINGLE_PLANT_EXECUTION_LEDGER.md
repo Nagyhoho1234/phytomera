@@ -299,3 +299,6 @@ Highamendmentfe64e36 merged: strictdeficitQ>V>0 only, primitivereserveandallocat
 
 W4-30 candidate9c7e4dd ready, HIGHreviewnowactive inexistingadmissiontree ownsW4_ABLATION_ADMISSION.md only. Distinct12BIOdesignwithopenmaterial/inventory/load gatesand12fullyspecifiedCTLsoftwarecases. No falseclosureoforiginalbiologicalcomparison. Root+source+tester+highreviewactive.
 
+
+W4-30 design9c7e4dd andscopedhighreviewb0dc6bf merged5832375. HIGH independentlyverifiedall12CTL structure/reserveendpoints withrationalledgersandrawSenergy/sourcecontrols. BIOmatrix IDs/treatmentsdefinedbutcommoninventory, grosssubstratemapping andfruitloadreferencequalificationopen. CTLdoesnotcloseoriginalBIOgate orjustifyUnitypromotion. W4-25developerMSVC/Werror andwhole/split/hash/strictdeficit/genuinesurplus/atomicfailure/legacyoutputsmokes passed; candidatecommitandindependentverificationpending. HIGHnowreads W4-25code, noadditionalagent/build.
+
