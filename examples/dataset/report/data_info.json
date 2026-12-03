@@ -1,0 +1,18 @@
+[
+ {
+  "name": "Pheno4D (Schunck et al. 2021)",
+  "url": "https://www.ipb.uni-bonn.de/html/projects/Pheno4D/Pheno4D.zip",
+  "file": "data_external/Pheno4D/Pheno4D.zip",
+  "bytes": 12686113819,
+  "sha256": "471a2f21e06d3ac6badc94b796c50ec8c46c9b0c99ddda904059d7153eb48a13",
+  "note": "no publisher hash; sha256 computed locally after download; licence not stated on the page"
+ },
+ {
+  "name": "TomatoWUR (van Marrewijk et al.)",
+  "url": "https://doi.org/10.4121/e2c59841-4653-45de-a75e-4994b2766a2f",
+  "file": "data_external/TomatoWUR/TomatoWUR.zip",
+  "bytes": 3519676708,
+  "sha256": "32c7466ccc724f115e55832486b46f0d9e4f566e8402ed578b0599ef1b7012ba",
+  "note": "publisher md5 3b508db26591a47559fb6cf1119704a2 verified; README.txt kept beside the zip"
+ }
+]

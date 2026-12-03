@@ -242,3 +242,26 @@
     background-color: #b7eb8f;
     border-color: #284638;
 }
+
+/* Shell and sidebar: the default runtime theme's field backgrounds outrank the single-class rules above.
+   Two-class selectors keep dropdown values, slider input fields and checkboxes readable on the dark panels. */
+.unity-base-popup-field .unity-base-popup-field__input,
+.unity-base-slider .unity-base-text-field__input,
+.unity-base-field .unity-base-text-field__input {
+    background-color: #20352f;
+    background-image: none;
+    border-color: #527367;
+    color: #eaf5f0;
+}
+
+.unity-base-popup-field .unity-base-popup-field__text {
+    color: #eaf5f0;
+}
+
+.unity-toggle .unity-toggle__checkmark {
+    -unity-background-image-tint-color: #b7f4ad;
+}
+
+.unity-toggle .unity-toggle__input {
+    background-color: #20352f;
+}

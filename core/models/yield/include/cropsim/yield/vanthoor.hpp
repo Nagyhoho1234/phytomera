@@ -45,7 +45,13 @@ struct VanthoorParams {
   double lai_max = 0;   // m2 m-2 (management)
   // --- numerics [D]
   double r_dev_floor = 0;  // s-1, numerical lower bound of r_Dev at very low T24
-  double rgr_const = 0;    // s-1 [D]: constant RGR in Eq. 9.45 (GreenLight value 3e-6); 0 = organ-inflow rule
+  double rgr_const = 0;    // s-1 [D]: constant RGR in Eq. 9.45 (GreenLight value 3e-6), used when rgr_mode == 0
+  // RGR rule of Eq. 9.45 [D]: 0 = constant rgr_const (GreenLight); 1 = organ buffer inflow / organ C (C1 memo);
+  // 2 = net relative growth rate of the crop averaged over the preceding tau_rgr (Heuvelink 1996, the source
+  // Vanthoor cites for Eq. 9.45, with f = 33 d = c_RGR [tomato-072 pp. 113, 237; M02 p. 260]).
+  double rgr_mode = 0;
+  double gross_mode = 0;   // [D] Eq. 9.12: 0 = as printed (P already net, R subtracted again); 1 = gross J*C/(4(C+2G))
+  double tau_rgr = 0;      // s, averaging period of the crop RGR (Heuvelink: 5 d) for rgr_mode == 2
 
   bool smooth = true;      // smooth (thesis, default) or hard switches
   double dt_s = 60.0;      // fixed RK4 inner step [D, memo section 3]
@@ -61,6 +67,7 @@ struct VanthoorState {
   double resp_maint_cum = 0;   // integral of sum of MC_OrgAir (Eq. 9.45)
   double pruned_cum = 0;       // leaf carbohydrate removed by pruning (Eq. 9.47)
   double total0 = 0;           // C_Buf + organs at t0
+  double rgr_avg = 0;          // s-1, running mean of the crop net RGR (rgr_mode 2; auxiliary, not a carbon pool)
   double time_s = 0;           // model time since start
 };
 

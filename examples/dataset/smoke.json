@@ -1,0 +1,21 @@
+{
+  "dataset_version": 1,
+  "name": "cropsim-lidar-smoke",
+  "formats": ["ply"],
+  "workers": 4,
+  "split": {"train": 0.5, "val": 0.25, "test": 0.25, "salt": "cropsim-smoke"},
+  "crops": [
+    {"id": "tomato", "template": "../../data/crops/tomato/tomato.yaml", "paramset": "rx958_managed_reference", "days": [30, 50]},
+    {"id": "maize", "template": "../../data/crops/maize/maize.yaml", "paramset": "modern_hybrid", "days": [30, 45]},
+    {"id": "potato", "template": "../../data/crops/potato/potato.yaml", "paramset": "bintje", "days": [35, 50]}
+  ],
+  "variants": ["B"],
+  "scenarios": [
+    {"id": "baseline", "environment": {"mode": "chamber", "temperature": 20, "par_mj_m2_day": 6, "water_stress": 1, "nitrogen_stress": 1}}
+  ],
+  "seeds": {"start": 1, "count": 2},
+  "scanners": [
+    {"id": "tls", "profile": "tls_field_registered"},
+    {"id": "tri", "profile": "triangulation_pheno4d"}
+  ]
+}

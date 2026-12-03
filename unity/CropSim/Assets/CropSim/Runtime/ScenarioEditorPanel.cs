@@ -25,6 +25,7 @@ namespace CropSim.Runtime
         readonly Dictionary<string, bool> _open = new Dictionary<string, bool>();
         readonly string _dataDirectory;
         readonly Button _run;
+        readonly Action<ScenarioRunRequest> _runCallback;
         readonly ScenarioEventsPanel _events;
         ScenarioModel _draft;
         Label _forcingSummary, _modelSummary;
@@ -46,6 +47,7 @@ namespace CropSim.Runtime
                 if (_scheduleText != null || _errors.Count != 0) throw new FormatException("Validate the pending draft inputs before using playback targets.");
                 return preview?.Invoke();
             }, RefreshDetails);
+            _runCallback = run;
             _run = new Button(() => Attempt(() => run(SnapshotDraft())));
             Add(_editor);
             _editor.Add(_form);
@@ -61,6 +63,34 @@ namespace CropSim.Runtime
             _cropField.label = Labels.Get("crop", _language);
         }
         public void SetCanRun(bool canRun) => _run.SetEnabled(canRun);
+
+        // Entry points for the application shell (top-level Crop, Model profile and Scenario pickers).
+        public string Crop => _draft.Crop;
+        public string Profile => _draft.Profile;
+        public void SelectCrop(string crop)
+        {
+            if (_draft.Crop == crop) return;
+            _events.RequireApplied();
+            _draft.SetCrop(_dataDirectory, crop);
+            Forget("truss");
+            BuildForm();
+        }
+        public void SelectProfile(string profileId)
+        {
+            if (_draft.Profile == profileId) return;
+            _draft.SetProfile(profileId);
+            BuildForm();
+        }
+        public void ApplyPreset(string label)
+        {
+            _presetIndex = Math.Max(0, Array.FindIndex(ScenarioPreset.Choices.ToArray(), preset => preset.Label == label));
+            ScenarioPreset.Choices[_presetIndex].Apply(_draft);
+            ForgetForcing();
+            foreach (string key in new[] { "temperature", ScenarioModel.Par, ScenarioModel.Water, ScenarioModel.Nitrogen }) Forget(key);
+            BuildForm();
+            _message.text = "Scenario \"" + label + "\" applied to the draft.";
+        }
+        public void RunNow() => Attempt(() => _runCallback(SnapshotDraft()));
 
         public ScenarioRunRequest SnapshotDraft()
         {

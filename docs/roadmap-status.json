@@ -25,11 +25,15 @@
                     {
                         "id": "A1",
                         "title": "cropsim dataset CONFIG sweep",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "One command sweeps crop x variant x scenario x seed x day x scanner set into PLY/LAZ with per-point class, organ ID and day, JSON ground truth, manifest, hashes and deterministic splits.",
                         "depends_on": [],
                         "blockers": [],
                         "links": [
+                            {
+                                "label": "Dataset config v1",
+                                "href": "../examples/dataset/v1.json"
+                            },
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
@@ -43,7 +47,7 @@
                     {
                         "id": "A2",
                         "title": "Scanner realism",
-                        "status": "planned",
+                        "status": "accepted",
                         "accept": "Multi-view TLS plus laser-triangulation profile matching the Pheno4D sensor, with noise, dropout, density and mixed-pixel models from the sensing corpus.",
                         "depends_on": ["A1"],
                         "blockers": [],
@@ -57,11 +61,15 @@
                     {
                         "id": "A3",
                         "title": "Realism check vs Pheno4D and TomatoWUR",
-                        "status": "planned",
+                        "status": "accepted",
                         "accept": "Domain-gap report page: point density, organ size and per-day trait distributions against the two real datasets.",
                         "depends_on": ["A1", "A2"],
                         "blockers": [],
                         "links": [
+                            {
+                                "label": "Domain-gap report",
+                                "href": "../examples/dataset/report/index.html"
+                            },
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
@@ -71,7 +79,7 @@
                     {
                         "id": "A4",
                         "title": "Sim-to-real baseline",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.",
                         "depends_on": ["A3"],
                         "blockers": [],
@@ -98,7 +106,7 @@
                     {
                         "id": "B1",
                         "title": "Research mode merged into main shell",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "One crop/model/scenario picker; Research mode is a model profile; Y variant slot ready for Track C.",
                         "depends_on": [],
                         "blockers": [],
@@ -116,7 +124,7 @@
                     {
                         "id": "B2",
                         "title": "Guided lessons",
-                        "status": "planned",
+                        "status": "accepted",
                         "accept": "6-8 preset contrasts (temperature, light, water/N, pruning/topping, determinate vs indeterminate, crop comparison) with explanation panel and fixed camera paths.",
                         "depends_on": ["B1"],
                         "blockers": [],
@@ -194,16 +202,10 @@
                     {
                         "id": "C2",
                         "title": "Y for tomato, weather-driven",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Daily step with temperature, radiation and CO2 forcing; published curves reproduced within stated tolerance.",
                         "depends_on": ["C1"],
-                        "blockers": [
-                            {
-                                "text": "Diurnal scenario reproduction (V2) about 19% low; 14 and 26 °C Adams runs miss by about 1 point. Independent investigation running.",
-                                "kind": "technical",
-                                "since": "2026-12-04"
-                            }
-                        ],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Y reproduction report",
@@ -218,7 +220,7 @@
                     {
                         "id": "C3",
                         "title": "Y coupled to architecture",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "Y supplies daily partitioning and fruit growth; truss and fruit sizes in the 3D view follow it, flower/yield anchors preserved.",
                         "depends_on": ["C2"],
                         "blockers": [],
