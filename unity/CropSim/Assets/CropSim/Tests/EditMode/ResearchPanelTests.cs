@@ -149,6 +149,14 @@ namespace CropSim.Tests
                 selectMode.Invoke(controller, new object[] { true });
                 Assert.That(legacy.style.display.value, Is.EqualTo(DisplayStyle.None));
                 var viewer = root.Q<ResearchPanel>("research-panel");
+                // Research is an absolute overlay. Its containing document must follow the panel
+                // after the in-flow sidebar is hidden, without setting a pixel width or height here.
+                Assert.That(root.style.position.value, Is.EqualTo(Position.Absolute));
+                foreach (StyleLength inset in new[] { root.style.left, root.style.top, root.style.right, root.style.bottom })
+                {
+                    Assert.That(inset.keyword, Is.EqualTo(StyleKeyword.Undefined));
+                    Assert.That(inset.value.value, Is.Zero);
+                }
 
                 File.WriteAllText(invalid, "{\"format\":\"wrong-family\"}");
                 var initial = viewer.ImportAsync(0, Fixture);

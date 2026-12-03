@@ -339,8 +339,13 @@ namespace CropSim.Runtime
         }
         void SetupUi()
         {
-            var document = GetComponent<UIDocument>() ?? gameObject.AddComponent<UIDocument>(); document.panelSettings = Panel;
-            _root = document.rootVisualElement; _root.Clear(); _root.style.unityFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var document = GetComponent<UIDocument>() ?? gameObject.AddComponent<UIDocument>();
+            document.panelSettings = Panel;
+            _root = document.rootVisualElement;
+            _root.Clear();
+            // Research overlays the sidebar, so the document needs bounds even when its in-flow content is hidden.
+            _root.StretchToParentSize();
+            _root.style.unityFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             _root.style.color = new Color(.88f, .94f, 1); _root.style.fontSize = 14;
             var side = new ScrollView(); side.style.width = 360; side.style.maxHeight = Length.Percent(95); side.style.backgroundColor = new Color(.035f, .055f, .09f, .95f); side.style.paddingLeft = 14; side.style.paddingRight = 14; side.style.paddingTop = 12; side.style.paddingBottom = 12; side.style.marginLeft = 12; side.style.marginTop = 12;
             _simulationSidebar = side;
