@@ -1,0 +1,120 @@
+﻿using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using CropSim.Native;
+using CropSim.Runtime;
+using NUnit.Framework;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+
+namespace CropSim.Tests
+{
+    public sealed class ResearchPanelTests
+    {
+        const string PayloadSha = "9bb583b38f8d3188fb431a716bb4309f86d9148a3a0e5d393b7845b6ba7c1a86";
+        const string ArchiveSha = "7d9039002eefac21ab993c94992bb8649fc6a9f6b0f3f9b061045b92568731a2";
+        const string TransplantHash = "e1397ff375487a02093adc5d8d9b81e5";
+        const string ClosingHash = "c825895e47a1e438757eb79e94d08d5c";
+
+        static string Fixture => Path.Combine(NativePaths.RepoRoot, "tests", "data", "single_plant", "research", "ctrlplant-ref-d1s1-dat1.csrun.gz");
+
+        [UnityTest]
+        public IEnumerator ViewerReadsCommittedFramesAndExportsTheSelectedDat()
+        {
+            string output = Path.Combine(Path.GetTempPath(), "cropsim-research-test-" + Guid.NewGuid().ToString("N"));
+            using var viewer = new ResearchPanel(() => { }, output);
+            try
+            {
+                var load = viewer.ImportAsync(0, Fixture);
+                while (!load.IsCompleted) yield return null;
+                Assert.That(load.GetAwaiter().GetResult(), Is.True, viewer.Status);
+                Assert.That(viewer.RunFor(0).Metadata.PayloadSha256, Is.EqualTo(PayloadSha));
+                Assert.That(viewer.RunFor(0).Metadata.FileSha256, Is.EqualTo(ArchiveSha));
+                Assert.That(viewer.Day, Is.EqualTo(1));
+                Assert.That(viewer.Q<Label>("research-day-caption").text, Does.Contain("Closing"));
+                Assert.That(viewer.RunFor(0).Days[viewer.Day].StateHash, Is.EqualTo(ClosingHash));
+                Assert.That(viewer.Q<ListView>("research-inventory").itemsSource.Count, Is.EqualTo(9));
+
+                viewer.SelectDay(0);
+                Assert.That(viewer.Q<Label>("research-day-caption").text, Does.Contain("Transplant"));
+                Assert.That(viewer.RunFor(0).Days[viewer.Day].StateHash, Is.EqualTo(TransplantHash));
+                Assert.That(viewer.RunFor(0).Days[viewer.Day].Flux, Is.Null);
+
+                viewer.TogglePlayback();
+                Assert.That(viewer.IsPlaying, Is.True);
+                viewer.TogglePlayback();
+                Assert.That(viewer.IsPlaying, Is.False);
+                viewer.PlaybackTick();
+                Assert.That(viewer.Day, Is.Zero);
+                viewer.TogglePlayback();
+                viewer.PlaybackTick();
+                Assert.That(viewer.Day, Is.EqualTo(1));
+                Assert.That(viewer.IsPlaying, Is.False);
+                Assert.Throws<ArgumentOutOfRangeException>(() => viewer.SelectDay(2));
+
+                var loadB = viewer.ImportAsync(1, Fixture);
+                while (!loadB.IsCompleted) yield return null;
+                Assert.That(loadB.GetAwaiter().GetResult(), Is.True, viewer.Status);
+                Assert.That(viewer.SelectComparison(), Is.True);
+                viewer.SelectDay(0);
+                string table = File.ReadAllText(viewer.Export(organRecords: false));
+                Assert.That(table, Does.Contain("B_minus_A_attached_structure_mgDM"));
+                Assert.That(table, Does.Contain(PayloadSha));
+                string[] lines = table.Split('\n');
+                int header = Array.FindIndex(lines, line => line.StartsWith("DAT\t", StringComparison.Ordinal));
+                Assert.That(header, Is.GreaterThanOrEqualTo(0));
+                var columns = lines[header].Split('\t');
+                var values = lines[header + 1].Split('\t');
+                Assert.That(values[0], Is.EqualTo("0"));
+                Assert.That(values[1], Is.EqualTo(TransplantHash));
+                Assert.That(values[2], Is.EqualTo(TransplantHash));
+                Assert.That(values[Array.IndexOf(columns, "B_minus_A_attached_structure_mgDM")], Is.EqualTo("0"));
+                Assert.That(values[Array.IndexOf(columns, "A_gross_mgCH2O")], Is.Empty);
+                Assert.That(lines.Skip(header + 2).All(string.IsNullOrEmpty), Is.True);
+            }
+            finally
+            {
+                if (Directory.Exists(output)) Directory.Delete(output, recursive: true);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator InvalidOrCancelledReplacementPreservesCommittedRunAndSelection()
+        {
+            string invalid = Path.GetTempFileName();
+            using var viewer = new ResearchPanel(() => { }, Path.GetTempPath());
+            try
+            {
+                File.WriteAllText(invalid, "{\"format\":\"wrong-family\"}");
+                var initial = viewer.ImportAsync(0, Fixture);
+                while (!initial.IsCompleted) yield return null;
+                Assert.That(initial.GetAwaiter().GetResult(), Is.True, viewer.Status);
+                var run = viewer.RunFor(0);
+                viewer.SelectDay(0);
+
+                var failed = viewer.ImportAsync(0, invalid);
+                while (!failed.IsCompleted) yield return null;
+                Assert.That(failed.GetAwaiter().GetResult(), Is.False);
+                Assert.That(viewer.Status, Does.Contain("load failed"));
+                Assert.That(viewer.RunFor(0), Is.SameAs(run));
+                Assert.That(viewer.Day, Is.Zero);
+
+                var cancelled = viewer.ImportAsync(0, Fixture);
+                viewer.CancelImport();
+                while (!cancelled.IsCompleted) yield return null;
+                Assert.That(cancelled.GetAwaiter().GetResult(), Is.False);
+                Assert.That(viewer.Status, Does.Contain("cancelled"));
+                Assert.That(viewer.RunFor(0), Is.SameAs(run));
+                Assert.That(viewer.Day, Is.Zero);
+
+                // A successful retry still uses the user's selected DAT.
+                var retry = viewer.ImportAsync(0, Fixture);
+                while (!retry.IsCompleted) yield return null;
+                Assert.That(retry.GetAwaiter().GetResult(), Is.True, viewer.Status);
+                Assert.That(viewer.Day, Is.Zero);
+            }
+            finally { File.Delete(invalid); }
+        }
+    }
+}
