@@ -101,7 +101,10 @@ nlohmann::json parse_input(std::string_view text) {
   try {
     document = Json::parse(text.begin(), text.end(), unique_keys);
   } catch (const Json::parse_error& error) {
-    reject(error.what());
+    // Parser diagnostics may contain the invalid bytes that caused the failure.
+    const auto detail = std::string_view(error.what()).substr(0, 512);
+    reject("invalid UTF-8 JSON near byte " + std::to_string(error.byte) + ": " +
+           Json(detail).dump(-1, ' ', true, Json::error_handler_t::replace));
   }
   if (!document.is_object()) throw std::invalid_argument("envelope: root must be an object");
   return document;
