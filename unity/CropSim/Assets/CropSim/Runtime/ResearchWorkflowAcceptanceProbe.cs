@@ -101,6 +101,7 @@ namespace CropSim.Runtime
         sealed class StartupObservation
         {
             public string adapter, graphicsApi, source, storedSha256, payloadSha256, modelProfile, stateHash;
+            public string researchStatus, plantStatus;
             public int screenWidth, screenHeight, profileVersion, displayedDat = -1, committedDat = -1, width, height;
             public bool researchPanelVisible, viewportVisible, imageVisible, hasPanelTarget, hasExistingPlantTarget;
             public Rect viewportBounds, imageBounds;
@@ -135,6 +136,8 @@ namespace CropSim.Runtime
                     observation.profileVersion = run?.Metadata.ProfileVersion ?? 0;
                     observation.storedSha256 = run?.Metadata.FileSha256;
                     observation.payloadSha256 = run?.Metadata.PayloadSha256;
+                    observation.researchStatus = panel?.Status;
+                    observation.plantStatus = viewport?.Q<Label>("research-plant-status")?.text;
                     observation.stateHash = run != null ? run.Days[Math.Min(run.Metadata.CommittedDay, panel.Day)].StateHash : null;
                     observation.researchPanelVisible = panel != null && panel.visible && panel.resolvedStyle.display == DisplayStyle.Flex;
                     observation.viewportVisible = viewport != null && viewport.visible;
