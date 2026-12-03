@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T15:39:33.3825983+01:00",
+    "updated_at":  "2026-12-03T15:50:32.9380866+01:00",
     "source_revision":  "Research candidate ac736cc; independent managed 91/91 at Core-identical9d56d2d; producer93eee1d; prior playera18507a retained",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "W4-64 draft/catalog is independently accepted at source and native DAT0 gates. W4-65 UI and W4-66 continuation are integrated candidates after 91/91 managed checks. W4-67 now verifies actual Unity controls, packaged IL2CPP behavior, retained fine replay and exact artifact identities. No new player or BIO release accepted yet.",
+    "current_summary":  "W4-64 is accepted; W4-65/66 candidates passed91managed and39Unity checks plus hardware UI. Exact0fd4acc IL2CPP compiled but failed packaged startup on unsupported DriveInfo preflight. Owners are replacing both sites with a shared Windows disk-space query. No new player accepted; prior package retained. Public component W4-71/72 evaluation is accepted within its narrow scope.",
     "current_gates":  [
                           "Controlled campaign W4-47/51/52 is complete. Retain the 141 sensitivity flags and changed shedding histories; a local endpoint pass does not establish a stable contrast or whole trajectory. No automatic finer-grid campaign or BIO promotion.",
                           "Public-data W4-71/72 bounded component evaluation accepted: seven outcomes, five failed transfers, one inconclusive screen, one no-incompatibility capacity screen. No whole-plant/BIO validation pass; original empirical gates remain.",
@@ -2882,7 +2882,7 @@
                                             "W4-66"
                                         ],
                          "owner":  "release_verifier / workflow_tests — Sol medium, independent science review Astra medium",
-                         "summary":  "Exact build candidateac736cc now assigned sole Unity/GPU/build and native slot. Independent91/91managed checks passed; actual Editor/player controls, retained depth4DAT68→80 measurement, compatibility and relocatedZIP still await acceptance.",
+                         "summary":  "Managed91/91, Unity39/39 and hardware UI passed. Exact0fd4acc IL2CPP built with0errors and92ZIPmembers verified, but packaged startup failed before controls on unsupported DriveInfo.GetDriveFormat. Candidate is not releasable. Shared Win32 query fix and rebuilt exact-player/fine/compatibility gates pending.",
                          "gate":  "Independent user-workflow, native parity, cancellation, baseline and package checks pass at the exact released source; supported limits and guide agree.",
                          "links":  [
                                        {
