@@ -1,0 +1,30 @@
+{
+  "schema": "cropsim.prescribed_architecture.v1",
+  "scenario_id": "boundary-clock",
+  "start_day": 4095,
+  "end_day": 4095,
+  "provenance": [
+    {"id": "fixture", "kind": "synthetic", "source": "W4-86 hand-authored fixture [D]", "locator": "boundary-clock; day 0 is the authored clock origin"}
+  ],
+  "schedule_provenance": "fixture",
+  "inventory": {
+    "shoots": [
+      {"id": "root", "parent_node_id": null, "provenance": "fixture"}
+    ],
+    "nodes": [],
+    "trusses": [],
+    "positions": []
+  },
+  "opening": {
+    "history": "complete",
+    "provenance": "fixture",
+    "shoots": [],
+    "nodes": [],
+    "trusses": [],
+    "positions": [],
+    "events": []
+  },
+  "events": [
+    {"id": "e4095-001", "day": 4095, "order": 32767, "kind": "appear_shoot", "target_id": "root", "provenance": "fixture"}
+  ]
+}
