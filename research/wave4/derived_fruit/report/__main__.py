@@ -44,6 +44,13 @@ def compare(destination, payload):
         raise ValueError(f"Report differs from reproducible bytes: {destination}")
 
 
+def write_line(stream, message):
+    encoding = stream.encoding
+    if encoding:
+        message = message.encode(encoding, errors="backslashreplace").decode(encoding)
+    print(message, file=stream)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
@@ -79,12 +86,12 @@ def main(argv=None):
                 raise ValueError("The accepted W4-84 report path is reserved for native parity")
         if args.check or args.check_reference_preview is not None:
             compare(target, payload)
-            print(f"Verified {target}")
+            write_line(sys.stdout, f"Verified {target}")
         else:
             publish(target, payload)
-            print(f"Published {target}")
+            write_line(sys.stdout, f"Published {target}")
     except (OSError, ValueError, KeyError, TypeError) as error:
-        print(f"Derived fruit report: {error}", file=sys.stderr)
+        write_line(sys.stderr, f"Derived fruit report: {error}")
         return 2
     return 0
 

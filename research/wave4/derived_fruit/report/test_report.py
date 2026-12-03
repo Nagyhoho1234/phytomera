@@ -1,7 +1,7 @@
 """Exercise deterministic report custody and no-clobber publication."""
 
-from contextlib import redirect_stderr
-from io import StringIO
+from contextlib import redirect_stderr, redirect_stdout
+from io import BytesIO, StringIO, TextIOWrapper
 import os
 from pathlib import Path
 import stat
@@ -70,6 +70,29 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(main(["--output", str(self.report)]), 2)
         self.assertIn("native acceptance is pending", error.getvalue())
         self.assertEqual(list(self.work.iterdir()), [])
+
+    def test_unicode_paths_under_strict_legacy_console_encoding(self):
+        root = self.work / "gyümölcs-ő"
+        root.mkdir()
+        report = root / "report.html"
+        module = "research.wave4.derived_fruit.report.__main__"
+        with (
+            TextIOWrapper(BytesIO(), encoding="cp1252", errors="strict", write_through=True) as out,
+            TextIOWrapper(BytesIO(), encoding="cp1252", errors="strict", write_through=True) as error,
+            redirect_stdout(out),
+            redirect_stderr(error),
+            patch(module + ".load_reference", return_value=(None, None, None)),
+            patch(module + ".render", return_value=self.payload),
+        ):
+            self.assertEqual(main(["--reference-preview", str(report)]), 0)
+            self.assertEqual(main(["--check-reference-preview", str(report)]), 0)
+            self.assertEqual(main(["--reference-preview", str(report)]), 2)
+            self.assertIn(b"Published ", out.buffer.getvalue())
+            self.assertIn(b"Verified ", out.buffer.getvalue())
+            self.assertIn(b"\\u0151", out.buffer.getvalue())
+            self.assertIn(b"Destination already exists:", error.buffer.getvalue())
+            self.assertIn(b"\\u0151", error.buffer.getvalue())
+        self.assertEqual(report.read_bytes(), self.payload)
 
     def test_requires_existing_parent_and_forbids_parent_traversal(self):
         child = self.work / "absent"
