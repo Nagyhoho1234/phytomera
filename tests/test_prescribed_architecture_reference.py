@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import copy
 from hashlib import sha256
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -150,8 +151,19 @@ def test_frozen_fixture_matrix(tmp_path):
         assert digest((ROOT / path).read_bytes()) == expected, path
 
 
-def test_parse_and_lexical_limits():
-    from research.wave4.development_topology import reference
+@pytest.fixture
+def reference_module(monkeypatch):
+    name = "_prescribed_reference_under_test"
+    spec = importlib.util.spec_from_file_location(name, ROOT / SCRIPTS["reference"])
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, name, module)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_parse_and_lexical_limits(reference_module):
+    reference = reference_module
 
     data = (ROOT / FIXTURES / "one-set.scenario.json").read_bytes()
     padded = data.ljust(reference.MAX_BYTES, b" ")
@@ -196,8 +208,8 @@ def test_parse_and_lexical_limits():
         reference.evaluate(json.dumps(scenario).encode("utf-8"))
 
 
-def test_publication_preserves_input_alias_and_previous_result(tmp_path, monkeypatch):
-    from research.wave4.development_topology import reference
+def test_publication_preserves_input_alias_and_previous_result(tmp_path, monkeypatch, reference_module):
+    reference = reference_module
 
     original = tmp_path / "input.json"
     data = (ROOT / FIXTURES / "one-set.scenario.json").read_bytes()
