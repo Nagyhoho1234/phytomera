@@ -4,7 +4,7 @@
     "source_revision":  "Accepted Research release 061f513; latest host release 36d82d2; new planned W4-73–80 reviewed at medium reasoning",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The Research release W4-64–67 and bounded public-data evaluations W4-71/72 are complete. Agent A is executing W4-73 new endpoint diagnosis, exposure and contract review in isolated worktrees before fitting; W4-74–76 remain gated. Full-fruit W4-77–80 awaits Agent B. Accepted studies, defaults and packages remain preserved.",
+    "current_summary":  "The Research release W4-64–67 and bounded public-data evaluations W4-71/72 are complete. Agent A accepted W4-73 after independent medium/high review and is fitting four bounded retrospective W4-74 candidates. W4-75/76 remain gated. Agent B is auditing the full-fruit W4-77/80 contract and claims; essential material closure still gates W4-78/79. Accepted studies, defaults and packages remain preserved.",
     "current_gates":  [
                           "Agent A: freeze new endpoint and data-exposure contracts before candidate fitting; evaluated W4-72 cohorts cannot become fresh blind holdouts by re-splitting. Native observation operators require separate admission.",
                           "Agent B: independently reconcile the full-fruit material/equation contract, then verify the reference before a C++ port. Do not invent missing A2-014 equations or equate reconstructed research behavior with an exact author run.",
@@ -3041,7 +3041,7 @@
                          "summary":  "Separate shared dry-fraction failures, fruit diameter/support failure and transferred clock/topology capacity failure. Freeze endpoint-specific candidate scope, coefficient lineage, exposure register, calibration groups, support, metrics and exclusions before fitting. Belgian records remain source-labelled until cultivar identity is verified.",
                          "gate":  "Independent admission distinguishes fresh prospective cohorts from previously exposed retrospective evaluation; total dry weight is not silently mapped to structural mass.",
                          "wave":  "wave-4",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "Main agent A — model correction, isolated execution",
                          "links":  [
                                        {
@@ -3059,7 +3059,7 @@
                          "summary":  "Prioritize separate F12414/F13469B ripe-fruit dry fractions and supported measured-FW-conditioned fruit diameter/total-DW operators. Use declared calibration groups and low-complexity candidates. Diagnose count/topology and leaf bounds without arbitrary fruit-slot inflation or treating a capacity screen as prediction.",
                          "gate":  "Versioned candidate parameters, provenance, uncertainty, support checks and reproducible calibration; original W4-72 results and defaults remain unchanged.",
                          "wave":  "wave-4",
-                         "status":  "planned",
+                         "status":  "active",
                          "owner":  "Main agent A — model correction, isolated execution",
                          "links":  [
                                        {
