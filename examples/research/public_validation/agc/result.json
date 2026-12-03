@@ -1,0 +1,228 @@
+{
+  "artifacts": [
+    {
+      "path": "examples/research/public_validation/agc/inputs.json",
+      "sha256": "5799eece1061943195fe92f4e9247e9fd324c234801cf4cc6834584482995413",
+      "size_bytes": 2560
+    },
+    {
+      "path": "examples/research/public_validation/agc/data_manifest.json",
+      "sha256": "62623854f93e848c50d4d2cc8f273fcef05600ac04571b15300aec93a5a95295",
+      "size_bytes": 3114
+    },
+    {
+      "path": "examples/research/public_validation/agc/observations.json",
+      "sha256": "8f0666dc48f6f924a7710f73b3f89bacf0b8a30b698c529df3c8e5f2797444bd",
+      "size_bytes": 30162
+    },
+    {
+      "path": "research/wave4/public_validation/evidence/legacy-native-witness.json",
+      "sha256": "fd50ac62f8e058f5905e6036e2988985c3566bce4ba614ba8ba325d8ef5c55a7",
+      "size_bytes": 8358
+    }
+  ],
+  "contract": {
+    "path": "research/wave4/public_validation/contracts/agc.json",
+    "review_commit": "5a81a72aa7df67bc0be6875a2cab27d447a7cc7d",
+    "sha256": "19873923deed6311dc3947be6168b5c565e445676e87a89f1247b80f677bb934",
+    "source_commit": "a16c0c19ba938cce0c80d88fadef0e9836ba1f07"
+  },
+  "counts": [
+    {
+      "count": 48,
+      "label": "Quality summary rows"
+    },
+    {
+      "count": 6,
+      "label": "Compartment management groups"
+    },
+    {
+      "count": 1,
+      "label": "Site-seasons"
+    },
+    {
+      "count": 6,
+      "label": "Reference DMC dates evaluated"
+    },
+    {
+      "count": 2,
+      "label": "Reference dates without DMC"
+    },
+    {
+      "count": 12,
+      "label": "All compartments without DMC (summary rows)"
+    },
+    {
+      "count": 0,
+      "label": "Calibration rows"
+    },
+    {
+      "count": 0,
+      "label": "Dates with predicted mean fruit fresh weight"
+    }
+  ],
+  "endpoint": "agc",
+  "findings": [
+    "The witness reproduces the constant on all positive ripe fruit frame records. Its generic RX958 scenario exercises the mass conversion only.",
+    "The default transfer requires MAE ≤ 1.0 percentage point and maximum absolute error ≤ 2.0 percentage points. The 4.7% and 6.5% calculations reuse the six dates as fixed prior-bound sensitivity checks.",
+    "The six equal-weight dates are from the same managed compartment. The quality summaries lack fruit-level counts, identities, variability and errors for constructing confidence intervals.",
+    "Mean ripe fruit fresh weight remains blocked pending an Axiany profile or justified transfer, aligned crop state, realized climate and management, and identification of the harvested laboratory cohort.",
+    "Eight Reference quality dates share a date with a production row. Seven have a positive class A count. Those counts and weights cover ten sampled stems and do not identify the quality sample.",
+    "Brix describes total soluble solids. Flavour, acidity, juice recovery, firmness, Brix, sugar composition and full-fruit transport remain unscored."
+  ],
+  "metrics": [
+    {
+      "group": "Reference / fixed native F (5.6%)",
+      "n": 6,
+      "name": "bias",
+      "unit": "percentage points",
+      "value": -3.4083333333333337
+    },
+    {
+      "group": "Reference / fixed native F (5.6%)",
+      "n": 6,
+      "name": "MAE",
+      "unit": "percentage points",
+      "value": 3.4083333333333337
+    },
+    {
+      "group": "Reference / fixed native F (5.6%)",
+      "n": 6,
+      "name": "RMSE",
+      "unit": "percentage points",
+      "value": 3.4453519413842186
+    },
+    {
+      "group": "Reference / fixed native F (5.6%)",
+      "n": 6,
+      "name": "maximum absolute error",
+      "unit": "percentage points",
+      "value": 3.99
+    },
+    {
+      "group": "Reference / sensitivity (4.7%)",
+      "n": 6,
+      "name": "bias",
+      "unit": "percentage points",
+      "value": -4.308333333333334
+    },
+    {
+      "group": "Reference / sensitivity (4.7%)",
+      "n": 6,
+      "name": "MAE",
+      "unit": "percentage points",
+      "value": 4.308333333333334
+    },
+    {
+      "group": "Reference / sensitivity (4.7%)",
+      "n": 6,
+      "name": "RMSE",
+      "unit": "percentage points",
+      "value": 4.337677950240197
+    },
+    {
+      "group": "Reference / sensitivity (4.7%)",
+      "n": 6,
+      "name": "maximum absolute error",
+      "unit": "percentage points",
+      "value": 4.89
+    },
+    {
+      "group": "Reference / sensitivity (6.5%)",
+      "n": 6,
+      "name": "bias",
+      "unit": "percentage points",
+      "value": -2.5083333333333333
+    },
+    {
+      "group": "Reference / sensitivity (6.5%)",
+      "n": 6,
+      "name": "MAE",
+      "unit": "percentage points",
+      "value": 2.5083333333333333
+    },
+    {
+      "group": "Reference / sensitivity (6.5%)",
+      "n": 6,
+      "name": "RMSE",
+      "unit": "percentage points",
+      "value": 2.558407707930853
+    },
+    {
+      "group": "Reference / sensitivity (6.5%)",
+      "n": 6,
+      "name": "maximum absolute error",
+      "unit": "percentage points",
+      "value": 3.09
+    }
+  ],
+  "reproduction": [
+    "See examples/research/public_validation/agc/README.md for archive, native and score replay commands.",
+    "Use the pinned F bundle bytes from the common legacy native witness and the independently admitted contract."
+  ],
+  "residuals": [
+    {
+      "group": "Reference",
+      "observed": 9.59,
+      "predicted": 5.6,
+      "residual": -3.99,
+      "role": "reserved_reference",
+      "sample_id": "Reference/2020-03-18",
+      "target": "dry_matter_content_pct",
+      "unit": "percentage points"
+    },
+    {
+      "group": "Reference",
+      "observed": 8.79,
+      "predicted": 5.6,
+      "residual": -3.1899999999999995,
+      "role": "reserved_reference",
+      "sample_id": "Reference/2020-04-01",
+      "target": "dry_matter_content_pct",
+      "unit": "percentage points"
+    },
+    {
+      "group": "Reference",
+      "observed": 8.74,
+      "predicted": 5.6,
+      "residual": -3.1400000000000006,
+      "role": "reserved_reference",
+      "sample_id": "Reference/2020-04-15",
+      "target": "dry_matter_content_pct",
+      "unit": "percentage points"
+    },
+    {
+      "group": "Reference",
+      "observed": 8.14,
+      "predicted": 5.6,
+      "residual": -2.540000000000001,
+      "role": "reserved_reference",
+      "sample_id": "Reference/2020-04-29",
+      "target": "dry_matter_content_pct",
+      "unit": "percentage points"
+    },
+    {
+      "group": "Reference",
+      "observed": 9.32,
+      "predicted": 5.6,
+      "residual": -3.7200000000000006,
+      "role": "reserved_reference",
+      "sample_id": "Reference/2020-05-13",
+      "target": "dry_matter_content_pct",
+      "unit": "percentage points"
+    },
+    {
+      "group": "Reference",
+      "observed": 9.47,
+      "predicted": 5.6,
+      "residual": -3.870000000000001,
+      "role": "reserved_reference",
+      "sample_id": "Reference/2020-05-29",
+      "target": "dry_matter_content_pct",
+      "unit": "percentage points"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Fixed generic tomato F whole-fruit dry-matter percentage transferred to one Axiany Reference compartment.",
+  "verdict": "fail"
+}
