@@ -10,6 +10,10 @@
     "archive_sha256": "b889e9ab1663fe3b8a90a3dab71d4340a6ecd49492532c43784cc82d799708ca",
     "member_manifest": "SHA256.json",
     "member_manifest_sha256": "d6ccdc3dc610c1ddbdc8c865dfd81e7553a3ce12956e2a700d464962b2de49f8",
+    "primary_article_doi": "10.3390/s20226430",
+    "primary_article_sha256": "f172855a9460b3ecec7ff7bad6c497895702a38de9fcc58bc23b1eccece5bad7",
+    "primary_crop_history": "Indeterminate Axiany grafted on Maxifort, high wire, sown 2019-10-19, transplanted 2019-12-16. Harvest 2020-02-13 to 2020-05-29. Reference topped 2020-04-16.",
+    "previous_model_use": "All compartments used in calibrated KASPRO-INTKAM yield comparison; TheAutomators also used in Fink production-model comparison.",
     "member_pattern": "{compartment}/TomQuality.csv",
     "cultivar": "Axiany",
     "site": "Bleiswijk"
