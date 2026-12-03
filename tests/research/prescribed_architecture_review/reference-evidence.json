@@ -1,0 +1,385 @@
+{
+  "reference_revision": "cf08fd9ad8bc4d1fa8518384c58fa45bf09e580a",
+  "fixtures_revision": "4c59ec14bb49a214799c2f1f1829bf112a391f11",
+  "python": "3.12.6",
+  "fixtures": [
+    {
+      "case": "boundary-clock",
+      "input_sha256": "6d8836e741ca4484a3f3ccb8a1a2066fc29297cc913f8092c62371dd8acc9d54",
+      "oracle_sha256": "20b1504c7a466418a87c6a3aad4da545cabcc31182a2984d2441fcb8a6c405d6",
+      "result_sha256": "e23349e3005fa469d4bf6cee4deafc94d873d2b8b1c87f6dd6341d37b6824fa4"
+    },
+    {
+      "case": "branched-complete",
+      "input_sha256": "b074bfcbe9e558533537b3eeb7674465f11f0a7800284203e5b877e54e08e948",
+      "oracle_sha256": "8637a702a6331fdd6425b20b39f5293e0467801aa5daf8f5afe26821ab462e4b",
+      "result_sha256": "161cfa59783c38094cf4b979a5bbbcf31054776ecdbdf3e920b526c68804da33"
+    },
+    {
+      "case": "one-removed",
+      "input_sha256": "a1a330142a91fdce3b9f82e441b129dfbc34bd5d23a39c646855fbbe2f5ad45c",
+      "oracle_sha256": "348e7ab621cf9a3d44b7f76dbbe56255c5c769ddca11975f92797bc9550ab939",
+      "result_sha256": "adb4e4090c033f90ede1dc98746a4728ff6e44721694e0f613aa79c3ea5120fe"
+    },
+    {
+      "case": "one-set",
+      "input_sha256": "ee93a3a3c39a6d3d7ee75fa181ad1568a8e9e9025d3f2fa3513f743ff321d01c",
+      "oracle_sha256": "08084d4e936cfc37cda92f8a642f3f5944216ff3888a89202a9ce60d2a35782c",
+      "result_sha256": "9522c51c79dc0bc6a53783d4d328dad377df936e277a1a2a2fd776c47a15987f"
+    },
+    {
+      "case": "partial-opening",
+      "input_sha256": "e9c30e055fa5d4538838ffb71d6a2bdfc991e61d7c1259448e3956c3bd62c9b9",
+      "oracle_sha256": "3c82d0c05f5aaed3e4d76e9efebeebfb7713c776f7745de07799e5e4dd90c742",
+      "result_sha256": "ffeeea6089f87098667920ee1b8a3a3cd25fc0bf0be744b04cc037ea5309bf8b"
+    },
+    {
+      "case": "synthetic-capacity-85",
+      "input_sha256": "13271d6488bb9a9747c49c94353cf9540bddcc6af8ddb6d9c42e9bd619f0f433",
+      "oracle_sha256": "941b66ff98dcefbcd8f0f82bb35c5c3cca81d2a7c56612aad4422933c812abb3",
+      "result_sha256": "cb946bbec72d51c04d1bc7e4fded7706398e4df55e05823fd2929575cfc1eeae"
+    },
+    {
+      "case": "two-retained",
+      "input_sha256": "d2ad2e97f7d339a4763d1f3c941de7a839a28ce09094fe006d54e39cc3636db4",
+      "oracle_sha256": "393eff5550f593cfd4e7d6c6d968f3a9dfdf3cd7a79f86ba1a5f1d2b3c812bdd",
+      "result_sha256": "3a81c1db8efc7ebf178ebdd14ef7857ec42d755a800e06d3020c19b00c0f7f5a"
+    }
+  ],
+  "invalid": [
+    {
+      "case": "duplicate-organ-id",
+      "input_sha256": "bf4d4d28d0b34e5f4d3c416896a4aa1e5f1ca0e9254c7e407a8246247df99549",
+      "exit": 1,
+      "diagnostic": "topology nodes[0]: duplicate organ ID 'root'"
+    },
+    {
+      "case": "missing-shoot-parent",
+      "input_sha256": "4ad090250821a353ad45163709673c992af67e157102fe509a58e8966dcf45d4",
+      "exit": 1,
+      "diagnostic": "topology: 'lateral' requires an existing nodes parent, got 'n-missing'"
+    },
+    {
+      "case": "wrong-shoot-parent-kind",
+      "input_sha256": "f09f08089845ca75d3ca283a4fce7309da4e6ab9b1542036a975b63e931794a3",
+      "exit": 1,
+      "diagnostic": "topology: 'lateral' requires an existing nodes parent, got 'b1'"
+    },
+    {
+      "case": "cyclic-shoot-parent",
+      "input_sha256": "41eba328721a7c3d0b4d917826643a6432af09614e183e56e1ec910cf35d2b53",
+      "exit": 1,
+      "diagnostic": "topology: cyclic dependencies prevent ordering 'lateral'"
+    },
+    {
+      "case": "nonappeared-shoot-parent",
+      "input_sha256": "956218f1fc460abdac5229c87e7dc914a12f0feec1f428fccb451d8c6ec19886",
+      "exit": 1,
+      "diagnostic": "run event 'e04-001' at (3, 0): 'lateral' requires its parent 'n2' to be appeared"
+    },
+    {
+      "case": "child-before-parent",
+      "input_sha256": "481e528c983316e2c7e82d1ffcfac56e8f7cb31ffb37c5b9141d9f2cc880d1db",
+      "exit": 1,
+      "diagnostic": "run event 'e00-003' at (0, 0): 'truss' requires its parent 'stem' to be appeared"
+    },
+    {
+      "case": "duplicate-event-id",
+      "input_sha256": "59fcb5a66664e8c6df52db032e0ec7aa14965904f157b769f2ba1bfbd4ec4eb3",
+      "exit": 1,
+      "diagnostic": "run event 'e00-001': duplicate event ID"
+    },
+    {
+      "case": "conflicting-event-key",
+      "input_sha256": "c082e7fc65019702b45904932c6b7d5c39ef21ccf8db90373f2dcf7c1e09e70c",
+      "exit": 1,
+      "diagnostic": "run event 'e00-005': conflicting event key (0, 4)"
+    },
+    {
+      "case": "repeat-set",
+      "input_sha256": "215dadd76fa3cc916f7cda976aeee09abdf9a270229f98eb9215649719b1ead7",
+      "exit": 1,
+      "diagnostic": "run event 'duplicate-set' at (3, 20): 'set' cannot change 'p1' from 'green'"
+    },
+    {
+      "case": "double-terminal-exit",
+      "input_sha256": "2ee6efd91bb9ee256330c2b5d0245030e25d1b6ac4ab9e3fea44a2a559a699c7",
+      "exit": 1,
+      "diagnostic": "run event 'second-exit' at (3, 20): 'shed' cannot change 'p1' from 'removed'"
+    },
+    {
+      "case": "set-after-removal",
+      "input_sha256": "2a1abf28d2f2c6bceb77906eb1b74f72de78da524be0adb3f0edb872e410e1ed",
+      "exit": 1,
+      "diagnostic": "run event 'set-removed' at (3, 20): 'set' cannot change 'p1' from 'removed'"
+    },
+    {
+      "case": "set-after-floral-abortion",
+      "input_sha256": "e8a8bbe169d1b92c7b78c5c70e99c8241faecd8b93e73c52940224421e5c7d5f",
+      "exit": 1,
+      "diagnostic": "run event 'set-after-abort' at (7, 20): 'set' cannot change 'a1' from 'floral_aborted'"
+    },
+    {
+      "case": "set-on-bud",
+      "input_sha256": "bc397cbc1ec285aacca4c3c50ce148b817bd374b33d1e3a37f4e95f6d7fb17f8",
+      "exit": 1,
+      "diagnostic": "run event 'set-bud' at (0, 20): 'set' cannot change 'p1' from 'bud'"
+    },
+    {
+      "case": "abort-ripe",
+      "input_sha256": "6ad95a5fa7847d2c7de514789356d1c755c8b8b36947d0c64633415cf6c012eb",
+      "exit": 1,
+      "diagnostic": "run event 'e07-002' at (7, 2): 'abort' cannot change 'p5' from 'ripe'"
+    },
+    {
+      "case": "position-outside-inventory",
+      "input_sha256": "a8f5247350624e91a90b98cb88f391ef6996581494252c5ecfb07c7ae257e351",
+      "exit": 1,
+      "diagnostic": "run event 'e02-001'.target_id: undeclared reference 'p4'"
+    },
+    {
+      "case": "wrong-event-target-kind",
+      "input_sha256": "862313db8d200ae0c856886153bbeee77d92ea2842d75c193983528dc027dfcc",
+      "exit": 1,
+      "diagnostic": "run event 'e00-004': event kind 'appear_position' cannot target 'stem'"
+    },
+    {
+      "case": "event-targets-frozen-unknown",
+      "input_sha256": "b17bbc9f5b0f8b8edc631e4b66ce41f7c3cc18efbea9469c7110637d2503de37",
+      "exit": 1,
+      "diagnostic": "run event 'anthesis-unknown' at (9, 20): 'anthesis' cannot change 'p1' from 'unknown'"
+    },
+    {
+      "case": "event-after-window",
+      "input_sha256": "b0c3987ad36a688c73bb2f560a274204b112c1d39244b8e75abcfae02164fe77",
+      "exit": 1,
+      "diagnostic": "run event 'appear-after-end': day 4 is outside the run window"
+    },
+    {
+      "case": "event-before-window",
+      "input_sha256": "558ecb7e7a17c21fd4be0bf34c591365febed842a0cb4b057f962f303df258f4",
+      "exit": 1,
+      "diagnostic": "run event 'e07-001': day 6 is outside the run window"
+    },
+    {
+      "case": "opening-event-on-start",
+      "input_sha256": "c411816c9737d151ee8fde1f60660668718bca4d80726f24369530d166b5c1dc",
+      "exit": 1,
+      "diagnostic": "opening event 'e02-002': day 3 is outside the opening window"
+    },
+    {
+      "case": "complete-opening-mismatch",
+      "input_sha256": "8cc3bcf1c8ba2f5ae794e2a3144d9fc928d3ca8e2c1cbe6e4ae4ed1bf1047d70",
+      "exit": 1,
+      "diagnostic": "opening: 'a2' declared 'green', opening replay gives 'ripe'"
+    },
+    {
+      "case": "duplicate-opening-position",
+      "input_sha256": "12c0b2e4dfe3f57d33ac0f4e19acf6b6a346b49a717070f89280b1ec19a3f0f7",
+      "exit": 1,
+      "diagnostic": "opening positions[7]: duplicate opening ID 'p4'"
+    },
+    {
+      "case": "opening-closure",
+      "input_sha256": "3b1e3d54e6772edfe952a15088ec6789bf375208f146a8de1769ded20443f62f",
+      "exit": 1,
+      "diagnostic": "opening: organ 'stem' requires its parent 'root' to be appeared"
+    },
+    {
+      "case": "opening-unknown-parent",
+      "input_sha256": "8b2c51ab1c086c58a5063d9c06a8844180dc400aff06ae45887872a7bdce9d71",
+      "exit": 1,
+      "diagnostic": "opening: organ 'p1' requires its parent 'pending-truss' to be appeared"
+    },
+    {
+      "case": "complete-opening-unknown",
+      "input_sha256": "e5f1ab43161e59517593a15ac796f86f697d0218e74fd0cb7ce4c0b976ebc4ed",
+      "exit": 1,
+      "diagnostic": "opening positions[1]: complete history cannot open 'a2' in unknown state"
+    },
+    {
+      "case": "partial-with-prefix",
+      "input_sha256": "dc6a5467ef164567f05e249818ff5fdf63d5a577db0be2b73f76b005a9b9e482",
+      "exit": 1,
+      "diagnostic": "opening: partial history requires an empty event prefix"
+    },
+    {
+      "case": "version-discriminator",
+      "input_sha256": "e1cfbf55b4f3fb39d826f37ab4f65452cd129775358ed1a430422c360f594f0b",
+      "exit": 1,
+      "diagnostic": "envelope schema: expected cropsim.prescribed_architecture.v1"
+    },
+    {
+      "case": "missing-required-field",
+      "input_sha256": "03c27d472730527bad1c81f23b1389dc08ce6b9f12dfab54637e61b78e450be0",
+      "exit": 1,
+      "diagnostic": "envelope: missing fields ['schedule_provenance']"
+    },
+    {
+      "case": "unexpected-field",
+      "input_sha256": "ecbab020d8cddf7eb4a5d3d86942dce6840381035cad2a1c3b08d81c1ad07e00",
+      "exit": 1,
+      "diagnostic": "envelope: unexpected field 'fruit_mass'"
+    },
+    {
+      "case": "reversed-window",
+      "input_sha256": "2d0a3d2750a5f819dc8acaf0f9036bb876343e0077d53265ed7f0d580b017406",
+      "exit": 1,
+      "diagnostic": "envelope: start_day exceeds end_day"
+    },
+    {
+      "case": "missing-provenance",
+      "input_sha256": "56af30599924affb843b10e3a18c5dced6575b644b1918dd4b9e2b1aae3c0aac",
+      "exit": 1,
+      "diagnostic": "envelope schedule_provenance: undeclared reference 'missing'"
+    },
+    {
+      "case": "cyclic-provenance",
+      "input_sha256": "54b20671c45a8711015cbc427bcb96fa873ac461cae59a6e7381f735639f6aa6",
+      "exit": 1,
+      "diagnostic": "envelope provenance: cyclic dependencies prevent ordering 'clock'"
+    },
+    {
+      "case": "truncated-json",
+      "input_sha256": "7e3eb5fc8da3096692ed52e9ff2a99e4f5bcb43640259131f8ab783a7723862a",
+      "exit": 1,
+      "diagnostic": "parse: Expecting value: line 1 column 11 (char 10)"
+    },
+    {
+      "case": "trailing-comma",
+      "input_sha256": "769b3e90def1f2d9713a343eb85e2f81a76fc8c0dee20ccef702b7c0af6714a2",
+      "exit": 1,
+      "diagnostic": "parse: Expecting property name enclosed in double quotes: line 1 column 8 (char 7)"
+    },
+    {
+      "case": "trailing-value",
+      "input_sha256": "6c1bd26e549ea058bfb8f4be8dcc58632031fde4c153afa7474579c66013a238",
+      "exit": 1,
+      "diagnostic": "parse: Extra data: line 1 column 4 (char 3)"
+    },
+    {
+      "case": "utf8-bom",
+      "input_sha256": "aa25e978046d680ef8740d837e6de5bc1e2a2dc6089dbda1012544b538d53f65",
+      "exit": 1,
+      "diagnostic": "parse: UTF-8 BOM and raw NUL are prohibited"
+    },
+    {
+      "case": "invalid-utf8",
+      "input_sha256": "36781faac995a68b69aab7d540747e0c70efed427e66a608cdf64fc4feaaff12",
+      "exit": 1,
+      "diagnostic": "parse: 'utf-8' codec can't decode byte 0xff in position 6: invalid start byte"
+    },
+    {
+      "case": "unpaired-surrogate",
+      "input_sha256": "7f3c6b6b4a88409efe4d2fba1cb3cf2b79b682fe4387678cba2e6b9645b58221",
+      "exit": 1,
+      "diagnostic": "parse: unpaired escaped surrogate"
+    },
+    {
+      "case": "decoded-duplicate-key",
+      "input_sha256": "9829d97ce0093e61b2afc0bc453698089c357595b466dd68e5637baab9cb4f41",
+      "exit": 1,
+      "diagnostic": "parse: duplicate object key 'start_day'"
+    },
+    {
+      "case": "fractional-day",
+      "input_sha256": "1f058b8f55db864be08de219fb7a3b3cbead065078bc468d1b24faf0ff234ef2",
+      "exit": 1,
+      "diagnostic": "parse: only unsigned integer tokens are permitted"
+    },
+    {
+      "case": "integral-decimal-day",
+      "input_sha256": "f1a16181c3ca10d08d5d7130f2f4578bb3e259f7fdb256adcc49ade01545b56d",
+      "exit": 1,
+      "diagnostic": "parse: only unsigned integer tokens are permitted"
+    },
+    {
+      "case": "exponent-day",
+      "input_sha256": "8f2b70930681aa10d7c1bf59aa25431b4b2d09145bcfbc0264773b669306861c",
+      "exit": 1,
+      "diagnostic": "parse: only unsigned integer tokens are permitted"
+    },
+    {
+      "case": "signed-zero-day",
+      "input_sha256": "f24024d26f19b154a8b69491f3f0ee15cdabb695c43b89a61de317a4b5ab6fc1",
+      "exit": 1,
+      "diagnostic": "parse: integer token is outside the unsigned v1 lexical domain"
+    },
+    {
+      "case": "boolean-day",
+      "input_sha256": "24e94d3ebadaea810866bf5777f471c467a5e5b20c40edaced81935bd06a4bb4",
+      "exit": 1,
+      "diagnostic": "envelope start_day: expected an integer between 0 and 4095"
+    },
+    {
+      "case": "day-above-limit",
+      "input_sha256": "f2c8a9eaaa7bfd4d272e809ab0ec3e88466067175cc8c058d7073391ad37b307",
+      "exit": 1,
+      "diagnostic": "envelope end_day: expected an integer between 0 and 4095"
+    },
+    {
+      "case": "order-above-limit",
+      "input_sha256": "0c09954efe4fe56d9d6ece844c9ba7f8f96f7bafa86814a4853b29f2c6685d56",
+      "exit": 1,
+      "diagnostic": "parse: integer token exceeds 32767"
+    },
+    {
+      "case": "positions-above-limit",
+      "input_sha256": "d3dfc9df1f6cbf07f98cbcb18aa57294b6be71ddc0a2a65b3a8bfcfe7277d1d3",
+      "exit": 1,
+      "diagnostic": "topology positions: expected array with 0 to 4096 entries"
+    },
+    {
+      "case": "events-above-combined-limit",
+      "input_sha256": "a7e8fc9a8e9b28a7219c4f9deb64d107045b1cf17871ba10e022eb5d761976ba",
+      "exit": 1,
+      "diagnostic": "envelope events: combined event count exceeds 32768"
+    },
+    {
+      "case": "input-bytes-above-limit",
+      "input_sha256": "d2ec9e0d4028d2abbe6f5b321e230de12850a44122db94f4c11259919b3e08e2",
+      "exit": 1,
+      "diagnostic": "parse: input exceeds 16777216 bytes"
+    },
+    {
+      "case": "nested-above-limit",
+      "input_sha256": "6a2e1a62f972eeaf729b02474a85ec7547010a18db1f676c61eac678af1a4ba9",
+      "exit": 1,
+      "diagnostic": "parse: container depth exceeds 8"
+    }
+  ],
+  "adversarial_log": [
+    "PASS deterministic output and changed existing-target publish SHA-256=8feeb0f00a17ae0e0f3df3775948115c8c26d6209d9c4ca40ede7b0b7d83a2f7",
+    "PASS allowed event-array permutation and equivalent ID escape",
+    "PASS legal Unicode surrogate pair and exactly 16 MiB input",
+    "PASS raw-nul-trailer rejection and last-good preservation",
+    "PASS embedded-nul rejection and last-good preservation",
+    "PASS bom rejection and last-good preservation",
+    "PASS invalid-utf8 rejection and last-good preservation",
+    "PASS escaped-unpaired-high-surrogate rejection and last-good preservation",
+    "PASS escaped-unpaired-low-surrogate rejection and last-good preservation",
+    "PASS duplicate-decoded-key rejection and last-good preservation",
+    "PASS duplicate-nested-key rejection and last-good preservation",
+    "PASS non-ascii-id rejection and last-good preservation",
+    "PASS trailing-newline-id rejection and last-good preservation",
+    "PASS escaped-nul-id rejection and last-good preservation",
+    "PASS float-day rejection and last-good preservation",
+    "PASS exponent-day rejection and last-good preservation",
+    "PASS boolean-day rejection and last-good preservation",
+    "PASS nonfinite-number rejection and last-good preservation",
+    "PASS signed-zero-day rejection and last-good preservation",
+    "PASS huge-integer rejection and last-good preservation",
+    "PASS structural-depth rejection and last-good preservation",
+    "PASS above-byte-limit rejection and last-good preservation",
+    "PASS late-second-set rejection and last-good preservation",
+    "PASS too-many-unicode-scalars rejection and last-good preservation",
+    "PASS deep-shoot-cycle rejection and last-good preservation",
+    "PASS deep-source-cycle rejection and last-good preservation",
+    "PASS input path and hard-link alias publication rejection",
+    "SKIP symlink rejection, Windows symlink creation privilege unavailable",
+    "PASS non-regular output rejected and directory contents preserved",
+    "PASS Windows locked-target replacement failure retains last good and clears staging",
+    "PASS maximum shoot/provenance graph 0.239s 90010 bytes SHA-256=bf1c1a4b25e521f73a0548c83a8352b21a64309c8ac7751967daafddc48be992; canonical JSON SHA-256=6f0d9a9baf21a6f4f08528765737187744ad42b68e3444be3fd4eb9421597e8b",
+    "PASS stress 4096 days, 8448 identities, 24832 events in 0.814s, sampled peak aggregate RSS 92.5 MiB; 6154517 output bytes; SHA-256=f7264e7b91b38f6f9d07c2c70d4d66a1d8fe0927f9f688f7da496b5707f344f7; canonical JSON SHA-256=ac71f381ff19992d98a3071c9f42be2708eefa7bf18647b9fbe17700b47855bd"
+  ]
+}
