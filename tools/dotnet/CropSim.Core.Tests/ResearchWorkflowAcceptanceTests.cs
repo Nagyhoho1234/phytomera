@@ -37,6 +37,30 @@ static class ResearchWorkflowAcceptanceTests
                 cancellation.Token));
             Assert(input.Position > 0 && input.Position < input.Length, "The digest finished after its cancellation.");
         });
+        if (OperatingSystem.IsWindows())
+        {
+            check("workflow queries Windows staging space for existing and future folders", () => WithFiles(output =>
+            {
+                string existing = Path.Combine(output, "Jövőbeli kutatási eredmények");
+                Directory.CreateDirectory(existing);
+                string future = Path.Combine(existing, "research", "native-runs");
+                Assert(ResearchExecution.AvailableStagingBytes(existing) is long known && known >= 0,
+                    "Windows reported an unknown byte count for an existing local directory.");
+                Assert(ResearchExecution.AvailableStagingBytes(future) is long inherited && inherited >= 0,
+                    "Windows failed to query the nearest existing directory for future staging.");
+                Assert(!Directory.Exists(Path.Combine(existing, "research")),
+                    "A free-space query created staging directories.");
+            }));
+            check("workflow returns unknown Windows staging space for invalid paths", () => WithFiles(output =>
+            {
+                string file = Path.Combine(output, "file instead of folder");
+                File.WriteAllText(file, "keep");
+                foreach (string invalid in new[] { null, "", " ", "invalid\0name", file, Path.Combine(file, "child") })
+                    Assert(ResearchExecution.AvailableStagingBytes(invalid) == null,
+                        "A missing, invalid or file-backed directory did not return unknown.");
+                Assert(File.ReadAllText(file) == "keep", "A free-space check altered the existing file.");
+            }));
+        }
 
         string fixtures = Environment.GetEnvironmentVariable(FixturesVariable);
         if (string.IsNullOrWhiteSpace(fixtures))
