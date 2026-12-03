@@ -1,0 +1,144 @@
+{
+ "table": [
+  {
+   "dataset": "pheno4d",
+   "crop": "maize",
+   "scanner": "-",
+   "clouds": 49,
+   "points_median": 1172940.0,
+   "points_p10": 671330.0,
+   "points_p90": 1673257.4,
+   "nn_spacing_median_mm": 0.07944329012218918,
+   "height_median_mm": 254.06675720214844,
+   "leaf_instances_median": 2.0,
+   "leaf_length_median_mm": 69.34990239192811,
+   "soil_fraction": 0.44762123820609506
+  },
+  {
+   "dataset": "pheno4d",
+   "crop": "tomato",
+   "scanner": "-",
+   "clouds": 77,
+   "points_median": 2386657.0,
+   "points_p10": 1809188.6,
+   "points_p90": 3645359.8000000007,
+   "nn_spacing_median_mm": 0.044882861557596104,
+   "height_median_mm": 63.23210144042969,
+   "leaf_instances_median": 9.0,
+   "leaf_length_median_mm": 29.240951089814278,
+   "soil_fraction": 0.5681554162274955
+  },
+  {
+   "dataset": "synthetic",
+   "crop": "maize",
+   "scanner": "tls",
+   "clouds": 1800,
+   "points_median": 6618.5,
+   "points_p10": 1086.0,
+   "points_p90": 28149.0,
+   "nn_spacing_median_mm": 8.261806314424607,
+   "height_median_mm": 651.577880859375,
+   "leaf_instances_median": 1.0,
+   "leaf_length_median_mm": 661.4604611158777,
+   "soil_fraction": 0.8474974091965057
+  },
+  {
+   "dataset": "synthetic",
+   "crop": "maize",
+   "scanner": "tri",
+   "clouds": 1800,
+   "points_median": 26667.0,
+   "points_p10": 1893.0,
+   "points_p90": 100000.0,
+   "nn_spacing_median_mm": 0.3659297206657327,
+   "height_median_mm": 661.0516052246094,
+   "leaf_instances_median": 1.0,
+   "leaf_length_median_mm": 528.6066239425204,
+   "soil_fraction": 0.10129275424866555
+  },
+  {
+   "dataset": "synthetic",
+   "crop": "tomato",
+   "scanner": "tls",
+   "clouds": 1800,
+   "points_median": 6766.5,
+   "points_p10": 1473.0,
+   "points_p90": 15712.0,
+   "nn_spacing_median_mm": 5.5276875899921345,
+   "height_median_mm": 696.9906921386719,
+   "leaf_instances_median": 3.0,
+   "leaf_length_median_mm": 260.6107125624819,
+   "soil_fraction": 0.6879108894567636
+  },
+  {
+   "dataset": "synthetic",
+   "crop": "tomato",
+   "scanner": "tri",
+   "clouds": 1800,
+   "points_median": 13687.5,
+   "points_p10": 1785.7,
+   "points_p90": 100000.0,
+   "nn_spacing_median_mm": 1.0311750395959192,
+   "height_median_mm": 686.117919921875,
+   "leaf_instances_median": 6.0,
+   "leaf_length_median_mm": 225.20889815810546,
+   "soil_fraction": 0.15616250845343663
+  },
+  {
+   "dataset": "tomatowur",
+   "crop": "tomato",
+   "scanner": "-",
+   "clouds": 44,
+   "points_median": 357779.5,
+   "points_p10": 271549.5,
+   "points_p90": 475560.70000000007,
+   "nn_spacing_median_mm": 1.0,
+   "height_median_mm": 686.5,
+   "leaf_instances_median": 0.0,
+   "leaf_length_median_mm": NaN,
+   "soil_fraction": 0.0
+  }
+ ],
+ "matched_tomato": {
+  "crop": "tomato",
+  "real_clouds": 35,
+  "synthetic_clouds": 360,
+  "height_mm": [
+   104.70003509521484,
+   358.54473876953125
+  ],
+  "leaf_instances": [
+   21.0,
+   3.0
+  ],
+  "leaf_length_mm": [
+   33.05368663471056,
+   149.68663319395233
+  ],
+  "points": [
+   2450405.0,
+   6766.5
+  ]
+ },
+ "matched_maize": {
+  "crop": "maize",
+  "real_clouds": 14,
+  "synthetic_clouds": 360,
+  "height_mm": [
+   392.1824188232422,
+   473.59339904785156
+  ],
+  "leaf_instances": [
+   3.0,
+   2.0
+  ],
+  "leaf_length_mm": [
+   100.55797729505609,
+   487.3997704639866
+  ],
+  "points": [
+   1214597.0,
+   28106.0
+  ]
+ }
+}
