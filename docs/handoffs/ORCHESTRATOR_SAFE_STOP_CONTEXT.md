@@ -1,5 +1,8 @@
 # Orchestrator safe stop and fresh context
 
+> **Next assignments prepared, 3 December 2026:** Plan v2.1 and the live roadmap add planned W4-73–80 (60 accepted / 20 unfinished). Use [Agent A: model correction](../prompts/MODEL_CORRECTION_START.md) or [Agent B: full-fruit completion](../prompts/FULL_FRUIT_COMPLETION_START.md) when the user launches the respective track. Each permits up to 12 subagents subject to runtime capacity; A exclusively integrates shared main/roadmap. This preparation launched no research implementation. The new launch assignment supersedes historical safe-stop instructions only for its own scope; earlier completed tracks must not restart.
+
+
 > **Later completed assignments, 3 December 2026:** W4-71/72 dataset admission and seven component evaluations are integrated, with five failed transfers, one inconclusive screen and one no-incompatibility bound. W4-64–67 Research authoring/continuation/release are accepted at exact package 061f513 after the active-session passive startup gate passed; see W4_UNITY_ACTIVE_STARTUP_ACCEPTANCE.md and W4_UNITY_PROMOTION_RELEASE_HANDOFF.md in this directory. The current guide selects that release; a18507a remains rollback. Plan v2.0 and the live roadmap supersede historical counts below (60 accepted / 12 unfinished). No BIO promotion. Do not restart these completed tasks.
 
 

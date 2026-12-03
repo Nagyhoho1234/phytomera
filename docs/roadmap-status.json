@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T19:38:48.3047870+01:00",
-    "source_revision":  "Accepted Research release 061f513; startup verification d66d4e8 and independent acceptance f890c45; dataset 27c524b integrated; native 93eee1d; rollback a18507a retained",
+    "updated_at":  "2026-12-03T19:51:40+01:00",
+    "source_revision":  "Accepted Research release 061f513; latest host release 36d82d2; new planned W4-73–80 reviewed at medium reasoning",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "W4-64–67 Research authoring, canonical cases, checkpoint continuation and the exact 061f513 Windows release are accepted. The fresh active-session passive startup rendered the automatic DAT80 plant and passed independent package/receipt review. W4-71/72 public-data component evaluations are integrated: five failed transfers, one inconclusive screen and one no-incompatibility bound. No BIO promotion or native physiology change.",
+    "current_summary":  "The Research release W4-64–67 and bounded public-data evaluations W4-71/72 are complete. Next are two planned parallel tracks: source/cultivar component correction (W4-73–76) and full-fruit contract/reference/C++ completion (W4-77–80). Both preserve the accepted release and original scientific holds. No new research implementation has started.",
     "current_gates":  [
-                          "Controlled campaign W4-47/51/52 is complete. Retain the 141 sensitivity flags and changed shedding histories; a local endpoint pass does not establish a stable contrast or whole trajectory. No automatic finer-grid campaign or BIO promotion.",
-                          "Public-data W4-71/72 bounded component evaluation accepted: seven outcomes, five failed transfers, one inconclusive screen, one no-incompatibility capacity screen. No whole-plant/BIO validation pass; original empirical gates remain.",
-                          "Research W4-64–67 complete: active-session ordinary rendering passed on the unchanged exact release, supplementing 94 managed checks, 39 Unity tests and the prior 15 workflow/package gates. BIO W4-68/69 retain their original empirical/native/profile gates."
+                          "Agent A: freeze new endpoint and data-exposure contracts before candidate fitting; evaluated W4-72 cohorts cannot become fresh blind holdouts by re-splitting. Native observation operators require separate admission.",
+                          "Agent B: independently reconcile the full-fruit material/equation contract, then verify the reference before a C++ port. Do not invent missing A2-014 equations or equate reconstructed research behavior with an exact author run.",
+                          "Research release 061f513 and all completed controlled/data studies remain accepted for their stated scope. BIO W4-30/31/68/69 and source-specific claims retain their individual gates. Agent A is the sole shared-main/roadmap integrator for the two future tracks."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -17,6 +17,14 @@
                          "Current assignment permits up to twelve active subagents including reviewers and descendants, subject to runtime capacity. Each shared file, Unity Editor/build slot and application native child has one exclusive owner."
                      ],
     "references":  [
+                       {
+                           "label":  "Next agent A: model correction",
+                           "href":  "prompts/MODEL_CORRECTION_START.md"
+                       },
+                       {
+                           "label":  "Next agent B: full-fruit completion",
+                           "href":  "prompts/FULL_FRUIT_COMPLETION_START.md"
+                       },
                        {
                            "label":  "Fresh-context safe-stop handoff",
                            "href":  "handoffs/ORCHESTRATOR_SAFE_STOP_CONTEXT.md"
@@ -197,7 +205,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Native research capabilities, complete depth-1/depth-4 campaigns and the Unity research execution/3D playback release are accepted. Depth-5 refinement is active externally; named empirical inputs and original BIO promotion remain open.",
+                      "summary":  "Accepted native controlled experiment, public-data component evaluation and Research application release. Two planned tracks now address source/cultivar component corrections and full-fruit model completion; empirical BIO and exact-source claims retain specific gates.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -1347,7 +1355,7 @@
                                         ],
                          "gate":  "Close each source-specific gap independently; no blanket hold on evidence-cleared work.",
                          "status":  "held",
-                         "summary":  "Remaining source-specific evidence queue. Dwarf growth conversion/reserve conventions and A2-012 supplement acquisition are accepted; bounded fruit exchange is also implemented under W4-41/44. W4-29 exact-run traces, W4-33 paired allometry, full-fruit growth/composition evidence and A2-014 supporting inputs remain distinct unresolved targets. They do not block W4-47 controlled execution.",
+                         "summary":  "Source-specific evidence remains partial: exact author-run inputs, original Twiggy internode pairs, full-fruit contract decisions and A2-014 supporting equations have distinct gates. The controlled campaign and Research release are complete. W4-77–80 advance cleared full-fruit work without a blanket evidence hold.",
                          "links":  [
                                        {
                                            "href":  "#W4-29",
@@ -1459,7 +1467,7 @@
                                         ],
                          "gate":  "One compatible cultivar/profile and parameter vector; evaluated improvement before promotion.",
                          "status":  "held",
-                         "summary":  "Original empirical comparison and promotion remain gated by W4-30/31. CTL software controls are accepted under W4-38. The separately admitted controlled source/demand runtime is accepted under W4-45/46 and its actual experiment is W4-47; this empirical hold does not block that workflow.",
+                         "summary":  "Original empirical improvement remains gated by W4-30/31. CTL and the full controlled experiment are accepted separately. W4-71/72 completed bounded public-data comparisons with five failed transfers and no whole-plant validation pass; W4-73–76 address admitted component corrections.",
                          "links":  [
                                        {
                                            "href":  "#W4-30",
@@ -1474,7 +1482,7 @@
                                            "label":  "Separate software-control execution"
                                        },
                                        {
-                                           "label":  "Separate active controlled experiment",
+                                           "label":  "Completed controlled experiment",
                                            "href":  "#W4-47"
                                        }
                                    ]
@@ -1500,14 +1508,14 @@
                      {
                          "id":  "W4-10",
                          "wave":  "wave-4",
-                         "title":  "Validate allometry against independent organ measurements",
+                         "title":  "Validate Twiggy internode allometry against independent measurements",
                          "status":  "held",
                          "owner":  "Evidence queue — W4-33",
                          "depends_on":  [
                                             "User-supplied supplement",
                                             "W4-03"
                                         ],
-                         "summary":  "Native internode dimension arithmetic now exists under explicit structural-mass and rank conventions. Empirical validation remains held: available tables do not pair measured mass and dimensions for the same organ. W4-33 tracks source recovery and the resulting validation fixture.",
+                         "summary":  "Original Twiggy rank-specific internode validation remains held for matched same-internode dimension/dry-mass observations and source routing. Public leaf/fruit pairs were recovered and evaluated under W4-70–72; those results do not supply independent internode pairs. New component correction is W4-73–76.",
                          "gate":  "Requires source-matched coefficient units/routing, mass basis and independent paired observations.",
                          "links":  [
                                        {
@@ -1933,7 +1941,7 @@
                                             "W4-24",
                                             "W4-27"
                                         ],
-                         "summary":  "The design and scoped qualification W4-40 are complete. Original empirical BIO still lacks a defensible old-source gross-substrate mapping and matched reference/load evaluation inputs; no qualification worker is currently assigned to recover them. The original controlled comparison has its own analytic source scale and accepted W4-45/46 contract/runtime, so W4-47 proceeds independently.",
+                         "summary":  "The original BIO design still lacks a defensible old-source gross-substrate mapping and matched reference/load inputs. Completed numerical and public-data component studies do not substitute for those conditions. New corrected component candidates require their own prospective scope; no original BIO run is admitted by implication.",
                          "gate":  "Twelve fully specified deterministic inputs, metrics and acceptance interpretation; no unsupported cultivar transfer or fabricated empirical baseline.",
                          "links":  [
                                        {
@@ -1979,20 +1987,20 @@
                                             "W4-31",
                                             "W4-37"
                                         ],
-                         "summary":  "Original BIO profile promotion remains conditional on a positive scoped W4-31 decision and W4-37. Planned implementation is W4-68. The separate Research app already supports native execution, cancellation, 3D, complete fine-result import and export under W4-61/62/63; its independent authoring/continuation improvements are W4-64–67.",
+                         "summary":  "Original BIO exposure remains conditional on a positive scoped W4-31 decision, accepted native profile and W4-37. Implementation remains W4-68. The separate Research editor, continuation and release W4-64–67 are already accepted.",
                          "gate":  "No unsupported UI promise; profile choice and units are clear, existing saved scenarios remain valid, read-only playback and export behavior pass."
                      },
                      {
                          "id":  "W4-33",
                          "wave":  "wave-4",
-                         "title":  "Follow-up: recover paired allometry observations",
+                         "title":  "Resolve the Twiggy paired-internode observation gap",
                          "status":  "held",
                          "owner":  "Evidence recovery queue",
                          "depends_on":  [
                                             "W4-03",
                                             "W4-19"
                                         ],
-                         "summary":  "Public paired leaf area/dry weight and fruit diameter/fresh/dry weight observations are recovered under W4-70. W4-71 qualifies separate cultivar/component benchmarks. The original Twiggy rank-specific internode claim still lacks matched independent internode dimensions and dry mass; whole-stem pairs cannot substitute. No author-private acquisition is assumed.",
+                         "summary":  "W4-70–72 recovered and evaluated public leaf/fruit pairs. The original Twiggy rank-specific internode claim still lacks matched independent internode dimensions and dry mass; whole-stem pairs cannot substitute. Source-specific component correction proceeds separately under W4-73–76; no private author-data acquisition is assumed.",
                          "gate":  "Independent paired measurements support a held-out allometry check; otherwise empirical calibration remains explicitly unresolved.",
                          "links":  [
                                        {
@@ -2014,7 +2022,7 @@
                          "depends_on":  [
                                             "W4-05"
                                         ],
-                         "summary":  "A2-012 acquisition (W4-39), the bounded exchange contract (W4-41) and native water/retained-carbon transport (W4-44) are accepted. Remaining A2-012 scope is the full coupled growth/composition model, its unresolved printed-code conventions, exact named-run forcing and independent load/shading validation. A2-014 Method S1 and matched forcing, initialization and evaluation inputs remain unavailable. Public Axiany quality summaries and Mendeley paired fruit measurements now offer separate comparison candidates under W4-70/71; their availability does not supply the missing A2-014 equations or resolve A2-012 printed-code conventions.",
+                         "summary":  "A2-012 supplement acquisition and bounded exchange remain accepted. Planned W4-77–80 now target a separately versioned full-fruit research contract, reference, gated native module and independent checks. Exact named-run forcing and A2-014 Method S1 remain distinct gaps. Public component comparisons are complete and do not resolve missing mechanisms.",
                          "gate":  "Resolve the named missing inputs and full-model conventions before admitting those additional mechanisms or claims; accepted conditional exchange is not reopened.",
                          "links":  [
                                        {
@@ -2050,7 +2058,7 @@
                                             "W4-31",
                                             "W4-32"
                                         ],
-                         "summary":  "Original promoted BIO release remains conditional on W4-26/31/32; its exact package acceptance is planned as W4-69. The separate Research release is already accepted at W4-63. The next Research workflow release W4-67 can proceed without empirical BIO promotion.",
+                         "summary":  "Original promoted BIO release remains conditional on W4-26/31/32; its exact package acceptance is W4-69. The separate Research workflow release W4-67 is complete at 061f513 and remains available.",
                          "gate":  "Reviewed artifact identities, required tests and guide agree; remaining empirical limitations are visible before Wave 4 is marked accepted.",
                          "links":  [
                                        {
@@ -3021,6 +3029,153 @@
                                        {
                                            "href":  "handoffs/W4_PUBLIC_DATASET_ENGINEERING_REVIEW.md",
                                            "label":  "Independent engineering review"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-73",
+                         "title":  "Diagnose failed transfers and freeze new evaluation contracts",
+                         "depends_on":  [
+                                            "W4-72"
+                                        ],
+                         "summary":  "Separate shared dry-fraction failures, fruit diameter/support failure and transferred clock/topology capacity failure. Freeze endpoint-specific candidate scope, coefficient lineage, exposure register, calibration groups, support, metrics and exclusions before fitting. Belgian records remain source-labelled until cultivar identity is verified.",
+                         "gate":  "Independent admission distinguishes fresh prospective cohorts from previously exposed retrospective evaluation; total dry weight is not silently mapped to structural mass.",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Main agent A — model correction, not yet launched",
+                         "links":  [
+                                       {
+                                           "label":  "Agent A launch prompt",
+                                           "href":  "prompts/MODEL_CORRECTION_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-74",
+                         "title":  "Fit bounded source and cultivar component candidates",
+                         "depends_on":  [
+                                            "W4-73"
+                                        ],
+                         "summary":  "Prioritize separate F12414/F13469B ripe-fruit dry fractions and supported measured-FW-conditioned fruit diameter/total-DW operators. Use declared calibration groups and low-complexity candidates. Diagnose count/topology and leaf bounds without arbitrary fruit-slot inflation or treating a capacity screen as prediction.",
+                         "gate":  "Versioned candidate parameters, provenance, uncertainty, support checks and reproducible calibration; original W4-72 results and defaults remain unchanged.",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Main agent A — model correction, not yet launched",
+                         "links":  [
+                                       {
+                                           "label":  "Agent A launch prompt",
+                                           "href":  "prompts/MODEL_CORRECTION_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-75",
+                         "title":  "Implement qualifying opt-in native observation operators",
+                         "depends_on":  [
+                                            "W4-74"
+                                        ],
+                         "summary":  "Port only candidates that meet their independently frozen admission criteria into separate research observation operators with explicit source/cultivar scope and units. Keep measured-FW-conditioned conversions outside conserved biological pools. Ineligible endpoints remain offline candidates or named holds.",
+                         "gate":  "Independent reference/native parity and negative-domain checks; no automatic use in native physiology, baseline profiles, Unity defaults or the accepted release.",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Main agent A — model correction, not yet launched",
+                         "links":  [
+                                       {
+                                           "label":  "Agent A launch prompt",
+                                           "href":  "prompts/MODEL_CORRECTION_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-76",
+                         "title":  "Independently assess corrected component candidates",
+                         "depends_on":  [
+                                            "W4-74",
+                                            "Native parity after W4-75 where admitted"
+                                        ],
+                         "summary":  "Report per-group residuals, support, uncertainty and transfer failures. Use genuinely fresh cohorts for prospective claims; otherwise use explicitly retrospective grouped or nested evaluation with all selection within training folds. Previously examined W4-72 groups remain exposed after re-splitting.",
+                         "gate":  "Independent reproduction of actual candidate results and exact claim scope. A negative or inconclusive result is retained; no whole-plant or original BIO promotion by implication.",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Main agent A — model correction, not yet launched",
+                         "links":  [
+                                       {
+                                           "label":  "Agent A launch prompt",
+                                           "href":  "prompts/MODEL_CORRECTION_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-77",
+                         "title":  "Reconcile the full-fruit equation and material contract",
+                         "depends_on":  [
+                                            "Recovered A2-012 supplement scope of W4-34",
+                                            "W4-39",
+                                            "W4-41"
+                                        ],
+                         "summary":  "Map A2-012 Protocols S1/S2, tables and printed code to a versioned reconstructed research contract: state versus diagnostic entries, V1–V27, compartment amounts, stoichiometry, water/carbon closure, clocks, day-4 initialization, forcing, caps and floors. Separate source statements from explicit derived decisions.",
+                         "gate":  "Independent scientific admission with no unsupported essential closure. A2-014 missing equations and exact author-run reconstruction retain separate holds.",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Main agent B — full-fruit completion, not yet launched",
+                         "links":  [
+                                       {
+                                           "label":  "Agent B launch prompt",
+                                           "href":  "prompts/FULL_FRUIT_COMPLETION_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-78",
+                         "title":  "Build and independently verify the full-fruit reference",
+                         "depends_on":  [
+                                            "W4-77"
+                                        ],
+                         "summary":  "Implement the admitted equations in an independent executable reference. Freeze state/flux traces and tolerances after testing solver refinement, reactions-only carbon, water and external-flux/respiration balances, positivity, domains and failure behavior. Solver steps and output sampling are separate.",
+                         "gate":  "Reviewed reference and analytical/manufactured checks pass before native implementation; numerical consistency does not establish empirical accuracy.",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Main agent B — full-fruit completion, not yet launched",
+                         "links":  [
+                                       {
+                                           "label":  "Agent B launch prompt",
+                                           "href":  "prompts/FULL_FRUIT_COMPLETION_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-79",
+                         "title":  "Implement the admitted C++ full-fruit research module",
+                         "depends_on":  [
+                                            "W4-78"
+                                        ],
+                         "summary":  "Implement a separate opt-in research module/CLI with one owner per state and flux, explicit forcing and profile versioning, and private build outputs. Preserve accepted bounded exchange, defaults, baseline ABI and the current Unity release. Shared build/CLI registration has one integrator.",
+                         "gate":  "Native/reference agreement, conservation, domain rejection and reproducibility on the exact admitted contract; no guessed A2-014 mechanism or silent physiology replacement.",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Main agent B — full-fruit completion, not yet launched",
+                         "links":  [
+                                       {
+                                           "label":  "Agent B launch prompt",
+                                           "href":  "prompts/FULL_FRUIT_COMPLETION_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-80",
+                         "title":  "Validate full-fruit numerics and qualify empirical claims",
+                         "depends_on":  [
+                                            "W4-79"
+                                        ],
+                         "summary":  "Independently verify native/reference parity and any admitted source comparisons at their actual dates and material basis. Cappricia fitted outcomes remain calibration checks; Moneyberg fitted forcing and reused Moneymaker shade data retain their explicit limits. Independent prediction requires matched inputs and genuinely independent evidence.",
+                         "gate":  "Exact-version numerical acceptance plus a separate calibration/empirical verdict. Preserve unresolved forcing, initialization and source discrepancies without promoting BIO or claiming exact publication replay.",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Main agent B — full-fruit completion, not yet launched",
+                         "links":  [
+                                       {
+                                           "label":  "Agent B launch prompt",
+                                           "href":  "prompts/FULL_FRUIT_COMPLETION_START.md"
                                        }
                                    ]
                      }

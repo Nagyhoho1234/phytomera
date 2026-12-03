@@ -1,8 +1,22 @@
 # Single-plant model structure and follow-up work
 
-Version 2.0, 3 December 2026. Accepts the Research authoring and continuation release after active-session ordinary startup verification. [Previous v1.9](plan_history/SINGLE_PLANT_PLAN_v1.9_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
+Version 2.1, 3 December 2026. Plans two parallel follow-up tracks after accepted Research release and public-data evaluation. [Previous v2.0](plan_history/SINGLE_PLANT_PLAN_v2.0_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
 
 ## 0. Current status and next execution sequence
+
+### Next authorized planning package: two independent coordinators
+
+The roadmap now has 80 subtasks: 60 accepted and 20 unfinished (8 held, 12 planned). Eight new tasks below are planned, not started. The previous dataset and Research release assignments remain complete. These two launch files authorize execution when supplied to the new coordinators; this preparation has not launched research implementation.
+
+| Track and launch file | Ordered subtasks | Boundary |
+|---|---|---|
+| [Agent A: model correction](prompts/MODEL_CORRECTION_START.md) | W4-73 new contracts/exposure audit; W4-74 bounded candidates; W4-75 conditional native observation operators; W4-76 independent assessment | Source/cultivar-specific operators; old evaluated cohorts remain exposed, total DW is not structural substrate. |
+| [Agent B: full-fruit completion](prompts/FULL_FRUIT_COMPLETION_START.md) | W4-77 material/equation contract; W4-78 independent reference; W4-79 isolated C++ port; W4-80 numerical/empirical claim review | Separately versioned reconstructed A2-012 scope; essential unsupported closures and A2-014 remain named holds. |
+
+Each coordinator may dispatch up to 12 active subagents including reviewers and descendants, subject to its actual runtime limit. Workers start at medium reasoning; consequential uncertainty warrants high independent review. Agent A exclusively integrates main, roadmap and shared build registration. Agent B delivers reviewed commits and its own status inbox. Exclusive worktrees/files and initially one heavyweight native process per team prevent machine and integration conflicts. Accepted Unity/C++ defaults, prior release packages and frozen studies stay preserved. Detailed gates, ownership and tests are in the launch files.
+
+W4-73/74 are a new fitting study, not a rewrite of W4-71/72. Prospective claims require genuinely fresh independent cohorts; otherwise use explicitly retrospective grouped/nested assessment. W4-77 can start from the recovered supplement without waiting for all of parent W4-34; A2-014 and exact author-run claims do not block independently supported reconstructed A2-012 work. W4-78 precedes W4-79; unsupported essential equations must not be invented.
+
 
 The Project 1 baseline is accepted: SP-01 through SP-06 and SP-08, Waves 0–3 and Wave 5. Preserve the existing Windows players, F/B/S profiles, saved-run compatibility and package identities. SP-07 / Wave 4 remains active for optional research extensions. Its native internode, leaf-source, daily profile, direct-light geometry, whole-plant inventory, conditional fruit exchange (W4-44) and controlled source/demand selectors (W4-46) are implemented, verified and merged. Do not restart accepted work from historical planning descriptions below. The exact accepted research producer remains clean native build 93eee1d; no biological equations or parameters changed in this Unity integration. [Verified runtime](handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md)
 
@@ -14,7 +28,7 @@ The actual depth-1 experiment is accepted at external f7724f1 with host reviews 
 
 | Remaining step | Status and dependency | Completion boundary |
 |---|---|---|
-| W4-05/29, W4-33, remaining W4-34 and related source holds | Held only for their named evidence gaps | Exact publication traces, paired empirical allometry, full-fruit inputs and A2-014 supporting data close independently when recovered. |
+| W4-05/29, W4-33, remaining W4-34 and related source holds | Held only for their named evidence gaps | Exact publication traces and paired Twiggy internode observations retain their own holds. Reconstructed A2-012 work advances under W4-77–80; A2-014 supporting inputs remain a separate hold. |
 | W4-30/08/31 empirical evaluation | Held by named empirical inputs and evaluation gates | Controlled numerical consistency and viewer acceptance are not independent biological validation. |
 | W4-32/35 original BIO promotion and release | Conditional on W4-31 and their original dependencies | The separate research application is delivered; it does not silently promote the research model into baseline F/B/S. |
 

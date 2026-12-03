@@ -1,5 +1,8 @@
 # Single-plant project: orchestrator start prompt
 
+> **Next assignments prepared, 3 December 2026:** Plan v2.1 and the live roadmap add planned W4-73–80 (60 accepted / 20 unfinished). Use [Agent A: model correction](prompts/MODEL_CORRECTION_START.md) or [Agent B: full-fruit completion](prompts/FULL_FRUIT_COMPLETION_START.md) when the user launches the respective track. Each permits up to 12 subagents subject to runtime capacity; A exclusively integrates shared main/roadmap. This preparation launched no research implementation. The new launch assignment supersedes historical safe-stop instructions only for its own scope; earlier completed tracks must not restart.
+
+
 > **Current handoff, 3 December 2026:** W4-64–67 are accepted at exact Research release 061f513. The formerly held passive ordinary-startup gate passed in active session 2 with unchanged binaries; read [the final acceptance](handoffs/W4_UNITY_ACTIVE_STARTUP_ACCEPTANCE.md) and [release handoff](handoffs/W4_UNITY_PROMOTION_RELEASE_HANDOFF.md). W4-71/72 dataset evaluations are integrated for their bounded results, with no BIO promotion. Do not restart completed benchmarks, builds or release checks. W4-68/69 remain conditional.
 
 
