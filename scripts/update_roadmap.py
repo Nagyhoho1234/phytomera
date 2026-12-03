@@ -20,6 +20,8 @@ STATES = {
 }
 
 SUBTASK_LANES = (
+    ('Cultivar-specific model correction', ('W4-73', 'W4-74', 'W4-75', 'W4-76')),
+    ('Full-fruit model completion', ('W4-77', 'W4-78', 'W4-79', 'W4-80')),
     ('Controlled experiment', ('W4-47', 'W4-48', 'W4-49', 'W4-50')),
     ('Fine-resolution validation and claim decision', ('W4-51', 'W4-52', 'W4-53')),
     ('Public dataset validation', ('W4-70', 'W4-71', 'W4-72')),
