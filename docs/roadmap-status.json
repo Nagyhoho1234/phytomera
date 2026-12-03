@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T05:07:33.4042523+01:00",
-    "source_revision":  "114c7e0 (accepted native profile, controls and reviewed evidence; roadmap wording reconciled)",
+    "updated_at":  "2026-12-03T05:12:03.7742481+01:00",
+    "source_revision":  "40f6ed6 (accepted baseline for next W4 work)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The full native structural-inventory profile and all twelve software controls are accepted and integrated. Final verification passed MSVC168, clang168, ASan59 and Python420 with legacy behavior preserved. A2-012 supplement acquisition is also accepted. Biological comparison qualification, exact publication-run inputs, fruit numerical admission and conditional Unity promotion remain unfinished.",
+    "current_summary":  "Three workers are progressing the remaining plan: portable native research packaging, biological comparison input qualification, and the recovered fruit model numerical contract. Accepted full-plant software and controls remain available. Native BIO selectors and Unity promotion wait for their specific admission decisions.",
     "current_gates":  [
-                          "Qualify the biological comparison: supported old-source substrate mapping and independent reference/fruit-load inputs remain missing (W4-30/31).",
-                          "Keep exact published-run recovery and separate fruit-model numerical/data requirements explicit (W4-29/34).",
-                          "Promote into Unity and package a revised optional release only after its comparison and promotion decision (W4-32/35)."
+                          "Implement and independently verify a portable package of the already accepted native research profiles (W4-42, prerequisite to W4-35).",
+                          "Resolve the remaining biological comparison material and treatment inputs, then independently review the exact runtime contract (W4-40, parent W4-30).",
+                          "Freeze source-grounded fruit equations, units, forcing and numerical checks before delegated C++ implementation (W4-41, parent W4-34)."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -153,7 +153,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Native full-plant structural inventory and twelve software controls are accepted, alongside source/demand and optical components. A2-012 supplement acquisition is accepted. Biological comparison qualification, exact-run evidence, remaining fruit-model admission and conditional Unity promotion are still open.",
+                      "summary":  "Accepted native full-plant software and controls are followed by portable packaging, biological comparison qualification and a fruit-model numerical contract. Three bounded workers are active; specific scientific admission gates govern the next implementation and Unity promotion.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -785,6 +785,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 05:12 +01:00",
+                           "title":  "Remaining W4 implementation and qualification started",
+                           "summary":  "W4-40/41/42 active with three medium-reasoning workers. Native packaging proceeds while comparison and fruit contracts resolve their required scientific inputs."
+                       },
                        {
                            "date":  "2026-12-03 05:07 +01:00",
                            "title":  "W4-24 through W4-35 status reconciliation",
@@ -1824,13 +1829,13 @@
                          "id":  "W4-30",
                          "wave":  "wave-4",
                          "title":  "Follow-up: qualify the biological 12-case comparison design",
-                         "status":  "candidate",
+                         "status":  "active",
                          "owner":  "w4_profile_contract — Astra medium; w4_validation — Astra high review",
                          "depends_on":  [
                                             "W4-24",
                                             "W4-27"
                                         ],
-                         "summary":  "Design9c7e4dd and scoped high reviewb0dc6bf define the twelve software controls and separate BIO matrix. Software execution is accepted and the full-plant runtime is available. BIO qualification remains open for compatible old-source substrate mapping and independently supported reference/fruit-load inputs; this broader design gate is not fully accepted.",
+                         "summary":  "The design and software controls are accepted. W4-40 actively qualifies remaining biological material mappings, demand targets and load intervention using the accepted full-plant runtime. Native BIO implementation follows a concrete independently reviewed qualification decision.",
                          "gate":  "Twelve fully specified deterministic inputs, metrics and acceptance interpretation; no unsupported cultivar transfer or fabricated empirical baseline.",
                          "links":  [
                                        {
@@ -1844,6 +1849,10 @@
                                        {
                                            "href":  "handoffs/W4_ABLATION_DESIGN.md",
                                            "label":  "Next experiment implementation"
+                                       },
+                                       {
+                                           "label":  "Active prerequisite work",
+                                           "href":  "#W4-40"
                                        }
                                    ]
                      },
@@ -1911,6 +1920,10 @@
                                        {
                                            "label":  "Accepted supplement acquisition",
                                            "href":  "#W4-39"
+                                       },
+                                       {
+                                           "label":  "Active prerequisite work",
+                                           "href":  "#W4-41"
                                        }
                                    ]
                      },
@@ -1926,7 +1939,13 @@
                                             "W4-32"
                                         ],
                          "summary":  "Parent W4-07 and final SP-07 gate. Verify the exact integrated native/Unity revision, scenario compatibility, player/export behavior and reproducible user guide. Keep the existing accepted baseline available. Next action: scope the release checks to the actual promoted changes.",
-                         "gate":  "Reviewed artifact identities, required tests and guide agree; remaining empirical limitations are visible before Wave 4 is marked accepted."
+                         "gate":  "Reviewed artifact identities, required tests and guide agree; remaining empirical limitations are visible before Wave 4 is marked accepted.",
+                         "links":  [
+                                       {
+                                           "label":  "Active prerequisite work",
+                                           "href":  "#W4-42"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-36",
@@ -2036,6 +2055,46 @@
                                            "href":  "science/W4_PUBLICATION_INPUTS_RECOVERY.md"
                                        }
                                    ]
+                     },
+                     {
+                         "id":  "W4-40",
+                         "wave":  "wave-4",
+                         "title":  "Qualify remaining biological operator and treatment inputs",
+                         "status":  "active",
+                         "owner":  "w4_bio_qualification - Astra medium",
+                         "depends_on":  [
+                                            "W4-30",
+                                            "W4-37",
+                                            "W4-39"
+                                        ],
+                         "summary":  "Audit the remaining legacy-source material mapping, common demand targets and fruit thinning protocol against the now-accepted structural runtime and recovered evidence. Resolve explicit original-research conventions separately from empirical claims. Deliver exact values, equations, source provenance and remaining requirements for high admission.",
+                         "gate":  "Every input needed by a biological runtime has a defensible material basis and frozen operator semantics; independent high review precedes implementation."
+                     },
+                     {
+                         "id":  "W4-41",
+                         "wave":  "wave-4",
+                         "title":  "Freeze a coherent fruit-model numerical implementation contract",
+                         "status":  "active",
+                         "owner":  "w4_fruit_contract - Astra medium",
+                         "depends_on":  [
+                                            "W4-34",
+                                            "W4-39"
+                                        ],
+                         "summary":  "Resolve recovered A2-012 equation/code conflicts into explicit state, flux, units, forcing and solver rules. Distinguish literal printed behavior from any declared corrected research variant. Define a coherent bounded C++ experiment and independent numerical oracles; do not claim empirical validation from calibration rows.",
+                         "gate":  "Scientific and numerical contract passes independent high review before implementation; unresolvable source details remain explicit."
+                     },
+                     {
+                         "id":  "W4-42",
+                         "wave":  "wave-4",
+                         "title":  "Package accepted native research profiles for portable use",
+                         "status":  "active",
+                         "owner":  "w4_research_package - Sol medium",
+                         "depends_on":  [
+                                            "W4-37",
+                                            "W4-38"
+                                        ],
+                         "summary":  "Implement isolated packaging of the verified CLI/runtime, data, research examples, portable instructions and file-hash provenance manifest. Verify relocation and run/save/resume outside development worktrees. This delivers accepted native research tools and does not close conditional Unity release W4-35.",
+                         "gate":  "Independent checks verify exact binary/input identities, runtime dependencies, relocated execution, replay and failure behavior without modifying the shared installation."
                      }
                  ]
 }
