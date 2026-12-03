@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:45:17.7901834+01:00",
+    "updated_at":  "2026-12-03T02:50:00.2213087+01:00",
     "source_revision":  "d6cb45d (validated Wave 4 evidence integration); baseline 2f9c2cf",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Wave 4 now has a high-admitted native research contract and delegated C++ implementation underway. The bounded experiment covers daily thermal internode growth, carbohydrate allocation, reserve carryover and dimensions. Additional primary evidence recovery continues. Unity and the existing production S profile remain unchanged.",
+    "current_summary":  "Central source gaps are resolved: the supplied follow-up confirms structural growth A/ASR and a persistent carbohydrate reserve, independently validated at high reasoning. The native C++ research candidate is implemented and independent compiler/sanitizer/regression checks are underway. Empirical calibration and full-profile coupling remain distinct later gates.",
     "current_gates":  [
                           "Recover relevant primary evidence beyond the already reviewed paper, supplement and archive.",
                           "Freeze a dimensionally sound bounded C++ contract with explicit design conventions and independent acceptance cases.",
@@ -627,12 +627,12 @@
                                       ]
                      }
                  ],
-    "science_summary":  "Wave 4 initial evidence work is accepted after high validation. The A2-008 supplement is now reviewed; remaining scientific holds below still prevent profile promotion. The completed baseline retains current crop profiles and reduced S.",
+    "science_summary":  "A2-008 growth-conversion intent and reserve stock units are now clarified by the supplied follow-up and verified primary lineage. Bounded original native C++ work is admitted and under test. Empirical whole-plant claims and the other source-specific mechanisms retain their separate requirements.",
     "scientific_holds":  [
                              {
                                  "id":  "A2-008",
                                  "title":  "Growth and respiration",
-                                 "reason":  "Supplement S2/S3/S5 is available. Resolve publication-run identity, archive coefficient/initial-state discrepancies, thermal edge cases, allometry mass/dimension references and growth-respiration/reserve units before adoption."
+                                 "reason":  "Resolved: intended structural conversion A/ASR and persistent carbohydrate reserve units. Remaining: publication-specific run inputs, empirical allometry/CO2 validation, and an explicit whole-plant coupling contract. Native v1 thermal boundary and geometry conventions are declared design choices."
                              },
                              {
                                  "id":  "A2-012",
@@ -684,6 +684,17 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Growth conversion and reserve-unit gaps resolved",
+                           "summary":  "High-reviewed recovery14ccfa6 integrates later author equations and primary model lineage. Bounded C++ candidate333cb8d is implemented; independent acceptance is underway.",
+                           "links":  [
+                                         {
+                                             "label":  "Evidence resolving the gaps",
+                                             "href":  "science/W4_EVIDENCE_RECOVERY.md"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "User supplied follow-up paper and supplement",
@@ -1177,14 +1188,20 @@
                          "id":  "W4-13",
                          "wave":  "wave-4",
                          "title":  "Recover missing primary evidence",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_reproduction — Sol medium",
                          "depends_on":  [
                                             "W4-09",
                                             "W4-11"
                                         ],
-                         "summary":  "Initial recoveryf78ac78 traced ASR formation-cost semantics and both historical organ-cost orderings to Heuvelink, found a rights-bearing author software deposit and retrieved a related thesis. User has now supplied diag030 article and supplement for further review.",
-                         "gate":  "Verified source identities and relevant evidence or precise remaining data limitations, with an auditable search record."
+                         "summary":  "Primary-source recovery14ccfa6 accepted by high review. Heuvelink chapters establish ASR as formation cost and both historical organ-cost orderings; author software deposit rights and supplementary evidence are recorded.",
+                         "gate":  "Verified source identities and relevant evidence or precise remaining data limitations, with an auditable search record.",
+                         "links":  [
+                                       {
+                                           "label":  "Recovered source evidence",
+                                           "href":  "science/W4_EVIDENCE_RECOVERY.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-14",
@@ -1228,13 +1245,13 @@
                          "id":  "W4-16",
                          "wave":  "wave-4",
                          "title":  "Implement native internode experiment and research CLI",
-                         "status":  "active",
+                         "status":  "candidate",
                          "owner":  "w4_kernel — Sol medium",
                          "depends_on":  [
                                             "W4-14",
                                             "W4-15"
                                         ],
-                         "summary":  "Add original pure C++ kernel and opt-in JSON research command with example and usage guide. Preserve all existing Simulation, C ABI, Unity and profile defaults.",
+                         "summary":  "Candidate333cb8d compiled with MSVC warnings-as-errors and passed owner example/restart checks. Independent numerical, compiler/sanitizer and regression validation is in progress.",
                          "gate":  "Robust validation, pure failure behavior, numerical closure and source/design semantics match the frozen contract."
                      },
                      {
@@ -1254,27 +1271,33 @@
                          "id":  "W4-18",
                          "wave":  "wave-4",
                          "title":  "Review and integrate native experiment",
-                         "status":  "planned",
+                         "status":  "active",
                          "owner":  "Astra high review and root integration",
                          "depends_on":  [
                                             "W4-16",
                                             "W4-17"
                                         ],
-                         "summary":  "Review exact source/test candidates against the frozen contract and integrate only the tested bounded scope.",
+                         "summary":  "Astra high is reviewing exact native kernel/CLI code and independent evidence. Source recovery already accepted; final code acceptance awaits test results and any corrections.",
                          "gate":  "Reviewed C++ feature, runnable example and independent evidence merged; scientific claim limitations remain explicit."
                      },
                      {
                          "id":  "W4-19",
                          "wave":  "wave-4",
                          "title":  "Reconcile supplied follow-up article and supplement",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_reproduction — Sol medium",
                          "depends_on":  [
                                             "User-supplied diag030 PDFs",
                                             "W4-13"
                                         ],
-                         "summary":  "Inspect Enter the tomatrix (DOI10.1093/insilicoplants/diag030), especially supplementary growth/allometry/source equations. Compare units, clocks, parameters and available reference data against the admitted experiment.",
-                         "gate":  "Verified physical-page evidence; any contract changes require high review before implementation changes."
+                         "summary":  "The supplied diag030 supplement explicitly states structural gain=A/ASR, model-equivalent growth cost, reserve as mg CH2O stock and later carryover. High review confirmed the rendered equations and units.",
+                         "gate":  "Source interpretations accepted; no v1 kernel math changes. Exact experiment reproduction, measured CO2 and empirical allometry remain separately limited.",
+                         "links":  [
+                                       {
+                                           "label":  "Follow-up equations and pages",
+                                           "href":  "science/W4_EVIDENCE_RECOVERY.md"
+                                       }
+                                   ]
                      }
                  ]
 }
