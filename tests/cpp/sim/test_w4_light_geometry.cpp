@@ -221,6 +221,16 @@ TEST_CASE("W4 light geometry excludes only the receiver and resolves close layer
     const auto on_edge = illuminate(build_scene(std::array{sample}, oblique_blocker, 0), active);
     optical_near(on_edge.at(0).absorbed_par_umol_photons_m2_s, x > 0 ? 100 : 0);
   }
+
+  // Although its direction is almost parallel to the blocker plane, the positive ray hits
+  // (1,0,h) well inside the blocker, one metre along the ray from the receiver's centroid.
+  constexpr double h = 0x1p-47;
+  const LaminaFacet near_parallel{7, 1, {0, -1, -1}, {0, 1, 0}, {0, 0, 1}, 1};
+  const std::array grazing_blocker{OpaqueFacet{21, {.5, -.5, h}, {1.5, -.5, h}, {1, .5, h}}};
+  const auto grazing_scene = build_scene(std::array{near_parallel}, grazing_blocker, 0);
+  CHECK(illuminate(grazing_scene, active, {{{1, 0, h}, 100}}).at(0).absorbed_par_umol_photons_m2_s == 0);
+  optical_near(illuminate(grazing_scene, active, {{{1, 0, -h}, 100}}).at(0).absorbed_par_umol_photons_m2_s,
+               100);
 }
 
 TEST_CASE("W4 light geometry BVH agrees with independent planar brute traversal", "[w4-light]") {
