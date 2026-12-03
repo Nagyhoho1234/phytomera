@@ -10,6 +10,7 @@ import json
 import math
 import os
 import re
+import zlib
 from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
@@ -147,20 +148,40 @@ def receipt_path(root, relative):
     return candidate
 
 
-def checked_artifacts(root, receipt):
+def checked_artifacts(root, receipt, verified_archives=None):
+    if verified_archives is None:
+        verified_archives = {}
     paths = {}
-    seen = set()
+    seen = {}
     for role, record in receipt["artifacts"].items():
         path = receipt_path(root, record["path"])
-        need(path not in seen and path.is_file() and path.stat().st_nlink == 1,
-             f"absent or aliased {role} artifact")
-        seen.add(path)
+        need(path.is_file(), f"absent {role} artifact")
+        stat = path.stat()
+        need(stat.st_nlink == 1, f"aliased {role} artifact")
+        need(path not in seen or strict_equal(seen[path], record), f"conflicting descriptions of {role} artifact")
+        seen[path] = record
         size = record["size_bytes"]
-        need(type(size) is int and size >= 0 and path.stat().st_size == size, f"{role} artifact size mismatch")
-        need(digest_file(path) == record["sha256"], f"{role} artifact hash mismatch")
+        need(type(size) is int and size >= 0 and stat.st_size == size, f"{role} artifact size mismatch")
+        if record.get("compression") is not None:
+            need(role in ("bundle", "checkpoint") and record["compression"] == "gzip",
+                 f"unsupported compression for {role} artifact")
+            raw_sha = record["raw_sha256"]
+            raw_size = record["raw_size_bytes"]
+            need(isinstance(raw_sha, str) and HEX_SHA.fullmatch(raw_sha)
+                 and type(raw_size) is int and raw_size >= 0, f"invalid raw identity for {role} archive")
+            need(record["path"] == f"archives/{raw_sha}.csrun.gz", f"noncanonical path for {role} archive")
+            fingerprint = stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino, stat.st_size
+            identity = json.dumps(record, sort_keys=True, allow_nan=False)
+            if verified_archives.get(path) != (fingerprint, identity):
+                from controlled_runner import verify_bundle_archive
+                verify_bundle_archive(path, record)
+                verified_archives[path] = fingerprint, identity
+        else:
+            need("raw_sha256" not in record and "raw_size_bytes" not in record,
+                 f"unexpected archived raw identity for {role} artifact")
+            need(digest_file(path) == record["sha256"], f"{role} artifact hash mismatch")
         paths[role] = path
     return paths
-
 
 def operator_rules(case_id):
     return (
@@ -768,7 +789,7 @@ def effective_status(receipt):
     return "inconclusive"
 
 
-def validate_receipt(receipt, manifest, descriptors, root):
+def validate_receipt(receipt, manifest, descriptors, root, verified_archives=None):
     status = effective_status(receipt)
     need(receipt["schema_version"] == "controlled-run-receipt-1", "unknown receipt schema")
     need(type(receipt["synthetic"]) is bool and receipt["synthetic"] == manifest["synthetic"],
@@ -779,7 +800,7 @@ def validate_receipt(receipt, manifest, descriptors, root):
          "receipt case/input identity mismatch")
     build = manifest.get("cross_build") if receipt["mode"] == "cross-compiler" else manifest.get("build")
     need(build_identity(receipt["build"]) == build_identity(build), "receipt build differs from experiment")
-    paths = checked_artifacts(root, receipt)
+    paths = checked_artifacts(root, receipt, verified_archives)
     if status == "valid":
         need(receipt["mode"] in ("direct", "preflight", "repeat", "checkpoint", "continuation", "noop",
                                  "plant-v1", "cross-compiler"), "unknown run mode")
@@ -807,7 +828,7 @@ def validate_receipt(receipt, manifest, descriptors, root):
 
 
 def same_plan(actual, expected):
-    for key in ("run_id", "case_id", "depth", "mode", "depends_on", "boundary", "optional"):
+    for key in ("run_id", "case_id", "depth", "mode", "depends_on", "checkpoint_run_id", "boundary", "optional"):
         need(actual.get(key) == expected.get(key), f"receipt differs from its plan: {key}")
     for key in ("target_day", "from_day"):
         if expected.get(key) is not None:
@@ -821,6 +842,7 @@ def receipt_index(manifest, descriptors, root):
     need(len(expected) == len(plan), "duplicate run ID in plan")
     results = {}
     unmatched = []
+    verified_archives = {}
     for index, entry in enumerate(manifest["runs"]):
         fallback = plan[index] if index < len(plan) else {}
         run = dict(entry) if isinstance(entry, dict) else dict(fallback)
@@ -842,7 +864,7 @@ def receipt_index(manifest, descriptors, root):
                 if expected:
                     need(bool(fallback), "receipt appears outside the experiment plan")
                     same_plan(receipt, fallback)
-                status, paths = validate_receipt(receipt, manifest, descriptors, root)
+                status, paths = validate_receipt(receipt, manifest, descriptors, root, verified_archives)
                 run["audit_status"] = status
                 if status == "valid" and receipt["mode"] in ("direct", "preflight"):
                     scenario = load_small(paths["scenario"])
@@ -856,7 +878,7 @@ def receipt_index(manifest, descriptors, root):
                 if expected:
                     need(bool(fallback), "planned run appears outside the experiment plan")
                     same_plan(run, fallback)
-        except (EvidenceError, OSError, KeyError, TypeError, ValueError, OverflowError) as error:
+        except (EvidenceError, EOFError, OSError, KeyError, TypeError, ValueError, OverflowError, zlib.error) as error:
             run["audit_status"] = "invalid"
             run["audit_error"] = str(error)
         run_id = run.get("run_id")
@@ -877,7 +899,38 @@ def receipt_index(manifest, descriptors, root):
     for run_id, descriptor in expected.items():
         results.setdefault(run_id, dict(descriptor, receipt_path=None, audit_error=None,
                                         audit_status="inconclusive"))
+    check_exact_replays(results)
     return results, unmatched
+
+
+def raw_bundle_identity(artifact):
+    if artifact.get("compression") == "gzip":
+        return artifact["raw_sha256"], artifact["raw_size_bytes"]
+    return artifact["sha256"], artifact["size_bytes"]
+
+
+def check_exact_replays(runs):
+    # Same-build checkpoints can precede their horizon. Compare complete output
+    # bytes only where the runner contract calls for byte identity.
+    for run in runs.values():
+        if run["audit_status"] != "valid":
+            continue
+        mode = run["mode"]
+        if mode == "noop":
+            reference_id = run.get("checkpoint_run_id")
+        elif mode == "repeat" or (mode == "continuation" and run["target_day"] == HORIZON):
+            dependencies = run.get("depends_on", [])
+            reference_id = dependencies[0] if dependencies else None
+        else:
+            continue
+        reference = runs.get(reference_id)
+        if reference is None or reference["audit_status"] != "valid":
+            state = reference["audit_status"] if reference else "inconclusive"
+            run.update(audit_status=state, audit_error="same-build replay reference is missing or invalid")
+            continue
+        if (reference["committed_day"] != run["committed_day"] or
+                raw_bundle_identity(reference["artifacts"]["bundle"]) != raw_bundle_identity(run["artifacts"]["bundle"])):
+            run.update(audit_status="invalid", audit_error="same-build replay raw bundle bytes differ")
 
 
 def evidence_status(states):

@@ -1,6 +1,7 @@
 """Synthetic arithmetic and native-shaped contract fixtures for the W4 report."""
 
 import copy
+import gzip
 import hashlib
 import json
 import math
@@ -346,18 +347,21 @@ def test_canonical_provenance_and_numeric_type_faults():
         report.check_scenario(scenario, scenario["case_id"], 4)
 
 
-def test_native_indent2_stream_and_native_case_digest(tmp_path):
+@pytest.mark.parametrize("compressed", [False, True])
+def test_native_indent2_stream_and_native_case_digest(tmp_path, compressed):
     pytest.importorskip("controlled_runner")
     pytest.importorskip("controlled_cases")
     bundle, receipt = day1_fixture()
-    bundle_path = tmp_path / "synthetic.csrun"
+    bundle_path = tmp_path / ("synthetic.csrun.gz" if compressed else "synthetic.csrun")
     scenario_path = tmp_path / "scenario.json"
     scenario_path.write_text(json.dumps(bundle["scenario"]), encoding="utf-8")
-    bundle_path.write_text(json.dumps(bundle, indent=2, sort_keys=True), encoding="utf-8")
+    raw_bundle = json.dumps(bundle, indent=2, sort_keys=True).encode()
+    bundle_path.write_bytes(gzip.compress(raw_bundle, mtime=0) if compressed else raw_bundle)
     result = report.audit_bundle(bundle_path, receipt, bundle["scenario"], scenario_path=scenario_path)
     assert result["audited_through_dat"] == 1
     bundle["case_sha256"] = receipt["case_sha256"] = "5" * 64
-    bundle_path.write_text(json.dumps(bundle, indent=2, sort_keys=True), encoding="utf-8")
+    raw_bundle = json.dumps(bundle, indent=2, sort_keys=True).encode()
+    bundle_path.write_bytes(gzip.compress(raw_bundle, mtime=0) if compressed else raw_bundle)
     with pytest.raises(ValueError, match="native case SHA-256 mismatch"):
         report.audit_bundle(bundle_path, receipt, bundle["scenario"], scenario_path=scenario_path)
 
@@ -390,3 +394,59 @@ def test_receipt_plan_identity_and_synthetic_mismatch(tmp_path):
     indexed, _ = report.receipt_index(manifest, {(case_id, 4): descriptor}, tmp_path.resolve())
     assert indexed[run_id]["audit_status"] == "invalid"
     assert "receipt hash differs" in indexed[run_id]["audit_error"]
+
+
+def test_gzip_archive_integrity_and_deduplicated_roles(tmp_path):
+    pytest.importorskip("controlled_runner")
+    root = tmp_path.resolve()
+    directory = root / "archives"
+    directory.mkdir()
+    raw = b'{"value": "lossless fixture"}\n'
+    raw_sha = hashlib.sha256(raw).hexdigest()
+    archive = directory / f"{raw_sha}.csrun.gz"
+    archive.write_bytes(gzip.compress(raw, mtime=0))
+    record = {"path": archive.relative_to(root).as_posix(), "compression": "gzip",
+              "sha256": report.digest_file(archive), "size_bytes": archive.stat().st_size,
+              "raw_sha256": raw_sha, "raw_size_bytes": len(raw)}
+    cache = {}
+    receipt = {"artifacts": {"bundle": dict(record), "checkpoint": dict(record)}}
+    assert report.checked_artifacts(root, receipt, cache) == {"bundle": archive, "checkpoint": archive}
+    assert len(cache) == 1
+    receipt["artifacts"]["checkpoint"]["raw_size_bytes"] += 1
+    with pytest.raises(ValueError, match="conflicting descriptions"):
+        report.checked_artifacts(root, receipt, cache)
+    with pytest.raises(ValueError, match="archive raw digest or size mismatch"):
+        report.checked_artifacts(root, {"artifacts": {"bundle": receipt["artifacts"]["checkpoint"]}}, cache)
+
+    # Replacing the gzip container with bytes of the same size must be detected.
+    data = archive.read_bytes()
+    archive.write_bytes(data[:-1] + bytes([data[-1] ^ 1]))
+    with pytest.raises(ValueError, match="stored archive artifact digest"):
+        report.checked_artifacts(root, {"artifacts": {"bundle": record}}, cache)
+
+    # A verifiable compressed container can still claim the wrong raw identity.
+    other_digest = hashlib.sha256(b"a different claimed payload").hexdigest()
+    other = directory / f"{other_digest}.csrun.gz"
+    other.write_bytes(data)
+    other_record = {**record, "path": other.relative_to(root).as_posix(), "raw_sha256": other_digest}
+    with pytest.raises(ValueError, match="archive raw digest"):
+        report.checked_artifacts(root, {"artifacts": {"bundle": other_record}}, cache)
+
+
+def test_same_build_replay_checks_raw_bytes_across_storage_formats():
+    raw = {"sha256": "a" * 64, "size_bytes": 100}
+    archive = {"compression": "gzip", "sha256": "b" * 64, "size_bytes": 10,
+               "raw_sha256": raw["sha256"], "raw_size_bytes": raw["size_bytes"]}
+    def run(mode, bundle, **fields):
+        return {"mode": mode, "artifacts": {"bundle": bundle}, "audit_status": "valid",
+                "committed_day": 80, "target_day": 80, **fields}
+    receipts = {
+        "direct": run("direct", raw),
+        "repeat": run("repeat", archive, depends_on=["direct"]),
+        "no-op": run("noop", {**archive, "sha256": "c" * 64}, checkpoint_run_id="direct"),
+        "split": run("continuation", {**archive, "raw_sha256": "d" * 64}, depends_on=["direct"]),
+    }
+    report.check_exact_replays(receipts)
+    assert receipts["repeat"]["audit_status"] == receipts["no-op"]["audit_status"] == "valid"
+    assert receipts["split"]["audit_status"] == "invalid"
+    assert "raw bundle bytes differ" in receipts["split"]["audit_error"]
