@@ -712,23 +712,27 @@ def _create_or_update_manifest(root, manifest):
 
 
 @contextmanager
-def _exclusive(root):
+def _exclusive(root, wait_seconds=0):
     path = safe_path(root, ".runner.lock")
     with path.open("a+b") as lock:
         require(path.stat().st_nlink == 1, "runner lock is aliased")
         lock.seek(0)
-        if os.name == "nt":
-            import msvcrt
+        deadline = time.monotonic() + wait_seconds
+        while True:
             try:
-                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                if os.name == "nt":
+                    import msvcrt
+
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+
+                    fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
             except OSError as exc:
-                raise EvidenceError("experiment root already locked by another runner") from exc
-        else:
-            import fcntl
-            try:
-                fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError as exc:
-                raise EvidenceError("experiment root already locked by another runner") from exc
+                if exc.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK) or time.monotonic() >= deadline:
+                    raise EvidenceError("experiment root already locked by another runner") from exc
+                time.sleep(.1)
         yield
 
 
@@ -1434,9 +1438,13 @@ def run_experiment(input_root, output_root, *, cases=None, depths=None, executab
                     and expected["cross_build"]["executable_sha256"] != expected["build"]["executable_sha256"],
                     "cross comparison requires distinct toolchains/executables at the same source revision")
     root = _safe_root(input_root, output_root, resume, (expected["build"], expected["cross_build"]))
-    with _exclusive(root):
+    with _exclusive(root, wait_seconds=3600 if resume else 0):
         if resume:
             manifest, completed = _resume_manifest(root, expected)
+            if manifest.get("execution_status") == "valid" and len(completed) == len(manifest["plan"]):
+                # An observer resuming a finished case must not rewrite its
+                # completed manifest while evidence is being copied or audited.
+                return manifest
         else:
             manifest, completed = expected, {}
             _archive_cases(root, input_root, manifest)

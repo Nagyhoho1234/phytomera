@@ -31,6 +31,17 @@ durable evidence copy has a separate 10 GiB limit. These limits distinguish RAM
 scratch from retained HDD evidence; the depth-5 campaign is not represented as a
 10 GiB total working-space experiment.
 
+The remaining three queued LOD cases were subsequently started in their own
+exclusive case roots as well, bringing the active case recipes to twelve
+including the pilot. Their additional job supervisor is recorded under
+`parallel-cases/extra-worker-logs/`. The original scheduler later waits for the
+exclusive case lock and reuses their unchanged completed manifests. Resuming a
+fully completed case now verifies its custody without rewriting its manifest.
+This changes orchestration only. The first nine case recipes retain their
+original archived validator SHA; the additional three archive the updated
+lock-waiting validator SHA. Native executable identities and scientific checks
+are unchanged. Both supervisor records remain part of the execution provenance.
+
 A Windows sharing violation during atomic supervisor-status replacement stopped
 the first parallel invocation. The supervisor now retries transient sharing
 violations and supports resuming existing case receipts. Before resuming, eight
