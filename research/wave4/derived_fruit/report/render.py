@@ -49,11 +49,11 @@ def esc(value):
     return escape(str(value), quote=True)
 
 
-def fmt(value):
+def fmt(value, significant=9):
     if value is None:
         return "—"
     if isinstance(value, float):
-        return format(value, ".9g")
+        return format(value, f".{significant}g")
     return str(value)
 
 
@@ -88,9 +88,11 @@ def plot(rows, title, labels, fields):
     plot_high = high if high > low else low + max(abs(low) * 0.1, 1e-12)
     start, stop = times[0], times[-1]
     duration = stop - start or 1
+    axis_left, axis_right = 110, 450
     traces = []
     for line, color in zip(series, COLORS):
-        coords = [(70 + 340 * (t - start) / duration, 140 - 110 * (v - low) / (plot_high - low))
+        coords = [(axis_left + (axis_right - axis_left) * (t - start) / duration,
+                   140 - 110 * (v - low) / (plot_high - low))
                   for t, v in zip(times, line)]
         points = " ".join(f"{x:.3f},{y:.3f}" for x, y in coords)
         traces.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2"/>')
@@ -98,13 +100,14 @@ def plot(rows, title, labels, fields):
     legend = " · ".join(f'<span style="color:{color}">{esc(label)}</span>'
                         for label, color in zip(labels, COLORS))
     return (
-        f'<figure><svg viewBox="0 0 440 174" role="img" aria-label="{esc(title)}">'
-        f'<title>{esc(title)}</title><path d="M70 30V140H410 M70 30H410" fill="none" stroke="#92a89d"/>'
+        f'<figure><svg viewBox="0 0 480 174" role="img" aria-label="{esc(title)}">'
+        f'<title>{esc(title)}</title><path d="M{axis_left} 30V140H{axis_right} M{axis_left} 30H{axis_right}" '
+        f'fill="none" stroke="#92a89d"/>'
         f'<g font-family="system-ui,sans-serif" font-size="12" fill="#172b28">'
-        f'<text x="66" y="34" text-anchor="end">{esc(fmt(plot_high))}</text>'
-        f'<text x="66" y="144" text-anchor="end">{esc(fmt(low))}</text>'
-        f'<text x="70" y="159">{esc(fmt(start))} min</text>'
-        f'<text x="410" y="159" text-anchor="end">{esc(fmt(stop))} min</text></g>'
+        f'<text x="{axis_left - 4}" y="34" text-anchor="end">{esc(fmt(plot_high, 6))}</text>'
+        f'<text x="{axis_left - 4}" y="144" text-anchor="end">{esc(fmt(low, 6))}</text>'
+        f'<text x="{axis_left}" y="159">{esc(fmt(start, 6))} min</text>'
+        f'<text x="{axis_right}" y="159" text-anchor="end">{esc(fmt(stop, 6))} min</text></g>'
         f'{"".join(traces)}</svg><figcaption>{esc(title)} · {legend}</figcaption></figure>'
     )
 
