@@ -324,7 +324,9 @@ namespace CropSim.Runtime
             _root.Add(side);
             var heading = new Label(Labels.Get("title", _language)); heading.style.fontSize = 20; heading.style.unityFontStyleAndWeight = FontStyle.Bold; side.Add(heading);
             side.Add(new Label(Labels.Get("evidence", _language)) { style = { whiteSpace = WhiteSpace.Normal, fontSize = 11 } });
-            side.Add(new Button(() => SetResearchVisible(true)) { text = "Open Research runs", name = "open-research" });
+            var openResearch = new Button(() => SetResearchVisible(true)) { text = "Open Research runs", name = "open-research" };
+            openResearch.AddToClassList("cropsim-primary");
+            side.Add(openResearch);
             var language = new DropdownField("Language / Nyelv", new List<string> { "en", "hu" }, _language == "hu" ? 1 : 0); language.RegisterValueChangedCallback(e => { _language = e.newValue; SetupUi(); }); side.Add(language);
             _comparisonPanel ??= new ComparisonPanel(this);
             side.Add(_comparisonPanel);
