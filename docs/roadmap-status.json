@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T04:27:16.5544940+01:00",
-    "source_revision":  "c46c8d2 (accepted corrected geometry-driven native profile)",
+    "updated_at":  "2026-12-03T04:46:03.1461500+01:00",
+    "source_revision":  "867101e (accepted optical profile); plant d78157a and evidence 501abee under independent review",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Geometry-driven lighting is accepted and merged. The full-plant structural inventory implementation and independent tests are now active under W4-37, while a third worker finalizes the accepted lighting guide. Publication-input recovery can proceed independently using the supplied agent prompt. Biological comparison qualification and Unity promotion remain separate gates.",
+    "current_summary":  "Geometry-driven lighting is accepted. Full-plant high review found a typed-state topology validation blocker after the initial MSVC pass; correction and final verification are pending. The twelve software controls passed their focused harness but remain under integrated review. Publication recovery is being corrected to distinguish calibration, forcing and conservation limits; exact-run inputs and A2-014 data remain held.",
     "current_gates":  [
-                          "Complete the admitted full-plant graph, all-tissue accounting, dynamic geometry and new run/save/resume path (W4-37).",
-                          "Independently verify the 80-day developmental reference, material ledgers, management, optics and replay before accepting that profile.",
-                          "Qualify the biological comparison inputs and execute the admitted software controls without conflating their claims (W4-30/31 and W4-38)."
+                          "Complete combined verification and independent high review of full-plant candidate d78157a (W4-37).",
+                          "Accept the twelve software controls only after the actual integrated harness and review pass (W4-38); biological comparisons remain separate.",
+                          "Review evidence tip 501abee and close only the specific A2-012 acquisition gate; preserve missing exact-run and A2-014 input holds."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -153,7 +153,7 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Native source/demand, multi-day coordinator and corrected geometry-driven light are accepted. Full-plant implementation and independent tests now run in parallel. Biological comparison qualification and Unity promotion remain unfinished.",
+                      "summary":  "Accepted internode, leaf-source, prescribed multi-day and geometry-driven components. Full-plant candidate and twelve software controls are in independent verification and high review. Publication recovery is separately reviewed; biological validation and Unity promotion remain open.",
                       "packages":  [
                                        "SP-07"
                                    ],
@@ -1203,7 +1203,7 @@
                                         ],
                          "gate":  "Close each source-specific gap independently; no blanket hold on evidence-cleared work.",
                          "status":  "held",
-                         "summary":  "Partly resolved: diaf024 and diag030 supplements recovered; intended growth conversion and reserve stock units settled. Remaining exact-run scene/initial-state traces are W4-29. Separate A2-012/A2-014 fruit supplements are W4-34; they do not block unrelated native components.",
+                         "summary":  "Partial evidence recovery: dwarf growth conversion and reserve units are settled. External recovery tip 501abee includes the 39-page A2-012 supplement and supplied Chen/far-red checks; independent high review is active. W4-29 exact-run inputs and A2-014 supporting inputs remain held.",
                          "links":  [
                                        {
                                            "href":  "#W4-29",
@@ -1754,12 +1754,16 @@
                          "depends_on":  [
                                             "W4-05"
                                         ],
-                         "summary":  "Parent W4-05. Recover version-matched scene, initialization, daily absorbed-light/area and stock/flux traces where available. The supplied papers resolve equations but do not provide these full traces. Next action: targeted NOW retrieval of accessible thesis/supporting deposits; list exact unavailable documents by title/DOI.",
+                         "summary":  "Candidate parameter and scene files and source lineage are verified, but exact publication-run linkage, complete opening state and daily light/material traces remain missing. Final recovery 501abee is under high review. The thesis remains login-restricted; the supplied far-red chapter does not replace it. A focused independent prompt covers only remaining run-input leads.",
                          "gate":  "Traceable matched inputs and independent outputs for a published-run reproduction claim. This hold does not prevent explicit original research profiles.",
                          "links":  [
                                        {
                                            "href":  "W4_EVIDENCE_AGENT_PROMPT.txt",
                                            "label":  "Independent evidence-agent assignment"
+                                       },
+                                       {
+                                           "label":  "Focused remaining published-run assignment",
+                                           "href":  "W4_PUBLISHED_RUN_AGENT_PROMPT.txt"
                                        }
                                    ]
                      },
@@ -1840,7 +1844,7 @@
                          "depends_on":  [
                                             "W4-05"
                                         ],
-                         "summary":  "Parent W4-05. A2-012 needs Supplementary Tables S1-S6 and Protocols S1-S2; A2-014 needs Supporting Method S1 and its reference driving data. Next action: identify exact titles/DOIs and recover matching supplements through NOW. These are separate model extensions, not blockers to accepted A2-008 components.",
+                         "summary":  "A2-012 S1-S6 and Protocols S1-S2 were recovered as a 39-page supplement; source-specific acquisition closure awaits independent high review (W4-39). Its named-run reproduction and separate validation are still pending. A2-014 Method S1 and matched forcing, initialization and evaluation data remain unavailable.",
                          "gate":  "Version-matched supplements and inputs are available before those fruit mechanisms are admitted.",
                          "links":  [
                                        {
@@ -1894,14 +1898,14 @@
                          "id":  "W4-37",
                          "wave":  "wave-4",
                          "title":  "Follow-up: implement and verify the admitted full-plant profile",
-                         "status":  "active",
-                         "owner":  "w4_kernel — Sol medium implementation; w4_kernel_tests — Sol medium verification",
+                         "status":  "candidate",
+                         "owner":  "w4_kernel_tests - Sol medium verification; w4_plant_review - Astra high review",
                          "depends_on":  [
                                             "W4-26",
                                             "W4-28",
                                             "W4-36"
                                         ],
-                         "summary":  "Implementing the admitted whole structural inventory in a separate native scenario family. Header 7f2f5b4 is frozen for independent tests. Work covers persistent topology, organ development, root/leaf/stem/truss/fruit competition, maintenance and exports, daily changing geometry, strict new IO and the 80-day reference with verified checkpoint replay. The accepted W4-28 provider is the integration base.",
+                         "summary":  "Candidate d78157a passed the initial MSVC matrix (167 cases including controls) but high review found a blocking typed-state topology validation gap: inconsistent issued-rank cursors can suppress future organs. Independent failure regressions and an owner fix are required before the final matrix. Developer 80-day calendar and replay results remain preliminary.",
                          "gate":  "Whole represented inventory and event semantics pass conservation, reference, topology, replay and compatibility checks. This is required before cultivar-level experiment execution and Unity profile promotion.",
                          "links":  [
                                        {
@@ -1918,13 +1922,13 @@
                          "id":  "W4-38",
                          "wave":  "wave-4",
                          "title":  "Follow-up: execute the separate 12-case software controls",
-                         "status":  "planned",
-                         "owner":  "Independent experiment/test owner — queued",
+                         "status":  "candidate",
+                         "owner":  "w4_light_contract - Sol medium author; w4_kernel_tests - independent execution; w4_plant_review - high review",
                          "depends_on":  [
                                             "W4-26",
                                             "W4-30 software-control admission"
                                         ],
-                         "summary":  "Run all twelve CTL cases from the independently reviewed design: normalized old-source response versus native leaf source, headroom versus incremental demand, and reference/shading/synthetic internode-load treatments. Use actual native seams where available and label any test-side stand-in. Next action: add independent fixtures and a test harness without a new CLI or production profile.",
+                         "summary":  "All twelve CTL cases are implemented in candidate 34d0943. The actual integrated Catch harness passed 4,870 assertions after a fixture-path correction, with fixed oracle values. Full matrix and independent review remain active. These normalized software controls do not establish biological improvement or close the twelve BIO cases.",
                          "gate":  "All three-day endpoints, daily material ledgers, treatment deltas and replay controls agree with independent references. Keep CTL results separate from the twelve BIO cases and any empirical improvement claim.",
                          "links":  [
                                        {
@@ -1936,6 +1940,19 @@
                                            "href":  "handoffs/W4_ABLATION_ADMISSION.md"
                                        }
                                    ]
+                     },
+                     {
+                         "id":  "W4-39",
+                         "wave":  "wave-4",
+                         "title":  "Review recovered A2-012 supplement and close its acquisition gate",
+                         "status":  "active",
+                         "owner":  "w4_publication_review - Astra high",
+                         "depends_on":  [
+                                            "W4-34",
+                                            "External evidence recovery 501abee"
+                                        ],
+                         "summary":  "Independent review verified all twelve manifest hashes, ten PDF page counts and the 39-page supplement. Corrections are required to distinguish both Cappricia calibration datasets from validation and to describe the actual temperature forcing and capped/clipped printed-code branches. Acquisition can close separately after the corrected evidence diff is accepted.",
+                         "gate":  "Accept only verified S1-S6 / Protocols S1-S2 acquisition; retain every unresolved numerical, named-run and validation requirement."
                      }
                  ]
 }
