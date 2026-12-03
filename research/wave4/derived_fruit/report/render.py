@@ -353,8 +353,8 @@ def native_report(manifest, trajectories, verification):
         "<p>The independent numerical review checked 300 nominal rows and 297 endpoint windows across the three builds. "
         "Its largest recomputed budget error consumed 3.548 × 10⁻⁶ of the allowed bound. Each build also passed "
         "14 supplemental numerical cases spanning 71 rows.</p>"
-        "<p>Each Release build passed 209 registered checks, 100 independent CLI probes and 45 legacy regressions "
-        "with zero skips. The legacy checks included 1,572 frozen daily trajectory hashes. All 93 C API export "
+        "<p>Each Release build passed 209 registered checks and 100 independent CLI probes. Each also passed "
+        "45 legacy regressions with zero skips, covering 1,572 frozen daily trajectory hashes. All 93 C API export "
         "ordinal/name pairs matched the accepted baseline. The targeted AddressSanitizer suite passed 22 checks. "
         f'{report_link("docs/science/W4_DERIVED_FRUIT_NATIVE_NUMERICAL_REVIEW.md")} · '
         f'{report_link("docs/science/W4_DERIVED_FRUIT_NATIVE_ENGINEERING_REVIEW.md")}</p>'
