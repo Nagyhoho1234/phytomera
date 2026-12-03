@@ -315,6 +315,76 @@
                         ]
                     }
                 ]
+            },
+            {
+                "id": "E",
+                "title": "Baseline model plausibility",
+                "owner_model": "Sonnet",
+                "owned_paths": [
+                    "core/src/sim/resources*",
+                    "core/src/architecture/**",
+                    "data/crops/**",
+                    "tests/plausibility/**"
+                ],
+                "summary": "Fix the implausible F/B/S trajectories found by the 2026-12-04 audit (S budget, seedling and internode growth, potato axis, leaf lifespan) against sourced benchmarks, then re-baseline deliberately.",
+                "milestones": [
+                    {
+                        "id": "E1",
+                        "title": "Sourced plausibility benchmarks as tests",
+                        "status": "active",
+                        "accept": "About 30 literature-sourced checks (height, leaf area, leaf number, biomass, light/temperature response, no frozen growth) run for all crops; current failures reported, not hidden.",
+                        "depends_on": [],
+                        "blockers": [],
+                        "links": [
+                            {
+                                "label": "Baseline model audit",
+                                "href": "science/BASELINE_MODEL_AUDIT.md"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "E2",
+                        "title": "Reduced dry-matter model S v2",
+                        "status": "planned",
+                        "accept": "Gradual seed-reserve release, no double respiration, sink-strength allocation, source-dependent fruit set, carbon-driven leaf area; v1 kept for old runs; benchmarks pass for S.",
+                        "depends_on": ["E1"],
+                        "blockers": [],
+                        "links": [
+                            {
+                                "label": "Baseline model audit",
+                                "href": "science/BASELINE_MODEL_AUDIT.md"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "E3",
+                        "title": "Architecture growth fixes",
+                        "status": "planned",
+                        "accept": "Gradual internode/stem/root elongation, first-leaf delay, potato multi-stem height, thermal-time leaf lifespan; seedling trajectory within benchmark; anchors preserved.",
+                        "depends_on": ["E1"],
+                        "blockers": [],
+                        "links": [
+                            {
+                                "label": "Baseline model audit",
+                                "href": "science/BASELINE_MODEL_AUDIT.md"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "E4",
+                        "title": "Deliberate re-baseline",
+                        "status": "planned",
+                        "accept": "New golden hashes recorded with a change log; dataset, lessons and app packages regenerated from the fixed models; W4 kernels unchanged.",
+                        "depends_on": ["E2", "E3"],
+                        "blockers": [],
+                        "links": [
+                            {
+                                "label": "Baseline model audit",
+                                "href": "science/BASELINE_MODEL_AUDIT.md"
+                            }
+                        ]
+                    }
+                ]
             }
         ],
         "acceptance": [
@@ -323,7 +393,7 @@
                 "title": "App demo",
                 "status": "planned",
                 "accept": "Unzip, launch, pick tomato, scenario \"greenhouse spring\", model Y+B, run to season end, see trusses/fruit and cumulative yield, compare with a cooler scenario, export HU DOCX and video; same for maize and potato; unattended in -batchmode.",
-                "depends_on": ["B4", "C3"],
+                "depends_on": ["B4", "C3", "E4"],
                 "blockers": [],
                 "links": [
                     {
@@ -337,7 +407,7 @@
                 "title": "Dataset",
                 "status": "planned",
                 "accept": "cropsim dataset examples/dataset/v1.json produces the published dataset; the domain-gap and sim-to-real report reproduces.",
-                "depends_on": ["A4"],
+                "depends_on": ["A4", "E4"],
                 "blockers": [],
                 "links": [
                     {
