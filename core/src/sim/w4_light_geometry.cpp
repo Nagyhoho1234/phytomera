@@ -12,12 +12,15 @@
 namespace cropsim::sim::w4_light_geometry_v1 {
 namespace detail {
 
+using Expansion = std::vector<double>;
+using ExpandedVec = std::array<Expansion, 3>;
+
 struct Primitive {
   Triangle triangle;
-  Triangle local_triangle;
+  ExpandedVec perpendicular;
+  Vec cross_estimate;
   Vec normal;
-  double local_scale;
-  double determinant_floor;
+  double cross_length;
   std::uint32_t leaf_id;
   Bounds bounds;
 };
@@ -49,8 +52,8 @@ struct SceneData {
 } // namespace detail
 namespace {
 using detail::Bounds;
-using detail::cross;
-using detail::dot;
+using detail::ExpandedVec;
+using detail::Expansion;
 using detail::mul;
 using detail::plus;
 using detail::Primitive;
@@ -84,16 +87,95 @@ double compensated_difference(double a, double b, double c, double d) {
   return std::fma(a, b, -product) - std::fma(c, d, -product);
 }
 
-Vec accurate_cross(Vec a, Vec b) {
-  return {compensated_difference(a.y, b.z, a.z, b.y), compensated_difference(a.z, b.x, a.x, b.z),
-          compensated_difference(a.x, b.y, a.y, b.x)};
+std::pair<double, double> two_sum(double a, double b) {
+  const double rounded = a + b;
+  const double virtual_b = rounded - a;
+  const double error = (a - (rounded - virtual_b)) + (b - virtual_b);
+  return {rounded, error};
+}
+
+// Keep nonoverlapping terms in increasing magnitude. This preserves a decision
+// at exact zero and on its adjacent representable inputs after cancellation.
+void add_term(Expansion& terms, double value) {
+  if (value == 0.0) return;
+  std::size_t written = 0;
+  for (const double tail : terms) {
+    const auto [sum, error] = two_sum(value, tail);
+    if (error != 0.0) terms[written++] = error;
+    value = sum;
+  }
+  terms.resize(written);
+  if (value != 0.0) terms.push_back(value);
+}
+
+void add_product(Expansion& terms, double a, double b) {
+  if (a == 0.0 || b == 0.0) return;
+  const double product = a * b;
+  if (product == 0.0 || !std::isfinite(product))
+    throw std::overflow_error("optical predicate product exceeds binary64 range");
+  add_term(terms, std::fma(a, b, -product));
+  add_term(terms, product);
+}
+
+double estimate(const Expansion& terms) {
+  double total = 0.0;
+  for (const double value : terms) total += value;
+  return total;
+}
+
+ExpandedVec edge(Vec point, Vec origin, int exponent) {
+  const auto coordinate = [exponent](double a, double b) {
+    const auto [high, low] = two_sum(a, -b);
+    Expansion pair;
+    for (const double term : {low, high}) {
+      if (term == 0.0) continue;
+      const double scaled = std::scalbn(term, -exponent);
+      if (!std::isfinite(scaled) || std::scalbn(scaled, exponent) != term)
+        throw std::overflow_error("optical edge components cannot be represented on their local scale");
+      pair.push_back(scaled);
+    }
+    return pair;
+  };
+  return {coordinate(point.x, origin.x), coordinate(point.y, origin.y), coordinate(point.z, origin.z)};
+}
+
+ExpandedVec exact_cross(const ExpandedVec& a, const ExpandedVec& b) {
+  ExpandedVec cross;
+  for (std::size_t axis = 0; axis < 3; ++axis) {
+    const auto u = (axis + 1) % 3, v = (axis + 2) % 3;
+    for (const double left : a[u])
+      for (const double right : b[v]) add_product(cross[axis], left, right);
+    for (const double left : a[v])
+      for (const double right : b[u]) add_product(cross[axis], -left, right);
+  }
+  return cross;
+}
+
+double normal_projection(const Primitive& primitive, Vec direction) {
+  const auto n = primitive.cross_estimate;
+  const double approximate = n.x * direction.x + n.y * direction.y + n.z * direction.z;
+  const double magnitude =
+      std::abs(n.x * direction.x) + std::abs(n.y * direction.y) + std::abs(n.z * direction.z);
+  double numerator = approximate;
+  if (std::abs(approximate) <= 8 * std::numeric_limits<double>::epsilon() * magnitude) {
+    const std::array components{direction.x, direction.y, direction.z};
+    Expansion exact;
+    for (std::size_t axis = 0; axis < components.size(); ++axis)
+      for (const double term : primitive.perpendicular[axis]) add_product(exact, term, components[axis]);
+    numerator = estimate(exact);
+  }
+  const double result = numerator / primitive.cross_length;
+  if (numerator != 0.0 && result == 0.0)
+    throw std::overflow_error("nonzero optical projection is not representable");
+  return result;
 }
 
 struct LocalTriangle {
-  Triangle points;
+  ExpandedVec perpendicular;
+  Vec cross_estimate;
   Vec normal;
-  double scale;
-  double normal_length;
+  int edge_exponent;
+  double cross_length;
 };
 
 LocalTriangle local_triangle(const Triangle& triangle) {
@@ -102,19 +184,19 @@ LocalTriangle local_triangle(const Triangle& triangle) {
   const double scale = std::max(max_abs(e1), max_abs(e2));
   if (!std::isfinite(scale)) throw std::overflow_error("light facet has nonrepresentable edges");
   if (scale == 0.0) throw std::invalid_argument("light facet has zero area");
-  const Vec a = divide(e1, scale);
-  const Vec b = divide(e2, scale);
-  const Vec perpendicular = accurate_cross(a, b);
-  const double normal_length = length(perpendicular);
-  if (normal_length == 0.0) throw std::invalid_argument("light facet has zero area");
-  return {{Vec{}, a, b}, divide(perpendicular, normal_length), scale, normal_length};
+  int exponent;
+  std::frexp(scale, &exponent);
+  auto perpendicular =
+      exact_cross(edge(triangle[1], triangle[0], exponent), edge(triangle[2], triangle[0], exponent));
+  const Vec normal_vector{estimate(perpendicular[0]), estimate(perpendicular[1]), estimate(perpendicular[2])};
+  const double cross_length = length(normal_vector);
+  if (cross_length == 0.0) throw std::invalid_argument("light facet has zero area");
+  return {std::move(perpendicular), normal_vector, divide(normal_vector, cross_length), exponent,
+          cross_length};
 }
 
 double area(const LocalTriangle& triangle) {
-  int scale_exp, normal_exp;
-  const double scale = std::frexp(triangle.scale, &scale_exp);
-  const double normal = std::frexp(triangle.normal_length, &normal_exp);
-  const double value = std::scalbn(normal * scale * scale, normal_exp + 2 * scale_exp - 1);
+  const double value = std::scalbn(triangle.cross_length, 2 * triangle.edge_exponent - 1);
   if (!std::isfinite(value) || value <= 0.0)
     throw std::overflow_error("light facet area is not representable");
   return value;
@@ -158,14 +240,20 @@ Frame frame_for(std::span<const LaminaFacet> laminae, std::span<const OpaqueFace
   return frame;
 }
 
-Primitive normalize_primitive(const Triangle& physical, Vec normal, std::uint32_t leaf, const Frame& frame) {
+Primitive normalize_primitive(const Triangle& physical, LocalTriangle geometry, std::uint32_t leaf,
+                              const Frame& frame) {
   const Triangle normalized{frame.position(physical[0]), frame.position(physical[1]),
                             frame.position(physical[2])};
-  const auto local = local_triangle(normalized);
+  local_triangle(normalized);
   Bounds bounds;
   for (const auto vertex : normalized) bounds.extend(vertex);
-  return {normalized, local.points, normal, local.scale, relative_resolution * local.normal_length,
-          leaf,       bounds};
+  return {normalized,
+          std::move(geometry.perpendicular),
+          geometry.cross_estimate,
+          geometry.normal,
+          geometry.cross_length,
+          leaf,
+          bounds};
 }
 
 bool bounds_touch(const Bounds& a, const Bounds& b, double resolution) {
@@ -176,7 +264,7 @@ bool bounds_touch(const Bounds& a, const Bounds& b, double resolution) {
 
 bool on_plane(const Primitive& plane, const Triangle& points, double resolution) {
   for (const auto point : points)
-    if (std::abs(dot(plane.normal, sub(point, plane.triangle[0]))) > resolution) return false;
+    if (std::abs(normal_projection(plane, sub(point, plane.triangle[0]))) > resolution) return false;
   return true;
 }
 
@@ -188,6 +276,10 @@ Point2 project(Vec position, int normal_axis) {
   if (normal_axis == 0) return {position.y, position.z};
   if (normal_axis == 1) return {position.x, position.z};
   return {position.x, position.y};
+}
+
+int projection_axis(Vec n) {
+  return std::abs(n.x) == max_abs(n) ? 0 : std::abs(n.y) == max_abs(n) ? 1 : 2;
 }
 
 bool separated_by_edge(const Triangle& first, const Triangle& second, int axis, double resolution) {
@@ -214,8 +306,7 @@ bool overlap(const Primitive& a, const Primitive& b, double resolution) {
       }))
     return true;
   if (!on_plane(a, b.triangle, resolution) || !on_plane(b, a.triangle, resolution)) return false;
-  const auto n = a.normal;
-  const int axis = std::abs(n.x) == max_abs(n) ? 0 : std::abs(n.y) == max_abs(n) ? 1 : 2;
+  const int axis = projection_axis(a.normal);
   return !separated_by_edge(a.triangle, b.triangle, axis, resolution) &&
          !separated_by_edge(b.triangle, a.triangle, axis, resolution);
 }
@@ -233,38 +324,83 @@ void sample(const Triangle& triangle, unsigned depth, std::uint32_t path, auto& 
   sample({ab, bc, ca}, depth - 1, path * 4 + 3, emit);
 }
 
-Beam normalized_beam(Beam beam) {
+struct NormalizedBeam {
+  Vec scaled_direction;
+  Vec direction;
+  double scaled_length;
+  double irradiance;
+};
+
+NormalizedBeam normalized_beam(const Beam& beam) {
   if (!finite(beam.toward_light) || max_abs(beam.toward_light) == 0.0)
     throw std::invalid_argument("beam direction must be finite and nonzero");
   if (!std::isfinite(beam.normal_par_umol_photons_m2_s) || beam.normal_par_umol_photons_m2_s < 0.0)
     throw std::invalid_argument("beam normal PAR must be finite and nonnegative");
-  const auto direction = divide(beam.toward_light, max_abs(beam.toward_light));
-  beam.toward_light = divide(direction, length(direction));
-  return beam;
+  int exponent;
+  std::frexp(max_abs(beam.toward_light), &exponent);
+  const auto scale = [exponent](double component) {
+    const double scaled = std::scalbn(component, -exponent);
+    if (std::scalbn(scaled, exponent) != component)
+      throw std::overflow_error("beam direction loses a nonzero component at normalized scale");
+    return scaled;
+  };
+  const Vec scaled{scale(beam.toward_light.x), scale(beam.toward_light.y), scale(beam.toward_light.z)};
+  const double scaled_length = length(scaled);
+  const auto direction = divide(scaled, scaled_length);
+  if ((scaled.x != 0.0 && direction.x == 0.0) || (scaled.y != 0.0 && direction.y == 0.0) ||
+      (scaled.z != 0.0 && direction.z == 0.0))
+    throw std::overflow_error("beam direction loses a nonzero component at unit length");
+  return {scaled, direction, scaled_length, beam.normal_par_umol_photons_m2_s};
 }
 
-bool shadowed(const detail::SceneData& scene, const detail::Sample& receiver, Vec direction,
+double signed_incidence(const Primitive& primitive, const NormalizedBeam& beam) {
+  const double projected = normal_projection(primitive, beam.scaled_direction);
+  const double incidence = projected / beam.scaled_length;
+  if (projected != 0.0 && incidence == 0.0)
+    throw std::overflow_error("nonzero beam incidence is not representable");
+  return incidence;
+}
+
+bool contains_hit(const Primitive& primitive, Vec hit, double resolution) {
+  const int axis = projection_axis(primitive.normal);
+  const auto point = project(hit, axis);
+  const auto& triangle = primitive.triangle;
+  for (std::size_t i = 0; i < triangle.size(); ++i) {
+    const auto start = project(triangle[i], axis);
+    const auto end = project(triangle[(i + 1) % 3], axis);
+    const auto interior = project(triangle[(i + 2) % 3], axis);
+    const double dx = end.x - start.x, dy = end.y - start.y;
+    const auto side = [&](Point2 p) { return compensated_difference(dx, p.y - start.y, dy, p.x - start.x); };
+    // Measure slack in scene length rather than barycentric coordinates.
+    // Subdivision and slender blockers then use the same edge resolution.
+    if (std::copysign(1.0, side(interior)) * side(point) < -resolution * std::hypot(dx, dy)) return false;
+  }
+  return true;
+}
+
+bool shadowed(const detail::SceneData& scene, const detail::Sample& receiver, const NormalizedBeam& beam,
               const std::set<std::uint32_t>& active) {
   bool blocked = false;
-  const double maximum = std::numeric_limits<double>::infinity();
-  scene.index.visit(receiver.centroid, direction, maximum, 0.0, scene.resolution_scaled,
-                    [&](std::uint32_t id) {
-                      if (id == receiver.primitive) return false;
-                      const auto& primitive = scene.primitives[id];
-                      if (primitive.leaf_id != 0 && !active.contains(primitive.leaf_id)) return false;
-                      const auto local_origin =
-                          divide(sub(receiver.centroid, primitive.triangle[0]), primitive.local_scale);
-                      if (!finite(local_origin))
-                        throw std::overflow_error("optical ray origin is not representable at blocker scale");
-                      const double distance =
-                          detail::intersection_distance(primitive.local_triangle, local_origin, direction,
-                                                        primitive.determinant_floor, relative_resolution) *
-                          primitive.local_scale;
-                      if (!std::isfinite(distance))
-                        throw std::overflow_error("optical hit distance is not representable");
-                      blocked = distance > scene.resolution_scaled;
-                      return blocked;
-                    });
+  // All points are within an axis-aligned unit cube after the binary rescale.
+  constexpr double maximum = 2.0;
+  scene.index.visit(
+      receiver.centroid, beam.direction, maximum, 0.0, scene.resolution_scaled, [&](std::uint32_t id) {
+        if (id == receiver.primitive) return false;
+        const auto& primitive = scene.primitives[id];
+        if (primitive.leaf_id != 0 && !active.contains(primitive.leaf_id)) return false;
+        const double incidence = signed_incidence(primitive, beam);
+        if (incidence == 0.0) return false;
+        const double height = normal_projection(primitive, sub(primitive.triangle[0], receiver.centroid));
+        if (std::abs(height) > maximum * std::abs(incidence)) return false;
+        const double distance = height / incidence;
+        if (distance <= scene.resolution_scaled) return false;
+        const auto d = beam.direction;
+        const auto o = receiver.centroid;
+        const Vec hit{std::fma(distance, d.x, o.x), std::fma(distance, d.y, o.y),
+                      std::fma(distance, d.z, o.z)};
+        blocked = contains_hit(primitive, hit, scene.resolution_scaled);
+        return blocked;
+      });
   return blocked;
 }
 
@@ -346,14 +482,14 @@ Scene build_scene(std::span<const LaminaFacet> laminae, std::span<const OpaqueFa
     previous_leaf = facet.leaf_id;
     previous_facet = facet.facet_id;
     const Triangle triangle{facet.a_m, facet.b_m, facet.c_m};
-    const auto physical = local_triangle(triangle);
+    auto physical = local_triangle(triangle);
     const double facet_area = area(physical);
     const int depth_exponent = 2 * static_cast<int>(subdivision_depth);
     const double patch_area = std::scalbn(facet_area, -depth_exponent);
     if (patch_area <= 0.0 || std::scalbn(patch_area, depth_exponent) != facet_area)
       throw std::overflow_error("subdivided lamina patch area cannot preserve facet area");
     const auto primitive = static_cast<std::uint32_t>(primitives.size());
-    primitives.push_back(normalize_primitive(triangle, physical.normal, facet.leaf_id, frame));
+    primitives.push_back(normalize_primitive(triangle, std::move(physical), facet.leaf_id, frame));
     auto emit = [&](Vec centroid, std::uint32_t path) {
       patches.push_back({facet.leaf_id, ++patch, facet.facet_id, path, patch_area});
       samples.push_back({centroid, primitive, facet.par_absorptance});
@@ -365,9 +501,9 @@ Scene build_scene(std::span<const LaminaFacet> laminae, std::span<const OpaqueFa
     if (i > 0 && facet.blocker_id == opaque[i - 1].blocker_id)
       throw std::invalid_argument("light blocker IDs must be unique");
     const Triangle triangle{facet.a_m, facet.b_m, facet.c_m};
-    const auto physical = local_triangle(triangle);
+    auto physical = local_triangle(triangle);
     area(physical);
-    primitives.push_back(normalize_primitive(triangle, physical.normal, 0, frame));
+    primitives.push_back(normalize_primitive(triangle, std::move(physical), 0, frame));
   }
   for (std::size_t i = 0; i < primitives.size(); ++i)
     for (std::size_t j = 0; j < i; ++j)
@@ -401,23 +537,31 @@ std::vector<std::vector<AbsorbedPatch>> resolve_day(const Scene& scene,
   std::vector<std::vector<AbsorbedPatch>> results;
   results.reserve(interval_beams.size());
   for (const auto& interval : interval_beams) {
-    std::vector<Beam> beams;
+    std::vector<NormalizedBeam> beams;
     beams.reserve(interval.size());
     for (const auto& beam : interval) beams.push_back(normalized_beam(beam));
     auto& rows = results.emplace_back();
     rows.reserve(receivers.size());
+    auto last_primitive = std::numeric_limits<std::uint32_t>::max();
+    std::vector<double> incidence;
+    incidence.reserve(beams.size());
     for (const auto i : receivers) {
       const auto& patch = data.patches[i];
       const auto& receiver = data.samples[i];
-      const auto& normal = data.primitives[receiver.primitive].normal;
       FluxSum irradiance;
-      if (receiver.absorptance > 0.0)
-        for (const auto& beam : beams) {
-          const double incidence = std::min(1.0, std::abs(dot(normal, beam.toward_light)));
-          if (incidence > 0.0 && beam.normal_par_umol_photons_m2_s > 0.0 &&
-              !shadowed(data, receiver, beam.toward_light, active))
-            irradiance.add(beam.normal_par_umol_photons_m2_s, incidence, receiver.absorptance);
+      if (receiver.absorptance > 0.0) {
+        if (last_primitive != receiver.primitive) {
+          incidence.clear();
+          const auto& primitive = data.primitives[receiver.primitive];
+          for (const auto& beam : beams)
+            incidence.push_back(
+                beam.irradiance > 0.0 ? std::min(1.0, std::abs(signed_incidence(primitive, beam))) : 0.0);
+          last_primitive = receiver.primitive;
         }
+        for (std::size_t b = 0; b < beams.size(); ++b)
+          if (incidence[b] > 0.0 && !shadowed(data, receiver, beams[b], active))
+            irradiance.add(beams[b].irradiance, incidence[b], receiver.absorptance);
+      }
       rows.push_back({patch.leaf_id, patch.patch_id, irradiance.value()});
     }
   }
