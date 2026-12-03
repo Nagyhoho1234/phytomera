@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T01:20:24.6176126+01:00",
-    "source_revision":  "5bb2c81",
+    "updated_at":  "2026-12-03T01:24:47.7264060+01:00",
+    "source_revision":  "1fa4dd8",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-3",
-    "current_summary":  "Waves 0, 1 and 2 are accepted. The merged scenario/event/geometry runtime passed every Wave 2 gate. Current work is paired comparison, read-only organ inspection and independently configurable observation seeds. Final baseline release validation remains ahead.",
+    "current_summary":  "Waves 0, 1 and 2 are accepted. Comparison controller integration and production interaction tests are active. The read-only inspector and separate observation-seed components are reviewed and merged. Independent scenario-pack validation and the final changed-native-code matrix are running.",
     "current_gates":  [
                           "Complete and independently review the two-run comparison workflow and read-only organ inspector.",
                           "Verify the additive observation-seed option without changing biological state or legacy scan defaults.",
@@ -482,7 +482,7 @@
                                             "SP-06"
                                         ],
                          "owner":  "Independent acceptance worker and release runners · Sol high · Astra high final review",
-                         "summary":  "Wave 2 acceptance fixtures already cover event, replay corruption, stable graph and geometry boundaries. The full baseline workflow and release matrix follow Wave 3.",
+                         "summary":  "The independent six-case exploratory tomato scenario pack is being validated. Comparison acceptance will audit actual production A/B manifests, aligned tables and reports against separate CLI runs. Final player, observation, video and performance release gates follow integration.",
                          "deliverables":  [
                                               "Reproducible tomato scenario pack, lifecycle cases, scans, paired exports, verified DOCX and off-screen growth video",
                                               "Measurements for run time, state and comparison memory, rendering and scan/export time plus a user reproduction guide"
@@ -566,6 +566,17 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Observation-seed component accepted and merged",
+                           "summary":  "Explicit exact 64-bit observation seeds now control TLS dropout and range noise independently of biology. Successful outputs acknowledge the effective seed. Legacy unseeded scans remain byte-identical; comparison UI and full native verification are active.",
+                           "links":  [
+                                         {
+                                             "label":  "Observation contract",
+                                             "href":  "OBSERVATION_SEEDS.md"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Read-only inspector component accepted and merged",
