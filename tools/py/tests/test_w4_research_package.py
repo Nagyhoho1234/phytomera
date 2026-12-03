@@ -27,6 +27,7 @@ EXAMPLES = {
     "w4_profile_v1.json",
     "w4_light_geometry_v1.json",
     "w4_plant_v1.json",
+    "w4_reliability_v1.json",
 }
 REFERENCE = "52a5535b105547b87d6420fd4985820874b5b521563c3383ce2d10ba034c6857"
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows x64 package")
@@ -210,6 +211,13 @@ def test_delivered_archive_runs_after_relocation(delivery, accepted_install, tmp
     state = json.loads(whole.read_bytes())["closing_state"]
     assert len(state["organs"]) == 121
     assert sum(o["kind"] == "fruit" and o["ripe"] for o in state["organs"]) == 17
+
+    refined = examples / "w4_reliability_v1.json"
+    assert sha(refined.read_bytes()) == "b231d2afdd27663f25b7734531203e0251c3902ee1c07c761f52a600aebc69a2"
+    assert json.loads(refined.read_bytes())["initial"]["subdivision_depth"] == 4
+    refined_out = run(refined, 80, "depth-four.csrun")
+    assert sha(refined_out.read_bytes()) == "f30aa704374541d7e58a6f69e1e09e3746fca94f4e0988f8d40acea7cb2d5f35"
+
     legacy = extracted / "share/cropsim/examples/single-plant/baseline.json"
     legacy_out = run(legacy, 42, "legacy.csim.json")
     assert json.loads(legacy_out.read_bytes())["last_day"] == 42
