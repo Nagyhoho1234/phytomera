@@ -1,7 +1,7 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T01:12:43.6925014+01:00",
-    "source_revision":  "44107ed",
+    "updated_at":  "2026-12-03T01:20:24.6176126+01:00",
+    "source_revision":  "5bb2c81",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-3",
     "current_summary":  "Waves 0, 1 and 2 are accepted. The merged scenario/event/geometry runtime passed every Wave 2 gate. Current work is paired comparison, read-only organ inspection and independently configurable observation seeds. Final baseline release validation remains ahead.",
@@ -372,7 +372,7 @@
                                             "SP-02"
                                         ],
                          "owner":  "Geometry and inspector owner · Sol high · Astra high review",
-                         "summary":  "Measured tomato geometry is accepted and merged through 32bed3b. The URI filename correction merged in e2eb3f7. The Wave 3 inspector is in isolated preparation and waits for Wave 2 acceptance before integration.",
+                         "summary":  "Native geometry and the read-only inspector component are accepted and merged. The inspector preserves located-source evidence, stable IDs and historical organ states. Mounting it in the active comparison slot and mesh highlighting remain in progress.",
                          "deliverables":  [
                                               "Tomato compound leaf and fruit visuals from committed dimensions, growth and organ visibility",
                                               "Stable IDs through scene geometry, OBJ/PLY/glTF and TLS, plus clearly labeled design morphology"
@@ -400,6 +400,21 @@
                                                             {
                                                                 "label":  "Geometry handoff",
                                                                 "href":  "handoffs/W2_GEOMETRY.md"
+                                                            }
+                                                        ]
+                                          },
+                                          {
+                                              "label":  "Reviewed inspector component",
+                                              "revision":  "98f1e9 / f8a5702 / 9ea85f2",
+                                              "result":  "30 managed checks pass with the located-source correction. The original component passed 24 Unity tests; the added located-label assertion and controller wiring require the next Unity integration gate.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "Inspector guide",
+                                                                "href":  "ORGAN_INSPECTOR.md"
+                                                            },
+                                                            {
+                                                                "label":  "Independent review",
+                                                                "href":  "handoffs/W3_REVIEW.md"
                                                             }
                                                         ]
                                           }
@@ -551,6 +566,17 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Read-only inspector component accepted and merged",
+                           "summary":  "Review verified stable run-scoped organ selection, stored trait units and provenance. Located [L] evidence is preserved after a focused correction. SP-05 remains active until the comparison controller wiring and Unity integration are verified.",
+                           "links":  [
+                                         {
+                                             "label":  "SP-05",
+                                             "href":  "#SP-05"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Wave 2 accepted; scenario execution and event editor complete",
