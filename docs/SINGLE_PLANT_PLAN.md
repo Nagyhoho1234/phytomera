@@ -36,6 +36,9 @@ The W4-71/72 bounded public-data route is now accepted at delivery27c524b with s
 
 ### Application increment: conditional Unity promotion and release
 
+W4-64–66 are now implemented and independently accepted. The exact Windows candidate061f513 passed94managed checks,39Unity tests and15runnable package/workflow gates. W4-67 remains held by ordinary startup rendering in an active Windows session: the worker's disconnected RDPsession2 yields a zero-sized Unity display. The prior accepted player remains selected. [Exact candidate and external gate](handoffs/W4_UNITY_PROMOTION_RELEASE_HANDOFF.md).
+
+
 [Detailed implementation plan](W4_UNITY_PROMOTION_RELEASE_PLAN.md) · [Independent planning review](handoffs/W4_UNITY_PROMOTION_PLAN_REVIEW.md). The new release assignment authorizes W4-64–67 implementation and independent acceptance. Draft/save/catalog/runtime interfaces are frozen; workers proceed in isolated worktrees. No new application artifact is accepted yet. W4-68/69 retain their conditional gates.
 
 | Task | Planned outcome | Gate / order |
