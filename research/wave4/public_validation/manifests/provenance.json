@@ -1,0 +1,644 @@
+{
+  "format": "cropsim-public-provenance-1",
+  "audited_base": "0a547c6",
+  "archive_custody": [
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/4TU_Datacite.json",
+      "size": 13112,
+      "sha256": "f913c1f252d2ff941fb5dac28c0f37bc7a1eec3e531a0aaf2a153fd758526499"
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/Data_dwarftomato.7z",
+      "size": 89112,
+      "sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da"
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_9hyv69sm82-1.zip",
+      "size": 33125920,
+      "sha256": "2cbe3ab35aea801321aa00d999addb8bb7b7343436e02c76fc982ec3b63ee332"
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_Datacite.json",
+      "size": 11993,
+      "sha256": "cd230fa1b7e0b714d9308d4be48e1d5cd6d17ce2fbc472df86a3cb7c3c85c452"
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/Righini_2026_104439_NOW.pdf",
+      "size": 8756654,
+      "sha256": "ef6d5df0b517fa9f58717e48632e3458b3bd6d029fd3546f029bd2ab024aada5"
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/WUR_4TU_README.pdf",
+      "size": 261824,
+      "sha256": "27086e742775e64518f5e102d20501038a6e3dfde2ce9cb461afbd0576c29ae8"
+    },
+    {
+      "path": "fruit_dataset_audit/AutonomousGreenhouseChallenge_edition2.7z",
+      "size": 8418715,
+      "sha256": "b889e9ab1663fe3b8a90a3dab71d4340a6ecd49492532c43784cc82d799708ca"
+    }
+  ],
+  "deposits": [
+    {
+      "id": "leaf_fruit",
+      "version": 1,
+      "doi": "10.17632/9hyv69sm82.1",
+      "title": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset",
+      "creators": [
+        "Salagovic, Jakub",
+        "Verboven, Pieter",
+        "Hertog, Maarten",
+        "Van de Poel, Bram",
+        "Nicolai, Bart"
+      ],
+      "dataset_license": "cc-by-4.0",
+      "metadata_url": "https://api.datacite.org/dois/10.17632/9hyv69sm82.1",
+      "paper_doi": "10.1016/j.compag.2025.110346"
+    },
+    {
+      "id": "dwarf",
+      "version": 1,
+      "doi": "10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c.v1",
+      "title": "Dwarf tomato trials in a research vertical farm facility: climate, yield and crop related data",
+      "creators": [
+        "Righini, Isabella",
+        "S. (Silke) Hemming",
+        "Stanghellini, Cecilia",
+        "Graamans, Luuk",
+        "Marcelis, Leo F. M."
+      ],
+      "dataset_license": "cc-by-4.0",
+      "metadata_url": "https://api.datacite.org/dois/10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c",
+      "paper_doi": "10.1016/j.biosystemseng.2026.104439"
+    },
+    {
+      "id": "agc",
+      "version": 2,
+      "doi": "10.4121/uuid:88d22c60-21b3-4ea8-90db-20249a5be2a7",
+      "title": "Autonomous Greenhouse Challenge, Second Edition (2019)",
+      "creators": [
+        "Hemming, S. (Silke)",
+        "de Zwart, H.F. (Feije)",
+        "Elings, A. (Anne)",
+        "Petropoulou, A. (Anna)",
+        "Righini, Isabella"
+      ],
+      "dataset_license": "cc0-1.0",
+      "metadata_url": "https://api.datacite.org/dois/10.4121/uuid:88d22c60-21b3-4ea8-90db-20249a5be2a7",
+      "paper_doi": "10.3390/s20226430"
+    }
+  ],
+  "leaf": {
+    "leaf_area_rows": 51,
+    "mass_workbook_rows": 124,
+    "matching_keys": 39,
+    "identical_FW_DW_within_matching_keys": 39,
+    "plant_date_groups": 13,
+    "DAP71_suffix1_exact_mass_matches": 12
+  },
+  "fruit": {
+    "2020a_fruit.csv": {
+      "rows": 216,
+      "key_match": 216,
+      "exact_triple": 216,
+      "complete_triples": 82
+    },
+    "2020b_fruit.csv": {
+      "rows": 213,
+      "key_match": 213,
+      "exact_triple": 213,
+      "complete_triples": 84
+    }
+  },
+  "dwarf": {
+    "stage_rows": {
+      "I": {
+        "rows": 165,
+        "distinct_keys": 82,
+        "distinct_keys_in_both_roles": 36
+      },
+      "post_I": {
+        "rows": 300,
+        "distinct_keys": 300,
+        "distinct_keys_in_both_roles": 0
+      }
+    },
+    "byte_identical_climate_groups": [
+      [
+        "Dataset1_Orange",
+        "Dataset1_Red"
+      ],
+      [
+        "Dataset1a_Orange",
+        "Dataset1a_Red"
+      ],
+      [
+        "Dataset2_Orange",
+        "Dataset2_Red"
+      ],
+      [
+        "Dataset2a_Orange",
+        "Dataset2a_Red"
+      ],
+      [
+        "Dataset3_Orange",
+        "Dataset3_Red"
+      ],
+      [
+        "Dataset3a_Orange",
+        "Dataset3a_Red"
+      ],
+      [
+        "Dataset4_Orange",
+        "Dataset4_Red"
+      ]
+    ],
+    "key_definition": "Date, DAS, Stage, Cultivar, Sample n. through SLA inclusive (header-specific offset, trimmed deposited strings). Omit environmental predictors.",
+    "calibration_folders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "validation_folders": [
+      "1a",
+      "2a",
+      "3a"
+    ],
+    "score_excluded_stage": "I"
+  },
+  "agc": {
+    "AICU": {
+      "excel_dates": [
+        43880,
+        43894,
+        43908,
+        43922,
+        43936,
+        43950,
+        43964,
+        43980
+      ],
+      "header_columns": 8,
+      "missing_DMC": 2
+    },
+    "Automatoes": {
+      "excel_dates": [
+        43880,
+        43894,
+        43908,
+        43922,
+        43936,
+        43950,
+        43964,
+        43980
+      ],
+      "header_columns": 8,
+      "missing_DMC": 2
+    },
+    "Digilog": {
+      "excel_dates": [
+        43880,
+        43894,
+        43908,
+        43922,
+        43936,
+        43950,
+        43964,
+        43980
+      ],
+      "header_columns": 8,
+      "missing_DMC": 2
+    },
+    "IUACAAS": {
+      "excel_dates": [
+        43880,
+        43894,
+        43908,
+        43922,
+        43936,
+        43950,
+        43964,
+        43980
+      ],
+      "header_columns": 8,
+      "missing_DMC": 2
+    },
+    "Reference": {
+      "excel_dates": [
+        43880,
+        43894,
+        43908,
+        43922,
+        43936,
+        43950,
+        43964,
+        43980
+      ],
+      "header_columns": 7,
+      "missing_DMC": 2
+    },
+    "TheAutomators": {
+      "excel_dates": [
+        43880,
+        43894,
+        43908,
+        43922,
+        43936,
+        43950,
+        43964,
+        43980
+      ],
+      "header_columns": 8,
+      "missing_DMC": 2
+    }
+  },
+  "members": {
+    "mendeley": [
+      {
+        "path": "Plant/2020/2020a_fruit.csv",
+        "bytes": 21148,
+        "sha256": "e90ed6bae44c042c465d8556ec1bb9a3538ba615659337a7bc609cecca7617c1"
+      },
+      {
+        "path": "Plant/2020/2020b_fruit.csv",
+        "bytes": 21210,
+        "sha256": "e51f9688276fa516fec86ceebb4a6d0b49c6298c7bfdb2789194d2aee9591d53"
+      },
+      {
+        "path": "Plant/2020/Fruit_2020.xlsx",
+        "bytes": 30039,
+        "sha256": "ecaa11bf575de436bffa23e2a3393e90f6c736ea2b562b691a0fe1a82062d129"
+      },
+      {
+        "path": "Plant/2020/Growth_2020.xlsx",
+        "bytes": 29433,
+        "sha256": "4310c1356f1d84815aee03afa41a18f4a0812c02ef74e9bdf4a58c22bb16a83b"
+      },
+      {
+        "path": "Plant/2020/Info.xlsx",
+        "bytes": 9386,
+        "sha256": "6ab5814e062477c73833ad4fc1e70d5d21d807f89619f0b7def333a5a2b62020"
+      },
+      {
+        "path": "Plant/2020/LA_2019.xlsx",
+        "bytes": 28683,
+        "sha256": "256cfa31a4c48768122670e3ccd04ac506be05c51e9c0f799bc3e37a359b1927"
+      },
+      {
+        "path": "Plant/2020/LAI_2020.xlsx",
+        "bytes": 10676,
+        "sha256": "c51d26bfa574fe69172b71a058141371203004b20f361d8100a5e6713ae63577"
+      },
+      {
+        "path": "Plant/2021/Info.xlsx",
+        "bytes": 8764,
+        "sha256": "e762ef90576847fcacd7e6cd073187f7a3099177118fd88ced6769edc4179e1b"
+      },
+      {
+        "path": "Plant/2021/LA_2021.xlsx",
+        "bytes": 12646,
+        "sha256": "2324018abb816f911314b0c198eced9755d4b8cad7a1423f61121a25a50b56ed"
+      },
+      {
+        "path": "Plant/2021/Leaves_2021.xlsx",
+        "bytes": 16990,
+        "sha256": "a3740019cd8e409f75d2313f653c2f14ab4013742829e2a4432cd1624faccaae"
+      },
+      {
+        "path": "Plant/2021/PlantGrowth_2021.xlsx",
+        "bytes": 24493,
+        "sha256": "ed55497eb34c8d1a99d9b2863dfa6a5c7b394907cd115acf2f72af8755da1757"
+      },
+      {
+        "path": "Plant/2021/Stem_2021.xlsx",
+        "bytes": 11097,
+        "sha256": "9110b60c3dd6fb080f49ab5e03342fbafadedfc6fba1ea0340160e4aa2758491"
+      }
+    ],
+    "dwarf": [
+      {
+        "path": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv",
+        "bytes": 5531,
+        "sha256": "a20a7b9a342024c0f69cda90dbaa83d78eb03f753afb892107c0d42165e960c8"
+      },
+      {
+        "path": "Dataset1_Orange/IndoorClimate_Exp2022_2219_348.csv",
+        "bytes": 96680,
+        "sha256": "5e2601d13f6c90af472925467ca367ea0294c4410c9fca4ee5825b87e2366f99"
+      },
+      {
+        "path": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv",
+        "bytes": 782,
+        "sha256": "7a4f5f18eeafe38ac79b86639e9535a93533f75722f8927055c8293a898e50aa"
+      },
+      {
+        "path": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv",
+        "bytes": 5388,
+        "sha256": "eaa1dd89dd92fa815db796fd34fdd06205b8260e312c479293219ec0f72e6dae"
+      },
+      {
+        "path": "Dataset1_Red/IndoorClimate_Exp2022_2219_348.csv",
+        "bytes": 96680,
+        "sha256": "5e2601d13f6c90af472925467ca367ea0294c4410c9fca4ee5825b87e2366f99"
+      },
+      {
+        "path": "Dataset1_Red/Production_Exp2022_2219_348_red.csv",
+        "bytes": 876,
+        "sha256": "a271f450e8c6ec6e4777675956e3b3b504937024d553ddd51dd7590ccad8c1c2"
+      },
+      {
+        "path": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv",
+        "bytes": 5595,
+        "sha256": "0dd677858010547dd659eee6cff1e3e13b88a425227cca680e6ad7b4b7a212f7"
+      },
+      {
+        "path": "Dataset1a_Orange/IndoorClimate_Exp2022_2219_697.csv",
+        "bytes": 88872,
+        "sha256": "b72eb994f40d0b4b962c2aed99ab751a6c3c15d901a2b57ca652b08bd98fe4ee"
+      },
+      {
+        "path": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv",
+        "bytes": 958,
+        "sha256": "fa9adc9ef6a91d1b703567549b87681a4e65c0f80113ef8993877a731e7d78f4"
+      },
+      {
+        "path": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv",
+        "bytes": 5448,
+        "sha256": "f0d9c35089c4e3ad018b1adef49525adc8ceb0f2abf77b2036405b99a27db29b"
+      },
+      {
+        "path": "Dataset1a_Red/IndoorClimate_Exp2022_2219_697.csv",
+        "bytes": 88872,
+        "sha256": "b72eb994f40d0b4b962c2aed99ab751a6c3c15d901a2b57ca652b08bd98fe4ee"
+      },
+      {
+        "path": "Dataset1a_Red/Production_Exp2022_2219_697_red.csv",
+        "bytes": 878,
+        "sha256": "cb7d4b362d2de533feda541a7e414e99761521649432d06876774892576923b2"
+      },
+      {
+        "path": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv",
+        "bytes": 5574,
+        "sha256": "1a14fba763feea4d43366da949f6eed573f58b43f9de6ff8fbd905fa85142968"
+      },
+      {
+        "path": "Dataset2_Orange/IndoorClimate_Exp2022_2724_348.csv",
+        "bytes": 82405,
+        "sha256": "daed105a60c42210f426ca2d0c026bd1067164cf1cd46c2f7f9033acd21e5b14"
+      },
+      {
+        "path": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv",
+        "bytes": 756,
+        "sha256": "0560c545cde56a638a88163f08d3566cf72655bb5ea79600161b99827acf46c9"
+      },
+      {
+        "path": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv",
+        "bytes": 5431,
+        "sha256": "7390fcff6e6e1d739db1a05a8f4220193d8a03e77344354a371ed4ff15a0903d"
+      },
+      {
+        "path": "Dataset2_Red/IndoorClimate_Exp2022_2724_348.csv",
+        "bytes": 82405,
+        "sha256": "daed105a60c42210f426ca2d0c026bd1067164cf1cd46c2f7f9033acd21e5b14"
+      },
+      {
+        "path": "Dataset2_Red/Production_Exp2022_2724_348_red.csv",
+        "bytes": 994,
+        "sha256": "b7fede591261f69f38a775f02e15dafae038c3cae7827f6e9bc708136f650133"
+      },
+      {
+        "path": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv",
+        "bytes": 5607,
+        "sha256": "b1f22f6afa188692359486459511db1d072ba55232bc92e88028803278ab4a5a"
+      },
+      {
+        "path": "Dataset2a_Orange/IndoorClimate_Exp2022_2724_697.csv",
+        "bytes": 82143,
+        "sha256": "0ccbd946c76d77e59b5a2128b0dd19cdb1afc6d21f4e1d3854ded06483f25cf7"
+      },
+      {
+        "path": "Dataset2a_Orange/Production_Exp2022_2724_697_Orange.csv",
+        "bytes": 981,
+        "sha256": "b22bb877374f9a6abb52420e462b288d5a4297c394ff8a3f79141726dc61f118"
+      },
+      {
+        "path": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv",
+        "bytes": 5483,
+        "sha256": "7fa8f4c5f6983beee4762aad4854be3c028a3afcda2c0ea49974eb2c885aaf00"
+      },
+      {
+        "path": "Dataset2a_Red/IndoorClimate_Exp2022_2724_697.csv",
+        "bytes": 82143,
+        "sha256": "0ccbd946c76d77e59b5a2128b0dd19cdb1afc6d21f4e1d3854ded06483f25cf7"
+      },
+      {
+        "path": "Dataset2a_Red/Production_Exp2022_2724_697_red.csv",
+        "bytes": 1121,
+        "sha256": "38d8d2ba8d95887ca40a6d6b62ab795828bb00c09034f1e1aaead4af46810e2d"
+      },
+      {
+        "path": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv",
+        "bytes": 4580,
+        "sha256": "6dbf7586e2bc6a37d92d41ee1964fe469fbcf40621f38f5ec26687c48d1acfc4"
+      },
+      {
+        "path": "Dataset3_Orange/IndoorClimate_Exp2021_3225_348.csv",
+        "bytes": 94244,
+        "sha256": "3c4dcd4235504b21542d489a8be9c0c87951071935238e4348ed6cb5025ca6e9"
+      },
+      {
+        "path": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv",
+        "bytes": 882,
+        "sha256": "9e7dfc09e337a87a60c70e421845ed6f79bd4100f9b28f432a1615bb64817be6"
+      },
+      {
+        "path": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv",
+        "bytes": 4502,
+        "sha256": "5ef57a5fa3a2959809c82806541d888ffdd50bf1053bd8deff5cee993fe239e3"
+      },
+      {
+        "path": "Dataset3_Red/IndoorClimate_Exp2021_3225_348.csv",
+        "bytes": 94244,
+        "sha256": "3c4dcd4235504b21542d489a8be9c0c87951071935238e4348ed6cb5025ca6e9"
+      },
+      {
+        "path": "Dataset3_Red/Production_Exp2021_3225_348_red.csv",
+        "bytes": 856,
+        "sha256": "669618f6dcf174d69bf9588c3fbf1ede673d73860e65a3cebf45039fd1336aaf"
+      },
+      {
+        "path": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv",
+        "bytes": 4766,
+        "sha256": "c694e3b336d25671c7128556ac7fbfb79323616d9455924defc044bb5c7d6730"
+      },
+      {
+        "path": "Dataset3a_Orange/IndoorClimate_Exp2021_3225_697.csv",
+        "bytes": 94715,
+        "sha256": "d074f31d8ae3337366b8342b13981614ce2b067037b6815d39d0ae798bee1555"
+      },
+      {
+        "path": "Dataset3a_Orange/Production_Exp2021_3225_697_Orange.csv",
+        "bytes": 613,
+        "sha256": "67b7825b501c89f933cf00f9c6cc47cff60aff6432774b55bb7c411b266c32c7"
+      },
+      {
+        "path": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv",
+        "bytes": 4518,
+        "sha256": "811f42f22dd3a113ad334f2e08c3d32ad4f965480c0424b391c78c5ddcecffed"
+      },
+      {
+        "path": "Dataset3a_Red/IndoorClimate_Exp2021_3225_697.csv",
+        "bytes": 94715,
+        "sha256": "d074f31d8ae3337366b8342b13981614ce2b067037b6815d39d0ae798bee1555"
+      },
+      {
+        "path": "Dataset3a_Red/Production_Exp2021_3225_697_red.csv",
+        "bytes": 914,
+        "sha256": "806cfbd5605dac232f2e2b729ca53d24c9e531e6c5cefa4d4e934d511509d08e"
+      },
+      {
+        "path": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv",
+        "bytes": 4640,
+        "sha256": "df302c0584367200bd96c2cd8cb949431eb693470c65a1e10f60217c71b429dc"
+      },
+      {
+        "path": "Dataset4_Orange/IndoorClimate_Exp2021_1815_488.csv",
+        "bytes": 129714,
+        "sha256": "a054d1284d90716b9500aa09420a72e48fd409149f020d449d6d966048f4b4f9"
+      },
+      {
+        "path": "Dataset4_Orange/Production_Exp2021_1815_488_Orange.csv",
+        "bytes": 927,
+        "sha256": "11e77e22c8e4d0092e8461b0e9e0830801c9e5c5b3c6f7f28042fd7210bf62ee"
+      },
+      {
+        "path": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv",
+        "bytes": 4448,
+        "sha256": "7f6829e1a196e401beb19f20090145510e429ff8e86b1bc850e2bb87f4c56f41"
+      },
+      {
+        "path": "Dataset4_Red/IndoorClimate_Exp2021_1815_488.csv",
+        "bytes": 129714,
+        "sha256": "a054d1284d90716b9500aa09420a72e48fd409149f020d449d6d966048f4b4f9"
+      },
+      {
+        "path": "Dataset4_Red/Production_Exp2021_1815_488_red.csv",
+        "bytes": 862,
+        "sha256": "a975a43373540335bb33e27d76acae18d11516c254e659b9927481850a443869"
+      }
+    ],
+    "agc_quality": [
+      {
+        "path": "AICU/TomQuality.csv",
+        "bytes": 350,
+        "sha256": "c3c3a4acd378713014cebebab638ecff42cca7356db26920bbc0c74c93b00800"
+      },
+      {
+        "path": "Automatoes/TomQuality.csv",
+        "bytes": 348,
+        "sha256": "455c1df31e013c8a60a7d21533f6934f5dd47b2cace110fc034abc15d76a418a"
+      },
+      {
+        "path": "Digilog/TomQuality.csv",
+        "bytes": 349,
+        "sha256": "ceb23eef1e7a2498d7cd33492e28fb5b8d0a83f070ec4e8fd193c6145bdb5598"
+      },
+      {
+        "path": "IUACAAS/TomQuality.csv",
+        "bytes": 345,
+        "sha256": "49daf76eb94383c29526913d9bfcbd68609202388bc84d443ef74d48789389d8"
+      },
+      {
+        "path": "ReadMe.pdf",
+        "bytes": 733072,
+        "sha256": "e884cc347088bac498b730eaf442ccb9593c7aa84d4f85090b1fe2927646509c"
+      },
+      {
+        "path": "Reference/TomQuality.csv",
+        "bytes": 395,
+        "sha256": "7f15759110c8df57efb376fa6f0808d076fbe143e436059f21b6df2243ac0978"
+      },
+      {
+        "path": "TheAutomators/TomQuality.csv",
+        "bytes": 345,
+        "sha256": "e33a39f1a15186b02e5a19e0e25c995ac0632d27f61d3398039d95748f34333c"
+      }
+    ]
+  },
+  "supporting_sources": [
+    {
+      "path": "diag030_supplementary_data.pdf",
+      "bytes": 8278452,
+      "sha256": "a1eef2ddb43edb19fd26b13bf328fb580f87211b22befba9711428e2b6b1ccbd",
+      "role": "W4 SLA, physical page 9 equation 20"
+    },
+    {
+      "path": "diag030.pdf",
+      "bytes": 1750821,
+      "sha256": "311df5dee2beb119ff8fb1de9b14c06c5a4cee1efce41a0fdd38937087d6a01a",
+      "role": "Butturini et al., follow-up"
+    },
+    {
+      "path": "literature/addendum-2/accepted/A2-008.pdf",
+      "bytes": 2230894,
+      "sha256": "399addf05fd1d4e397ef2dae79ee855d8036af880df0250a5afa0a7f34cb4656",
+      "role": "Butturini et al., experiments"
+    },
+    {
+      "path": "literature/work/recovery_2026-12-02/downloads_0/17947135e0cb - core_tomato-056 _ Development and dry matter distribution in glasshouse tomato _ a quantitative appr.pdf",
+      "bytes": 8021488,
+      "sha256": "699212ee77083ab077b631afec902b946d00653b4fa3d97c893bb83c7138f52d",
+      "role": "de Koning, physical pages 82-88 and 165"
+    },
+    {
+      "path": "literature/addendum/pdf/T4_tomato_models/Fink_2023_tomato_models_comparison.pdf",
+      "bytes": 200448,
+      "sha256": "b9720b1bc11d560ded242d1ffd3740b03cacf1f6b952a758caa8af2ee906614b",
+      "role": "TheAutomators previous comparison, physical page 4"
+    },
+    {
+      "path": "literature/work/agc_public_validation_now/downloads/9effdf09ed5f - Cherry Tomato Production in Intelligent Greenhouses.pdf",
+      "bytes": 13002462,
+      "sha256": "f172855a9460b3ecec7ff7bad6c497895702a38de9fcc58bc23b1eccece5bad7",
+      "role": "Hemming et al., calibration and Axiany trial, physical pages 6-7"
+    }
+  ],
+  "native_lineage": [
+    {
+      "coefficient": "intrinsic_sla_mm2_per_mg",
+      "value": 21.72114,
+      "evidence": "Butturini diag030 supplement, p9 eq20, 0.11858 * 35 + 17.57084",
+      "source": "core/src/sim/w4_plant.cpp",
+      "classification": "source fit plus fixed-density transfer"
+    },
+    {
+      "coefficient": "fruit_dry_matter_fraction",
+      "value": 0.056,
+      "evidence": "tomato-056 pp82-88",
+      "source": "data/crops/tomato/tomato.yaml",
+      "classification": "E"
+    },
+    {
+      "coefficient": "fruit_radius_m",
+      "value": 0.026,
+      "evidence": "no mapped source on parameter",
+      "source": "data/crops/tomato/tomato.yaml",
+      "classification": "E"
+    },
+    {
+      "coefficient": "fruit_mass_g",
+      "value": 75,
+      "evidence": "tomato-056 p165, commercial-mass proxy",
+      "source": "data/crops/tomato/tomato.yaml",
+      "classification": "E"
+    }
+  ],
+  "archive_root": "literature/work",
+  "supporting_source_root": "project root containing literature/",
+  "agc_roles": {
+    "primary": "Reference",
+    "prior_TheAutomators": "Fink M01 model comparison",
+    "all_six_compartments": "Hemming KASPRO-INTKAM yield comparison; six management histories"
+  }
+}

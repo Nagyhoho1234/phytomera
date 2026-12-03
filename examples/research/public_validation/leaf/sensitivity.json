@@ -1,0 +1,2998 @@
+{
+  "admitted_contract_commit": "4e0788ecb77f40f364dec3ba8afa6ecbd6bdbdb1",
+  "cases": [
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.9375,
+            "max_positive_excess_m2": 0.0132656746,
+            "mean_positive_excess_m2": 0.00786399215,
+            "n_exceed": 15,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0476579862,
+            "mean_positive_excess_m2": 0.03125679548,
+            "n_exceed": 10,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.07911343559999998,
+            "mean_positive_excess_m2": 0.04323713096666666,
+            "n_exceed": 12,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.06806121199999998,
+            "mean_positive_excess_m2": 0.038698657092307694,
+            "n_exceed": 13,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0132656746,
+            "mean_positive_excess_m2": 0.010419177366666667,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.011535617599999999,
+            "mean_positive_excess_m2": 0.005698440399999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0096605202,
+            "mean_positive_excess_m2": 0.00696332164,
+            "n_exceed": 5,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0476579862,
+            "mean_positive_excess_m2": 0.033090053333333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.042784233000000005,
+            "mean_positive_excess_m2": 0.024446269333333336,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0445681074,
+            "mean_positive_excess_m2": 0.0349897467,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.07911343559999998,
+            "mean_positive_excess_m2": 0.05209998509999999,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.062114983999999984,
+            "mean_positive_excess_m2": 0.04324821725,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.05431368019999999,
+            "mean_positive_excess_m2": 0.034363190550000006,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.054520432800000004,
+            "mean_positive_excess_m2": 0.0447056156,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.06085178200000001,
+            "mean_positive_excess_m2": 0.03794817933333333,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.052439667999999995,
+            "mean_positive_excess_m2": 0.038875195933333336,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.06806121199999998,
+            "mean_positive_excess_m2": 0.034623892399999995,
+            "n_exceed": 4,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.030882406533846152,
+        "fraction_exceed": 0.9803921568627451,
+        "max_positive_excess_m2": 0.07911343559999998,
+        "mean_positive_excess_m2": 0.02863372437254902,
+        "n_dap": 4,
+        "n_exceed": 50,
+        "n_exceeding_dap": 4,
+        "n_exceeding_plant_groups": 13,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 1,
+      "branch": "raw",
+      "case_id": 1,
+      "tissue_fraction": 1.0,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.9375,
+            "max_positive_excess_m2": 0.0132656746,
+            "mean_positive_excess_m2": 0.00786399215,
+            "n_exceed": 15,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0476579862,
+            "mean_positive_excess_m2": 0.03125679548,
+            "n_exceed": 10,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.06806121199999998,
+            "mean_positive_excess_m2": 0.038698657092307694,
+            "n_exceed": 13,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0132656746,
+            "mean_positive_excess_m2": 0.010419177366666667,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.011535617599999999,
+            "mean_positive_excess_m2": 0.005698440399999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0096605202,
+            "mean_positive_excess_m2": 0.00696332164,
+            "n_exceed": 5,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0476579862,
+            "mean_positive_excess_m2": 0.033090053333333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.042784233000000005,
+            "mean_positive_excess_m2": 0.024446269333333336,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0445681074,
+            "mean_positive_excess_m2": 0.0349897467,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.054520432800000004,
+            "mean_positive_excess_m2": 0.0447056156,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.06085178200000001,
+            "mean_positive_excess_m2": 0.03794817933333333,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.052439667999999995,
+            "mean_positive_excess_m2": 0.038875195933333336,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.06806121199999998,
+            "mean_positive_excess_m2": 0.034623892399999995,
+            "n_exceed": 4,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.027175989204,
+        "fraction_exceed": 0.9743589743589743,
+        "max_positive_excess_m2": 0.06806121199999998,
+        "mean_positive_excess_m2": 0.024140368497435897,
+        "n_dap": 3,
+        "n_exceed": 38,
+        "n_exceeding_dap": 3,
+        "n_exceeding_plant_groups": 10,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.9375,
+            "max_positive_excess_m2": 0.013156568899999999,
+            "mean_positive_excess_m2": 0.007761705556249999,
+            "n_exceed": 15,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.047548880500000015,
+            "mean_positive_excess_m2": 0.031147689780000005,
+            "n_exceed": 10,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0790043299,
+            "mean_positive_excess_m2": 0.04312802526666667,
+            "n_exceed": 12,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0679521063,
+            "mean_positive_excess_m2": 0.03858955139230769,
+            "n_exceed": 13,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.013156568899999999,
+            "mean_positive_excess_m2": 0.010310071666666667,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.011426511899999998,
+            "mean_positive_excess_m2": 0.005611155839999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.009551414499999999,
+            "mean_positive_excess_m2": 0.006854215939999999,
+            "n_exceed": 5,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.047548880500000015,
+            "mean_positive_excess_m2": 0.03298094763333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.042675127300000004,
+            "mean_positive_excess_m2": 0.024337163633333336,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.044459001700000014,
+            "mean_positive_excess_m2": 0.034880641000000004,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0790043299,
+            "mean_positive_excess_m2": 0.0519908794,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0620058783,
+            "mean_positive_excess_m2": 0.043139111550000005,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.05420457449999999,
+            "mean_positive_excess_m2": 0.034254084850000005,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.05441132710000002,
+            "mean_positive_excess_m2": 0.044596509900000005,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.06074267630000002,
+            "mean_positive_excess_m2": 0.03783907363333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.05233056230000001,
+            "mean_positive_excess_m2": 0.03876609023333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0679521063,
+            "mean_positive_excess_m2": 0.0345147867,
+            "n_exceed": 4,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.030774979383076925,
+        "fraction_exceed": 0.9803921568627451,
+        "max_positive_excess_m2": 0.0790043299,
+        "mean_positive_excess_m2": 0.028526758000000003,
+        "n_dap": 4,
+        "n_exceed": 50,
+        "n_exceeding_dap": 4,
+        "n_exceeding_plant_groups": 13,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 1,
+      "branch": "rounding only",
+      "case_id": 2,
+      "tissue_fraction": 1.0,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.9375,
+            "max_positive_excess_m2": 0.013156568899999999,
+            "mean_positive_excess_m2": 0.007761705556249999,
+            "n_exceed": 15,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.047548880500000015,
+            "mean_positive_excess_m2": 0.031147689780000005,
+            "n_exceed": 10,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0679521063,
+            "mean_positive_excess_m2": 0.03858955139230769,
+            "n_exceed": 13,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.013156568899999999,
+            "mean_positive_excess_m2": 0.010310071666666667,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.011426511899999998,
+            "mean_positive_excess_m2": 0.005611155839999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.009551414499999999,
+            "mean_positive_excess_m2": 0.006854215939999999,
+            "n_exceed": 5,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.047548880500000015,
+            "mean_positive_excess_m2": 0.03298094763333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.042675127300000004,
+            "mean_positive_excess_m2": 0.024337163633333336,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.044459001700000014,
+            "mean_positive_excess_m2": 0.034880641000000004,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.05441132710000002,
+            "mean_positive_excess_m2": 0.044596509900000005,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.06074267630000002,
+            "mean_positive_excess_m2": 0.03783907363333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.05233056230000001,
+            "mean_positive_excess_m2": 0.03876609023333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0679521063,
+            "mean_positive_excess_m2": 0.0345147867,
+            "n_exceed": 4,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.027069065618,
+        "fraction_exceed": 0.9743589743589743,
+        "max_positive_excess_m2": 0.0679521063,
+        "mean_positive_excess_m2": 0.02403406037948718,
+        "n_dap": 3,
+        "n_exceed": 38,
+        "n_exceeding_dap": 3,
+        "n_exceeding_plant_groups": 10,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.9375,
+            "max_positive_excess_m2": 0.011341325789999999,
+            "mean_positive_excess_m2": 0.0064112823618749995,
+            "n_exceed": 15,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03165234003,
+            "mean_positive_excess_m2": 0.020982238758,
+            "n_exceed": 10,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.04301846289,
+            "mean_positive_excess_m2": 0.02284294446,
+            "n_exceed": 12,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 0.9230769230769231,
+            "max_positive_excess_m2": 0.04288941692999999,
+            "mean_positive_excess_m2": 0.022256111090769234,
+            "n_exceed": 12,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.011341325789999999,
+            "mean_positive_excess_m2": 0.0089170455,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.009567063089999998,
+            "mean_positive_excess_m2": 0.004424471423999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.00827045595,
+            "mean_positive_excess_m2": 0.005391177533999999,
+            "n_exceed": 5,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.029001068549999995,
+            "mean_positive_excess_m2": 0.020972675729999998,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03165234003,
+            "mean_positive_excess_m2": 0.017827113329999998,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.030106859849999987,
+            "mean_positive_excess_m2": 0.023355755100000004,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.04301846289,
+            "mean_positive_excess_m2": 0.030327167340000006,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03666896613000001,
+            "mean_positive_excess_m2": 0.023435772705,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.02239293195,
+            "mean_positive_excess_m2": 0.014765893334999999,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03383055981000002,
+            "mean_positive_excess_m2": 0.027980260890000008,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03857304393000001,
+            "mean_positive_excess_m2": 0.02201441433,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.033486647130000005,
+            "mean_positive_excess_m2": 0.023674132590000008,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.75,
+            "max_positive_excess_m2": 0.04288941692999999,
+            "mean_positive_excess_m2": 0.017080755187500005,
+            "n_exceed": 3,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.018474356538115386,
+        "fraction_exceed": 0.9607843137254902,
+        "max_positive_excess_m2": 0.04301846289,
+        "mean_positive_excess_m2": 0.017173483981764708,
+        "n_dap": 4,
+        "n_exceed": 49,
+        "n_exceeding_dap": 4,
+        "n_exceeding_plant_groups": 13,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 1,
+      "branch": "rounding and adverse stress",
+      "case_id": 3,
+      "tissue_fraction": 1.0,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.9375,
+            "max_positive_excess_m2": 0.011341325789999999,
+            "mean_positive_excess_m2": 0.0064112823618749995,
+            "n_exceed": 15,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03165234003,
+            "mean_positive_excess_m2": 0.020982238758,
+            "n_exceed": 10,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 0.9230769230769231,
+            "max_positive_excess_m2": 0.04288941692999999,
+            "mean_positive_excess_m2": 0.022256111090769234,
+            "n_exceed": 12,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.011341325789999999,
+            "mean_positive_excess_m2": 0.0089170455,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.009567063089999998,
+            "mean_positive_excess_m2": 0.004424471423999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.00827045595,
+            "mean_positive_excess_m2": 0.005391177533999999,
+            "n_exceed": 5,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.029001068549999995,
+            "mean_positive_excess_m2": 0.020972675729999998,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03165234003,
+            "mean_positive_excess_m2": 0.017827113329999998,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.030106859849999987,
+            "mean_positive_excess_m2": 0.023355755100000004,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03383055981000002,
+            "mean_positive_excess_m2": 0.027980260890000008,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03857304393000001,
+            "mean_positive_excess_m2": 0.02201441433,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.033486647130000005,
+            "mean_positive_excess_m2": 0.023674132590000008,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.75,
+            "max_positive_excess_m2": 0.04288941692999999,
+            "mean_positive_excess_m2": 0.017080755187500005,
+            "n_exceed": 3,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.017163780161550003,
+        "fraction_exceed": 0.9487179487179487,
+        "max_positive_excess_m2": 0.04288941692999999,
+        "mean_positive_excess_m2": 0.015429034603846155,
+        "n_dap": 3,
+        "n_exceed": 37,
+        "n_exceeding_dap": 3,
+        "n_exceeding_plant_groups": 10,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.9375,
+            "max_positive_excess_m2": 0.012469232799999999,
+            "mean_positive_excess_m2": 0.0069408437,
+            "n_exceed": 15,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03156164400000001,
+            "mean_positive_excess_m2": 0.01954186064,
+            "n_exceed": 10,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03234058079999996,
+            "mean_positive_excess_m2": 0.016652869066666662,
+            "n_exceed": 12,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 0.7692307692307693,
+            "max_positive_excess_m2": 0.037651615999999985,
+            "mean_positive_excess_m2": 0.019157764369230768,
+            "n_exceed": 10,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.012469232799999999,
+            "mean_positive_excess_m2": 0.009852014266666667,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.010377156799999999,
+            "mean_positive_excess_m2": 0.004684787199999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0091536936,
+            "mean_positive_excess_m2": 0.00570349552,
+            "n_exceed": 5,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.024705981599999996,
+            "mean_positive_excess_m2": 0.018609293333333332,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03156164400000001,
+            "mean_positive_excess_m2": 0.01768858133333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.030340100000000002,
+            "mean_positive_excess_m2": 0.021631245599999998,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03234058079999996,
+            "mean_positive_excess_m2": 0.024695146799999984,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03025731199999998,
+            "mean_positive_excess_m2": 0.017635373,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.010364573599999982,
+            "mean_positive_excess_m2": 0.007628087400000002,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0293239104,
+            "mean_positive_excess_m2": 0.024480820799999997,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.034062376000000005,
+            "mean_positive_excess_m2": 0.019637728,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.030341592,
+            "mean_positive_excess_m2": 0.020219150133333332,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.5,
+            "max_positive_excess_m2": 0.037651615999999985,
+            "mean_positive_excess_m2": 0.014009459999999998,
+            "n_exceed": 2,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.015882706414358974,
+        "fraction_exceed": 0.9215686274509803,
+        "max_positive_excess_m2": 0.037651615999999985,
+        "mean_positive_excess_m2": 0.014810930807843136,
+        "n_dap": 4,
+        "n_exceed": 47,
+        "n_exceeding_dap": 4,
+        "n_exceeding_plant_groups": 13,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 1,
+      "branch": "raw",
+      "case_id": 4,
+      "tissue_fraction": 0.75,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.9375,
+            "max_positive_excess_m2": 0.012469232799999999,
+            "mean_positive_excess_m2": 0.0069408437,
+            "n_exceed": 15,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03156164400000001,
+            "mean_positive_excess_m2": 0.01954186064,
+            "n_exceed": 10,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 0.7692307692307693,
+            "max_positive_excess_m2": 0.037651615999999985,
+            "mean_positive_excess_m2": 0.019157764369230768,
+            "n_exceed": 10,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.012469232799999999,
+            "mean_positive_excess_m2": 0.009852014266666667,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.010377156799999999,
+            "mean_positive_excess_m2": 0.004684787199999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0091536936,
+            "mean_positive_excess_m2": 0.00570349552,
+            "n_exceed": 5,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.024705981599999996,
+            "mean_positive_excess_m2": 0.018609293333333332,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03156164400000001,
+            "mean_positive_excess_m2": 0.01768858133333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.030340100000000002,
+            "mean_positive_excess_m2": 0.021631245599999998,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0293239104,
+            "mean_positive_excess_m2": 0.024480820799999997,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.034062376000000005,
+            "mean_positive_excess_m2": 0.019637728,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.030341592,
+            "mean_positive_excess_m2": 0.020219150133333332,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.5,
+            "max_positive_excess_m2": 0.037651615999999985,
+            "mean_positive_excess_m2": 0.014009459999999998,
+            "n_exceed": 2,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.015651657618666666,
+        "fraction_exceed": 0.8974358974358975,
+        "max_positive_excess_m2": 0.037651615999999985,
+        "mean_positive_excess_m2": 0.014244180574358974,
+        "n_dap": 3,
+        "n_exceed": 35,
+        "n_exceeding_dap": 3,
+        "n_exceeding_plant_groups": 10,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.9375,
+            "max_positive_excess_m2": 0.012323925199999999,
+            "mean_positive_excess_m2": 0.0068046178249999995,
+            "n_exceed": 15,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0314163364,
+            "mean_positive_excess_m2": 0.019396553040000004,
+            "n_exceed": 10,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03219527320000001,
+            "mean_positive_excess_m2": 0.01650756146666667,
+            "n_exceed": 12,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 0.7692307692307693,
+            "max_positive_excess_m2": 0.037506308399999994,
+            "mean_positive_excess_m2": 0.019045989292307698,
+            "n_exceed": 10,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.012323925199999999,
+            "mean_positive_excess_m2": 0.009706706666666667,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.0102318492,
+            "mean_positive_excess_m2": 0.004568541119999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.009008385999999998,
+            "mean_positive_excess_m2": 0.005558187919999999,
+            "n_exceed": 5,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.02456067400000002,
+            "mean_positive_excess_m2": 0.01846398573333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0314163364,
+            "mean_positive_excess_m2": 0.017543273733333333,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03019479240000001,
+            "mean_positive_excess_m2": 0.021485938000000003,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03219527320000001,
+            "mean_positive_excess_m2": 0.024549839200000007,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.030112004400000003,
+            "mean_positive_excess_m2": 0.017490065400000004,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.010219265999999977,
+            "mean_positive_excess_m2": 0.007482779800000006,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.029178602800000022,
+            "mean_positive_excess_m2": 0.02433551320000001,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.033917068400000014,
+            "mean_positive_excess_m2": 0.019540856266666667,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03019628440000001,
+            "mean_positive_excess_m2": 0.02007384253333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.5,
+            "max_positive_excess_m2": 0.037506308399999994,
+            "mean_positive_excess_m2": 0.013936806200000002,
+            "n_exceed": 2,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.01574894890564103,
+        "fraction_exceed": 0.9215686274509803,
+        "max_positive_excess_m2": 0.037506308399999994,
+        "mean_positive_excess_m2": 0.014677019882352944,
+        "n_dap": 4,
+        "n_exceed": 47,
+        "n_exceeding_dap": 4,
+        "n_exceeding_plant_groups": 13,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 1,
+      "branch": "rounding only",
+      "case_id": 5,
+      "tissue_fraction": 0.75,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.9375,
+            "max_positive_excess_m2": 0.012323925199999999,
+            "mean_positive_excess_m2": 0.0068046178249999995,
+            "n_exceed": 15,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0314163364,
+            "mean_positive_excess_m2": 0.019396553040000004,
+            "n_exceed": 10,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 0.7692307692307693,
+            "max_positive_excess_m2": 0.037506308399999994,
+            "mean_positive_excess_m2": 0.019045989292307698,
+            "n_exceed": 10,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.012323925199999999,
+            "mean_positive_excess_m2": 0.009706706666666667,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.0102318492,
+            "mean_positive_excess_m2": 0.004568541119999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.009008385999999998,
+            "mean_positive_excess_m2": 0.005558187919999999,
+            "n_exceed": 5,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.02456067400000002,
+            "mean_positive_excess_m2": 0.01846398573333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0314163364,
+            "mean_positive_excess_m2": 0.017543273733333333,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03019479240000001,
+            "mean_positive_excess_m2": 0.021485938000000003,
+            "n_exceed": 4,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.029178602800000022,
+            "mean_positive_excess_m2": 0.02433551320000001,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.033917068400000014,
+            "mean_positive_excess_m2": 0.019540856266666667,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.03019628440000001,
+            "mean_positive_excess_m2": 0.02007384253333334,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.5,
+            "max_positive_excess_m2": 0.037506308399999994,
+            "mean_positive_excess_m2": 0.013936806200000002,
+            "n_exceed": 2,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.015521365137333336,
+        "fraction_exceed": 0.8974358974358975,
+        "max_positive_excess_m2": 0.037506308399999994,
+        "mean_positive_excess_m2": 0.014113776317948721,
+        "n_dap": 3,
+        "n_exceed": 35,
+        "n_exceeding_dap": 3,
+        "n_exceeding_plant_groups": 10,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.875,
+            "max_positive_excess_m2": 0.010425417719999998,
+            "mean_positive_excess_m2": 0.0054475031699999996,
+            "n_exceed": 14,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.9,
+            "max_positive_excess_m2": 0.019905971640000006,
+            "mean_positive_excess_m2": 0.008479636427999997,
+            "n_exceed": 9,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 0.5,
+            "max_positive_excess_m2": 0.006602706599999999,
+            "mean_positive_excess_m2": 0.0018854590400000017,
+            "n_exceed": 6,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 0.5384615384615384,
+            "max_positive_excess_m2": 0.012885219240000002,
+            "mean_positive_excess_m2": 0.004467612932307696,
+            "n_exceed": 7,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.010425417719999998,
+            "mean_positive_excess_m2": 0.008253344,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.00825293412,
+            "mean_positive_excess_m2": 0.003277595231999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.0076731246,
+            "mean_positive_excess_m2": 0.004250402112,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.008341902839999998,
+            "mean_positive_excess_m2": 0.005004017639999997,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.019267670039999997,
+            "mean_positive_excess_m2": 0.010353834439999998,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.75,
+            "max_positive_excess_m2": 0.019905971640000006,
+            "mean_positive_excess_m2": 0.009680702009999998,
+            "n_exceed": 3,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 0.5,
+            "max_positive_excess_m2": 0.006602706599999999,
+            "mean_positive_excess_m2": 0.0031020986400000033,
+            "n_exceed": 2,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 0.75,
+            "max_positive_excess_m2": 0.006244048919999998,
+            "mean_positive_excess_m2": 0.002092294290000002,
+            "n_exceed": 3,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.0018479367599999984,
+            "mean_positive_excess_m2": 0.0004619841899999996,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.012885219240000002,
+            "mean_positive_excess_m2": 0.006319927440000009,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.010042150439999994,
+            "mean_positive_excess_m2": 0.00636900856,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.010350012840000006,
+            "mean_positive_excess_m2": 0.003537706960000007,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.00939903923999999,
+            "mean_positive_excess_m2": 0.0023497598099999975,
+            "n_exceed": 1,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.005004051948,
+        "fraction_exceed": 0.7058823529411765,
+        "max_positive_excess_m2": 0.019905971640000006,
+        "mean_positive_excess_m2": 0.004954135129411765,
+        "n_dap": 4,
+        "n_exceed": 36,
+        "n_exceeding_dap": 4,
+        "n_exceeding_plant_groups": 13,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 1,
+      "branch": "rounding and adverse stress",
+      "case_id": 6,
+      "tissue_fraction": 0.75,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.875,
+            "max_positive_excess_m2": 0.010425417719999998,
+            "mean_positive_excess_m2": 0.0054475031699999996,
+            "n_exceed": 14,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.9,
+            "max_positive_excess_m2": 0.019905971640000006,
+            "mean_positive_excess_m2": 0.008479636427999997,
+            "n_exceed": 9,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 0.5384615384615384,
+            "max_positive_excess_m2": 0.012885219240000002,
+            "mean_positive_excess_m2": 0.004467612932307696,
+            "n_exceed": 7,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.010425417719999998,
+            "mean_positive_excess_m2": 0.008253344,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.00825293412,
+            "mean_positive_excess_m2": 0.003277595231999999,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.0076731246,
+            "mean_positive_excess_m2": 0.004250402112,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.008341902839999998,
+            "mean_positive_excess_m2": 0.005004017639999997,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.019267670039999997,
+            "mean_positive_excess_m2": 0.010353834439999998,
+            "n_exceed": 3,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.75,
+            "max_positive_excess_m2": 0.019905971640000006,
+            "mean_positive_excess_m2": 0.009680702009999998,
+            "n_exceed": 3,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.012885219240000002,
+            "mean_positive_excess_m2": 0.006319927440000009,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.010042150439999994,
+            "mean_positive_excess_m2": 0.00636900856,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.010350012840000006,
+            "mean_positive_excess_m2": 0.003537706960000007,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.00939903923999999,
+            "mean_positive_excess_m2": 0.0023497598099999975,
+            "n_exceed": 1,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.005939629820400001,
+        "fraction_exceed": 0.7692307692307693,
+        "max_positive_excess_m2": 0.019905971640000006,
+        "mean_positive_excess_m2": 0.005898343156923077,
+        "n_dap": 3,
+        "n_exceed": 30,
+        "n_exceeding_dap": 3,
+        "n_exceeding_plant_groups": 10,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.8125,
+            "max_positive_excess_m2": 0.0108763492,
+            "mean_positive_excess_m2": 0.005438639425,
+            "n_exceed": 13,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.4,
+            "max_positive_excess_m2": 0.012239150000000004,
+            "mean_positive_excess_m2": 0.003026792040000001,
+            "n_exceed": 4,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 0.16666666666666666,
+            "max_positive_excess_m2": 0.0049394704,
+            "mean_positive_excess_m2": 0.0006626589666666665,
+            "n_exceed": 2,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 0.07692307692307693,
+            "max_positive_excess_m2": 0.0008181240000000034,
+            "mean_positive_excess_m2": 6.293261538461565e-05,
+            "n_exceed": 1,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0108763492,
+            "mean_positive_excess_m2": 0.008717688066666666,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.0080602352,
+            "mean_positive_excess_m2": 0.00288224848,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.0081400404,
+            "mean_positive_excess_m2": 0.004060172,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.009116466000000004,
+            "mean_positive_excess_m2": 0.004426766666666669,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.5,
+            "max_positive_excess_m2": 0.012239150000000004,
+            "mean_positive_excess_m2": 0.004246905100000001,
+            "n_exceed": 2,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.0049394704,
+            "mean_positive_excess_m2": 0.0012348676,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.003012437199999999,
+            "mean_positive_excess_m2": 0.0007531092999999997,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.3333333333333333,
+            "max_positive_excess_m2": 0.0008181240000000034,
+            "mean_positive_excess_m2": 0.0002727080000000011,
+            "n_exceed": 1,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.002045728093333334,
+        "fraction_exceed": 0.39215686274509803,
+        "max_positive_excess_m2": 0.012239150000000004,
+        "mean_positive_excess_m2": 0.0024716898588235297,
+        "n_dap": 4,
+        "n_exceed": 20,
+        "n_exceeding_dap": 4,
+        "n_exceeding_plant_groups": 8,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 2,
+      "branch": "raw",
+      "case_id": 7,
+      "tissue_fraction": 1.0,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.8125,
+            "max_positive_excess_m2": 0.0108763492,
+            "mean_positive_excess_m2": 0.005438639425,
+            "n_exceed": 13,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.4,
+            "max_positive_excess_m2": 0.012239150000000004,
+            "mean_positive_excess_m2": 0.003026792040000001,
+            "n_exceed": 4,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 0.07692307692307693,
+            "max_positive_excess_m2": 0.0008181240000000034,
+            "mean_positive_excess_m2": 6.293261538461565e-05,
+            "n_exceed": 1,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.0108763492,
+            "mean_positive_excess_m2": 0.008717688066666666,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.0080602352,
+            "mean_positive_excess_m2": 0.00288224848,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.8,
+            "max_positive_excess_m2": 0.0081400404,
+            "mean_positive_excess_m2": 0.004060172,
+            "n_exceed": 4,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.009116466000000004,
+            "mean_positive_excess_m2": 0.004426766666666669,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.5,
+            "max_positive_excess_m2": 0.012239150000000004,
+            "mean_positive_excess_m2": 0.004246905100000001,
+            "n_exceed": 2,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.3333333333333333,
+            "max_positive_excess_m2": 0.0008181240000000034,
+            "mean_positive_excess_m2": 0.0002727080000000011,
+            "n_exceed": 1,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.002460648831333334,
+        "fraction_exceed": 0.46153846153846156,
+        "max_positive_excess_m2": 0.012239150000000004,
+        "mean_positive_excess_m2": 0.003028314748717949,
+        "n_dap": 3,
+        "n_exceed": 18,
+        "n_exceeding_dap": 3,
+        "n_exceeding_plant_groups": 6,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.75,
+            "max_positive_excess_m2": 0.010658637799999999,
+            "mean_positive_excess_m2": 0.0052683483,
+            "n_exceed": 12,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.4,
+            "max_positive_excess_m2": 0.01202143860000001,
+            "mean_positive_excess_m2": 0.0029397074800000017,
+            "n_exceed": 4,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 0.16666666666666666,
+            "max_positive_excess_m2": 0.004721758999999999,
+            "mean_positive_excess_m2": 0.0006263737333333331,
+            "n_exceed": 2,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 0.07692307692307693,
+            "max_positive_excess_m2": 0.0006004126000000026,
+            "mean_positive_excess_m2": 4.6185584615384815e-05,
+            "n_exceed": 1,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.010658637799999999,
+            "mean_positive_excess_m2": 0.008499976666666666,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.007842523799999999,
+            "mean_positive_excess_m2": 0.0027516216399999997,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.007922328999999999,
+            "mean_positive_excess_m2": 0.00390712092,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.008898754600000003,
+            "mean_positive_excess_m2": 0.004281625733333336,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.5,
+            "max_positive_excess_m2": 0.01202143860000001,
+            "mean_positive_excess_m2": 0.004138049400000002,
+            "n_exceed": 2,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.004721758999999999,
+            "mean_positive_excess_m2": 0.0011804397499999997,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.002794725799999998,
+            "mean_positive_excess_m2": 0.0006986814499999995,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.3333333333333333,
+            "max_positive_excess_m2": 0.0006004126000000026,
+            "mean_positive_excess_m2": 0.0002001375333333342,
+            "n_exceed": 1,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.001973665622564103,
+        "fraction_exceed": 0.37254901960784315,
+        "max_positive_excess_m2": 0.01202143860000001,
+        "mean_positive_excess_m2": 0.002388383235294118,
+        "n_dap": 4,
+        "n_exceed": 19,
+        "n_exceeding_dap": 4,
+        "n_exceeding_plant_groups": 8,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 2,
+      "branch": "rounding only",
+      "case_id": 8,
+      "tissue_fraction": 1.0,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.75,
+            "max_positive_excess_m2": 0.010658637799999999,
+            "mean_positive_excess_m2": 0.0052683483,
+            "n_exceed": 12,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.4,
+            "max_positive_excess_m2": 0.01202143860000001,
+            "mean_positive_excess_m2": 0.0029397074800000017,
+            "n_exceed": 4,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 0.07692307692307693,
+            "max_positive_excess_m2": 0.0006004126000000026,
+            "mean_positive_excess_m2": 4.6185584615384815e-05,
+            "n_exceed": 1,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.010658637799999999,
+            "mean_positive_excess_m2": 0.008499976666666666,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.007842523799999999,
+            "mean_positive_excess_m2": 0.0027516216399999997,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.007922328999999999,
+            "mean_positive_excess_m2": 0.00390712092,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.6666666666666666,
+            "max_positive_excess_m2": 0.008898754600000003,
+            "mean_positive_excess_m2": 0.004281625733333336,
+            "n_exceed": 2,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.5,
+            "max_positive_excess_m2": 0.01202143860000001,
+            "mean_positive_excess_m2": 0.004138049400000002,
+            "n_exceed": 2,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.3333333333333333,
+            "max_positive_excess_m2": 0.0006004126000000026,
+            "mean_positive_excess_m2": 0.0002001375333333342,
+            "n_exceed": 1,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.002377853189333334,
+        "fraction_exceed": 0.4358974358974359,
+        "max_positive_excess_m2": 0.01202143860000001,
+        "mean_positive_excess_m2": 0.0029305400051282053,
+        "n_dap": 3,
+        "n_exceed": 17,
+        "n_exceeding_dap": 3,
+        "n_exceeding_plant_groups": 6,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.75,
+            "max_positive_excess_m2": 0.00872399682,
+            "mean_positive_excess_m2": 0.004068158129999999,
+            "n_exceed": 12,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.1,
+            "max_positive_excess_m2": 0.0012539348999999964,
+            "mean_positive_excess_m2": 0.00012539348999999962,
+            "n_exceed": 1,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 0.08333333333333333,
+            "max_positive_excess_m2": 0.001425834899999999,
+            "mean_positive_excess_m2": 0.00011881957499999991,
+            "n_exceed": 1,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.00872399682,
+            "mean_positive_excess_m2": 0.006925941,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.005624676179999998,
+            "mean_positive_excess_m2": 0.001720563803999999,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.0064784618999999995,
+            "mean_positive_excess_m2": 0.0029864130119999993,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.0012539348999999964,
+            "mean_positive_excess_m2": 0.0003134837249999991,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.001425834899999999,
+            "mean_positive_excess_m2": 0.00035645872499999974,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.0009463738666153844,
+        "fraction_exceed": 0.27450980392156865,
+        "max_positive_excess_m2": 0.00872399682,
+        "mean_positive_excess_m2": 0.0013288294094117644,
+        "n_dap": 4,
+        "n_exceed": 14,
+        "n_exceeding_dap": 3,
+        "n_exceeding_plant_groups": 5,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 2,
+      "branch": "rounding and adverse stress",
+      "case_id": 9,
+      "tissue_fraction": 1.0,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.75,
+            "max_positive_excess_m2": 0.00872399682,
+            "mean_positive_excess_m2": 0.004068158129999999,
+            "n_exceed": 12,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.1,
+            "max_positive_excess_m2": 0.0012539348999999964,
+            "mean_positive_excess_m2": 0.00012539348999999962,
+            "n_exceed": 1,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 1.0,
+            "max_positive_excess_m2": 0.00872399682,
+            "mean_positive_excess_m2": 0.006925941,
+            "n_exceed": 6,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.005624676179999998,
+            "mean_positive_excess_m2": 0.001720563803999999,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.0064784618999999995,
+            "mean_positive_excess_m2": 0.0029864130119999993,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.0012539348999999964,
+            "mean_positive_excess_m2": 0.0003134837249999991,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.0011946401540999998,
+        "fraction_exceed": 0.3333333333333333,
+        "max_positive_excess_m2": 0.00872399682,
+        "mean_positive_excess_m2": 0.0017011401276923073,
+        "n_dap": 3,
+        "n_exceed": 13,
+        "n_exceeding_dap": 2,
+        "n_exceeding_plant_groups": 4,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.6875,
+            "max_positive_excess_m2": 0.0097575392,
+            "mean_positive_excess_m2": 0.00438756,
+            "n_exceed": 11,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.1,
+            "max_positive_excess_m2": 0.00011462719999999829,
+            "mean_positive_excess_m2": 1.146271999999983e-05,
+            "n_exceed": 1,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 0.08333333333333333,
+            "max_positive_excess_m2": 0.0003056271999999985,
+            "mean_positive_excess_m2": 2.5468933333333207e-05,
+            "n_exceed": 1,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 0.8333333333333334,
+            "max_positive_excess_m2": 0.0097575392,
+            "mean_positive_excess_m2": 0.007647053066666667,
+            "n_exceed": 5,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.005743313599999999,
+            "mean_positive_excess_m2": 0.0016658646399999998,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.0071263872,
+            "mean_positive_excess_m2": 0.0031978636800000003,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.00011462719999999829,
+            "mean_positive_excess_m2": 2.8656799999999573e-05,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.0003056271999999985,
+            "mean_positive_excess_m2": 7.640679999999962e-05,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.0009704496143589744,
+        "fraction_exceed": 0.2549019607843137,
+        "max_positive_excess_m2": 0.0097575392,
+        "mean_positive_excess_m2": 0.001384729694117647,
+        "n_dap": 4,
+        "n_exceed": 13,
+        "n_exceeding_dap": 3,
+        "n_exceeding_plant_groups": 5,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 2,
+      "branch": "raw",
+      "case_id": 10,
+      "tissue_fraction": 0.75,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.6875,
+            "max_positive_excess_m2": 0.0097575392,
+            "mean_positive_excess_m2": 0.00438756,
+            "n_exceed": 11,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.1,
+            "max_positive_excess_m2": 0.00011462719999999829,
+            "mean_positive_excess_m2": 1.146271999999983e-05,
+            "n_exceed": 1,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 0.8333333333333334,
+            "max_positive_excess_m2": 0.0097575392,
+            "mean_positive_excess_m2": 0.007647053066666667,
+            "n_exceed": 5,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.005743313599999999,
+            "mean_positive_excess_m2": 0.0016658646399999998,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.0071263872,
+            "mean_positive_excess_m2": 0.0031978636800000003,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 0.00011462719999999829,
+            "mean_positive_excess_m2": 2.8656799999999573e-05,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.0012539438186666666,
+        "fraction_exceed": 0.3076923076923077,
+        "max_positive_excess_m2": 0.0097575392,
+        "mean_positive_excess_m2": 0.0018029637743589744,
+        "n_dap": 3,
+        "n_exceed": 12,
+        "n_exceeding_dap": 2,
+        "n_exceeding_plant_groups": 4,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.6875,
+            "max_positive_excess_m2": 0.009467424,
+            "mean_positive_excess_m2": 0.0041881057999999995,
+            "n_exceed": 11,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 0.08333333333333333,
+            "max_positive_excess_m2": 1.5511999999998777e-05,
+            "mean_positive_excess_m2": 1.2926666666665647e-06,
+            "n_exceed": 1,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 0.8333333333333334,
+            "max_positive_excess_m2": 0.009467424,
+            "mean_positive_excess_m2": 0.007405290399999999,
+            "n_exceed": 5,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.0054531983999999995,
+            "mean_positive_excess_m2": 0.0014917955199999996,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.006836271999999998,
+            "mean_positive_excess_m2": 0.0030237945599999993,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 0.25,
+            "max_positive_excess_m2": 1.5511999999998777e-05,
+            "mean_positive_excess_m2": 3.877999999999694e-06,
+            "n_exceed": 1,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.0009172891138461537,
+        "fraction_exceed": 0.23529411764705882,
+        "max_positive_excess_m2": 0.009467424,
+        "mean_positive_excess_m2": 0.0013142197019607841,
+        "n_dap": 4,
+        "n_exceed": 12,
+        "n_exceeding_dap": 2,
+        "n_exceeding_plant_groups": 4,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 2,
+      "branch": "rounding only",
+      "case_id": 11,
+      "tissue_fraction": 0.75,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.6875,
+            "max_positive_excess_m2": 0.009467424,
+            "mean_positive_excess_m2": 0.0041881057999999995,
+            "n_exceed": 11,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 0.8333333333333334,
+            "max_positive_excess_m2": 0.009467424,
+            "mean_positive_excess_m2": 0.007405290399999999,
+            "n_exceed": 5,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.0054531983999999995,
+            "mean_positive_excess_m2": 0.0014917955199999996,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.006836271999999998,
+            "mean_positive_excess_m2": 0.0030237945599999993,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.0011920880479999998,
+        "fraction_exceed": 0.28205128205128205,
+        "max_positive_excess_m2": 0.009467424,
+        "mean_positive_excess_m2": 0.001718197251282051,
+        "n_dap": 3,
+        "n_exceed": 11,
+        "n_exceeding_dap": 1,
+        "n_exceeding_plant_groups": 3,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    },
+    {
+      "all_dates": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.5625,
+            "max_positive_excess_m2": 0.008231066399999999,
+            "mean_positive_excess_m2": 0.0030881003099999995,
+            "n_exceed": 9,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 10
+          },
+          "71": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 12
+          },
+          "85": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 0.8333333333333334,
+            "max_positive_excess_m2": 0.008231066399999999,
+            "mean_positive_excess_m2": 0.0060565694399999995,
+            "n_exceed": 5,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.2,
+            "max_positive_excess_m2": 0.002996418239999998,
+            "mean_positive_excess_m2": 0.0005992836479999996,
+            "n_exceed": 1,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.0052837992,
+            "mean_positive_excess_m2": 0.0020147540159999996,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP71/E10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP71/F10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP71/F9": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.0006669697772307691,
+        "fraction_exceed": 0.17647058823529413,
+        "max_positive_excess_m2": 0.008231066399999999,
+        "mean_positive_excess_m2": 0.0009688157835294115,
+        "n_dap": 4,
+        "n_exceed": 9,
+        "n_exceeding_dap": 1,
+        "n_exceeding_plant_groups": 3,
+        "n_plant_groups": 13,
+        "n_rows": 51
+      },
+      "area_factor": 2,
+      "branch": "rounding and adverse stress",
+      "case_id": 12,
+      "tissue_fraction": 0.75,
+      "without_dap71": {
+        "by_dap": {
+          "46": {
+            "fraction_exceed": 0.5625,
+            "max_positive_excess_m2": 0.008231066399999999,
+            "mean_positive_excess_m2": 0.0030881003099999995,
+            "n_exceed": 9,
+            "n_rows": 16
+          },
+          "57": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 10
+          },
+          "85": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 13
+          }
+        },
+        "by_plant_dap": {
+          "DAP46/Extra1": {
+            "fraction_exceed": 0.8333333333333334,
+            "max_positive_excess_m2": 0.008231066399999999,
+            "mean_positive_excess_m2": 0.0060565694399999995,
+            "n_exceed": 5,
+            "n_rows": 6
+          },
+          "DAP46/Extra2": {
+            "fraction_exceed": 0.2,
+            "max_positive_excess_m2": 0.002996418239999998,
+            "mean_positive_excess_m2": 0.0005992836479999996,
+            "n_exceed": 1,
+            "n_rows": 5
+          },
+          "DAP46/Extra3": {
+            "fraction_exceed": 0.6,
+            "max_positive_excess_m2": 0.0052837992,
+            "mean_positive_excess_m2": 0.0020147540159999996,
+            "n_exceed": 3,
+            "n_rows": 5
+          },
+          "DAP57/A10": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP57/A9": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          },
+          "DAP85/A3": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F2": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F7": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 3
+          },
+          "DAP85/F8": {
+            "fraction_exceed": 0.0,
+            "max_positive_excess_m2": 0.0,
+            "mean_positive_excess_m2": 0.0,
+            "n_exceed": 0,
+            "n_rows": 4
+          }
+        },
+        "equal_plant_group_mean_positive_excess_m2": 0.0008670607103999999,
+        "fraction_exceed": 0.23076923076923078,
+        "max_positive_excess_m2": 0.008231066399999999,
+        "mean_positive_excess_m2": 0.0012669129476923075,
+        "n_dap": 3,
+        "n_exceed": 9,
+        "n_exceeding_dap": 1,
+        "n_exceeding_plant_groups": 3,
+        "n_plant_groups": 10,
+        "n_rows": 39
+      }
+    }
+  ],
+  "contract_rule": {
+    "empirical_predictive_pass": false,
+    "met": "replicated conditional excess for transfer of fixed area rule",
+    "min_distinct_dap_with_at_least_one_positive_excess": 2,
+    "min_distinct_groups_with_at_least_one_positive_excess": 2,
+    "numerical_zero_m2": 1e-12,
+    "require_repeats_excluding_dap71": true,
+    "robust_branch": "area factor 2, tissue fraction 0.75, adverse stress",
+    "unmet": "inconclusive for robust replicated excess"
+  },
+  "empirical_predictive_pass": false,
+  "independent_review_commit": "af754c222ea419d012f8c812f6953218c710cffc",
+  "meets_replicated_excess_rule": false,
+  "native_sla_m2_per_mg": 2.172114e-05,
+  "robust_case_id": 12,
+  "schema_version": 1,
+  "verdict": "inconclusive"
+}

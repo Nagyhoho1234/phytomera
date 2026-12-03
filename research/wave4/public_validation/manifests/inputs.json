@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "fruit_dataset_audit/AICU/TomQuality.csv",
+      "sha256": "c3c3a4acd378713014cebebab638ecff42cca7356db26920bbc0c74c93b00800",
+      "size_bytes": 350
+    },
+    {
+      "path": "fruit_dataset_audit/Automatoes/TomQuality.csv",
+      "sha256": "455c1df31e013c8a60a7d21533f6934f5dd47b2cace110fc034abc15d76a418a",
+      "size_bytes": 348
+    },
+    {
+      "path": "fruit_dataset_audit/AutonomousGreenhouseChallenge_edition2.7z",
+      "sha256": "b889e9ab1663fe3b8a90a3dab71d4340a6ecd49492532c43784cc82d799708ca",
+      "size_bytes": 8418715
+    },
+    {
+      "path": "fruit_dataset_audit/Digilog/TomQuality.csv",
+      "sha256": "ceb23eef1e7a2498d7cd33492e28fb5b8d0a83f070ec4e8fd193c6145bdb5598",
+      "size_bytes": 349
+    },
+    {
+      "path": "fruit_dataset_audit/IUACAAS/TomQuality.csv",
+      "sha256": "49daf76eb94383c29526913d9bfcbd68609202388bc84d443ef74d48789389d8",
+      "size_bytes": 345
+    },
+    {
+      "path": "fruit_dataset_audit/ReadMe.pdf",
+      "sha256": "e884cc347088bac498b730eaf442ccb9593c7aa84d4f85090b1fe2927646509c",
+      "size_bytes": 733072
+    },
+    {
+      "path": "fruit_dataset_audit/Reference/CropParameters.csv",
+      "sha256": "a7083f3355e2a61bc84510cd25e708ca2d833a69f45009e31be1e64010ecf392",
+      "size_bytes": 704
+    },
+    {
+      "path": "fruit_dataset_audit/Reference/Production.csv",
+      "sha256": "5124bacfd527a155c7fde61762a793a3192546253e9f442b42b7583ba3a69b65",
+      "size_bytes": 1086
+    },
+    {
+      "path": "fruit_dataset_audit/Reference/TomQuality.csv",
+      "sha256": "7f15759110c8df57efb376fa6f0808d076fbe143e436059f21b6df2243ac0978",
+      "size_bytes": 395
+    },
+    {
+      "path": "fruit_dataset_audit/TheAutomators/TomQuality.csv",
+      "sha256": "e33a39f1a15186b02e5a19e0e25c995ac0632d27f61d3398039d95748f34333c",
+      "size_bytes": 345
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/4TU_Datacite.json",
+      "sha256": "f913c1f252d2ff941fb5dac28c0f37bc7a1eec3e531a0aaf2a153fd758526499",
+      "size_bytes": 13112
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/Data_dwarftomato.7z",
+      "sha256": "45a9897791d5655f0a695ce4f64287e15ffa3edf6cb59e4a00dffb2d336492da",
+      "size_bytes": 89112
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_9hyv69sm82-1.zip",
+      "sha256": "2cbe3ab35aea801321aa00d999addb8bb7b7343436e02c76fc982ec3b63ee332",
+      "size_bytes": 33125920,
+      "members": [
+        {
+          "path": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Fruit_2020.xlsx",
+          "sha256": "ecaa11bf575de436bffa23e2a3393e90f6c736ea2b562b691a0fe1a82062d129",
+          "size_bytes": 30039
+        },
+        {
+          "path": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2020/Info.xlsx",
+          "sha256": "6ab5814e062477c73833ad4fc1e70d5d21d807f89619f0b7def333a5a2b62020",
+          "size_bytes": 9386
+        },
+        {
+          "path": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/Info.xlsx",
+          "sha256": "e762ef90576847fcacd7e6cd073187f7a3099177118fd88ced6769edc4179e1b",
+          "size_bytes": 8764
+        },
+        {
+          "path": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/LA_2021.xlsx",
+          "sha256": "2324018abb816f911314b0c198eced9755d4b8cad7a1423f61121a25a50b56ed",
+          "size_bytes": 12646
+        },
+        {
+          "path": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/Plant/2021/Leaves_2021.xlsx",
+          "sha256": "a3740019cd8e409f75d2313f653c2f14ab4013742829e2a4432cd1624faccaae",
+          "size_bytes": 16990
+        }
+      ]
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/Mendeley_Datacite.json",
+      "sha256": "cd230fa1b7e0b714d9308d4be48e1d5cd6d17ce2fbc472df86a3cb7c3c85c452",
+      "size_bytes": 11993
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/Righini_2026_104439_NOW.pdf",
+      "sha256": "ef6d5df0b517fa9f58717e48632e3458b3bd6d029fd3546f029bd2ab024aada5",
+      "size_bytes": 8756654
+    },
+    {
+      "path": "w4_public_dataset_audit_wholeplant_2026-12-03/WUR_4TU_README.pdf",
+      "sha256": "27086e742775e64518f5e102d20501038a6e3dfde2ce9cb461afbd0576c29ae8",
+      "size_bytes": 261824
+    }
+  ]
+}

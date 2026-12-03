@@ -1,0 +1,70 @@
+{
+  "contract_version": 1,
+  "native_base": "0a547c6",
+  "source": {
+    "doi": "10.4121/uuid:88d22c60-21b3-4ea8-90db-20249a5be2a7",
+    "version": 2,
+    "licence": "CC0",
+    "literature_directory": "literature/work/fruit_dataset_audit",
+    "archive": "AutonomousGreenhouseChallenge_edition2.7z",
+    "archive_sha256": "b889e9ab1663fe3b8a90a3dab71d4340a6ecd49492532c43784cc82d799708ca",
+    "member_manifest": "SHA256.json",
+    "member_manifest_sha256": "d6ccdc3dc610c1ddbdc8c865dfd81e7553a3ce12956e2a700d464962b2de49f8",
+    "primary_article_doi": "10.3390/s20226430",
+    "primary_article_sha256": "f172855a9460b3ecec7ff7bad6c497895702a38de9fcc58bc23b1eccece5bad7",
+    "primary_crop_history": "Indeterminate Axiany grafted on Maxifort, high wire, sown 2019-10-19, transplanted 2019-12-16. Harvest 2020-02-13 to 2020-05-29. Reference topped 2020-04-16.",
+    "previous_model_use": "All compartments used in calibrated KASPRO-INTKAM yield comparison; TheAutomators also used in Fink production-model comparison.",
+    "member_pattern": "{compartment}/TomQuality.csv",
+    "cultivar": "Axiany",
+    "site": "Bleiswijk"
+  },
+  "schema": {
+    "delimiter": ",",
+    "trim_whitespace": true,
+    "columns": ["%time", "Flavour", "TSS", "Acid", "%Juice", "Bite", "Weight", "DMC_fruit"],
+    "units": ["Excel serial day since 1899-12-30", "0-100 score", "degree Brix", "mmol H3O+ per 100 g", "percent", "N (as documented)", "g per fruit", "percent fresh weight"],
+    "reference_header_final_field_after_trim": "Weight\tDMC_fruit",
+    "numeric_fields_per_row": 8,
+    "key": ["compartment", "%time"],
+    "dates_excel": [43880, 43894, 43908, 43922, 43936, 43950, 43964, 43980],
+    "missing": "trim and match NaN case-insensitively; only DMC_fruit missing on first two dates in each compartment",
+    "unexpected_schema_or_missingness": "fail extraction and request version review"
+  },
+  "roles": {
+    "calibration": [],
+    "evaluation_compartment": "Reference",
+    "historical_model_comparison_only": ["TheAutomators"],
+    "descriptive_only": ["AICU", "Automatoes", "Digilog", "IUACAAS"],
+    "experimental_unit": "one managed compartment per regime, repeated dates in one greenhouse campaign"
+  },
+  "dmc": {
+    "status": "admit_fixed_default_transfer",
+    "observed": "Reference laboratory fruit dry matter percentage on six recorded dates",
+    "model": "unmodified tomato.yaml fruit_dry_matter_fraction 0.056, F/B no S groups",
+    "operator": "100 * dry_mass_g / mass_g for a native positive-mass ripe fruit; verify invariant against resolved default and across eligible ripe fruit in witness",
+    "witness": "Generic tomato scenario is sufficient to exercise the constant; no AGC weather or phenology alignment used.",
+    "expected_excel": [43908, 43922, 43936, 43950, 43964, 43980],
+    "residual": "model minus observed in percentage points",
+    "metrics": ["bias", "MAE", "RMSE", "maximum absolute error"],
+    "aggregation": "equal weight for each of the six dates",
+    "pass_if": {"n_dates": 6, "mae_max_pp": 1.0, "max_absolute_error_max_pp": 2.0},
+    "threshold_basis": "design tolerance for transfer of a fixed conversion prior; not a confidence or measurement interval",
+    "sensitivity": "report fixed native prior range [4.7,6.5] percent separately from the default, with no refit or selection",
+    "uncertainty": "no per-date biological uncertainty estimate; intervals across seasons and management replicates unavailable"
+  },
+  "weight": {
+    "status": "hold_calendar_matched_mean_fruit_FW",
+    "operator_if_released": "sum fresh_mass_g from identifiably sampled ripe-fruit harvests divided by count of distinct sampled fruits, separately per compartment-date",
+    "required": ["Axiany-specific source-independent profile and initial organ ages/stocks", "local climate, realized inputs and management aligned through harvest", "quality sample date, grade, selection window and weighting matched to modeled fruit", "no feedback of observed weight or DMC into held-out output"],
+    "prospective_pass_if": {"reference_dates": 8, "mae_max_g_per_fruit": 1.0, "max_absolute_error_max_g_per_fruit": 2.0},
+    "metrics": ["bias", "MAE", "RMSE", "maximum absolute error"],
+    "threshold_basis": "design accuracy goal for small cherry fruit; no laboratory precision claim"
+  },
+  "other_endpoints": {
+    "Flavour": "descriptive only; composite model score",
+    "TSS": "descriptive only; refractometric total soluble solids, no native TSS",
+    "Acid": "descriptive only; no native titratable-acid assay operator",
+    "%Juice": "descriptive only; no native pressed-wall juice yield",
+    "Bite": "descriptive only; no native wall-breaking force"
+  }
+}

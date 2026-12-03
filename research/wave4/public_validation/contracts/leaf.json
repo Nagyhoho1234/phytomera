@@ -1,0 +1,127 @@
+{
+  "contract_version": 1,
+  "endpoint": "mendeley_leaf_native_area_upper_bound",
+  "basis_commit": "0a547c6",
+  "dataset_doi": "10.17632/9hyv69sm82.1",
+  "archive": "Mendeley_9hyv69sm82-1.zip",
+  "archive_bytes": 33125920,
+  "archive_sha256": "2cbe3ab35aea801321aa00d999addb8bb7b7343436e02c76fc982ec3b63ee332",
+  "archive_prefix": "Model prediction of xylem water potential in growing tomato plant under heterogeneous growing conditions dataset/",
+  "member": "Plant/2021/LA_2021.xlsx",
+  "member_sha256": "2324018abb816f911314b0c198eced9755d4b8cad7a1423f61121a25a50b56ed",
+  "sheet": "2021_LA",
+  "header_row": 1,
+  "first_data_row": 2,
+  "last_data_row": 52,
+  "columns": [
+    "Days after planting",
+    "Plant",
+    "Leaf",
+    "Fresh weight",
+    "Dry weight",
+    "FW",
+    "DW",
+    "Area"
+  ],
+  "units": [
+    "day",
+    "id",
+    "id",
+    "g",
+    "g",
+    "percent",
+    "percent",
+    "m2"
+  ],
+  "key_columns": [
+    "Days after planting",
+    "Plant",
+    "Leaf"
+  ],
+  "dictionary": {
+    "member": "Plant/2021/Info.xlsx",
+    "sheet": "Info",
+    "sha256": "e762ef90576847fcacd7e6cd073187f7a3099177118fd88ced6769edc4179e1b"
+  },
+  "provenance": {
+    "licence": "CC BY 4.0",
+    "location": "KU Leuven bioengineering greenhouse, Heverlee, Belgium",
+    "year": 2021,
+    "cultivar": "unverified in deposit",
+    "tissue": "sample labelled leaf; whole compound leaf, supporting axes and area convention unverified"
+  },
+  "design": {
+    "calibration_rows": 0,
+    "evaluation_rows": 51,
+    "independent_experiments": 1,
+    "fit_parameters": [],
+    "group": [
+      "Days after planting",
+      "Plant"
+    ],
+    "n_groups": 13,
+    "rows_by_dap": {
+      "46": 16,
+      "57": 10,
+      "71": 12,
+      "85": 13
+    },
+    "split": "all rows evaluation only; leaves workbook excluded",
+    "forcing": "none; conditional static component",
+    "initial_state": "attached true leaf; prescribed all-structural upper-bound mass, with no simulation of sampled plant history"
+  },
+  "operator": {
+    "profile": "twiggy-red-determinate-inventory",
+    "version": 1,
+    "parameter_set": "twiggy35-inventory-v1",
+    "native_function": "cropsim::sim::w4_plant_v1::intrinsic_lamina_area_m2",
+    "mass_input_mg_per_g": 1000,
+    "reference_area_m2_per_mg": 2.172114e-05,
+    "area_factors": [
+      1,
+      2
+    ],
+    "mass_fraction": 1,
+    "residual_m2": "observed_area - area_factor * native_area(1000 * total_DW_g / tissue_fraction)",
+    "positive_error_m2": "max(0,residual_m2)",
+    "tissue_fractions": [
+      1.0,
+      0.75
+    ],
+    "native_execution": "Use DAT0 and DAT1 actual native snapshots to recover and verify invariant area/mass ratios for positive attached foliage against reference, then apply to bound masses in the adapter. Record binary hash, scenario and per-organ readback."
+  },
+  "sensitivity": {
+    "rounding_half_widths": {
+      "area_m2": 5e-07,
+      "dry_mass_g": 0.005
+    },
+    "adverse_stress_relative": 0.1,
+    "stress_formula": "lower_area=max(0,(area_m2-0.0000005)*0.90); upper_mass_g=(dry_mass_g+0.005)*1.10",
+    "groups": "report each plant-DAP and date; repeat excluding DAP 71 (suffix ambiguity)",
+    "uncertainty": "design scenarios, no instrument CI or inferential p-values",
+    "branches": [
+      "raw",
+      "rounding only",
+      "rounding and adverse stress"
+    ]
+  },
+  "metrics": [
+    "signed residual m2 per row",
+    "positive excess m2 per row",
+    "count and fraction with positive excess per group and date",
+    "per-group mean positive excess m2",
+    "equal-plant-group mean positive excess m2",
+    "maximum excess m2"
+  ],
+  "rule": {
+    "robust_branch": "area factor 2, tissue fraction 0.75, adverse stress",
+    "min_distinct_groups_with_at_least_one_positive_excess": 2,
+    "min_distinct_dap_with_at_least_one_positive_excess": 2,
+    "require_repeats_excluding_dap71": true,
+    "numerical_zero_m2": 1e-12,
+    "met": "replicated conditional excess for transfer of fixed area rule",
+    "unmet": "inconclusive for robust replicated excess",
+    "empirical_predictive_pass": false
+  },
+  "validation": "Verify archive, workbook and dictionary hashes, exact header and row count. Reject duplicate key, missing/nonfinite or nonpositive area/gram mass, or dry weight above fresh weight. Stop and report differences, never silently filter. Preserve percentages as ancillary source values."
+}

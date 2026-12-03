@@ -1,0 +1,490 @@
+{
+  "matching_biology_hashes": [
+    [
+      225,
+      57,
+      127,
+      243,
+      117,
+      72,
+      122,
+      2,
+      9,
+      58,
+      220,
+      93,
+      141,
+      155,
+      129,
+      229
+    ],
+    [
+      187,
+      227,
+      32,
+      91,
+      224,
+      151,
+      251,
+      26,
+      116,
+      224,
+      195,
+      139,
+      153,
+      72,
+      57,
+      237
+    ]
+  ],
+  "purpose": "DAT0 / DAT1 synthetic component witness",
+  "runs": {
+    "clang": {
+      "build": {
+        "compiler": "clang-cl 23.1.7",
+        "configuration": "Release",
+        "files": [
+          {
+            "path": "cropsim.exe",
+            "sha256": "de28e00cc114cfc196b2e7700c226f900e2dfcd5344747861552369895012d88",
+            "size_bytes": 4225536
+          },
+          {
+            "path": "cropsim_native.dll",
+            "sha256": "a969c56c544fcbe3439d5f405fffe3f6f8e15891673bb4244638fe5b0ba04f43",
+            "size_bytes": 2527232
+          }
+        ],
+        "git_dirty": false,
+        "reported_git_hash": "93eee1d7aa49",
+        "source_candidate": "1ebefa5b59a7a69f8a863a74ece26a0d591f7b5e",
+        "source_revision": "93eee1d7aa49cd5258d836703181a02275f51895"
+      },
+      "bundle": {
+        "filename": "clang.csrun",
+        "sha256": "455310afc702952249469e2c96da9220f8ed4f28db5729e44c22ca74b0782aeb",
+        "size_bytes": 68644
+      },
+      "embedded_build": {
+        "abi": "0.1",
+        "build_type": "Release",
+        "compiler": "clang-cl 23.1.7",
+        "core_version": "0.1.0",
+        "cxx_standard": 202002,
+        "features": {
+          "asan": false,
+          "embree": true,
+          "laszip": true,
+          "tracy": false
+        },
+        "git_dirty": false,
+        "git_hash": "93eee1d7aa49",
+        "schemas": {
+          "crop_template": "0.3"
+        },
+        "toolchain": "clang"
+      },
+      "organ_readback": {
+        "distinct_positive_foliage_masses": 5,
+        "maximum_sla_deviation_m2_per_mg": 0.0,
+        "nonfoliar_zero_area_records": 8,
+        "per_organ": [
+          {
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 1,
+            "organ_kind": "root",
+            "structural_dm_mg": 16.52388888888889
+          },
+          {
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 2,
+            "organ_kind": "internode",
+            "structural_dm_mg": 40.0
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.00014460848955,
+            "organ_id": 3,
+            "organ_kind": "cotyledon",
+            "structural_dm_mg": 6.6575
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.00014460848955,
+            "organ_id": 4,
+            "organ_kind": "cotyledon",
+            "structural_dm_mg": 6.6575
+          },
+          {
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 5,
+            "organ_kind": "internode",
+            "structural_dm_mg": 40.0
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.000547372728,
+            "organ_id": 6,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 25.2
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.000547372728,
+            "organ_id": 7,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 25.2
+          },
+          {
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 8,
+            "organ_kind": "internode",
+            "structural_dm_mg": 2.5
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 5.430285e-05,
+            "organ_id": 9,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 2.5
+          },
+          {
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 1,
+            "organ_kind": "root",
+            "structural_dm_mg": 18.2261689369631
+          },
+          {
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 2,
+            "organ_kind": "internode",
+            "structural_dm_mg": 41.9721709521903
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.00014460848955,
+            "organ_id": 3,
+            "organ_kind": "cotyledon",
+            "structural_dm_mg": 6.6575
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.00014460848955,
+            "organ_id": 4,
+            "organ_kind": "cotyledon",
+            "structural_dm_mg": 6.6575
+          },
+          {
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 5,
+            "organ_kind": "internode",
+            "structural_dm_mg": 42.65650525382581
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0006558525896117273,
+            "organ_id": 6,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 30.194206639786277
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0006558525896117273,
+            "organ_id": 7,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 30.194206639786277
+          },
+          {
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 8,
+            "organ_kind": "internode",
+            "structural_dm_mg": 2.94789379944586
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 5.9853408158944086e-05,
+            "organ_id": 9,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 2.7555371476333232
+          }
+        ],
+        "positive_foliage_records": 10,
+        "recovered_sla_m2_per_mg": 2.172114e-05,
+        "zero_stock_foliage_records": 0
+      },
+      "stderr": {
+        "filename": "clang.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "stdout": {
+        "filename": "clang.stdout.json",
+        "sha256": "dac002a97d7b2369f547d81dec0a8dee6ff557a61fa7368ca1fb10c7d70f4901",
+        "size_bytes": 8297
+      }
+    },
+    "msvc": {
+      "build": {
+        "compiler": "msvc 19.51.36263.0",
+        "configuration": "Release",
+        "files": [
+          {
+            "path": "cropsim.exe",
+            "sha256": "7c78d635b801a94f26dadc693c38de38ea228300a7a8782e74e92ce472e37508",
+            "size_bytes": 2978816
+          },
+          {
+            "path": "cropsim_native.dll",
+            "sha256": "17e949683bd1b9996f3f9534708b1536542f8fa32c99612f4c0c5f665b1c58fb",
+            "size_bytes": 1925120
+          }
+        ],
+        "git_dirty": false,
+        "reported_git_hash": "93eee1d7aa49",
+        "source_candidate": "1ebefa5b59a7a69f8a863a74ece26a0d591f7b5e",
+        "source_revision": "93eee1d7aa49cd5258d836703181a02275f51895"
+      },
+      "bundle": {
+        "filename": "msvc.csrun",
+        "sha256": "3caf6803da1dbde469360033c8b357b70b8ff4920921f3439894dd66700b1d5a",
+        "size_bytes": 68646
+      },
+      "embedded_build": {
+        "abi": "0.1",
+        "build_type": "Release",
+        "compiler": "msvc 19.51.36263.0",
+        "core_version": "0.1.0",
+        "cxx_standard": 202002,
+        "features": {
+          "asan": false,
+          "embree": true,
+          "laszip": true,
+          "tracy": false
+        },
+        "git_dirty": false,
+        "git_hash": "93eee1d7aa49",
+        "schemas": {
+          "crop_template": "0.3"
+        },
+        "toolchain": "msvc"
+      },
+      "organ_readback": {
+        "distinct_positive_foliage_masses": 5,
+        "maximum_sla_deviation_m2_per_mg": 0.0,
+        "nonfoliar_zero_area_records": 8,
+        "per_organ": [
+          {
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 1,
+            "organ_kind": "root",
+            "structural_dm_mg": 16.52388888888889
+          },
+          {
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 2,
+            "organ_kind": "internode",
+            "structural_dm_mg": 40.0
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.00014460848955,
+            "organ_id": 3,
+            "organ_kind": "cotyledon",
+            "structural_dm_mg": 6.6575
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.00014460848955,
+            "organ_id": 4,
+            "organ_kind": "cotyledon",
+            "structural_dm_mg": 6.6575
+          },
+          {
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 5,
+            "organ_kind": "internode",
+            "structural_dm_mg": 40.0
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.000547372728,
+            "organ_id": 6,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 25.2
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.000547372728,
+            "organ_id": 7,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 25.2
+          },
+          {
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 8,
+            "organ_kind": "internode",
+            "structural_dm_mg": 2.5
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 0,
+            "intrinsic_lamina_area_m2": 5.430285e-05,
+            "organ_id": 9,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 2.5
+          },
+          {
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 1,
+            "organ_kind": "root",
+            "structural_dm_mg": 18.2261689369631
+          },
+          {
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 2,
+            "organ_kind": "internode",
+            "structural_dm_mg": 41.9721709521903
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.00014460848955,
+            "organ_id": 3,
+            "organ_kind": "cotyledon",
+            "structural_dm_mg": 6.6575
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.00014460848955,
+            "organ_id": 4,
+            "organ_kind": "cotyledon",
+            "structural_dm_mg": 6.6575
+          },
+          {
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 5,
+            "organ_kind": "internode",
+            "structural_dm_mg": 42.65650525382581
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0006558525896117273,
+            "organ_id": 6,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 30.194206639786277
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0006558525896117273,
+            "organ_id": 7,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 30.194206639786277
+          },
+          {
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 0.0,
+            "organ_id": 8,
+            "organ_kind": "internode",
+            "structural_dm_mg": 2.94789379944586
+          },
+          {
+            "area_per_structural_mass_m2_per_mg": 2.172114e-05,
+            "attached": true,
+            "dat": 1,
+            "intrinsic_lamina_area_m2": 5.9853408158944086e-05,
+            "organ_id": 9,
+            "organ_kind": "leaf",
+            "structural_dm_mg": 2.7555371476333232
+          }
+        ],
+        "positive_foliage_records": 10,
+        "recovered_sla_m2_per_mg": 2.172114e-05,
+        "zero_stock_foliage_records": 0
+      },
+      "stderr": {
+        "filename": "msvc.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "stdout": {
+        "filename": "msvc.stdout.json",
+        "sha256": "dac002a97d7b2369f547d81dec0a8dee6ff557a61fa7368ca1fb10c7d70f4901",
+        "size_bytes": 8297
+      }
+    }
+  },
+  "scenario": {
+    "path": "examples/research/public_validation/leaf/native_sla_witness.json",
+    "sha256": "08a099eda41e07cf42fe977fb5beedc80e31ca168e4135d6674d76425232c3a4",
+    "size_bytes": 1867
+  },
+  "schema_version": 1,
+  "toolchain_match": true
+}

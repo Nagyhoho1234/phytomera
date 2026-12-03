@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "trial-1-thermal",
+      "trial": "1",
+      "scenario": "trial-1-thermal.json",
+      "size_bytes": 10322,
+      "sha256": "f4804a0595d1a68b92719c557b02422010ea74fae039f0509cd07ee9c096bbea",
+      "days": 80
+    },
+    {
+      "case_id": "trial-1a-thermal",
+      "trial": "1a",
+      "scenario": "trial-1a-thermal.json",
+      "size_bytes": 9496,
+      "sha256": "84f89f973ba8d1703d353edde1d1bf6431f0a26e320c2facc9f6ca58ead70e50",
+      "days": 73
+    },
+    {
+      "case_id": "trial-2-thermal",
+      "trial": "2",
+      "scenario": "trial-2-thermal.json",
+      "size_bytes": 7752,
+      "sha256": "fd74fd6301d942deae35a66c22796bc2a78ca7586f509612e04acb98f6a71402",
+      "days": 56
+    },
+    {
+      "case_id": "trial-2a-thermal",
+      "trial": "2a",
+      "scenario": "trial-2a-thermal.json",
+      "size_bytes": 7273,
+      "sha256": "e9a9fd65ff3949db4e831b88873b932b7d23864815e2a27882ce593dec384374",
+      "days": 52
+    },
+    {
+      "case_id": "trial-2a-nominal-light-parity",
+      "trial": "2a",
+      "scenario": "trial-2a-nominal-light-parity.json",
+      "size_bytes": 23177,
+      "sha256": "ff1409d403696292464e8c26d9cbb9e1f8d8588f6ff68c6dd5fe01d8a7e94502",
+      "days": 52
+    },
+    {
+      "case_id": "trial-3-thermal",
+      "trial": "3",
+      "scenario": "trial-3-thermal.json",
+      "size_bytes": 7776,
+      "sha256": "56b49a70cebc44918e876af26f7b35a5053dcd7aad6a15fa7bd780e027bfafc7",
+      "days": 56
+    },
+    {
+      "case_id": "trial-3a-thermal",
+      "trial": "3a",
+      "scenario": "trial-3a-thermal.json",
+      "size_bytes": 8017,
+      "sha256": "0fd268751a287a04fa66e0f712efb5ea6be179fa0066abc3e623ee1708dc899d",
+      "days": 58
+    },
+    {
+      "case_id": "trial-4-thermal",
+      "trial": "4",
+      "scenario": "trial-4-thermal.json",
+      "size_bytes": 13413,
+      "sha256": "d2efd29d9e2f4b12dab40bdb378aac09a2e62f2682db6912849b1eb181a41bf9",
+      "days": 104
+    }
+  ]
+}

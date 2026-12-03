@@ -1,0 +1,281 @@
+{
+  "build": {
+    "compiler": "msvc 19.51.36263.0",
+    "configuration": "Release",
+    "files": [
+      {
+        "path": "cropsim.exe",
+        "sha256": "7c78d635b801a94f26dadc693c38de38ea228300a7a8782e74e92ce472e37508",
+        "size_bytes": 2978816
+      },
+      {
+        "path": "cropsim_native.dll",
+        "sha256": "17e949683bd1b9996f3f9534708b1536542f8fa32c99612f4c0c5f665b1c58fb",
+        "size_bytes": 1925120
+      }
+    ],
+    "git_dirty": false,
+    "reported_git_hash": "93eee1d7aa49",
+    "source_candidate": "1ebefa5b59a7a69f8a863a74ece26a0d591f7b5e",
+    "source_revision": "93eee1d7aa49cd5258d836703181a02275f51895"
+  },
+  "build_id": "msvc",
+  "inputs": [
+    {
+      "path": "inputs/tomato/tomato.yaml",
+      "sha256": "ae0d9cdfbfb6d9ec2fa64dfb16476f9d90b19ad18f1b4b6cada58614f09b8c07",
+      "size_bytes": 41022,
+      "source_path": "data/crops/tomato/tomato.yaml"
+    },
+    {
+      "path": "inputs/tomato/paramsets/rx958_managed_reference.yaml",
+      "sha256": "508610b07bf74c9037496df63a93c80572ad7b630d2b56415290966eab278a11",
+      "size_bytes": 3437,
+      "source_path": "data/crops/tomato/paramsets/rx958_managed_reference.yaml"
+    }
+  ],
+  "native_version": {
+    "abi": "0.1",
+    "build_type": "Release",
+    "compiler": "msvc 19.51.36263.0",
+    "core_version": "0.1.0",
+    "cxx_standard": 202002,
+    "features": {
+      "asan": false,
+      "embree": true,
+      "laszip": true,
+      "tracy": false
+    },
+    "git_dirty": false,
+    "git_hash": "93eee1d7aa49",
+    "schemas": {
+      "crop_template": "0.3"
+    },
+    "toolchain": "msvc"
+  },
+  "purpose": "native operator parity without empirical observations",
+  "recipe_sha256": "201caef515ba2a981767942894a6e19489d153b749e0f2f7952b7acd1c1cd2ce",
+  "runs": {
+    "B": {
+      "bundle": {
+        "path": "B.bundle.json",
+        "sha256": "07e18fd64803d991aa5521f0460bf053470ea6d7445f37ab758476b22b65104e",
+        "size_bytes": 13920762
+      },
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "B.scenario.json",
+        "--days",
+        "160",
+        "--out",
+        "B.bundle.json",
+        "--threads",
+        "1"
+      ],
+      "scenario": {
+        "path": "B.scenario.json",
+        "sha256": "c4439f26201dff9698866a6c6546d0f87723473181e826c67da8f373823b5075",
+        "size_bytes": 356
+      },
+      "stderr": {
+        "path": "B.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "stdout": {
+        "path": "B.stdout.json",
+        "sha256": "a506ca5e08a50d09df8b9e2f7b7044998c20c41a5c3b45bb388bb35464ed6662",
+        "size_bytes": 125335
+      },
+      "wall_seconds": 0.39364179997937754
+    },
+    "F": {
+      "bundle": {
+        "path": "F.bundle.json",
+        "sha256": "8298f5a598883cf29a2eb0d6eda56902b640faefa4753b72d2cdbc096ea583b8",
+        "size_bytes": 16769385
+      },
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "F.scenario.json",
+        "--days",
+        "160",
+        "--out",
+        "F.bundle.json",
+        "--threads",
+        "1"
+      ],
+      "scenario": {
+        "path": "F.scenario.json",
+        "sha256": "ba442322b7fbb77484e58888ac14727e94cdd4f5d66413d17b10d40c97b45776",
+        "size_bytes": 356
+      },
+      "stderr": {
+        "path": "F.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "stdout": {
+        "path": "F.stdout.json",
+        "sha256": "6124bf1988cc1c6f6f8df23e2f57b62f98b937f58b28e01aafb571cb69f3fb62",
+        "size_bytes": 145239
+      },
+      "wall_seconds": 0.4557809999969322
+    },
+    "S": {
+      "bundle": {
+        "path": "S.bundle.json",
+        "sha256": "40b273d9e9b50286ec0321750170d645f4d54019bf35d550c4b3e29771c84035",
+        "size_bytes": 14116197
+      },
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "S.scenario.json",
+        "--days",
+        "160",
+        "--out",
+        "S.bundle.json",
+        "--threads",
+        "1"
+      ],
+      "scenario": {
+        "path": "S.scenario.json",
+        "sha256": "8c1fe7413ee826da85c9e2ec497c4a1973aaf7ff89837c5bff10145fc3ff8320",
+        "size_bytes": 356
+      },
+      "stderr": {
+        "path": "S.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "stdout": {
+        "path": "S.stdout.json",
+        "sha256": "b8130e83624ef6912818c4f1e0ed11401c25bf322376a5731155d01c642288dd",
+        "size_bytes": 127897
+      },
+      "wall_seconds": 0.38680639999802224
+    }
+  },
+  "schema_version": 1,
+  "version_stderr": {
+    "path": "version.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  "version_stdout": {
+    "path": "version.json",
+    "sha256": "163f181a5b515433ce867d718fba6850e026b263f65a92f8f926c939541b38e3",
+    "size_bytes": 375
+  },
+  "version_wall_seconds": 0.02682909998111427,
+  "witnesses": {
+    "B": {
+      "distinct_ripe_organ_ids": 49,
+      "first_harvest_day": 114,
+      "first_harvested_fruit": {
+        "day": 114,
+        "dry_mass_g": 4.2,
+        "harvested": true,
+        "mass_g": 75.0,
+        "maturity": 1.0,
+        "organ_id": 55,
+        "radius_m": 0.026
+      },
+      "first_ripe_fruit": {
+        "day": 113,
+        "dry_mass_g": 4.2,
+        "harvested": false,
+        "mass_g": 75.0,
+        "maturity": 0.9999999999999989,
+        "organ_id": 55,
+        "radius_m": 0.026
+      },
+      "fruit_dry_matter_fraction": 0.056,
+      "fruit_mass_g": 75.0,
+      "fruit_radius_m": 0.026,
+      "max_abs_dry_mass_error_g": 0.0,
+      "positive_fruit_frame_rows": 5243,
+      "positive_uncapped_rows": 3871,
+      "ripe_dmc_max_pct": 5.6,
+      "ripe_dmc_min_pct": 5.6,
+      "ripe_fruit_frame_rows": 1372
+    },
+    "F": {
+      "distinct_ripe_organ_ids": 49,
+      "first_harvest_day": 114,
+      "first_harvested_fruit": {
+        "day": 114,
+        "dry_mass_g": 4.2,
+        "harvested": true,
+        "mass_g": 75.0,
+        "maturity": 1.0,
+        "organ_id": 82,
+        "radius_m": 0.026
+      },
+      "first_ripe_fruit": {
+        "day": 113,
+        "dry_mass_g": 4.2,
+        "harvested": false,
+        "mass_g": 75.0,
+        "maturity": 0.9999999999999989,
+        "organ_id": 82,
+        "radius_m": 0.026
+      },
+      "fruit_dry_matter_fraction": 0.056,
+      "fruit_mass_g": 75.0,
+      "fruit_radius_m": 0.026,
+      "max_abs_dry_mass_error_g": 0.0,
+      "positive_fruit_frame_rows": 5243,
+      "positive_uncapped_rows": 3871,
+      "ripe_dmc_max_pct": 5.6,
+      "ripe_dmc_min_pct": 5.6,
+      "ripe_fruit_frame_rows": 1372
+    },
+    "S": {
+      "distinct_ripe_organ_ids": 49,
+      "first_harvest_day": 114,
+      "first_harvested_fruit": {
+        "day": 114,
+        "dry_mass_g": 0.31661983595903065,
+        "harvested": true,
+        "mass_g": 5.6539256421255475,
+        "maturity": 1.0,
+        "organ_id": 55,
+        "radius_m": 0.010983387120667204
+      },
+      "first_ripe_fruit": {
+        "day": 113,
+        "dry_mass_g": 0.31067615114581293,
+        "harvested": false,
+        "mass_g": 5.547788413318088,
+        "maturity": 0.9999999999999989,
+        "organ_id": 55,
+        "radius_m": 0.010914224679705244
+      },
+      "first_uncapped_fruit": {
+        "day": 55,
+        "dry_mass_g": 0.0035787495313542284,
+        "harvested": false,
+        "mass_g": 0.06390624163132551,
+        "maturity": 0.01694915254237288,
+        "organ_id": 55,
+        "radius_m": 0.0024649078384844335
+      },
+      "fruit_dry_matter_fraction": 0.056,
+      "fruit_mass_g": 75.0,
+      "fruit_radius_m": 0.026,
+      "max_abs_dry_mass_error_g": 2.7755575615628914e-17,
+      "max_abs_radius_error_m": 0.0,
+      "max_positive_fruit_mass_g": 8.609683390866953,
+      "min_positive_fruit_mass_g": 9.73852696843164e-05,
+      "positive_fruit_frame_rows": 5243,
+      "positive_uncapped_rows": 5243,
+      "ripe_dmc_max_pct": 5.6000000000000005,
+      "ripe_dmc_min_pct": 5.6,
+      "ripe_fruit_frame_rows": 1372
+    }
+  }
+}

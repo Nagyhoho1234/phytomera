@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "dataset_doi": "10.17632/9hyv69sm82.1",
+  "source": "Mendeley_9hyv69sm82-1.zip",
+  "member_suffix": "Plant/2020/Fruit_2020.xlsx",
+  "dictionary_suffix": "Plant/2020/Info.xlsx",
+  "sheet": "Data",
+  "header": ["Date", "DAA", "Zone", "Fruit", "Measurement", "Diameter", "Fresh weight", "Dry weight", "FW", "DW"],
+  "calendar": "Excel 1900 serial days",
+  "measurements": {
+    "Diameter": "maximum diameter in mm per fruit",
+    "Fresh weight": "reported fresh weight in g per fruit",
+    "Dry weight": "reported total dry weight in g per fruit"
+  },
+  "group_key": ["cohort", "date"],
+  "destructive_sample_key": ["date", "daa", "zone", "truss_position", "sampling_number"],
+  "groups": [
+    ["summer", "reference", "2020-06-22", 14, 24, 0],
+    ["summer", "reference", "2020-06-29", 21, 24, 12],
+    ["summer", "reference", "2020-07-06", 28, 24, 12],
+    ["summer", "reference", "2020-07-13", 35, 24, 12],
+    ["summer", "reference", "2020-07-20", 42, 24, 12],
+    ["summer", "reference", "2020-07-27", 49, 24, 0],
+    ["summer", "reference", "2020-08-03", 56, 24, 12],
+    ["summer", "reference", "2020-08-10", 63, 24, 12],
+    ["summer", "reference", "2020-08-17", 70, 24, 10],
+    ["fall", "holdout", "2020-09-18", 17, 24, 12],
+    ["fall", "holdout", "2020-09-25", 24, 24, 12],
+    ["fall", "holdout", "2020-09-29", 28, 24, 12],
+    ["fall", "holdout", "2020-10-05", 34, 22, 12],
+    ["fall", "holdout", "2020-10-15", 44, 24, 12],
+    ["fall", "holdout", "2020-10-22", 51, 24, 12],
+    ["fall", "holdout", "2020-10-29", 58, 23, 12],
+    ["fall", "holdout", "2020-11-05", 65, 24, 0],
+    ["fall", "holdout", "2020-11-12", 72, 24, 0]
+  ]
+}

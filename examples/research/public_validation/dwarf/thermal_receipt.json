@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "build": {
+    "compiler": "msvc 19.51.36263.0",
+    "configuration": "Release",
+    "source_candidate": "1ebefa5b59a7a69f8a863a74ece26a0d591f7b5e",
+    "source_revision": "93eee1d7aa49cd5258d836703181a02275f51895",
+    "reported_git_hash": "93eee1d7aa49",
+    "git_dirty": false,
+    "files": [
+      {
+        "path": "cropsim.exe",
+        "sha256": "7c78d635b801a94f26dadc693c38de38ea228300a7a8782e74e92ce472e37508",
+        "size_bytes": 2978816
+      },
+      {
+        "path": "cropsim_native.dll",
+        "sha256": "17e949683bd1b9996f3f9534708b1536542f8fa32c99612f4c0c5f665b1c58fb",
+        "size_bytes": 1925120
+      }
+    ]
+  },
+  "native_version": {
+    "abi": "0.1",
+    "build_type": "Release",
+    "compiler": "msvc 19.51.36263.0",
+    "core_version": "0.1.0",
+    "cxx_standard": 202002,
+    "features": {
+      "asan": false,
+      "embree": true,
+      "laszip": true,
+      "tracy": false
+    },
+    "git_dirty": false,
+    "git_hash": "93eee1d7aa49",
+    "schemas": {
+      "crop_template": "0.3"
+    },
+    "toolchain": "msvc"
+  },
+  "version_logs": [
+    {
+      "path": "version.stdout.json",
+      "sha256": "163f181a5b515433ce867d718fba6850e026b263f65a92f8f926c939541b38e3",
+      "size_bytes": 375
+    },
+    {
+      "path": "version.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "review_commit": "30131ee0bcaa1b74ffd8256c6a0497ffa718bc81",
+  "runs": {
+    "trial-1-thermal": {
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "trial-1-thermal.json",
+        "--days",
+        "80",
+        "--hash-every-day",
+        "--out",
+        "trial-1-thermal.csrun"
+      ],
+      "scenario": {
+        "path": "trial-1-thermal.json",
+        "sha256": "f4804a0595d1a68b92719c557b02422010ea74fae039f0509cd07ee9c096bbea",
+        "size_bytes": 10322
+      },
+      "bundle": {
+        "path": "trial-1-thermal.csrun",
+        "sha256": "3922192e3901cb357bed869e7921a2b40cf37c88d698390d13c653fc7da91ada",
+        "size_bytes": 6560906
+      },
+      "logs": [
+        {
+          "path": "trial-1-thermal.stdout.json",
+          "sha256": "fca2ea7300e78ab230e022c920f81ff67d5b839252851b1e1a867de5751eff07",
+          "size_bytes": 82166
+        },
+        {
+          "path": "trial-1-thermal.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      ]
+    },
+    "trial-1a-thermal": {
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "trial-1a-thermal.json",
+        "--days",
+        "73",
+        "--hash-every-day",
+        "--out",
+        "trial-1a-thermal.csrun"
+      ],
+      "scenario": {
+        "path": "trial-1a-thermal.json",
+        "sha256": "84f89f973ba8d1703d353edde1d1bf6431f0a26e320c2facc9f6ca58ead70e50",
+        "size_bytes": 9496
+      },
+      "bundle": {
+        "path": "trial-1a-thermal.csrun",
+        "sha256": "515337a5d4e07347bbceaae6aae24e15672bc5876498f35390fdce178685ab67",
+        "size_bytes": 5603440
+      },
+      "logs": [
+        {
+          "path": "trial-1a-thermal.stdout.json",
+          "sha256": "9dbac5f4fd4cdfa01d13746ff44fbfdf1a03dd82f3cad2f1f6e1730696898539",
+          "size_bytes": 80302
+        },
+        {
+          "path": "trial-1a-thermal.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      ]
+    },
+    "trial-2-thermal": {
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "trial-2-thermal.json",
+        "--days",
+        "56",
+        "--hash-every-day",
+        "--out",
+        "trial-2-thermal.csrun"
+      ],
+      "scenario": {
+        "path": "trial-2-thermal.json",
+        "sha256": "fd74fd6301d942deae35a66c22796bc2a78ca7586f509612e04acb98f6a71402",
+        "size_bytes": 7752
+      },
+      "bundle": {
+        "path": "trial-2-thermal.csrun",
+        "sha256": "72d749341a0fde0b23aee6af15b1a9ef82333485033810481a490af83407a110",
+        "size_bytes": 4166315
+      },
+      "logs": [
+        {
+          "path": "trial-2-thermal.stdout.json",
+          "sha256": "3f661c48f8fdee244824eb109b2f3ecd46230604fb35dc075a0fc81f7221ddcb",
+          "size_bytes": 78401
+        },
+        {
+          "path": "trial-2-thermal.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      ]
+    },
+    "trial-2a-thermal": {
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "trial-2a-thermal.json",
+        "--days",
+        "52",
+        "--hash-every-day",
+        "--out",
+        "trial-2a-thermal.csrun"
+      ],
+      "scenario": {
+        "path": "trial-2a-thermal.json",
+        "sha256": "e9a9fd65ff3949db4e831b88873b932b7d23864815e2a27882ce593dec384374",
+        "size_bytes": 7273
+      },
+      "bundle": {
+        "path": "trial-2a-thermal.csrun",
+        "sha256": "1da3f3202dff09b7bcece6987511ce04d1e1ee81e3b18f657dee448c9c1cb3eb",
+        "size_bytes": 3640582
+      },
+      "logs": [
+        {
+          "path": "trial-2a-thermal.stdout.json",
+          "sha256": "82ed4b6f08df8eecd583af051feb32b827e0d4103a462b5b34e44bfd8c1da945",
+          "size_bytes": 74362
+        },
+        {
+          "path": "trial-2a-thermal.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      ]
+    },
+    "trial-2a-nominal-light-parity": {
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "trial-2a-nominal-light-parity.json",
+        "--days",
+        "52",
+        "--hash-every-day",
+        "--out",
+        "trial-2a-nominal-light-parity.csrun"
+      ],
+      "scenario": {
+        "path": "trial-2a-nominal-light-parity.json",
+        "sha256": "ff1409d403696292464e8c26d9cbb9e1f8d8588f6ff68c6dd5fe01d8a7e94502",
+        "size_bytes": 23177
+      },
+      "bundle": {
+        "path": "trial-2a-nominal-light-parity.csrun",
+        "sha256": "8d07233ed765308e3bada389feb4650640460af490c3e8ec720fb69acffee46a",
+        "size_bytes": 7118289
+      },
+      "logs": [
+        {
+          "path": "trial-2a-nominal-light-parity.stdout.json",
+          "sha256": "944db8cb8356120e9f88969696bc378e494d889d14f810159f23c2e692bdf91c",
+          "size_bytes": 77609
+        },
+        {
+          "path": "trial-2a-nominal-light-parity.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      ]
+    },
+    "trial-3-thermal": {
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "trial-3-thermal.json",
+        "--days",
+        "56",
+        "--hash-every-day",
+        "--out",
+        "trial-3-thermal.csrun"
+      ],
+      "scenario": {
+        "path": "trial-3-thermal.json",
+        "sha256": "56b49a70cebc44918e876af26f7b35a5053dcd7aad6a15fa7bd780e027bfafc7",
+        "size_bytes": 7776
+      },
+      "bundle": {
+        "path": "trial-3-thermal.csrun",
+        "sha256": "cbe041712bb9e308f0e5c3d19db830977c0edadb72215bb73d487da47ed9cc42",
+        "size_bytes": 4472672
+      },
+      "logs": [
+        {
+          "path": "trial-3-thermal.stdout.json",
+          "sha256": "54178fd4cb2adf090bf94be125aab1705cc12698430d2dafe32132ab74fccbcc",
+          "size_bytes": 82003
+        },
+        {
+          "path": "trial-3-thermal.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      ]
+    },
+    "trial-3a-thermal": {
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "trial-3a-thermal.json",
+        "--days",
+        "58",
+        "--hash-every-day",
+        "--out",
+        "trial-3a-thermal.csrun"
+      ],
+      "scenario": {
+        "path": "trial-3a-thermal.json",
+        "sha256": "0fd268751a287a04fa66e0f712efb5ea6be179fa0066abc3e623ee1708dc899d",
+        "size_bytes": 8017
+      },
+      "bundle": {
+        "path": "trial-3a-thermal.csrun",
+        "sha256": "bc373364c4f1c104b1f669072d4636ab6758d3b87f474ad6f5a92dafe1e11b52",
+        "size_bytes": 4746278
+      },
+      "logs": [
+        {
+          "path": "trial-3a-thermal.stdout.json",
+          "sha256": "93c1c179cd01b71518260391ab7e78388101bb580c24569ca158b903b0e38098",
+          "size_bytes": 81939
+        },
+        {
+          "path": "trial-3a-thermal.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      ]
+    },
+    "trial-4-thermal": {
+      "command": [
+        "E:\\cropsim_wt\\sp-w4-controlled-tests\\out\\install\\msvc\\Release\\bin\\cropsim.exe",
+        "run",
+        "trial-4-thermal.json",
+        "--days",
+        "104",
+        "--hash-every-day",
+        "--out",
+        "trial-4-thermal.csrun"
+      ],
+      "scenario": {
+        "path": "trial-4-thermal.json",
+        "sha256": "d2efd29d9e2f4b12dab40bdb378aac09a2e62f2682db6912849b1eb181a41bf9",
+        "size_bytes": 13413
+      },
+      "bundle": {
+        "path": "trial-4-thermal.csrun",
+        "sha256": "d1fd03ed1a1d5e4b3b2e28754b63005e3f6308afbfcb1dbbdbef7cef99beab59",
+        "size_bytes": 8351136
+      },
+      "logs": [
+        {
+          "path": "trial-4-thermal.stdout.json",
+          "sha256": "f1dac290eb9786894b25539a0c0192bb77de993b5b8bca48f43cc6b606645566",
+          "size_bytes": 82209
+        },
+        {
+          "path": "trial-4-thermal.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4540 @@
+{
+  "schema_version": 1,
+  "dataset_doi": "10.4121/1ab846cb-c590-4220-9da7-f17e2217f96c.v1",
+  "counts": {
+    "csv_members": 42,
+    "cultivar_trial_series": 14,
+    "unique_climate_bytes": 7,
+    "crop_rows": 465,
+    "seedling_rows": 165,
+    "seedling_exact_groups": 82,
+    "seedling_numeric_groups": 82,
+    "post_seedling_rows": 300,
+    "post_seedling_cohorts": 50,
+    "production_rows": 200,
+    "climate_rows_including_cultivar_copies": 37214
+  },
+  "climate_byte_groups": [
+    [
+      "Dataset1_Orange/IndoorClimate_Exp2022_2219_348.csv",
+      "Dataset1_Red/IndoorClimate_Exp2022_2219_348.csv"
+    ],
+    [
+      "Dataset1a_Orange/IndoorClimate_Exp2022_2219_697.csv",
+      "Dataset1a_Red/IndoorClimate_Exp2022_2219_697.csv"
+    ],
+    [
+      "Dataset2_Orange/IndoorClimate_Exp2022_2724_348.csv",
+      "Dataset2_Red/IndoorClimate_Exp2022_2724_348.csv"
+    ],
+    [
+      "Dataset2a_Orange/IndoorClimate_Exp2022_2724_697.csv",
+      "Dataset2a_Red/IndoorClimate_Exp2022_2724_697.csv"
+    ],
+    [
+      "Dataset3_Orange/IndoorClimate_Exp2021_3225_348.csv",
+      "Dataset3_Red/IndoorClimate_Exp2021_3225_348.csv"
+    ],
+    [
+      "Dataset3a_Orange/IndoorClimate_Exp2021_3225_697.csv",
+      "Dataset3a_Red/IndoorClimate_Exp2021_3225_697.csv"
+    ],
+    [
+      "Dataset4_Orange/IndoorClimate_Exp2021_1815_488.csv",
+      "Dataset4_Red/IndoorClimate_Exp2021_1815_488.csv"
+    ]
+  ],
+  "trial_audits": {
+    "Dataset1_Orange": {
+      "series": {
+        "folder": "Dataset1_Orange",
+        "trial": "1",
+        "cultivar": "F13469B",
+        "year": 2022,
+        "chamber_year": "2022-chamber-1",
+        "source_model_role": "calibration_adaptation",
+        "nominal_dli_mol_m2_d": 17.5,
+        "nominal_ppfd_umol_m2_s": 348,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2022-03-01",
+      "stage_i_das": 14,
+      "climate": {
+        "first": "2022-03-01T00:00",
+        "last": "2022-06-22T00:00",
+        "rows": 2713,
+        "unique_timestamps": 2713,
+        "missing_hours_in_span": [],
+        "missing_fields": {},
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 113,
+        "complete_all_field_days": 113
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset1_Orange/2022-03-01/I",
+          "stage": "I",
+          "date": "2022-03-01",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            14
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1_Orange/2022-03-18/II",
+          "stage": "II",
+          "date": "2022-03-18",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            31
+          ],
+          "reported_density": [
+            "66.7"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 17,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1_Orange/2022-03-28/III",
+          "stage": "III",
+          "date": "2022-03-28",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            41
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 27,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1_Orange/2022-05-12/IV",
+          "stage": "IV",
+          "date": "2022-05-12",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            86
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 72,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1_Orange/2022-07-05/V",
+          "stage": "V",
+          "date": "2022-07-05",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            140
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 126,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 13,
+      "production_rows_inside_timestamp_span": 12,
+      "production_dates_outside_timestamp_span": [
+        "2022-06-24"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [
+          {
+            "previous_row": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:12",
+            "row": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:13",
+            "previous_kg_m2": "0.67",
+            "published_kg_m2": "0.65",
+            "change_kg_m2": "-0.02"
+          },
+          {
+            "previous_row": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:13",
+            "row": "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:14",
+            "previous_kg_m2": "0.65",
+            "published_kg_m2": "0.62",
+            "change_kg_m2": "-0.03"
+          }
+        ],
+        "positive_count_zero_fresh_yield": [
+          "Dataset1_Orange/Production_Exp2022_2219_348_Orange.csv:14"
+        ],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "percent_literal": 13
+        }
+      }
+    },
+    "Dataset1_Red": {
+      "series": {
+        "folder": "Dataset1_Red",
+        "trial": "1",
+        "cultivar": "F12414",
+        "year": 2022,
+        "chamber_year": "2022-chamber-1",
+        "source_model_role": "calibration_adaptation",
+        "nominal_dli_mol_m2_d": 17.5,
+        "nominal_ppfd_umol_m2_s": 348,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2022-03-01",
+      "stage_i_das": 14,
+      "climate": {
+        "first": "2022-03-01T00:00",
+        "last": "2022-06-22T00:00",
+        "rows": 2713,
+        "unique_timestamps": 2713,
+        "missing_hours_in_span": [],
+        "missing_fields": {},
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 113,
+        "complete_all_field_days": 113
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset1_Red/2022-03-01/I",
+          "stage": "I",
+          "date": "2022-03-01",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            14
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1_Red/2022-03-21/II",
+          "stage": "II",
+          "date": "2022-03-21",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            34
+          ],
+          "reported_density": [
+            "66.7"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 20,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1_Red/2022-04-01/III",
+          "stage": "III",
+          "date": "2022-04-01",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            45
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 31,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1_Red/2022-05-19/IV",
+          "stage": "IV",
+          "date": "2022-05-19",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            93
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 79,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1_Red/2022-07-05/V",
+          "stage": "V",
+          "date": "2022-07-05",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            140
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 126,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 12,
+      "production_rows_inside_timestamp_span": 11,
+      "production_dates_outside_timestamp_span": [
+        "2022-06-24"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 12
+        }
+      }
+    },
+    "Dataset1a_Orange": {
+      "series": {
+        "folder": "Dataset1a_Orange",
+        "trial": "1a",
+        "cultivar": "F13469B",
+        "year": 2022,
+        "chamber_year": "2022-chamber-1",
+        "source_model_role": "validation",
+        "nominal_dli_mol_m2_d": 35.1,
+        "nominal_ppfd_umol_m2_s": 697,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2022-03-01",
+      "stage_i_das": 14,
+      "climate": {
+        "first": "2022-03-01T00:00",
+        "last": "2022-06-22T00:00",
+        "rows": 2713,
+        "unique_timestamps": 2713,
+        "missing_hours_in_span": [],
+        "missing_fields": {},
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 113,
+        "complete_all_field_days": 113
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset1a_Orange/2022-03-01/I",
+          "stage": "I",
+          "date": "2022-03-01",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            14
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1a_Orange/2022-03-16/II",
+          "stage": "II",
+          "date": "2022-03-16",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            29
+          ],
+          "reported_density": [
+            "66.7"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 15,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1a_Orange/2022-03-25/III",
+          "stage": "III",
+          "date": "2022-03-25",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            38
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 24,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1a_Orange/2022-05-03/IV",
+          "stage": "IV",
+          "date": "2022-05-03",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            77
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 63,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1a_Orange/2022-07-05/V",
+          "stage": "V",
+          "date": "2022-07-05",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            140
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 126,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 15,
+      "production_rows_inside_timestamp_span": 14,
+      "production_dates_outside_timestamp_span": [
+        "2022-06-24"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [
+          {
+            "previous_row": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:8",
+            "row": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:9",
+            "previous_kg_m2": "0.71",
+            "published_kg_m2": "0.70",
+            "change_kg_m2": "-0.01"
+          },
+          {
+            "previous_row": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:15",
+            "row": "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:16",
+            "previous_kg_m2": "0.89",
+            "published_kg_m2": "0.81",
+            "change_kg_m2": "-0.08"
+          }
+        ],
+        "positive_count_zero_fresh_yield": [
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:14",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:15",
+          "Dataset1a_Orange/Production_Exp2022_2219_697_Orange.csv:16"
+        ],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 15
+        }
+      }
+    },
+    "Dataset1a_Red": {
+      "series": {
+        "folder": "Dataset1a_Red",
+        "trial": "1a",
+        "cultivar": "F12414",
+        "year": 2022,
+        "chamber_year": "2022-chamber-1",
+        "source_model_role": "validation",
+        "nominal_dli_mol_m2_d": 35.1,
+        "nominal_ppfd_umol_m2_s": 697,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2022-03-01",
+      "stage_i_das": 14,
+      "climate": {
+        "first": "2022-03-01T00:00",
+        "last": "2022-06-22T00:00",
+        "rows": 2713,
+        "unique_timestamps": 2713,
+        "missing_hours_in_span": [],
+        "missing_fields": {},
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 113,
+        "complete_all_field_days": 113
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset1a_Red/2022-03-01/I",
+          "stage": "I",
+          "date": "2022-03-01",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            14
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1a_Red/2022-03-21/II",
+          "stage": "II",
+          "date": "2022-03-21",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            34
+          ],
+          "reported_density": [
+            "66.7"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 20,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1a_Red/2022-03-30/III",
+          "stage": "III",
+          "date": "2022-03-30",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            43
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 29,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1a_Red/2022-05-12/IV",
+          "stage": "IV",
+          "date": "2022-05-12",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            86
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 72,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset1a_Red/2022-07-05/V",
+          "stage": "V",
+          "date": "2022-07-05",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            140
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 126,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 13,
+      "production_rows_inside_timestamp_span": 12,
+      "production_dates_outside_timestamp_span": [
+        "2022-06-24"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [
+          "Dataset1a_Red/Production_Exp2022_2219_697_red.csv:14"
+        ],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 13
+        }
+      }
+    },
+    "Dataset2_Orange": {
+      "series": {
+        "folder": "Dataset2_Orange",
+        "trial": "2",
+        "cultivar": "F13469B",
+        "year": 2022,
+        "chamber_year": "2022-chamber-2",
+        "source_model_role": "calibration_adaptation",
+        "nominal_dli_mol_m2_d": 17.5,
+        "nominal_ppfd_umol_m2_s": 348,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2022-03-01",
+      "stage_i_das": 14,
+      "climate": {
+        "first": "2022-03-01T00:00",
+        "last": "2022-06-01T00:00",
+        "rows": 2209,
+        "unique_timestamps": 2209,
+        "missing_hours_in_span": [],
+        "missing_fields": {},
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 92,
+        "complete_all_field_days": 92
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset2_Orange/2022-03-01/I",
+          "stage": "I",
+          "date": "2022-03-01",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            14
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2_Orange/2022-03-16/II",
+          "stage": "II",
+          "date": "2022-03-16",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            29
+          ],
+          "reported_density": [
+            "66.7"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 15,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2_Orange/2022-03-23/III",
+          "stage": "III",
+          "date": "2022-03-23",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            36
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 22,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2_Orange/2022-04-25/IV",
+          "stage": "IV",
+          "date": "2022-04-25",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            69
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 55,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2_Orange/2022-07-04/V",
+          "stage": "V",
+          "date": "2022-07-04",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            139
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 125,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 12,
+      "production_rows_inside_timestamp_span": 11,
+      "production_dates_outside_timestamp_span": [
+        "2022-06-02"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [
+          {
+            "previous_row": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:12",
+            "row": "Dataset2_Orange/Production_Exp2022_2724_348_Orange.csv:13",
+            "previous_kg_m2": "0.458",
+            "published_kg_m2": "0.449",
+            "change_kg_m2": "-0.009"
+          }
+        ],
+        "positive_count_zero_fresh_yield": [],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 12
+        }
+      }
+    },
+    "Dataset2_Red": {
+      "series": {
+        "folder": "Dataset2_Red",
+        "trial": "2",
+        "cultivar": "F12414",
+        "year": 2022,
+        "chamber_year": "2022-chamber-2",
+        "source_model_role": "calibration_adaptation",
+        "nominal_dli_mol_m2_d": 17.5,
+        "nominal_ppfd_umol_m2_s": 348,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2022-03-01",
+      "stage_i_das": 14,
+      "climate": {
+        "first": "2022-03-01T00:00",
+        "last": "2022-06-01T00:00",
+        "rows": 2209,
+        "unique_timestamps": 2209,
+        "missing_hours_in_span": [],
+        "missing_fields": {},
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 92,
+        "complete_all_field_days": 92
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset2_Red/2022-03-01/I",
+          "stage": "I",
+          "date": "2022-03-01",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            14
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2_Red/2022-03-21/II",
+          "stage": "II",
+          "date": "2022-03-21",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            34
+          ],
+          "reported_density": [
+            "66.7"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 20,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2_Red/2022-03-28/III",
+          "stage": "III",
+          "date": "2022-03-28",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            41
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 27,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2_Red/2022-04-25/IV",
+          "stage": "IV",
+          "date": "2022-04-25",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            69
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 55,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2_Red/2022-07-04/V",
+          "stage": "V",
+          "date": "2022-07-04",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            139
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 125,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 19,
+      "production_rows_inside_timestamp_span": 12,
+      "production_dates_outside_timestamp_span": [
+        "2022-06-02",
+        "2022-06-07",
+        "2022-06-09",
+        "2022-06-14",
+        "2022-06-17",
+        "2022-06-21",
+        "2022-06-24"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [
+          "Dataset2_Red/Production_Exp2022_2724_348_red.csv:15",
+          "Dataset2_Red/Production_Exp2022_2724_348_red.csv:16",
+          "Dataset2_Red/Production_Exp2022_2724_348_red.csv:17",
+          "Dataset2_Red/Production_Exp2022_2724_348_red.csv:18"
+        ],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 1,
+          "percent_literal": 18
+        }
+      }
+    },
+    "Dataset2a_Orange": {
+      "series": {
+        "folder": "Dataset2a_Orange",
+        "trial": "2a",
+        "cultivar": "F13469B",
+        "year": 2022,
+        "chamber_year": "2022-chamber-2",
+        "source_model_role": "validation",
+        "nominal_dli_mol_m2_d": 35.1,
+        "nominal_ppfd_umol_m2_s": 697,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2022-03-01",
+      "stage_i_das": 14,
+      "climate": {
+        "first": "2022-03-01T00:00",
+        "last": "2022-06-01T00:00",
+        "rows": 2209,
+        "unique_timestamps": 2209,
+        "missing_hours_in_span": [],
+        "missing_fields": {},
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 92,
+        "complete_all_field_days": 92
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset2a_Orange/2022-03-01/I",
+          "stage": "I",
+          "date": "2022-03-01",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            14
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2a_Orange/2022-03-16/II",
+          "stage": "II",
+          "date": "2022-03-16",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            29
+          ],
+          "reported_density": [
+            "66.7"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 15,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2a_Orange/2022-03-21/III",
+          "stage": "III",
+          "date": "2022-03-21",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            34
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 20,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2a_Orange/2022-04-21/IV",
+          "stage": "IV",
+          "date": "2022-04-21",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            65
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 51,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2a_Orange/2022-07-04/V",
+          "stage": "V",
+          "date": "2022-07-04",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            139
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 125,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 16,
+      "production_rows_inside_timestamp_span": 12,
+      "production_dates_outside_timestamp_span": [
+        "2022-06-02",
+        "2022-06-09",
+        "2022-06-14",
+        "2022-06-21"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 16
+        }
+      }
+    },
+    "Dataset2a_Red": {
+      "series": {
+        "folder": "Dataset2a_Red",
+        "trial": "2a",
+        "cultivar": "F12414",
+        "year": 2022,
+        "chamber_year": "2022-chamber-2",
+        "source_model_role": "validation",
+        "nominal_dli_mol_m2_d": 35.1,
+        "nominal_ppfd_umol_m2_s": 697,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2022-03-01",
+      "stage_i_das": 14,
+      "climate": {
+        "first": "2022-03-01T00:00",
+        "last": "2022-06-01T00:00",
+        "rows": 2209,
+        "unique_timestamps": 2209,
+        "missing_hours_in_span": [],
+        "missing_fields": {},
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 92,
+        "complete_all_field_days": 92
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset2a_Red/2022-03-01/I",
+          "stage": "I",
+          "date": "2022-03-01",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            14
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2a_Red/2022-03-18/II",
+          "stage": "II",
+          "date": "2022-03-18",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            31
+          ],
+          "reported_density": [
+            "66.7"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 17,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2a_Red/2022-03-25/III",
+          "stage": "III",
+          "date": "2022-03-25",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            38
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 24,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2a_Red/2022-04-21/IV",
+          "stage": "IV",
+          "date": "2022-04-21",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            65
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 51,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": true
+          }
+        },
+        {
+          "id": "Dataset2a_Red/2022-07-04/V",
+          "stage": "V",
+          "date": "2022-07-04",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            139
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 125,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 19,
+      "production_rows_inside_timestamp_span": 12,
+      "production_dates_outside_timestamp_span": [
+        "2022-06-02",
+        "2022-06-07",
+        "2022-06-09",
+        "2022-06-14",
+        "2022-06-17",
+        "2022-06-21",
+        "2022-06-24"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [
+          {
+            "previous_row": "Dataset2a_Red/Production_Exp2022_2724_697_red.csv:19",
+            "row": "Dataset2a_Red/Production_Exp2022_2724_697_red.csv:20",
+            "previous_kg_m2": "0.66",
+            "published_kg_m2": "0.64",
+            "change_kg_m2": "-0.02"
+          }
+        ],
+        "positive_count_zero_fresh_yield": [],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 19
+        }
+      }
+    },
+    "Dataset3_Orange": {
+      "series": {
+        "folder": "Dataset3_Orange",
+        "trial": "3",
+        "cultivar": "F13469B",
+        "year": 2021,
+        "chamber_year": "2021-chamber-1",
+        "source_model_role": "calibration_adaptation",
+        "nominal_dli_mol_m2_d": 17.5,
+        "nominal_ppfd_umol_m2_s": 348,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2021-02-17",
+      "stage_i_das": 16,
+      "climate": {
+        "first": "2021-02-15T00:00",
+        "last": "2021-06-05T00:00",
+        "rows": 2641,
+        "unique_timestamps": 2641,
+        "missing_hours_in_span": [],
+        "missing_fields": {
+          "CO2air (ppm)": 21
+        },
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 110,
+        "complete_all_field_days": 108
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset3_Orange/2021-02-17/I",
+          "stage": "I",
+          "date": "2021-02-17",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            16
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3_Orange/2021-03-08/III",
+          "stage": "III",
+          "date": "2021-03-08",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            35
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 19,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3_Orange/2021-04-09/IV",
+          "stage": "IV",
+          "date": "2021-04-09",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            67
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 51,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3_Orange/2021-06-11/V",
+          "stage": "V",
+          "date": "2021-06-11",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            130
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 114,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 13,
+      "production_rows_inside_timestamp_span": 13,
+      "production_dates_outside_timestamp_span": [],
+      "production_audit": {
+        "cumulative_dry_declines": [
+          {
+            "previous_row": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:4",
+            "row": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:5",
+            "previous_kg_m2": "0.099912",
+            "published_kg_m2": "0.09409",
+            "change_kg_m2": "-0.005822"
+          },
+          {
+            "previous_row": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:12",
+            "row": "Dataset3_Orange/Production_Exp2021_3225_348_Orange.csv:13",
+            "previous_kg_m2": "0.220242",
+            "published_kg_m2": "0.201749",
+            "change_kg_m2": "-0.018493"
+          }
+        ],
+        "positive_count_zero_fresh_yield": [],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 13
+        }
+      }
+    },
+    "Dataset3_Red": {
+      "series": {
+        "folder": "Dataset3_Red",
+        "trial": "3",
+        "cultivar": "F12414",
+        "year": 2021,
+        "chamber_year": "2021-chamber-1",
+        "source_model_role": "calibration_adaptation",
+        "nominal_dli_mol_m2_d": 17.5,
+        "nominal_ppfd_umol_m2_s": 348,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2021-02-17",
+      "stage_i_das": 16,
+      "climate": {
+        "first": "2021-02-15T00:00",
+        "last": "2021-06-05T00:00",
+        "rows": 2641,
+        "unique_timestamps": 2641,
+        "missing_hours_in_span": [],
+        "missing_fields": {
+          "CO2air (ppm)": 21
+        },
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 110,
+        "complete_all_field_days": 108
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset3_Red/2021-02-17/I",
+          "stage": "I",
+          "date": "2021-02-17",
+          "sample_rows": 11,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "reported_das": [
+            16
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3_Red/2021-03-12/III",
+          "stage": "III",
+          "date": "2021-03-12",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            39
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 23,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3_Red/2021-04-13/IV",
+          "stage": "IV",
+          "date": "2021-04-13",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            71
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 55,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3_Red/2021-06-10/V",
+          "stage": "V",
+          "date": "2021-06-10",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            129
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 113,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 16,
+      "production_rows_inside_timestamp_span": 15,
+      "production_dates_outside_timestamp_span": [
+        "2021-06-07"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 16
+        }
+      }
+    },
+    "Dataset3a_Orange": {
+      "series": {
+        "folder": "Dataset3a_Orange",
+        "trial": "3a",
+        "cultivar": "F13469B",
+        "year": 2021,
+        "chamber_year": "2021-chamber-1",
+        "source_model_role": "validation",
+        "nominal_dli_mol_m2_d": 35.1,
+        "nominal_ppfd_umol_m2_s": 697,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2021-02-17",
+      "stage_i_das": 16,
+      "climate": {
+        "first": "2021-02-15T00:00",
+        "last": "2021-06-05T00:00",
+        "rows": 2641,
+        "unique_timestamps": 2641,
+        "missing_hours_in_span": [],
+        "missing_fields": {
+          "CO2air (ppm)": 21
+        },
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 110,
+        "complete_all_field_days": 108
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset3a_Orange/2021-02-17/I",
+          "stage": "I",
+          "date": "2021-02-17",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            16
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3a_Orange/2021-03-08/III",
+          "stage": "III",
+          "date": "2021-03-08",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            35
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 19,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3a_Orange/2021-04-15/IV",
+          "stage": "IV",
+          "date": "2021-04-15",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            73
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 57,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3a_Orange/2021-06-10/V",
+          "stage": "V",
+          "date": "2021-06-10",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            129
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 113,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 7,
+      "production_rows_inside_timestamp_span": 7,
+      "production_dates_outside_timestamp_span": [],
+      "production_audit": {
+        "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 7
+        }
+      }
+    },
+    "Dataset3a_Red": {
+      "series": {
+        "folder": "Dataset3a_Red",
+        "trial": "3a",
+        "cultivar": "F12414",
+        "year": 2021,
+        "chamber_year": "2021-chamber-1",
+        "source_model_role": "validation",
+        "nominal_dli_mol_m2_d": 35.1,
+        "nominal_ppfd_umol_m2_s": 697,
+        "nominal_photoperiod_h": 14
+      },
+      "stage_i_date_used_as_transplant": "2021-02-17",
+      "stage_i_das": 16,
+      "climate": {
+        "first": "2021-02-15T00:00",
+        "last": "2021-06-05T00:00",
+        "rows": 2641,
+        "unique_timestamps": 2641,
+        "missing_hours_in_span": [],
+        "missing_fields": {
+          "CO2air (ppm)": 21
+        },
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 110,
+        "complete_all_field_days": 108
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset3a_Red/2021-02-17/I",
+          "stage": "I",
+          "date": "2021-02-17",
+          "sample_rows": 11,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "reported_das": [
+            16
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3a_Red/2021-03-12/III",
+          "stage": "III",
+          "date": "2021-03-12",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            39
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 23,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3a_Red/2021-04-15/IV",
+          "stage": "IV",
+          "date": "2021-04-15",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            73
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 57,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset3a_Red/2021-06-10/V",
+          "stage": "V",
+          "date": "2021-06-10",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            129
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 113,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 16,
+      "production_rows_inside_timestamp_span": 15,
+      "production_dates_outside_timestamp_span": [
+        "2021-06-07"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [
+          {
+            "previous_row": "Dataset3a_Red/Production_Exp2021_3225_697_red.csv:4",
+            "row": "Dataset3a_Red/Production_Exp2021_3225_697_red.csv:5",
+            "previous_kg_m2": "0.07",
+            "published_kg_m2": "0.06",
+            "change_kg_m2": "-0.01"
+          }
+        ],
+        "positive_count_zero_fresh_yield": [
+          "Dataset3a_Red/Production_Exp2021_3225_697_red.csv:10"
+        ],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 16
+        }
+      }
+    },
+    "Dataset4_Orange": {
+      "series": {
+        "folder": "Dataset4_Orange",
+        "trial": "4",
+        "cultivar": "F13469B",
+        "year": 2021,
+        "chamber_year": "2021-chamber-2",
+        "source_model_role": "calibration_adaptation",
+        "nominal_dli_mol_m2_d": 17.5,
+        "nominal_ppfd_umol_m2_s": 488,
+        "nominal_photoperiod_h": 10
+      },
+      "stage_i_date_used_as_transplant": "2021-02-17",
+      "stage_i_das": 16,
+      "climate": {
+        "first": "2021-02-15T00:00",
+        "last": "2021-07-10T00:00",
+        "rows": 3481,
+        "unique_timestamps": 3481,
+        "missing_hours_in_span": [],
+        "missing_fields": {
+          "CO2air (ppm)": 41
+        },
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 145,
+        "complete_all_field_days": 142
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset4_Orange/2021-02-17/I",
+          "stage": "I",
+          "date": "2021-02-17",
+          "sample_rows": 12,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reported_das": [
+            16
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset4_Orange/2021-03-22/III",
+          "stage": "III",
+          "date": "2021-03-22",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            49
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 33,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset4_Orange/2021-05-20/IV",
+          "stage": "IV",
+          "date": "2021-05-20",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            108
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 92,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset4_Orange/2021-07-12/V",
+          "stage": "V",
+          "date": "2021-07-12",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            161
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 145,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 16,
+      "production_rows_inside_timestamp_span": 15,
+      "production_dates_outside_timestamp_span": [
+        "2021-07-12"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 16
+        }
+      }
+    },
+    "Dataset4_Red": {
+      "series": {
+        "folder": "Dataset4_Red",
+        "trial": "4",
+        "cultivar": "F12414",
+        "year": 2021,
+        "chamber_year": "2021-chamber-2",
+        "source_model_role": "calibration_adaptation",
+        "nominal_dli_mol_m2_d": 17.5,
+        "nominal_ppfd_umol_m2_s": 488,
+        "nominal_photoperiod_h": 10
+      },
+      "stage_i_date_used_as_transplant": "2021-02-17",
+      "stage_i_das": 16,
+      "climate": {
+        "first": "2021-02-15T00:00",
+        "last": "2021-07-10T00:00",
+        "rows": 3481,
+        "unique_timestamps": 3481,
+        "missing_hours_in_span": [],
+        "missing_fields": {
+          "CO2air (ppm)": 41
+        },
+        "duplicate_timestamps": [],
+        "complete_temperature_days": 145,
+        "complete_all_field_days": 142
+      },
+      "crop_cohorts": [
+        {
+          "id": "Dataset4_Red/2021-02-17/I",
+          "stage": "I",
+          "date": "2021-02-17",
+          "sample_rows": 11,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "reported_das": [
+            16
+          ],
+          "reported_density": [
+            "1050"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 0,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": true,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset4_Red/2021-03-30/III",
+          "stage": "III",
+          "date": "2021-03-30",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            57
+          ],
+          "reported_density": [
+            "24.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 41,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset4_Red/2021-05-31/IV",
+          "stage": "IV",
+          "date": "2021-05-31",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            119
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 103,
+            "date_inside_timestamp_span": true,
+            "temperature_complete_preceding": true,
+            "temperature_complete_including_date": true,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        },
+        {
+          "id": "Dataset4_Red/2021-07-12/V",
+          "stage": "V",
+          "date": "2021-07-12",
+          "sample_rows": 6,
+          "sample_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reported_das": [
+            161
+          ],
+          "reported_density": [
+            "16.2"
+          ],
+          "calendar_matches_das": true,
+          "coverage": {
+            "dat_from_stage_i_calendar": 145,
+            "date_inside_timestamp_span": false,
+            "temperature_complete_preceding": false,
+            "temperature_complete_including_date": false,
+            "all_fields_complete_preceding": false,
+            "all_fields_complete_including_date": false
+          }
+        }
+      ],
+      "production_rows": 13,
+      "production_rows_inside_timestamp_span": 12,
+      "production_dates_outside_timestamp_span": [
+        "2021-07-12"
+      ],
+      "production_audit": {
+        "cumulative_dry_declines": [],
+        "positive_count_zero_fresh_yield": [],
+        "duplicate_dates": {},
+        "dm_source_encodings": {
+          "bare_fraction": 13
+        }
+      }
+    }
+  },
+  "dry_component_audit": {
+    "complete_five_component_and_total_rows": 282,
+    "differences_over_0_6_g": [
+      {
+        "row": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:26",
+        "date": "2022-05-12",
+        "stage": "IV",
+        "published_g": "44",
+        "component_sum_g": "48.60",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:27",
+        "date": "2022-05-12",
+        "stage": "IV",
+        "published_g": "43.7",
+        "component_sum_g": "48.30",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:28",
+        "date": "2022-05-12",
+        "stage": "IV",
+        "published_g": "43.7",
+        "component_sum_g": "48.30",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:29",
+        "date": "2022-05-12",
+        "stage": "IV",
+        "published_g": "38",
+        "component_sum_g": "42.60",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:30",
+        "date": "2022-05-12",
+        "stage": "IV",
+        "published_g": "42.9",
+        "component_sum_g": "47.50",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:31",
+        "date": "2022-05-12",
+        "stage": "IV",
+        "published_g": "32.7",
+        "component_sum_g": "37.30",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:27",
+        "date": "2022-05-19",
+        "stage": "IV",
+        "published_g": "59.6",
+        "component_sum_g": "64.20",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:28",
+        "date": "2022-05-19",
+        "stage": "IV",
+        "published_g": "45.9",
+        "component_sum_g": "50.50",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:29",
+        "date": "2022-05-19",
+        "stage": "IV",
+        "published_g": "36.7",
+        "component_sum_g": "41.30",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:30",
+        "date": "2022-05-19",
+        "stage": "IV",
+        "published_g": "34.5",
+        "component_sum_g": "39.10",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:31",
+        "date": "2022-05-19",
+        "stage": "IV",
+        "published_g": "39.2",
+        "component_sum_g": "43.80",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:32",
+        "date": "2022-05-19",
+        "stage": "IV",
+        "published_g": "36.6",
+        "component_sum_g": "41.20",
+        "published_minus_components_g": "-4.60"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:33",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "36.45",
+        "component_sum_g": "37.70",
+        "published_minus_components_g": "-1.25"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:34",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "30.85",
+        "component_sum_g": "31.60",
+        "published_minus_components_g": "-0.75"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:35",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "17.15",
+        "component_sum_g": "18.80",
+        "published_minus_components_g": "-1.65"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:36",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "25.45",
+        "component_sum_g": "26.60",
+        "published_minus_components_g": "-1.15"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:37",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "32.35",
+        "component_sum_g": "47.30",
+        "published_minus_components_g": "-14.95"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:38",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "21.05",
+        "component_sum_g": "22.10",
+        "published_minus_components_g": "-1.05"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:32",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "66.25",
+        "component_sum_g": "67.90",
+        "published_minus_components_g": "-1.65"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:33",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "52.65",
+        "component_sum_g": "53.90",
+        "published_minus_components_g": "-1.25"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:34",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "45.65",
+        "component_sum_g": "46.50",
+        "published_minus_components_g": "-0.85"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:35",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "39.75",
+        "component_sum_g": "40.70",
+        "published_minus_components_g": "-0.95"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:36",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "40.55",
+        "component_sum_g": "41.50",
+        "published_minus_components_g": "-0.95"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:37",
+        "date": "2022-07-05",
+        "stage": "V",
+        "published_g": "43.75",
+        "component_sum_g": "44.60",
+        "published_minus_components_g": "-0.85"
+      },
+      {
+        "row": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:36",
+        "date": "2022-07-04",
+        "stage": "V",
+        "published_g": "43.65",
+        "component_sum_g": "45.30",
+        "published_minus_components_g": "-1.65"
+      }
+    ],
+    "negative_dry_cells": [
+      {
+        "row": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:6",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:11",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:3",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:5",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:8",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:6",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:11",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:2",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:4",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:7",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:26",
+        "column": "DW flowers (g)",
+        "value_g": "-4.60"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:27",
+        "column": "DW flowers (g)",
+        "value_g": "-4.60"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:28",
+        "column": "DW flowers (g)",
+        "value_g": "-4.60"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:29",
+        "column": "DW flowers (g)",
+        "value_g": "-4.60"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:30",
+        "column": "DW flowers (g)",
+        "value_g": "-4.60"
+      },
+      {
+        "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:31",
+        "column": "DW flowers (g)",
+        "value_g": "-4.60"
+      },
+      {
+        "row": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:6",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:11",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:2",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:4",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:7",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:6",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:11",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:28",
+        "column": "DW  ripen fruits (g)",
+        "value_g": "-13.45"
+      },
+      {
+        "row": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:2",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:4",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:7",
+        "column": "DW Whole plants calc (g)",
+        "value_g": "-0.005"
+      },
+      {
+        "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:25",
+        "column": "DW flowers (g)",
+        "value_g": "-0.1"
+      }
+    ],
+    "fruit_dry_above_paired_fresh_by_label_hypothesis": {
+      "csv_header": [
+        {
+          "row": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:27",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "2.5"
+        },
+        {
+          "row": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:28",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "2.5",
+          "dry_g": "3.1"
+        },
+        {
+          "row": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:29",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "0.1"
+        },
+        {
+          "row": "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:31",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "2.2"
+        },
+        {
+          "row": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:24",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "10.4"
+        },
+        {
+          "row": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:25",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "4.3",
+          "dry_g": "9.2"
+        },
+        {
+          "row": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:26",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "5.8",
+          "dry_g": "13.1"
+        },
+        {
+          "row": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:27",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "5.6",
+          "dry_g": "8.8"
+        },
+        {
+          "row": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:28",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "10.1",
+          "dry_g": "12.7"
+        },
+        {
+          "row": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:29",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "4.3",
+          "dry_g": "9.6"
+        },
+        {
+          "row": "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:31",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "8.0",
+          "dry_g": "11.8"
+        },
+        {
+          "row": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:21",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "0.5"
+        },
+        {
+          "row": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:22",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "1.5"
+        },
+        {
+          "row": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:23",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "1.8"
+        },
+        {
+          "row": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:24",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "0.2"
+        },
+        {
+          "row": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:26",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "1.5"
+        },
+        {
+          "row": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:27",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "0.3"
+        },
+        {
+          "row": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:28",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "0.3"
+        },
+        {
+          "row": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:32",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "0.4"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:20",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "8.9",
+          "dry_g": "9.9"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:21",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "11.5",
+          "dry_g": "12.0"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:22",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "4.5",
+          "dry_g": "10.4"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:23",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "1.8",
+          "dry_g": "2.6"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:24",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "1.4"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:25",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "7.7",
+          "dry_g": "8.7"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:26",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "3.3",
+          "dry_g": "9.4"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:27",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "3.1",
+          "dry_g": "13.3"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:28",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "14.9"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:29",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "13.3",
+          "dry_g": "15.2"
+        },
+        {
+          "row": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:30",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "1.3",
+          "dry_g": "12.7"
+        },
+        {
+          "row": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:21",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "23.5"
+        },
+        {
+          "row": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:23",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "17.4",
+          "dry_g": "25.3"
+        },
+        {
+          "row": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:24",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "25.7"
+        },
+        {
+          "row": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:25",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "18.0",
+          "dry_g": "19.1"
+        },
+        {
+          "row": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:26",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "24.5"
+        },
+        {
+          "row": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:27",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "6.0",
+          "dry_g": "7.0"
+        },
+        {
+          "row": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:28",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "8.8"
+        },
+        {
+          "row": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:29",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "11.9"
+        },
+        {
+          "row": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:30",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "7.3"
+        },
+        {
+          "row": "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:31",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "3.7",
+          "dry_g": "9.9"
+        },
+        {
+          "row": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:20",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "5.6",
+          "dry_g": "22.7"
+        },
+        {
+          "row": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:21",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "4.7",
+          "dry_g": "28.9"
+        },
+        {
+          "row": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:22",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "32.5"
+        },
+        {
+          "row": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:23",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "0.0",
+          "dry_g": "27.8"
+        },
+        {
+          "row": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:24",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "5.7",
+          "dry_g": "34.7"
+        },
+        {
+          "row": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:25",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "14.1",
+          "dry_g": "25.6"
+        },
+        {
+          "row": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:26",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "8.0",
+          "dry_g": "8.2"
+        },
+        {
+          "row": "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:30",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW  ripen fruits (g)",
+          "fresh_g": "8.0",
+          "dry_g": "9.4"
+        }
+      ],
+      "readme_swapped": [
+        {
+          "row": "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:27",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "41.57",
+          "dry_g": "41.8"
+        },
+        {
+          "row": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:27",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "11.52",
+          "dry_g": "31.8"
+        },
+        {
+          "row": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:29",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "29.81",
+          "dry_g": "37.1"
+        },
+        {
+          "row": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:37",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "6.89",
+          "dry_g": "13.8"
+        },
+        {
+          "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:26",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "35.5",
+          "dry_g": "47.7"
+        },
+        {
+          "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:28",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "41.55",
+          "dry_g": "45.2"
+        },
+        {
+          "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:34",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "13.78",
+          "dry_g": "15.9"
+        },
+        {
+          "row": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:35",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "13.91",
+          "dry_g": "15.9"
+        },
+        {
+          "row": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:32",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "12.55",
+          "dry_g": "19.7"
+        },
+        {
+          "row": "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:35",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "11.77",
+          "dry_g": "21"
+        },
+        {
+          "row": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:26",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "6.99",
+          "dry_g": "15.2"
+        },
+        {
+          "row": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:27",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "2.72",
+          "dry_g": "17.4"
+        },
+        {
+          "row": "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:29",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "9.21",
+          "dry_g": "13.6"
+        },
+        {
+          "row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:28",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "18.2",
+          "dry_g": "29.35"
+        },
+        {
+          "row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:30",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "0",
+          "dry_g": "27.45"
+        },
+        {
+          "row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:32",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "27.56",
+          "dry_g": "28.7"
+        },
+        {
+          "row": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:36",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "28.2",
+          "dry_g": "33"
+        },
+        {
+          "row": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:26",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "11.63",
+          "dry_g": "18.35"
+        },
+        {
+          "row": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:27",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "5.89",
+          "dry_g": "20.65"
+        },
+        {
+          "row": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:28",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "9.15",
+          "dry_g": "18.95"
+        },
+        {
+          "row": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:30",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "0",
+          "dry_g": "20.25"
+        },
+        {
+          "row": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:31",
+          "fresh_column": "FW ripen Fruits (g)",
+          "dry_column": "DW green Fruits (g)",
+          "fresh_g": "11.84",
+          "dry_g": "16.05"
+        }
+      ]
+    }
+  },
+  "seedling_groups": [
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:2",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:2",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:2",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:2",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:2"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:3",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:3",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:3",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:3",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:3"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:4",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:4",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:4",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:4",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:4"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:5",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:5",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:5",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:5",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:5"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:6",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:6",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:6",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:6",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:6"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:7",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:7",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:7",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:7",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:7"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:8",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:8",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:8",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:8",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:8"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:9",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:9",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:9",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:9",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:9"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:10",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:10",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:10",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:10",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:10"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:11",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:11",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:11",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:11",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:11"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:12",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:12",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:12",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:12",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:12"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:13",
+      "date": "2022-03-01",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset1_Orange/CropParameters_Exp2022_2219_348_Orange.csv:13",
+        "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:13",
+        "Dataset2_Orange/CropParameters_Exp2022_2724_348_Orange.csv:13",
+        "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:13"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:3",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:3"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:4",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:4"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:5",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:5"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:6",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:6"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:7",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:7"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:8",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:8"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:9",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:9"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:10",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:10"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:11",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:11"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:12",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:12"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:13",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:13"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:14",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1_Red/CropParameters_Exp2022_2219_348_red.csv:14"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:2",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:2",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:2",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:2"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:3",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:3",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:3",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:3"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:4",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:4",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:4",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:4"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:5",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:5",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:5",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:5"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:6",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:6",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:6",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:6"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:7",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:7",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:7",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:7"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:8",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:8",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:8",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:8"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:9",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:9",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:9",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:9"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:10",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:10",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:10",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:10"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:11",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:11",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:11",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:11"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:12",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:12",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:12",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:12"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:13",
+      "date": "2022-03-01",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:13",
+        "Dataset2_Red/CropParam_Exp2022_2724_348_red.csv:13",
+        "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:13"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:3",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:3",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:3"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:4",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:4",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:4"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:5",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:5",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:5"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:6",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:6",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:6"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:7",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:7",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:7"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:8",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:8",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:8"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:9",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:9",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:9"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:10",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:10",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:10"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:11",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:11",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:11"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:12",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:12",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:12"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:13",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:13",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:13"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:14",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset3_Orange/CropParameters_Exp2021_3225_348_Orange.csv:14",
+        "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:14"
+      ],
+      "source_roles": [
+        "calibration_adaptation",
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:3",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:3",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:3"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:4",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:4",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:4"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:5",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:5",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:5"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:6",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:6",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:6"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:7",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:7",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:7"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:8",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:8",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:8"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:9",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:9",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:9"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:10",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:10",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:10"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:11",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:11",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:11"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:12",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:12",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:12"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:13",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3_Red/CropParameters_Exp2021_3225_348_red.csv:13",
+        "Dataset4_Red/CropParameters_Exp2021_1815_488_red.csv:13"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:3",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:3"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:4",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:4"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:5",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:5"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:6",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:6"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:7",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:7"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:8",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:8"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:9",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:9"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:10",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:10"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:11",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:11"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:12",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:12"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:13",
+      "date": "2021-02-17",
+      "cultivar": "F12414",
+      "rows": [
+        "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:13"
+      ],
+      "source_roles": [
+        "validation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:3",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:3"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:4",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:4"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:5",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:5"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:6",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:6"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:7",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:7"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:8",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:8"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:9",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:9"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:10",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:10"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:11",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:11"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:12",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:12"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:13",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:13"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    },
+    {
+      "id": "seedling/Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:14",
+      "date": "2021-02-17",
+      "cultivar": "F13469B",
+      "rows": [
+        "Dataset4_Orange/CropParameters_Exp2021_1815_488_Orange.csv:14"
+      ],
+      "source_roles": [
+        "calibration_adaptation"
+      ]
+    }
+  ],
+  "source_ambiguities": [
+    "README swaps the two raw fruit class DW descriptions relative to CSV headers.",
+    "README labels cumulative PAR per square metre and CSV headers label it per plant.",
+    "Paper section 2.2.1.2 gives mid-phase density 24.9 plants/m2. Crop CSV lists 24.2 plants/m2.",
+    "Hourly climate has no explicit timezone or averaging/interval convention. Coverage is on the raw calendar."
+  ]
+}

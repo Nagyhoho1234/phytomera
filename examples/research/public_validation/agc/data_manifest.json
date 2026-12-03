@@ -1,0 +1,85 @@
+{
+  "manifest_identity": {
+    "sha256": "5799eece1061943195fe92f4e9247e9fd324c234801cf4cc6834584482995413",
+    "size_bytes": 2560
+  },
+  "manifest_path": "examples/research/public_validation/agc/inputs.json",
+  "observations": {
+    "path": "observations.json",
+    "sha256": "8f0666dc48f6f924a7710f73b3f89bacf0b8a30b698c529df3c8e5f2797444bd",
+    "size_bytes": 30162
+  },
+  "schema_version": 1,
+  "source": {
+    "archive": {
+      "path": "AutonomousGreenhouseChallenge_edition2.7z",
+      "publisher_md5": "2a0c7f3332881caef54ca8f4dc60c9a3",
+      "sha256": "b889e9ab1663fe3b8a90a3dab71d4340a6ecd49492532c43784cc82d799708ca",
+      "size_bytes": 8418715
+    },
+    "archive_url": "https://data.4tu.nl/file/8b35675d-7549-49cc-a8c3-dedec8d3f23e/12ed099a-41b1-4a1c-a7be-12b588f2e34a",
+    "cultivar": "Axiany",
+    "dataset": "Autonomous Greenhouse Challenge, Second Edition (2019)",
+    "dataset_version": 2,
+    "doi": "10.4121/uuid:88d22c60-21b3-4ea8-90db-20249a5be2a7",
+    "license": "CC0-1.0",
+    "quality_tables": {
+      "AICU": {
+        "analysis_role": "descriptive",
+        "path": "AICU/TomQuality.csv",
+        "sha256": "c3c3a4acd378713014cebebab638ecff42cca7356db26920bbc0c74c93b00800",
+        "size_bytes": 350
+      },
+      "Automatoes": {
+        "analysis_role": "descriptive",
+        "path": "Automatoes/TomQuality.csv",
+        "sha256": "455c1df31e013c8a60a7d21533f6934f5dd47b2cace110fc034abc15d76a418a",
+        "size_bytes": 348
+      },
+      "Digilog": {
+        "analysis_role": "descriptive",
+        "path": "Digilog/TomQuality.csv",
+        "sha256": "ceb23eef1e7a2498d7cd33492e28fb5b8d0a83f070ec4e8fd193c6145bdb5598",
+        "size_bytes": 349
+      },
+      "IUACAAS": {
+        "analysis_role": "descriptive",
+        "path": "IUACAAS/TomQuality.csv",
+        "sha256": "49daf76eb94383c29526913d9bfcbd68609202388bc84d443ef74d48789389d8",
+        "size_bytes": 345
+      },
+      "Reference": {
+        "analysis_role": "reserved_reference",
+        "path": "Reference/TomQuality.csv",
+        "sha256": "7f15759110c8df57efb376fa6f0808d076fbe143e436059f21b6df2243ac0978",
+        "size_bytes": 395
+      },
+      "TheAutomators": {
+        "analysis_role": "prior_external_validation",
+        "path": "TheAutomators/TomQuality.csv",
+        "sha256": "e33a39f1a15186b02e5a19e0e25c995ac0632d27f61d3398039d95748f34333c",
+        "size_bytes": 345
+      }
+    },
+    "readme": {
+      "path": "ReadMe.pdf",
+      "quality_table_physical_page": 14,
+      "sha256": "e884cc347088bac498b730eaf442ccb9593c7aa84d4f85090b1fe2927646509c",
+      "size_bytes": 733072
+    },
+    "record_url": "https://data.4tu.nl/articles/_/12764777/2",
+    "reference_context": {
+      "crop_parameters": {
+        "path": "Reference/CropParameters.csv",
+        "sha256": "a7083f3355e2a61bc84510cd25e708ca2d833a69f45009e31be1e64010ecf392",
+        "size_bytes": 704
+      },
+      "production": {
+        "path": "Reference/Production.csv",
+        "sha256": "5124bacfd527a155c7fde61762a793a3192546253e9f442b42b7583ba3a69b65",
+        "size_bytes": 1086
+      }
+    },
+    "schema_version": 1
+  }
+}

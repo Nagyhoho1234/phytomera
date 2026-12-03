@@ -1,0 +1,1050 @@
+{
+  "cultivar": "Axiany",
+  "dataset": "agc-v2-axiany",
+  "date_basis": "Excel 1900-system calendar label; no time of day assigned",
+  "grouping": "Six distinct compartment management regimes, each measured at eight dates.",
+  "observation_level": "dated compartment laboratory summary",
+  "reference_context": {
+    "harvest_denom_available": 7,
+    "plant_densities_per_m2": [
+      1.4
+    ],
+    "production_rows": 24,
+    "quality_dates_with_harvest_rows": [
+      {
+        "class_A_fruit_count": null,
+        "class_A_weight_g": 964.0,
+        "observed_on": "2020-02-19",
+        "source_line": 3
+      },
+      {
+        "class_A_fruit_count": 45.0,
+        "class_A_weight_g": 361.0,
+        "observed_on": "2020-03-04",
+        "source_line": 6
+      },
+      {
+        "class_A_fruit_count": 134.0,
+        "class_A_weight_g": 1040.0,
+        "observed_on": "2020-03-18",
+        "source_line": 9
+      },
+      {
+        "class_A_fruit_count": 313.0,
+        "class_A_weight_g": 2810.0,
+        "observed_on": "2020-04-01",
+        "source_line": 12
+      },
+      {
+        "class_A_fruit_count": 137.0,
+        "class_A_weight_g": 1308.0,
+        "observed_on": "2020-04-15",
+        "source_line": 15
+      },
+      {
+        "class_A_fruit_count": 204.0,
+        "class_A_weight_g": 2116.0,
+        "observed_on": "2020-04-29",
+        "source_line": 18
+      },
+      {
+        "class_A_fruit_count": 142.0,
+        "class_A_weight_g": 1308.0,
+        "observed_on": "2020-05-13",
+        "source_line": 21
+      },
+      {
+        "class_A_fruit_count": 103.0,
+        "class_A_weight_g": 1127.0,
+        "observed_on": "2020-05-29",
+        "source_line": 25
+      }
+    ],
+    "quality_harvest_alignment": "Calendar match only. Production fruit count and total weight concern harvested class A fruit on 10 sampled stems. Quality summaries provide no fruit IDs.",
+    "source_date_anomaly": {
+      "excel_day": 43510,
+      "note": "The date precedes the 2019–2020 trial. The source date is preserved.",
+      "observed_on": "2019-02-14",
+      "source_line": 2
+    },
+    "stem_densities_per_m2": [
+      4.0,
+      8.0
+    ]
+  },
+  "rows": [
+    {
+      "analysis_role": "descriptive",
+      "compartment": "AICU",
+      "excel_day": 43880,
+      "id": "AICU/2020-02-19",
+      "management_group": "AICU",
+      "observed_on": "2020-02-19",
+      "source_line": 2,
+      "source_path": "AICU/TomQuality.csv",
+      "values": {
+        "bite_force": 219.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 80.0,
+        "juice_pct": 67.0,
+        "mean_fruit_fresh_weight_g": 9.0,
+        "titratable_acidity": 14.5,
+        "tss_brix": 9.0
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "AICU",
+      "excel_day": 43894,
+      "id": "AICU/2020-03-04",
+      "management_group": "AICU",
+      "observed_on": "2020-03-04",
+      "source_line": 3,
+      "source_path": "AICU/TomQuality.csv",
+      "values": {
+        "bite_force": 277.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 74.0,
+        "juice_pct": 60.0,
+        "mean_fruit_fresh_weight_g": 10.1,
+        "titratable_acidity": 13.6,
+        "tss_brix": 8.3
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "AICU",
+      "excel_day": 43908,
+      "id": "AICU/2020-03-18",
+      "management_group": "AICU",
+      "observed_on": "2020-03-18",
+      "source_line": 4,
+      "source_path": "AICU/TomQuality.csv",
+      "values": {
+        "bite_force": 285.0,
+        "dry_matter_content_pct": 8.73,
+        "flavour_score": 71.0,
+        "juice_pct": 53.0,
+        "mean_fruit_fresh_weight_g": 11.4,
+        "titratable_acidity": 12.1,
+        "tss_brix": 8.3
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "AICU",
+      "excel_day": 43922,
+      "id": "AICU/2020-04-01",
+      "management_group": "AICU",
+      "observed_on": "2020-04-01",
+      "source_line": 5,
+      "source_path": "AICU/TomQuality.csv",
+      "values": {
+        "bite_force": 334.0,
+        "dry_matter_content_pct": 9.07,
+        "flavour_score": 76.0,
+        "juice_pct": 58.0,
+        "mean_fruit_fresh_weight_g": 10.0,
+        "titratable_acidity": 13.3,
+        "tss_brix": 8.9
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "AICU",
+      "excel_day": 43936,
+      "id": "AICU/2020-04-15",
+      "management_group": "AICU",
+      "observed_on": "2020-04-15",
+      "source_line": 6,
+      "source_path": "AICU/TomQuality.csv",
+      "values": {
+        "bite_force": 290.0,
+        "dry_matter_content_pct": 8.71,
+        "flavour_score": 73.0,
+        "juice_pct": 51.0,
+        "mean_fruit_fresh_weight_g": 11.0,
+        "titratable_acidity": 12.5,
+        "tss_brix": 8.9
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "AICU",
+      "excel_day": 43950,
+      "id": "AICU/2020-04-29",
+      "management_group": "AICU",
+      "observed_on": "2020-04-29",
+      "source_line": 7,
+      "source_path": "AICU/TomQuality.csv",
+      "values": {
+        "bite_force": 265.0,
+        "dry_matter_content_pct": 9.25,
+        "flavour_score": 77.0,
+        "juice_pct": 62.0,
+        "mean_fruit_fresh_weight_g": 10.3,
+        "titratable_acidity": 13.3,
+        "tss_brix": 8.9
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "AICU",
+      "excel_day": 43964,
+      "id": "AICU/2020-05-13",
+      "management_group": "AICU",
+      "observed_on": "2020-05-13",
+      "source_line": 8,
+      "source_path": "AICU/TomQuality.csv",
+      "values": {
+        "bite_force": 188.0,
+        "dry_matter_content_pct": 8.88,
+        "flavour_score": 79.0,
+        "juice_pct": 64.0,
+        "mean_fruit_fresh_weight_g": 11.13,
+        "titratable_acidity": 12.1,
+        "tss_brix": 9.13
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "AICU",
+      "excel_day": 43980,
+      "id": "AICU/2020-05-29",
+      "management_group": "AICU",
+      "observed_on": "2020-05-29",
+      "source_line": 9,
+      "source_path": "AICU/TomQuality.csv",
+      "values": {
+        "bite_force": 175.0,
+        "dry_matter_content_pct": 8.96,
+        "flavour_score": 72.0,
+        "juice_pct": 57.0,
+        "mean_fruit_fresh_weight_g": 16.8,
+        "titratable_acidity": 10.7,
+        "tss_brix": 8.1
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Automatoes",
+      "excel_day": 43880,
+      "id": "Automatoes/2020-02-19",
+      "management_group": "Automatoes",
+      "observed_on": "2020-02-19",
+      "source_line": 2,
+      "source_path": "Automatoes/TomQuality.csv",
+      "values": {
+        "bite_force": 141.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 85.0,
+        "juice_pct": 69.0,
+        "mean_fruit_fresh_weight_g": 8.8,
+        "titratable_acidity": 14.5,
+        "tss_brix": 8.6
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Automatoes",
+      "excel_day": 43894,
+      "id": "Automatoes/2020-03-04",
+      "management_group": "Automatoes",
+      "observed_on": "2020-03-04",
+      "source_line": 3,
+      "source_path": "Automatoes/TomQuality.csv",
+      "values": {
+        "bite_force": 236.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 77.0,
+        "juice_pct": 62.0,
+        "mean_fruit_fresh_weight_g": 9.03,
+        "titratable_acidity": 15.2,
+        "tss_brix": 8.6
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Automatoes",
+      "excel_day": 43908,
+      "id": "Automatoes/2020-03-18",
+      "management_group": "Automatoes",
+      "observed_on": "2020-03-18",
+      "source_line": 4,
+      "source_path": "Automatoes/TomQuality.csv",
+      "values": {
+        "bite_force": 348.0,
+        "dry_matter_content_pct": 8.86,
+        "flavour_score": 71.0,
+        "juice_pct": 55.0,
+        "mean_fruit_fresh_weight_g": 10.77,
+        "titratable_acidity": 13.3,
+        "tss_brix": 8.0
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Automatoes",
+      "excel_day": 43922,
+      "id": "Automatoes/2020-04-01",
+      "management_group": "Automatoes",
+      "observed_on": "2020-04-01",
+      "source_line": 5,
+      "source_path": "Automatoes/TomQuality.csv",
+      "values": {
+        "bite_force": 277.0,
+        "dry_matter_content_pct": 9.51,
+        "flavour_score": 78.0,
+        "juice_pct": 64.0,
+        "mean_fruit_fresh_weight_g": 9.1,
+        "titratable_acidity": 13.8,
+        "tss_brix": 8.8
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Automatoes",
+      "excel_day": 43936,
+      "id": "Automatoes/2020-04-15",
+      "management_group": "Automatoes",
+      "observed_on": "2020-04-15",
+      "source_line": 6,
+      "source_path": "Automatoes/TomQuality.csv",
+      "values": {
+        "bite_force": 237.0,
+        "dry_matter_content_pct": 9.26,
+        "flavour_score": 78.0,
+        "juice_pct": 63.0,
+        "mean_fruit_fresh_weight_g": 9.5,
+        "titratable_acidity": 14.0,
+        "tss_brix": 8.9
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Automatoes",
+      "excel_day": 43950,
+      "id": "Automatoes/2020-04-29",
+      "management_group": "Automatoes",
+      "observed_on": "2020-04-29",
+      "source_line": 7,
+      "source_path": "Automatoes/TomQuality.csv",
+      "values": {
+        "bite_force": 173.0,
+        "dry_matter_content_pct": 8.81,
+        "flavour_score": 77.0,
+        "juice_pct": 65.0,
+        "mean_fruit_fresh_weight_g": 11.4,
+        "titratable_acidity": 11.6,
+        "tss_brix": 8.6
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Automatoes",
+      "excel_day": 43964,
+      "id": "Automatoes/2020-05-13",
+      "management_group": "Automatoes",
+      "observed_on": "2020-05-13",
+      "source_line": 8,
+      "source_path": "Automatoes/TomQuality.csv",
+      "values": {
+        "bite_force": 139.0,
+        "dry_matter_content_pct": 8.66,
+        "flavour_score": 83.0,
+        "juice_pct": 65.0,
+        "mean_fruit_fresh_weight_g": 11.7,
+        "titratable_acidity": 10.5,
+        "tss_brix": 9.13
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Automatoes",
+      "excel_day": 43980,
+      "id": "Automatoes/2020-05-29",
+      "management_group": "Automatoes",
+      "observed_on": "2020-05-29",
+      "source_line": 9,
+      "source_path": "Automatoes/TomQuality.csv",
+      "values": {
+        "bite_force": 169.0,
+        "dry_matter_content_pct": 8.58,
+        "flavour_score": 68.0,
+        "juice_pct": 64.0,
+        "mean_fruit_fresh_weight_g": 13.3,
+        "titratable_acidity": 9.0,
+        "tss_brix": 7.5
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Digilog",
+      "excel_day": 43880,
+      "id": "Digilog/2020-02-19",
+      "management_group": "Digilog",
+      "observed_on": "2020-02-19",
+      "source_line": 2,
+      "source_path": "Digilog/TomQuality.csv",
+      "values": {
+        "bite_force": 193.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 78.0,
+        "juice_pct": 68.0,
+        "mean_fruit_fresh_weight_g": 9.5,
+        "titratable_acidity": 13.3,
+        "tss_brix": 8.6
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Digilog",
+      "excel_day": 43894,
+      "id": "Digilog/2020-03-04",
+      "management_group": "Digilog",
+      "observed_on": "2020-03-04",
+      "source_line": 3,
+      "source_path": "Digilog/TomQuality.csv",
+      "values": {
+        "bite_force": 193.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 78.0,
+        "juice_pct": 61.0,
+        "mean_fruit_fresh_weight_g": 9.4,
+        "titratable_acidity": 14.8,
+        "tss_brix": 8.7
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Digilog",
+      "excel_day": 43908,
+      "id": "Digilog/2020-03-18",
+      "management_group": "Digilog",
+      "observed_on": "2020-03-18",
+      "source_line": 4,
+      "source_path": "Digilog/TomQuality.csv",
+      "values": {
+        "bite_force": 317.0,
+        "dry_matter_content_pct": 8.77,
+        "flavour_score": 73.0,
+        "juice_pct": 56.0,
+        "mean_fruit_fresh_weight_g": 10.1,
+        "titratable_acidity": 13.9,
+        "tss_brix": 8.4
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Digilog",
+      "excel_day": 43922,
+      "id": "Digilog/2020-04-01",
+      "management_group": "Digilog",
+      "observed_on": "2020-04-01",
+      "source_line": 5,
+      "source_path": "Digilog/TomQuality.csv",
+      "values": {
+        "bite_force": 263.0,
+        "dry_matter_content_pct": 9.85,
+        "flavour_score": 84.0,
+        "juice_pct": 60.0,
+        "mean_fruit_fresh_weight_g": 8.8,
+        "titratable_acidity": 14.9,
+        "tss_brix": 9.9
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Digilog",
+      "excel_day": 43936,
+      "id": "Digilog/2020-04-15",
+      "management_group": "Digilog",
+      "observed_on": "2020-04-15",
+      "source_line": 6,
+      "source_path": "Digilog/TomQuality.csv",
+      "values": {
+        "bite_force": 298.0,
+        "dry_matter_content_pct": 10.21,
+        "flavour_score": 78.0,
+        "juice_pct": 55.0,
+        "mean_fruit_fresh_weight_g": 8.8,
+        "titratable_acidity": 14.0,
+        "tss_brix": 9.3
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Digilog",
+      "excel_day": 43950,
+      "id": "Digilog/2020-04-29",
+      "management_group": "Digilog",
+      "observed_on": "2020-04-29",
+      "source_line": 7,
+      "source_path": "Digilog/TomQuality.csv",
+      "values": {
+        "bite_force": 190.0,
+        "dry_matter_content_pct": 9.41,
+        "flavour_score": 80.0,
+        "juice_pct": 68.0,
+        "mean_fruit_fresh_weight_g": 10.3,
+        "titratable_acidity": 12.6,
+        "tss_brix": 9.0
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Digilog",
+      "excel_day": 43964,
+      "id": "Digilog/2020-05-13",
+      "management_group": "Digilog",
+      "observed_on": "2020-05-13",
+      "source_line": 8,
+      "source_path": "Digilog/TomQuality.csv",
+      "values": {
+        "bite_force": 148.0,
+        "dry_matter_content_pct": 9.62,
+        "flavour_score": 88.0,
+        "juice_pct": 69.0,
+        "mean_fruit_fresh_weight_g": 10.87,
+        "titratable_acidity": 12.4,
+        "tss_brix": 9.7
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "Digilog",
+      "excel_day": 43980,
+      "id": "Digilog/2020-05-29",
+      "management_group": "Digilog",
+      "observed_on": "2020-05-29",
+      "source_line": 9,
+      "source_path": "Digilog/TomQuality.csv",
+      "values": {
+        "bite_force": 182.0,
+        "dry_matter_content_pct": 8.92,
+        "flavour_score": 65.0,
+        "juice_pct": 57.0,
+        "mean_fruit_fresh_weight_g": 14.3,
+        "titratable_acidity": 9.6,
+        "tss_brix": 7.3
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "IUACAAS",
+      "excel_day": 43880,
+      "id": "IUACAAS/2020-02-19",
+      "management_group": "IUACAAS",
+      "observed_on": "2020-02-19",
+      "source_line": 2,
+      "source_path": "IUACAAS/TomQuality.csv",
+      "values": {
+        "bite_force": 177.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 74.0,
+        "juice_pct": 60.0,
+        "mean_fruit_fresh_weight_g": 9.63,
+        "titratable_acidity": 13.6,
+        "tss_brix": 8.0
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "IUACAAS",
+      "excel_day": 43894,
+      "id": "IUACAAS/2020-03-04",
+      "management_group": "IUACAAS",
+      "observed_on": "2020-03-04",
+      "source_line": 3,
+      "source_path": "IUACAAS/TomQuality.csv",
+      "values": {
+        "bite_force": 244.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 74.0,
+        "juice_pct": 62.0,
+        "mean_fruit_fresh_weight_g": 9.53,
+        "titratable_acidity": 14.9,
+        "tss_brix": 8.1
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "IUACAAS",
+      "excel_day": 43908,
+      "id": "IUACAAS/2020-03-18",
+      "management_group": "IUACAAS",
+      "observed_on": "2020-03-18",
+      "source_line": 4,
+      "source_path": "IUACAAS/TomQuality.csv",
+      "values": {
+        "bite_force": 308.0,
+        "dry_matter_content_pct": 9.28,
+        "flavour_score": 74.0,
+        "juice_pct": 57.0,
+        "mean_fruit_fresh_weight_g": 9.67,
+        "titratable_acidity": 14.4,
+        "tss_brix": 8.3
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "IUACAAS",
+      "excel_day": 43922,
+      "id": "IUACAAS/2020-04-01",
+      "management_group": "IUACAAS",
+      "observed_on": "2020-04-01",
+      "source_line": 5,
+      "source_path": "IUACAAS/TomQuality.csv",
+      "values": {
+        "bite_force": 254.0,
+        "dry_matter_content_pct": 9.28,
+        "flavour_score": 80.0,
+        "juice_pct": 58.0,
+        "mean_fruit_fresh_weight_g": 9.7,
+        "titratable_acidity": 14.3,
+        "tss_brix": 9.4
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "IUACAAS",
+      "excel_day": 43936,
+      "id": "IUACAAS/2020-04-15",
+      "management_group": "IUACAAS",
+      "observed_on": "2020-04-15",
+      "source_line": 6,
+      "source_path": "IUACAAS/TomQuality.csv",
+      "values": {
+        "bite_force": 312.0,
+        "dry_matter_content_pct": 9.09,
+        "flavour_score": 75.0,
+        "juice_pct": 50.0,
+        "mean_fruit_fresh_weight_g": 8.7,
+        "titratable_acidity": 14.6,
+        "tss_brix": 8.9
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "IUACAAS",
+      "excel_day": 43950,
+      "id": "IUACAAS/2020-04-29",
+      "management_group": "IUACAAS",
+      "observed_on": "2020-04-29",
+      "source_line": 7,
+      "source_path": "IUACAAS/TomQuality.csv",
+      "values": {
+        "bite_force": 260.0,
+        "dry_matter_content_pct": 8.76,
+        "flavour_score": 75.0,
+        "juice_pct": 64.0,
+        "mean_fruit_fresh_weight_g": 10.1,
+        "titratable_acidity": 12.6,
+        "tss_brix": 8.5
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "IUACAAS",
+      "excel_day": 43964,
+      "id": "IUACAAS/2020-05-13",
+      "management_group": "IUACAAS",
+      "observed_on": "2020-05-13",
+      "source_line": 8,
+      "source_path": "IUACAAS/TomQuality.csv",
+      "values": {
+        "bite_force": 208.0,
+        "dry_matter_content_pct": 8.36,
+        "flavour_score": 78.0,
+        "juice_pct": 63.0,
+        "mean_fruit_fresh_weight_g": 11.07,
+        "titratable_acidity": 13.3,
+        "tss_brix": 9.0
+      }
+    },
+    {
+      "analysis_role": "descriptive",
+      "compartment": "IUACAAS",
+      "excel_day": 43980,
+      "id": "IUACAAS/2020-05-29",
+      "management_group": "IUACAAS",
+      "observed_on": "2020-05-29",
+      "source_line": 9,
+      "source_path": "IUACAAS/TomQuality.csv",
+      "values": {
+        "bite_force": 232.0,
+        "dry_matter_content_pct": 9.51,
+        "flavour_score": 74.0,
+        "juice_pct": 60.0,
+        "mean_fruit_fresh_weight_g": 9.9,
+        "titratable_acidity": 14.3,
+        "tss_brix": 8.2
+      }
+    },
+    {
+      "analysis_role": "reserved_reference",
+      "compartment": "Reference",
+      "excel_day": 43880,
+      "id": "Reference/2020-02-19",
+      "management_group": "Reference",
+      "observed_on": "2020-02-19",
+      "source_line": 2,
+      "source_path": "Reference/TomQuality.csv",
+      "values": {
+        "bite_force": 187.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 74.0,
+        "juice_pct": 58.0,
+        "mean_fruit_fresh_weight_g": 7.77,
+        "titratable_acidity": 15.0,
+        "tss_brix": 7.9
+      }
+    },
+    {
+      "analysis_role": "reserved_reference",
+      "compartment": "Reference",
+      "excel_day": 43894,
+      "id": "Reference/2020-03-04",
+      "management_group": "Reference",
+      "observed_on": "2020-03-04",
+      "source_line": 3,
+      "source_path": "Reference/TomQuality.csv",
+      "values": {
+        "bite_force": 217.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 73.0,
+        "juice_pct": 63.0,
+        "mean_fruit_fresh_weight_g": 8.9,
+        "titratable_acidity": 14.4,
+        "tss_brix": 7.9
+      }
+    },
+    {
+      "analysis_role": "reserved_reference",
+      "compartment": "Reference",
+      "excel_day": 43908,
+      "id": "Reference/2020-03-18",
+      "management_group": "Reference",
+      "observed_on": "2020-03-18",
+      "source_line": 4,
+      "source_path": "Reference/TomQuality.csv",
+      "values": {
+        "bite_force": 284.0,
+        "dry_matter_content_pct": 9.59,
+        "flavour_score": 76.0,
+        "juice_pct": 55.0,
+        "mean_fruit_fresh_weight_g": 7.47,
+        "titratable_acidity": 15.8,
+        "tss_brix": 8.7
+      }
+    },
+    {
+      "analysis_role": "reserved_reference",
+      "compartment": "Reference",
+      "excel_day": 43922,
+      "id": "Reference/2020-04-01",
+      "management_group": "Reference",
+      "observed_on": "2020-04-01",
+      "source_line": 5,
+      "source_path": "Reference/TomQuality.csv",
+      "values": {
+        "bite_force": 214.0,
+        "dry_matter_content_pct": 8.79,
+        "flavour_score": 79.0,
+        "juice_pct": 62.0,
+        "mean_fruit_fresh_weight_g": 9.1,
+        "titratable_acidity": 13.4,
+        "tss_brix": 9.2
+      }
+    },
+    {
+      "analysis_role": "reserved_reference",
+      "compartment": "Reference",
+      "excel_day": 43936,
+      "id": "Reference/2020-04-15",
+      "management_group": "Reference",
+      "observed_on": "2020-04-15",
+      "source_line": 6,
+      "source_path": "Reference/TomQuality.csv",
+      "values": {
+        "bite_force": 238.0,
+        "dry_matter_content_pct": 8.74,
+        "flavour_score": 73.0,
+        "juice_pct": 58.0,
+        "mean_fruit_fresh_weight_g": 10.1,
+        "titratable_acidity": 12.1,
+        "tss_brix": 8.6
+      }
+    },
+    {
+      "analysis_role": "reserved_reference",
+      "compartment": "Reference",
+      "excel_day": 43950,
+      "id": "Reference/2020-04-29",
+      "management_group": "Reference",
+      "observed_on": "2020-04-29",
+      "source_line": 7,
+      "source_path": "Reference/TomQuality.csv",
+      "values": {
+        "bite_force": 219.0,
+        "dry_matter_content_pct": 8.14,
+        "flavour_score": 71.0,
+        "juice_pct": 62.0,
+        "mean_fruit_fresh_weight_g": 11.3,
+        "titratable_acidity": 10.7,
+        "tss_brix": 8.3
+      }
+    },
+    {
+      "analysis_role": "reserved_reference",
+      "compartment": "Reference",
+      "excel_day": 43964,
+      "id": "Reference/2020-05-13",
+      "management_group": "Reference",
+      "observed_on": "2020-05-13",
+      "source_line": 8,
+      "source_path": "Reference/TomQuality.csv",
+      "values": {
+        "bite_force": 185.0,
+        "dry_matter_content_pct": 9.32,
+        "flavour_score": 78.0,
+        "juice_pct": 67.0,
+        "mean_fruit_fresh_weight_g": 14.63,
+        "titratable_acidity": 10.9,
+        "tss_brix": 9.0
+      }
+    },
+    {
+      "analysis_role": "reserved_reference",
+      "compartment": "Reference",
+      "excel_day": 43980,
+      "id": "Reference/2020-05-29",
+      "management_group": "Reference",
+      "observed_on": "2020-05-29",
+      "source_line": 9,
+      "source_path": "Reference/TomQuality.csv",
+      "values": {
+        "bite_force": 166.0,
+        "dry_matter_content_pct": 9.47,
+        "flavour_score": 73.0,
+        "juice_pct": 59.0,
+        "mean_fruit_fresh_weight_g": 13.2,
+        "titratable_acidity": 11.0,
+        "tss_brix": 8.1
+      }
+    },
+    {
+      "analysis_role": "prior_external_validation",
+      "compartment": "TheAutomators",
+      "excel_day": 43880,
+      "id": "TheAutomators/2020-02-19",
+      "management_group": "TheAutomators",
+      "observed_on": "2020-02-19",
+      "source_line": 2,
+      "source_path": "TheAutomators/TomQuality.csv",
+      "values": {
+        "bite_force": 179.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 77.0,
+        "juice_pct": 66.0,
+        "mean_fruit_fresh_weight_g": 8.97,
+        "titratable_acidity": 14.5,
+        "tss_brix": 8.0
+      }
+    },
+    {
+      "analysis_role": "prior_external_validation",
+      "compartment": "TheAutomators",
+      "excel_day": 43894,
+      "id": "TheAutomators/2020-03-04",
+      "management_group": "TheAutomators",
+      "observed_on": "2020-03-04",
+      "source_line": 3,
+      "source_path": "TheAutomators/TomQuality.csv",
+      "values": {
+        "bite_force": 274.0,
+        "dry_matter_content_pct": null,
+        "flavour_score": 77.0,
+        "juice_pct": 63.0,
+        "mean_fruit_fresh_weight_g": 8.8,
+        "titratable_acidity": 14.5,
+        "tss_brix": 8.6
+      }
+    },
+    {
+      "analysis_role": "prior_external_validation",
+      "compartment": "TheAutomators",
+      "excel_day": 43908,
+      "id": "TheAutomators/2020-03-18",
+      "management_group": "TheAutomators",
+      "observed_on": "2020-03-18",
+      "source_line": 4,
+      "source_path": "TheAutomators/TomQuality.csv",
+      "values": {
+        "bite_force": 315.0,
+        "dry_matter_content_pct": 8.19,
+        "flavour_score": 73.0,
+        "juice_pct": 56.0,
+        "mean_fruit_fresh_weight_g": 10.0,
+        "titratable_acidity": 14.0,
+        "tss_brix": 8.4
+      }
+    },
+    {
+      "analysis_role": "prior_external_validation",
+      "compartment": "TheAutomators",
+      "excel_day": 43922,
+      "id": "TheAutomators/2020-04-01",
+      "management_group": "TheAutomators",
+      "observed_on": "2020-04-01",
+      "source_line": 5,
+      "source_path": "TheAutomators/TomQuality.csv",
+      "values": {
+        "bite_force": 382.0,
+        "dry_matter_content_pct": 9.31,
+        "flavour_score": 79.0,
+        "juice_pct": 60.0,
+        "mean_fruit_fresh_weight_g": 9.1,
+        "titratable_acidity": 14.4,
+        "tss_brix": 9.2
+      }
+    },
+    {
+      "analysis_role": "prior_external_validation",
+      "compartment": "TheAutomators",
+      "excel_day": 43936,
+      "id": "TheAutomators/2020-04-15",
+      "management_group": "TheAutomators",
+      "observed_on": "2020-04-15",
+      "source_line": 6,
+      "source_path": "TheAutomators/TomQuality.csv",
+      "values": {
+        "bite_force": 288.0,
+        "dry_matter_content_pct": 9.46,
+        "flavour_score": 80.0,
+        "juice_pct": 61.0,
+        "mean_fruit_fresh_weight_g": 8.5,
+        "titratable_acidity": 14.5,
+        "tss_brix": 9.3
+      }
+    },
+    {
+      "analysis_role": "prior_external_validation",
+      "compartment": "TheAutomators",
+      "excel_day": 43950,
+      "id": "TheAutomators/2020-04-29",
+      "management_group": "TheAutomators",
+      "observed_on": "2020-04-29",
+      "source_line": 7,
+      "source_path": "TheAutomators/TomQuality.csv",
+      "values": {
+        "bite_force": 300.0,
+        "dry_matter_content_pct": 8.75,
+        "flavour_score": 77.0,
+        "juice_pct": 61.0,
+        "mean_fruit_fresh_weight_g": 9.9,
+        "titratable_acidity": 13.0,
+        "tss_brix": 9.0
+      }
+    },
+    {
+      "analysis_role": "prior_external_validation",
+      "compartment": "TheAutomators",
+      "excel_day": 43964,
+      "id": "TheAutomators/2020-05-13",
+      "management_group": "TheAutomators",
+      "observed_on": "2020-05-13",
+      "source_line": 8,
+      "source_path": "TheAutomators/TomQuality.csv",
+      "values": {
+        "bite_force": 238.0,
+        "dry_matter_content_pct": 8.87,
+        "flavour_score": 82.0,
+        "juice_pct": 66.0,
+        "mean_fruit_fresh_weight_g": 9.97,
+        "titratable_acidity": 13.2,
+        "tss_brix": 9.6
+      }
+    },
+    {
+      "analysis_role": "prior_external_validation",
+      "compartment": "TheAutomators",
+      "excel_day": 43980,
+      "id": "TheAutomators/2020-05-29",
+      "management_group": "TheAutomators",
+      "observed_on": "2020-05-29",
+      "source_line": 9,
+      "source_path": "TheAutomators/TomQuality.csv",
+      "values": {
+        "bite_force": 201.0,
+        "dry_matter_content_pct": 9.33,
+        "flavour_score": 72.0,
+        "juice_pct": 64.0,
+        "mean_fruit_fresh_weight_g": 11.6,
+        "titratable_acidity": 11.8,
+        "tss_brix": 8.2
+      }
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "n_dates": 8,
+    "n_management_groups": 6,
+    "n_missing_by_field": {
+      "bite_force": 0,
+      "dry_matter_content_pct": 12,
+      "flavour_score": 0,
+      "juice_pct": 0,
+      "mean_fruit_fresh_weight_g": 0,
+      "titratable_acidity": 0,
+      "tss_brix": 0
+    },
+    "n_rows": 48,
+    "n_rows_by_group": {
+      "AICU": 8,
+      "Automatoes": 8,
+      "Digilog": 8,
+      "IUACAAS": 8,
+      "Reference": 8,
+      "TheAutomators": 8
+    }
+  },
+  "uncertainty": "The quality CSVs provide neither per-fruit values nor per-row sample sizes or errors.",
+  "units": {
+    "bite_force": {
+      "definition": "Fruit wall breaking force, README unit as published",
+      "source": "Bite",
+      "unit": "N"
+    },
+    "dry_matter_content_pct": {
+      "definition": "Fruit dry matter content",
+      "source": "DMC_fruit",
+      "unit": "%"
+    },
+    "flavour_score": {
+      "definition": "Calculated flavour score",
+      "source": "Flavour",
+      "unit": "score (0–100)"
+    },
+    "juice_pct": {
+      "definition": "Juice pressed from the fruit wall",
+      "source": "%Juice",
+      "unit": "%"
+    },
+    "mean_fruit_fresh_weight_g": {
+      "definition": "Average sample fruit fresh weight",
+      "source": "Weight",
+      "unit": "g/fruit"
+    },
+    "titratable_acidity": {
+      "definition": "Titratable acidity",
+      "source": "Acid",
+      "unit": "mmol H3O+/100 g"
+    },
+    "tss_brix": {
+      "definition": "Total soluble solids",
+      "source": "TSS",
+      "unit": "°Brix"
+    }
+  }
+}

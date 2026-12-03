@@ -1,0 +1,3170 @@
+{
+  "schema_version": 1,
+  "endpoint": "dwarf",
+  "contract": {
+    "path": "research/wave4/public_validation/contracts/dwarf.json",
+    "sha256": "c53bbb5d8145f3d133ba595e629e380d2d98f1c27b6bd25c5e4143bcc08addef",
+    "source_commit": "d38631169bc4399efaba2d02427eed19b6215d0b",
+    "review_commit": "30131ee0bcaa1b74ffd8256c6a0497ffa718bc81"
+  },
+  "verdict": "fail",
+  "scope": "Three conditional cultivar transfer tests on 4TU chamber measurements using unchanged native operators and measured temperature.",
+  "counts": [
+    {
+      "label": "csv_members",
+      "count": 42
+    },
+    {
+      "label": "cultivar_trial_series",
+      "count": 14
+    },
+    {
+      "label": "unique_climate_bytes",
+      "count": 7
+    },
+    {
+      "label": "crop_rows",
+      "count": 465
+    },
+    {
+      "label": "seedling_rows",
+      "count": 165
+    },
+    {
+      "label": "seedling_exact_groups",
+      "count": 82
+    },
+    {
+      "label": "seedling_numeric_groups",
+      "count": 82
+    },
+    {
+      "label": "post_seedling_rows",
+      "count": 300
+    },
+    {
+      "label": "post_seedling_cohorts",
+      "count": 50
+    },
+    {
+      "label": "production_rows",
+      "count": 200
+    },
+    {
+      "label": "climate_rows_including_cultivar_copies",
+      "count": 37214
+    },
+    {
+      "label": "dwarf_fruit_dmc held-out observations",
+      "count": 41
+    },
+    {
+      "label": "dwarf_fruit_dmc held-out observation groups",
+      "count": 6
+    },
+    {
+      "label": "dwarf_fruit_dmc excluded rows across roles",
+      "count": 28
+    },
+    {
+      "label": "dwarf_foliage_area_capacity held-out observations",
+      "count": 132
+    },
+    {
+      "label": "dwarf_foliage_area_capacity held-out observation groups",
+      "count": 22
+    },
+    {
+      "label": "dwarf_foliage_area_capacity excluded rows across roles",
+      "count": 1
+    },
+    {
+      "label": "dwarf_foliage_area_capacity held-out cohorts with fewer than three eligible conservative comparisons",
+      "count": 0
+    },
+    {
+      "label": "dwarf_standing_fruit_capacity held-out observations",
+      "count": 88
+    },
+    {
+      "label": "dwarf_standing_fruit_capacity held-out observation groups",
+      "count": 15
+    },
+    {
+      "label": "dwarf_standing_fruit_capacity excluded rows across roles",
+      "count": 103
+    },
+    {
+      "label": "dwarf_standing_fruit_capacity held-out cohorts with fewer than three eligible conservative comparisons",
+      "count": 7
+    }
+  ],
+  "metrics": [
+    {
+      "name": "DMC bias",
+      "unit": "percentage points",
+      "value": -3.971428571428572,
+      "n": 7,
+      "group": "Dataset1a_Orange"
+    },
+    {
+      "name": "DMC mae",
+      "unit": "percentage points",
+      "value": 3.971428571428572,
+      "n": 7,
+      "group": "Dataset1a_Orange"
+    },
+    {
+      "name": "DMC rmse",
+      "unit": "percentage points",
+      "value": 4.002142283470549,
+      "n": 7,
+      "group": "Dataset1a_Orange"
+    },
+    {
+      "name": "DMC bias",
+      "unit": "percentage points",
+      "value": -5.4314285714285715,
+      "n": 7,
+      "group": "Dataset1a_Red"
+    },
+    {
+      "name": "DMC mae",
+      "unit": "percentage points",
+      "value": 5.4314285714285715,
+      "n": 7,
+      "group": "Dataset1a_Red"
+    },
+    {
+      "name": "DMC rmse",
+      "unit": "percentage points",
+      "value": 5.444867176656247,
+      "n": 7,
+      "group": "Dataset1a_Red"
+    },
+    {
+      "name": "DMC bias",
+      "unit": "percentage points",
+      "value": -5.185714285714286,
+      "n": 7,
+      "group": "Dataset2a_Orange"
+    },
+    {
+      "name": "DMC mae",
+      "unit": "percentage points",
+      "value": 5.185714285714286,
+      "n": 7,
+      "group": "Dataset2a_Orange"
+    },
+    {
+      "name": "DMC rmse",
+      "unit": "percentage points",
+      "value": 5.225897052181568,
+      "n": 7,
+      "group": "Dataset2a_Orange"
+    },
+    {
+      "name": "DMC bias",
+      "unit": "percentage points",
+      "value": -5.9,
+      "n": 7,
+      "group": "Dataset2a_Red"
+    },
+    {
+      "name": "DMC mae",
+      "unit": "percentage points",
+      "value": 5.9,
+      "n": 7,
+      "group": "Dataset2a_Red"
+    },
+    {
+      "name": "DMC rmse",
+      "unit": "percentage points",
+      "value": 5.918131944649909,
+      "n": 7,
+      "group": "Dataset2a_Red"
+    },
+    {
+      "name": "DMC bias",
+      "unit": "percentage points",
+      "value": -6.2925,
+      "n": 4,
+      "group": "Dataset3a_Orange"
+    },
+    {
+      "name": "DMC mae",
+      "unit": "percentage points",
+      "value": 6.2925,
+      "n": 4,
+      "group": "Dataset3a_Orange"
+    },
+    {
+      "name": "DMC rmse",
+      "unit": "percentage points",
+      "value": 6.295730696273468,
+      "n": 4,
+      "group": "Dataset3a_Orange"
+    },
+    {
+      "name": "DMC bias",
+      "unit": "percentage points",
+      "value": -7.455555555555556,
+      "n": 9,
+      "group": "Dataset3a_Red"
+    },
+    {
+      "name": "DMC mae",
+      "unit": "percentage points",
+      "value": 7.455555555555556,
+      "n": 9,
+      "group": "Dataset3a_Red"
+    },
+    {
+      "name": "DMC rmse",
+      "unit": "percentage points",
+      "value": 7.501777567128118,
+      "n": 9,
+      "group": "Dataset3a_Red"
+    },
+    {
+      "name": "DMC equal-cohort bias",
+      "unit": "percentage points",
+      "value": -5.706104497354498,
+      "n": 6,
+      "group": "six held-out cultivar × treatment series"
+    },
+    {
+      "name": "DMC equal-cohort mae",
+      "unit": "percentage points",
+      "value": 5.706104497354498,
+      "n": 6,
+      "group": "six held-out cultivar × treatment series"
+    },
+    {
+      "name": "DMC equal-cohort rmse",
+      "unit": "percentage points",
+      "value": 5.73142445339331,
+      "n": 6,
+      "group": "six held-out cultivar × treatment series"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -88.09347799999996,
+      "n": 6,
+      "group": "Dataset1a_Orange/2022-03-16/II"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -565.622443,
+      "n": 6,
+      "group": "Dataset1a_Orange/2022-03-25/III"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -224.57909999999993,
+      "n": 6,
+      "group": "Dataset1a_Orange/2022-05-03/IV"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -1388.8208399999999,
+      "n": 6,
+      "group": "Dataset1a_Orange/2022-07-05/V"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -146.98994820000001,
+      "n": 6,
+      "group": "Dataset1a_Red/2022-03-21/II"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -765.2388019999999,
+      "n": 6,
+      "group": "Dataset1a_Red/2022-03-30/III"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -1238.7285599999998,
+      "n": 6,
+      "group": "Dataset1a_Red/2022-05-12/IV"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -586.0675199999998,
+      "n": 6,
+      "group": "Dataset1a_Red/2022-07-05/V"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -55.20656599999998,
+      "n": 6,
+      "group": "Dataset2a_Orange/2022-03-16/II"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -306.1322497,
+      "n": 6,
+      "group": "Dataset2a_Orange/2022-03-21/III"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -930.8570199999999,
+      "n": 6,
+      "group": "Dataset2a_Orange/2022-04-21/IV"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -925.7109239000001,
+      "n": 6,
+      "group": "Dataset2a_Orange/2022-07-04/V"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -57.588507250000006,
+      "n": 6,
+      "group": "Dataset2a_Red/2022-03-18/II"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -378.0713540000001,
+      "n": 6,
+      "group": "Dataset2a_Red/2022-03-25/III"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -880.9223199999999,
+      "n": 6,
+      "group": "Dataset2a_Red/2022-04-21/IV"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -156.45696544999998,
+      "n": 6,
+      "group": "Dataset2a_Red/2022-07-04/V"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -140.226375,
+      "n": 6,
+      "group": "Dataset3a_Orange/2021-03-08/III"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -1356.07242,
+      "n": 6,
+      "group": "Dataset3a_Orange/2021-04-15/IV"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -1844.9454799999999,
+      "n": 6,
+      "group": "Dataset3a_Orange/2021-06-10/V"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -222.51602899999997,
+      "n": 6,
+      "group": "Dataset3a_Red/2021-03-12/III"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -1443.72395,
+      "n": 6,
+      "group": "Dataset3a_Red/2021-04-15/IV"
+    },
+    {
+      "name": "Foliage area median observed minus capacity",
+      "unit": "cm2 per plant",
+      "value": -1547.9625499999997,
+      "n": 6,
+      "group": "Dataset3a_Red/2021-06-10/V"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": 0.0,
+      "n": 6,
+      "group": "Dataset1a_Orange/2022-03-16/II"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": 0.0,
+      "n": 6,
+      "group": "Dataset1a_Orange/2022-03-25/III"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": 27,
+      "n": 5,
+      "group": "Dataset1a_Orange/2022-05-03/IV"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": 0.0,
+      "n": 6,
+      "group": "Dataset1a_Red/2022-03-21/II"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": -3.0,
+      "n": 6,
+      "group": "Dataset1a_Red/2022-03-30/III"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": 83,
+      "n": 5,
+      "group": "Dataset1a_Red/2022-05-12/IV"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": 0.0,
+      "n": 6,
+      "group": "Dataset2a_Orange/2022-03-16/II"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": 0.0,
+      "n": 6,
+      "group": "Dataset2a_Orange/2022-03-21/III"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": 20.0,
+      "n": 6,
+      "group": "Dataset2a_Orange/2022-04-21/IV"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": 0.0,
+      "n": 6,
+      "group": "Dataset2a_Red/2022-03-18/II"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": -3.0,
+      "n": 6,
+      "group": "Dataset2a_Red/2022-03-25/III"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": 0.0,
+      "n": 6,
+      "group": "Dataset3a_Orange/2021-03-08/III"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": -59.5,
+      "n": 6,
+      "group": "Dataset3a_Orange/2021-04-15/IV"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": -3.0,
+      "n": 6,
+      "group": "Dataset3a_Red/2021-03-12/III"
+    },
+    {
+      "name": "Standing fruit median observed minus capacity",
+      "unit": "fruit per plant",
+      "value": -21.0,
+      "n": 6,
+      "group": "Dataset3a_Red/2021-04-15/IV"
+    }
+  ],
+  "residuals": [
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Orange/week-start-2022-05-02",
+      "group": "Dataset1a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 10.0,
+      "predicted": 5.6,
+      "residual": -4.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Orange/week-start-2022-05-09",
+      "group": "Dataset1a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 9.0,
+      "predicted": 5.6,
+      "residual": -3.4000000000000004
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Orange/week-start-2022-05-16",
+      "group": "Dataset1a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 9.0,
+      "predicted": 5.6,
+      "residual": -3.4000000000000004
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Orange/week-start-2022-05-23",
+      "group": "Dataset1a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 10.0,
+      "predicted": 5.6,
+      "residual": -4.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Orange/week-start-2022-05-30",
+      "group": "Dataset1a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 9.0,
+      "predicted": 5.6,
+      "residual": -3.4000000000000004
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Orange/week-start-2022-06-06",
+      "group": "Dataset1a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 10.0,
+      "predicted": 5.6,
+      "residual": -4.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Orange/week-start-2022-06-13",
+      "group": "Dataset1a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 10.0,
+      "predicted": 5.6,
+      "residual": -4.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Red/week-start-2022-05-09",
+      "group": "Dataset1a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 10.99,
+      "predicted": 5.6,
+      "residual": -5.390000000000001
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Red/week-start-2022-05-16",
+      "group": "Dataset1a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 10.32,
+      "predicted": 5.6,
+      "residual": -4.720000000000001
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Red/week-start-2022-05-23",
+      "group": "Dataset1a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.065,
+      "predicted": 5.6,
+      "residual": -5.465
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Red/week-start-2022-05-30",
+      "group": "Dataset1a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.115,
+      "predicted": 5.6,
+      "residual": -5.515000000000001
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Red/week-start-2022-06-06",
+      "group": "Dataset1a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 10.96,
+      "predicted": 5.6,
+      "residual": -5.360000000000001
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Red/week-start-2022-06-13",
+      "group": "Dataset1a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.03,
+      "predicted": 5.6,
+      "residual": -5.43
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset1a_Red/week-start-2022-06-20",
+      "group": "Dataset1a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.74,
+      "predicted": 5.6,
+      "residual": -6.140000000000001
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Orange/week-start-2022-04-18",
+      "group": "Dataset2a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.0,
+      "predicted": 5.6,
+      "residual": -5.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Orange/week-start-2022-04-25",
+      "group": "Dataset2a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.0,
+      "predicted": 5.6,
+      "residual": -5.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Orange/week-start-2022-05-02",
+      "group": "Dataset2a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 10.0,
+      "predicted": 5.6,
+      "residual": -4.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Orange/week-start-2022-05-09",
+      "group": "Dataset2a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 10.0,
+      "predicted": 5.6,
+      "residual": -4.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Orange/week-start-2022-05-16",
+      "group": "Dataset2a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 10.5,
+      "predicted": 5.6,
+      "residual": -4.9
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Orange/week-start-2022-05-23",
+      "group": "Dataset2a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 12.0,
+      "predicted": 5.6,
+      "residual": -6.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Orange/week-start-2022-05-30",
+      "group": "Dataset2a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.0,
+      "predicted": 5.6,
+      "residual": -5.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Red/week-start-2022-04-18",
+      "group": "Dataset2a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 12.0,
+      "predicted": 5.6,
+      "residual": -6.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Red/week-start-2022-04-25",
+      "group": "Dataset2a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 12.0,
+      "predicted": 5.6,
+      "residual": -6.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Red/week-start-2022-05-02",
+      "group": "Dataset2a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 12.0,
+      "predicted": 5.6,
+      "residual": -6.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Red/week-start-2022-05-09",
+      "group": "Dataset2a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.5,
+      "predicted": 5.6,
+      "residual": -5.9
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Red/week-start-2022-05-16",
+      "group": "Dataset2a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.0,
+      "predicted": 5.6,
+      "residual": -5.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Red/week-start-2022-05-23",
+      "group": "Dataset2a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.0,
+      "predicted": 5.6,
+      "residual": -5.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset2a_Red/week-start-2022-05-30",
+      "group": "Dataset2a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.0,
+      "predicted": 5.6,
+      "residual": -5.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Orange/week-start-2021-04-26",
+      "group": "Dataset3a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 12.1,
+      "predicted": 5.6,
+      "residual": -6.5
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Orange/week-start-2021-05-03",
+      "group": "Dataset3a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.98,
+      "predicted": 5.6,
+      "residual": -6.380000000000001
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Orange/week-start-2021-05-10",
+      "group": "Dataset3a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.93,
+      "predicted": 5.6,
+      "residual": -6.33
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Orange/week-start-2021-05-17",
+      "group": "Dataset3a_Orange",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.56,
+      "predicted": 5.6,
+      "residual": -5.960000000000001
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Red/week-start-2021-04-12",
+      "group": "Dataset3a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 13.0,
+      "predicted": 5.6,
+      "residual": -7.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Red/week-start-2021-04-19",
+      "group": "Dataset3a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 13.0,
+      "predicted": 5.6,
+      "residual": -7.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Red/week-start-2021-04-26",
+      "group": "Dataset3a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 11.0,
+      "predicted": 5.6,
+      "residual": -5.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Red/week-start-2021-05-03",
+      "group": "Dataset3a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 13.5,
+      "predicted": 5.6,
+      "residual": -7.9
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Red/week-start-2021-05-10",
+      "group": "Dataset3a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 13.0,
+      "predicted": 5.6,
+      "residual": -7.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Red/week-start-2021-05-17",
+      "group": "Dataset3a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 14.0,
+      "predicted": 5.6,
+      "residual": -8.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Red/week-start-2021-05-24",
+      "group": "Dataset3a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 14.0,
+      "predicted": 5.6,
+      "residual": -8.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Red/week-start-2021-05-31",
+      "group": "Dataset3a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 13.0,
+      "predicted": 5.6,
+      "residual": -7.4
+    },
+    {
+      "target": "dwarf_fruit_dmc",
+      "sample_id": "Dataset3a_Red/week-start-2021-06-07",
+      "group": "Dataset3a_Red",
+      "role": "validation",
+      "unit": "percentage points",
+      "observed": 13.0,
+      "predicted": 5.6,
+      "residual": -7.4
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:14",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 168.0,
+      "predicted": 273.686364,
+      "residual": 105.68636400000003
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:15",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 210.9,
+      "predicted": 306.26807399999996,
+      "residual": 95.36807399999995
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:16",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 164.63,
+      "predicted": 245.44888199999997,
+      "residual": 80.81888199999997
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:17",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 170.45,
+      "predicted": 273.686364,
+      "residual": 103.23636400000004
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:18",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 163.59,
+      "predicted": 230.24408400000002,
+      "residual": 66.65408400000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:19",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 195.05,
+      "predicted": 275.858478,
+      "residual": 80.80847799999998
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:20",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 533.005,
+      "predicted": 1128.413223,
+      "residual": 595.408223
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:21",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 578.165,
+      "predicted": 1184.888187,
+      "residual": 606.723187
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:22",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 505.692,
+      "predicted": 1041.528663,
+      "residual": 535.836663
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:23",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 522.623,
+      "predicted": 1134.929565,
+      "residual": 612.3065649999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:24",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 478.31,
+      "predicted": 989.397927,
+      "residual": 511.087927
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:25",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 453.642,
+      "predicted": 974.1931290000001,
+      "residual": 520.5511290000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:26",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1072.32,
+      "predicted": 1346.71068,
+      "residual": 274.39068
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:27",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1031.57,
+      "predicted": 1020.89358,
+      "residual": -10.676419999999894
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:28",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 820.58,
+      "predicted": 629.91306,
+      "residual": -190.66694000000007
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:29",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1392.21,
+      "predicted": 1889.7391799999998,
+      "residual": 497.52917999999977
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:30",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1216.19,
+      "predicted": 1563.92208,
+      "residual": 347.73208
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:31",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1302.27,
+      "predicted": 1477.0375199999999,
+      "residual": 174.76751999999988
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:32",
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 844.91,
+      "predicted": 1954.9026,
+      "residual": 1109.9926
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:33",
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1217.23,
+      "predicted": 2237.2774200000003,
+      "residual": 1020.0474200000003
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:34",
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1055.16,
+      "predicted": 1737.6912,
+      "residual": 682.5311999999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:35",
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 982.33,
+      "predicted": 2649.9790799999996,
+      "residual": 1667.6490799999997
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:36",
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1042.43,
+      "predicted": 3193.00758,
+      "residual": 2150.57758
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:37",
+      "group": "Dataset1a_Orange/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1113.06,
+      "predicted": 3388.49784,
+      "residual": 2275.43784
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:14",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 248.3680368,
+      "predicted": 367.087266,
+      "residual": 118.7192292
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:15",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 261.538153,
+      "predicted": 401.84109,
+      "residual": 140.302937
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:16",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 237.7372238,
+      "predicted": 380.11995,
+      "residual": 142.3827262
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:17",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 357.9812916,
+      "predicted": 512.6189039999999,
+      "residual": 154.6376123999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:18",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 259.8049778,
+      "predicted": 414.87377399999997,
+      "residual": 155.06879619999995
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:19",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 226.3506658,
+      "predicted": 377.947836,
+      "residual": 151.5971702
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:20",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 668.517,
+      "predicted": 1585.64322,
+      "residual": 917.1262199999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:21",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 723.041,
+      "predicted": 1542.20094,
+      "residual": 819.1599399999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:22",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 835.704,
+      "predicted": 1457.488494,
+      "residual": 621.784494
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:23",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 709.732,
+      "predicted": 1244.6213220000002,
+      "residual": 534.8893220000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:24",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 539.82,
+      "predicted": 1251.1376639999999,
+      "residual": 711.3176639999998
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:25",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 710.631,
+      "predicted": 1733.346972,
+      "residual": 1022.7159720000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:26",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1388.57,
+      "predicted": 3171.28644,
+      "residual": 1782.71644
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:27",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 900.39,
+      "predicted": 2193.8351399999997,
+      "residual": 1293.4451399999998
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:28",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1140.15,
+      "predicted": 2324.16198,
+      "residual": 1184.0119799999998
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:29",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1108.13,
+      "predicted": 2280.7197,
+      "residual": 1172.5897
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:30",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1231.54,
+      "predicted": 2693.42136,
+      "residual": 1461.8813599999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:31",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 723.67,
+      "predicted": 1585.64322,
+      "residual": 861.97322
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:32",
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1372.01,
+      "predicted": 3193.00758,
+      "residual": 1820.99758
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:33",
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 763.01,
+      "predicted": 1802.85462,
+      "residual": 1039.84462
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:34",
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1090.64,
+      "predicted": 1954.9026,
+      "residual": 864.2625999999998
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:35",
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 854.74,
+      "predicted": 1064.3358600000001,
+      "residual": 209.59586000000013
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:36",
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 626.02,
+      "predicted": 651.6342,
+      "residual": 25.614199999999983
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:37",
+      "group": "Dataset1a_Red/2022-07-05/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 691.3,
+      "predicted": 999.1724399999999,
+      "residual": 307.87244
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:14",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 188.8,
+      "predicted": 256.30945199999996,
+      "residual": 67.50945199999995
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:15",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 222.96,
+      "predicted": 293.23539,
+      "residual": 70.27538999999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:16",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 165.96,
+      "predicted": 188.973918,
+      "residual": 23.01391799999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:17",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 188.69,
+      "predicted": 228.07197,
+      "residual": 39.381969999999995
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:18",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 208.32,
+      "predicted": 286.719048,
+      "residual": 78.399048
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:19",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 217.75,
+      "predicted": 260.65368,
+      "residual": 42.90368000000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:20",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 374.5572986,
+      "predicted": 638.601516,
+      "residual": 264.0442173999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:21",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 456.4296736,
+      "predicted": 738.5187599999999,
+      "residual": 282.0890863999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:22",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 453.7896044,
+      "predicted": 766.7562419999999,
+      "residual": 312.96663759999996
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:23",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 389.9744966,
+      "predicted": 775.4446979999999,
+      "residual": 385.4702013999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:24",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 456.8327376,
+      "predicted": 810.198522,
+      "residual": 353.36578440000005
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:25",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 395.7786182,
+      "predicted": 695.0764800000001,
+      "residual": 299.2978618000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:26",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 972.948,
+      "predicted": 1737.6912,
+      "residual": 764.7432
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:27",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1069.574,
+      "predicted": 2063.5083,
+      "residual": 993.9342999999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:28",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1318.237,
+      "predicted": 2324.16198,
+      "residual": 1005.9249799999998
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:29",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1103.955,
+      "predicted": 1911.4603200000001,
+      "residual": 807.5053200000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:30",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1353.961,
+      "predicted": 2411.04654,
+      "residual": 1057.0855399999998
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:31",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1108.844,
+      "predicted": 1976.62374,
+      "residual": 867.77974
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:32",
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 923.3847199,
+      "predicted": 1346.71068,
+      "residual": 423.32596009999986
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:33",
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1030.339784,
+      "predicted": 2020.0660200000002,
+      "residual": 989.7262360000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:34",
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 834.0975173,
+      "predicted": 2020.0660200000002,
+      "residual": 1185.9685027
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:35",
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 692.1419256,
+      "predicted": 1802.85462,
+      "residual": 1110.7126944000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:36",
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 941.1590082,
+      "predicted": 1802.85462,
+      "residual": 861.6956118
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:37",
+      "group": "Dataset2a_Orange/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 792.3423622,
+      "predicted": 1368.43182,
+      "residual": 576.0894578
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:14",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 229.8587991,
+      "predicted": 293.23539,
+      "residual": 63.3765909
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:15",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 223.8222146,
+      "predicted": 306.26807399999996,
+      "residual": 82.44585939999996
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:16",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 206.3913141,
+      "predicted": 241.104654,
+      "residual": 34.71333990000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:17",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 179.415421,
+      "predicted": 208.522944,
+      "residual": 29.107522999999986
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:18",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 187.1321164,
+      "predicted": 238.93254000000002,
+      "residual": 51.800423600000016
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:19",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 199.409542,
+      "predicted": 271.51425,
+      "residual": 72.10470800000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:20",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 498.525,
+      "predicted": 884.0503980000001,
+      "residual": 385.5253980000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:21",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 496.098,
+      "predicted": 864.501372,
+      "residual": 368.40337199999993
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:22",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 530.81,
+      "predicted": 901.42731,
+      "residual": 370.6173100000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:23",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 538.151,
+      "predicted": 970.9349579999999,
+      "residual": 432.783958
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:24",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 473.863,
+      "predicted": 834.091776,
+      "residual": 360.228776
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:25",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 522.885,
+      "predicted": 918.8042220000001,
+      "residual": 395.9192220000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:26",
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1086.997,
+      "predicted": 2128.6717200000003,
+      "residual": 1041.6747200000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:27",
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1108.581,
+      "predicted": 1998.3448799999999,
+      "residual": 889.76388
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:28",
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 961.013,
+      "predicted": 1759.4123399999999,
+      "residual": 798.3993399999998
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:29",
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 980.509,
+      "predicted": 1824.57576,
+      "residual": 844.0667599999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:30",
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1317.521,
+      "predicted": 2411.04654,
+      "residual": 1093.5255399999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:31",
+      "group": "Dataset2a_Red/2022-04-21/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 952.495,
+      "predicted": 1824.57576,
+      "residual": 872.0807599999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:32",
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 625.0571664,
+      "predicted": 521.30736,
+      "residual": -103.74980640000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:33",
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 603.5489846,
+      "predicted": 564.74964,
+      "residual": -38.79934460000004
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:34",
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 604.7415627,
+      "predicted": 499.58621999999997,
+      "residual": -105.15534270000006
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:35",
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 663.1808763,
+      "predicted": 1194.6627,
+      "residual": 531.4818237000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:36",
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 722.2677031,
+      "predicted": 1585.64322,
+      "residual": 863.3755169
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:37",
+      "group": "Dataset2a_Red/2022-07-04/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 517.1323245,
+      "predicted": 868.8456,
+      "residual": 351.7132755
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:15",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 291.42,
+      "predicted": 486.55353600000007,
+      "residual": 195.13353600000005
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:16",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 245.21,
+      "predicted": 430.078572,
+      "residual": 184.868572
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:17",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 265.48,
+      "predicted": 404.01320400000003,
+      "residual": 138.533204
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:18",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 303.78,
+      "predicted": 432.250686,
+      "residual": 128.470686
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:19",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 268.61,
+      "predicted": 410.529546,
+      "residual": 141.91954599999997
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:20",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 274.2,
+      "predicted": 401.84109,
+      "residual": 127.64109000000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:21",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1150.3,
+      "predicted": 2932.3539,
+      "residual": 1782.0539
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:22",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 891.41,
+      "predicted": 2302.4408399999998,
+      "residual": 1411.03084
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:23",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 892.01,
+      "predicted": 2085.22944,
+      "residual": 1193.21944
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:24",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 871.0,
+      "predicted": 2172.114,
+      "residual": 1301.114
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:25",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 936.09,
+      "predicted": 2085.22944,
+      "residual": 1149.13944
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:26",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 986.79,
+      "predicted": 2563.09452,
+      "residual": 1576.3045200000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:27",
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1387.63,
+      "predicted": 3497.10354,
+      "residual": 2109.47354
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:28",
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 984.44,
+      "predicted": 2736.86364,
+      "residual": 1752.42364
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:29",
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1044.4,
+      "predicted": 2671.70022,
+      "residual": 1627.30022
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:30",
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 919.44,
+      "predicted": 2715.1425,
+      "residual": 1795.7024999999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:31",
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1210.62,
+      "predicted": 3345.0555600000002,
+      "residual": 2134.4355600000004
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:32",
+      "group": "Dataset3a_Orange/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1125.05,
+      "predicted": 3019.23846,
+      "residual": 1894.18846
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:14",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 457.95,
+      "predicted": 760.2399,
+      "residual": 302.28990000000005
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:15",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 450.53,
+      "predicted": 671.183226,
+      "residual": 220.65322600000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:16",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 286.39,
+      "predicted": 432.250686,
+      "residual": 145.860686
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:17",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 386.74,
+      "predicted": 588.642894,
+      "residual": 201.90289399999995
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:18",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 396.57,
+      "predicted": 629.91306,
+      "residual": 233.34305999999998
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:19",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 401.19,
+      "predicted": 625.5688319999999,
+      "residual": 224.37883199999993
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:20",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1060.33,
+      "predicted": 2389.3254,
+      "residual": 1328.9954000000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:21",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1239.28,
+      "predicted": 2780.3059200000002,
+      "residual": 1541.0259200000003
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:22",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1080.67,
+      "predicted": 2476.20996,
+      "residual": 1395.53996
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:23",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1136.35,
+      "predicted": 2628.25794,
+      "residual": 1491.90794
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:24",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 1109.88,
+      "predicted": 2823.7482,
+      "residual": 1713.8682
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:25",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 887.47,
+      "predicted": 1911.4603200000001,
+      "residual": 1023.9903200000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:26",
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 761.01,
+      "predicted": 2324.16198,
+      "residual": 1563.1519799999999
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:27",
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 789.04,
+      "predicted": 2432.76768,
+      "residual": 1643.72768
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:28",
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 813.11,
+      "predicted": 2345.88312,
+      "residual": 1532.7731199999998
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:29",
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 858.6,
+      "predicted": 2367.60426,
+      "residual": 1509.0042600000002
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:30",
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 694.15,
+      "predicted": 2020.0660200000002,
+      "residual": 1325.9160200000001
+    },
+    {
+      "target": "dwarf_foliage_area_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:31",
+      "group": "Dataset3a_Red/2021-06-10/V",
+      "role": "validation",
+      "unit": "cm2 per plant",
+      "observed": 760.27,
+      "predicted": 2345.88312,
+      "residual": 1585.61312
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:14",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:15",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:16",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:17",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:18",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:19",
+      "group": "Dataset1a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:20",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:21",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:22",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:23",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:24",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:25",
+      "group": "Dataset1a_Orange/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:26",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 69,
+      "predicted": 48,
+      "residual": -21
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:28",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 41,
+      "predicted": 48,
+      "residual": 7
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:29",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 86,
+      "predicted": 48,
+      "residual": -38
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:30",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 75,
+      "predicted": 48,
+      "residual": -27
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Orange/CropParameters_Exp2022_2219_697_Orange.csv:31",
+      "group": "Dataset1a_Orange/2022-05-03/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 82,
+      "predicted": 48,
+      "residual": -34
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:14",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:15",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:16",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:17",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:18",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:19",
+      "group": "Dataset1a_Red/2022-03-21/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:20",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:21",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:22",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:23",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:24",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:25",
+      "group": "Dataset1a_Red/2022-03-30/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:26",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 165,
+      "predicted": 58,
+      "residual": -107
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:27",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 130,
+      "predicted": 58,
+      "residual": -72
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:29",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 152,
+      "predicted": 58,
+      "residual": -94
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:30",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 141,
+      "predicted": 58,
+      "residual": -83
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset1a_Red/CropParameters_Exp2022_2219_697_red.csv:31",
+      "group": "Dataset1a_Red/2022-05-12/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 86,
+      "predicted": 58,
+      "residual": -28
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:14",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:15",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:16",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:17",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:18",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:19",
+      "group": "Dataset2a_Orange/2022-03-16/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:20",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:21",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:22",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:23",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:24",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:25",
+      "group": "Dataset2a_Orange/2022-03-21/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:26",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 56,
+      "predicted": 51,
+      "residual": -5
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:27",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 66,
+      "predicted": 51,
+      "residual": -15
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:28",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 79,
+      "predicted": 51,
+      "residual": -28
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:29",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 73,
+      "predicted": 51,
+      "residual": -22
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:30",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 70,
+      "predicted": 51,
+      "residual": -19
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Orange/CropParameters_Exp2022_2724_697_Orange.csv:31",
+      "group": "Dataset2a_Orange/2022-04-21/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 72,
+      "predicted": 51,
+      "residual": -21
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:14",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:15",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:16",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:17",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:18",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:19",
+      "group": "Dataset2a_Red/2022-03-18/II",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:20",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:21",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:22",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:23",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:24",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset2a_Red/CropParameters_Exp2022_2724_697_red.csv:25",
+      "group": "Dataset2a_Red/2022-03-25/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:15",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:16",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:17",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:18",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:19",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:20",
+      "group": "Dataset3a_Orange/2021-03-08/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 0,
+      "residual": 0
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:21",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 3,
+      "predicted": 64,
+      "residual": 61
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:22",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 5,
+      "predicted": 64,
+      "residual": 59
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:23",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 6,
+      "predicted": 64,
+      "residual": 58
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:24",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 3,
+      "predicted": 64,
+      "residual": 61
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:25",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 9,
+      "predicted": 64,
+      "residual": 55
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Orange/CropParameters_Exp2021_3225_697_Orange.csv:26",
+      "group": "Dataset3a_Orange/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 4,
+      "predicted": 64,
+      "residual": 60
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:14",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:15",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:16",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:17",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:18",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:19",
+      "group": "Dataset3a_Red/2021-03-12/III",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 0,
+      "predicted": 3,
+      "residual": 3
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:20",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 38,
+      "predicted": 64,
+      "residual": 26
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:21",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 73,
+      "predicted": 64,
+      "residual": -9
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:22",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 66,
+      "predicted": 64,
+      "residual": -2
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:23",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 19,
+      "predicted": 64,
+      "residual": 45
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:24",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 10,
+      "predicted": 64,
+      "residual": 54
+    },
+    {
+      "target": "dwarf_standing_fruit_capacity",
+      "sample_id": "Dataset3a_Red/CropParameters_Exp2021_3225_697_red.csv:25",
+      "group": "Dataset3a_Red/2021-04-15/IV",
+      "role": "validation",
+      "unit": "fruit per plant",
+      "observed": 48,
+      "predicted": 64,
+      "residual": 16
+    }
+  ],
+  "findings": [
+    "Ripe F/B dry-matter conversion: incompatible. 6 held-out cultivar × treatment cohorts exceed 1 percentage point MAE.",
+    "Foliage area conditional capacity: no detected incompatibility. 0 held-out groups exceed the conservative criterion.",
+    "Standing fruit conditional capacity: incompatible. 3 held-out groups exceed the conservative criterion.",
+    "Source low-DLI results are descriptive. Stage I rows are reserved for the source clock and initialization audit.",
+    "The seven accepted native thermal runs used measured complete-day temperature means. Trial 2a matched its lit control at every snapshot.",
+    "Biomass and yield trajectories require matched cultivar initialization, density and optical history, and tissue or harvest mass boundaries."
+  ],
+  "artifacts": [
+    {
+      "path": "examples/research/public_validation/dwarf/source_manifest.json",
+      "sha256": "9d2051671785352684f3a11029418ed90954751cf9a3ad7b35f7a0bb3aac93e5",
+      "size_bytes": 33561
+    },
+    {
+      "path": "examples/research/public_validation/dwarf/source_audit.json",
+      "sha256": "80484add3be1cd2bb159f9286129e91516c1f6362c5d9346b6c488ff2947fe56",
+      "size_bytes": 135635
+    },
+    {
+      "path": "examples/research/public_validation/dwarf/extraction_manifest.json",
+      "sha256": "e55f44f910cd94ce8466d4dbfcc7c26cbdd5d58a478ec9c1c69ace81a6a5af5d",
+      "size_bytes": 752
+    },
+    {
+      "path": "examples/research/public_validation/dwarf/scenario_manifest.json",
+      "sha256": "b8f68277b1d7688edbfd2fbe03bc57167ca8de869636bc4b8378c73ceaa6efc4",
+      "size_bytes": 1989
+    },
+    {
+      "path": "examples/research/public_validation/dwarf/details.json",
+      "sha256": "7b58c262771ff5823c6e3eed0f4f9536d5f293828c0c8c464bd0335465c5eae6",
+      "size_bytes": 611039
+    },
+    {
+      "path": "examples/research/public_validation/dwarf/thermal_receipt.json",
+      "sha256": "9d5c0763069c7f6bb7d1fec95df87b3f4af8dfd0831eac44143cce5e34bc86a9",
+      "size_bytes": 10205
+    },
+    {
+      "path": "research/wave4/public_validation/evidence/legacy-native-witness.json",
+      "sha256": "fd50ac62f8e058f5905e6036e2988985c3566bce4ba614ba8ba325d8ef5c55a7",
+      "size_bytes": 8358
+    }
+  ],
+  "reproduction": [
+    "examples/research/public_validation/dwarf/README.md"
+  ]
+}

@@ -1,0 +1,1130 @@
+{
+  "artifacts": [
+    {
+      "path": "examples/research/public_validation/leaf/native_sla_witness.json",
+      "sha256": "08a099eda41e07cf42fe977fb5beedc80e31ca168e4135d6674d76425232c3a4",
+      "size_bytes": 1867
+    },
+    {
+      "path": "examples/research/public_validation/leaf/observations.json",
+      "sha256": "9ec3fc45f081c1d6a401fde7b2d7cd50863fc9378ae69ec3910c454e30e5906a",
+      "size_bytes": 30617
+    },
+    {
+      "path": "examples/research/public_validation/leaf/native_readback.json",
+      "sha256": "efc0a3a017f3da162217b769548c73607c56627132177318483fee566c28e7ca",
+      "size_bytes": 14718
+    },
+    {
+      "path": "examples/research/public_validation/leaf/sensitivity.json",
+      "sha256": "b6c74db3c8b50bca20340af787b6e381410ba44024c5a17f1e723f52920a9d9b",
+      "size_bytes": 98988
+    },
+    {
+      "path": "examples/research/public_validation/leaf/residuals.csv",
+      "sha256": "1ec10f166e46983d18b36f97ba1d4f0e90c73c3a2f11b5a026797b2ec0042f8f",
+      "size_bytes": 73147
+    }
+  ],
+  "contract": {
+    "path": "research/wave4/public_validation/contracts/leaf.json",
+    "review_commit": "af754c222ea419d012f8c812f6953218c710cffc",
+    "sha256": "73db33cf3bbf0d6a9b7da26d527bc7b2fd9a9460b56cf596619a3ecf60e91cf6",
+    "source_commit": "4e0788ecb77f40f364dec3ba8afa6ecbd6bdbdb1"
+  },
+  "counts": [
+    {
+      "count": 0,
+      "label": "Calibration rows"
+    },
+    {
+      "count": 51,
+      "label": "Evaluation rows"
+    },
+    {
+      "count": 13,
+      "label": "Plant-by-DAP groups"
+    },
+    {
+      "count": 4,
+      "label": "Dates after planting"
+    },
+    {
+      "count": 1,
+      "label": "Greenhouse experiments"
+    },
+    {
+      "count": 39,
+      "label": "Evaluation rows excluding DAP 71"
+    },
+    {
+      "count": 10,
+      "label": "Plant-by-DAP groups excluding DAP 71"
+    },
+    {
+      "count": 9,
+      "label": "Robust exceedance rows"
+    },
+    {
+      "count": 3,
+      "label": "Robust exceedance plant-by-DAP groups"
+    },
+    {
+      "count": 1,
+      "label": "Robust exceedance dates"
+    },
+    {
+      "count": 9,
+      "label": "Robust exceedance rows excluding DAP 71"
+    },
+    {
+      "count": 3,
+      "label": "Robust exceedance groups excluding DAP 71"
+    },
+    {
+      "count": 1,
+      "label": "Robust exceedance dates excluding DAP 71"
+    }
+  ],
+  "endpoint": "leaf",
+  "findings": [
+    "The preregistered rule leaves robust fixed-area transfer inconclusive.",
+    "The most permissive stressed case exceeds the bound for 9 of 51 leaves in 3 plant groups and 1 distinct DAP (recorded DAP values 46). Excluding DAP 71, 9 of 39 leaves exceed it in 3 plant groups and 1 distinct DAP.",
+    "The detailed CSV reports measured comparison area minus upper bound. The common residual table uses upper bound minus comparison area.",
+    "Two pinned native toolchains match in DAT 0 and DAT 1 biological hashes and per-organ areas. Both have five distinct positive foliage masses, eight nonfoliar zero-area records, and no zero-stock foliage records.",
+    "Cultivar identity, tissue preparation and area method remain unresolved. The uncertainty branches are design sensitivity scenarios. The cohort has no instrument confidence interval or cultivar-matched predictive pass.",
+    "The companion mass workbook supplies lineage checks only. Thirty-nine exact-key matches and twelve DAP 71 suffix candidates with identical masses do not add evaluation rows."
+  ],
+  "metrics": [
+    {
+      "group": "DAT0 / DAT1, MSVC",
+      "n": 10,
+      "name": "Native area coefficient",
+      "unit": "m2/mg",
+      "value": 2.172114e-05
+    },
+    {
+      "group": "Area x1, tissue 1.0, raw",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.9803921568627451
+    },
+    {
+      "group": "Area x1, tissue 1.0, raw",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.030882406533846152
+    },
+    {
+      "group": "Area x1, tissue 1.0, raw",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.07911343559999998
+    },
+    {
+      "group": "Area x1, tissue 1.0, raw, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.9743589743589743
+    },
+    {
+      "group": "Area x1, tissue 1.0, raw, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.027175989204
+    },
+    {
+      "group": "Area x1, tissue 1.0, raw, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.06806121199999998
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding only",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.9803921568627451
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding only",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.030774979383076925
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding only",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.0790043299
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding only, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.9743589743589743
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding only, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.027069065618
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding only, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.0679521063
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding and adverse stress",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.9607843137254902
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding and adverse stress",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.018474356538115386
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding and adverse stress",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.04301846289
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding and adverse stress, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.9487179487179487
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding and adverse stress, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.017163780161550003
+    },
+    {
+      "group": "Area x1, tissue 1.0, rounding and adverse stress, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.04288941692999999
+    },
+    {
+      "group": "Area x1, tissue 0.75, raw",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.9215686274509803
+    },
+    {
+      "group": "Area x1, tissue 0.75, raw",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.015882706414358974
+    },
+    {
+      "group": "Area x1, tissue 0.75, raw",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.037651615999999985
+    },
+    {
+      "group": "Area x1, tissue 0.75, raw, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.8974358974358975
+    },
+    {
+      "group": "Area x1, tissue 0.75, raw, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.015651657618666666
+    },
+    {
+      "group": "Area x1, tissue 0.75, raw, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.037651615999999985
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding only",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.9215686274509803
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding only",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.01574894890564103
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding only",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.037506308399999994
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding only, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.8974358974358975
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding only, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.015521365137333336
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding only, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.037506308399999994
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding and adverse stress",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.7058823529411765
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding and adverse stress",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.005004051948
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding and adverse stress",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.019905971640000006
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding and adverse stress, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.7692307692307693
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding and adverse stress, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.005939629820400001
+    },
+    {
+      "group": "Area x1, tissue 0.75, rounding and adverse stress, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.019905971640000006
+    },
+    {
+      "group": "Area x2, tissue 1.0, raw",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.39215686274509803
+    },
+    {
+      "group": "Area x2, tissue 1.0, raw",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.002045728093333334
+    },
+    {
+      "group": "Area x2, tissue 1.0, raw",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.012239150000000004
+    },
+    {
+      "group": "Area x2, tissue 1.0, raw, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.46153846153846156
+    },
+    {
+      "group": "Area x2, tissue 1.0, raw, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.002460648831333334
+    },
+    {
+      "group": "Area x2, tissue 1.0, raw, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.012239150000000004
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding only",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.37254901960784315
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding only",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.001973665622564103
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding only",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.01202143860000001
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding only, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.4358974358974359
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding only, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.002377853189333334
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding only, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.01202143860000001
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding and adverse stress",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.27450980392156865
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding and adverse stress",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.0009463738666153844
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding and adverse stress",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.00872399682
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding and adverse stress, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.3333333333333333
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding and adverse stress, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.0011946401540999998
+    },
+    {
+      "group": "Area x2, tissue 1.0, rounding and adverse stress, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.00872399682
+    },
+    {
+      "group": "Area x2, tissue 0.75, raw",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.2549019607843137
+    },
+    {
+      "group": "Area x2, tissue 0.75, raw",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.0009704496143589744
+    },
+    {
+      "group": "Area x2, tissue 0.75, raw",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.0097575392
+    },
+    {
+      "group": "Area x2, tissue 0.75, raw, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.3076923076923077
+    },
+    {
+      "group": "Area x2, tissue 0.75, raw, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.0012539438186666666
+    },
+    {
+      "group": "Area x2, tissue 0.75, raw, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.0097575392
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding only",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.23529411764705882
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding only",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.0009172891138461537
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding only",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.009467424
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding only, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.28205128205128205
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding only, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.0011920880479999998
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding only, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.009467424
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding and adverse stress",
+      "n": 51,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.17647058823529413
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding and adverse stress",
+      "n": 13,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.0006669697772307691
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding and adverse stress",
+      "n": 51,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.008231066399999999
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding and adverse stress, excluding DAP 71",
+      "n": 39,
+      "name": "Fraction of leaves exceeding bound",
+      "unit": "fraction",
+      "value": 0.23076923076923078
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding and adverse stress, excluding DAP 71",
+      "n": 10,
+      "name": "Equal-plant-group mean positive excess",
+      "unit": "m2",
+      "value": 0.0008670607103999999
+    },
+    {
+      "group": "Area x2, tissue 0.75, rounding and adverse stress, excluding DAP 71",
+      "n": 39,
+      "name": "Maximum area excess",
+      "unit": "m2",
+      "value": 0.008231066399999999
+    }
+  ],
+  "reproduction": [
+    "See examples/research/public_validation/leaf/README.md for the two pinned native runs and exact evaluation commands.",
+    "python -m unittest research.wave4.public_validation.test_xlsx research.wave4.public_validation.leaf.test_leaf"
+  ],
+  "residuals": [
+    {
+      "group": "DAP46/Extra1",
+      "observed": 0.01278585,
+      "predicted": 0.005415804240000001,
+      "residual": -0.007370045759999998,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra1",
+      "observed": 0.00982395,
+      "predicted": 0.0015928836000000002,
+      "residual": -0.008231066399999999,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra1",
+      "observed": 0.014089049999999999,
+      "predicted": 0.007327264560000001,
+      "residual": -0.0067617854399999976,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra1",
+      "observed": 0.01011915,
+      "predicted": 0.00414149736,
+      "residual": -0.00597765264,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/d",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra1",
+      "observed": 0.009039150000000001,
+      "predicted": 0.01178733864,
+      "residual": 0.0027481886399999995,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/e",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra1",
+      "observed": 0.009591750000000001,
+      "predicted": 0.0015928836000000002,
+      "residual": -0.0079988664,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra1/f",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra2",
+      "observed": 0.01350945,
+      "predicted": 0.010513031760000001,
+      "residual": -0.002996418239999998,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra2/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra2",
+      "observed": 0.00993555,
+      "predicted": 0.018158873040000002,
+      "residual": 0.008223323040000003,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra2/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra2",
+      "observed": 0.00998145,
+      "predicted": 0.011150185200000003,
+      "residual": 0.0011687352000000033,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra2/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra2",
+      "observed": 0.0072841500000000005,
+      "predicted": 0.03536201592000001,
+      "residual": 0.02807786592000001,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra2/d",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra2",
+      "observed": 0.00589905,
+      "predicted": 0.006052957680000001,
+      "residual": 0.00015390768000000075,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra2/e",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra3",
+      "observed": 0.01006245,
+      "predicted": 0.004778650800000001,
+      "residual": -0.0052837992,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra3/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra3",
+      "observed": 0.00953055,
+      "predicted": 0.004778650800000001,
+      "residual": -0.0047518992,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra3/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra3",
+      "observed": 0.01052235,
+      "predicted": 0.023893254000000003,
+      "residual": 0.013370904000000003,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra3/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra3",
+      "observed": 0.00991395,
+      "predicted": 0.009875878320000002,
+      "residual": -3.8071679999997915e-05,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra3/d",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP46/Extra3",
+      "observed": 0.00831105,
+      "predicted": 0.013698798960000001,
+      "residual": 0.005387748960000001,
+      "role": "evaluation",
+      "sample_id": "DAP46/Extra3/e",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP57/A8",
+      "observed": 0.06880635,
+      "predicted": 0.09907735992000001,
+      "residual": 0.030271009920000008,
+      "role": "evaluation",
+      "sample_id": "DAP57/A8/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP57/A8",
+      "observed": 0.04089015,
+      "predicted": 0.06084815352,
+      "residual": 0.019958003520000003,
+      "role": "evaluation",
+      "sample_id": "DAP57/A8/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP57/A8",
+      "observed": 0.01104435,
+      "predicted": 0.01943317992,
+      "residual": 0.008388829920000002,
+      "role": "evaluation",
+      "sample_id": "DAP57/A8/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP57/A9",
+      "observed": 0.059887350000000006,
+      "predicted": 0.07996275672,
+      "residual": 0.020075406719999994,
+      "role": "evaluation",
+      "sample_id": "DAP57/A9/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP57/A9",
+      "observed": 0.11029185000000001,
+      "predicted": 0.22905666167999997,
+      "residual": 0.11876481167999996,
+      "role": "evaluation",
+      "sample_id": "DAP57/A9/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP57/A9",
+      "observed": 0.08326934999999999,
+      "predicted": 0.1417666404,
+      "residual": 0.05849729040000001,
+      "role": "evaluation",
+      "sample_id": "DAP57/A9/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP57/A9",
+      "observed": 0.01678455,
+      "predicted": 0.020707486800000004,
+      "residual": 0.003922936800000006,
+      "role": "evaluation",
+      "sample_id": "DAP57/A9/d",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP57/A10",
+      "observed": 0.10486215,
+      "predicted": 0.20229621720000002,
+      "residual": 0.09743406720000002,
+      "role": "evaluation",
+      "sample_id": "DAP57/A10/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP57/A10",
+      "observed": 0.06106635,
+      "predicted": 0.10544889432,
+      "residual": 0.04438254432,
+      "role": "evaluation",
+      "sample_id": "DAP57/A10/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP57/A10",
+      "observed": 0.04070745,
+      "predicted": 0.07550268264,
+      "residual": 0.03479523264,
+      "role": "evaluation",
+      "sample_id": "DAP57/A10/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/E10",
+      "observed": 0.01695645,
+      "predicted": 0.020707486800000004,
+      "residual": 0.003751036800000003,
+      "role": "evaluation",
+      "sample_id": "DAP71/E10/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/E10",
+      "observed": 0.16149465000000002,
+      "predicted": 0.3297269052,
+      "residual": 0.16823225519999996,
+      "role": "evaluation",
+      "sample_id": "DAP71/E10/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/E10",
+      "observed": 0.19748835,
+      "predicted": 0.41191969896,
+      "residual": 0.21443134896000002,
+      "role": "evaluation",
+      "sample_id": "DAP71/E10/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/E10",
+      "observed": 0.10759095,
+      "predicted": 0.20357052407999998,
+      "residual": 0.09597957407999998,
+      "role": "evaluation",
+      "sample_id": "DAP71/E10/d",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/F10",
+      "observed": 0.02265075,
+      "predicted": 0.032813402160000005,
+      "residual": 0.010162652160000004,
+      "role": "evaluation",
+      "sample_id": "DAP71/F10/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/F10",
+      "observed": 0.14191875,
+      "predicted": 0.28066609032,
+      "residual": 0.13874734032,
+      "role": "evaluation",
+      "sample_id": "DAP71/F10/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/F10",
+      "observed": 0.15808905,
+      "predicted": 0.37114187880000005,
+      "residual": 0.21305282880000004,
+      "role": "evaluation",
+      "sample_id": "DAP71/F10/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/F10",
+      "observed": 0.10965195,
+      "predicted": 0.2182250532,
+      "residual": 0.10857310319999999,
+      "role": "evaluation",
+      "sample_id": "DAP71/F10/d",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/F9",
+      "observed": 0.01124595,
+      "predicted": 0.018796026480000002,
+      "residual": 0.007550076480000003,
+      "role": "evaluation",
+      "sample_id": "DAP71/F9/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/F9",
+      "observed": 0.10526625,
+      "predicted": 0.24307403736000002,
+      "residual": 0.13780778736000002,
+      "role": "evaluation",
+      "sample_id": "DAP71/F9/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/F9",
+      "observed": 0.16754445,
+      "predicted": 0.38707071480000005,
+      "residual": 0.21952626480000004,
+      "role": "evaluation",
+      "sample_id": "DAP71/F9/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP71/F9",
+      "observed": 0.12838815,
+      "predicted": 0.29340915912000004,
+      "residual": 0.16502100912000003,
+      "role": "evaluation",
+      "sample_id": "DAP71/F9/d",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/A3",
+      "observed": 0.11709855000000002,
+      "predicted": 0.22204797384,
+      "residual": 0.10494942383999997,
+      "role": "evaluation",
+      "sample_id": "DAP85/A3/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/A3",
+      "observed": 0.10022355000000001,
+      "predicted": 0.20420767752000002,
+      "residual": 0.10398412752000001,
+      "role": "evaluation",
+      "sample_id": "DAP85/A3/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/A3",
+      "observed": 0.06720255,
+      "predicted": 0.10863466152,
+      "residual": 0.041432111519999995,
+      "role": "evaluation",
+      "sample_id": "DAP85/A3/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/F2",
+      "observed": 0.060515549999999994,
+      "predicted": 0.15960693672,
+      "residual": 0.09909138672000001,
+      "role": "evaluation",
+      "sample_id": "DAP85/F2/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/F2",
+      "observed": 0.12709755000000003,
+      "predicted": 0.23606534952000005,
+      "residual": 0.10896779952000002,
+      "role": "evaluation",
+      "sample_id": "DAP85/F2/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/F2",
+      "observed": 0.07710254999999999,
+      "predicted": 0.13412079912,
+      "residual": 0.05701824912,
+      "role": "evaluation",
+      "sample_id": "DAP85/F2/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/F7",
+      "observed": 0.031697550000000005,
+      "predicted": 0.06594538104,
+      "residual": 0.034247831039999996,
+      "role": "evaluation",
+      "sample_id": "DAP85/F7/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/F7",
+      "observed": 0.10289655,
+      "predicted": 0.18509307432,
+      "residual": 0.08219652431999999,
+      "role": "evaluation",
+      "sample_id": "DAP85/F7/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/F7",
+      "observed": 0.12148155000000001,
+      "predicted": 0.24243688391999998,
+      "residual": 0.12095533391999998,
+      "role": "evaluation",
+      "sample_id": "DAP85/F7/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/F8",
+      "observed": 0.021419550000000002,
+      "predicted": 0.055113772559999996,
+      "residual": 0.033694222559999994,
+      "role": "evaluation",
+      "sample_id": "DAP85/F8/a",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/F8",
+      "observed": 0.11559555000000002,
+      "predicted": 0.24243688391999998,
+      "residual": 0.12684133391999997,
+      "role": "evaluation",
+      "sample_id": "DAP85/F8/b",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/F8",
+      "observed": 0.10544355,
+      "predicted": 0.28703762472000005,
+      "residual": 0.18159407472000005,
+      "role": "evaluation",
+      "sample_id": "DAP85/F8/c",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    },
+    {
+      "group": "DAP85/F8",
+      "observed": 0.14336055,
+      "predicted": 0.26792302152,
+      "residual": 0.12456247152000002,
+      "role": "evaluation",
+      "sample_id": "DAP85/F8/d",
+      "target": "area upper bound, permissive stressed case",
+      "unit": "m2"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Leuven 2021 leaf area conditional upper-bound screen against the unchanged Twiggy Red inventory relation. The bound assumes mass covers the complete leaf or all measured blades and an applicable one- or two-surface area convention.",
+  "verdict": "inconclusive"
+}

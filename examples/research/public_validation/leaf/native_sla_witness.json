@@ -1,0 +1,64 @@
+{
+  "format": "cropsim-w4-plant-scenario-1",
+  "model_profile": {
+    "id": "twiggy-red-determinate-inventory",
+    "version": 1
+  },
+  "parameter_set": "twiggy35-inventory-v1",
+  "initial": {
+    "reserve_ch2o_mg": 0.0,
+    "relative_growth_rates_per_day": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "light_mode": "geometry-resolved-direct",
+    "subdivision_depth": 1,
+    "par_absorptance": 1.0
+  },
+  "provenance": {
+    "/parameter_set": {
+      "origin": "W4_FULL_PLANT_CONTRACT.md and W4_FULL_PLANT_ADMISSION.md",
+      "confidence": "D",
+      "units": "parameter set identity",
+      "description": "S3-inspired fixed transplant under a named Twiggy Red research vector."
+    },
+    "/initial": {
+      "origin": "W4_FULL_PLANT_CONTRACT.md, named initialization and reference experiment",
+      "confidence": "D",
+      "units": "Unit-coded fields. Modes and absorptance are dimensionless.",
+      "description": "Zero opening reserve and growth history. Unit absorptance and fixed one-sided sampling."
+    },
+    "/days": {
+      "origin": "W4_FULL_PLANT_CONTRACT.md, 80-day controlled reference experiment",
+      "confidence": "D",
+      "units": "Unit-coded fields. Beam direction and day index are dimensionless.",
+      "description": "One-day synthetic component witness using day 1 of the controlled example. The DAP values and measurements from the public experiment are not inputs."
+    }
+  },
+  "days": [
+    {
+      "day": 1,
+      "mean_temperature_c": 21.0,
+      "events": [],
+      "intervals": [
+        {
+          "start_hour": 0.0,
+          "end_hour": 16.0,
+          "beams": [
+            {
+              "toward_light": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_par_umol_photons_m2_s": 230.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
