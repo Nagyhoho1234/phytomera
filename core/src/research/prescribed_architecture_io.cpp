@@ -69,43 +69,56 @@ void check_lexical_limits(std::string_view text) {
   }
 }
 
+class UniqueKeys final : public nlohmann::json_sax<Json> {
+public:
+  bool null() override { return true; }
+  bool boolean(bool) override { return true; }
+  bool number_integer(number_integer_t) override { return true; }
+  bool number_unsigned(number_unsigned_t) override { return true; }
+  bool number_float(number_float_t, const string_t&) override { return true; }
+  bool string(string_t&) override { return true; }
+  bool binary(binary_t&) override { return true; }
+  bool start_array(std::size_t) override { return true; }
+  bool end_array() override { return true; }
+
+  bool start_object(std::size_t) override {
+    keys_.emplace_back();
+    return true;
+  }
+
+  bool end_object() override {
+    keys_.pop_back();
+    return true;
+  }
+
+  bool key(string_t& value) override {
+    if (!keys_.back().insert(value).second)
+      reject("duplicate object key " +
+             Json(value.substr(0, 80)).dump(-1, ' ', false, Json::error_handler_t::replace));
+    return true;
+  }
+
+  bool parse_error(std::size_t position, const string_t&, const Json::exception& error) override {
+    // Parser diagnostics may contain the invalid bytes that caused the failure.
+    const auto detail = std::string_view(error.what()).substr(0, 512);
+    reject("invalid UTF-8 JSON near byte " + std::to_string(position) + ": " +
+           Json(detail).dump(-1, ' ', true, Json::error_handler_t::replace));
+  }
+
+private:
+  std::vector<std::set<std::string>> keys_;
+};
+
 } // namespace
 
 nlohmann::json parse_input(std::string_view text) {
   check_lexical_limits(text);
 
-  std::vector<std::set<std::string>> keys;
-  const auto unique_keys = [&](int, Json::parse_event_t event, Json& value) {
-    switch (event) {
-    case Json::parse_event_t::object_start:
-      keys.emplace_back();
-      break;
-    case Json::parse_event_t::object_end:
-      keys.pop_back();
-      break;
-    case Json::parse_event_t::key: {
-      const auto& key = value.get_ref<const std::string&>();
-      if (!keys.back().insert(key).second)
-        reject("duplicate object key " +
-               Json(key.substr(0, 80)).dump(-1, ' ', false, Json::error_handler_t::replace));
-      break;
-    }
-    default:
-      break;
-    }
-    return true;
-  };
-
-  // The strict lexer verifies raw UTF-8 and escaped Unicode scalar values.
-  Json document;
-  try {
-    document = Json::parse(text.begin(), text.end(), unique_keys);
-  } catch (const Json::parse_error& error) {
-    // Parser diagnostics may contain the invalid bytes that caused the failure.
-    const auto detail = std::string_view(error.what()).substr(0, 512);
-    reject("invalid UTF-8 JSON near byte " + std::to_string(error.byte) + ": " +
-           Json(detail).dump(-1, ' ', true, Json::error_handler_t::replace));
-  }
+  // Validate decoded keys apart from the DOM construction. A DOM callback scans
+  // every preceding sibling after each object closes, even if it keeps every value.
+  UniqueKeys keys;
+  if (!Json::sax_parse(text.begin(), text.end(), &keys)) reject("invalid UTF-8 JSON");
+  auto document = Json::parse(text.begin(), text.end());
   if (!document.is_object()) throw std::invalid_argument("envelope: root must be an object");
   return document;
 }
