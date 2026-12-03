@@ -108,7 +108,10 @@ class ReportTest(unittest.TestCase):
         self.assertIn("Fixture &amp; endpoint", report)
         self.assertIn("&lt;fixture&gt;", report)
         links = re.findall(r'href="([^"]+)"', report)
-        self.assertTrue(all((self.output / unquote(href)).is_file() for href in links))
+        files = [href for href in links if not href.startswith("#")]
+        fragments = {href[1:] for href in links if href.startswith("#")}
+        self.assertTrue(all((self.output / unquote(href)).is_file() for href in files))
+        self.assertTrue(fragments.issubset(set(re.findall(r'id="([^"]+)"', report))))
         self.assertTrue(all(not Path(unquote(href)).is_absolute() for href in links))
         self.assertNotIn("input%20%26%20file.json", report)
         self.assertIn("Rejected fixture", report)
