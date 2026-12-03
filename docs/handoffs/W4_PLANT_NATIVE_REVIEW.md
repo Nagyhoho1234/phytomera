@@ -1,0 +1,30 @@
+﻿# W4-37 plant and W4-38 method-control review
+
+## Initial decision
+
+Hold W4-37 source `d78157a70de7c22f0ab06784af9d338a1e8da6eb` for one correction in the public typed day transaction. W4-38 has independent three-day controls for all twelve software cases. Its final disposition awaits the verifier's integrated matrix. Biological calibration, promotion, and the twelve BIO cases remain separate decisions.
+
+## Typed graph integrity
+
+The plant contract requires each cursor to describe the actual, contiguous set of issued slots and each organ to belong to its declared attachment. On the initial transplant, main internode ranks are 0, 1 and 2, at IDs 2, 5 and 8. Source inspection of `validate_state`, `develop` and `opening_facets` identified four malformed inputs to `advance_day` at day 1 and 5.7 °C.
+
+| Independent alteration to the initialized state | Behavior in the candidate |
+|---|---|
+| Set main `largest_rank` to 10 | Both boundary checks accept it. Main development then skips ranks 3 through 10 permanently. |
+| Set rank-1 branch attachment to ID 8 | Opening validation accepts it and development silently replaces it with ID 5. |
+| Set main rank-2 stem ID 8's parent to root ID 1 | Validation accepts the parent. The optical bridge takes the base from the root's default tip instead of main rank 1. |
+| Change ID 8's rank to 3 while leaving the cursor at 2 | Validation detects neither the absent rank nor the issued stem past its cursor on the cold day. |
+
+Check these invariants before opening management or light, as well as on the closing graph. Cover the insertion, preceding internode, rank/axis inheritance, and contiguous slot rules of the admitted architecture. Changing a diagnostic curve, mass or thermal age in an isolated arithmetic control does not require changing structural lineage. The verifier added the four failure-atomic cases at `506f42a3e047d66b877bbf924a371983593beebf`. Canonical bundle resume already replays the supplied scenario and rejects a different committed graph. The defect affects direct typed callers.
+
+## Independently checked behavior
+
+- Reviewed W4-36 contract `40e10941cc2a8138942b78b92d03f597ba56719e` and admission `73b339fcae429b196198a34b30d9beb571a6141d`. The named 390 °C d transplant, developmental order, zero-mass closing births, fruit clocks, and stable irreversible slots on ordinary reachable trajectories match the design.
+- Ran the verifier's existing MSVC Release CLI on `examples/research/w4_plant_v1.json`. A separate Python Decimal calculation computed the first day for each main/branch threshold and rounded each fruit-set and maturity delay up to its next daily boundary. Truss births were days 11, 14, 18, 23, 30 and three on day 41. Fruit births spanned days 25–74, the earliest eligible harvest was opening day 66. The CLI returned 121 IDs, with one root, 23 stems, 25 foliage organs, eight supports and 64 fruit, including 17 ripe. The closing cumulative substrate budget residual computed from stdout was 0 mg CH2O.
+- Checked named beta classes, printed substrate costs, root demand at one ninth of vegetative potential, a single proportional withdrawal and five-rate maintenance from opening stocks. The Decimal material example yielded 21.180 mg CH2O. Opening management and closing shedding debit their respective single reserve shares, keep their export categories and preserve tombstones. Closing maturity controls the next day's opening harvest. The numerical exhaustion diagnostic is recorded before shedding.
+- Inspected stem length/diameter rules, insertion poses, lamina rectangles, facet winding and daily post-management W4-28 scene construction. A leaf's intrinsic area uses 21.72114 mm² per mg of its one structural stock. Optical incidence is applied by the provider. The prescribed path checks the changing physical patch areas and identities. Stem/fruit surfaces add no photosynthetic source. Leaf tissue partitions are diagnostics.
+- The standalone internode helper extraction retains its signed compensated pool arithmetic, saturation and deficit rules. The two exact new tags delegate to the new model before older W4 dispatch. The earlier atomic writer body is intact, and the prior fixed-census profile calls the same writer. The proposed source diff adds no C ABI or F/B/S variant. Cross-toolchain and legacy regression results belong to the verifier.
+- For W4-38, compared design `9c7e4dd02295e67f6b54c5adb188e8d691a37bb7` and admission `b0dc6bf53ea55a143fe024a99942bacf5030336a` with CTL fixture/harness `167ab9eca6549f75f4a778790a5d03febcc12aa6`. S0 runs a real controlled legacy S step and checks raw reference and shade gDM against the analytic dose and optical expression before applying their dimensionless ratio to the independent reference CH2O. D0 is headroom on shared synthetic targets, D1 expires unfilled increments. Native D1S1 exercises all checkpoint cuts for each treatment. SHA halves the legacy source but leaves the saturated synthetic S1 source fixed. These prescribed tests establish software responses only.
+- The original combined verifier tip `111ed92a6162b103dddcf697ef2bcf801a052d3b` had two test failures. Test-only fix `0cbe18c99f4690c3018955dcf29bc6c5668acda8` passes exact native registry areas from a discarded cold geometry probe while separately checking analytical area. Test-only fix `1e4ed10c7878373364b3316d97bd0f65d441e7cb` reads the existing between-treatment contrast group. The resulting recorded MSVC focused checks passed 75,367 assertions across nine plant cases and 4,870 across the twelve-cell CTL harness. Those checks predate the new corruption cases.
+
+This changing-inventory experiment uses a declared leaf-only scene and literature-derived and chosen coefficients. Its arithmetic and calendar controls do not establish original publication-run reproduction, calibrated yield, fruit water transport or sugar composition. The remaining decision requires repaired source, passing corruption regressions, and exact integrated verification evidence.
