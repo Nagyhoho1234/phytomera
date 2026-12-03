@@ -1,0 +1,986 @@
+{
+  "manifest_id": "a2-012/full-fruit/forcing-evidence/1",
+  "contract_base_revision": "167f613967c06b4df087bd5f10f008f77acd404e",
+  "status": "documentary_w4_77_partial_contract",
+  "execution_authorized": false,
+  "exact_author_run_identified": false,
+  "path_base": "E:/Paradicsom_fejlődés",
+  "source_assets": {
+    "M": {
+      "relative_path": "literature/addendum-2/accepted/A2-012.pdf",
+      "sha256": "4b5d77017b92d5925918ecd52d93196a2f4301b5cb5fafa70ea31b1f882d2148",
+      "doi": "10.1093/jxb/erag331",
+      "physical_pages": 16,
+      "bytes": 1734839
+    },
+    "S": {
+      "relative_path": "literature/work/w4_publication_inputs_20261203_040256_831/downloads/eb993b0ab87a - A2-012 supplementary tables and protocols via BioStudies.pdf",
+      "sha256": "622ddec15fb5bc76aadfd9b63e72980de4df28e52031cd136b727cce74a8e867",
+      "parent_doi": "10.1093/jxb/erag331",
+      "accession": "S-EPMC13672990",
+      "original_filename": "erag331_supplementary_data.pdf",
+      "physical_pages": 39,
+      "bytes": 736801,
+      "embedded_files": 0
+    },
+    "C": {
+      "relative_path": "New Phytologist - 2021 - Chen - Modelling predicts tomatoes can be bigger and sweeter if biophysical factors and.pdf",
+      "sha256": "29a7e9834684477700a6bf2b00745a212e12d0ad4769ba66aff898a3441e6089",
+      "doi": "10.1111/nph.17260",
+      "physical_pages": 14,
+      "bytes": 1450183
+    },
+    "Z": {
+      "relative_path": "literature/addendum-2/accepted/A2-014.pdf",
+      "sha256": "273f898c1b9926aad95d222f2f04b990b8933e2ce2685e255d1196c156bac318",
+      "doi": "10.1016/j.agwat.2024.109222",
+      "physical_pages": 13,
+      "bytes": 4455926
+    },
+    "recovery_manifest": {
+      "relative_path": "literature/work/w4_publication_inputs_20261203_040256_831/source-manifest.json",
+      "sha256": "806c14422af9143ee98b0bb616e3526aa2d06078bc00ed1d5a7b2e4c1a2db55b"
+    },
+    "layout_line_anchors": {
+      "M": {
+        "relative_path": "literature/work/w4_publication_inputs_20261203_040256_831/a2012.txt",
+        "sha256": "764d6938025315312c04e1c399d25d8b57aca6088c8bbd4ca1a405286d3b0a2c"
+      },
+      "S": {
+        "relative_path": "literature/work/w4_publication_inputs_20261203_040256_831/a2012-supp.txt",
+        "sha256": "455e2b0bdf3c14f7cbfda448f9181c0767a837c31a51ee6cbd0fbc9c4f75273b"
+      },
+      "C": {
+        "relative_path": "literature/work/w4_publication_inputs_20261203_040256_831/chen.txt",
+        "sha256": "cac309a7cbe7da4fa91a8ddb58c6b4878d0686f5a9e2d1c6a04d3997e8c82c68"
+      }
+    }
+  },
+  "drivers": {
+    "printed_s2_sine": {
+      "status": "printed_model_driver",
+      "source": "S pp. 23, 26, 30-31 lines 1193-1204, 1321-1330, 1524-1531 and 1567-1585",
+      "time_unit": "minute_since_anthesis",
+      "period_minute": 1440,
+      "phase_offset_minute": 720,
+      "sine": "sin(2*pi*(m+720)/1440)",
+      "temperature_offset_c": {
+        "mean": 0,
+        "amplitude": 1
+      },
+      "cp_g_sucrose_per_g_sap": {
+        "mean": 0.08,
+        "amplitude": 0.038,
+        "min": 0.042,
+        "max": 0.118,
+        "provenance": "prescribed_example"
+      },
+      "xylem_potential_mpa": {
+        "mean": -0.3,
+        "amplitude": -0.3,
+        "min": -0.6,
+        "max": 0
+      },
+      "ambient_relative_humidity_fraction": 0.75,
+      "xylem_osmotic_pressure_mpa": 0,
+      "phase_fixtures": [
+        {
+          "minute_modulo_day": 0,
+          "s": 0
+        },
+        {
+          "minute_modulo_day": 360,
+          "s": -1
+        },
+        {
+          "minute_modulo_day": 720,
+          "s": 0
+        },
+        {
+          "minute_modulo_day": 1080,
+          "s": 1
+        }
+      ],
+      "cases": {
+        "s2-sine21": {
+          "nominal_c": 21,
+          "start_day": 4,
+          "end_day": 55,
+          "start_minute": 5760,
+          "end_minute": 79200,
+          "enabled_in_listing": false
+        },
+        "s2-sine25": {
+          "nominal_c": 25,
+          "start_day": 4,
+          "end_day": 46,
+          "start_minute": 5760,
+          "end_minute": 66240,
+          "enabled_in_listing": true
+        }
+      },
+      "named_discrete_pruning_or_harvest_events": [],
+      "reporting": {
+        "method": "MATLAB 2023 ode23s",
+        "output_interval_minute": 1,
+        "solver_tolerances": null,
+        "one_based_row_minute": "5760+j-1",
+        "weekly_label_to_actual_sample_shift_minute": -1,
+        "terminal_fw_to_end_sample_shift_minute": -1,
+        "terminal_sugar_and_transpiration_to_end_sample_shift_minute": 0,
+        "comparison_design": "use exact age and treatment domain"
+      }
+    },
+    "article_day_night": {
+      "status": "reported_model_driver",
+      "source": "M p. 5 lines 250-254, 289-291; Fig. 5 p. 9 lines 512-513",
+      "half_cycle_hour": 12,
+      "day_night_cp_g_sucrose_per_g_sap": [
+        0.054,
+        0.126
+      ],
+      "day_night_xylem_pressure_mpa": [
+        -0.65,
+        -0.05
+      ],
+      "temperature_offsets_c": [
+        -1,
+        1
+      ],
+      "absolute_phase_minute": null,
+      "matched_humidity_history": null
+    },
+    "chen_predecessor": {
+      "status": "estimated_cp",
+      "source": "C p. 4 lines 223-230, 270-281; p. 6 Fig. 2",
+      "cp_control_mmol_per_l_sap": [
+        150,
+        350
+      ],
+      "cp_shade_mmol_per_l_sap": [
+        112.5,
+        262.5
+      ],
+      "cp_range_endpoint_reduction_fraction": 0.25,
+      "xylem_control_and_shade_bar": [
+        -0.5,
+        -6.5
+      ],
+      "water_stress_printed_bar": [
+        -2,
+        8
+      ],
+      "water_stress_sign_resolved": false,
+      "interpolation": "solar radiation for Cp and xylem",
+      "sap_density_assigned": false
+    }
+  },
+  "day4_opening": {
+    "status": "printed_example_vector",
+    "source": "S pp. 23, 27, 33 lines 1164-1189, 1364-1384, 1701-1705",
+    "minute_after_anthesis": 5760,
+    "slots": [
+      {
+        "slot": 1,
+        "key": "sucrose_cyt",
+        "value": 0.9,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 2,
+        "key": "glucose_cyt",
+        "value": 0.0425,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 3,
+        "key": "fructose_cyt",
+        "value": 0.0425,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 4,
+        "key": "g6p_cyt",
+        "value": 0.05,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 5,
+        "key": "g6p_plastid",
+        "value": 0.001,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 6,
+        "key": "f6p_cyt",
+        "value": 0.01,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 7,
+        "key": "udp_glucose_cyt",
+        "value": 0.01,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 8,
+        "key": "sucrose_6p_cyt",
+        "value": 0.01,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 9,
+        "key": "sucrose_vacuole",
+        "value": 3,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 10,
+        "key": "glucose_vacuole",
+        "value": 40,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 11,
+        "key": "fructose_vacuole",
+        "value": 22,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 12,
+        "key": "fbp_cyt",
+        "value": 0,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 13,
+        "key": "g1p_cyt",
+        "value": 0.1,
+        "unit": "umol_species_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 14,
+        "key": "combined_sink_accumulator",
+        "value": 0,
+        "unit": "mixed_species_umol_equiv_per_g_fw",
+        "role": "printed_normalized_diagnostic"
+      },
+      {
+        "slot": 15,
+        "key": "cell_wall",
+        "value": 80,
+        "unit": "umol_hexose_equiv_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 16,
+        "key": "starch",
+        "value": 12,
+        "unit": "umol_hexose_equiv_per_g_fw",
+        "role": "concentration_to_amount_candidate"
+      },
+      {
+        "slot": 17,
+        "key": "actual_fresh_weight",
+        "value": 0.95,
+        "unit": "g_fw_per_fruit",
+        "role": "printed_whole_fruit_stock"
+      },
+      {
+        "slot": 18,
+        "key": "fat_protein_proxy",
+        "value": 140,
+        "unit": "umol_hexose_equiv_per_g_fw",
+        "role": "forced_concentration_proxy_material_unresolved"
+      },
+      {
+        "slot": 19,
+        "key": "cell_count",
+        "value": 2044000,
+        "unit": "cells_per_fruit",
+        "role": "printed_cell_state"
+      },
+      {
+        "slot": 20,
+        "key": "potential_mean_cell_mass",
+        "value": 7.65e-8,
+        "unit": "g_fw_per_cell",
+        "role": "printed_cell_state"
+      },
+      {
+        "slot": 21,
+        "key": "potential_fresh_weight_gain",
+        "value": 0,
+        "unit": "g_fw_per_fruit",
+        "role": "printed_diagnostic"
+      },
+      {
+        "slot": 22,
+        "key": "transpiration",
+        "value": 0,
+        "unit": "g_water_per_fruit",
+        "role": "printed_cumulative_boundary_transfer"
+      },
+      {
+        "slot": 23,
+        "key": "sugar_inflow_normalized",
+        "value": 0,
+        "unit": "umol_sucrose_equiv_per_g_fw",
+        "role": "printed_normalized_diagnostic"
+      },
+      {
+        "slot": 24,
+        "key": "half_combined_sink",
+        "value": 0,
+        "unit": "mixed_species_umol_equiv_per_g_fw",
+        "role": "printed_normalized_diagnostic"
+      },
+      {
+        "slot": 25,
+        "key": "half_residual_glycolysis",
+        "value": 0,
+        "unit": "umol_hexose_equiv_per_g_fw",
+        "role": "printed_normalized_diagnostic"
+      }
+    ],
+    "matched_measured_opening": false,
+    "potential_cell_count_product_g": 0.156366,
+    "actual_fresh_weight_g": 0.95,
+    "gap_g": 0.793634,
+    "opening_water_g": null,
+    "independent_opening_total_dry_mass_g": null,
+    "cell_product_identified_as_actual_fw": false
+  },
+  "coefficients": {
+    "s2_printed": {
+      "source": "S pp. 23, 26-32, 34 lines 1202, 1314, 1348-1357, 1488-1522, 1527-1542, 1561-1637, 1712-1736",
+      "ga_order": [
+        "conductivity_multiplier",
+        "active_uptake_coefficient",
+        "expansion_q10",
+        "expansion_richards_b",
+        "expansion_richards_c"
+      ],
+      "ga_vector": [
+        2.814,
+        0.9799,
+        3.967,
+        8.2316,
+        0.4578
+      ],
+      "base_temperature_c": 3,
+      "reference_temperature_c": 21,
+      "ripe_sum_c_day": 992,
+      "dvs_offset": -0.1,
+      "dvs_upper_cap": 1,
+      "development_q10": 1.4,
+      "division_q10": 1.6,
+      "enzyme_q10": 1.4,
+      "maintenance_q10": 1.4,
+      "division_richards_a_b_c_d": [
+        256.5,
+        25,
+        0.07,
+        1.23
+      ],
+      "expansion_richards_a_b_c_d": [
+        6e-11,
+        8.2316,
+        0.4578,
+        2.31
+      ],
+      "stretch_scale": 1.8,
+      "newborn_potential_cell_mass_g": 7.65e-8,
+      "vascular_area_fraction": 0.0163,
+      "lp_base_g_cm2_mpa_hour": 0.15,
+      "lx_to_lp": 0.22,
+      "lp_scaled_g_cm2_mpa_hour": 0.4221,
+      "lx_scaled_g_cm2_mpa_hour": 0.092862,
+      "passive_permeability_g_cm2_hour": 0.000036,
+      "reflection_coefficient_per_activity_hour_squared": 0.00000169,
+      "advection_cap_umol_sucrose_eq_per_g_fw_min": 0.025,
+      "active_hour_to_minute_printed": 0.0167,
+      "active_rate_before_age_decay_at_reference_umol_sucrose_eq_per_g_fw_min": 0.01636433,
+      "active_default_decay": "1-sigma",
+      "active_commented_moneymaker_linear_age_scale_minute": 120000,
+      "active_unused_default_km_g_per_g": 0.08,
+      "fruit_vapour_relative_humidity": 0.99,
+      "skin_vapour_permeation_g_cm2_mpa_minute": 0.008,
+      "turgor_growth_threshold_mpa": 0.1,
+      "turgor_floor_mpa": 0,
+      "phloem_osmotic_offset_mpa": 0.7,
+      "fruit_osmotic_offset_mpa": 0.5,
+      "maintenance_nominal_g_ch2o_per_g_dw_hour": 0.00042,
+      "growth_cost_coefficient": 0.3,
+      "respiratory_water_g_per_g_respired": 0.6,
+      "sucrose_molar_mass_g_per_mol": 342.3,
+      "hexose_molar_mass_g_per_mol": 180.2,
+      "starch_synthesis": {
+        "scale": 5,
+        "coefficient_per_hour": 2.386,
+        "age_midpoint_hour": 768.72,
+        "age_scale_hour": 166.32,
+        "degradation_per_hour": 0.0187
+      },
+      "wall_synthesis": {
+        "coefficient_per_hour": 110.47,
+        "age_midpoint_hour": 680.64,
+        "age_scale_hour": 496.8,
+        "degradation_per_hour": 0.00306
+      }
+    },
+    "s4a_b_printed": {
+      "source": "S pp. 11-16 Tables S4a-S4b, lines 558-846",
+      "cultivars": [
+        {
+          "table_column": "Cappricia",
+          "base_temperature_c": 3,
+          "ripe_sum_c_day": 992,
+          "development_q10": 1.4,
+          "division_q10": 1.6,
+          "expansion_q10": 3.97,
+          "expansion_richards_a_b_c_d": [
+            6e-11,
+            8.23,
+            0.46,
+            2.31
+          ],
+          "division_richards_a_b_c_d": [
+            257,
+            25,
+            0.07,
+            1.23
+          ],
+          "lp_g_cm2_mpa_hour": 0.42,
+          "active_c1": 0.99,
+          "active_decay": "1-sigma",
+          "advection_cap_umol_sucrose_eq_per_g_fw_min": 0.025,
+          "grey_ga_fields": [
+            "expansion_q10",
+            "expansion_richards_b",
+            "expansion_richards_c",
+            "lp",
+            "active_c1"
+          ]
+        },
+        {
+          "table_column": "Brioso",
+          "base_temperature_c": 3,
+          "ripe_sum_c_day": 920,
+          "development_q10": 1.15,
+          "division_q10": 2.47,
+          "expansion_q10": 4.76,
+          "expansion_richards_a_b_c_d": [
+            5.7e-11,
+            8.15,
+            0.47,
+            2.31
+          ],
+          "division_richards_a_b_c_d": [
+            135,
+            25,
+            0.07,
+            1.23
+          ],
+          "lp_g_cm2_mpa_hour": 0.23,
+          "active_c1": 0.68,
+          "active_decay": "1-sigma",
+          "advection_cap_umol_sucrose_eq_per_g_fw_min": 0.025,
+          "grey_ga_fields": [
+            "expansion_q10",
+            "expansion_richards_b",
+            "expansion_richards_c",
+            "lp",
+            "active_c1"
+          ]
+        },
+        {
+          "table_column": "Moneyberg-1",
+          "base_temperature_c": 5.7,
+          "ripe_sum_c_day": 881,
+          "development_q10": 1.75,
+          "division_q10": 1,
+          "expansion_q10": 1,
+          "expansion_richards_a_b_c_d": [
+            3.3e-10,
+            7.7,
+            0.65,
+            2.31
+          ],
+          "division_richards_a_b_c_d": [
+            63,
+            25,
+            0.07,
+            1.23
+          ],
+          "lp_g_cm2_mpa_hour": 0.32,
+          "active_c1": 0.98,
+          "active_decay": "1-sigma",
+          "advection_cap_umol_sucrose_eq_per_g_fw_min": 0.025,
+          "grey_ga_fields": [
+            "expansion_richards_a",
+            "expansion_richards_b",
+            "expansion_richards_c",
+            "lp"
+          ]
+        },
+        {
+          "table_column": "Moneyberg-2",
+          "base_temperature_c": 5.7,
+          "ripe_sum_c_day": 881,
+          "development_q10": 1.75,
+          "division_q10": 1,
+          "expansion_q10": 1,
+          "expansion_richards_a_b_c_d": [
+            3.3e-10,
+            7.7,
+            0.65,
+            2.31
+          ],
+          "division_richards_a_b_c_d": [
+            23,
+            25,
+            0.07,
+            1.23
+          ],
+          "lp_g_cm2_mpa_hour": 0.26,
+          "active_c1": 0.98,
+          "active_decay": "1-sigma",
+          "advection_cap_umol_sucrose_eq_per_g_fw_min": 0.025,
+          "grey_ga_fields": []
+        },
+        {
+          "table_column": "Moneymaker",
+          "base_temperature_c": 5.7,
+          "ripe_sum_c_day": 881,
+          "development_q10": 1.75,
+          "division_q10": 1,
+          "expansion_q10": 1,
+          "expansion_richards_a_b_c_d": [
+            3.3e-10,
+            6.53,
+            0.55,
+            2.31
+          ],
+          "division_richards_a_b_c_d": [
+            63,
+            25,
+            0.07,
+            1.23
+          ],
+          "lp_g_cm2_mpa_hour": 0.34,
+          "active_c1": 0.47,
+          "active_decay": "1-activity_hours/2000",
+          "advection_cap_umol_sucrose_eq_per_g_fw_min": 0.011,
+          "grey_ga_fields": [
+            "expansion_richards_b",
+            "lp",
+            "active_c1",
+            "advection_cap"
+          ]
+        }
+      ],
+      "exact_run_joins": null,
+      "division_a_table_unit": "g FW, conflicts with count amplitude",
+      "fitted_skin_vapour_permeation_g_cm2_mpa_hour": 0.48,
+      "precursor_hf": 0.996,
+      "precursor_reflection_coefficient": 0.00000138,
+      "fitted_reflection_coefficient": 0.00000169,
+      "starch_synthesis_base_per_hour_s4a": 2.386,
+      "starch_synthesis_base_per_hour_s4b": 2.36
+    },
+    "enzyme_capacity": {
+      "source": "S pp. 17, 26-27, Table S5 and odesSUGARS lines 852-882, 1329-1357, 1386-1406",
+      "parent_cultivar": "Moneymaker",
+      "s2_polynomial_argument": "m * 1.4^((T-21)/10) in minutes",
+      "s2_output_unit": "umol_per_g_fw_per_minute",
+      "s2_basis_temperature_c": 21,
+      "coefficient_order": [
+        "cubic",
+        "quadratic",
+        "linear",
+        "constant"
+      ],
+      "s2_cubic_coefficients": {
+        "GK": [
+          -3.4885e-15,
+          6.2458e-10,
+          -0.000038249,
+          0.8605
+        ],
+        "FK": [
+          -6.7103e-15,
+          1.1894e-9,
+          -0.000069466,
+          1.4057
+        ],
+        "SPS": [
+          1.2652e-15,
+          -1.2248e-10,
+          0.0000034344,
+          0.0483
+        ],
+        "SuSy": [
+          7.9541e-15,
+          -1.1936e-9,
+          0.000048084,
+          0.0113
+        ],
+        "PFK": [
+          -8.4421e-16,
+          1.4446e-10,
+          -0.0000086909,
+          0.249
+        ],
+        "NI": [
+          3.8035e-16,
+          -7.9214e-13,
+          -0.0000030429,
+          0.2028
+        ],
+        "AI": [
+          2.5979e-14,
+          -2.726e-9,
+          0.000074956,
+          0.2481
+        ],
+        "PFP": [
+          -1.5405e-14,
+          2.624e-9,
+          -0.00015537,
+          3.7471
+        ],
+        "PGI": [
+          -1.0305e-14,
+          1.729e-9,
+          -0.00009927,
+          2.4434
+        ],
+        "PGM": [
+          -2.9019e-14,
+          4.7246e-9,
+          -0.00027928,
+          7.3772
+        ],
+        "UGPase": [
+          -4.8047e-15,
+          5.7552e-10,
+          -0.000031225,
+          3.9769
+        ],
+        "ALD": [
+          -5.1582e-14,
+          9.2647e-9,
+          -0.00054484,
+          12.7342
+        ],
+        "FBPase": [
+          -5.725e-18,
+          1.6521e-12,
+          -2.0406e-7,
+          0.0185
+        ]
+      },
+      "s2_extra_scaling": {
+        "multiply_by_instantaneous_q10": true,
+        "halve": [
+          "NI",
+          "AI"
+        ],
+        "floor_at_zero": [
+          "SuSy"
+        ]
+      },
+      "s2_hexose_carrier_decay_per_activity_hour": 0.001874,
+      "s4a_hexose_carrier_decay_per_activity_hour": 0.0018744
+    },
+    "s6_compartment_and_cofactor": {
+      "source": "S p. 18 Table S6, S pp. 26-28 and 35 lines 891-912, 1351-1362, 1405-1413, 1768",
+      "s2_modified_age_minute": "m * Arrh",
+      "compartment_coefficients": {
+        "vacuole_asymptote": 0.853,
+        "vacuole_age_offset_minute": 2292,
+        "vacuole_age_scale_minute": 10633,
+        "total_modeled_volume_fraction": 0.933,
+        "plastid_to_cytoplasm": 0.13
+      },
+      "s2_density_ratio_per_age_day": {
+        "slope": 0.0775,
+        "numerator_intercept": 13,
+        "denominator_intercept": 12
+      },
+      "atp_amplitude": 106.846,
+      "atp_power": -0.745,
+      "adp_amplitude_before_dividing_by_three": 21.172,
+      "adp_power": -0.742,
+      "utp_to_atp": 0.3333333333333333,
+      "s6_udp_to_adp": 0.3333333333333333,
+      "s2_uses_adp_formula_for_udp": true,
+      "s2_multiplies_atp_udp_by_instantaneous_arrh": true,
+      "pi": 4.7,
+      "ppi_mmol_per_l": 0.034,
+      "delta_ph_cubic_to_constant_per_activity_day": [
+        -0.000063066,
+        0.0063636,
+        -0.1866,
+        4.2311
+      ]
+    }
+  },
+  "domain_and_adjudication": {
+    "printed_time_origin": "anthesis",
+    "one_minute_reporting_grid_is_solver_step": false,
+    "pre_opening_tissue_trajectory_available": false,
+    "literal_clock": {
+      "degree_days": "m*(T-3)/1440",
+      "development_stage": "min(1,degree_days/992-0.1)",
+      "reaction_age_minutes": "m*1.4^((T-21)/10)",
+      "reflection_age_hours": "m*1.4^((T-21)/10)/60",
+      "capacity_minute_bounds": {
+        "s2-sine21": [
+          5569.416278471514,
+          81910.19977504692
+        ],
+        "s2-sine25": [
+          6371.781785971155,
+          78376.22496650371
+        ]
+      }
+    },
+    "reconstruction_candidates": [
+      "Integrated temperature excess and Q10 clocks with explicit age origin, base and rate multipliers",
+      "Exact-age reporting and explicit forcing knots",
+      "Conservative amount states with independently declared water and dry-matter openings",
+      "Prescribed positive FW and compartment volumes for a separately reviewed synthetic reaction subset"
+    ],
+    "unresolved_choices": [
+      "Named run S2 sine versus main-article plateaus and schedule phase",
+      "Starting water, structural and nonstructural dry stocks, biochemical tissue and volume mapping",
+      "Cultivar and run attribution of printed coefficient vector and opening beyond Cappricia-like S2 example",
+      "Degree-day versus instantaneous-product clock, activity-rate multipliers, S5/S6 hour/minute ambiguities",
+      "Continuous Richards rate scaling and product derivative versus S2 discrete one-minute construction",
+      "S6 cofactor identities and conversions",
+      "Pressure/transport floors, accepted cap across ledgers, V27, respiration and residual-sink closure",
+      "Runtime domain for arbitrary forcing and unsupported pruning, harvest, condensation or water reversal events"
+    ]
+  },
+  "comparisons": {
+    "control_fw": {
+      "driver": "s2-sine21",
+      "tissue": "whole_fruit",
+      "unit": "g_fw",
+      "role": "within_fit_example",
+      "source": "S p. 24 lines 1234-1246",
+      "observations": [
+        {
+          "day_after_anthesis": 11,
+          "minute_after_anthesis": 15840,
+          "value": 3,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 18,
+          "minute_after_anthesis": 25920,
+          "value": 16,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 25,
+          "minute_after_anthesis": 36000,
+          "value": 31,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 32,
+          "minute_after_anthesis": 46080,
+          "value": 45,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 39,
+          "minute_after_anthesis": 56160,
+          "value": 58,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 46,
+          "minute_after_anthesis": 66240,
+          "value": 67,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 53,
+          "minute_after_anthesis": 76320,
+          "value": 75,
+          "eligible": true
+        }
+      ]
+    },
+    "heated_fw": {
+      "driver": "s2-sine25",
+      "tissue": "whole_fruit",
+      "unit": "g_fw",
+      "role": "within_fit_example",
+      "source": "S p. 24 lines 1234-1246",
+      "observations": [
+        {
+          "day_after_anthesis": 11,
+          "minute_after_anthesis": 15840,
+          "value": 2,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 18,
+          "minute_after_anthesis": 25920,
+          "value": 26,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 25,
+          "minute_after_anthesis": 36000,
+          "value": 44,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 32,
+          "minute_after_anthesis": 46080,
+          "value": 58,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 39,
+          "minute_after_anthesis": 56160,
+          "value": 63,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 46,
+          "minute_after_anthesis": 66240,
+          "value": 66,
+          "eligible": true
+        }
+      ]
+    },
+    "control_hexose": {
+      "driver": "s2-sine21",
+      "tissue": "printed_g_fw_basis_requires_pericarp_mapping",
+      "unit": "umol_glucose_plus_fructose_per_g_fw",
+      "role": "within_fit_example",
+      "source": "S p. 24 lines 1234-1246",
+      "observations": [
+        {
+          "day_after_anthesis": 19,
+          "minute_after_anthesis": 27360,
+          "value": 173,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 25,
+          "minute_after_anthesis": 36000,
+          "value": 159,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 30,
+          "minute_after_anthesis": 43200,
+          "value": 148,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 40,
+          "minute_after_anthesis": 57600,
+          "value": 127,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 50,
+          "minute_after_anthesis": 72000,
+          "value": 129,
+          "eligible": true
+        }
+      ]
+    },
+    "heated_hexose": {
+      "driver": "s2-sine25",
+      "tissue": "printed_g_fw_basis_requires_pericarp_mapping",
+      "unit": "umol_glucose_plus_fructose_per_g_fw",
+      "role": "within_fit_example",
+      "source": "S p. 24 lines 1234-1246",
+      "observations": [
+        {
+          "day_after_anthesis": 19,
+          "minute_after_anthesis": 27360,
+          "value": 173,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 25,
+          "minute_after_anthesis": 36000,
+          "value": 167,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 30,
+          "minute_after_anthesis": 43200,
+          "value": 155,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 40,
+          "minute_after_anthesis": 57600,
+          "value": 130,
+          "eligible": true
+        },
+        {
+          "day_after_anthesis": 50,
+          "minute_after_anthesis": 72000,
+          "value": 129,
+          "eligible": false
+        }
+      ]
+    },
+    "heated_hexose_main_table_report": {
+      "source": "M p. 7 Table 2 lines 402-406",
+      "observed_umol_glucose_plus_fructose_per_g_fw": 130,
+      "modelled_umol_glucose_plus_fructose_per_g_fw": 144,
+      "assigned_day_after_anthesis": null,
+      "eligible": false
+    },
+    "moneyberg_low_load": {
+      "source": "M pp. 6-7, 9-10 lines 319-331, 380-385, 523-532; Fig. 7A",
+      "model_cp_increase_fraction": 0.19,
+      "input_fitted_to": "low-load final fruit fresh weight",
+      "control_lp_fitted_to": "control fruit fresh weight",
+      "independent_fw_prediction_eligible": false
+    },
+    "moneymaker_shade": {
+      "source": "M pp. 6, 10-11 lines 350-357, 569-575; C pp. 4, 6 Fig. 2",
+      "reported_par_decrease_m_p6_fraction": 0.6,
+      "reported_approximate_shade_start_day_m_p10": 30,
+      "reported_cp_decrease_m_p6_fraction": 0.25,
+      "reported_cp_decrease_m_p10_fraction": 0.23,
+      "chen_cp_is_estimated": true,
+      "matched_forcing_and_opening_available": false,
+      "independent_dynamic_prediction_eligible": false
+    }
+  },
+  "a2_014_hold": {
+    "source": "Z pp. 2-4, 12; recovery manifest",
+    "method_s1_available": false,
+    "missing_ode_count": 9,
+    "matched_reference_and_contrast_drivers_available": false
+  }
+}
