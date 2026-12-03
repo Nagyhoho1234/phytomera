@@ -1,0 +1,94 @@
+{
+  "contract": "derived-fruit/1",
+  "native_gate": "accepted",
+  "pins": {
+    "contract_engineering": {
+      "revision": "139f436b34b75f2d5c9425e68e05b2a622b8c9e9",
+      "sha256": {
+        "docs/science/W4_DERIVED_FRUIT_CONTRACT_ENGINEERING_REVIEW.md": "4182d9b64b61b6c4479886b1e1699bfbde9d694d98dc518e204d9888d709b210"
+      }
+    },
+    "contract_science": {
+      "revision": "a0f6e1cfa7a573275b25862452f10ad212113f3b",
+      "sha256": {
+        "docs/science/W4_DERIVED_FRUIT_CONTRACT_SCIENCE_REVIEW.md": "93f461c52ac46860bb6c05142e676899a55a880836c843d9dbe9d8ab3cd76837"
+      }
+    },
+    "generator": {
+      "revision": "d0e3604a65bba85c69a9c9c54322f3d91e9fbe83",
+      "sha256": {
+        "research/wave4/derived_fruit/report/__main__.py": "c825f4568340972a2de11e832ffbd18160dee98f2e6335e7bec41143201c1fe8",
+        "research/wave4/derived_fruit/report/evidence.py": "b47ca52ee78f5d56b34b6ae33d56b0a295373316cc529af781531785c02ffe22",
+        "research/wave4/derived_fruit/report/release.py": "de39bb60a9b67516f3b8546f45c21c31b18e3e841cff5c4a14a6daa4932a3918",
+        "research/wave4/derived_fruit/report/render.py": "ae255c3e75e42fb1a819bc9f66aced0db5b3746fa7ed00f6bc7d6a66c263184e",
+        "research/wave4/derived_fruit/report/test_report.py": "0907f0b978912f882eaabc7a7aa408d5c15b431a4a585f4d20ddd1c1553ec8e5"
+      }
+    },
+    "native_engineering": {
+      "revision": "79f10fa79ce9055a1e8fcfcc2a314af9af7bba9c",
+      "sha256": {
+        "docs/science/W4_DERIVED_FRUIT_NATIVE_ENGINEERING_REVIEW.md": "70eb9ed579798f37028f124413f5b018c4ab55ed155051641dad82f1f2d5d796",
+        "research/wave4/derived_fruit/engineering_checks/probe_native.py": "6c3b49cde1b2776e906410db2404151396a0557b8d807aeb91316af82b3af074"
+      }
+    },
+    "native_evidence": {
+      "revision": "077ca2ab9109b2da8afd7db50115293dd9ee5a7f",
+      "sha256": {
+        "examples/research/derived_fruit/native_evidence/manifest.json": "228259c3ab57f7a50fe27242669eb44981459ce48d89d1eafee6107f1323c6dd",
+        "examples/research/derived_fruit/native_evidence/trajectories.json": "080d22d779ad44598d7942126c7d1a3991e7cb4ba331f73e79c78668049304d4",
+        "examples/research/derived_fruit/native_evidence/verification.json": "7a883a4b88f2cd370e43c6981d1a19b472cdc39e4f69cc29aa77b471b169bc87"
+      }
+    },
+    "native_numerics": {
+      "revision": "2c0c0089d8e98c5d9262a2e60b560b8c433d4ef8",
+      "sha256": {
+        "docs/science/W4_DERIVED_FRUIT_NATIVE_NUMERICAL_REVIEW.md": "45223254881626194656ae5bc6eeeb1cbc39f2662bd84ff002756e8d69d63cf6",
+        "research/wave4/derived_fruit/review_checks/native_audit.py": "90779f57408a3971cf86c3e53c0a7c941f508ad1937da629623d2fcf72f00200"
+      }
+    },
+    "native_source": {
+      "revision": "9fb08061e506f8506f208c44fc0509448b5a5e40",
+      "sha256": {
+        "CMakeLists.txt": "29078fb29ee78760a46dff5ac3dd5d041d4639fb99f833439be1e1dd53b637cb",
+        "CMakePresets.json": "eac68547f8bac29a6cf61b5d58659b2e2474e1b8cec507459d8549cd58499892",
+        "cli/CMakeLists.txt": "a4bfec34ec71e085eb3a8de0bf481628bed460b1e770dad98269ffa8fc00fccc",
+        "cli/src/cmd_derived_fruit.cpp": "7be7b7f7a8b0e6dde254f774a08ef1a51e019225244821512e846f5788334188",
+        "cli/src/main.cpp": "4445a83989ba02684c4984062c106636aa30536ff2c657fa8cf5a6f1d2b5134f",
+        "cmake/Version.cmake": "934dc7892f11216b3b7da424783ed5a984b868a842366bd19e212de88028e68a",
+        "cmake/version.hpp.in": "971307d80b88ac6943372b1ba6c8a9990313d93ca0c10edec5a792a0a4090d17",
+        "core/CMakeLists.txt": "c05b300cc59c21cfdb2bc12d90465850d8c91e6c604008274fbdc5d6117627ae",
+        "core/include/cropsim/research/derived_fruit.hpp": "66ec54f9eeedc58d8b6cc3c047c97810ea8ec99b37ed3a43e0a511e29f4e8949",
+        "core/include/cropsim/research/derived_fruit_io.hpp": "8c77617b1a0483259771f794f6df50f130709699104b0e7a66594e30ee3202d3",
+        "core/src/research/derived_fruit.cpp": "e99daff1d1f16248235d12d752ef01ed96412a4d8b4ae9202287ca20bb49c89f",
+        "core/src/research/derived_fruit_certified.hpp": "33c5507425fa561400b35a2d6e1ca9db8dd92a0be40de72e3c685862b34395f8",
+        "core/src/research/derived_fruit_io.cpp": "bb65f8fe0a904880b44ca1a8d48fc4179111db3f8694c3b30688c9b979509024",
+        "tests/CMakeLists.txt": "9d7cc872d776cdc11af164b7a89b498a3773d065fe839c52382cc6c9d65011ba",
+        "vcpkg-configuration.json": "06bf4d07f4945a83cc5c4deba0e34ca892a32da1d0a3848aa10893c7fda40f22",
+        "vcpkg.json": "055815c9acf034a8ff5305ad52c5ecbf3a3964ff98be11c135b69ed75ca86b7e"
+      }
+    },
+    "reference_engineering": {
+      "revision": "2628d802b5c0866e819c6d36c59e7027fc5a4ccc",
+      "sha256": {
+        "docs/science/W4_DERIVED_FRUIT_REFERENCE_ENGINEERING_REVIEW.md": "b91d577b7dff6a45abe319fe9ca318016532ea530b5a3a45c8ab0290917b0666",
+        "research/wave4/derived_fruit/engineering_checks/probe_reference.py": "1114ac77195330c373d3c9ad5262ef68c6927f997c18b6478954a8de5ca9372a"
+      }
+    },
+    "reference_evidence": {
+      "revision": "5f0646a15581b8eef928852712d9427682b85fd4",
+      "sha256": {
+        "examples/research/derived_fruit/reference_evidence/manifest.json": "694c4b97fa49ea39aa6e37d5f9aa94712f8bd473a87517cffcf1b21149ff74bc",
+        "examples/research/derived_fruit/reference_evidence/trajectories.json": "3e652328567a083b1908afd8f0f3e6ce83e60a2eefaab1dc6ece63ff31dffd9d",
+        "examples/research/derived_fruit/reference_evidence/verification.json": "9d546934bd13fe22f5cbff506814adb279b14da86df2445c46f882f7fd797702"
+      }
+    },
+    "reference_numerics": {
+      "revision": "420a4125bd6502c5d7b615acd4a55da6ecb7153d",
+      "sha256": {
+        "docs/science/W4_DERIVED_FRUIT_REFERENCE_NUMERICAL_REVIEW.md": "5a3527d8a1f0a7a726c2a25ac8ed473b27bd248f84e965e2c69bf916af15b81b",
+        "research/wave4/derived_fruit/review_checks/audit.py": "ce621b8c3d0375b48706d299f4c39817ee7a41ec1e48931b6fb1c4455d47ec76"
+      }
+    }
+  },
+  "schema": "derived-fruit-report/1"
+}
