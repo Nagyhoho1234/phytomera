@@ -257,8 +257,17 @@ TEST_CASE("W4 plant rejects malformed typed axis topology before committing", "[
     CHECK_THROWS_AS(advance_day(scenario.config, opening, forcing), std::invalid_argument);
     CHECK(opening.organs.at(7).rank == 3);
   }
+  SECTION("an issued leaf position remains registered even when pruned or empty") {
+    opening.organs.pop_back(); // Remove ID 9 without leaving a gap in the ID sequence.
+    CHECK_THROWS_AS(advance_day(scenario.config, opening, forcing), std::invalid_argument);
+    CHECK(opening.organs.size() == 8);
+  }
+  SECTION("the rank-one leaf pair has distinct sibling positions") {
+    opening.organs.at(6).slot = opening.organs.at(5).slot;
+    CHECK_THROWS_AS(advance_day(scenario.config, opening, forcing), std::invalid_argument);
+    CHECK(opening.organs.at(6).slot == opening.organs.at(5).slot);
+  }
   CHECK(opening.day == 0);
-  CHECK(opening.organs.size() == 9);
   CHECK(opening.organs.at(5).attached);
   CHECK(opening.organs.at(5).structural_dm_mg == 25.2);
   CHECK_FALSE(opening.organs.at(5).removal_day.has_value());
