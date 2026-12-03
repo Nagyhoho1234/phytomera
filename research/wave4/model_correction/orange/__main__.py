@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import re
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -171,19 +172,47 @@ def csv_bytes(rows):
     return buffer.getvalue().encode()
 
 
+def output_kind(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return "missing"
+    if stat.S_ISLNK(info.st_mode) or (
+        getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    ):
+        raise ValueError(f"Redirected output path is unsupported: {path}")
+    if stat.S_ISDIR(info.st_mode):
+        return "directory"
+    if stat.S_ISREG(info.st_mode):
+        return "file"
+    raise ValueError(f"Unsupported output path type: {path}")
+
+
 def write_artifacts(output, artifacts, check):
+    if ".." in output.parts:
+        raise ValueError("Output path cannot contain a parent-directory component")
+    output = output.absolute()
+    for parent in reversed(output.parents):
+        if output_kind(parent) == "file":
+            raise ValueError(f"Output parent is not a directory: {parent}")
+    kind = output_kind(output)
     if check:
+        if kind != "directory":
+            raise ValueError(f"Assessment output directory is missing or invalid: {output}")
         mismatches = [
             name for name, data in artifacts.items()
-            if not (output / name).is_file() or (output / name).read_bytes() != data
+            if output_kind(output / name) != "file" or (output / name).read_bytes() != data
         ]
         if mismatches:
             raise ValueError(f"Missing or different assessment artifact(s): {', '.join(mismatches)}")
         print(f"Verified {len(artifacts)} deterministic Orange assessment artifacts")
     else:
-        output.mkdir(parents=True, exist_ok=True)
+        if kind != "missing":
+            raise ValueError(f"Generation requires a fresh output directory: {output}")
+        output.mkdir(parents=True, exist_ok=False)
         for name, data in artifacts.items():
-            (output / name).write_bytes(data)
+            with (output / name).open("xb") as artifact:
+                artifact.write(data)
         print(f"Wrote {len(artifacts)} Orange assessment artifacts")
 
 
