@@ -1,0 +1,290 @@
+"""Verify execution, fine archive display and custody in the packaged Windows player."""
+
+import argparse
+import ctypes
+import gzip
+import hashlib
+import json
+import mmap
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import time
+
+import verify_research_visuals as visual
+import verify_w4_research_viewer as prior
+
+NATIVE = {
+    "research-native/cropsim.exe": "7c78d635b801a94f26dadc693c38de38ea228300a7a8782e74e92ce472e37508",
+    "research-native/cropsim_native.dll": "17e949683bd1b9996f3f9534708b1536542f8fa32c99612f4c0c5f665b1c58fb",
+}
+TESTED_NATIVE = "93eee1d7aa49cd5258d836703181a02275f51895"
+FINE_STORED = "bc5631f52381880530131e81ca4882817ec155b2377ad5597aa731dfcf1d490f"
+FINE_RAW = "25e26893f9131c1e6834d5c4022a918cca8c51f50e9fed1ea78104861cc9d4e1"
+CHUNK = 1024 * 1024
+EXAMPLES = ("w4_plant_v1.json", "w4_controlled_v1.json")
+
+
+def verify_layout(package):
+    observed = prior.check_package(package, Path("data"), "il2cpp")
+    for relative, expected in NATIVE.items():
+        prior.require(prior.file_sha256(package / relative) == expected, f"Incorrect pinned native file {relative}")
+        observed["artifacts"][relative] = expected
+    for filename in EXAMPLES:
+        relative = Path("examples/research") / filename
+        prior.require(prior.file_sha256(package / relative) == prior.file_sha256(relative),
+                      f"Packaged scenario differs from source {relative}")
+    return observed
+
+
+def stage(package, revision):
+    visual.stage(package, revision)
+    readme = package / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    text += """
+## Run a native research scenario
+
+Open **Run a research scenario**, select a bundled whole-plant or controlled
+example or paste a local W4 scenario JSON path, and enter a target DAT supported
+by its forcing. DAT 0 displays the initialized transplant. Select **Run native
+research scenario**. The result opens as Run A after native execution and display
+validation. The status shows the committed DAT and path of the saved result.
+**Cancel research run** stops the current request.
+
+Use **Import settings** to load an existing bundle into either slot. The importer
+accepts raw JSON up to 3 GiB and gzip up to 512 MiB stored and 3 GiB decoded,
+subject to retained-data, token and nesting limits. The private verified research
+CLI and its adjacent DLL ship under research-native.
+"""
+    readme.write_text(text, encoding="utf-8")
+    manifest_path = package / prior.PACKAGE_MANIFEST
+    manifest = prior.read_json(manifest_path)
+    manifest["files"] = prior.payload_identity(package)
+    prior.write_json(manifest_path, manifest)
+    return verify_layout(package)
+
+
+def prepare(output, archive):
+    output.mkdir(parents=True, exist_ok=False)
+    prior.require(prior.file_sha256(archive) == FINE_STORED, "Accepted fine archive stored SHA-256")
+    raw = output / "fine-equivalent.csrun"
+    with gzip.open(archive, "rb") as decoded, raw.open("wb") as target:
+        shutil.copyfileobj(decoded, target, CHUNK)
+    prior.require(raw.stat().st_size == 404042835 and prior.file_sha256(raw) == FINE_RAW,
+                  "Accepted fine archive decoded identity")
+    with raw.open("rb") as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
+        patch = data.rfind(b'"opening_patches": [')
+        leaf = data.find(b'"leaf_id": ', patch)
+        prior.require(leaf > 32 * CHUNK and leaf - patch < 1000, "Expected late opening patch in pinned fixture")
+        # Add a second spelling of the same decoded member to a skipped optical object.
+        with gzip.open(output / "fine-escaped-duplicate.gz", "wb", compresslevel=1) as malformed:
+            for offset in range(0, leaf, CHUNK):
+                malformed.write(data[offset:min(offset + CHUNK, leaf)])
+            malformed.write(br'"leaf_\u0069d": 3, ')
+            for offset in range(leaf, len(data), CHUNK):
+                malformed.write(data[offset:offset + CHUNK])
+        with gzip.open(output / "fine-trailing-document.gz", "wb", compresslevel=1) as malformed:
+            for offset in range(0, len(data), CHUNK):
+                malformed.write(data[offset:offset + CHUNK])
+            malformed.write(b"\n{")
+    with (output / "oversized-gzip.gz").open("wb") as stream:
+        stream.write(b"\x1f\x8b")
+        stream.truncate(512 * CHUNK + 1)
+
+    original = prior.read_json(Path("examples/research/w4_controlled_v1.json"))
+    changed = json.loads(json.dumps(original))
+    changed["days"][0]["intervals"][0]["beams"][0]["normal_par_umol_photons_m2_s"] = 143.5
+    prior.write_json(output / "changed-forcing.json", changed)
+    invalid = json.loads(json.dumps(original))
+    invalid["days"][0]["intervals"][0]["beams"][0]["normal_par_umol_photons_m2_s"] = -1
+    prior.write_json(output / "invalid-native-forcing.json", invalid)
+    prior.write_json(output / "fixtures.json", {
+        "archive": str(archive), "archive_sha256": FINE_STORED, "raw_sha256": FINE_RAW,
+        "raw_bytes": raw.stat().st_size, "duplicate_offset": leaf,
+        "files": prior.payload_identity(output),
+    })
+
+
+def owned_player(package, folder, args, expected):
+    folder.mkdir()
+    exe = package / "CropSim.exe"
+    log = folder / "player.log"
+    command = [str(exe), "-batchmode", *map(str, args), "-output", str(folder), "-logFile", str(log)]
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CROPSIM_")}
+    startup = subprocess.STARTUPINFO()
+    startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+    startup.wShowWindow = subprocess.SW_HIDE
+    begin = time.monotonic()
+    with (folder / "stdout-stderr.txt").open("wb") as diagnostics:
+        with subprocess.Popen(command, cwd=exe.parent, env=env, startupinfo=startup,
+                              creationflags=subprocess.CREATE_NO_WINDOW,
+                              stdout=diagnostics, stderr=subprocess.STDOUT) as player:
+            peak = sample_peak(player)
+            code = player.returncode
+    result = {"command": command, "expected_exit": expected, "exit": code,
+              "seconds": round(time.monotonic() - begin, 3), "peak_working_set_bytes": peak}
+    prior.write_json(folder / "result.json", result)
+    prior.require(code == expected, f"Exit {code}, expected {expected}. See {log}")
+    return result
+
+
+def sample_peak(player):
+    import psutil
+
+    peak = 0
+    deadline = time.monotonic() + 300
+    try:
+        process = psutil.Process(player.pid)
+        while player.poll() is None:
+            try:
+                # Windows provides peak working set since process creation.
+                peak = max(peak, process.memory_info().peak_wset)
+            except psutil.NoSuchProcess:
+                pass
+            if time.monotonic() > deadline:
+                raise TimeoutError("Isolated player exceeded 300 seconds")
+            time.sleep(0.1)
+    finally:
+        if player.poll() is None:
+            player.kill()
+            player.wait(15)
+    return peak
+
+
+def compare_scenario(submitted, embedded):
+    """Compare every supplied member and preserve array order and exact native values."""
+    if isinstance(submitted, dict):
+        prior.require(isinstance(embedded, dict) and submitted.keys() <= embedded.keys(),
+                      "Native scenario omitted submitted field(s)")
+        for key, value in submitted.items():
+            compare_scenario(value, embedded[key])
+    elif isinstance(submitted, list):
+        prior.require(isinstance(embedded, list) and len(submitted) == len(embedded), "Scenario array extent")
+        for left, right in zip(submitted, embedded, strict=True):
+            compare_scenario(left, right)
+    else:
+        prior.require(submitted == embedded and isinstance(submitted, bool) == isinstance(embedded, bool),
+                      f"Submitted scenario value {submitted!r} changed to {embedded!r}")
+
+
+def verify_execution(folder, scenario, day):
+    marker = prior.read_json(folder / "research_selftest.json")
+    bundle = Path(marker["committed_bundle"])
+    root = folder / "research" / "native-runs"
+    prior.require(bundle.parent.parent == root and list(root.iterdir()) == [bundle.parent],
+                  "Expected one atomically published result and no pending job")
+    prior.require(sorted(p.name for p in bundle.parent.iterdir()) == ["receipt.json", "run.csrun", "scenario.json"],
+                  "Committed result is incomplete")
+    prior.require((bundle.parent / "scenario.json").read_bytes() == scenario.read_bytes(),
+                  "Committed scenario did not preserve submitted bytes")
+    input_sha = prior.file_sha256(scenario)
+    bundle_sha = prior.file_sha256(bundle)
+    receipt = prior.read_json(bundle.parent / "receipt.json")
+    native = prior.read_json(bundle)
+    prior.require(marker["executed_scenario_sha256"] == input_sha == receipt["scenario_sha256"],
+                  "Staged scenario SHA-256")
+    values = {
+        "requested_dat": day, "bundle_sha256": bundle_sha, "declared_case_sha256": native.get("case_sha256"),
+        "tested_native_revision": TESTED_NATIVE, "native_executable_sha256": NATIVE["research-native/cropsim.exe"],
+        "native_library_sha256": NATIVE["research-native/cropsim_native.dll"],
+    }
+    for key, expected in values.items():
+        prior.require(receipt[key] == expected, f"Receipt mismatch for {key}")
+    prior.require(len({value for value in (input_sha, bundle_sha, native.get("case_sha256")) if value})
+                  == (3 if native.get("case_sha256") else 2), "Input, bundle, and case evidence were conflated")
+    prior.require(len(native["snapshots"]) == day + 1 and len(native["days"]) == day,
+                  "Native DAT and retained trajectory lengths disagree")
+    compare_scenario(prior.read_json(scenario), native["scenario"])
+    return prior.verify_research(folder, [bundle], day), native
+
+
+def verify(package, fixtures, output):
+    output.mkdir(parents=True, exist_ok=False)
+    prior.write_json(output / "package.json", verify_layout(package))
+    archive = Path(prior.read_json(fixtures / "fixtures.json")["archive"])
+    scenarios = package / "examples" / "research"
+    results = []
+    runs = {}
+
+    def run(name, flags, expected=0, readback=None):
+        folder = output / name
+        try:
+            result = owned_player(package, folder, flags, expected)
+            if readback:
+                result["readback"] = readback(folder)
+            prior.write_json(folder / "result.json", result)
+        except (ValueError, KeyError, OSError) as error:
+            result = {"error": str(error)}
+        result["case"] = name
+        results.append(result)
+        print(f"{name}: {result.get('error', 'pass')}", flush=True)
+
+    for name, scenario, day in (
+        ("plant-transplant", scenarios / EXAMPLES[0], 0),
+        ("plant-day-one", scenarios / EXAMPLES[0], 1),
+        ("controlled-transplant", scenarios / EXAMPLES[1], 0),
+        ("controlled-day-one", scenarios / EXAMPLES[1], 1),
+        ("controlled-changed-forcing", fixtures / "changed-forcing.json", 1),
+    ):
+        def verify_run(folder):
+            evidence, runs[name] = verify_execution(folder, scenario, day)
+            return evidence
+
+        run(name, ["-researchScenario", scenario, "-researchRunDays", day,
+                   "-researchExport", "-quitAfterResearch"], readback=verify_run)
+
+    original, changed = runs.get("controlled-day-one"), runs.get("controlled-changed-forcing")
+    if original and changed:
+        prior.require(original["case_id"] == changed["case_id"] and
+                      original["case_sha256"] != changed["case_sha256"] and
+                      original["daily_hashes"][0] == changed["daily_hashes"][0] and
+                      original["daily_hashes"][1] != changed["daily_hashes"][1],
+                      "Forcing change under the same case did not propagate into the result")
+
+    invalid = fixtures / "invalid-native-forcing.json"
+    run("invalid-native-forcing", ["-researchScenario", invalid, "-researchRunDays", 1, "-quitAfterResearch"],
+        20, lambda folder: verify_rejection(folder, "exited with code"))
+    for name, path, day in (
+        ("fine-gzip-transplant", archive, 0), ("fine-gzip-thinning", archive, 28),
+        ("fine-gzip-endpoint", archive, 80), ("fine-raw-thinning", fixtures / "fine-equivalent.csrun", 28),
+    ):
+        run(name, ["-researchA", path, "-researchDay", day, "-researchExport", "-quitAfterResearch"],
+            readback=lambda folder: prior.verify_research(folder, [path], day))
+    for filename, message in (("fine-escaped-duplicate.gz", "duplicate"), ("fine-trailing-document.gz", "after"),
+                              ("oversized-gzip.gz", "512 MiB")):
+        run(filename, ["-researchA", fixtures / filename, "-researchDay", 0, "-quitAfterResearch"],
+            20, lambda folder: verify_rejection(folder, message))
+    prior.write_json(output / "run-summary.json", results)
+    prior.require(all("error" not in result for result in results), "Inspect failed cases in run-summary.json")
+
+
+def verify_rejection(folder, message):
+    log = (folder / "player.log").read_text(encoding="utf-8-sig")
+    prior.require(message.lower() in log.lower() and not (folder / "research_selftest.json").exists(),
+                  f"Expected diagnostic {message!r} and no success marker in {folder}")
+    jobs = folder / "research" / "native-runs"
+    prior.require(not jobs.exists() or not list(jobs.iterdir()), "Rejected request left files in publication directory")
+    return {"diagnostic": next(line for line in log.splitlines() if message.lower() in line.lower())}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = parser.add_subparsers(dest="action", required=True)
+    for name, parameters in (("stage", ("package", "revision")), ("prepare", ("output", "archive")),
+                             ("verify", ("package", "fixtures", "output"))):
+        action = actions.add_parser(name)
+        for param in parameters:
+            action.add_argument(f"--{param}", required=True, type=str if param == "revision" else Path)
+    args = parser.parse_args()
+    if args.action == "stage":
+        print(stage(args.package.resolve(), args.revision))
+    elif args.action == "prepare":
+        prepare(args.output.resolve(), args.archive.resolve())
+    else:
+        verify(args.package.resolve(), args.fixtures.resolve(), args.output.resolve())
+
+
+if __name__ == "__main__":
+    ctypes.windll.kernel32.SetErrorMode(0x8003)
+    main()
