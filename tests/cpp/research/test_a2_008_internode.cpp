@@ -340,6 +340,12 @@ TEST_CASE("A2-008 distinguishes true overflow from large finite potential and al
   organ = OrganInput{0, 5, 0x1p54, 0, 0x1p55, 0, 0x1p55, 1};
   CHECK_THROWS_AS(advance_day(6.7, 0, 5, std::array{organ}), std::overflow_error);
 
+  // At u=491/1024 the opening-to-closing potential is approximately 7.044e-325 mg, below double range.
+  // The large cost makes the corresponding substrate demand representable, so zero demand would be
+  // misleading.
+  organ = OrganInput{0, 5, 0, 0, 1, 1023, 1024, 1e308};
+  CHECK_THROWS_AS(advance_day(496.7, 0, 1, std::array{organ}), std::overflow_error);
+
   // A 1 mg allocation to an existing 2^54 mg structure cannot be booked into the closing state.
   organ = OrganInput{0, 5, 0, 0x1p54, 0x1p55, 0, 2, 1};
   CHECK_THROWS_AS(advance_day(6.7, 0, 1, std::array{organ}), std::overflow_error);
