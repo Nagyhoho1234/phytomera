@@ -1,6 +1,6 @@
 # Single-plant model structure and follow-up work
 
-Version 1.8, 3 December 2026. Accepts the complete controlled depth-5 campaign with its scoped sensitivity outcomes. [Previous v1.7](plan_history/SINGLE_PLANT_PLAN_v1.7_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
+Version 1.9, 3 December 2026. Integrates the bounded public-data component evaluations and Research workflow candidates after independent managed verification. [Previous v1.8](plan_history/SINGLE_PLANT_PLAN_v1.8_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
 
 ## 0. Current status and next execution sequence
 
@@ -25,14 +25,16 @@ The full literature collection and linked deposits offer a separate empirical ro
 | Task | Next action | Completion boundary |
 |---|---|---|
 | W4-70 | Verify and retain actual dataset files, identities, units, examples and hashes | Bounded inventory accepted independently of any model validation claim. |
-| W4-71 | Admit endpoint-specific benchmarks; prioritize paired leaf area/dry weight and fruit diameter/dry weight, then dwarf growth/yield and Axiany fruit quality | Freeze cultivar/material definitions, data exclusions, initial state/forcing needs, calibration/held-out groups and metrics. No automatic equation or parameter transfer. |
-| W4-72 | Implement reproducible data adapters and run admitted C++ research benchmarks | Independently review exact model/data versions, residuals and uncertainty; retain failed and inconclusive outcomes. |
+| W4-71 | Accepted bounded four-source admission; prioritize paired leaf area/dry weight and fruit diameter/dry weight, then dwarf growth/yield and Axiany fruit quality | Freeze cultivar/material definitions, data exclusions, initial state/forcing needs, calibration/held-out groups and metrics. No automatic equation or parameter transfer. |
+| W4-72 | Accepted seven conditional component evaluations, exact report and independent replay | Five failed transfers, one inconclusive and one no-incompatibility capacity screen; no positive whole-plant validation or BIO promotion. |
 
 Use the measured level of aggregation. Whole-fruit or leaf total dry mass is not automatically native structural dry mass; define the observation mapping explicitly. Whole-stem length/mass pairs do not establish internode allometry. Preserve documented source calibration/validation splits and identify any CropSim parameter-selection overlap. Public climate records can prescribe a single-plant experiment without implementing Project 2 climate equipment. No native model change or biological validation pass has been made by the dataset inventory.
 
 [Whole-plant dataset inventory](science/W4_WHOLEPLANT_DATASET_CANDIDATES.md) · [Paired measurement review](handoffs/W4_PUBLIC_DATASET_PAIRING_REVIEW.md) · [Fruit data audit](science/W4_PUBLIC_FRUIT_DATA_AUDIT.md)
 
-### Planned application increment: conditional Unity promotion and release
+The W4-71/72 bounded public-data route is now accepted at delivery27c524b with separate independent scientific and engineering reviews. Seven fixed component comparisons and650common residuals yielded five failed transfers, one inconclusive screen and one capacity screen with no detected incompatibility. This accepts the completed scoped evaluation, with no fitting or positive whole-plant/BIO validation. The complete dwarf audit corrects the earlier narrower150/13 to282complete rows/25reported-total differences. [Report](../examples/research/public_validation/report/index.html) · [Delivery, reproducibility and retained evidence](handoffs/W4_PUBLIC_DATASET_VALIDATION.md)
+
+### Application increment: conditional Unity promotion and release
 
 [Detailed implementation plan](W4_UNITY_PROMOTION_RELEASE_PLAN.md) · [Independent planning review](handoffs/W4_UNITY_PROMOTION_PLAN_REVIEW.md). The new release assignment authorizes W4-64–67 implementation and independent acceptance. Draft/save/catalog/runtime interfaces are frozen; workers proceed in isolated worktrees. No new application artifact is accepted yet. W4-68/69 retain their conditional gates.
 
@@ -47,7 +49,7 @@ Use the measured level of aggregation. Whole-fruit or leaf total dry mass is not
 
 W4-64–67 can proceed independently of empirical BIO promotion when implementation is assigned. W4-68/69 stay conditional. A supported no-promotion decision is a valid outcome for W4-31 and keeps the accepted Research application available. Original exact publication reproduction has its own W4-29 scope. Existing F/B/S defaults, saved runs, prior packages and scientific holds remain preserved.
 
-The prescribed controlled experiment is complete. If an interpretation needs one of the sensitive effects, inspect its exact retained daily operands and shedding events first; any additional numerical experiment needs a named target and prospective criteria. The next empirical route is W4-71 public-data admission followed by W4-72 benchmarks. The current Research UI runs existing scenario files through DAT 0–80 within their forcing horizon and provides immutable playback, comparison and exports. A dedicated research scenario editor and in-app checkpoint continuation are being implemented under W4-64–67; native CLI continuation remains available. The integrated and exact-player acceptance gates remain open. Keep the original scientific holds and all earlier packages intact.
+The prescribed controlled experiment is complete. If an interpretation needs one of the sensitive effects, inspect its exact retained daily operands and shedding events first; any additional numerical experiment needs a named target and prospective criteria. The bounded public-data route W4-71/72 is accepted for its scoped component results; any new empirical scope requires prospective admission. The current Research UI runs existing scenario files through DAT 0–80 within their forcing horizon and provides immutable playback, comparison and exports. A dedicated research scenario editor and in-app checkpoint continuation are being implemented under W4-64–67; native CLI continuation remains available. The integrated and exact-player acceptance gates remain open. Keep the original scientific holds and all earlier packages intact.
 
 ## 1. Deliverable and completion boundary
 
