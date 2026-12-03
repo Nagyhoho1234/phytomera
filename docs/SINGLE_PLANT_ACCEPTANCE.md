@@ -18,3 +18,28 @@ $env:CROPSIM_NATIVE_EXE = 'E:/cropsim/out/install/msvc/Release/bin/cropsim.exe'
 ```
 
 These checks evaluate behavior of the current simulator. The forcing levels and topping date are design inputs [D]. Published source-record evidence for the RX958 reference remains in the resolved crop template. [Model scope and assumptions](SINGLE_PLANT_STATE.md)
+
+## Read back a player comparison
+
+The player comparison driver uses the interactive run and export code. This example compares the full warmer scenario with a day-42 cooler prefix. The two exact observation seeds exercise separate scanner inputs. Calendar alignment is available through the same command with `chronological` in place of `emergence` and a fresh output directory. [Comparison workflow](SCENARIO_COMPARISON.md)
+
+```powershell
+. ./scripts/process_errors.ps1
+$player = 'E:/cropsim/out/players/production-mono/CropSim.exe'
+$native = 'E:/cropsim/out/install/msvc/Release/bin/cropsim.exe'
+$directory = Join-Path (Get-Location).Path 'out/warmer-cooler-emergence'
+& $player -batchmode -selftest `
+  -comparisonA (Resolve-Path examples/single-plant/warmer.json).Path `
+  -comparisonB (Resolve-Path examples/single-plant/cooler.json).Path `
+  -comparisonDayB 42 -comparisonAlignment emergence `
+  -observationSeedA 0 -observationSeedB 18446744073709551615 -comparisonScans `
+  -output $directory -logFile "$directory.log" | Out-Null
+if ($LASTEXITCODE) { throw "Comparison player failed. See $directory.log." }
+& 'E:/Paradicsom_fejlődés/.venv/Scripts/python.exe' -I -X utf8 scripts/verify_single_plant_workflow.py `
+  --native $native --artifacts $directory --alignment emergence `
+  --spec-a examples/single-plant/warmer.json --spec-b examples/single-plant/cooler.json `
+  --day-b 42 --observation-seed-a 0 --observation-seed-b 18446744073709551615 --require-scans `
+  --evidence-out "$directory/verification.json"
+```
+
+The verifier runs new CLI references using the original input paths and requested days. It checks every stored frame and hash, then moves a copy of the paired directory and opens both bundles through their relative manifest paths. It checks exact inputs and seeds, native evidence, the union of aligned days, blank unavailable cells, and B − A. It reads the per-run and paired DOCX tables and compares values and units with the corresponding TSV and CLI metrics. When scan exports are present, it checks the exact effective observation seed and counts plant returns against the committed organ graph. The JSON result records the verified hash count, alignment, last committed days and unavailable row counts for both runs. [Independent verifier](../scripts/verify_single_plant_workflow.py)
