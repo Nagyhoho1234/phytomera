@@ -46,6 +46,16 @@ namespace CropSim.Core
                     : organ.RemovalDay > organ.BirthDay && organ.RemovalDay <= day && organ.StructuralDmMg == 0,
                     $"{identity} has inconsistent attachment and exported stock.");
                 Require(!organ.Ripe || organ.Kind == "fruit", $"{identity} cannot have a ripe flag.");
+                if (organ.StemLengthM.HasValue)
+                {
+                    bool carryingStock = organ.Attached && organ.StructuralDmMg > 0;
+                    bool hasStem = carryingStock && organ.Kind == "internode";
+                    bool hasLamina = carryingStock && (organ.Kind == "leaf" || organ.Kind == "cotyledon");
+                    Require((organ.StemLengthM > 0) == hasStem && (organ.StemDiameterM > 0) == hasStem &&
+                        (organ.IntrinsicLaminaAreaM2 > 0) == hasLamina &&
+                        (!hasLamina || organ.ParentId > 0 && (organ.Kind != "leaf" || organ.Rank > 0)),
+                        $"{identity} has inconsistent native geometry dimensions.");
+                }
 
                 if (organ.ParentId > 0)
                 {
@@ -131,11 +141,17 @@ namespace CropSim.Core
         static ResearchOrgan ReadOrgan(JObject row)
         {
             var removal = Need(row, "removal_day");
+            bool hasLength = row.TryGetValue("stem_length_m", out var length);
+            bool hasDiameter = row.TryGetValue("stem_diameter_m", out var diameter);
+            bool hasArea = row.TryGetValue("intrinsic_lamina_area_m2", out var area);
+            Require(hasLength == hasDiameter && hasLength == hasArea, "Incomplete native organ geometry dimensions.");
             return new ResearchOrgan(Integer(row, "id"), Integer(row, "parent_id"), Integer(row, "axis_id"),
                 Integer(row, "rank"), Integer(row, "slot"), Integer(row, "birth_day"),
                 removal.Type == JTokenType.Null ? (int?)null : Integer(removal, ResearchRunImporter.MaximumDays),
                 Text(row, "kind"), Boolean(row, "attached"), Boolean(row, "ripe"), Number(row, "age_degree_days"),
-                Number(row, "structural_dm_mg"), Number(row, "exported_structural_dm_mg"));
+                Number(row, "structural_dm_mg"), Number(row, "exported_structural_dm_mg"),
+                hasArea ? Number(area) : (double?)null, hasLength ? Number(length) : (double?)null,
+                hasDiameter ? Number(diameter) : (double?)null);
         }
 
         internal static int MassClass(string kind)
