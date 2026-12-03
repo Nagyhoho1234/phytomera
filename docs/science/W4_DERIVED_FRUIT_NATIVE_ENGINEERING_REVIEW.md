@@ -56,3 +56,15 @@ For the legacy tests, run CPython 3.12.6 with `-I -B -X utf8` in the exact sourc
 The host retained per-probe diagnostics, replay bytes, and the isolated pytest transcripts under `E:/cropsim_wt/derived-fruit-engineering-review/out/native-engineering/` in `msvc-9fb0806` and `clang-9fb0806`. Build receipts and complete CTest logs are under `E:/cropsim_wt/derived-fruit-native-candidate/out/verification/`.
 
 **Engineering accepts exact source `9fb08061e506f8506f208c44fc0509448b5a5e40` and the pinned builds for W4-83.** The checks cover strict request handling, deterministic serialization, publication and checkpoint preservation, legacy regression behavior, and preservation of the released C ABI. The W4-83 numerical parity and evidence freeze have separate receipts.
+
+## Final evidence custody
+
+Read-only verification accepted the [native evidence freeze](W4_DERIVED_FRUIT_NATIVE_VERIFICATION.md) at `077ca2ab9109b2da8afd7db50115293dd9ee5a7f`, with harness `95f78c02c24caf7a4cb85b9efc148c4f27f09817` and source `9fb08061e506f8506f208c44fc0509448b5a5e40`. I independently hashed 40 historical inputs and 48 build source references from Git, and 32 on-disk artifact pins plus the three build receipts. The disk checks covered executables, companion binaries, compiler command databases, build and test logs, package inventory and vcpkg client, and both AddressSanitizer runtime libraries.
+
+| Frozen bundle file | SHA-256 |
+| --- | --- |
+| `manifest.json` | `228259c3ab57f7a50fe27242669eb44981459ce48d89d1eafee6107f1323c6dd` |
+| `trajectories.json` | `080d22d779ad44598d7942126c7d1a3991e7cb4ba331f73e79c78668049304d4` |
+| `verification.json` | `7a883a4b88f2cd370e43c6981d1a19b472cdc39e4f69cc29aa77b471b169bc87` |
+
+Each build's receipt accounts for 18 cases, 83 invocations, 100 trace rows, 12 event certificates and 99 conservation windows. The 18 raw-output digests and serialized trajectories agree across the three labels. I matched every digest and parsed trajectory to the independently retained MSVC and clang-cl Release replays. The custody records agree on 24 invalid requests, eight publication refusals including a Windows parent junction, and the unchanged minute-1 checkpoint with no partial output. This acknowledgment used the committed bundle and retained local artifacts in read-only mode.
