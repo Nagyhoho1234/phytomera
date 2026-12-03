@@ -6,7 +6,7 @@ from html import escape
 import json
 from pathlib import Path
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,7 +49,7 @@ def safe_href(value):
     parts = urlsplit(value)
     if not value or any(char.isspace() or ord(char) < 32 or char == '\\' for char in value):
         raise ValueError(f'Use a relative URL or encoded local file URL: {value!r}')
-    if parts.netloc or parts.scheme not in ('', 'file') or (parts.scheme == 'file' and (not value.startswith('file:///') or parts.path.startswith('//'))):
+    if value.startswith('//') or parts.netloc or parts.scheme not in ('', 'file') or (parts.scheme == 'file' and (not value.startswith('file:///') or parts.path.startswith('//'))):
         raise ValueError(f'Only repository-relative links and local file URLs are supported: {value!r}')
     return h(value)
 
@@ -82,6 +82,48 @@ def evidence(entry):
     revision = h(entry['revision'])
     return (f'<div class="evidence"><p>{h(entry["label"])}</p>'
             f'<p class="meta">{revision}</p><p>{h(entry["result"])}</p>{links(entry.get("links", []))}</div>')
+
+
+def subtask_section(rows, wave_labels, page_ids):
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise ValueError('subtasks must be an array of objects')
+    if not rows:
+        return ''
+
+    subtask_ids = set()
+    for row in rows:
+        row_id = row['id']
+        if not isinstance(row_id, str) or not row_id or any(char.isspace() for char in row_id):
+            raise ValueError(f'Invalid subtask ID: {row_id!r}')
+        if row_id in subtask_ids or row_id in page_ids:
+            raise ValueError(f'Duplicate roadmap ID: {row_id}')
+        subtask_ids.add(row_id)
+
+    cards = []
+    dependency_ids = page_ids | subtask_ids
+    for row in rows:
+        row_id = row['id']
+        wave = row['wave']
+        if not isinstance(wave, str) or wave not in wave_labels:
+            raise ValueError(f'Subtask {row_id} names an unknown wave: {wave!r}')
+        dependencies = row['depends_on']
+        if not isinstance(dependencies, list) or any(not isinstance(item, str) for item in dependencies):
+            raise ValueError(f'Subtask {row_id} depends_on must be an array of strings')
+        dep_view = ''.join(
+            f'<li><a href="#{quote(item, safe="")}">{h(item)}</a></li>' if item in dependency_ids
+            else f'<li>{h(item)}</li>'
+            for item in dependencies
+        )
+        dep_view = f'<ul>{dep_view}</ul>' if dep_view else '<p>None</p>'
+        cards.append(
+            f'<article class="card" id="{h(row_id)}"><div class="card-heading">'
+            f'<h3><span class="id">{h(row_id)}</span>{h(row["title"])}</h3>{badge(row["status"])}</div>'
+            f'<p class="meta"><a href="#{quote(wave, safe="")}">{h(wave_labels[wave])}</a> | Owner: {h(row["owner"])}</p>'
+            f'<p>{h(row["summary"])}</p><h4>Dependencies</h4>{dep_view}'
+            f'<h4>Gate</h4><p>{h(row["gate"])}</p>{links(row.get("links", []))}</article>'
+        )
+    return (f'<section class="section" aria-labelledby="subtasks"><h2 id="subtasks">Subtasks</h2>'
+            f'<div class="grid">{"".join(cards)}</div></section>\n')
 
 
 def render(data):
@@ -131,7 +173,15 @@ def render(data):
     legend = ''.join(f'<div><dt>{badge(state)}</dt><dd>{h(description)}</dd></div>' for state, (_, description) in STATES.items())
     raw = json.dumps(data, ensure_ascii=False, indent=2)
     embedded = raw.replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
-    nav = (('waves', 'Waves'), ('packages', 'Work packages'), ('research', 'Science and Project 2'), ('history', 'Milestones'), ('maintenance', 'Maintenance'))
+    nav = [('waves', 'Waves'), ('packages', 'Work packages'), ('research', 'Science and Project 2'),
+           ('history', 'Milestones'), ('maintenance', 'Maintenance')]
+    wave_labels = {row['id']: row['label'] for row in data['waves']}
+    page_ids = wave_ids | package_ids | {key for key, _ in nav} | {
+        'overview', 'current-wave', 'roadmap', 'roadmap-data', 'subtasks',
+    }
+    subtasks = subtask_section(data.get('subtasks', []), wave_labels, page_ids)
+    if subtasks:
+        nav.insert(2, ('subtasks', 'Subtasks'))
     navigation = ''.join(f'<a href="#{key}">{label}</a>' for key, label in nav)
     return f'''<!doctype html>
 <html lang="en">
@@ -157,7 +207,7 @@ def render(data):
 <section class="section" aria-labelledby="waves"><h2 id="waves">Six delivery waves</h2><div class="grid">{''.join(waves)}</div></section>
 <section class="section" aria-labelledby="packages"><h2 id="packages">Work packages</h2><p class="intro">Evidence stays attached to its tested revision and scope. Checkpoints may exercise overlapping tests.</p>
 <div class="grid">{''.join(packages)}</div></section>
-<section class="section" aria-labelledby="research"><h2 id="research">Scientific holds and Project 2</h2><div class="split"><div>
+{subtasks}<section class="section" aria-labelledby="research"><h2 id="research">Scientific holds and Project 2</h2><div class="split"><div>
 <h3>Optional scientific mechanisms</h3><p>{h(data['science_summary'])}</p><div class="holds">{holds}</div>{links(data['science_links'])}</div>
 <div><h3>Project 2 · Preserved backlog</h3><p>{h(data['project2']['summary'])}</p>{bullets(data['project2']['items'])}{links(data['project2']['links'])}</div></div></section>
 <section class="section" aria-labelledby="history"><h2 id="history">Milestone history</h2><ol class="timeline">{''.join(history)}</ol></section>
