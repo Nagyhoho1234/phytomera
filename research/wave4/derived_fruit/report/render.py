@@ -13,7 +13,7 @@ STATE = ("sucrose_umol", "hexose_umol", "repeat_umol", "water_g",
 STOCK_NAMES = ("Sucrose (µmol)", "Effective hexose (µmol)", "Glucosyl repeat (µmol)",
                "Free water (g)", "Modeled dry mass (g)", "Modeled fresh mass (g)", "Retained carbon (µmol C)")
 BUDGETS = {"carbon_umol_budget": "Retained carbon (µmol C)", "water_g_budget": "Free water (g)",
-           "fresh_mass_g_budget": "Total modeled fruit mass (g)"}
+           "dry_mass_g_budget": "Modeled dry mass (g)", "fresh_mass_g_budget": "Total modeled fruit mass (g)"}
 COLORS = ("#146c58", "#a74016", "#234d9e")
 STYLE = """
 *{box-sizing:border-box}
@@ -239,12 +239,14 @@ def scope():
     return """
 <h3>Declared model and balances</h3>
 <p>One fruit retains sucrose, effective hexose, glucosyl repeat units and free water. Hydrolysis consumes water,
-construction returns water, and both realized oxidation routes consume external O₂ and release CO₂ and water.
+construction releases water, and both realized oxidation routes consume external O₂ and release CO₂ and water.
 Maintenance has priority over paired construction and growth oxidation when the hexose donor is empty. Unmet
-requests are diagnostic. Dry mass is the summed mass of the declared carbohydrate constituents. Fresh mass adds
-modeled free water. The verifier derives endpoint changes from the constituent stocks and compares them with
-independently integrated accepted transfers and reaction rates. Total mass includes the gas exchanges.
-The sealed oxidation extension counts both gas reservoirs inside a larger boundary.</p>
+requests are diagnostic. Modeled dry mass is the summed mass of the declared carbohydrate constituents. It changes
+with sucrose input, reaction water exchange and oxidation. Modeled fresh mass adds free water. The verifier derives
+endpoint changes from the constituent stocks and compares them with independently integrated accepted transfers
+and reaction rates. The fruit has no retained gas stocks. Its open fresh-mass budget credits O₂ uptake and debits CO₂
+venting. The sealed oxidation test uses the same reaction trajectory and enlarges the accounting boundary to
+include finite external O₂ and CO₂ reservoirs.</p>
 <h3>Numerical operating envelope</h3>
 <p>The declared request accepts up to 1,024 piecewise-constant forcing spans of at least 0.000001 min, with
 a horizon of up to 10,000 min and up to 16,384 ordered output queries. Opening carbohydrate stocks each range
@@ -253,7 +255,7 @@ from 0 to 1,000,000 µmol and free water from 0 to 1,000 g. At 20 °C the base h
 0 to 10 µmol hexose per µmol repeat. The prescribed temperature range is 0–40 °C. Sucrose input ranges from 0 to
 10,000 µmol/min, each one-way solvent flux from 0 to 16 g/min, and signed xylem exchange from −16 to 16 g/min.</p>
 <p>The first free-water zero terminates an accepted trajectory. Tests cover interior contacts, forcing and
-horizon ties, two ordered events with identical reported times, and a sampled positive minimum. For its exact
+horizon ties, two ordered events with identical reported times, and a positive interior water minimum. For its exact
 event decisions the Python reference uses rational input and authored mass values, with directed 160-digit
 decimal enclosures where needed. A varying decreasing water crossing uses up to 192 bisections with a target
 bracket width of 10⁻⁴⁴ min. A valid request can still encounter an uncertifiable sign, ordering or binary64
@@ -261,11 +263,13 @@ result. The diagnostic then retains the last accepted checkpoint. The published 
 of conditions within the declared request limits.</p>
 <h3>Biological assumptions and existing holds</h3>
 <p>Opening stocks, exchange and temperature histories, the Q10 law, donor priority and idealized oxygen
-availability are authored for this synthetic verification. The effective hexose pool assumes equivalent
+availability are authored for this synthetic verification. No empirical calibration or fit was performed.
+The effective hexose pool assumes equivalent
 access to glucose and fructose, including lumped isomer conversion for construction. The repeat-only basis
-omits chain ends and polymer water sorption. Hydraulics, turgor, geometry, development and expansion, V27,
-oxygen limitation, downstream biochemistry and whole-plant coupling are outside this model. Laboratory
-whole-fruit dry and fresh mass, cultivar parameters and predictive performance remain unvalidated.</p>
+omits the one H₂O equivalent of end groups per finite linear glucan chain and omits polymer water sorption.
+Hydraulics, turgor, geometry, development and expansion, V27, oxygen limitation, downstream biochemistry and
+whole-plant coupling are outside this model. Dry and fresh mass describe the declared constituents. Equivalence
+to laboratory whole-fruit assays, cultivar parameters and predictive performance remain unvalidated.</p>
 <p>All 23 registered cohorts are exposed and zero are blind. W4-75 remains without a qualified native
 operator. W4-77 preserves partial documentary evidence with complete full-fruit material closure held.
 The W4-78 executable full-fruit reference and W4-79 full-fruit native module remain held. W4-80 remains a

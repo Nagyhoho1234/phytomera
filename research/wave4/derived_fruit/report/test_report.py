@@ -11,8 +11,8 @@ import unittest
 from unittest.mock import patch
 
 from .__main__ import compare, main, publish
-from .evidence import digest, local_name, parse_json, verify_group
-from .render import plot, table
+from .evidence import REFERENCE, digest, local_name, parse_json, read, verify_group
+from .render import budget_table, plot, table
 
 
 class PublicationTests(unittest.TestCase):
@@ -189,6 +189,14 @@ class EvidenceTests(unittest.TestCase):
         svg = plot(rows, "<stock>", ("Stock",), ("stock",))
         self.assertIn("&lt;stock&gt;", svg)
         self.assertEqual(svg.count("<circle"), 2)
+
+    def test_budget_table_presents_frozen_dry_and_fresh_mass_separately(self):
+        cases = parse_json(read(f"{REFERENCE}/verification.json"))["cases"]
+        html = budget_table({"sealed_hydrolysis": cases["sealed_hydrolysis"]})
+        self.assertIn("<td>Modeled dry mass (g)</td>", html)
+        self.assertIn("<td>Total modeled fruit mass (g)</td>", html)
+        self.assertIn("<td>Retained carbon (µmol C)</td>", html)
+        self.assertIn("<td>Free water (g)</td>", html)
 
 
 if __name__ == "__main__":
