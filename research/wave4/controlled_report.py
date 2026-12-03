@@ -782,8 +782,10 @@ def effective_status(receipt):
          and state in ("planned", "running", "completed", "failed", "interrupted"), "invalid receipt state")
     if validation == "invalid":
         return "invalid"
-    if state == "failed" and validation != "inconclusive":
-        return "invalid"
+    if state == "failed":
+        unavailable = {"disk-budget", "disk-monitor", "timeout", "dependency-missing", "boundary-unavailable"}
+        codes = {error["code"] for error in receipt["errors"]}
+        return "inconclusive" if validation == "inconclusive" and codes and codes <= unavailable else "invalid"
     if state == "completed" and validation == "valid":
         return "valid"
     return "inconclusive"

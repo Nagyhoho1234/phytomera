@@ -450,3 +450,38 @@ def test_same_build_replay_checks_raw_bytes_across_storage_formats():
     assert receipts["repeat"]["audit_status"] == receipts["no-op"]["audit_status"] == "valid"
     assert receipts["split"]["audit_status"] == "invalid"
     assert "raw bundle bytes differ" in receipts["split"]["audit_error"]
+
+@pytest.mark.parametrize(("code", "process", "expected"), [
+    ("disk-budget", None, "inconclusive"),
+    ("timeout", {"exit_code": 1}, "inconclusive"),
+    ("disk-monitor", {"exit_code": 1}, "inconclusive"),
+    ("dependency-missing", None, "inconclusive"),
+    ("boundary-unavailable", None, "inconclusive"),
+    ("nonzero-exit", {"exit_code": 1}, "invalid"),
+    ("dependency-failed", None, "invalid"),
+    ("bundle-validation", {"exit_code": 0}, "invalid"),
+])
+def test_failed_finer_receipts_classify_coverage(tmp_path, code, process, expected):
+    root = tmp_path.resolve()
+    case_id = "CTRLPLANT-REF-D0S0"
+    scenario = root / "scenario.json"
+    scenario.write_bytes(b"synthetic archived scenario fixture")
+    artifact = {"path": "scenario.json", "sha256": report.digest_file(scenario),
+                "size_bytes": scenario.stat().st_size}
+    build = {"executable_sha256": "b" * 64, "source_revision": "a" * 40, "compiler": "test fixture"}
+    receipt = {"schema_version": "controlled-run-receipt-1", "run_id": "ref-direct-depth-5",
+               "case_id": case_id, "depth": 5, "mode": "direct", "synthetic": True,
+               "input_raw_sha256": artifact["sha256"], "build": build, "status": "failed",
+               "validation": {"status": "inconclusive"}, "errors": [{"code": code, "message": "fixture"}],
+               "artifacts": {"scenario": artifact}, "process": process}
+    manifest = {"build": build, "synthetic": True}
+    descriptors = {(case_id, 5): {"input_raw_sha256": artifact["sha256"]}}
+    status, _ = report.validate_receipt(receipt, manifest, descriptors, root)
+    assert status == expected
+    verdict = report.refinement(55, None, report.DM, status5=status)
+    assert verdict["status"] == expected
+    assert verdict["depth5"] is None and verdict["magnitude_pass"] is None
+
+    scenario.write_bytes(b"synthetic TAMPERED scenario fixture")
+    with pytest.raises(report.EvidenceError, match="artifact (size|hash) mismatch"):
+        report.validate_receipt(receipt, manifest, descriptors, root)
