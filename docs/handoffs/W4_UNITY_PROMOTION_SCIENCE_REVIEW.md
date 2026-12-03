@@ -19,3 +19,9 @@ The W4-68/69 BIO gate requires the independently reviewed positive decision on t
 ## Acceptance status
 
 Implementation commits, independent exact-player evidence and the package identity await review.
+
+## Independent reference readback
+
+The historical catalog manifest in `E:/cropsim_wt/w4-controlled-tooling/out/controlled-tooling-verification/inputs` has SHA-256 `7d48a9734658b4cf4cd4964855f1c2c86a9e3ecc6510260120c195496ee7698e`. I matched its bytes and all 36 scenario files against the generated catalog in the draft worktree. I checked all 2,880 DAT rows against the prescribed treatment. Each has 21 °C and the direct beam along (0,0,1) from 0 to 16 h. SHA uses 115 and REF/LOD use 230 µmol photons m⁻² s⁻¹. Only LOD thins fruit 34 at DAT 28.
+
+I independently read the DAT-2 and uninterrupted and continued DAT-3 native fixture bytes at `E:/cropsim_wt/unity-workflow-tests/out/workflow-fixtures-r1`. Both families preserve every prefix snapshot, daily diagnostic and supplied hash. The two DAT-3 products match byte for byte within each family, with SHA-256 `7ac66d1a5299b37d4d4bb054b4095377067a3bb80f6d60094b1c0628c01a08f8` for plant and `1688cb362235f279ccf09d101a9a704dde4a73aaba2abe913219d84d32eee787` for controlled. The eligible DAT-1 fixture pruned leaf 7 then leaf 6. Each exported 25.2 mg structural DM and 0 mg reserve CH₂O. Each retained its ID as a detached organ with removal DAT 1 and zero standing stock. These readbacks supply comparison values for the player.
