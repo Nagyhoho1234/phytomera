@@ -218,7 +218,7 @@
                     {
                         "id": "C3",
                         "title": "Y coupled to architecture",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "Y supplies daily partitioning and fruit growth; truss and fruit sizes in the 3D view follow it, flower/yield anchors preserved.",
                         "depends_on": ["C2"],
                         "blockers": [],
