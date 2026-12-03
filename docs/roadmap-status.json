@@ -1,7 +1,7 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T05:19:57.6927774+01:00",
-    "source_revision":  "40f6ed6 (accepted baseline for next W4 work)",
+    "updated_at":  "2026-12-03T05:23:21.5778936+01:00",
+    "source_revision":  "9244893 (accepted controlled reliability and fruit numerical contract)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
     "current_summary":  "Three workers are progressing the remaining plan: portable native research packaging, biological comparison input qualification, and the recovered fruit model numerical contract. Accepted full-plant software and controls remain available. Native BIO selectors and Unity promotion wait for their specific admission decisions.",
@@ -2074,14 +2074,24 @@
                          "id":  "W4-41",
                          "wave":  "wave-4",
                          "title":  "Freeze a coherent fruit-model numerical implementation contract",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "owner":  "w4_fruit_contract - Astra medium",
                          "depends_on":  [
                                             "W4-34",
                                             "W4-39"
                                         ],
-                         "summary":  "Contract342fcb6 specifies a bounded conditional fruit water/carbon transport experiment with explicit drivers, conservation, numerical integration and analytic controls. High review is active before C++ implementation. Whole-fruit growth/sugar prediction remains a separate unresolved model scope.",
-                         "gate":  "Scientific and numerical contract passes independent high review before implementation; unresolvable source details remain explicit."
+                         "summary":  "Conditional fruit exchange contract342fcb6 passed high admission6cd4734 and is mergeda17925a. Native implementation may compute prescribed single-fruit water and retained carbohydrate-origin carbon exchange with physical-domain, clock, cap and numerical checks. Full fruit growth/sweetness and plant coupling are outside this admitted boundary.",
+                         "gate":  "Scientific and numerical contract passes independent high review before implementation; unresolvable source details remain explicit.",
+                         "links":  [
+                                       {
+                                           "label":  "Accepted numerical specification",
+                                           "href":  "science/W4_FRUIT_NUMERICAL_CONTRACT.md"
+                                       },
+                                       {
+                                           "label":  "Normative high admission",
+                                           "href":  "handoffs/W4_FRUIT_NUMERICAL_ADMISSION.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-42",
@@ -2093,21 +2103,43 @@
                                             "W4-37",
                                             "W4-38"
                                         ],
-                         "summary":  "Producer449e9c8 creates a portable ZIP with43 verified payload files, pinned native binaries/data/examples and producer provenance. Relocated author checks passed; independent packaging tests now run. A reviewed depth4 reliability scenario may be added with explicit resolution guidance.",
+                         "summary":  "Independent tests found a junction alias could bypass package output containment. Corrective471e099 rejects reparse ancestors while retaining normal paths with spaces. Author now adds accepted depth4reference and resolution guidance; final independent12test rerun follows the rebuilt artifact.",
                          "gate":  "Independent checks verify exact binary/input identities, runtime dependencies, relocated execution, replay and failure behavior without modifying the shared installation."
                      },
                      {
                          "id":  "W4-43",
                          "wave":  "wave-4",
                          "title":  "Review controlled reliability and spatial-resolution evidence",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_bio_admission - Astra high",
                          "depends_on":  [
                                             "W4-37",
                                             "External reliability30ad7a5"
                                         ],
-                         "summary":  "Review external63-command controlled matrix, independent accounting/equation checks and depth0-5 sampling evidence. Depth1 mass differs5.16% fromdepth5; depth4/5 endpoint mass differences are below0.42% for this scenario. Verify artifact identities and detector controls before integrating depth4 example.",
-                         "gate":  "Accept only demonstrated accounting and numerical stability scope; require treatment-specific refinement for quantitative comparisons and preserve exact-run/empirical distinctions."
+                         "summary":  "External30ad7a5 and independent high review1bdf20c integrated9244893. Verified63native commands, artifact identities, six corrupted-output detectors and depth4/5 results. Depth1 remains regression-only; depth4 is a selected controlled reference. Require per-treatment endpoint and contrast refinement before quantitative conclusions.",
+                         "gate":  "Accept only demonstrated accounting and numerical stability scope; require treatment-specific refinement for quantitative comparisons and preserve exact-run/empirical distinctions.",
+                         "links":  [
+                                       {
+                                           "label":  "Reliability evidence",
+                                           "href":  "science/W4_RELIABILITY_CONTROLS.md"
+                                       },
+                                       {
+                                           "label":  "Independent review and limits",
+                                           "href":  "handoffs/W4_RELIABILITY_REVIEW.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-44",
+                         "wave":  "wave-4",
+                         "title":  "Implement and independently verify conditional fruit transport",
+                         "status":  "planned",
+                         "owner":  "Native implementation and independent test owners - next slot",
+                         "depends_on":  [
+                                            "W4-41"
+                                        ],
+                         "summary":  "Implement the admitted pure exchange evaluator, driven integrator and isolated research CLI. Verify independent water/carbon balances, analytic integrals, cap crossings, full-history clocks, physical feasibility between samples, convergence and atomic failures.",
+                         "gate":  "Exact implementation passes independent numeric, compiler, sanitizer and compatibility checks plus high review; no full fruit-growth or empirical prediction claim."
                      }
                  ]
 }
