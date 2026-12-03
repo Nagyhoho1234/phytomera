@@ -194,7 +194,8 @@ def altered_request_errors():
     yield "over_input_limit", data + (b" " * (4194305-len(data)))
     yield "missing_parameters", encoded({key: value for key, value in request.items() if key != "parameters"})
     for name, grid in (("duplicate_sample", [1, 1]), ("out_of_horizon_sample", [3]),
-                       ("nonfinite_sample", [float("nan")]), ("oversized_sample_grid", [0] * 16385)):
+                       ("nonfinite_sample", [float("nan")]),
+                       ("oversized_sample_grid", [i/16384 for i in range(16385)])):
         yield name, json.dumps(dict(request, sample_minutes=grid)).encode("utf-8")
     for name, key, value in (("unordered_forcing", "end_min", 0.9),
                              ("negative_phloem", "phloem_solvent_g_per_min", -0.5),
