@@ -29,6 +29,7 @@ KINDS = {
 }
 ARTIFACT_ROLES = {
     "contract", "exposure", "implementation", "calibration", "input", "result", "review", "native",
+    "tool",
 }
 OUTPUTS = ("index.html", "scores.json", "residuals.csv", "custody.json")
 RESIDUAL_FIELDS = (
@@ -216,6 +217,8 @@ def _assessment_evidence(row, artifacts, candidates):
     status = _choice(row["status"], ("reported", "pending", "unsupported"), "assessment status")
     for field in ("endpoint", "cohort", "grouping", "selection", "scope", "finding"):
         _text(row[field], f"{name} {field}")
+    if "label" in row:
+        _text(row["label"], f"{name} label")
     exposed = row["prior_exposure"]
     if exposed is not None and type(exposed) is not bool:
         raise ValueError(f"{name} prior_exposure must be true, false or null")
@@ -264,7 +267,7 @@ def _assessment_rows(rows, artifacts, candidates):
         _records(row, ("id", "kind", "status", "candidate", "endpoint", "cohort", "grouping",
                        "selection", "prior_exposure", "scope", "finding", "evidence", "metrics",
                        "residuals"),
-                 "assessment", optional=("selection_within_training",
+                 "assessment", optional=("label", "selection_within_training",
                                          "candidate_frozen_before_assessment", "independence"))
         name = _identifier(row["id"], "assessment id")
         _add_unique(name, seen, "assessment id")
@@ -339,6 +342,12 @@ def _report_html(scores, artifacts, links, commands, input_link):
         '<nav aria-label="Report files"><a href="scores.json">Machine-readable scores</a> · '
         '<a href="residuals.csv">Residuals</a> · <a href="custody.json">Custody manifest</a></nav>',
     ]
+    if scores.get("summary"):
+        summary = [(row["endpoint"], row["finding"]) for row in scores["summary"]]
+        lines.append("<h2>Assessment outcomes</h2>")
+        lines.append(f'<div class="table">{_table(("Endpoint", "Finding"), summary)}</div>')
+    menu = " · ".join(f'<a href="#{kind}">{title}</a>' for kind, title in KINDS.items())
+    lines.append(f'<nav aria-label="Assessment categories">{menu}</nav>')
     for kind, title in KINDS.items():
         lines.append(f'<section id="{kind}"><h2>{title}</h2>')
         assessments = [row for row in scores["assessments"] if row["kind"] == kind]
@@ -355,7 +364,8 @@ def _report_html(scores, artifacts, links, commands, input_link):
             ]
             if "independence" in row:
                 details.append(("Independence", row["independence"]))
-            lines.append(f'<h3 id="assessment-{row["id"]}">{html.escape(row["endpoint"])}</h3>')
+            title = html.escape(row.get("label", row["endpoint"]))
+            lines.append(f'<h3 id="assessment-{row["id"]}">{title}</h3>')
             lines.append(f'<div class="table">{_table(("Field", "Declaration"), details)}</div>')
             if row["metrics"]:
                 metrics = [
@@ -364,7 +374,8 @@ def _report_html(scores, artifacts, links, commands, input_link):
                     for m in row["metrics"]
                 ]
                 headings = ("Metric", "Group", "Value", "Unit", "N", "Criterion", "Met")
-                lines.append(f'<div class="table">{_table(headings, metrics)}</div>')
+                lines.append(f'<details><summary>Metrics ({len(metrics)})</summary>'
+                             f'<div class="table">{_table(headings, metrics)}</div></details>')
         lines.append("</section>")
     lines.append("<section><h2>Candidate decisions</h2>")
     if scores["candidates"]:
@@ -463,7 +474,7 @@ def build_report(input_path, output, *, repo=REPO, evidence_roots=None, link_dir
     input_bytes = input_path.read_bytes()
     data = decode_json(input_bytes)
     _records(data, ("schema_version", "artifacts", "candidates", "assessments", "reproduction"),
-             "report input")
+             "report input", optional=("summary",))
     if type(data["schema_version"]) is not int or data["schema_version"] != 1:
         raise ValueError("unsupported model-correction report schema version")
     commands = [_text(command, "reproduction command") for command in
@@ -475,6 +486,12 @@ def build_report(input_path, output, *, repo=REPO, evidence_roots=None, link_dir
     candidates = _check_candidates(data["candidates"], artifacts, repo)
     assessments, residuals = _assessment_rows(data["assessments"], artifacts, candidates)
     scores = {"schema_version": 1, "candidates": data["candidates"], "assessments": assessments}
+    if "summary" in data:
+        scores["summary"] = _list(data["summary"], "summary", required=True)
+        for row in scores["summary"]:
+            _records(row, ("endpoint", "finding"), "summary row")
+            _text(row["endpoint"], "summary endpoint")
+            _text(row["finding"], "summary finding")
     links = {
         row["id"]: _relative_href(artifact_paths[row["id"]], link_dir)
         for row in data["artifacts"] if row["root"] == "repo"
@@ -499,6 +516,8 @@ def build_report(input_path, output, *, repo=REPO, evidence_roots=None, link_dir
         ],
         "artifacts": data["artifacts"],
         "reproduction": commands,
+        "residual_view_rows": len(residuals),
+        "residual_view_note": "Assessment views may reuse the same underlying measurements.",
         "outputs": [{"path": name, **_identity(content.encode("utf-8"))}
                     for name, content in rendered.items()],
     })
