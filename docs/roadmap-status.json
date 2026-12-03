@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T05:23:21.5778936+01:00",
-    "source_revision":  "9244893 (accepted controlled reliability and fruit numerical contract)",
+    "updated_at":  "2026-12-03T05:28:22.2988014+01:00",
+    "source_revision":  "eb453cd (accepted portable native research package)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Three workers are progressing the remaining plan: portable native research packaging, biological comparison input qualification, and the recovered fruit model numerical contract. Accepted full-plant software and controls remain available. Native BIO selectors and Unity promotion wait for their specific admission decisions.",
+    "current_summary":  "The portable native research package is accepted and downloadable, including depth1 regression and reviewed depth4 reliability controls. Fruittransport C++ implementation and independenttests areactive. Thecontrolled12casecomparison contract isbeingfrozen usingdeclaredinitialization andanalyticsourcescaling; empiricalBIOclaims remainseparate.",
     "current_gates":  [
-                          "Implement and independently verify a portable package of the already accepted native research profiles (W4-42, prerequisite to W4-35).",
-                          "Resolve the remaining biological comparison material and treatment inputs, then independently review the exact runtime contract (W4-40, parent W4-30).",
-                          "Freeze source-grounded fruit equations, units, forcing and numerical checks before delegated C++ implementation (W4-41, parent W4-34)."
+                          "Complete the admitted conditionalfruittransport implementation and independentnumericalverification (W4-44).",
+                          "Freeze and review thecontrolledwhole-plant12casecontract, then implementits selectors andexecuteper-cellrefinement (W4-45).",
+                          "Keep author-runreproduction, empiricalvalidation andconditionalUnitypromotion separatelytracked; theydo notblock admittedcontrolledreliabilitytests."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -785,6 +785,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 05:28 +01:00",
+                           "title":  "Portable native research package accepted",
+                           "summary":  "W4-42 acceptedeb453cd after12independentchecks, exact44-fileinventory, byte-identical rebuilds, relocatedreplay anddepth4control. W4-44implementation/testing andW4-45controlledcontractcontinue."
+                       },
                        {
                            "date":  "2026-12-03 05:12 +01:00",
                            "title":  "Remaining W4 implementation and qualification started",
@@ -2060,15 +2065,25 @@
                          "id":  "W4-40",
                          "wave":  "wave-4",
                          "title":  "Qualify remaining biological operator and treatment inputs",
-                         "status":  "active",
+                         "status":  "accepted",
                          "owner":  "w4_bio_qualification - Astra medium",
                          "depends_on":  [
                                             "W4-30",
                                             "W4-37",
                                             "W4-39"
                                         ],
-                         "summary":  "Qualification candidate a1b6636 defines common inventory, demand targets and a verified fruit-thinning event. High review now considers controlled reliability comparisons under the user clarification, separately from empirical BIO claims, and the new depth4/5 resolution evidence.",
-                         "gate":  "Every input needed by a biological runtime has a defensible material basis and frozen operator semantics; independent high review precedes implementation."
+                         "summary":  "Qualificationa1b6636 and HIGH5dbbf639 integratedb8fa660. The complete declared initialization, exactheadroom/increment operators and prospectivefruit-load checks support an admitted S1-only controlled experiment. Fullcontrolledsourcecrossing now receives its own W4-45contract using independentanalytic slope scaling. OriginalempiricalBIOrequirements remain distinct.",
+                         "gate":  "Every input needed by a biological runtime has a defensible material basis and frozen operator semantics; independent high review precedes implementation.",
+                         "links":  [
+                                       {
+                                           "label":  "Qualification",
+                                           "href":  "science/W4_BIO_QUALIFICATION.md"
+                                       },
+                                       {
+                                           "label":  "High scope amendment and source proposal",
+                                           "href":  "handoffs/W4_BIO_QUALIFICATION_ADMISSION.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-41",
@@ -2097,14 +2112,28 @@
                          "id":  "W4-42",
                          "wave":  "wave-4",
                          "title":  "Package accepted native research profiles for portable use",
-                         "status":  "candidate",
+                         "status":  "accepted",
                          "owner":  "w4_research_package - Sol medium",
                          "depends_on":  [
                                             "W4-37",
                                             "W4-38"
                                         ],
-                         "summary":  "Independent tests found a junction alias could bypass package output containment. Corrective471e099 rejects reparse ancestors while retaining normal paths with spaces. Author now adds accepted depth4reference and resolution guidance; final independent12test rerun follows the rebuilt artifact.",
-                         "gate":  "Independent checks verify exact binary/input identities, runtime dependencies, relocated execution, replay and failure behavior without modifying the shared installation."
+                         "summary":  "Producer2ffd3f9 and independentverifier191acf2 integratedeb453cd. All12tests passed withoutskips; two independentrebuilds matched the delivered2,106,860-byteZIP and44payloadhashes. Relocated depth1whole/resume anddepth4control matchedacceptedoutputs. Bothjunctiondirections, tampering andno-clobber failures passed. Thisnativepackage isavailable; conditionalUnityreleaseW4-35remains separate.",
+                         "gate":  "Independent checks verify exact binary/input identities, runtime dependencies, relocated execution, replay and failure behavior without modifying the shared installation.",
+                         "links":  [
+                                       {
+                                           "label":  "Download verified native research ZIP",
+                                           "href":  "file:///E:/cropsim_wt/sp-w4-research-package/out/W4%20Native%20Research%20And%20Reliability/cropsim-w4-research.zip"
+                                       },
+                                       {
+                                           "label":  "Portable commands and scope",
+                                           "href":  "../examples/research/package/README.md"
+                                       },
+                                       {
+                                           "label":  "Independent package verification",
+                                           "href":  "handoffs/W4_RESEARCH_PACKAGE_TESTS.md"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-43",
@@ -2133,13 +2162,27 @@
                          "id":  "W4-44",
                          "wave":  "wave-4",
                          "title":  "Implement and independently verify conditional fruit transport",
-                         "status":  "planned",
-                         "owner":  "Native implementation and independent test owners - next slot",
+                         "status":  "active",
+                         "owner":  "w4_fruit_native - Sol medium implementation; w4_kernel_tests - Sol medium independent tests",
                          "depends_on":  [
                                             "W4-41"
                                         ],
-                         "summary":  "Implement the admitted pure exchange evaluator, driven integrator and isolated research CLI. Verify independent water/carbon balances, analytic integrals, cap crossings, full-history clocks, physical feasibility between samples, convergence and atomic failures.",
+                         "summary":  "Typedheader and example74a4453 arefrozen. Source implements exchange, integration andstrictIO; independentverifier builds analytic andfailurecontrols againstthatseam. Full-history clocks, cap consistency, retainedcarbonledger andphysicalfeasibilitybetweensamples followHIGH6cd4734. Nativebuildslot belongs tosource untilcandidatehandoff.",
                          "gate":  "Exact implementation passes independent numeric, compiler, sanitizer and compatibility checks plus high review; no full fruit-growth or empirical prediction claim."
+                     },
+                     {
+                         "id":  "W4-45",
+                         "wave":  "wave-4",
+                         "title":  "Freeze controlled whole-plant demand/source comparison contract",
+                         "status":  "active",
+                         "owner":  "w4_bio_qualification - Astra medium",
+                         "depends_on":  [
+                                            "W4-37",
+                                            "W4-40",
+                                            "W4-43"
+                                        ],
+                         "summary":  "Specify a separate12case originalresearch comparison with declaredcommoninitialization, headroom/incrementdemand, acceptedleafsource versus analyticquantum-slope linearBeer control, REF/SHA/fruitthinning andprospectiveeligibility. Freeze units, inputhashes, outputcontrasts andper-cell/refinementcriteria before nativeimplementation. No empiricalyield fitting or author-run claim.",
+                         "gate":  "Independenthighreview accepts complete versionedruntimeinputs, source/demandownership and numericalinterpretation; doesnotreplaceempiricalBIOcases."
                      }
                  ]
 }
