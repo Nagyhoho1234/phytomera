@@ -13,7 +13,7 @@ Run the check with the installed `cropsim.exe` explicit in `CROPSIM_NATIVE_EXE`.
 
 ```powershell
 . ./scripts/process_errors.ps1
-$env:CROPSIM_NATIVE_EXE = 'E:/cropsim/out/install/msvc/Release/bin/cropsim.exe'
+$env:CROPSIM_NATIVE_EXE = 'E:/cropsim_wt/sp-w3-native-gate/out/install/msvc/Release/bin/cropsim.exe'
 & 'E:/Paradicsom_fejlődés/.venv/Scripts/python.exe' -I -X utf8 -c "import sys, pytest; sys.path.insert(0, 'tools/py'); raise SystemExit(pytest.main(['tools/py/tests/test_single_plant_workflow.py', '-v']))"
 ```
 
@@ -21,12 +21,12 @@ These checks evaluate behavior of the current simulator. The forcing levels and 
 
 ## Read back a player comparison
 
-The player comparison driver uses the interactive run and export code. This example compares the full warmer scenario with a day-42 cooler prefix. The two exact observation seeds exercise separate scanner inputs. Calendar alignment is available through the same command with `chronological` in place of `emergence` and a fresh output directory. [Comparison workflow](SCENARIO_COMPARISON.md)
+The player comparison driver uses the interactive run and export code. This example compares the full warmer scenario with a day-42 cooler prefix. The two exact observation seeds exercise separate scanner inputs. Calendar alignment is available through the same command with `chronological` in place of `emergence` and a fresh output directory. For the IL2CPP release, select `single-plant-release-il2cpp/CropSim.exe` and use a separate output directory. [Comparison workflow](SCENARIO_COMPARISON.md)
 
 ```powershell
 . ./scripts/process_errors.ps1
-$player = 'E:/cropsim/out/players/production-mono/CropSim.exe'
-$native = 'E:/cropsim/out/install/msvc/Release/bin/cropsim.exe'
+$player = 'E:/cropsim/out/players/single-plant-release-mono/CropSim.exe'
+$native = 'E:/cropsim_wt/sp-w3-native-gate/out/install/msvc/Release/bin/cropsim.exe'
 $directory = Join-Path (Get-Location).Path 'out/warmer-cooler-emergence'
 & $player -batchmode -selftest `
   -comparisonA (Resolve-Path examples/single-plant/warmer.json).Path `
