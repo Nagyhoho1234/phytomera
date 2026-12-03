@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T01:36:22.8578657+01:00",
-    "source_revision":  "1aec225",
+    "updated_at":  "2026-12-03T01:51:34.7078547+01:00",
+    "source_revision":  "97f1308",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-3",
-    "current_summary":  "Waves 0, 1 and 2 are accepted. Comparison candidate 96e30d9 passed 34 managed and 27 Unity checks, but independent review found two open acceptance issues: numeric PAR differences in reports and cancellation during stored-bundle readback. Corrections and production artifact verification are active.",
+    "current_summary":  "Comparison and inspector integration are independently reviewed and merged. The corrected candidate passed 34 managed and 29 Unity checks; production pairs matched 364 native state hashes and 282 aligned rows. Post-merge application checks and final Mono/IL2CPP, video, performance and guide verification are underway.",
     "current_gates":  [
-                          "Correct trusted executed-forcing differences so paired reports include numeric PAR values.",
-                          "Make cancellation cover stored-bundle readback and staged publication, preserving the previous runs.",
-                          "Review the corrected candidate and verify actual production pair exports, then complete final player/video/performance release gates."
+                          "Complete the post-merge managed/Unity check, then mark Wave 3 accepted.",
+                          "Verify the final Mono and IL2CPP retained-crop matrix and comparison exports.",
+                          "Finish off-screen video, quiet performance measurements and the reproducible release guide."
                       ],
     "delivery":  "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
     "coordination":  [
@@ -114,8 +114,8 @@
                       "id":  "wave-3",
                       "label":  "Wave 3",
                       "title":  "Compare runs and inspect organs",
-                      "status":  "active",
-                      "summary":  "Paired comparison and organ inspection are being implemented in isolated branches. Shared controller ownership and inspector interfaces are agreed; integration follows the Wave 2 gate.",
+                      "status":  "integration",
+                      "summary":  "Paired comparison and the read-only inspector are reviewed and merged. Both chronological and emergence production comparisons passed independent export readback; the final merged application gate is running.",
                       "packages":  [
                                        "SP-05",
                                        "SP-06",
@@ -126,7 +126,7 @@
                                     "Sol high for Unity organ presentation",
                                     "Sol high for independent scenario/observation tests or targeted Astra high review"
                                 ],
-                      "gate":  "Wave 2 prerequisite is satisfied. Verify independent run lifecycles, synchronized read-only playback, organ selection and traceable paired exports before integration."
+                      "gate":  "Corrected f412ea8 passed 34 managed and 29 Unity checks. Close the same checks after merge before accepting the wave."
                   },
                   {
                       "id":  "wave-4",
@@ -148,7 +148,7 @@
                       "id":  "wave-5",
                       "label":  "Wave 5",
                       "title":  "Verify and package the baseline release",
-                      "status":  "planned",
+                      "status":  "active",
                       "summary":  "Complete cross-toolchain and player checks, reproducible scenarios, observation and reporting workflows, performance measurements and the user guide.",
                       "packages":  [
                                        "SP-03",
@@ -367,7 +367,7 @@
                      {
                          "id":  "SP-05",
                          "title":  "Organ and lifecycle presentation",
-                         "status":  "active",
+                         "status":  "integration",
                          "depends_on":  [
                                             "SP-02"
                                         ],
@@ -429,20 +429,19 @@
                      {
                          "id":  "SP-06",
                          "title":  "Paired comparison and exports",
-                         "status":  "candidate",
+                         "status":  "integration",
                          "depends_on":  [
                                             "SP-04"
                                         ],
                          "owner":  "Wave 3 comparison owner to be assigned · Sol high · Astra high review",
-                         "summary":  "A/B controller, aligned playback, paired save/load, reports and a production export driver are implemented. The candidate passed application tests; independent review is correcting executed-forcing reporting and bundle-readback cancellation before package acceptance.",
+                         "summary":  "Independent review accepted the corrected comparison controller, canonical executed input differences, full-operation cancellation and gDM labels. The implementation and production artifact verifier are merged.",
                          "deliverables":  [
                                               "Two independent run slots and synchronized views over stored daily states",
                                               "Aligned trait curves and differences, paired seeds and inputs, and exportable manifests/reports"
                                           ],
                          "gates":  [
-                                       "Correct numeric PAR reporting from trustworthy executed inputs and verify live/load parity.",
-                                       "Correct cancellation throughout single-slot and paired stored-bundle readback, with deterministic rollback tests.",
-                                       "Validate the corrected production player artifacts against independent native runs and complete review."
+                                       "Complete the final merged managed/Unity application check.",
+                                       "Retain successful comparison behavior in final Mono/IL2CPP packaging and release verification."
                                    ],
                          "evidence":  [
                                           {
@@ -468,6 +467,21 @@
                                               "label":  "Comparison candidate application checks",
                                               "revision":  "96e30d9 / native 1fa4dd8",
                                               "result":  "Root verified 34 managed checks and Unity XML with 27 passed, zero failed/skipped. These tests do not clear the subsequently discovered PAR-reporting and bundle-readback cancellation issues."
+                                          },
+                                          {
+                                              "label":  "Corrected implementation and real production readback",
+                                              "revision":  "f412ea8; player 652b9d5; native 1fa4dd8",
+                                              "result":  "34 managed and 29 Unity checks passed on final source. Independent production readback verified 364 hashes, 282 aligned rows, relocated manifests, per-run/paired reports and four scans. Player code preceded only the legacy-field label correction; final packaging covers it.",
+                                              "links":  [
+                                                            {
+                                                                "label":  "Comparison handoff",
+                                                                "href":  "handoffs/W3_COMPARISON.md"
+                                                            },
+                                                            {
+                                                                "label":  "Independent artifact evidence",
+                                                                "href":  "handoffs/W3_WORKFLOW.md"
+                                                            }
+                                                        ]
                                           }
                                       ]
                      },
@@ -597,6 +611,21 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Comparison reviewed and merged; final release verification started",
+                           "summary":  "The forcing-reporting and cancellation corrections passed independent review and 29 Unity cases. Production comparisons and portable reports passed readback. Final player packaging, post-merge checks, off-screen video, performance and user guide work are active.",
+                           "links":  [
+                                         {
+                                             "label":  "Comparison guide",
+                                             "href":  "SCENARIO_COMPARISON.md"
+                                         },
+                                         {
+                                             "label":  "Release wave",
+                                             "href":  "#wave-5"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Comparison candidate tested; independent review found two open gates",
