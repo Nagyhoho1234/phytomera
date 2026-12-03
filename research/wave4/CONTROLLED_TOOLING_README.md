@@ -11,7 +11,7 @@ Use PowerShell with profiles disabled and the existing project environment:
 $python = 'E:/Paradicsom_fejlődés/.venv/Scripts/python.exe'
 Set-Location 'E:/cropsim_wt/w4-controlled-tooling'
 & $python research/wave4/controlled_cases.py --base examples/research/w4_plant_v1.json --out out/controlled-inputs
-& $python research/wave4/controlled_runner.py --input-root out/controlled-inputs --out out/controlled-plan --dry-run
+& $python research/wave4/controlled_runner.py --input-root out/controlled-inputs --out out/controlled-plan --depths 1 --dry-run
 & $python research/wave4/controlled_report.py --manifest out/controlled-plan/manifest.json --out out/controlled-coverage
 ```
 
@@ -21,12 +21,23 @@ measured result. The generator verifies the pinned raw base SHA before writing a
 Raw-file SHA is distinct from the native parsed-object SHA; Python serialization
 must never be used as evidence of native dump equivalence.
 
+Start with depth 1 for the complete exploratory matrix. Each extra optical depth
+multiplies centroid samples by four: depth 4 has 64 times the patch count of depth
+1, and depth 5 has 256 times. Coarse results do not close the original depth-4/5
+refinement gate. Request finer depths explicitly for matched cases and signed
+contrasts; keep the fixed plant density and biological parameters unchanged.
+
 Before a real run, obtain the host's verified executable, its source revision and
 compiler identity, plus an allocated serial native resource slot. Use the runner's
 help and handoff for execution/resume flags. Do not select an executable by searching
 the canonical install or PATH. Preserve inputs, bundles, process logs and receipts.
-The host must account for fine-level storage, repeats and restart evidence; the
-original twelve depth-4/5 pairs alone occupied about 24 GB before repeats.
+The host must account for fine-level scratch space as well as retained evidence.
+Bundle storage uses verified lossless compression and deduplicates identical
+results. The runner reports retained and temporary storage separately, checks a
+10 GiB default planning budget and monitors native writes. Python archive/restore
+copies have byte limits; native writes use a polling watchdog, not an operating
+system quota. Compression estimates are provisional until measured on
+the actual accepted runtime; they are not guaranteed output sizes.
 
 The interface is [controlled-tooling v1](CONTROLLED_TOOLING_INTERFACE.md). Worker
 handoffs explain their supported checks and limitations. The combined delivery

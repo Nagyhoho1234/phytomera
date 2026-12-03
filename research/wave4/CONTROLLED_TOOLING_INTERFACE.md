@@ -44,12 +44,29 @@ sha256, size_bytes). Paths are POSIX relative to the experiment root; reject esc
 or unsafe aliasing. Process details include command, exit_code, elapsed_seconds,
 stdout/stderr artifact roles. Completion alone never implies validation.
 
+New bundle artifacts may additionally declare `compression="gzip"`, `raw_sha256`
+and `raw_size_bytes`. Stored SHA/size identify the archive file; raw SHA/size
+identify the complete original bytes and govern same-build byte equality. Verified
+archives live at `archives/<raw_sha256>.csrun.gz`; identical results share that
+object, including between bundle/checkpoint roles. Conflicting metadata is invalid.
+`verify_bundle_archive(path, artifact)` verifies both identities;
+`restore_bundle_archive(path, artifact, new_destination)` retrieves original bytes
+without clobbering. `iter_bundle` transparently streams raw or gzip input. Existing
+raw receipts remain report-readable; execution resumes require the same validator.
+
 Manifest schema_version="controlled-experiment-1" has synthetic, build, cases
 (original descriptors), runs (receipt relative paths or planned run descriptors).
 Runner API plan_experiment(input_root, cases=None, depths=None, **options) -> dict;
 CLI --input-root PATH --out NEW_ROOT [--exe PATH --source-revision REV --compiler NAME]
 [--cases ID ...] [--depths 1 4 5] [--dry-run]. Resume is explicit --resume and must
 rehash artifacts and enforce case/build identity. Native acceptance remains external.
+The runner defaults to depth 1 only when no depths are supplied. Fine depths remain
+explicit. The default experiment disk budget is 10 GiB (`--max-disk-gb 10`);
+plans report retained compressed and temporary scratch estimates separately.
+Compression estimates are provisional, not guaranteed measured sizes. Native writes
+are monitored with a safety margin; budget exhaustion leaves incomplete evidence
+inconclusive and preserves existing archives. Only the current attempt's new raw
+staging/restore files are converted or released after verified archival/retrieval.
 Runner exposes `iter_bundle(path, raw_fields=())`, yielding `(field, index, value)`
 for each root value and one day/snapshot/hash record at a time (index is null for
 scalar root fields). Native indent-2 bundles stream; small compact fixtures have a
