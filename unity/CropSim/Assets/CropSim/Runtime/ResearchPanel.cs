@@ -120,6 +120,7 @@ namespace CropSim.Runtime
             _executionPanel = new ResearchExecutionPanel((path, day) => _ = ExecuteScenarioAsync(path, day),
                 CancelExecution, _runtimeDirectory);
             page.Add(_executionPanel);
+            RegisterCallback<DetachFromPanelEvent>(ev => { if (ev.target == this) CancelExecution(); });
             _imports.AddToClassList("research-section");
             _imports.Add(Note("Load a local .csrun or .csrun.gz bundle."));
             for (int slot = 0; slot < _runs.Length; slot++) _imports.Add(BuildSlot(slot));
