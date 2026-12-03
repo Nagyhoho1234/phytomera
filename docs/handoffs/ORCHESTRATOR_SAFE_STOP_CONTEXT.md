@@ -1,5 +1,8 @@
 # Orchestrator safe stop and fresh context
 
+> **Reviewed delivery, 3 December 2026:** Agent A completed W4-73/74/76 for bounded retrospective scope; W4-75 is held with no qualifying native operator. Three candidates fail, Reference meets offline single-crop adequacy only, and all23cohorts remain exposed. Final report6dad38e passed133tests/no skips and independent science/engineering readback. Agent B's reviewed046b1f4 documentary delivery is integrated; full W4-77–80 gates remain partial/held. Planv2.2 / roadmap63accepted,13held,4planned. Read [model correction](W4_MODEL_CORRECTION.md) and [full-fruit delivery](W4_FULL_FRUIT_COMPLETION.md). The earlier prepared/not-started entries below are historical. Defaults, accepted packages, frozen studies and all retained outputs are preserved; no native build or campaign ran.
+
+
 > **Next assignments prepared, 3 December 2026:** Plan v2.1 and the live roadmap add planned W4-73–80 (60 accepted / 20 unfinished). Use [Agent A: model correction](../prompts/MODEL_CORRECTION_START.md) or [Agent B: full-fruit completion](../prompts/FULL_FRUIT_COMPLETION_START.md) when the user launches the respective track. Each permits up to 12 subagents subject to runtime capacity; A exclusively integrates shared main/roadmap. This preparation launched no research implementation. The new launch assignment supersedes historical safe-stop instructions only for its own scope; earlier completed tracks must not restart.
 
 
