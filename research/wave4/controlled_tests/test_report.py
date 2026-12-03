@@ -521,6 +521,7 @@ def test_descriptive_coarse_comparison_and_depth4_html(tmp_path):
     comparison = depth4["depth1_vs_depth4"]
     observed = [row for row in comparison["comparison"] if row["status"] == "valid"]
     assert len(observed) == 2 and len(comparison["comparison"]) == 35 * 47
+    assert comparison["baseline_depth1_coverage"] == {"valid": 1, "inconclusive": 11, "invalid": 0}
     assert {row["kind"]: row["signed_change_4_minus_1"] for row in observed} == {"cell": -5, "contrast": -3}
     assert all("magnitude_pass" not in row for row in observed)
     histories = [item for item in comparison["event_histories"] if item["status"] == "valid"]
@@ -532,6 +533,7 @@ def test_descriptive_coarse_comparison_and_depth4_html(tmp_path):
     rendered = (root / "compared/index.html").read_text(encoding="utf-8")
     assert "Depth 4 endpoints and signed effects" in rendered and "<td>115</td>" in rendered
     assert "Descriptive depth 1 to 4 change" in rendered and "<td>-3</td>" in rendered
+    assert "archived depth-1 report supplies 1 valid baseline cell " in rendered
     assert (root / "compared/depth1-vs-depth4.csv").is_file()
     assert (root / "compared/depth1-vs-depth4-events.csv").is_file()
 

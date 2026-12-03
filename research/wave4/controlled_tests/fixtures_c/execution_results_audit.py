@@ -642,6 +642,10 @@ def check_descriptive_comparison(coarse_path, report_root, report):
             "depth-1 comparison baseline uses unverified evidence")
     summary = report["depth1_vs_depth4"]
     require(file_hash(coarse_path) == summary["coarse_report_sha256"], "depth-1 baseline hash differs")
+    baseline_states = Counter(cell["status"] for cell in prior["cells"] if cell["depth"] == 1)
+    expected_coverage = {state: baseline_states[state] for state in ("valid", "inconclusive", "invalid")}
+    require(summary.get("baseline_depth1_coverage", expected_coverage) == expected_coverage,
+            "archived depth-1 coverage differs from the baseline")
     rows = {(row["kind"], row["quantity"], row["metric"]): row for row in summary["comparison"]}
     require(len(rows) == len(summary["comparison"]) == 1645, "descriptive comparison coverage differs")
     matched = 0

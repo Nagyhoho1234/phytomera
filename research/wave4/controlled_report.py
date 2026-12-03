@@ -1248,7 +1248,10 @@ def compare_coarse_reports(coarse, current, coarse_digest):
             now = [row for row in current["events"] if row["depth"] == 4 and row["case_id"] == case_id]
             history["ordered_history_equal"], history["changed_events"] = compare_discrete_events(old, now, 1, 4)
         histories.append(history)
-    return {"coarse_report_sha256": coarse_digest, "comparison": comparisons, "event_histories": histories}
+    baseline_counts = Counter(index1.values())
+    baseline_coverage = {state: baseline_counts[state] for state in ("valid", "inconclusive", "invalid")}
+    return {"coarse_report_sha256": coarse_digest, "baseline_depth1_coverage": baseline_coverage,
+            "comparison": comparisons, "event_histories": histories}
 
 
 def compare_histories(cells, synthetic):
@@ -1387,6 +1390,13 @@ summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
     '<h2 id="results">DAT-80 endpoints and signed contrasts</h2>',
     "<p>Magnitude uses the larger of the prespecified absolute and relative allowances. "
     "A direction-class change fails agreement even when magnitude passes.</p>"]
+    if "depth1_vs_depth4" in report:
+        baseline = report["depth1_vs_depth4"]["baseline_depth1_coverage"]
+        noun = "cell" if baseline["valid"] == 1 else "cells"
+        scope = ("<p>The coverage table counts only receipts in this experiment manifest. "
+                 f"The archived depth-1 report supplies {baseline['valid']} valid baseline {noun} "
+                 "for the descriptive depth-1 to depth-4 comparison.</p>")
+        parts.insert(-2, scope)
     for metric, unit in report["estimand_units"].items():
         rows = [r for r in report["refinement"] if r["metric"] == metric]
         parts.append(f'<details><summary>{html.escape(metric.replace("_", " "))} · {html.escape(unit)}</summary>')
