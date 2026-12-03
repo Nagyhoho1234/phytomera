@@ -1,8 +1,24 @@
-﻿# Independent review of native W4 direct light
+# Independent review of native W4 direct light
 
-## Review checkpoint
+**Accept W4-28 native source `892618bca0ef94506ca5740606131c2b0efa3f1c` with independent verification on `56ad19894b24e9ba2d541818e0b7adf5f20cb1a4`.** The fixed-scene provider supplies absorbed PAR to the existing native combined profile. The tests below establish numerical and replay behavior for the declared direct-beam, opaque-visibility model. [Geometry contract](../science/W4_LIGHT_GEOMETRY_CONTRACT.md) · [Native usage](../science/W4_LIGHT_USAGE.md)
 
-The first implementation, `5dfbaa2022245b87af6c14a020ffc12bba16e2d3`, requires corrections. I inspected the changes from `c73ad7f`, the geometry and combined-profile contracts, the native adapter, the geometry reader and replay logic, and the independent geometric, nonlinear and CLI tests. I reproduced the findings below against the installed MSVC Release executable from combined revision `9c230286aa9df4e13eb9d4a07d15a332e0de4d1f`, SHA-256 `d9277bfbb70d49e7a70de08ebedde4aa3cfcdec1eeec27f57d5814a0aef3a3dc`. [Geometry contract](../science/W4_LIGHT_GEOMETRY_CONTRACT.md) · [Combined profile](../science/W4_PROFILE_INTEGRATION_CONTRACT.md) · [Prior profile review](W4_PROFILE_NATIVE_REVIEW.md)
+## Verification matrix
+
+| Exact combined build | Observed result |
+|---|---|
+| MSVC Release with warnings as errors | 156 of 156 CTest cases passed |
+| clang-cl Release with warnings as errors | 156 of 156 CTest cases passed |
+| MSVC AddressSanitizer Debug, targeted native and CLI coverage | 47 of 47 CTest cases passed |
+| Focused geometry, profile and kernel cases in each configuration | All 17,049 assertions in 34 cases passed |
+| Full Python suite | 420 of 420 passed, zero skips or errors |
+
+I inspected the three CTest XML suites, the focused assertion logs, the Python JUnit suite and the independent analytic fixtures. The 27 named crop/parameter/variant cases include nine frozen runs with all 1,572 daily snapshot hashes. At day 50, all six mesh and scanner PLY files for tomato F/B/S were byte-identical to their prior accepted counterparts. The DLL retained all 93 export names and ordinals, including the 45 `cs_` names. The prescribed twin matched the previous accepted build's trajectory and hashes. The corresponding logs are in `E:/cropsim_wt/sp-w4-light-tests/out/logs/w4-light-tests/`. [Native tests](../../tests/cpp/sim/test_w4_light_geometry.cpp) · [CLI replay and failure coverage](../../tests/capi/w4_light_geometry_cli.py) · [Analytic fixtures](../../tests/data/single_plant/wave4/light_geometry/analytic-expected.json)
+
+For the two-day geometry example, every cut at day 0, 1 or 2 resumed to byte-identical output. Its full bundle SHA-256 on the accepted MSVC build was `e90a2daff09cf6101b5d9553016429eee3f2fb5e18e4438c8bc8a640caa18702`. Replaying the resolved local PAR in prescribed mode gave identical snapshots, daily diagnostics and biological hashes. The three-day stacked fixture separately exercised every cut and the all-leaves-inactive case. Modified stored mappings, resolved rows and inconsistent scene forcing failed before replacing the output. The checkpoint verifies the stored prefix relative to its embedded scenario.
+
+## Findings on the initial implementation
+
+The first implementation, `5dfbaa2022245b87af6c14a020ffc12bba16e2d3`, required corrections. I inspected the changes from `c73ad7f`, the geometry and combined-profile contracts, the native adapter, the geometry reader and replay logic, and the independent geometric, nonlinear and CLI tests. I reproduced the findings below against the installed MSVC Release executable from combined revision `9c230286aa9df4e13eb9d4a07d15a332e0de4d1f`, SHA-256 `d9277bfbb70d49e7a70de08ebedde4aa3cfcdec1eeec27f57d5814a0aef3a3dc`. [Geometry contract](../science/W4_LIGHT_GEOMETRY_CONTRACT.md) · [Combined profile](../science/W4_PROFILE_INTEGRATION_CONTRACT.md) · [Prior profile review](W4_PROFILE_NATIVE_REVIEW.md)
 
 | Input to the installed CLI | Required result | Original result |
 |---|---|---|
@@ -37,3 +53,12 @@ Two additional numerical controls identified remaining work on that first correc
 
 - With A=(0,0,0), B=(4,7,9), C=(2.500001,1.3,1.00001029) and direction B+(0,0,2⁻³⁰), the scalar triple product is exactly (4Cᵧ−7Cₓ)2⁻³⁰ for the binary64 inputs. With absorptance 1 and normal beam PPFD 100, the observed PAR was 4.175049452875341 × 10⁻⁹. The independent value is 4.175040434339673 × 10⁻⁹. The relative discrepancy was 2.16 × 10⁻⁶ and increased to 0.0366 at an offset of 2⁻⁴⁴. The adaptive dot product needed to protect relative magnitude throughout the near-tangent range.
 - For one horizontal patch of unit absorptance, an overhead beam with PPFD 1 plus 32,768 overhead beams at 2⁻⁵³ have an exactly representable sum of 1+2⁻³⁸. Listing the bright beam first yielded 1.0, while listing it last produced the correct 1.000000000003638. The exact result is independent of beam order. This fixture uses 32,769 of the 16 million allowed patch/beam work units.
+
+## Independent checks on the final executable
+
+My final CLI checks used the clean MSVC Release verifier build `56ad19894b24e9ba2d541818e0b7adf5f20cb1a4`. Its core, CLI, C ABI and example tree match source `892618bca0ef94506ca5740606131c2b0efa3f1c`. The executable SHA-256 is `5431fdf425804251bccd8e1bc7f418ac7688c10b248edac34f079fe8182323ca` and the installed DLL SHA-256 is `3f7e65467123426df3e4a64d2b199943136942d73cf6f0def09800773bb1722c`.
+
+- All 360 comparisons against the exact-rational visibility oracle passed with 72 fully blocked patches and a maximum nonzero relative error of 4.45 × 10⁻¹⁶, rounded up. All sixteen collinear receiver/blocker permutations failed atomically. Exact tangency, adjacent positive incidence on both sides, the interior/edge/exterior controls and the distant grazing intercept passed. The unrepresentable beam normalization produced a day-specific error.
+- I ran 98 near-tangent directions with signed offsets ±2⁻¹ through ±2⁻⁴⁹ against the independent scalar triple product. The largest relative discrepancy was 1.48 × 10⁻¹⁴, rounded up. Both orders of the 32,769 simultaneous beams produced exactly 1+2⁻³⁸.
+- The one-hour strip fixture resolved 80 µmol photons m⁻² s⁻¹ on the bright patches and zero on the shaded patches. At depths 3 and 5, integration gave 0.6875 and 0.703125 m² exposed, respectively, and 198,000 and 202,500 µmol photons absorbed. The exact geometric exposed area is 0.7 m² and the depth-5 error is 0.003125 m². The fixture measures photon absorption. The subsequent nonlinear conversion reports its CO₂ and carbohydrate amounts separately.
+- A five-day potato run loading a scenario-relative template produced identical stdout and all six biological hashes on the prior accepted prescribed-profile executable and this build. The relative-template fixture, scripts and bundles are in `E:/cropsim_wt/sp-w4-light-review/out/review/`.
