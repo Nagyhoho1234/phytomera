@@ -20,6 +20,8 @@ STATES = {
 }
 
 SUBTASK_LANES = (
+    ('Single-fruit Unity Research Lab', ('W4-89', 'W4-90', 'W4-91', 'W4-92')),
+    ('Prescribed-architecture Unity Research Lab', ('W4-93', 'W4-94', 'W4-95', 'W4-96')),
     ('Derived fruit carbon and water model', ('W4-81', 'W4-82', 'W4-83', 'W4-84')),
     ('Explicit plant architecture and fruit lifecycle', ('W4-85', 'W4-86', 'W4-87', 'W4-88')),
     ('Cultivar-specific model correction', ('W4-73', 'W4-74', 'W4-75', 'W4-76')),

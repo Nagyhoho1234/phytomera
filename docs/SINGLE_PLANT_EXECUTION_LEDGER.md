@@ -638,3 +638,16 @@ A used nine unique Sol workers, peak eight active, without descendants; B report
 The declared model is not empirical validation or full tissue/biochemical closure. All 23 empirical cohorts remain exposed, zero newly blind. W4-75/77–80, original BIO, A2-014, Twiggy and exact-publication-run holds are unchanged. Existing physiology/defaults, C ABI, saved runs, Unity, accepted source 061f513, producer 93eee1d, rollback a18507a, packages, worktrees and ignored evidence remain preserved. No installed binary, machine setting, RAM drive, Unity build or depth campaign was changed/launched. Final handoffs: docs/handoffs/W4_DERIVED_FRUIT.md and W4_DEVELOPMENT_TOPOLOGY.md. Final main pointer and integration receipt are in E:/cropsim_coordination/derived-fruit-status.md.
 
 Final coordinator receipt: independent delivery/status review aa068ea accepted c4a6438, including all 80 unchanged prior task records, exact v2.3 archive, source/evidence ancestry and protected paths. Root report/roadmap checks and actual-main 18/83 CLI replay passed. Final clean main pointer and released workload ownership are recorded in E:/cropsim_coordination/derived-fruit-status.md. No further work from this assignment remains.
+
+
+## Unity Research labs planned — 3 December 2026
+
+Planning started from clean main `1badaaebd5c67d9530d696445dbb9908dcfce893` after both W4-81–88 deliveries and release of their workload slots. Plan v2.5 archives the exact v2.4 bytes. The roadmap adds eight planned, unstarted tasks. All 88 prior subtask records retain their contents and statuses. The total is 96 subtasks, with 71 accepted, 13 held and 12 planned.
+
+A owns W4-89–92 for the shared host and private runtime, single-fruit editing and results, and the final exact Windows Research release. B owns W4-93–96 in isolated Inventory Lab paths for the topology contract, graph/events, playback and acceptance. B’s W4-93 contract starts independently of A’s W4-89 host work. B’s private module gate and actual integrated candidate evidence under W4-96 precede A’s joint W4-92 release gate. Shared main, documentation, controller, launcher, build and test registration, Unity Editor/GPU and Windows packaging are A-owned. B submits reviewed commits and precise registration requests to A.
+
+Each coordinator may use up to 11 active Sol subagents, with descendants counted and coordinators excluded, subject to available slots. Use medium for implementation starts and high for independent scientific or numerical review. Each team has one native job with up to four compilation threads and a combined limit of two native jobs. Inboxes are `E:/cropsim_coordination/unity-fruit-lab-status.md` and `E:/cropsim_coordination/unity-architecture-lab-status.md`.
+
+The existing whole-plant producer remains 93eee1d and the labs plan a separate runtime with the accepted 9fb08061-compatible modules. Legacy packages, defaults, C ABI, saved runs, old evidence, worktrees and every original scientific hold remain preserved. The labs are scoped to authored single-fruit verification and prescribed finite inventory replay. No team was launched, and no implementation, build, release or depth campaign was run during planning.
+
+[Research labs plan](W4_RESEARCH_LABS_PLAN.md) · [Agent A start prompt](prompts/UNITY_FRUIT_LAB_START.md) · [Agent B start prompt](prompts/UNITY_ARCHITECTURE_LAB_START.md)

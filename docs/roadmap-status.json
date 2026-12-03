@@ -1,22 +1,34 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T22:35:45+01:00",
-    "source_revision":  "Joint source 9fb08061 / native evidence 077ca2a; final report 2f4783b; B delivery cebe499; plan v2.4 and final handoffs",
+    "updated_at":  "2026-12-03T22:49:50+01:00",
+    "source_revision":  "Plan v2.5 from 1badaae with accepted joint lab module source 9fb08061",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "W4-81–88 are complete and independently accepted for their authored numerical and prescribed-replay scopes. Roadmap: 71 accepted, 13 held and four planned. Exact joint source 9fb08061 passed MSVC 209 / clang 209 / targeted ASan 22. Final fruit publication 2f4783b and B delivery cebe499 are integrated; previous scientific holds and accepted releases are preserved.",
+    "current_summary":  "W4-89–96 are planned and unstarted. Agent A plans an opt-in single-fruit Unity lab and the joint Windows Research package. Agent B plans the prescribed-architecture lab. The roadmap has 71 accepted, 13 held and 12 planned subtasks. W4-81–88 remain accepted for authored numerical verification and prescribed replay.",
     "current_gates":  [
-                          "The executable assignments are complete. Preserve final handoffs, source/evidence/review ancestry, private tested binaries and all ignored outputs.",
-                          "Remaining held/planned work requires its own named admission. All 23 empirical cohorts remain exposed; no empirical, original full-fruit, BIO, A2-014, Twiggy or exact-publication-run claim is cleared.",
-                          "Future coupling or predictive validation is a separate assignment. Default physiology, Unity and installed releases are preserved; no new depth campaign ran."
+                          "Admit the shared host and private runtime under W4-89 while W4-93 independently admits the topology adapter and view. Start lab implementation only as each named prerequisite passes.",
+                          "Stage both labs together. Agent B independently verifies the private module and the actual Architecture Lab in A’s packaged candidate at W4-96 before A closes the joint W4-92 release gate.",
+                          "Retain the whole-plant producer 93eee1d and accepted Research and rollback packages. All 23 empirical cohorts remain exposed. Existing scientific holds retain their named admission requirements."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
-                         "Agent A remained orchestration-only and exclusively integrated both reviewed tracks, shared main/status and build registration. Nine unique Sol workers, peak eight active, no descendants; independent high science/numerical review.",
-                         "Agent B supplied reviewed isolated inventory/lifecycle commits, seven unique workers and peak six active. Its final cebe499 delivery is fully integrated.",
-                         "The user ceiling was twelve active workers per coordinator subject to runtime capacity. Native jobs were serialized within each team, at most two combined with four compilation threads per team. All native and Unity workloads are released; no worktree or ignored evidence was removed."
+                         "Agent A owns shared main, documentation, roadmap, controller, launcher, build and test registration, the Unity Editor/GPU and Windows packaging. Agent B owns isolated Inventory Lab paths and supplies reviewed commits and precise registration requests to A.",
+                         "Use Sol only with medium reasoning for implementation starts and high for independent scientific or numerical review. Each coordinator may have up to 11 active subagents, counting descendants and excluding the coordinator, subject to runtime capacity.",
+                         "At most one native job with up to four compilation threads per team, two native jobs combined. Track the teams in unity-fruit-lab-status.md and unity-architecture-lab-status.md. W4-81–88 workload ownership is released. Both new teams are unstarted."
                      ],
     "references":  [
+                       {
+                           "label":  "Unity Research labs plan",
+                           "href":  "W4_RESEARCH_LABS_PLAN.md"
+                       },
+                       {
+                           "label":  "Agent A: single-fruit lab start prompt",
+                           "href":  "prompts/UNITY_FRUIT_LAB_START.md"
+                       },
+                       {
+                           "label":  "Agent B: architecture lab start prompt",
+                           "href":  "prompts/UNITY_ARCHITECTURE_LAB_START.md"
+                       },
                        {
                            "label":  "Derived-fruit numerical report",
                            "href":  "../examples/research/derived_fruit/report/index.html"
@@ -3408,6 +3420,191 @@
                                        {
                                            "label":  "Conditional results",
                                            "href":  "../examples/research/development_topology/report/index.html"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-89",
+                         "title":  "Admit the lab host and pin the private runtime",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Agent A — single-fruit lab",
+                         "summary":  "Define the opt-in lab host and shared run custody. Stage a separate runtime for both accepted research CLI entries. The whole-plant producer stays pinned to 93eee1d.",
+                         "depends_on":  [
+                                            "W4-83",
+                                            "W4-84",
+                                            "W4-87",
+                                            "W4-88",
+                                            "W4-67"
+                                        ],
+                         "gate":  "Use accepted CLI fixtures or test doubles for host transport while B develops the adapter. Independently check 9fb08061-compatible inputs, invocation, versions and hashes, validation, cancellation, failure preservation and existing whole-plant routing.",
+                         "links":  [
+                                       {
+                                           "label":  "Unity Research labs plan",
+                                           "href":  "W4_RESEARCH_LABS_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Agent A: single-fruit lab start prompt",
+                                           "href":  "prompts/UNITY_FRUIT_LAB_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-90",
+                         "title":  "Open, edit and run single-fruit requests",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Agent A — single-fruit lab",
+                         "summary":  "Read versioned single-fruit results, edit and round-trip the accepted request schema, then run the native CLI with exact immutable input and result custody.",
+                         "depends_on":  [
+                                            "W4-89"
+                                        ],
+                         "gate":  "Admit an actual edited request and native output with pinned provenance. Verify validation, cancellation and subprocess failures preserve the previous reviewable run.",
+                         "links":  [
+                                       {
+                                           "label":  "Unity Research labs plan",
+                                           "href":  "W4_RESEARCH_LABS_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Agent A: single-fruit lab start prompt",
+                                           "href":  "prompts/UNITY_FRUIT_LAB_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-91",
+                         "title":  "Present single-fruit traces, budgets and events",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Agent A — single-fruit lab",
+                         "summary":  "Show committed constituents, modeled dry and fresh mass, signed carbon/water/gas budgets, event order and source provenance. Export exact artifacts and lossless trace and budget tables.",
+                         "depends_on":  [
+                                            "W4-90"
+                                        ],
+                         "gate":  "Independent numerical and scientific review reconstructs displayed values, balances and same-minute chronological events against accepted native results and verifies export round trips and claim labels.",
+                         "links":  [
+                                       {
+                                           "label":  "Unity Research labs plan",
+                                           "href":  "W4_RESEARCH_LABS_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Agent A: single-fruit lab start prompt",
+                                           "href":  "prompts/UNITY_FRUIT_LAB_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-92",
+                         "title":  "Accept the exact Windows Research release with both labs",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Agent A — single-fruit lab",
+                         "summary":  "Integrate and stage both labs in the Windows Research player. Preserve existing player startup, workflows, runtime identities and rollback package.",
+                         "depends_on":  [
+                                            "W4-91",
+                                            "W4-96"
+                                        ],
+                         "gate":  "Independently accept exact packaged bytes, ordinary hardware-GPU startup, both lab run/edit/import/play/export paths, failure preservation and whole-plant/legacy regressions after W4-96. A owns the final release decision.",
+                         "links":  [
+                                       {
+                                           "label":  "Unity Research labs plan",
+                                           "href":  "W4_RESEARCH_LABS_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Agent A: single-fruit lab start prompt",
+                                           "href":  "prompts/UNITY_FRUIT_LAB_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-93",
+                         "title":  "Admit the prescribed-topology adapter and view contract",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Agent B — architecture lab",
+                         "summary":  "Specify bounded versioned replay intake and inventory display, stable identities, dated states and separation of capacity, counts, exits and unknown history. Contract work can run in parallel with A’s shared-host work.",
+                         "depends_on":  [
+                                            "W4-85",
+                                            "W4-86",
+                                            "W4-87",
+                                            "W4-88"
+                                        ],
+                         "gate":  "Independent review proves strict intake, ordering, exact values and scope against accepted replay fixtures. Layout and display must preserve identities, replay semantics and opening uncertainty.",
+                         "links":  [
+                                       {
+                                           "label":  "Unity Research labs plan",
+                                           "href":  "W4_RESEARCH_LABS_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Agent B: architecture lab start prompt",
+                                           "href":  "prompts/UNITY_ARCHITECTURE_LAB_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-94",
+                         "title":  "Edit the finite graph, dated events and opening history",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Agent B — architecture lab",
+                         "summary":  "Author and round-trip stable shoot, node, truss and position identities, dated events and explicit complete or partial opening history with strict validation and diagnostics.",
+                         "depends_on":  [
+                                            "W4-93"
+                                        ],
+                         "gate":  "Verify unchanged semantics on save/reopen, retained unknown pre-start exits and nullable totals, and rejection of malformed input, cycles and illegal transitions with the last good draft and run preserved.",
+                         "links":  [
+                                       {
+                                           "label":  "Unity Research labs plan",
+                                           "href":  "W4_RESEARCH_LABS_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Agent B: architecture lab start prompt",
+                                           "href":  "prompts/UNITY_ARCHITECTURE_LAB_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-95",
+                         "title":  "Play and export the prescribed inventory replay",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Agent B — architecture lab",
+                         "summary":  "Connect the isolated Architecture Lab to native replay. Display the inventory schematic, counts, dated event timeline, playback and lossless export with provenance.",
+                         "depends_on":  [
+                                            "W4-94",
+                                            "W4-89"
+                                        ],
+                         "gate":  "Exercise actual native output and independently check ID-level states, issued limits, lifetime set, standing fruit, disjoint exits and preserved uncertainty through playback and export.",
+                         "links":  [
+                                       {
+                                           "label":  "Unity Research labs plan",
+                                           "href":  "W4_RESEARCH_LABS_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Agent B: architecture lab start prompt",
+                                           "href":  "prompts/UNITY_ARCHITECTURE_LAB_START.md"
+                                       }
+                                   ]
+                     },
+                     {
+                         "id":  "W4-96",
+                         "title":  "Verify the Architecture Lab in the actual packaged candidate",
+                         "wave":  "wave-4",
+                         "status":  "planned",
+                         "owner":  "Agent B — architecture lab",
+                         "summary":  "Independently accept the private Inventory Lab module. A integrates the reviewed module, registrations and tests before staging the candidate. Verify the actual packaged lab before the joint release decision.",
+                         "depends_on":  [
+                                            "W4-95"
+                                        ],
+                         "gate":  "Record distinct private-module and actual packaged acceptance receipts, executable/input/output pins, interactive replay and failure coverage. Submit reviewed commits and shared registration requests to A for W4-92.",
+                         "links":  [
+                                       {
+                                           "label":  "Unity Research labs plan",
+                                           "href":  "W4_RESEARCH_LABS_PLAN.md"
+                                       },
+                                       {
+                                           "label":  "Agent B: architecture lab start prompt",
+                                           "href":  "prompts/UNITY_ARCHITECTURE_LAB_START.md"
                                        }
                                    ]
                      }

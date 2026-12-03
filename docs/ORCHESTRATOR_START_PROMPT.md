@@ -1,5 +1,7 @@
 # Single-plant project: orchestrator start prompt
 
+> **Unity Research labs planned, 3 December 2026.** Plan v2.5 adds W4-89–96 for two opt-in labs. The roadmap has 96 tasks, with 71 accepted, 13 held and 12 planned. Both tracks are unstarted. Use the corresponding prompt when the user launches the track. Each coordinator may run up to 11 active Sol subagents, counting descendants and excluding the coordinator, subject to runtime capacity. Start delegated implementation at medium reasoning and use high for independent scientific or numerical review. A alone owns shared integration and the Unity Editor/GPU and Windows packaging slot. B owns isolated Inventory Lab paths. The launch snapshots below preserve earlier assignments. [Research labs plan](W4_RESEARCH_LABS_PLAN.md) · [Agent A: single-fruit lab start prompt](prompts/UNITY_FRUIT_LAB_START.md) · [Agent B: architecture lab start prompt](prompts/UNITY_ARCHITECTURE_LAB_START.md)
+
 > **Completed executable research delivery, 3 December 2026:** W4-81–88 are accepted for bounded derived-fruit numerics and prescribed architecture replay. Roadmap: 71 accepted, 13 held, 4 planned. Exact joint native source 9fb08061 passed 209 MSVC / 209 clang / 22 targeted ASan checks; installed releases and earlier scientific holds are preserved. Read [Agent A handoff](handoffs/W4_DERIVED_FRUIT.md) and [Agent B handoff](handoffs/W4_DEVELOPMENT_TOPOLOGY.md). No native, Unity or campaign job remains. Historical launch/stop snapshots below are retained; do not restart completed or held work without a new assignment.
 
 

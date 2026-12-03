@@ -1,12 +1,35 @@
 # Single-plant model structure and follow-up work
 
-Version 2.4, 3 December 2026. Executable derived-fruit and prescribed-architecture research deliveries are complete for their admitted scopes. [Previous v2.3](plan_history/SINGLE_PLANT_PLAN_v2.3_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
+Version 2.5, 3 December 2026. Two opt-in Unity Research labs are planned for the accepted derived-fruit and prescribed-architecture modules. [Previous v2.4](plan_history/SINGLE_PLANT_PLAN_v2.4_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
 
 ## 0. Current status and remaining gates
 
+### Next assignment — Unity Research labs
+
+The roadmap has **96 subtasks: 71 accepted, 13 held and 12 planned**. W4-89–96 are planned and unstarted. The new labs will open, edit and execute existing research formats from the Windows Research player, with read-only playback and export of committed native results.
+
+| Task | Owner and deliverable | Prerequisites |
+|---|---|---|
+| W4-89 | A: admit the shared lab and private runtime contracts, establish the opt-in Research host and pin the two CLI entries | W4-83, W4-84, W4-87, W4-88, W4-67 |
+| W4-90 | A: single-fruit request editor, strict result reader, and native execution with transactional run custody | W4-89 |
+| W4-91 | A: single-fruit charts, constituent and boundary budgets, certified event playback, provenance and export | W4-90 |
+| W4-92 | A: independently accept the exact staged Windows Research release with both labs, existing workflows and rollback | W4-91, W4-96 |
+| W4-93 | B: independently admit the scoped topology adapter and view contract while A establishes the host | W4-85, W4-86, W4-87, W4-88 |
+| W4-94 | B: finite graph and dated-event editor, strict request handling and complete or partial opening history | W4-93 |
+| W4-95 | B: inventory schematic, count charts, timeline and event playback, native replay and export | W4-94, W4-89 |
+| W4-96 | B: independent private module gate and actual Architecture Lab acceptance in A’s staged Windows candidate | W4-95 |
+
+W4-89 verifies transport with accepted CLI fixtures or test doubles while B develops the topology adapter. For W4-96, A integrates B’s reviewed module, required registrations and tests before staging the Windows candidate. B completes independent private branch verification and tests the actual Architecture Lab in that staged candidate. A uses its exact packaged evidence to close W4-92. Revisions that change an accepted test input require fresh evidence within its affected scope.
+
+A alone integrates shared main, status, roadmap, documentation, controller, launcher, build and test registration. A also owns the Unity Editor/GPU and Windows packaging slot. B owns isolated Inventory Lab paths and submits reviewed commits and precise shared registration requests to A. Each coordinator uses Sol only, starts delegated implementation at medium reasoning and reserves high reasoning for independent scientific or numerical review. The ceiling is 11 simultaneously active subagents per team, counting descendants and excluding the coordinator, subject to actual available slots. Each team serializes native work to one job and four compilation threads, with two native jobs maximum across the teams. The new coordination inboxes are `E:/cropsim_coordination/unity-fruit-lab-status.md` and `E:/cropsim_coordination/unity-architecture-lab-status.md`.
+
+The whole-plant producer stays pinned to 93eee1d. The separate lab runtime pins the accepted 9fb08061-compatible research modules. Keep the existing 061f513 Research release, rollback a18507a, worktrees, private evidence and legacy packages available. The labs expose authored single-fruit numerical results and finite prescribed inventory replay. Keep modeled constituent mass, signed gas and water boundaries, certified event ordering, issued capacity, lifetime set, standing inventory and unknown opening history explicit. This work authorizes no model coupling, phenotype or mass inference, empirical or BIO admission, default or ABI changes, legacy saved-run changes or depth campaign.
+
+[Detailed Research labs plan](W4_RESEARCH_LABS_PLAN.md) · [Agent A start prompt](prompts/UNITY_FRUIT_LAB_START.md) · [Agent B start prompt](prompts/UNITY_ARCHITECTURE_LAB_START.md) · [Open roadmap tasks](roadmap.html#subtasks)
+
 ### Completed executable research assignments
 
-The roadmap has **88 subtasks: 71 accepted, 13 held and 4 planned**. W4-81–88 are accepted for the specific authored numerical or prescribed-replay scopes below. Original source-specific, empirical and BIO holds remain unchanged; no old cohort has become blind again.
+At the W4-81–88 delivery checkpoint, the roadmap had 88 subtasks: 71 accepted, 13 held and 4 planned. W4-81–88 are accepted for the specific authored numerical or prescribed-replay scopes below. Original source-specific, empirical and BIO holds remain unchanged; no old cohort has become blind again.
 
 | Track | Accepted delivery | Scope boundary |
 |---|---|---|
@@ -21,7 +44,7 @@ The final derived-fruit report is source 34b5d05 / publication 2f4783b, independ
 
 A used nine unique Sol workers, peak eight active, with no descendants; B reports seven unique workers, peak six. Initial implementation used medium reasoning and consequential independent reviews used high. A alone integrated shared main, roadmap and registration. Native jobs were serialized within each team, with at most two combined and four compilation threads per team. All native and Unity workloads are released. No RAM drive, machine setting, installed-binary replacement, new depth campaign or Unity release occurred.
 
-Remaining work is the existing 13 held and four planned tasks, governed by their original named evidence and admission gates. All 23 registered empirical cohorts remain exposed, with zero new blind cohorts. Numerical closure does not clear W4-75, W4-77–80, original BIO, A2-014, Twiggy paired-internode or exact-publication-run claims. Future predictive admission needs its own matched opening state, forcing, observation mapping and independent evidence. These new modules are uncoupled and do not change default physiology or Unity.
+The 13 existing held tasks and four earlier planned tasks retain their original evidence and admission gates. All 23 registered empirical cohorts remain exposed, with zero new blind cohorts. Numerical closure does not clear W4-75, W4-77–80, original BIO, A2-014, Twiggy paired-internode or exact-publication-run claims. Future predictive admission needs its own matched opening state, forcing, observation mapping and independent evidence. These new modules are uncoupled and do not change default physiology or Unity.
 
 ### Reviewed model correction and bounded full-fruit delivery
 
