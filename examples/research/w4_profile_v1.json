@@ -1,0 +1,68 @@
+{
+  "format": "cropsim-w4-scenario-1",
+  "model_profile": {"id": "twiggy-red-leaf-internode", "version": 1},
+  "parameter_context": "synthetic-control",
+  "provenance": {
+    "/config": {
+      "origin": "W4_PROFILE_INTEGRATION_CONTRACT.md, acceptance controls",
+      "confidence": "D",
+      "units": "Mixed, in the unit-coded field names. Convexity and mode choices are dimensionless.",
+      "description": "Explicit synthetic response coefficients and reference feedback capacity."
+    },
+    "/initial": {
+      "origin": "W4_PROFILE_INTEGRATION_CONTRACT.md, two-day actual coupling control",
+      "confidence": "D",
+      "units": "Mixed, in the unit-coded field names. Day, IDs and rank are counts.",
+      "description": "One represented plant with an externally prescribed blade patch, initial carbohydrate and a quadratic internode."
+    },
+    "/days": {
+      "origin": "W4_PROFILE_INTEGRATION_CONTRACT.md, two-day actual coupling control",
+      "confidence": "D",
+      "units": "Mixed, in the unit-coded field names. Day and IDs are counts.",
+      "description": "Synthetic absorbed light, temperature, maintenance and whole-leaf deactivation."
+    }
+  },
+  "config": {
+    "capacity_ch2o_mg": 10.0,
+    "light_mode": "prescribed-absorbed",
+    "maintenance_mode": "prescribed-daily",
+    "quantum_efficiency_umol_co2_per_umol_photons": 1.0,
+    "convexity": 1.0,
+    "saturation_umol_co2_m2_s": 2.0
+  },
+  "initial": {
+    "day": 0,
+    "reserve_ch2o_mg": 2.0,
+    "source_leaves": [{"id": 13, "patches": [{"patch_id": 0, "active_area_m2": 0.01}]}],
+    "internodes": [{
+      "id": 42,
+      "rank": 1,
+      "age_degree_days": 0.0,
+      "structural_dm_mg": 0.0,
+      "maximum_structural_dm_mg": 8.0,
+      "peak_age_degree_days": 0.0,
+      "end_age_degree_days": 2.0,
+      "cost_mg_ch2o_per_mg_structural_dm": 1.0
+    }]
+  },
+  "days": [
+    {
+      "day": 1,
+      "mean_temperature_c": 6.7,
+      "maintenance_requested_ch2o_mg": 0.08053352,
+      "deactivate_leaf_ids": [],
+      "intervals": [{
+        "start_hour": 8.0,
+        "end_hour": 9.0,
+        "patches": [{"leaf_id": 13, "patch_id": 0, "absorbed_par_umol_photons_m2_s": 1.0}]
+      }]
+    },
+    {
+      "day": 2,
+      "mean_temperature_c": 8.7,
+      "maintenance_requested_ch2o_mg": 1.0,
+      "deactivate_leaf_ids": [13],
+      "intervals": []
+    }
+  ]
+}

@@ -3,8 +3,11 @@
 // setup_fn(CLI::App& sub) declares options of the subcommand; run_fn(const GlobalOptions&) runs it and
 // returns the exit code (0 ok, 1 usage, 2 validation, 3 I/O, 4 runtime error, 5 internal).
 #pragma once
+#include <optional>
 #include <string>
 #include <vector>
+
+#include <nlohmann/json_fwd.hpp>
 
 namespace CLI {
 class App;
@@ -38,6 +41,10 @@ struct CommandSpec {
 };
 
 std::vector<CommandSpec>& command_registry();
+
+nlohmann::json read_run_input(const std::string& input);
+std::optional<int> try_run_w4(const nlohmann::json& document, const std::string& input,
+                              std::optional<int> target, const std::string& output, bool hashes);
 
 struct CommandRegistrar {
   CommandRegistrar(const char* name, SetupFn setup, RunFn run) { command_registry().push_back({name, setup, run}); }
