@@ -1,5 +1,12 @@
 # Depth-5 RAM-I/O feasibility
 
+The native Windows campaign is now complete: all twelve depth-5 cases, 239
+physical receipts and the evidence/equation/refinement audits passed. See
+`W4_CONTROLLED_DEPTH5_EXECUTION.md` for final measurements and conclusions. RAM
+working files peaked at 21.39 GiB; durable campaign storage is 2.57 GiB. The
+verified 32 GiB RAM volume has been released. The chronological observations
+below preserve what was known at each earlier stage.
+
 ## Native Windows execution update
 
 The WSL investigation below was the wrong implementation of the requested native

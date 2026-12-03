@@ -1,5 +1,11 @@
 # Depth-5 native checkpoint performance observation
 
+The campaign subsequently completed with all 239 native receipts and separate
+audits passing; final results are in `W4_CONTROLLED_DEPTH5_EXECUTION.md`. The
+observations below remain interim profiling observations rather than final
+process durations. Source inspection was checked against the tested commit, not
+inferred from the later worktree HEAD.
+
 Native Windows RAM I/O is active on the 32 GiB OSFMount NTFS volume `R:`.
 All twelve canonical depth-5 direct trajectories reached DAT 80 and passed the
 runner's direct-receipt validation. The longer checkpoint/replay controls are
