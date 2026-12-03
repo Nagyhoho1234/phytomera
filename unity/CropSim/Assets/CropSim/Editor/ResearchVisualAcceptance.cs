@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 namespace CropSim.Editor
 {
     // Runs the shipped scene in Play Mode and reads only dedicated render targets.
-    public static class ResearchVisualAcceptance
+    public static partial class ResearchVisualAcceptance
     {
         const string RunKey = "CropSim.ResearchVisualAcceptance";
         const string PanelAsset = "Assets/CropSim/Settings/RuntimePanel.asset";
@@ -206,6 +206,10 @@ namespace CropSim.Editor
                 }
                 settings.targetTexture = null;
             }
+            string executionFixtures = SimulationController.Arg("-visualExecutionFixtures");
+            if (!string.IsNullOrEmpty(executionFixtures))
+                foreach (var frame in ExerciseExecution(output, executionFixtures, document, settings))
+                    yield return frame;
             Object.Destroy(settings);
         }
 
