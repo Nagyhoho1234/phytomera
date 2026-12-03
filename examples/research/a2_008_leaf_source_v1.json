@@ -1,0 +1,9 @@
+{
+  "absorbed_par_umol_photons_m2_s": 200.0,
+  "active_area_m2": 0.01,
+  "photoperiod_hours": 16.0,
+  "remaining_photosynthesis_fraction": 1.0,
+  "quantum_efficiency_umol_co2_per_umol_photons": 0.06,
+  "convexity": 0.7,
+  "saturation_umol_co2_m2_s": 27.0
+}
