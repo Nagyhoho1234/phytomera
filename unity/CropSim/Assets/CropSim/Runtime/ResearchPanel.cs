@@ -85,7 +85,7 @@ namespace CropSim.Runtime
             page.style.paddingTop = 12;
             page.style.paddingBottom = 16;
             Add(page);
-            page.Add(Note("Modeled structural research output · Display checks only"));
+            page.Add(Note(ResearchRunMetadata.EvidenceLabel));
             page.Add(Note("Paste a local path to a committed W4 run (.csrun or .csrun.gz). The file and its decoded payload can each be up to 32 MiB."));
 
             var cards = Row();
