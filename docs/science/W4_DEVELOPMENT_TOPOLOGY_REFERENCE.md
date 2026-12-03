@@ -30,7 +30,7 @@ $referenceFixtures = 'examples/research/development_topology'
 $referenceOutput = Join-Path $env:TEMP 'cropsim-prescribed-one-set.result.json'
 & $referencePython research/wave4/development_topology/reference.py "$referenceFixtures/one-set.scenario.json" --out $referenceOutput
 & $referencePython research/wave4/development_topology/check_inventory.py "$referenceFixtures/one-set.scenario.json" "$referenceFixtures/one-set.oracle.json" $referenceOutput
-& $referencePython -m pytest -q tests/test_prescribed_architecture_reference.py
+& $referencePython -I -m pytest -q tests/test_prescribed_architecture_reference.py
 ```
 
 Omit `--out` for validated UTF-8 JSON on stdout. File mode writes and closes an exclusive temporary sibling before a single same-directory replacement. An existing regular output survives input rejection and pre-promotion failure on filesystems supporting atomic replacement. The scenario and result paths must identify distinct files.
