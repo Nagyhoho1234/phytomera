@@ -1,5 +1,8 @@
 # Single-plant model structure and follow-up work
 
+> **Agent A W4-81 admitted, 3 December 2026:** Exact material/rate/numerical contracts are independently admitted (high science a0f6e1c, engineering 139f436) and integrated at c4b62ef. W4-82 executable reference and separate oracle are active; native remains gated. B reports W4-85 admission and W4-86 reference work, pending A integration of its reviewed milestone. Earlier holds remain unchanged.
+
+
 Version 2.3, 3 December 2026. Plans executable derived-fruit and prescribed-architecture research tracks. [Previous v2.2](plan_history/SINGLE_PLANT_PLAN_v2.2_2026-12-03.md) · [Live roadmap](roadmap.html) · [Execution ledger](SINGLE_PLANT_EXECUTION_LEDGER.md)
 
 ## 0. Current status and next execution sequence
