@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T04:09:12.8206598+01:00",
+    "updated_at":  "2026-12-03T04:20:52.9050746+01:00",
     "source_revision":  "c73ad7f (accepted multi-day native profile and verification)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The full-plant contract passed high review and is ready for staged implementation. Geometry-light candidate remains under correction: independent high review found degenerate-triangle, tangent-light and edge-hit boundary defects; all three now have permanent independent regressions. The prior native/Python matrix is preliminary until the corrected candidate passes.",
+    "current_summary":  "Corrected lighting source 892618b passes independent MSVC 156/156, clang 156/156, targeted ASan 47/47 and the geometric counterexamples from high review. Full Python is finishing before final acceptance. The implementation worker has started the admitted full-plant graph and accounting stage (W4-37) while optical verification completes.",
     "current_gates":  [
                           "Implement and verify the admitted geometry-resolved direct-light mode, preserving scanner and existing profile behavior (W4-28).",
                           "Define a supported full-plant inventory, clocks and compatible parameter vector with high admission review (W4-36).",
@@ -22,8 +22,8 @@
                            "label":  "Active: geometry-driven lighting"
                        },
                        {
-                           "href":  "#W4-36",
-                           "label":  "Active: full-plant coverage contract"
+                           "href":  "#W4-37",
+                           "label":  "Active: full-plant implementation"
                        },
                        {
                            "href":  "science/W4_PROFILE_USAGE.md",
@@ -177,8 +177,8 @@
                                         "label":  "Active geometry implementation"
                                     },
                                     {
-                                        "href":  "#W4-36",
-                                        "label":  "Active full-plant contract"
+                                        "href":  "#W4-37",
+                                        "label":  "Active full-plant implementation"
                                     },
                                     {
                                         "href":  "science/W4_EVIDENCE_RECOVERY.md",
@@ -1712,7 +1712,7 @@
                                             "W4-27",
                                             "W4-25"
                                         ],
-                         "summary":  "Candidate 5dfbaa2 passed its initial 155/155/46/420 matrix, but high review found three optical-predicate defects: exact collinearity, exact tangency and edge-inclusive shadowing. Source owner is correcting them; permanent independent regressions are committed at 3237afe. Acceptance requires a corrected source revision and final verification.",
+                         "summary":  "Corrected source 892618b tested at 56ad198 passes MSVC 156/156, clang 156/156 and targeted ASan 47/47 with 17049 focused assertions. High review now passes varying-angle, exact-rational visibility, collinear, tangent, edge/grazing, finite-range and many-beam controls. Full Python and signed final handoff remain before acceptance.",
                          "gate":  "Known-light and occlusion controls, area/energy conventions, stability and deterministic replay verified before comparison use."
                      },
                      {
@@ -1864,15 +1864,25 @@
                          "id":  "W4-37",
                          "wave":  "wave-4",
                          "title":  "Follow-up: implement and verify the admitted full-plant profile",
-                         "status":  "planned",
-                         "owner":  "One native profile owner plus independent verifier — queued",
+                         "status":  "active",
+                         "owner":  "w4_kernel — Sol medium staged implementation; independent verification follows",
                          "depends_on":  [
                                             "W4-26",
                                             "W4-28",
                                             "W4-36"
                                         ],
-                         "summary":  "Parents W4-06/07. Implement the organ/state extension admitted in W4-36, including persistent stable identities, development, competing sinks and explicit removal/export accounting. Preserve the accepted restricted research mode and existing F/B/S profiles. Next action: implement only the reviewed organ and parameter scope, with independent daily/cumulative and lifecycle fixtures.",
-                         "gate":  "Whole represented inventory and event semantics pass conservation, reference, topology, replay and compatibility checks. This is required before cultivar-level experiment execution and Unity profile promotion."
+                         "summary":  "Parents W4-06/07. Implementing the high-admitted whole structural inventory in a separate native scenario family: persistent organ graph, development, all tissue competitors, maintenance and exports under one budget. Public header and pure graph/ledger land first; changing opening geometry, run/save/resume and the 80-day reference follow. Integration requires accepted W4-28 and independent full-plant checks.",
+                         "gate":  "Whole represented inventory and event semantics pass conservation, reference, topology, replay and compatibility checks. This is required before cultivar-level experiment execution and Unity profile promotion.",
+                         "links":  [
+                                       {
+                                           "href":  "science/W4_FULL_PLANT_CONTRACT.md",
+                                           "label":  "Frozen full-plant scope"
+                                       },
+                                       {
+                                           "href":  "handoffs/W4_FULL_PLANT_ADMISSION.md",
+                                           "label":  "Normative high admission"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-38",

@@ -1,0 +1,194 @@
+{
+  "format": "cropsim-w4-scenario-1",
+  "model_profile": {
+    "id": "twiggy-red-leaf-internode",
+    "version": 1
+  },
+  "parameter_context": "synthetic-control",
+  "provenance": {
+    "/config": {
+      "origin": "W4-28 analytic fixed-scene control",
+      "confidence": "D",
+      "units": "Units in the named fields; geometry uses metres.",
+      "description": "Published leaf response coefficients as arithmetic reference values and prescribed feedback capacity; mixed units."
+    },
+    "/initial": {
+      "origin": "W4-28 analytic fixed-scene control",
+      "confidence": "D",
+      "units": "Units in the named fields; geometry uses metres.",
+      "description": "Prescribed opening reserve, quadratic sink and calendar origin; mixed units."
+    },
+    "/days": {
+      "origin": "W4-28 analytic fixed-scene control",
+      "confidence": "D",
+      "units": "Units in the named fields; geometry uses metres.",
+      "description": "Prescribed maintenance, thermal forcing, directional light and successive deactivations; mixed units."
+    },
+    "/light_scene": {
+      "origin": "W4-28 analytic fixed-scene control",
+      "confidence": "D",
+      "units": "Units in the named fields; geometry uses metres.",
+      "description": "Two explicit laminae separated in z, upper lamina optically opaque in visibility even at zero absorbed fraction; mixed units."
+    },
+    "/config/quantum_efficiency_umol_co2_per_umol_photons": {
+      "origin": "A2-008 diaf024 p. 5 Table 1 and supplement p. 8 Table S2",
+      "confidence": "M",
+      "units": "umol CO2 per umol photons",
+      "description": "Published response coefficient used in the synthetic fixed-scene control."
+    },
+    "/config/convexity": {
+      "origin": "A2-008 diaf024 p. 5 Table 1 and supplement p. 8 Table S2",
+      "confidence": "M",
+      "units": "dimensionless",
+      "description": "Published response coefficient used in the synthetic fixed-scene control."
+    },
+    "/config/saturation_umol_co2_m2_s": {
+      "origin": "A2-008 diaf024 p. 5 Table 1 and supplement p. 8 Table S2",
+      "confidence": "M",
+      "units": "umol CO2 m^-2 s^-1",
+      "description": "Published response coefficient used in the synthetic fixed-scene control."
+    }
+  },
+  "config": {
+    "capacity_ch2o_mg": 1000,
+    "light_mode": "geometry-resolved-direct",
+    "maintenance_mode": "prescribed-daily",
+    "quantum_efficiency_umol_co2_per_umol_photons": 0.06,
+    "convexity": 0.7,
+    "saturation_umol_co2_m2_s": 27
+  },
+  "initial": {
+    "day": 0,
+    "reserve_ch2o_mg": 3,
+    "internodes": [
+      {
+        "id": 12,
+        "rank": 1,
+        "age_degree_days": 0,
+        "structural_dm_mg": 0,
+        "maximum_structural_dm_mg": 8,
+        "peak_age_degree_days": 0,
+        "end_age_degree_days": 2,
+        "cost_mg_ch2o_per_mg_structural_dm": 1
+      }
+    ]
+  },
+  "light_scene": {
+    "subdivision_depth": 0,
+    "laminae": [
+      {
+        "leaf_id": 82,
+        "facet_id": 5,
+        "a_m": [
+          0,
+          0,
+          0.1
+        ],
+        "b_m": [
+          2,
+          0,
+          0.1
+        ],
+        "c_m": [
+          0,
+          1,
+          0.1
+        ],
+        "par_absorptance": 0
+      },
+      {
+        "leaf_id": 41,
+        "facet_id": 7,
+        "a_m": [
+          0,
+          0,
+          0
+        ],
+        "b_m": [
+          2,
+          0,
+          0
+        ],
+        "c_m": [
+          0,
+          1,
+          0
+        ],
+        "par_absorptance": 0.8
+      }
+    ],
+    "blockers": []
+  },
+  "days": [
+    {
+      "day": 1,
+      "mean_temperature_c": 6.7,
+      "maintenance_requested_ch2o_mg": 5,
+      "deactivate_leaf_ids": [],
+      "intervals": [
+        {
+          "start_hour": 8,
+          "end_hour": 9,
+          "beams": [
+            {
+              "toward_light": [
+                0,
+                0,
+                1
+              ],
+              "normal_par_umol_photons_m2_s": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "mean_temperature_c": 8.7,
+      "maintenance_requested_ch2o_mg": 200,
+      "deactivate_leaf_ids": [
+        82
+      ],
+      "intervals": [
+        {
+          "start_hour": 8,
+          "end_hour": 9,
+          "beams": [
+            {
+              "toward_light": [
+                0,
+                0,
+                1
+              ],
+              "normal_par_umol_photons_m2_s": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "mean_temperature_c": 6.7,
+      "maintenance_requested_ch2o_mg": 7,
+      "deactivate_leaf_ids": [
+        41
+      ],
+      "intervals": [
+        {
+          "start_hour": 8,
+          "end_hour": 9,
+          "beams": [
+            {
+              "toward_light": [
+                0,
+                0,
+                1
+              ],
+              "normal_par_umol_photons_m2_s": 100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
