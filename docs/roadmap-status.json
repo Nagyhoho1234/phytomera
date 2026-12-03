@@ -1,13 +1,13 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T07:58:33.3256558+01:00",
-    "source_revision":  "3D player72a4cad; depth4 delivery54070d1 / host63d3c35; native f853d0e",
+    "updated_at":  "2026-12-03T08:07:16.7905317+01:00",
+    "source_revision":  "3D player 72a4cad; depth-4 accepted 54070d1 / 63d3c35; external depth-5 update cd01df4",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The Research player now opens a visible3D plant from the complete80day example with readable controls; rendered and standalone acceptance passed. Depth1 and all12 depth4 experiment cases are accepted. Depth5 is not run, and the observed sign reversal prevents treating the coarse direction as stable. Original empirical promotion remains conditional.",
+    "current_summary":  "The corrected 3D Research player is accepted. Depth 1 and all twelve depth-4 cases are accepted. Depth 5 is running externally; matched refinement conclusions await completed, durably retained and reviewed evidence. Unity integration now advances research scenario execution and complete fine-result import in parallel.",
     "current_gates":  [
-                          "W4-51/52: plan and execute the remaining depth5 operands, then review matched4/5 magnitude, direction and event histories.",
-                          "Original empirical BIO promotion remains W4-31/32/35; research scenario execution and large-fine-bundle support remain separate scope."
+                          "W4-51/52: external depth-5 execution is active. Review its final resource plan, durable evidence, and matched depth-4/5 magnitude, direction and event histories.",
+                          "W4-61/62/63: integrate native research execution and complete fine-result import, then independently verify and package the Unity workflow. Original empirical BIO promotion remains W4-31/32/35."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -2330,7 +2330,7 @@
                                             "W4-45",
                                             "W4-46"
                                         ],
-                         "summary":  "Parent experiment: depth1 and complete depth4 campaign are accepted, with all12cases per depth. The depth4 LOD source effect at D1 reverses sign versus depth1. Depth5 has not run, so original matched4/5 refinement decisions remain inconclusive. W4-51 plans remaining work; W4-52 completes it. Separate research UI is delivered.",
+                         "summary":  "Depth 1 and all twelve depth-4 cases are accepted. External depth-5 execution is active per user and cd01df4 handoff. The depth-1 to depth-4 LOD contrast reverses sign; complete matched depth-4/5 conclusions remain pending.",
                          "gate":  "Accepted exact tooling and actual audited cases/contrasts, with complete original depth-4/5 operand coverage for any all-case refinement claim. Resource-limited or untested operands stay inconclusive; empirical/Unity promotion remains separate.",
                          "links":  [
                                        {
@@ -2438,24 +2438,24 @@
                          "id":  "W4-51",
                          "wave":  "wave-4",
                          "title":  "Plan the remaining matched depth-5 validation",
-                         "status":  "planned",
+                         "status":  "active",
                          "owner":  "Experiment planner and host reviewer",
                          "depends_on":  [
                                             "W4-60"
                                         ],
-                         "summary":  "Use accepted depth4 measurements and evidence to define the remaining depth5 operands, concurrency, storage headroom and execution ownership. The original four-cell proposal is superseded by completed all-case depth4 work. Include the sign-reversed LOD comparison when scoping conclusions; keep coefficients and thresholds fixed.",
+                         "summary":  "External team has selected native Windows RAM-disk execution and started a single-case depth-5 pilot using accepted binaries under a monitored 10 GiB working budget. Review final matrix coverage, resource controls and verified durable evidence transfer before closing this planning gate.",
                          "gate":  "Named depth5 inputs and complete required operands, pinned runtime, bounded resource plan and evidence ownership before execution; no parameter or tolerance tuning."
                      },
                      {
                          "id":  "W4-52",
                          "wave":  "wave-4",
                          "title":  "Complete and review matched depth-4/5 refinement",
-                         "status":  "planned",
+                         "status":  "active",
                          "owner":  "External experiment coordinator; host evidence acceptance pending",
                          "depends_on":  [
                                             "W4-51"
                                         ],
-                         "summary":  "Depth4 is complete and host-accepted at W4-60. Depth5 has zero executed cases. All1,645 prescribed refinement decisions remain inconclusive until the relevant depth5 operands and independent checks exist. The accepted1-to4 comparison reports sensitivity, not convergence.",
+                         "summary":  "Depth 4 is host-accepted at W4-60. Depth 5 is running externally on native RAM storage, as reported by the user and cd01df4 handoff. No completed depth-5 matrix or convergence claim is accepted yet. All 1,645 prescribed refinement decisions await their complete audited operands.",
                          "gate":  "Actual complete matched operands support only their named conclusions; invalid, resolution-sensitive and inconclusive outcomes remain distinct."
                      },
                      {
@@ -2653,7 +2653,7 @@
                                             "W4-50"
                                         ],
                          "summary":  "Delivery54070d1 and host review63d3c35 accepted:12 complete80day cases,239 physical executions,235 canonical receipts,139 physical gzip archives.9 workers stayed below sampled4.87GB peak under10GiB. LOD source contrast at D1 changes from+89.242011 to−695.753454mg attached-plus-removed fruit structural DM/plant. Integrated tooling checks75passed plus78subtests.",
-                         "gate":  "Traceable executed evidence and descriptive changes independently checked. Depth5 not run; no depth4/5 stability or empirical validation claim.",
+                         "gate":  "Depth-4 executed evidence and descriptive changes independently checked. Depth-5 execution is tracked separately in W4-52; no depth-4/5 stability or empirical validation claim.",
                          "links":  [
                                        {
                                            "href":  "handoffs/W4_CONTROLLED_DEPTH4_HOST_REVIEW.md",
@@ -2664,6 +2664,44 @@
                                            "label":  "Actual depth4 report"
                                        }
                                    ]
+                     },
+                     {
+                         "id":  "W4-61",
+                         "wave":  "wave-4",
+                         "title":  "Run native research scenarios from Unity",
+                         "status":  "active",
+                         "owner":  "Sol medium implementation; host independent acceptance",
+                         "depends_on":  [
+                                            "W4-59",
+                                            "W4-46"
+                                        ],
+                         "summary":  "Add an explicit research run workflow with validated scenario input, isolated native CLI execution, cancellation, diagnostics and automatic committed-result display. Preserve baseline F/B/S and keep all biology in C++.",
+                         "gate":  "Verified executable identity, bounded execution, safe cancellation, immutable successful results and baseline compatibility; no empirical promotion."
+                     },
+                     {
+                         "id":  "W4-62",
+                         "wave":  "wave-4",
+                         "title":  "Open complete fine-resolution results in Unity",
+                         "status":  "active",
+                         "owner":  "Sol medium importer implementation",
+                         "depends_on":  [
+                                            "W4-59"
+                                        ],
+                         "summary":  "Remove the full fine-result viewing gap through bounded streaming import while preserving strict validation, complete committed snapshots, input identities and unchanged scientific claims.",
+                         "gate":  "Real accepted depth-4 result loads with bounded memory, equivalent displayed states and provenance; malformed and oversized inputs fail cleanly."
+                     },
+                     {
+                         "id":  "W4-63",
+                         "wave":  "wave-4",
+                         "title":  "Verify and package the integrated research workflow",
+                         "status":  "planned",
+                         "owner":  "Independent verification and release owner",
+                         "depends_on":  [
+                                            "W4-61",
+                                            "W4-62"
+                                        ],
+                         "summary":  "Exercise native run/cancel/load, complete fine-result import, rendered plant playback and existing baseline workflows; deliver an isolated Windows player and usage guide.",
+                         "gate":  "Independent managed, Unity and player evidence at the exact packaged source; no duplicate external experiment campaign."
                      }
                  ]
 }
