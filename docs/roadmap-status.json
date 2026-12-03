@@ -1,10 +1,10 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T14:54:30.1186852+01:00",
-    "source_revision":  "Depth-5 delivery 60b4e19; supervisor correction 301a6d3; host reviews integrated through 03f2c49; accepted Research player a18507a",
+    "updated_at":  "2026-12-03T15:15:10.3519992+01:00",
+    "source_revision":  "Research workflow assignment from clean 0a547c6; producer remains 93eee1d; prior accepted player a18507a retained",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "Session safely stopped at the user request; no host workers or jobs remain assigned. The complete controlled depth-1/4/5 campaign is accepted. All 12 depth-5 cases and 239 receipts passed custody/replay review; 1,504 of 1,645 paired quantities agree locally and 141 remain resolution-sensitive. All 12 fruit totals pass, but 10 of their 23 contrasts remain sensitive. Public-data benchmark admission and Research scenario authoring/continuation are the next planned work.",
+    "current_summary":  "W4-64–67 Research authoring, canonical catalog, checkpoint continuation and independent release are now assigned. Draft/save/UI interfaces are frozen; implementation proceeds in isolated worktrees. Public dataset qualification proceeds independently. No new player or BIO profile is accepted yet.",
     "current_gates":  [
                           "Controlled campaign W4-47/51/52 is complete. Retain the 141 sensitivity flags and changed shedding histories; a local endpoint pass does not establish a stable contrast or whole trajectory. No automatic finer-grid campaign or BIO promotion.",
                           "Public-data route: W4-70 inventory is accepted. W4-71 freezes cultivar/material mappings and independent evaluation groups before W4-72 implements and runs benchmarks.",
@@ -14,7 +14,7 @@
     "coordination":  [
                          "Astra high coordination and integration review. One coordinator assigns exact file ownership, integrates reviewed changes and maintains the ledger.",
                          "Current user override: start each Wave 4 worker at medium reasoning. Use high validation when ambiguity, disagreement or proposed scientific contract changes require it. Root remains orchestration-only.",
-                         "At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner."
+                         "Current assignment permits up to twelve active subagents including reviewers and descendants, subject to runtime capacity. Each shared file, Unity Editor/build slot and application native child has one exclusive owner."
                      ],
     "references":  [
                        {
@@ -2808,12 +2808,12 @@
                          "id":  "W4-64",
                          "wave":  "wave-4",
                          "title":  "Research: scenario drafts and canonical case catalog",
-                         "status":  "planned",
+                         "status":  "active",
                          "depends_on":  [
                                             "W4-63"
                                         ],
-                         "owner":  "Core scenario worker — Sol medium, unassigned",
-                         "summary":  "Plan editable whole-plant forcing, reserve/history, supported optics, ordered management and provenance. Keep the 36 controlled case/depth presets canonical and verified. Freeze the shared draft/save contract before parallel UI work.",
+                         "owner":  "draft_catalog — Sol medium",
+                         "summary":  "Draft/save/catalog API frozen with UI and execution owners; implementation in feature/unity-draft-catalog. Awaiting independent round-trip, provenance and 36-preset DAT0 acceptance.",
                          "gate":  "Native-valid draft round-trip, explicit/default provenance, unchanged canonical presets, same-scenario management preview invalidation and independent catalog validation.",
                          "links":  [
                                        {
@@ -2830,12 +2830,12 @@
                          "id":  "W4-65",
                          "wave":  "wave-4",
                          "title":  "Research: edit scenarios in Unity",
-                         "status":  "planned",
+                         "status":  "active",
                          "depends_on":  [
                                             "W4-64"
                                         ],
-                         "owner":  "Research UI worker — Sol medium, unassigned",
-                         "summary":  "Provide New/Open/Save draft, field and DAT-range editing, fixed controlled-case selection, eligibility-aware management and exact saved-input execution. UI construction may start after the W4-64 interface is frozen.",
+                         "owner":  "ui_authoring — Sol medium",
+                         "summary":  "Authoring API frozen; isolated UI implementation underway with exact saved-input launch and both committed-run prefix candidates. Actual UI/player verification remains pending.",
                          "gate":  "Actual UI saves/reopens a changed-forcing scenario; native output and exports reflect it. Invalid input/cancellation preserves drafts and both loaded runs.",
                          "links":  [
                                        {
@@ -2852,13 +2852,13 @@
                          "id":  "W4-66",
                          "wave":  "wave-4",
                          "title":  "Research: continue native checkpoints",
-                         "status":  "planned",
+                         "status":  "active",
                          "depends_on":  [
                                             "W4-63",
                                             "W4-64"
                                         ],
-                         "owner":  "Execution/integration worker — Sol medium, unassigned",
-                         "summary":  "Continue eligible raw/gzip checkpoints through pinned native replay, with bounded staging, exact source custody, prefix checks and new receipts. Own shared ResearchPanel/SimulationController wiring; qualify fine inputs using measured memory and scratch.",
+                         "owner":  "continuation — Sol medium",
+                         "summary":  "Immutable checkpoint staging, full prefix/build/scenario verification and cancellation implementation underway; sole shared Research panel/controller owner. Fine continuation qualification remains pending.",
                          "gate":  "Same-build resumed and direct results match; retained depth-4 continuation agrees with its accepted direct result. Cancellation, changed input and unsupported combinations fail without altering the source or prior results.",
                          "links":  [
                                        {
@@ -2881,8 +2881,8 @@
                                             "W4-65",
                                             "W4-66"
                                         ],
-                         "owner":  "Independent release verifier — Sol medium, unassigned",
-                         "summary":  "Verify authoring and continuation through the real Unity UI and packaged IL2CPP player, including measured fine-checkpoint resources, compatibility, relocated package identities and rollback to the accepted release.",
+                         "owner":  "release_verifier / workflow_tests — Sol medium, independent science review Astra medium",
+                         "summary":  "Acceptance harness and packaging preparation active; exact build and packaged-player gates wait for reviewed W4-64–66 integration. No new artifact accepted.",
                          "gate":  "Independent user-workflow, native parity, cancellation, baseline and package checks pass at the exact released source; supported limits and guide agree.",
                          "links":  [
                                        {
