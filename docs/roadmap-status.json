@@ -1,14 +1,14 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T03:11:11.2198202+01:00",
+    "updated_at":  "2026-12-03T03:18:52.9742856+01:00",
     "source_revision":  "f91623c (accepted internode experiment integration)",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
-    "current_summary":  "The internode C++ experiment is accepted. Leaf-source candidate 7597cd7 passes developer reference and numerical checks; independent compiler, sanitizer and CLI verification plus high review are running. The implementation worker is updating usage documentation while remaining available for fixes.",
+    "current_summary":  "Wave 4 is unfinished. Internode growth is accepted; leaf-source implementation has passed compiler, sanitizer and focused compatibility checks and awaits final integration. Next: define and implement a combined versioned profile, verify its daily accounting, then run the compatible 12-case demand/source comparison. W4-24 through W4-35 explicitly track the remaining work.",
     "current_gates":  [
-                          "Finish additive native leaf-source calculation and research CLI against the high-admitted contract.",
-                          "Verify the leaf oracle, numeric edge cases and one-debit handoff into the accepted internode kernel.",
-                          "Review exact source/test candidates and integrate the next bounded native component."
+                          "Integrate the independently tested leaf-source component (W4-21 to W4-23).",
+                          "Freeze the combined profile contract and implement the daily coordinator (W4-24 and W4-25).",
+                          "Verify combined accounting, admit geometry/light inputs, and perform the 12-case comparison before Unity profile promotion (W4-26 to W4-32)."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -17,6 +17,10 @@
                          "At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner."
                      ],
     "references":  [
+                       {
+                           "href":  "#W4-24",
+                           "label":  "Next: combined profile and follow-up work"
+                       },
                        {
                            "label":  "Release user guide",
                            "href":  "SINGLE_PLANT_GUIDE.md"
@@ -141,16 +145,16 @@
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
                       "status":  "active",
-                      "summary":  "Active gap resolution, primary evidence recovery and high-reviewed admission of bounded native C++ work. Prior evidence subtasks remain accepted.",
+                      "summary":  "Native internode growth accepted; leaf gross-source code independently tested. Original parent tasks W4-06 and W4-07 are in progress. Full profile integration, geometry-resolved source and demand/source experiments remain unfinished.",
                       "packages":  [
                                        "SP-07"
                                    ],
                       "roles":  [
-                                    "Astra medium: A2-008 source/version, units and resource contract audit",
-                                    "Sol medium: independent potential-curve reproduction and allometry evidence inventory",
-                                    "High validation if needed; production mechanism work remains gated"
+                                    "Sol medium: native implementation and profile integration",
+                                    "Sol medium: independent arithmetic, compiler, sanitizer and compatibility tests",
+                                    "Astra high: scientific and code acceptance; coordinator maintains dependencies and integration"
                                 ],
-                      "gate":  "Evidence pass accepted at d6cb45d. Missing matched run identity, reference data and unit/flux conventions still block production admission.",
+                      "gate":  "Complete each admitted profile through its own reference, accounting, compatibility and comparison gates. Resolved A2-008 growth/reserve units no longer block native work. Missing fruit-model evidence does not block unrelated A2-008 mechanisms.",
                       "links":  [
                                     {
                                         "label":  "High validation",
@@ -519,14 +523,16 @@
                          "depends_on":  [
                                             "SP-02"
                                         ],
-                         "owner":  "Astra medium source audit and Sol medium independent reproduction; high validation when needed",
-                         "summary":  "Working to resolve scientific and implementation gaps through additional source recovery and a separately versioned C++ research contract. Existing reduced S and Unity baseline remain unchanged.",
+                         "owner":  "Sol medium implementation and independent tests; Astra high validation",
+                         "summary":  "Native internode growth accepted; leaf gross-source code independently tested. Original parent tasks W4-06 and W4-07 are in progress. Full profile integration, geometry-resolved source and demand/source experiments remain unfinished.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
                                           ],
                          "gates":  [
-                                       "Resolve the four scientific holds below and any cultivar transfer questions before admitting a profile. Optional mechanisms can follow the baseline release."
+                                       "One versioned compatible profile with explicit units, state, clocks and a single owner of every flux.",
+                                       "Independent component and combined-profile reference, closure, replay and compatibility checks.",
+                                       "12 compatible demand/source cases and an evidence-based promotion decision. Empirical calibration and other-source holds remain separate."
                                    ],
                          "links":  [
                                        {
@@ -684,6 +690,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03 03:18 +01:00",
+                           "title":  "Original Wave 4 tasks reconciled with explicit follow-ups",
+                           "summary":  "W4-06 and W4-07 now show active component work; W4-08 is queued. Added W4-24 through W4-35 with deliverables, dependencies, owner queues, next actions and acceptance checks. Missing empirical/source evidence is separated from implementable engineering work."
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Leaf-source native implementation admitted and delegated",
@@ -1099,55 +1110,121 @@
                      },
                      {
                          "id":  "W4-05",
-                         "owner":  "Unassigned",
+                         "owner":  "Evidence recovery queue",
                          "wave":  "wave-4",
-                         "title":  "Resolve source-scene and supplementary inputs",
+                         "title":  "Resolve remaining publication inputs and separate supplements",
                          "depends_on":  [
                                             "Bounded evidence target"
                                         ],
-                         "gate":  "Matching reference inputs and source outputs available; any retrieval uses the authorized NOW suite.",
+                         "gate":  "Close each source-specific gap independently; no blanket hold on evidence-cleared work.",
                          "status":  "held",
-                         "summary":  "A2-008 supplementary PDF is now available and being audited under W4-09. Source-scene reference inputs and unrelated A2-012/A2-014 supplements retain their separate evidence gates."
+                         "summary":  "Partly resolved: diaf024 and diag030 supplements recovered; intended growth conversion and reserve stock units settled. Remaining exact-run scene/initial-state traces are W4-29. Separate A2-012/A2-014 fruit supplements are W4-34; they do not block unrelated native components.",
+                         "links":  [
+                                       {
+                                           "href":  "#W4-29",
+                                           "label":  "Exact-run inputs follow-up"
+                                       },
+                                       {
+                                           "href":  "#W4-34",
+                                           "label":  "Fruit supplement follow-up"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-06",
-                         "owner":  "Future single implementation owner",
+                         "owner":  "w4_kernel — Sol medium; coordinator assigns next profile owner",
                          "wave":  "wave-4",
                          "title":  "Implement one separately named compatible profile",
                          "depends_on":  [
-                                            "W4-01",
-                                            "W4-02",
-                                            "W4-03",
-                                            "W4-04 when required"
+                                            "W4-14",
+                                            "W4-15",
+                                            "W4-20"
                                         ],
                          "gate":  "Scientific contract frozen; no unresolved required source inputs or duplicate flux ownership.",
-                         "status":  "held",
-                         "summary":  "Implement an evidence-cleared mechanism in separately versioned native C++ modules with explicit resource ownership. Retain the reduced S comparator and existing Unity application."
+                         "status":  "active",
+                         "summary":  "Component implementation is underway: internode W4-16 accepted; leaf W4-21 independently tested. Still required: combined daily profile contract/coordinator (W4-24/25), geometry/light path (W4-27/28), and conditional Unity exposure (W4-32). This parent is not complete.",
+                         "links":  [
+                                       {
+                                           "href":  "#W4-16",
+                                           "label":  "Accepted internode"
+                                       },
+                                       {
+                                           "href":  "#W4-21",
+                                           "label":  "Leaf implementation"
+                                       },
+                                       {
+                                           "href":  "#W4-24",
+                                           "label":  "Next profile contract"
+                                       },
+                                       {
+                                           "href":  "#W4-25",
+                                           "label":  "Daily coordinator"
+                                       },
+                                       {
+                                           "href":  "#W4-27",
+                                           "label":  "Geometry and light"
+                                       },
+                                       {
+                                           "href":  "#W4-32",
+                                           "label":  "Unity promotion"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-07",
-                         "owner":  "Future independent verifier",
+                         "owner":  "w4_kernel_tests — Sol medium; w4_validation — Astra high",
                          "wave":  "wave-4",
                          "title":  "Verify conservation, stability and compatibility",
                          "depends_on":  [
-                                            "W4-06"
+                                            "W4-16",
+                                            "W4-21",
+                                            "W4-25"
                                         ],
                          "gate":  "Independent reference and numerical checks pass with stated tolerances.",
-                         "status":  "held",
-                         "summary":  "Check reference behavior, positive pools, ledger closure, internal-step convergence, deterministic replay and old-profile compatibility."
+                         "status":  "active",
+                         "summary":  "Internode verification W4-17 is accepted. Leaf verification W4-22 passes 135 MSVC, 135 clang, 15 targeted ASan and 112 selected Python tests at f073972. Combined-profile daily/cumulative closure, replay and state checks remain W4-26; integrated release checks are W4-35.",
+                         "links":  [
+                                       {
+                                           "href":  "#W4-17",
+                                           "label":  "Internode checks"
+                                       },
+                                       {
+                                           "href":  "#W4-22",
+                                           "label":  "Leaf checks"
+                                       },
+                                       {
+                                           "href":  "#W4-26",
+                                           "label":  "Combined-profile checks"
+                                       },
+                                       {
+                                           "href":  "#W4-35",
+                                           "label":  "Release checks"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-08",
-                         "owner":  "Future experiment and review owners",
+                         "owner":  "Queued after combined-profile verification",
                          "wave":  "wave-4",
                          "title":  "Evaluate demand and source contributions",
                          "depends_on":  [
-                                            "Compatible demand and source reproductions",
-                                            "W4-07"
+                                            "W4-26",
+                                            "W4-28",
+                                            "W4-30"
                                         ],
                          "gate":  "One compatible cultivar/profile and parameter vector; evaluated improvement before promotion.",
-                         "status":  "held",
-                         "summary":  "Run the planned 12 deterministic cases: old/new demand crossed with old/new source under reference, shading and a documented load contrast."
+                         "status":  "planned",
+                         "summary":  "Not started. Freeze a compatible old/new demand and source comparison design in W4-30, then execute and review the 12 deterministic cases in W4-31. No completion or biological improvement is claimed from arithmetic checks alone.",
+                         "links":  [
+                                       {
+                                           "href":  "#W4-30",
+                                           "label":  "Experiment design"
+                                       },
+                                       {
+                                           "href":  "#W4-31",
+                                           "label":  "12-case experiment"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-09",
@@ -1159,7 +1236,7 @@
                                             "User-supplied 18-page PDF"
                                         ],
                          "summary":  "Supplied 18-page PDF identified and visually reviewed. S2 parameters, S3 minimal seedling and S5 measurement schedule recovered; findings passed independent high review.",
-                         "gate":  "Accepted with physical-page citations and SHA256. Source-run and coupled accounting gaps remain explicit.",
+                         "gate":  "Accepted with physical-page citations and SHA256. Later diag030 recovery additionally resolves growth-conversion and reserve-stock conventions.",
                          "links":  [
                                        {
                                            "label":  "Supplement inventory",
@@ -1170,15 +1247,25 @@
                      {
                          "id":  "W4-10",
                          "wave":  "wave-4",
-                         "title":  "Reproduce newly supported allometry cases",
+                         "title":  "Validate allometry against independent organ measurements",
                          "status":  "held",
-                         "owner":  "w4_reproduction — Sol medium",
+                         "owner":  "Evidence queue — W4-33",
                          "depends_on":  [
                                             "User-supplied supplement",
                                             "W4-03"
                                         ],
-                         "summary":  "Feasibility checked: coefficient pairs and candidate archive conventions exist, but no independent same-organ mass/dimension reference is supplied. No unsupported numerical allometry checker was added.",
-                         "gate":  "Requires source-matched coefficient units/routing, mass basis and independent paired observations."
+                         "summary":  "Native internode dimension arithmetic now exists under explicit structural-mass and rank conventions. Empirical validation remains held: available tables do not pair measured mass and dimensions for the same organ. W4-33 tracks source recovery and the resulting validation fixture.",
+                         "gate":  "Requires source-matched coefficient units/routing, mass basis and independent paired observations.",
+                         "links":  [
+                                       {
+                                           "href":  "#W4-16",
+                                           "label":  "Accepted native geometry arithmetic"
+                                       },
+                                       {
+                                           "href":  "#W4-33",
+                                           "label":  "Paired-observation follow-up"
+                                       }
+                                   ]
                      },
                      {
                          "id":  "W4-11",
@@ -1413,6 +1500,159 @@
                                         ],
                          "summary":  "Independent review of numerical robustness, units, scope and exact test evidence. Source corrections remain owned by implementer.",
                          "gate":  "Reviewed and independently tested additive source component merged, with reproducible usage and explicit limitations."
+                     },
+                     {
+                         "id":  "W4-24",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: freeze the combined native profile contract",
+                         "status":  "planned",
+                         "owner":  "Next available contract worker — medium; independent high review",
+                         "depends_on":  [
+                                            "W4-18",
+                                            "W4-23"
+                                        ],
+                         "summary":  "Parent W4-06. Specify a separately named profile joining leaf source and internode demand: opening state, absorbed-light/area inputs, feedback capacity, maintenance basis, daily event order, reserve ownership, unsupported organs and provenance. Next action: inspect existing runtime/profile interfaces and identify the smallest coherent implementable scope.",
+                         "gate":  "Reviewed state and flux contract, exact owned files and acceptance fixtures; explicit design choices separated from empirical claims."
+                     },
+                     {
+                         "id":  "W4-25",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: implement the combined daily coordinator",
+                         "status":  "planned",
+                         "owner":  "Single native integration owner — queued",
+                         "depends_on":  [
+                                            "W4-24"
+                                        ],
+                         "summary":  "Parent W4-06. Implement admitted multi-day state and source-to-demand wiring. Apply maintenance and opening reserve once; preserve deterministic committed state and versioned provenance. Add a reproducible scenario entry point. Next action: implement only after W4-24 freezes scope and interfaces.",
+                         "gate":  "Runnable named profile with correct stock/flux ownership and atomic failure; no silent change to existing S or cultivar defaults."
+                     },
+                     {
+                         "id":  "W4-26",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: verify combined profile accounting and replay",
+                         "status":  "planned",
+                         "owner":  "Independent verifier — queued",
+                         "depends_on":  [
+                                            "W4-25"
+                                        ],
+                         "summary":  "Parent W4-07. Independently check daily and cumulative source, paid/unpaid maintenance, structural gain, growth cost, reserve and exports/removals within the admitted scope. Exercise dark days, starvation, saturation, thermal boundaries, deterministic replay/resume and old-profile compatibility. Next action: derive independent fixtures from W4-24.",
+                         "gate":  "Conservation and reference tolerances pass, no duplicate flux or unexplained residual, relevant compiler/sanitizer and replay gates pass."
+                     },
+                     {
+                         "id":  "W4-27",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: define geometry and absorbed-light conventions",
+                         "status":  "planned",
+                         "owner":  "Source/geometry contract worker — queued",
+                         "depends_on":  [
+                                            "W4-20",
+                                            "W4-24"
+                                        ],
+                         "summary":  "Parent W4-06. Define the shared leaf surface, active area, incident-to-absorbed light mapping, optical properties, units and aggregation. Identify native geometry/ray infrastructure that can support the profile. Separate a prescribed-light research mode from a scene-driven reproduction. Next action: audit available interfaces and published optical inputs.",
+                         "gate":  "Reviewable optical/area contract and independent analytic light controls; missing measured coefficients remain explicit."
+                     },
+                     {
+                         "id":  "W4-28",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: implement and verify the geometry-resolved source",
+                         "status":  "planned",
+                         "owner":  "Native source owner plus independent verifier — queued",
+                         "depends_on":  [
+                                            "W4-27",
+                                            "W4-25"
+                                        ],
+                         "summary":  "Parents W4-06/07. Connect admitted native leaf geometry and light sampling to the accepted nonlinear leaf source, with one surface-area basis. Preserve per-patch light before nonlinear response. Next action: implement after the optical contract passes review.",
+                         "gate":  "Known-light and occlusion controls, area/energy conventions, stability and deterministic replay verified before comparison use."
+                     },
+                     {
+                         "id":  "W4-29",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: recover exact published-run inputs",
+                         "status":  "held",
+                         "owner":  "Evidence recovery queue",
+                         "depends_on":  [
+                                            "W4-05"
+                                        ],
+                         "summary":  "Parent W4-05. Recover version-matched scene, initialization, daily absorbed-light/area and stock/flux traces where available. The supplied papers resolve equations but do not provide these full traces. Next action: targeted NOW retrieval of accessible thesis/supporting deposits; list exact unavailable documents by title/DOI.",
+                         "gate":  "Traceable matched inputs and independent outputs for a published-run reproduction claim. This hold does not prevent explicit original research profiles."
+                     },
+                     {
+                         "id":  "W4-30",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: freeze a compatible 12-case comparison design",
+                         "status":  "planned",
+                         "owner":  "Experiment designer — queued; high review",
+                         "depends_on":  [
+                                            "W4-24",
+                                            "W4-27"
+                                        ],
+                         "summary":  "Parent W4-08. Define old/new demand crossed with old/new source under reference, shading and a documented load contrast. Fix one compatible cultivar/parameter vector, clock, initial state and accounting basis. Resolve legacy gDM versus CH2O semantics before crossing components. Next action: establish comparability rather than filling cells with incompatible defaults.",
+                         "gate":  "Twelve fully specified deterministic inputs, metrics and acceptance interpretation; no unsupported cultivar transfer or fabricated empirical baseline."
+                     },
+                     {
+                         "id":  "W4-31",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: run and review all 12 demand/source cases",
+                         "status":  "planned",
+                         "owner":  "Independent experiment runner and reviewer — queued",
+                         "depends_on":  [
+                                            "W4-26",
+                                            "W4-28",
+                                            "W4-30"
+                                        ],
+                         "summary":  "Parent W4-08. Run the fixed 2-by-2-by-3 matrix, retain manifests and daily outputs, compare source/demand contributions and account for all material differences. Next action: execute the frozen design once the combined runtime is verified.",
+                         "gate":  "Reproducible result table, closure/replay checks and a supported improvement or no-promotion decision; synthetic sensitivity is labelled separately from empirical validation."
+                     },
+                     {
+                         "id":  "W4-32",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: expose an approved profile in Unity",
+                         "status":  "planned",
+                         "owner":  "Unity/profile integration owner — conditional queue",
+                         "depends_on":  [
+                                            "W4-31"
+                                        ],
+                         "summary":  "Parent W4-06. If the promotion gate passes, expose the named profile and valid inputs in scenario editing, native execution, committed playback, comparison and provenance exports. Unity remains presentation and interaction; C++ owns biology. Next action: act on the explicit promotion verdict.",
+                         "gate":  "No unsupported UI promise; profile choice and units are clear, existing saved scenarios remain valid, read-only playback and export behavior pass."
+                     },
+                     {
+                         "id":  "W4-33",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: recover paired allometry observations",
+                         "status":  "held",
+                         "owner":  "Evidence recovery queue",
+                         "depends_on":  [
+                                            "W4-03",
+                                            "W4-19"
+                                        ],
+                         "summary":  "Parent W4-10. Seek same-organ mass and length/width observations with cultivar, rank, tissue mass basis and units. Existing coefficient tables and geometry-derived mass are not independent validation pairs. Next action: check accessible thesis/data deposits through NOW; record a precise missing-data request if unavailable.",
+                         "gate":  "Independent paired measurements support a held-out allometry check; otherwise empirical calibration remains explicitly unresolved."
+                     },
+                     {
+                         "id":  "W4-34",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: recover separate fruit-model supplements",
+                         "status":  "held",
+                         "owner":  "Evidence recovery queue",
+                         "depends_on":  [
+                                            "W4-05"
+                                        ],
+                         "summary":  "Parent W4-05. A2-012 needs Supplementary Tables S1-S6 and Protocols S1-S2; A2-014 needs Supporting Method S1 and its reference driving data. Next action: identify exact titles/DOIs and recover matching supplements through NOW. These are separate model extensions, not blockers to accepted A2-008 components.",
+                         "gate":  "Version-matched supplements and inputs are available before those fruit mechanisms are admitted."
+                     },
+                     {
+                         "id":  "W4-35",
+                         "wave":  "wave-4",
+                         "title":  "Follow-up: accept and package the integrated optional profile",
+                         "status":  "planned",
+                         "owner":  "Independent release verifier and reviewer — queued",
+                         "depends_on":  [
+                                            "W4-26",
+                                            "W4-31",
+                                            "W4-32"
+                                        ],
+                         "summary":  "Parent W4-07 and final SP-07 gate. Verify the exact integrated native/Unity revision, scenario compatibility, player/export behavior and reproducible user guide. Keep the existing accepted baseline available. Next action: scope the release checks to the actual promoted changes.",
+                         "gate":  "Reviewed artifact identities, required tests and guide agree; remaining empirical limitations are visible before Wave 4 is marked accepted."
                      }
                  ]
 }

@@ -278,3 +278,6 @@ Finalinternodecurrentstatusdocse1ab43a merged; sourcecorrectnessaccepted9f31/tes
 
 Leaf source candidate7597cd7 committed; developer MSVC/Werror and19 reference cases pass, with high-review subnormal-amplification correction and minimum-subnormal midpoint control. Native slot released to independent verifier. Implementation owner now additionally owns IMPLEMENTATION_STATUS.md for current usage/status synchronization, stays available for fixes, and performs no competing build. W4-21 candidate; W4-22/23 active. All three worker slots remain usefully occupied.
 
+
+User flagged stale W4-04..10 and absent follow-up information. Reconciled original parents: W4-04/09 accepted, W4-05 partial evidence hold, W4-06/07 active component/integration work, W4-08 queued experiment, W4-10 empirical hold. Added explicit W4-24..35 follow-ups with deliverables, dependencies, owner queues, next actions and gates; removed stale blanket unit/fruit-supplement blocks on independent A2-008 work. Native leaf source46e4592 independently accepted9a6bac6, testedcombinedf073972, handoff11645ff; integration next.
+
