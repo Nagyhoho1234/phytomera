@@ -1,0 +1,37 @@
+.research-draft-editor {
+    margin-top: 8px;
+}
+
+.research-draft-editor .research-draft-heading {
+    color: #eaf5f0;
+    font-size: 15px;
+    -unity-font-style: bold;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.research-draft-editor .research-draft-record {
+    border-left-width: 1px;
+    border-left-color: #527367;
+    padding-left: 7px;
+    margin-top: 4px;
+    margin-bottom: 5px;
+}
+
+.research-draft-editor .research-draft-field {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 4px;
+}
+
+.research-draft-editor .research-draft-field > .unity-base-field__label {
+    min-width: 0;
+    white-space: normal;
+}
+
+.research-draft-editor .unity-label,
+.research-draft-editor .unity-toggle__text,
+.research-draft-editor .unity-foldout__text,
+.research-draft-editor .unity-button {
+    white-space: normal;
+}
