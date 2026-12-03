@@ -1,0 +1,40 @@
+# W4 controlled case generation
+
+The generator implements the twelve admitted REF, SHA and LOD cases at optical depths 1, 4 and 5. The default yields 36 complete 80-day inputs. The scientific case ID is shared across its three depths. [Scientific contract](../science/W4_CONTROLLED_COMPARISON_CONTRACT.md) · [Tooling interface](../../research/wave4/CONTROLLED_TOOLING_INTERFACE.md)
+
+## Generate the inputs
+
+From the repository root in PowerShell with profiles disabled:
+
+```powershell
+$python = 'E:/Paradicsom_fejlődés/.venv/Scripts/python.exe'
+$caseRoot = 'out/w4-controlled-inputs'
+& $python research/wave4/controlled_cases.py --base examples/research/w4_plant_v1.json --out $caseRoot
+```
+
+Use `--cases CTRLPLANT-REF-D1S1 CTRLPLANT-LOD-D1S1 --depths 4 5` to select a subset. The output root must be new. Selection order does not affect output bytes. Each input is `<case_id>/depth-<depth>.json` relative to `manifest.json`. The generator creates files exclusively and writes the manifest after the complete set of requested inputs. If an I/O failure leaves an incomplete output directory, choose a new root for retry.
+
+The generator checks the original base file's raw SHA-256 against `4761581a568ede7cc996ca84770d386cea09e03e42abb0442d4dd84f45279083` before it parses the file or creates output. The manifest records base revision `b8fa660`, selectors, depth and the SHA-256 of each input's exact stored bytes. The scenario records the five [D] provenance overrides and retains the base's `/initial` and `/parameter_set` entries. The old `/days` entry remains traceable through the pinned base. Temperatures, fluxes, directions and interval hours retain their floating JSON types. Day, organ ID, profile version and depth use integer JSON types.
+
+## Verify the native digest when the executable is available
+
+Use the later host-identified verified CropSim executable and a fresh path for the day-zero bundle. Verify every generated case/depth in this way or apply the equivalent identity check to each actual run's raw embedded scenario.
+
+```powershell
+$caseInput = Join-Path $caseRoot 'CTRLPLANT-REF-D1S1/depth-4.json'
+$dayZero = 'out/w4-verified-ref-d1s1-depth4-day0.csrun'
+& $verifiedExe run $caseInput --days 0 --hash-every-day --out $dayZero
+if ($LASTEXITCODE -ne 0) { throw 'Controlled day-zero run failed' }
+& $python research/wave4/controlled_cases.py verify-native --input $caseInput --bundle $dayZero
+```
+
+The check compares the embedded scenario to the original input with strict JSON type and floating-value equality. It recomputes the native case SHA-256 from the serializer's emitted UTF-8 bytes for the embedded scenario, removing only JSON whitespace outside strings. This preserves the serializer's number spellings, string escaping and key order. The input file SHA-256 in the manifest identifies the stored input bytes. The day-zero verifier checks case identity, declared ancestry, hash policy and serializer metadata. It relies on the host's executable provenance and covers scenario identity only. Treatment delivery, biological hashes, replay, accounting and successful completion require their own evidence.
+
+## Verification
+
+```powershell
+& $python -B -m unittest research/wave4/controlled_tests/test_cases.py -v
+& $python -m ruff check research/wave4/controlled_cases.py research/wave4/controlled_tests/test_cases.py --config tools/py/pyproject.toml
+```
+
+Seven tests passed, including independent checks of all fields for all 36 inputs, all 80 forcing days, ancestry, deterministic bytes, invalid selections, base tampering and pre-existing destinations. The CLI smoke generated all 36 inputs, and the depth-4 REF-D1S1 input matched the staged example as a parsed JSON document with numeric types preserved. The identity tests used synthetic serialization and bundle fixtures, including numeric type and signed-zero negatives. Ruff passed. Checks against a host-verified native executable remain pending.
