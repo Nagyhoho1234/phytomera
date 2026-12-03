@@ -17,7 +17,7 @@ using namespace cropsim::research::a2_008_internode_experiment_v1;
 constexpr auto max_id = std::numeric_limits<uint32_t>::max();
 constexpr auto max_double = std::numeric_limits<double>::max();
 constexpr auto infinity = std::numeric_limits<double>::infinity();
-constexpr auto nan = std::numeric_limits<double>::quiet_NaN();
+constexpr auto quiet_nan = std::numeric_limits<double>::quiet_NaN();
 constexpr OrganInput quadratic{0, 5, 0, 0, 8, 0, 2, 1};
 
 void near(double actual, double expected) {
@@ -290,7 +290,7 @@ TEST_CASE("A2-008 preserves per-organ cost and both balances over repeated days"
 
 TEST_CASE("A2-008 rejects invalid native inputs including all nonfinite fields", "[a2-008-internode]") {
   std::array opening{quadratic};
-  for (double value : {infinity, -infinity, nan}) {
+  for (double value : {infinity, -infinity, quiet_nan}) {
     CHECK_THROWS_AS(advance_day(value, 0, 0, opening), std::invalid_argument);
     CHECK_THROWS_AS(advance_day(6.7, value, 0, opening), std::invalid_argument);
     CHECK_THROWS_AS(advance_day(6.7, 0, value, opening), std::invalid_argument);

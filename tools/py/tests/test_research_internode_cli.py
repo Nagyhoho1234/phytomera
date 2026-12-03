@@ -141,8 +141,11 @@ def test_reference_cli_reports_supplied_parameters_and_scientific_boundary(run_i
     day = read_day(run_input(opening))
     provenance = day["provenance"]
     assert provenance["source_doi"] == "10.1093/insilicoplants/diaf024"
+    assert provenance["source_id"] == "A2-008"
     assert provenance["published_model_basis"]
+    assert all(entry.startswith("[M]") for entry in provenance["published_model_basis"])
     assert provenance["experiment_conventions"]
+    assert all(entry.startswith("[D]") for entry in provenance["experiment_conventions"])
     assert "caller" in json.dumps(provenance["curve_and_cost_parameters"]).lower()
     assert isinstance(day["limitations"], list)
     assert day["limitations"]
