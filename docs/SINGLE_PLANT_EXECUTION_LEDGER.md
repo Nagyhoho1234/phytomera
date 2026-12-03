@@ -205,3 +205,13 @@ Read SINGLE_PLANT_PLAN.md sections6/9, SINGLE_PLANT_SCIENTIFIC_AUDIT.md, ADDENDU
 - Optional third Sol high slot: audit source-scene optical/LED/boundary inputs and missing A2-012/A2-014 supplemental evidence. This yields evidence readiness, not a second production mechanism. Retrieval, if subsequently tasked, uses only the authorized NOW suite; archived packages remain inert pending their separate readiness checks.
 
 The first two tracks can proceed independently on separate owned files; a third is worthwhile only with a bounded evidence target. No speedup is expected from concurrent edits to the shared allocator, native coordinator or profile/schema integration before contracts freeze. After a mechanism clears its evidence gate, use one Sol high implementation owner, one Sol high independent reproduction/closure/stability owner and Astra high review. Retain the current S comparator and a separate named dwarf profile. The 12-case demand/source experiment follows compatible reference reproduction and cannot begin with invented missing coefficients. Builds/Unity/GPU jobs remain serialized; maximum concurrency remains root plus three workers. Wave4/SP07 stays unstarted and held after this assessment.
+
+## Wave4 started: user medium-reasoning override
+
+User: "start with medium reasoning each, then run a validation on high if necessary" and "also update html with subtasks". Start two evidence workers at medium; retain conditional high validation before a proposed scientific contract clears. No coupled production implementation authorized through an unresolved evidence gate.
+
+/root/w4_audit, Astra medium, sp/w4-audit at E:/cropsim_wt/sp-w4-audit (c80076c), owns only docs/science/W4_A2_008_CONTRACT.md and docs/handoffs/W4_AUDIT.md. Local A2-008 publication/equation/unit/clock audit, production read-only; no downloads/archive execution.
+
+/root/w4_reproduction, Sol medium, sp/w4-reproduction at E:/cropsim_wt/sp-w4-reproduction (c80076c), owns research/wave4/potential_reproduction.py, potential_reference.json, docs/science/W4_POTENTIAL_REPRODUCTION.md and docs/handoffs/W4_REPRODUCTION.md. Independent cleared-domain potential arithmetic and allometry evidence; no production/default changes.
+
+/root/w4_roadmap, Sol medium, docs/w4-roadmap at E:/cropsim_wt/sp-w4-roadmap, owns only scripts/update_roadmap.py and W4_ROADMAP.md. Add optional subtasks rendering. Root owns actual JSON/status and regeneratedHTML. Current root+3 capacity respected. Planned high validation depends on findings, not an automatic silent reasoning upgrade.

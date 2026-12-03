@@ -1,18 +1,19 @@
 {
     "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T02:08:45.1237064+01:00",
+    "updated_at":  "2026-12-03T02:15:04.6263321+01:00",
     "source_revision":  "6c39570 (release integration); runtime 97f1308 / native 1fa4dd8",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
-    "current_wave":  "wave-5",
-    "current_summary":  "Project 1 baseline is complete and independently accepted. Waves 0–3 and 5, plus SP-01 through SP-06 and SP-08, passed their release gates. Both Windows packages, reproducible scenarios, comparisons, reports, scans, video, performance record and user guide are delivered. Optional Wave 4/SP-07 is unstarted and evidence-held; Project 2 remains deferred.",
+    "current_wave":  "wave-4",
+    "current_summary":  "Project 1 baseline remains accepted. Wave 4 evidence work has started with two medium-reasoning workers: A2-008 source/unit audit and independent potential-growth reproduction. High-reasoning validation is reserved for ambiguity, disagreement or a proposed scientific gate-clearing decision. Production physiology remains held pending evidence.",
     "current_gates":  [
-                          "No open baseline release gate.",
-                          "Optional Wave 4/SP-07 awaits scientific evidence clearance and separate work; Project 2 is deferred."
+                          "Complete the local A2-008 equation/unit audit and independent isolated reproduction.",
+                          "Validate at high reasoning when findings or proposed contract decisions require it.",
+                          "Admit production work only after evidence, units, reference inputs and resource ownership clear."
                       ],
     "delivery":  "The baseline release combines scenario editing, deterministic native execution, organ visualization, paired comparison, portable outputs and a repeatable user workflow. The native simulator owns biology and daily commits. Read-only playback, observation and exports consume those commits.",
     "coordination":  [
                          "Astra high coordination and integration review. One coordinator assigns exact file ownership, integrates reviewed changes and maintains the ledger.",
-                         "Sol high for implementation and independent acceptance. Astra high reviews cross-module contracts, state consistency and release evidence. Astra xhigh handles bounded source-equation, units and coupling investigations.",
+                         "Current user override: start each Wave 4 worker at medium reasoning. Use high validation when ambiguity, disagreement or proposed scientific contract changes require it. Root remains orchestration-only.",
                          "At most four agents run at once, including the coordinator. Worker branches and outputs stay isolated. Each shared controller and each native or Unity build slot has one active owner."
                      ],
     "references":  [
@@ -139,17 +140,17 @@
                       "id":  "wave-4",
                       "label":  "Wave 4",
                       "title":  "Optional evidence-cleared physiology",
-                      "status":  "held",
-                      "summary":  "Consider one mechanism at a time after source reproduction, units and resource ownership are resolved. Preserve current reduced S as the comparator.",
+                      "status":  "active",
+                      "summary":  "Source audit and independent isolated reproduction are running. This starts evidence work, not coupled production physiology.",
                       "packages":  [
                                        "SP-07"
                                    ],
                       "roles":  [
-                                    "Sol high for a mechanism that clears its contract",
-                                    "Sol high for independent source reproduction and experiments",
-                                    "Astra high review, with xhigh for unresolved equations or coupling"
+                                    "Astra medium: A2-008 source/version, units and resource contract audit",
+                                    "Sol medium: independent potential-curve reproduction and allometry evidence inventory",
+                                    "High validation if needed; production mechanism work remains gated"
                                 ],
-                      "gate":  "Each admitted profile needs independent reference reproduction, ledger closure, stability and compatibility. Wave 5 can proceed with the baseline while these optional mechanisms remain held."
+                      "gate":  "Evidence work is active. No profile is admitted until source-specific reference, units, resource ownership and independent validation gates clear."
                   },
                   {
                       "id":  "wave-5",
@@ -504,12 +505,12 @@
                      {
                          "id":  "SP-07",
                          "title":  "Bounded scientific improvements",
-                         "status":  "held",
+                         "status":  "active",
                          "depends_on":  [
                                             "SP-02"
                                         ],
-                         "owner":  "Astra xhigh for source and coupling audit · Sol high for cleared mechanisms and independent reproduction",
-                         "summary":  "Optional thermal organ demand, allometry, geometry-resolved light and compatible source mechanisms require mechanism-specific evidence. The reduced-S comparator remains the baseline.",
+                         "owner":  "Astra medium source audit and Sol medium independent reproduction; high validation when needed",
+                         "summary":  "Initial Wave 4 evidence tasks are active. Existing reduced S is unchanged; production demand/source coupling, supplements and cultivar transfer remain held.",
                          "deliverables":  [
                                               "Explicit source versions, pages, dimensions and phase/clock definitions",
                                               "Independent source trajectories, resource closure and old/new demand/source comparisons on one compatible profile"
@@ -644,6 +645,17 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-03",
+                           "title":  "Wave 4 evidence tasks started at medium reasoning",
+                           "summary":  "Astra medium audits A2-008 equations/units; Sol medium independently reproduces potential growth and inventories allometry evidence. High validation is conditional. Production physiology remains gated; baseline stays accepted.",
+                           "links":  [
+                                         {
+                                             "label":  "Wave 4",
+                                             "href":  "#wave-4"
+                                         }
+                                     ]
+                       },
                        {
                            "date":  "2026-12-03",
                            "title":  "Project 1 baseline complete — Wave 5 and SP-08 accepted",
@@ -830,5 +842,109 @@
                                      ]
                        }
                    ],
-    "maintenance":  "Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page."
+    "maintenance":  "Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page.",
+    "subtasks":  [
+                     {
+                         "id":  "W4-01",
+                         "owner":  "w4_audit — Astra medium",
+                         "wave":  "wave-4",
+                         "title":  "Resolve A2-008 equations, units and clocks",
+                         "depends_on":  [
+                                            "Accepted baseline"
+                                        ],
+                         "gate":  "Cited source-specific contract or explicit unresolved hold; no invented correction.",
+                         "status":  "active",
+                         "summary":  "Check publication version, Eqs. 11–18, thermal steps, carbohydrate stocks/rates and growth-respiration ownership against local sources."
+                     },
+                     {
+                         "id":  "W4-02",
+                         "owner":  "w4_reproduction — Sol medium",
+                         "wave":  "wave-4",
+                         "title":  "Independently reproduce organ potential growth",
+                         "depends_on":  [
+                                            "Cleared isolated Eq. 12 domain"
+                                        ],
+                         "gate":  "Reproducible script and reference output; arithmetic consistency distinguished from empirical validation.",
+                         "status":  "active",
+                         "summary":  "Reproduce the internode curve with independent endpoints, derivatives and increments, preserving mg and thermal-age units."
+                     },
+                     {
+                         "id":  "W4-03",
+                         "owner":  "w4_reproduction — Sol medium",
+                         "wave":  "wave-4",
+                         "title":  "Check rank-specific allometry evidence",
+                         "depends_on":  [
+                                            "Local A2-008 evidence"
+                                        ],
+                         "gate":  "Every necessary input is cited or explicitly missing; no borrowed high-wire defaults.",
+                         "status":  "active",
+                         "summary":  "Inventory measured mass–dimension pairs, coefficients and units required to map realized organ mass to geometry."
+                     },
+                     {
+                         "id":  "W4-04",
+                         "owner":  "High-reasoning validator — assigned if needed",
+                         "wave":  "wave-4",
+                         "title":  "Validate scientific findings at high reasoning",
+                         "depends_on":  [
+                                            "W4-01",
+                                            "W4-02",
+                                            "W4-03"
+                                        ],
+                         "gate":  "Independent verdict on proposed contract and unresolved holds before production admission.",
+                         "status":  "planned",
+                         "summary":  "Trigger on ambiguity, disagreement, or a proposed decision that clears a scientific integration gate."
+                     },
+                     {
+                         "id":  "W4-05",
+                         "owner":  "Unassigned",
+                         "wave":  "wave-4",
+                         "title":  "Resolve source-scene and supplementary inputs",
+                         "depends_on":  [
+                                            "Bounded evidence target"
+                                        ],
+                         "gate":  "Matching reference inputs and source outputs available; any retrieval uses the authorized NOW suite.",
+                         "status":  "held",
+                         "summary":  "Optical/LED and boundary inputs, A2-012 fruit supplements and A2-014 supporting method remain future evidence tasks."
+                     },
+                     {
+                         "id":  "W4-06",
+                         "owner":  "Future single implementation owner",
+                         "wave":  "wave-4",
+                         "title":  "Implement one separately named compatible profile",
+                         "depends_on":  [
+                                            "W4-01",
+                                            "W4-02",
+                                            "W4-03",
+                                            "W4-04 when required"
+                                        ],
+                         "gate":  "Scientific contract frozen; no unresolved required source inputs or duplicate flux ownership.",
+                         "status":  "held",
+                         "summary":  "Implement only an evidence-cleared mechanism with explicit versions and resource ownership. Retain the reduced S comparator."
+                     },
+                     {
+                         "id":  "W4-07",
+                         "owner":  "Future independent verifier",
+                         "wave":  "wave-4",
+                         "title":  "Verify conservation, stability and compatibility",
+                         "depends_on":  [
+                                            "W4-06"
+                                        ],
+                         "gate":  "Independent reference and numerical checks pass with stated tolerances.",
+                         "status":  "held",
+                         "summary":  "Check reference behavior, positive pools, ledger closure, internal-step convergence, deterministic replay and old-profile compatibility."
+                     },
+                     {
+                         "id":  "W4-08",
+                         "owner":  "Future experiment and review owners",
+                         "wave":  "wave-4",
+                         "title":  "Evaluate demand and source contributions",
+                         "depends_on":  [
+                                            "Compatible demand and source reproductions",
+                                            "W4-07"
+                                        ],
+                         "gate":  "One compatible cultivar/profile and parameter vector; evaluated improvement before promotion.",
+                         "status":  "held",
+                         "summary":  "Run the planned 12 deterministic cases: old/new demand crossed with old/new source under reference, shading and a documented load contrast."
+                     }
+                 ]
 }
