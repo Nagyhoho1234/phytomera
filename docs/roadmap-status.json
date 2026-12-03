@@ -1,7 +1,7 @@
 {
     "title":  "CropSim implementation roadmap",
     "updated_at":  "2026-12-03T06:35:12.3183391+01:00",
-    "source_revision":  "286d4bf plus current plan review; accepted native f853d0e, external tooling d9a3142",
+    "source_revision":  "Plan v1.2; independent reviews 71d3986 / 457e776; accepted native f853d0e",
     "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
     "current_wave":  "wave-4",
     "current_summary":  "The baseline application and W4 native implementations are accepted. External actual depth-1 experiment execution is assigned: pilot, then twelve cases, audited reports and measured compressed storage within the monitored 10 GiB budget. Host acceptance of tooling/results and matched fine-resolution validation remain open. The reviewed plan now separates these steps as W4-48 through W4-53; it preserves original empirical and Unity-release holds without blocking controlled work.",
@@ -2303,7 +2303,7 @@
                          "wave":  "wave-4",
                          "title":  "Execute and report the twelve controlled comparison cases",
                          "status":  "active",
-                         "owner":  "Independent controlled-tooling coordinator and three isolated worker branches",
+                         "owner":  "External experiment coordinator; host independent review and acceptance",
                          "depends_on":  [
                                             "W4-43",
                                             "W4-45",
