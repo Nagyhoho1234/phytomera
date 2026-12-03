@@ -336,6 +336,23 @@ TEST_CASE("A2-012 fruit accepts isolated zero but rejects depletion before the n
   CHECK(integrateConditionalFruit(request).records.back().inventory.*carbon == 0);
   request.opening.*carbon = std::nextafter(1.0, 0.0);
   CHECK_THROWS(integrateConditionalFruit(request));
+  request.opening.*carbon = 1;
+  set(request.tissue.growth_umol_c_per_min, std::ldexp(1.0, -54));
+  CHECK_THROWS(integrateConditionalFruit(request));
+
+  request = control(0, 1);
+  request.opening.*carbon = 0;
+  set(request.tissue.receiving_sucrose_mass_fraction, 0);
+  auto probe = quiet;
+  probe.tissue.receiving_sucrose_mass_fraction = 0;
+  // Match the rounded rate exactly, after the independent passive-transport check.
+  const auto passive_carbon = evaluateFruitExchange(probe, 0, {0}).per_minute.imported_carbon_umol_c;
+  near(passive_carbon, .0000274285714285714, 0);
+  set(request.tissue.growth_umol_c_per_min, passive_carbon);
+  const auto neutral = integrateConditionalFruit(request);
+  CHECK(neutral.whole_window.closing.*carbon == 0);
+  set(request.tissue.maintenance_umol_c_per_min, std::ldexp(1.0, -74));
+  CHECK_THROWS(integrateConditionalFruit(request));
 
   request = control(0, 1);
   request.parameters.active_b = .9799;
@@ -397,9 +414,21 @@ TEST_CASE("A2-012 fruit enforces the joint physical mass bound throughout forcin
   CHECK_THROWS(integrateConditionalFruit(request));
 
   request.opening = {1, 0};
-  CHECK_NOTHROW(integrateConditionalFruit(request));
+  const auto full = integrateConditionalFruit(request);
+  check_result(request, full);
+  CHECK(full.whole_window.closing.*water == 1);
+  CHECK(full.whole_window.transfers.respiratory_water_g == 0);
   request.opening.*carbon = 1e-12;
   CHECK_THROWS(integrateConditionalFruit(request));
+
+  request.opening.*carbon = 0;
+  const auto tiny_return = std::ldexp(1.0, -54);
+  set(request.tissue.respiratory_water_g_per_min, tiny_return);
+  CHECK_THROWS(integrateConditionalFruit(request));
+  set(request.tissue.prescribed_fresh_mass_g, std::nextafter(1.0, 2.0));
+  const auto headroom = integrateConditionalFruit(request);
+  check_result(request, headroom);
+  CHECK(headroom.whole_window.transfers.respiratory_water_g == tiny_return);
 
   request = control(0, 1);
   knots(request.tissue.prescribed_fresh_mass_g, {{0, 1}, {.25, .75}, {.75, 1}, {1, 1}});

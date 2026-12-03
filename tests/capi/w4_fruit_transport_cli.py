@@ -182,6 +182,31 @@ class FruitCLI(unittest.TestCase):
         error = self.rejected(encoded(bad), 4)
         self.assertIn("1440", error)
 
+    def test_sub_ulp_respiratory_water_at_full_capacity_is_rejected_atomically(self):
+        full = copy.deepcopy(CONTROL)
+        full["start_minute"] = 0
+        full["end_minute"] = 1
+        full["opening"].update({"water_g": 1, CARBON: 0})
+        climate = {"temperature_c": 21, "sap_sucrose_mass_fraction": .08, "xylem_potential_mpa": 0,
+                   "ambient_relative_humidity": .99, "saturation_vapour_pressure_pa": 1000}
+        tissue = {"prescribed_fresh_mass_g": 1, "skin_area_cm2": 1, "fruit_turgor_mpa": 0,
+                  "fruit_osmotic_mpa": 0, "phloem_osmotic_mpa": 0, "receiving_sucrose_mass_fraction": .08,
+                  "maintenance_umol_c_per_min": 0, "growth_umol_c_per_min": 0, "respiratory_water_g_per_min": 0}
+        for owner, values in ((full["climate"], climate), (full["tissue"], tissue)):
+            for name, value in values.items():
+                change_series(owner, name, [(0, value), (1, value)])
+        exact_touch = self.accepted(encoded(full))["whole_window"]
+        self.assertEqual(exact_touch["closing"]["water_g"], 1)
+        self.assertEqual(exact_touch["transfers"]["respiratory_water_g"], 0)
+        increment = math.ldexp(1.0, -54)
+        change_series(full["tissue"], "respiratory_water_g_per_min", [(0, increment), (1, increment)])
+        self.rejected(encoded(full), 4)
+
+        fresh_mass = math.nextafter(1.0, 2.0)
+        change_series(full["tissue"], "prescribed_fresh_mass_g", [(0, fresh_mass), (1, fresh_mass)])
+        feasible = self.accepted(encoded(full))["whole_window"]
+        self.assertEqual(feasible["transfers"]["respiratory_water_g"], increment)
+
     def test_output_path_failure_leaves_existing_directory_and_no_stage(self):
         self.output.mkdir()
         sentinel = self.output / "existing.txt"
