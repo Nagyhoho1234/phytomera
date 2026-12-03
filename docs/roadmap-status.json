@@ -1,8 +1,387 @@
 {
-    "title":  "CropSim implementation roadmap",
-    "updated_at":  "2026-12-03T22:49:50+01:00",
-    "source_revision":  "Plan v2.5 from 1badaae with accepted joint lab module source 9fb08061",
-    "overview":  "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
+    "title":  "CropSim 1.0 roadmap",
+    "updated_at":  "2026-12-03T23:30:00+01:00",
+    "source_revision":  "Product plan 1.0 draft",
+    "overview":  "CropSim 1.0 is tracked as four parallel tracks (A synthetic LiDAR dataset, B the app, C yield model Y, D methods paper) with four acceptance demos. The earlier Wave 0-5 engineering record, Wave 4 task cards and scientific holds are preserved below under Engineering history.",
+    "product":  {
+        "objective": "CropSim 1.0 is one Windows app and toolchain for a literature-driven virtual crop plant, useful for four purposes at once: (1) a synthetic LiDAR dataset of labelled organ-level point clouds checked against real data, (2) teaching and demonstration with one coherent app, (3) a methods paper on provenance-tracked FSPM with virtual LiDAR and honest evaluation, and (4) season yield under scenarios from established, published-validated crop models. Four tracks run in parallel; each milestone ends in something the user can open.",
+        "plan_link": {
+            "label": "Product plan (draft for user approval)",
+            "href": "PRODUCT_PLAN.md"
+        },
+        "tracks": [
+            {
+                "id": "A",
+                "title": "Synthetic LiDAR dataset",
+                "owner_model": "Sonnet",
+                "owned_paths": [
+                    "cli/dataset*",
+                    "core/observe/**",
+                    "tools/dataset/**",
+                    "examples/dataset/**"
+                ],
+                "summary": "Native + Python, no Unity. Labelled organ-level point clouds at scale, checked against real data.",
+                "milestones": [
+                    {
+                        "id": "A1",
+                        "title": "cropsim dataset CONFIG sweep",
+                        "status": "planned",
+                        "accept": "One command sweeps crop x variant x scenario x seed x day x scanner set into PLY/LAZ with per-point class, organ ID and day, JSON ground truth, manifest, hashes and deterministic splits.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            },
+                            {
+                                "label": "CLI usage",
+                                "href": "USAGE.md"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "A2",
+                        "title": "Scanner realism",
+                        "status": "planned",
+                        "accept": "Multi-view TLS plus laser-triangulation profile matching the Pheno4D sensor, with noise, dropout, density and mixed-pixel models from the sensing corpus.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "A3",
+                        "title": "Realism check vs Pheno4D and TomatoWUR",
+                        "status": "planned",
+                        "accept": "Domain-gap report page: point density, organ size and per-day trait distributions against the two real datasets.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "A4",
+                        "title": "Sim-to-real baseline",
+                        "status": "planned",
+                        "accept": "Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "B",
+                "title": "The app (Unity)",
+                "owner_model": "Sonnet",
+                "owned_paths": [
+                    "unity/**",
+                    "player build scripts",
+                    "release packaging"
+                ],
+                "summary": "Single Unity/GPU/build lane. One app, one release.",
+                "milestones": [
+                    {
+                        "id": "B1",
+                        "title": "Research mode merged into main shell",
+                        "status": "planned",
+                        "accept": "One crop/model/scenario picker; Research mode is a model profile; Y variant slot ready for Track C.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            },
+                            {
+                                "label": "Research viewer guide",
+                                "href": "W4_RESEARCH_VIEWER_GUIDE.md"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "B2",
+                        "title": "Guided lessons",
+                        "status": "planned",
+                        "accept": "6-8 preset contrasts (temperature, light, water/N, pruning/topping, determinate vs indeterminate, crop comparison) with explanation panel and fixed camera paths.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            },
+                            {
+                                "label": "Single-plant guide",
+                                "href": "SINGLE_PLANT_GUIDE.md"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "B3",
+                        "title": "Presentation",
+                        "status": "planned",
+                        "accept": "Yield and fruit panel (from Y), complete HU translation, one-click sci-fi video per lesson, advanced controls behind Expert.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "B4",
+                        "title": "Release",
+                        "status": "planned",
+                        "accept": "Single ZIP/installer, first-run welcome, acceptance demo D1 automated in batch mode.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "C",
+                "title": "Yield model Y",
+                "owner_model": "Sonnet",
+                "owned_paths": [
+                    "core/models/yield/**",
+                    "data/params/yield/**",
+                    "research/yield/**",
+                    "examples/yield/**"
+                ],
+                "summary": "Published crop-level tomato models (reduced TOMGRO / TOMSIM / Vanthoor family) as variant Y; calibration allowed and labelled [C].",
+                "milestones": [
+                    {
+                        "id": "C1",
+                        "title": "Model choice memo (Opus)",
+                        "status": "planned",
+                        "accept": "Short memo naming the published model(s) and the published simulation results to reproduce (Fink 2023, TOMGRO, TOMSIM).",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "C2",
+                        "title": "Y for tomato, weather-driven",
+                        "status": "planned",
+                        "accept": "Daily step with temperature, radiation and CO2 forcing; published curves reproduced within stated tolerance.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "C3",
+                        "title": "Y coupled to architecture",
+                        "status": "planned",
+                        "accept": "Y supplies daily partitioning and fruit growth; truss and fruit sizes in the 3D view follow it, flower/yield anchors preserved.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "C4",
+                        "title": "Calibration and scenario library",
+                        "status": "planned",
+                        "accept": "Calibrate on part of the public tomato data, report held-out error; real-weather scenarios; potato/maize Y after tomato.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "D",
+                "title": "Methods paper",
+                "owner_model": "Sonnet",
+                "owned_paths": [
+                    "paper/**"
+                ],
+                "summary": "Q1 paper: provenance-tracked FSPM + virtual LiDAR + honest evaluation (q1-* workflow).",
+                "milestones": [
+                    {
+                        "id": "D1",
+                        "title": "Framing, outline, methods",
+                        "status": "planned",
+                        "accept": "Target journal chosen; framing, outline and methods text for provenance system, F/B/S architecture and scanner.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "D2",
+                        "title": "Reproducible figures and tables",
+                        "status": "planned",
+                        "accept": "Figures/tables generated by scripts from A3/A4 and C2/C4 outputs.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "D3",
+                        "title": "Full draft and submission package",
+                        "status": "planned",
+                        "accept": "Draft passes citation, placeholder and statistics gates; all numbers traceable to artifacts.",
+                        "links": [
+                            {
+                                "label": "Product plan: tracks",
+                                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "acceptance": [
+            {
+                "id": "D1",
+                "title": "App demo",
+                "status": "planned",
+                "accept": "Unzip, launch, pick tomato, scenario \"greenhouse spring\", model Y+B, run to season end, see trusses/fruit and cumulative yield, compare with a cooler scenario, export HU DOCX and video; same for maize and potato; unattended in -batchmode.",
+                "links": [
+                    {
+                        "label": "Product plan: acceptance",
+                        "href": "PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10"
+                    }
+                ]
+            },
+            {
+                "id": "D2",
+                "title": "Dataset",
+                "status": "planned",
+                "accept": "cropsim dataset examples/dataset/v1.json produces the published dataset; the domain-gap and sim-to-real report reproduces.",
+                "links": [
+                    {
+                        "label": "Product plan: acceptance",
+                        "href": "PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10"
+                    }
+                ]
+            },
+            {
+                "id": "D3",
+                "title": "Yield",
+                "status": "planned",
+                "accept": "Y reproduces the chosen published simulation results; held-out public-data error is reported, not hidden.",
+                "links": [
+                    {
+                        "label": "Product plan: acceptance",
+                        "href": "PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10"
+                    }
+                ]
+            },
+            {
+                "id": "D4",
+                "title": "Paper",
+                "status": "planned",
+                "accept": "Submission-ready manuscript referencing the D2 and D3 artifacts.",
+                "links": [
+                    {
+                        "label": "Product plan: acceptance",
+                        "href": "PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10"
+                    }
+                ]
+            }
+        ],
+        "delivered": [
+            {
+                "text": "Single-plant app (Mono and IL2CPP players): tomato, maize, potato with F/B/S variants, daily playback, A/B comparison, organ inspector, forcing and management editors.",
+                "links": [
+                    {
+                        "label": "Single-plant guide",
+                        "href": "SINGLE_PLANT_GUIDE.md"
+                    }
+                ]
+            },
+            {
+                "text": "Exports: DOCX EN/HU, TSV, OBJ/glTF, TLS scan with per-point organ ID and class, point-cloud view, off-screen NVENC video.",
+                "links": []
+            },
+            {
+                "text": "CLI: cropsim run | metrics | mesh | scan.",
+                "links": [
+                    {
+                        "label": "Usage",
+                        "href": "USAGE.md"
+                    }
+                ]
+            },
+            {
+                "text": "Research mode: Twiggy Red W4 whole-plant and controlled runs, 80 DAT, compare, export (player 061f513, producer 93eee1d).",
+                "links": [
+                    {
+                        "label": "Research viewer guide",
+                        "href": "W4_RESEARCH_VIEWER_GUIDE.md"
+                    }
+                ]
+            },
+            {
+                "text": "Bounded modules, verified but uncoupled: derived fruit carbon and water (W4-81 to W4-84) and prescribed plant architecture (W4-85 to W4-88).",
+                "links": []
+            },
+            {
+                "text": "Evidence: 268 mapped papers; public tomato datasets extracted; Pheno4D and TomatoWUR mapped but not yet used for evaluation.",
+                "links": []
+            }
+        ],
+        "shelved": [
+            {
+                "text": "W4-89 to W4-96 Research lab plans: shelved, kept on record, not executed.",
+                "links": [
+                    {
+                        "label": "Research labs plan",
+                        "href": "W4_RESEARCH_LABS_PLAN.md"
+                    }
+                ]
+            },
+            {
+                "text": "W4 BIO holds (W4-30, W4-31, W4-32, W4-35, W4-68, W4-69): recorded, no longer gate delivery.",
+                "links": []
+            },
+            {
+                "text": "Depth-6 campaigns: preserved, not scheduled.",
+                "links": []
+            },
+            {
+                "text": "Project 2 (coupled greenhouse, transport, economics, sensing, control): preserved backlog.",
+                "links": [
+                    {
+                        "label": "Preserved Project 2 scope",
+                        "href": "SINGLE_PLANT_PLAN.md#8-preserved-second-project-backlog"
+                    }
+                ]
+            }
+        ]
+    },
+    "legacy_header":  {
+        "title": "CropSim implementation roadmap",
+        "overview": "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
+        "updated_at": "2026-12-03T22:49:50+01:00",
+        "source_revision": "Plan v2.5 from 1badaae with accepted joint lab module source 9fb08061",
+        "maintenance": "Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page."
+    },
     "current_wave":  "wave-4",
     "current_summary":  "W4-89–96 are planned and unstarted. Agent A plans an opt-in single-fruit Unity lab and the joint Windows Research package. Agent B plans the prescribed-architecture lab. The roadmap has 71 accepted, 13 held and 12 planned subtasks. W4-81–88 remain accepted for authored numerical verification and prescribed replay.",
     "current_gates":  [
@@ -1309,7 +1688,7 @@
                                      ]
                        }
                    ],
-    "maintenance":  "Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page.",
+    "maintenance":  "Update product milestone and acceptance-demo statuses (planned, active, accepted, held) as tracks deliver; every milestone must link something openable (an exe, dataset folder, report page or document). Run scripts/update_roadmap.py to regenerate this page, then with --check. Engineering history records keep their original wording.",
     "subtasks":  [
                      {
                          "id":  "W4-01",

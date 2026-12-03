@@ -1,0 +1,114 @@
+# CropSim 1.0 — product plan
+
+Status: **draft for user approval** · 2026-12-03 · author: Claude Opus (planning) · supersedes nothing; sits *above*
+`SINGLE_PLANT_PLAN.md` and the W4 roadmap as the delivery objective they serve.
+
+## 0. Why this plan exists
+
+The original brief (fractal crop sim, Unity + C++, daily step, menus, charts, DOCX, LiDAR view, sci-fi video) was
+largely delivered in Waves 0–3/5. Wave 4 then spent most effort on a separate Twiggy Red BIO model and validation
+gates that ended in held/failed outcomes, and the last prepared step (W4-89–96 "labs") would add two more isolated
+UIs. Nothing defined *what the app is for*, so nothing defined *done*.
+
+User decision 2026-12-03: CropSim must be useful for **all four** purposes, implemented in parallel:
+
+| Use | Who uses it | What "useful" means |
+|---|---|---|
+| U1 Synthetic LiDAR dataset | phenotyping / ML researchers | labelled organ-level point clouds at scale, checked against real data |
+| U2 Teaching / demo | students, talks, the user | one coherent app; change input → see plant + numbers respond; video; EN/HU |
+| U3 Methods paper | reviewers, community | Q1 paper: provenance-tracked FSPM + virtual LiDAR + honest evaluation |
+| U4 Yield / decision support | agronomists | season yield under scenarios from *established, published-validated* crop models |
+
+## 1. What exists (reuse, don't rebuild)
+
+- Single-plant app (Mono + IL2CPP players): tomato/maize/potato × F/B/S, daily playback, A/B comparison, organ
+  inspector, forcing + management editors, DOCX EN/HU, TSV, OBJ/glTF, TLS scan with per-point organ ID + class,
+  point-cloud view, off-screen NVENC video. CLI `cropsim run|metrics|mesh|scan`.
+- Research mode (player `061f513`, producer `93eee1d`): Twiggy Red W4 whole-plant / controlled, 80 DAT, compare, export.
+- Bounded modules: derived-fruit (W4-81–84), prescribed architecture (W4-85–88). Verified, uncoupled.
+- Evidence: 268 mapped papers; public tomato datasets (Hoogstraten, Axiany, 4TU dwarf, Leuven) already extracted;
+  **Pheno4D** (daily maize + tomato labelled point clouds, addendum P01) and **TomatoWUR** (annotated tomato, P02) mapped
+  but never used for evaluation. TOMGRO (tomato-017), Heuvelink TOMSIM evaluation (tomato-018), Fink 2023 dynamic tomato
+  model comparison (M01) mapped.
+
+## 2. Key decisions [D]
+
+1. **One app, one release.** Research mode folds into the main app as a model profile, not a second product.
+2. **W4-89–96 lab plans are shelved** (kept on record, not executed). Fruit/architecture modules surface only where a
+   track below needs them.
+3. **Scientific holds stay recorded but stop gating delivery.** Every output keeps its provenance label; the app never
+   claims more than its evidence.
+4. **Yield comes from established models, not the held BIO design.** Implement published crop-level tomato models
+   (reduced TOMGRO / TOMSIM / Vanthoor family) as variant **Y**. Credibility = reproduce the published model's own
+   simulation results (verification) + calibrate/test on public data with an explicit train/test split. Calibration is
+   allowed, labelled `[C]` (calibrated) with its dataset; the earlier "no fitting" stance applied to the BIO
+   reconstruction only.
+5. **Pheno4D/TomatoWUR are held out** from any parameter tuning: they are the independent architecture/realism test.
+6. **Process:** four tracks, each one Sonnet coordinator with owned paths; Opus only for this plan and one review per
+   milestone. Each milestone ends in something the user can open (an exe, a dataset folder, a report page) — no
+   receipt-only milestones.
+
+## 3. Tracks (run in parallel)
+
+### Track A — Synthetic LiDAR dataset (native + Python; no Unity)
+Owns: `cli/dataset*`, `core/observe/**` (scanner), `tools/dataset/**`, `examples/dataset/**`.
+- A1 `cropsim dataset CONFIG`: sweep crop × variant × scenario × seed × day × scanner set → PLY/LAZ with per-point
+  semantic class + organ instance ID + day; per-sample JSON ground truth (organ counts, leaf area, height, fruit count);
+  dataset manifest, hashes, deterministic splits. Parallel across 24 cores.
+- A2 Scanner realism: multi-view TLS + laser-triangulation profile matching Pheno4D's sensor; noise/dropout/density
+  models from the addendum sensing corpus; mixed-pixel/edge effects.
+- A3 Realism check vs Pheno4D + TomatoWUR: point-density, organ-size and per-day trait distributions (domain-gap report).
+- A4 Sim-to-real baseline: train a standard segmenter (e.g. PointNet++/DGCNN) on synthetic only and on synthetic + few
+  real, test on Pheno4D real. This is the headline number for U1 and U3.
+- **Accept:** one command builds ≥10k labelled clouds for 3 crops; validator passes; A3/A4 report page exists.
+
+### Track B — The app (Unity; the single Unity/GPU/build lane)
+Owns: `unity/**`, player build scripts, release packaging.
+- B1 Merge Research mode into the main shell; one crop/model/scenario picker; Y variant slot ready for Track C.
+- B2 Guided lessons: 6–8 preset contrasts (temperature, light, water/N, pruning/topping, determinate vs indeterminate,
+  tomato vs maize vs potato) with a short explanation panel and fixed camera paths.
+- B3 Presentation: yield & fruit panel (from Y), complete HU translation, one-click sci-fi video per lesson, advanced
+  controls collapsed behind "Expert".
+- B4 Release: single ZIP/installer, first-run welcome, the product acceptance demo (§4) automated in batch mode.
+- **Accept:** §4 demo D1 runs unattended and passes.
+
+### Track C — Yield model Y (native C++ + Python verification)
+Owns: `core/models/yield/**`, `data/params/yield/**`, `research/yield/**`, `examples/yield/**`.
+- C1 Model choice memo (short, Opus): which published model(s) and which published simulation results to reproduce
+  (use M01 Fink 2023 comparison and its code/data if public; TOMGRO tomato-017; TOMSIM tomato-018).
+- C2 Implement Y for tomato, daily step, weather-driven (temperature, radiation, CO₂); reproduce published curves.
+- C3 Couple Y → architecture: Y supplies daily dry-matter partitioning and fruit growth; the plant's trusses/fruit
+  sizes in the 3D view follow it (flower/yield anchors preserved).
+- C4 Calibrate on part of the public tomato data, test on the rest; scenario library with real weather (greenhouse
+  climate + Hungarian field season). Potato/maize Y (e.g. LINTUL/SUBSTOR-type, CERES/Hybrid-Maize-type) after tomato.
+- **Accept:** published-curve reproduction within stated tolerance; held-out error reported; Y selectable in app.
+
+### Track D — Methods paper (writing; uses q1-* workflow)
+Owns: `paper/**` (new, outside the software repo or as `software/paper/`).
+- D1 Now: framing, outline, methods for the provenance system, F/B/S architecture, scanner. Target journal chosen.
+- D2 Figures/tables pulled automatically from A3/A4 and C2/C4 outputs (reproducible scripts).
+- D3 Full draft → q1 integrity gates → submission package.
+- **Accept:** draft passes citation/placeholder/statistics gates with all numbers traceable to artifacts.
+
+### Dependencies
+A, C, D1 start immediately and independently. B1–B2 start immediately; B3 consumes C3. D2 consumes A3/A4/C2/C4.
+Unity builds: only Track B. Native heavy builds: at most one per track, ≤4 compile threads each.
+
+## 4. Product acceptance (what "done" means for 1.0)
+
+- **D1 App demo:** unzip → launch → pick tomato, scenario "greenhouse spring", model Y+B → run to season end →
+  see plant with trusses/fruit and cumulative yield curve → compare with a cooler scenario → export HU DOCX + video.
+  Same flow for maize and potato (architecture models; Y where available). Automated in `-batchmode`, unattended.
+- **D2 Dataset:** `cropsim dataset examples/dataset/v1.json` produces the published dataset; domain-gap + sim-to-real
+  report reproduces.
+- **D3 Yield:** Y reproduces the chosen published simulation results; held-out public-data error is reported, not hidden.
+- **D4 Paper:** submission-ready manuscript referencing D2/D3 artifacts.
+
+## 5. Honesty rules carried forward
+Labels [M]/[E]/[D]/[?] plus new [C] calibrated. App, dataset cards and paper state: architecture is literature-derived
+and checked against Pheno4D/TomatoWUR; yield comes from model Y with its reproduction and held-out error; the W4 BIO
+model remains an unvalidated research profile. Never present synthetic data as measured.
+
+## 6. Shelved / preserved
+W4-89–96 (lab prompts, plan `W4_RESEARCH_LABS_PLAN.md`), W4-30/31/32/35/68/69 BIO holds, depth-6 campaigns, Project 2.
+All files, worktrees, packages and receipts stay untouched.

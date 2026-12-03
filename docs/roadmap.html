@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CropSim implementation roadmap</title>
+<title>CropSim 1.0 roadmap</title>
 <style>
 :root{color-scheme:light;--ink:#172825;--muted:#415853;--paper:#f5f6ef;--surface:#fff;--line:#cbd6cb;--leaf:#143d34;--light:#daf1a7;--focus:#2c6e4a;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;color:var(--ink);background:var(--paper)}
@@ -15,23 +15,29 @@ a{color:#175b45;text-underline-offset:.2em;overflow-wrap:anywhere}a:hover{color:
 .legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1.8rem;margin:0}.legend div{padding:.45rem 0}.legend dd{margin:.35rem 0 0;font-size:.88rem;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--surface);border:1px solid #4f865d;border-radius:.7rem;padding:1.15rem 1.25rem;min-width:0;overflow-wrap:anywhere}.card[data-status=held]{border-color:#b64646}.card.highlight{border-top-width:4px;padding-top:calc(1.15rem - 3px)}.card-heading{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.55rem .8rem}.card-heading h4{flex:1 1 11rem}.card .meta{color:var(--muted);font-size:.86rem}.id{color:#326052;font-weight:730;font-size:.78rem;letter-spacing:.065em;text-transform:uppercase;display:block;margin-bottom:.3rem}.deps{display:flex;gap:.4rem .65rem;flex-wrap:wrap;margin:.6rem 0;font-size:.86rem}.deps a{font-weight:650}.evidence{border-left:3px solid #bbd0c2;margin:.75rem 0 0;padding:.1rem 0 .1rem .75rem}.evidence p{font-size:.91rem;margin:.22rem 0}.evidence p:first-child{font-weight:675}.links{display:flex;gap:.35rem .85rem;flex-wrap:wrap;list-style:none;padding:0!important;margin:.55rem 0 0!important;font-size:.87rem}.links li{margin:0!important}.links a::after{content:' ↗';font-size:.83em}
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:1.1rem 2rem}.holds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}.hold{border-left:3px solid #a95f72;padding:.55rem .75rem;background:#fbf4f4;border-radius:.15rem}.hold h3{font-size:1.02rem}.hold p{font-size:.91rem}.timeline{list-style:none;padding:0!important;margin:0!important}.timeline li{display:grid;grid-template-columns:8.5rem 1fr;gap:.7rem 1rem;padding:1rem 0;margin:0!important;border-top:1px solid var(--line)}.timeline time{color:var(--muted);font-size:.84rem;font-weight:630}.timeline h3{font-size:1.04rem}.timeline p{margin:.33rem 0}
+.lede{font-size:1.07rem;max-width:62rem}.plan-link{font-weight:650}.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.track-card{background:var(--surface);border:1px solid #4f865d;border-radius:.7rem;padding:1.1rem 1.25rem;min-width:0}.track-card[data-status=held]{border-color:#b64646}.track-card h3{margin:0 0 .3rem}.track-card .meta{color:var(--muted);font-size:.86rem;margin:.2rem 0}.progress{display:flex;align-items:center;gap:.6rem;margin:.55rem 0 .8rem}.bar{flex:1;height:.62rem;border-radius:.4rem;background:#e1e8e2;overflow:hidden}.bar span{display:block;height:100%;background:#4f865d}.progress-text{font-size:.84rem;font-weight:650;color:var(--muted);white-space:nowrap}.ms{list-style:none;padding:0!important;margin:0!important}.ms>li{margin:0!important;padding:.65rem 0;border-top:1px solid var(--line)}.ms-head{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;justify-content:space-between}.ms-head strong{flex:1 1 10rem}.ms p{margin:.25rem 0 0!important;font-size:.9rem}.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 @media(max-width:54rem){.split{grid-template-columns:1fr}}
-@media(max-width:39rem){.shell{width:calc(100% - 1.6rem)}.hero{padding:1.3rem 0}.grid,.holds{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .85rem}.timeline li{grid-template-columns:1fr;gap:.25rem}.section{padding:1.3rem 0}.card{padding:1rem}}
+@media(max-width:39rem){.shell{width:calc(100% - 1.6rem)}.hero{padding:1.3rem 0}.grid,.holds,.tracks,.demos{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .85rem}.timeline li{grid-template-columns:1fr;gap:.25rem}.section{padding:1.3rem 0}.card{padding:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{body{background:#fff;font-size:10pt}.shell{width:auto}.hero{background:#fff;color:#111;padding:0 0 .5rem;border-color:#aaa}.hero p,.hero a{color:#111}.hero h1{font-size:26pt}.grid,.split,.holds{display:block}.jump,.skip{display:none}.section{padding:.85rem 0}.card,.hold,.timeline li{break-inside:avoid;margin-bottom:.55rem}.hold,.timeline li{border-color:#aaa}.section h2,.section h3,summary{break-after:avoid}.status{border:1px solid #a1a1a1;color:#111;background:#fff}.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{body{background:#fff;font-size:10pt}.shell{width:auto}.hero{background:#fff;color:#111;padding:0 0 .5rem;border-color:#aaa}.hero p,.hero a{color:#111}.hero h1{font-size:26pt}.grid,.split,.holds,.tracks,.demos{display:block}.jump,.skip{display:none}.section{padding:.85rem 0}.card,.track-card,.hold,.timeline li{break-inside:avoid;margin-bottom:.55rem}.hold,.timeline li{border-color:#aaa}.section h2,.section h3,summary{break-after:avoid}.status{border:1px solid #a1a1a1;color:#111;background:#fff}.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <a class="skip" href="#roadmap">Skip to roadmap</a>
 <header class="hero"><div class="shell">
-<h1>CropSim implementation roadmap</h1>
-<p class="hero-status" id="current-wave"><span class="status active">In progress</span>
-<a href="#wave-4">Wave 4 · Optional evidence-cleared physiology</a></p>
-<p class="updated">Last updated <time datetime="2026-12-03T22:49:50+01:00">2026-12-03 · 22:49 UTC+01:00</time> · Source snapshot <code>Plan v2.5 from 1badaae with accepted joint lab module source 9fb08061</code></p>
+<h1>CropSim 1.0 roadmap</h1>
+<p class="lede">CropSim 1.0 is one Windows app and toolchain for a literature-driven virtual crop plant, useful for four purposes at once: (1) a synthetic LiDAR dataset of labelled organ-level point clouds checked against real data, (2) teaching and demonstration with one coherent app, (3) a methods paper on provenance-tracked FSPM with virtual LiDAR and honest evaluation, and (4) season yield under scenarios from established, published-validated crop models. Four tracks run in parallel; each milestone ends in something the user can open.</p>
+<p class="plan-link"><a href="PRODUCT_PLAN.md">Product plan (draft for user approval)</a></p>
+<p class="updated">Last updated <time datetime="2026-12-03T23:30:00+01:00">2026-12-03 · 23:30 UTC+01:00</time> · Source snapshot <code>Product plan 1.0 draft</code></p>
 </div></header>
-<nav class="jump" aria-label="Roadmap sections"><div class="shell"><a href="#subtasks">Unfinished work</a><a href="#current-context">Current context</a><a href="#completed">Completed work</a><a href="#history">Milestones</a><a href="#project-2">Project 2</a></div></nav>
+<nav class="jump" aria-label="Roadmap sections"><div class="shell"><a href="#tracks">Tracks</a><a href="#acceptance">Acceptance demos</a><a href="#delivered">Delivered</a><a href="#shelved">Shelved</a><a href="#maintenance">Maintenance</a><a href="#engineering-history">Engineering history</a></div></nav>
 <main class="shell" id="roadmap">
-<section class="section queue" aria-labelledby="subtasks"><h2 id="subtasks">Unfinished work <span class="count">25 subtasks</span></h2><section aria-labelledby="lane-1"><h3 id="lane-1">Single-fruit Unity Research Lab</h3><div class="grid"><article class="card" data-status="planned" id="W4-89"><div class="card-heading"><h4><span class="id">W4-89</span>Admit the lab host and pin the private runtime</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent A — single-fruit lab</p><p>Define the opt-in lab host and shared run custody. Stage a separate runtime for both accepted research CLI entries. The whole-plant producer stays pinned to 93eee1d.</p><h5>Dependencies</h5><ul><li><a href="#W4-83">W4-83</a></li><li><a href="#W4-84">W4-84</a></li><li><a href="#W4-87">W4-87</a></li><li><a href="#W4-88">W4-88</a></li><li><a href="#W4-67">W4-67</a></li></ul><h5>Gate</h5><p>Use accepted CLI fixtures or test doubles for host transport while B develops the adapter. Independently check 9fb08061-compatible inputs, invocation, versions and hashes, validation, cancellation, failure preservation and existing whole-plant routing.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_FRUIT_LAB_START.md">Agent A: single-fruit lab start prompt</a></li></ul></article><article class="card" data-status="planned" id="W4-90"><div class="card-heading"><h4><span class="id">W4-90</span>Open, edit and run single-fruit requests</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent A — single-fruit lab</p><p>Read versioned single-fruit results, edit and round-trip the accepted request schema, then run the native CLI with exact immutable input and result custody.</p><h5>Dependencies</h5><ul><li><a href="#W4-89">W4-89</a></li></ul><h5>Gate</h5><p>Admit an actual edited request and native output with pinned provenance. Verify validation, cancellation and subprocess failures preserve the previous reviewable run.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_FRUIT_LAB_START.md">Agent A: single-fruit lab start prompt</a></li></ul></article><article class="card" data-status="planned" id="W4-91"><div class="card-heading"><h4><span class="id">W4-91</span>Present single-fruit traces, budgets and events</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent A — single-fruit lab</p><p>Show committed constituents, modeled dry and fresh mass, signed carbon/water/gas budgets, event order and source provenance. Export exact artifacts and lossless trace and budget tables.</p><h5>Dependencies</h5><ul><li><a href="#W4-90">W4-90</a></li></ul><h5>Gate</h5><p>Independent numerical and scientific review reconstructs displayed values, balances and same-minute chronological events against accepted native results and verifies export round trips and claim labels.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_FRUIT_LAB_START.md">Agent A: single-fruit lab start prompt</a></li></ul></article><article class="card" data-status="planned" id="W4-92"><div class="card-heading"><h4><span class="id">W4-92</span>Accept the exact Windows Research release with both labs</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent A — single-fruit lab</p><p>Integrate and stage both labs in the Windows Research player. Preserve existing player startup, workflows, runtime identities and rollback package.</p><h5>Dependencies</h5><ul><li><a href="#W4-91">W4-91</a></li><li><a href="#W4-96">W4-96</a></li></ul><h5>Gate</h5><p>Independently accept exact packaged bytes, ordinary hardware-GPU startup, both lab run/edit/import/play/export paths, failure preservation and whole-plant/legacy regressions after W4-96. A owns the final release decision.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_FRUIT_LAB_START.md">Agent A: single-fruit lab start prompt</a></li></ul></article></div></section>
+<section class="section" aria-labelledby="tracks"><h2 id="tracks">Product tracks <span class="count">0 of 15 milestones accepted</span></h2><div class="tracks"><article class="track-card" id="track-A" data-status="planned"><h3>Track A · Synthetic LiDAR dataset</h3><p class="meta">Native + Python, no Unity. Labelled organ-level point clouds at scale, checked against real data.</p><p class="meta">Coordinator: Sonnet · Owns: cli/dataset*, core/observe/**, tools/dataset/**, examples/dataset/**</p><div class="progress"><div class="bar" role="img" aria-label="0 of 4 milestones accepted"><span style="width:0%"></span></div><span class="progress-text">0 / 4 accepted</span></div><ul class="ms"><li id="ms-A1"><div class="ms-head"><strong><span class="id">A1</span>cropsim dataset CONFIG sweep</strong><span class="status planned">Planned</span></div><p>One command sweeps crop x variant x scenario x seed x day x scanner set into PLY/LAZ with per-point class, organ ID and day, JSON ground truth, manifest, hashes and deterministic splits.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li><li><a href="USAGE.md">CLI usage</a></li></ul></li><li id="ms-A2"><div class="ms-head"><strong><span class="id">A2</span>Scanner realism</strong><span class="status planned">Planned</span></div><p>Multi-view TLS plus laser-triangulation profile matching the Pheno4D sensor, with noise, dropout, density and mixed-pixel models from the sensing corpus.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li><li id="ms-A3"><div class="ms-head"><strong><span class="id">A3</span>Realism check vs Pheno4D and TomatoWUR</strong><span class="status planned">Planned</span></div><p>Domain-gap report page: point density, organ size and per-day trait distributions against the two real datasets.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li><li id="ms-A4"><div class="ms-head"><strong><span class="id">A4</span>Sim-to-real baseline</strong><span class="status planned">Planned</span></div><p>Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li></ul></article><article class="track-card" id="track-B" data-status="planned"><h3>Track B · The app (Unity)</h3><p class="meta">Single Unity/GPU/build lane. One app, one release.</p><p class="meta">Coordinator: Sonnet · Owns: unity/**, player build scripts, release packaging</p><div class="progress"><div class="bar" role="img" aria-label="0 of 4 milestones accepted"><span style="width:0%"></span></div><span class="progress-text">0 / 4 accepted</span></div><ul class="ms"><li id="ms-B1"><div class="ms-head"><strong><span class="id">B1</span>Research mode merged into main shell</strong><span class="status planned">Planned</span></div><p>One crop/model/scenario picker; Research mode is a model profile; Y variant slot ready for Track C.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li><li><a href="W4_RESEARCH_VIEWER_GUIDE.md">Research viewer guide</a></li></ul></li><li id="ms-B2"><div class="ms-head"><strong><span class="id">B2</span>Guided lessons</strong><span class="status planned">Planned</span></div><p>6-8 preset contrasts (temperature, light, water/N, pruning/topping, determinate vs indeterminate, crop comparison) with explanation panel and fixed camera paths.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li><li><a href="SINGLE_PLANT_GUIDE.md">Single-plant guide</a></li></ul></li><li id="ms-B3"><div class="ms-head"><strong><span class="id">B3</span>Presentation</strong><span class="status planned">Planned</span></div><p>Yield and fruit panel (from Y), complete HU translation, one-click sci-fi video per lesson, advanced controls behind Expert.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li><li id="ms-B4"><div class="ms-head"><strong><span class="id">B4</span>Release</strong><span class="status planned">Planned</span></div><p>Single ZIP/installer, first-run welcome, acceptance demo D1 automated in batch mode.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li></ul></article><article class="track-card" id="track-C" data-status="planned"><h3>Track C · Yield model Y</h3><p class="meta">Published crop-level tomato models (reduced TOMGRO / TOMSIM / Vanthoor family) as variant Y; calibration allowed and labelled [C].</p><p class="meta">Coordinator: Sonnet · Owns: core/models/yield/**, data/params/yield/**, research/yield/**, examples/yield/**</p><div class="progress"><div class="bar" role="img" aria-label="0 of 4 milestones accepted"><span style="width:0%"></span></div><span class="progress-text">0 / 4 accepted</span></div><ul class="ms"><li id="ms-C1"><div class="ms-head"><strong><span class="id">C1</span>Model choice memo (Opus)</strong><span class="status planned">Planned</span></div><p>Short memo naming the published model(s) and the published simulation results to reproduce (Fink 2023, TOMGRO, TOMSIM).</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li><li id="ms-C2"><div class="ms-head"><strong><span class="id">C2</span>Y for tomato, weather-driven</strong><span class="status planned">Planned</span></div><p>Daily step with temperature, radiation and CO2 forcing; published curves reproduced within stated tolerance.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li><li id="ms-C3"><div class="ms-head"><strong><span class="id">C3</span>Y coupled to architecture</strong><span class="status planned">Planned</span></div><p>Y supplies daily partitioning and fruit growth; truss and fruit sizes in the 3D view follow it, flower/yield anchors preserved.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li><li id="ms-C4"><div class="ms-head"><strong><span class="id">C4</span>Calibration and scenario library</strong><span class="status planned">Planned</span></div><p>Calibrate on part of the public tomato data, report held-out error; real-weather scenarios; potato/maize Y after tomato.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li></ul></article><article class="track-card" id="track-D" data-status="planned"><h3>Track D · Methods paper</h3><p class="meta">Q1 paper: provenance-tracked FSPM + virtual LiDAR + honest evaluation (q1-* workflow).</p><p class="meta">Coordinator: Sonnet · Owns: paper/**</p><div class="progress"><div class="bar" role="img" aria-label="0 of 3 milestones accepted"><span style="width:0%"></span></div><span class="progress-text">0 / 3 accepted</span></div><ul class="ms"><li id="ms-D1"><div class="ms-head"><strong><span class="id">D1</span>Framing, outline, methods</strong><span class="status planned">Planned</span></div><p>Target journal chosen; framing, outline and methods text for provenance system, F/B/S architecture and scanner.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li><li id="ms-D2"><div class="ms-head"><strong><span class="id">D2</span>Reproducible figures and tables</strong><span class="status planned">Planned</span></div><p>Figures/tables generated by scripts from A3/A4 and C2/C4 outputs.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li><li id="ms-D3"><div class="ms-head"><strong><span class="id">D3</span>Full draft and submission package</strong><span class="status planned">Planned</span></div><p>Draft passes citation, placeholder and statistics gates; all numbers traceable to artifacts.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#3-tracks-run-in-parallel">Product plan: tracks</a></li></ul></li></ul></article></div></section>
+<section class="section" aria-labelledby="acceptance"><h2 id="acceptance">Acceptance demos</h2><div class="demos"><article class="track-card" id="demo-D1" data-status="planned"><div class="ms-head"><h3><span class="id">Acceptance demo D1</span>App demo</h3><span class="status planned">Planned</span></div><p>Unzip, launch, pick tomato, scenario &quot;greenhouse spring&quot;, model Y+B, run to season end, see trusses/fruit and cumulative yield, compare with a cooler scenario, export HU DOCX and video; same for maize and potato; unattended in -batchmode.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10">Product plan: acceptance</a></li></ul></article><article class="track-card" id="demo-D2" data-status="planned"><div class="ms-head"><h3><span class="id">Acceptance demo D2</span>Dataset</h3><span class="status planned">Planned</span></div><p>cropsim dataset examples/dataset/v1.json produces the published dataset; the domain-gap and sim-to-real report reproduces.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10">Product plan: acceptance</a></li></ul></article><article class="track-card" id="demo-D3" data-status="planned"><div class="ms-head"><h3><span class="id">Acceptance demo D3</span>Yield</h3><span class="status planned">Planned</span></div><p>Y reproduces the chosen published simulation results; held-out public-data error is reported, not hidden.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10">Product plan: acceptance</a></li></ul></article><article class="track-card" id="demo-D4" data-status="planned"><div class="ms-head"><h3><span class="id">Acceptance demo D4</span>Paper</h3><span class="status planned">Planned</span></div><p>Submission-ready manuscript referencing the D2 and D3 artifacts.</p><ul class="links"><li><a href="PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10">Product plan: acceptance</a></li></ul></article></div></section>
+<section class="section" aria-labelledby="delivered"><h2 id="delivered">Already delivered <span class="count">reused by 1.0</span></h2><ul><li>Single-plant app (Mono and IL2CPP players): tomato, maize, potato with F/B/S variants, daily playback, A/B comparison, organ inspector, forcing and management editors.<ul class="links"><li><a href="SINGLE_PLANT_GUIDE.md">Single-plant guide</a></li></ul></li><li>Exports: DOCX EN/HU, TSV, OBJ/glTF, TLS scan with per-point organ ID and class, point-cloud view, off-screen NVENC video.</li><li>CLI: cropsim run | metrics | mesh | scan.<ul class="links"><li><a href="USAGE.md">Usage</a></li></ul></li><li>Research mode: Twiggy Red W4 whole-plant and controlled runs, 80 DAT, compare, export (player 061f513, producer 93eee1d).<ul class="links"><li><a href="W4_RESEARCH_VIEWER_GUIDE.md">Research viewer guide</a></li></ul></li><li>Bounded modules, verified but uncoupled: derived fruit carbon and water (W4-81 to W4-84) and prescribed plant architecture (W4-85 to W4-88).</li><li>Evidence: 268 mapped papers; public tomato datasets extracted; Pheno4D and TomatoWUR mapped but not yet used for evaluation.</li></ul></section>
+<section class="section" aria-labelledby="shelved"><h2 id="shelved">Shelved and preserved</h2><ul><li>W4-89 to W4-96 Research lab plans: shelved, kept on record, not executed.<ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Research labs plan</a></li></ul></li><li>W4 BIO holds (W4-30, W4-31, W4-32, W4-35, W4-68, W4-69): recorded, no longer gate delivery.</li><li>Depth-6 campaigns: preserved, not scheduled.</li><li>Project 2 (coupled greenhouse, transport, economics, sensing, control): preserved backlog.<ul class="links"><li><a href="SINGLE_PLANT_PLAN.md#8-preserved-second-project-backlog">Preserved Project 2 scope</a></li></ul></li></ul></section>
+<section class="section" aria-labelledby="maintenance"><h2 id="maintenance">Maintenance</h2><p>Update product milestone and acceptance-demo statuses (planned, active, accepted, held) as tracks deliver; every milestone must link something openable (an exe, dataset folder, report page or document). Run scripts/update_roadmap.py to regenerate this page, then with --check. Engineering history records keep their original wording.</p><p><a href="roadmap-status.json">Status data</a> · <a href="handoffs/ROADMAP.md">Maintenance instructions</a></p></section>
+<details class="section disclosure"><summary id="engineering-history"><h2>Engineering history (Waves 0–5, W4 tasks) <span class="count">96 subtasks · historical agent labels (Sol/Astra) refer to the previous Codex environment</span></h2></summary><div class="disclosure-body"><p>Historical agent labels (Sol/Astra) refer to the previous Codex environment. Records are preserved unchanged; the Wave 4 lab plans and BIO holds below are shelved by the product plan.</p><section class="section queue" aria-labelledby="subtasks"><h2 id="subtasks">Unfinished work <span class="count">25 subtasks</span></h2><section aria-labelledby="lane-1"><h3 id="lane-1">Single-fruit Unity Research Lab</h3><div class="grid"><article class="card" data-status="planned" id="W4-89"><div class="card-heading"><h4><span class="id">W4-89</span>Admit the lab host and pin the private runtime</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent A — single-fruit lab</p><p>Define the opt-in lab host and shared run custody. Stage a separate runtime for both accepted research CLI entries. The whole-plant producer stays pinned to 93eee1d.</p><h5>Dependencies</h5><ul><li><a href="#W4-83">W4-83</a></li><li><a href="#W4-84">W4-84</a></li><li><a href="#W4-87">W4-87</a></li><li><a href="#W4-88">W4-88</a></li><li><a href="#W4-67">W4-67</a></li></ul><h5>Gate</h5><p>Use accepted CLI fixtures or test doubles for host transport while B develops the adapter. Independently check 9fb08061-compatible inputs, invocation, versions and hashes, validation, cancellation, failure preservation and existing whole-plant routing.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_FRUIT_LAB_START.md">Agent A: single-fruit lab start prompt</a></li></ul></article><article class="card" data-status="planned" id="W4-90"><div class="card-heading"><h4><span class="id">W4-90</span>Open, edit and run single-fruit requests</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent A — single-fruit lab</p><p>Read versioned single-fruit results, edit and round-trip the accepted request schema, then run the native CLI with exact immutable input and result custody.</p><h5>Dependencies</h5><ul><li><a href="#W4-89">W4-89</a></li></ul><h5>Gate</h5><p>Admit an actual edited request and native output with pinned provenance. Verify validation, cancellation and subprocess failures preserve the previous reviewable run.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_FRUIT_LAB_START.md">Agent A: single-fruit lab start prompt</a></li></ul></article><article class="card" data-status="planned" id="W4-91"><div class="card-heading"><h4><span class="id">W4-91</span>Present single-fruit traces, budgets and events</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent A — single-fruit lab</p><p>Show committed constituents, modeled dry and fresh mass, signed carbon/water/gas budgets, event order and source provenance. Export exact artifacts and lossless trace and budget tables.</p><h5>Dependencies</h5><ul><li><a href="#W4-90">W4-90</a></li></ul><h5>Gate</h5><p>Independent numerical and scientific review reconstructs displayed values, balances and same-minute chronological events against accepted native results and verifies export round trips and claim labels.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_FRUIT_LAB_START.md">Agent A: single-fruit lab start prompt</a></li></ul></article><article class="card" data-status="planned" id="W4-92"><div class="card-heading"><h4><span class="id">W4-92</span>Accept the exact Windows Research release with both labs</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent A — single-fruit lab</p><p>Integrate and stage both labs in the Windows Research player. Preserve existing player startup, workflows, runtime identities and rollback package.</p><h5>Dependencies</h5><ul><li><a href="#W4-91">W4-91</a></li><li><a href="#W4-96">W4-96</a></li></ul><h5>Gate</h5><p>Independently accept exact packaged bytes, ordinary hardware-GPU startup, both lab run/edit/import/play/export paths, failure preservation and whole-plant/legacy regressions after W4-96. A owns the final release decision.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_FRUIT_LAB_START.md">Agent A: single-fruit lab start prompt</a></li></ul></article></div></section>
 <section aria-labelledby="lane-2"><h3 id="lane-2">Prescribed-architecture Unity Research Lab</h3><div class="grid"><article class="card" data-status="planned" id="W4-93"><div class="card-heading"><h4><span class="id">W4-93</span>Admit the prescribed-topology adapter and view contract</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent B — architecture lab</p><p>Specify bounded versioned replay intake and inventory display, stable identities, dated states and separation of capacity, counts, exits and unknown history. Contract work can run in parallel with A’s shared-host work.</p><h5>Dependencies</h5><ul><li><a href="#W4-85">W4-85</a></li><li><a href="#W4-86">W4-86</a></li><li><a href="#W4-87">W4-87</a></li><li><a href="#W4-88">W4-88</a></li></ul><h5>Gate</h5><p>Independent review proves strict intake, ordering, exact values and scope against accepted replay fixtures. Layout and display must preserve identities, replay semantics and opening uncertainty.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_ARCHITECTURE_LAB_START.md">Agent B: architecture lab start prompt</a></li></ul></article><article class="card" data-status="planned" id="W4-94"><div class="card-heading"><h4><span class="id">W4-94</span>Edit the finite graph, dated events and opening history</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent B — architecture lab</p><p>Author and round-trip stable shoot, node, truss and position identities, dated events and explicit complete or partial opening history with strict validation and diagnostics.</p><h5>Dependencies</h5><ul><li><a href="#W4-93">W4-93</a></li></ul><h5>Gate</h5><p>Verify unchanged semantics on save/reopen, retained unknown pre-start exits and nullable totals, and rejection of malformed input, cycles and illegal transitions with the last good draft and run preserved.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_ARCHITECTURE_LAB_START.md">Agent B: architecture lab start prompt</a></li></ul></article><article class="card" data-status="planned" id="W4-95"><div class="card-heading"><h4><span class="id">W4-95</span>Play and export the prescribed inventory replay</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent B — architecture lab</p><p>Connect the isolated Architecture Lab to native replay. Display the inventory schematic, counts, dated event timeline, playback and lossless export with provenance.</p><h5>Dependencies</h5><ul><li><a href="#W4-94">W4-94</a></li><li><a href="#W4-89">W4-89</a></li></ul><h5>Gate</h5><p>Exercise actual native output and independently check ID-level states, issued limits, lifetime set, standing fruit, disjoint exits and preserved uncertainty through playback and export.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_ARCHITECTURE_LAB_START.md">Agent B: architecture lab start prompt</a></li></ul></article><article class="card" data-status="planned" id="W4-96"><div class="card-heading"><h4><span class="id">W4-96</span>Verify the Architecture Lab in the actual packaged candidate</h4><span class="status planned">Planned</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent B — architecture lab</p><p>Independently accept the private Inventory Lab module. A integrates the reviewed module, registrations and tests before staging the candidate. Verify the actual packaged lab before the joint release decision.</p><h5>Dependencies</h5><ul><li><a href="#W4-95">W4-95</a></li></ul><h5>Gate</h5><p>Record distinct private-module and actual packaged acceptance receipts, executable/input/output pins, interactive replay and failure coverage. Submit reviewed commits and shared registration requests to A for W4-92.</p><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_ARCHITECTURE_LAB_START.md">Agent B: architecture lab start prompt</a></li></ul></article></div></section>
 <section aria-labelledby="lane-5"><h3 id="lane-5">Cultivar-specific model correction</h3><div class="grid"><article class="card" data-status="held" id="W4-75"><div class="card-heading"><h4><span class="id">W4-75</span>Implement qualifying opt-in native observation operators</h4><span class="status held">Held</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Main agent A — model correction, isolated execution</p><p>No qualifying native observation operator: three candidates fail their frozen admission criteria, and the Reference median is offline-only because no native input matches the laboratory sample boundary. No native port, registration or default change.</p><h5>Dependencies</h5><ul><li><a href="#W4-74">W4-74</a></li></ul><h5>Gate</h5><p>Independent reference/native parity and negative-domain checks; no automatic use in native physiology, baseline profiles, Unity defaults or the accepted release.</p><ul class="links"><li><a href="prompts/MODEL_CORRECTION_START.md">Agent A launch prompt</a></li></ul></article></div></section>
 <section aria-labelledby="lane-6"><h3 id="lane-6">Full-fruit model completion</h3><div class="grid"><article class="card" data-status="held" id="W4-77"><div class="card-heading"><h4><span class="id">W4-77</span>Reconcile the full-fruit equation and material contract</h4><span class="status held">Held</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent B — bounded documentary delivery reviewed; full dynamic gates held</p><p>Reviewed bounded documentary evidence maps all 25 printed entries and V0–V27, source/code differences and amount-based bookkeeping. Complete material closure remains partial: V27, downstream glycolytic/product/respiration-substrate routing, physical DM/water basis and realized hydraulic/cell coupling are essential holds.</p><h5>Dependencies</h5><ul><li>Recovered A2-012 supplement scope of W4-34</li><li><a href="#W4-39">W4-39</a></li><li><a href="#W4-41">W4-41</a></li></ul><h5>Gate</h5><p>Independent scientific admission with no unsupported essential closure. A2-014 missing equations and exact author-run reconstruction retain separate holds.</p><ul class="links"><li><a href="prompts/FULL_FRUIT_COMPLETION_START.md">Agent B launch prompt</a></li></ul></article><article class="card" data-status="held" id="W4-78"><div class="card-heading"><h4><span class="id">W4-78</span>Build and independently verify the full-fruit reference</h4><span class="status held">Held</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent B — bounded documentary delivery reviewed; full dynamic gates held</p><p>Reviewed independent reference design delivered. No executable full-fruit reference, accepted solver tolerances or frozen trajectories: complete material contract remains held.</p><h5>Dependencies</h5><ul><li><a href="#W4-77">W4-77</a></li></ul><h5>Gate</h5><p>Reviewed reference and analytical/manufactured checks pass before native implementation; numerical consistency does not establish empirical accuracy.</p><ul class="links"><li><a href="prompts/FULL_FRUIT_COMPLETION_START.md">Agent B launch prompt</a></li></ul></article><article class="card" data-status="held" id="W4-79"><div class="card-heading"><h4><span class="id">W4-79</span>Implement the admitted C++ full-fruit research module</h4><span class="status held">Held</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent B — bounded documentary delivery reviewed; full dynamic gates held</p><p>No new C++ full-fruit port or registration is admitted while the complete material contract and independently frozen reference are held. Existing bounded exchange remains accepted only for its prior scope.</p><h5>Dependencies</h5><ul><li><a href="#W4-78">W4-78</a></li></ul><h5>Gate</h5><p>Native/reference agreement, conservation, domain rejection and reproducibility on the exact admitted contract; no guessed A2-014 mechanism or silent physiology replacement.</p><ul class="links"><li><a href="prompts/FULL_FRUIT_COMPLETION_START.md">Agent B launch prompt</a></li></ul></article><article class="card" data-status="held" id="W4-80"><div class="card-heading"><h4><span class="id">W4-80</span>Validate full-fruit numerics and qualify empirical claims</h4><span class="status held">Held</span></div><p class="meta"><a href="#wave-4">Wave 4</a> | Owner: Agent B — bounded documentary delivery reviewed; full dynamic gates held</p><p>Reviewed documentary eligibility audit delivered: 22 of 23 printed Cappricia endpoint/age pairs are within the printed horizons and remain within-fit targets. No new numerical trace, native parity, empirical score or independent predictive acceptance.</p><h5>Dependencies</h5><ul><li><a href="#W4-79">W4-79</a></li></ul><h5>Gate</h5><p>Exact-version numerical acceptance plus a separate calibration/empirical verdict. Preserve unresolved forcing, initialization and source discrepancies without promoting BIO or claiming exact publication replay.</p><ul class="links"><li><a href="prompts/FULL_FRUIT_COMPLETION_START.md">Agent B launch prompt</a></li></ul></article></div></section>
@@ -49,17 +55,396 @@ a{color:#175b45;text-underline-offset:.2em;overflow-wrap:anywhere}a:hover{color:
 <details class="section disclosure"><summary id="research"><h2>Scientific evidence and sources</h2></summary><div class="disclosure-body"><h3>Optional scientific mechanisms</h3><p>Admitted native components, controlled-campaign and retrospective reports retain their accepted scopes and limits. Derived-fruit material/reference/native/report W4-81–84 and prescribed architecture/lifecycle W4-85–88 are complete and independently verified. These authored or prescribed numerical results do not establish empirical validation or clear the original full-fruit, source-specific and BIO holds.</p><div class="holds"><article class="hold"><h3>A2-008 · Growth and respiration</h3><p>Resolved: intended structural conversion A/ASR, persistent carbohydrate reserve units, and an admitted whole structural-inventory coupling contract. Remaining: publication-matched scene/initial-state and stock/flux traces, empirical allometry/calibration, and a compatible material/inventory basis for the biological comparison. Explicit research conventions remain labelled.</p></article><article class="hold"><h3>A2-012 · Mechanistic fruit growth</h3><p>The supplement (W4-39), bounded conditional exchange contract (W4-41) and native water/retained-carbon implementation (W4-44) are accepted. Remaining holds concern the full coupled fruit growth/composition model, printed-code conflicts outside that bounded scope, exact named-run forcing and independent load/shading validation. Calibration points do not supply independent validation.</p></article><article class="hold"><h3>A2-014 · Fruit water and nitrogen supply</h3><p>Recover Supporting Method S1 and its reference driving data. Resolve stage definitions, denominators and which model owns stress and import fluxes.</p></article><article class="hold"><h3>A2-026 · Maize root demand and nitrogen</h3><p>Table 1 labels a root mass input g/root while the figure labels it g/plant. Establish the original model and its root-count aggregation before adopting the coefficients.</p></article></div><ul class="links"><li><a href="SINGLE_PLANT_SCIENTIFIC_AUDIT.md">Scientific readiness audit</a></li><li><a href="ADDENDUM_2_RECONCILIATION.md">Addendum-2 reconciliation</a></li><li><a href="science/W4_A2_008_SUPPLEMENT.md">Wave 4 supplement review</a></li><li><a href="handoffs/W4_VALIDATION.md">Wave 4 high validation</a></li></ul></div></details>
 <details class="section disclosure"><summary id="history"><h2>Milestone history</h2></summary><div class="disclosure-body"><ol class="timeline"><li><time datetime="2026-12-03">2026-12-03</time><div><h3>3D plant and contrast corrected; depth4 campaign accepted</h3><p>Verified actual offscreen-rendered plant, control contrast, playback and packaged launch.49 managed,35 Unity and20 player checks passed. Independently accepted complete depth4 experiment;5 remains unrun.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Unity research viewer accepted and packaged</h3><p>W4-54/55/56 accepted on exact55abcd8: 45 managed checks, 31 Unity tests, 53 player checks per backend, 3,144 baseline daily hashes. Raw/gzip import, immutable DAT playback, inventory/events, descriptive comparisons and provenance export are delivered. Existing baseline retained; empirical/fine conclusions remain separate.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Collapsed completed work; accepted actual depth-1 experiment</h3><p>Merged unfinished-first roadmap and reviewed f7724f1. W4-48/49/50 accepted: 12 cases, 235 receipts and 1,081 contrasts. Fine plan remains candidate; no fine execution or empirical/Unity promotion.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Current plan reconciled; actual experiment assignment sent</h3><p>Preserved accepted baseline/native work, corrected obsolete evidence and worker claims, and added W4-48–53 for tooling, pilot, coarse audit, bounded fine work and claim review. The user sent the external execution prompt; receipts remain pending host acceptance.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Fruit and controlled native runtimes accepted</h3><p>W4-44 and W4-46 accepted and merged. Fruit boundary fixes and controlled dose/JSON fixes passed independent verification and high review. The verified combined runtime is handed off for experiment execution.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Controlled twelve-case runtime implementation started</h3><p>W4-45 contract accepted at 8649a6. W4-46 source implementation begins alongside W4-44 fruit implementation and independent tests. Large experiment execution is tracked separately as W4-47.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Portable native research package accepted</h3><p>W4-42 acceptedeb453cd after12independentchecks, exact44-fileinventory, byte-identical rebuilds, relocatedreplay anddepth4control. W4-44implementation/testing andW4-45controlledcontractcontinue.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Remaining W4 implementation and qualification started</h3><p>W4-40/41/42 active with three medium-reasoning workers. Native packaging proceeds while comparison and fruit contracts resolve their required scientific inputs.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>W4-24 through W4-35 status reconciliation</h3><p>W4-24 through W4-28 are accepted. W4-30 retains partial biological qualification; W4-29/31/33/34 have specific remaining evidence requirements. W4-32/35 are conditional Unity promotion and release work. Completed software controls are W4-38; A2-012 acquisition is W4-39.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Full-plant native profile and twelve software controls accepted</h3><p>W4-06/07/37/38 native gates accepted at819999c after corrected topology, independent full matrix and high review. Biological cases remain held on input qualification; Unity promotion and release packaging are conditional.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>A2-012 supplement acquisition accepted after independent review</h3><p>Corrected publication evidence merged 7d170c9. W4-39 accepted; W4-05 remains partial and W4-29/W4-34 remaining requirements stay held. Native full-plant correction and final verification continue separately.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Corrected geometry-driven lighting accepted</h3><p>W4-28 merged c46c8d2 after all independent numerical corrections and the final matrix. W4-37 implementation and tests are active; the full-plant contract and external evidence-recovery assignment are linked.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Multi-day profile accepted; geometry and full-plant follow-ups active</h3><p>W4-25 and W4-26 accepted at c73ad7f. Three workers assigned W4-28 implementation/verification and W4-36 full-plant contract. The original parent tasks remain active with their remaining dependencies visible.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Combined-profile and light contracts accepted; implementation started</h3><p>W4-24/27 passed independenthigh3a4776c. W4-25 coordinator andW4-26 verification active inisolatedtrees, W4-30 comparisondesign uses thirdslot. All originalparentstatuses updated.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Leaf component accepted; original profile follow-ups started</h3><p>W4-21/22/23 accepted at96be42b. W4-24 combinedprofilecontract andW4-27 geometry/light audit now active with independenthighreview. HTML tracks all remaining W4-24..35 follow-ups.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Original Wave 4 tasks reconciled with explicit follow-ups</h3><p>W4-06 and W4-07 now show active component work; W4-08 is queued. Added W4-24 through W4-35 with deliverables, dependencies, owner queues, next actions and acceptance checks. Missing empirical/source evidence is separated from implementable engineering work.</p></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Leaf-source native implementation admitted and delegated</h3><p>Contractff4c859 passed independent high admission27690fd. Implementation, tests and review now occupy allthreeworker slots, with serialized nativebuilds.</p><ul class="links"><li><a href="science/W4_LEAF_SOURCE_CONTRACT.md">Leaf source contract</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Native internode experiment accepted and merged</h3><p>W4-16–18 accepted. Exact corrected C++ kernel and research CLI passed independent compiler/sanitizer/fullPython checks and high review. Ready example reproduces6.945197569413265mg structural growth and9.929463524350766mgCH2O closingreserve.</p><ul class="links"><li><a href="science/W4_KERNEL_USAGE.md">Usage</a></li><li><a href="handoffs/W4_KERNEL_TESTS.md">Acceptance</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Free worker assigned to the next independent source task</h3><p>User requested productive use of free slots. Sol medium now handles leaf-source reproduction while the corrected internode experiment finishes independent verification and high review.</p><ul class="links"><li><a href="#W4-20">Leaf-source task</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Growth conversion and reserve-unit gaps resolved</h3><p>High-reviewed recovery14ccfa6 integrates later author equations and primary model lineage. Bounded C++ candidate333cb8d is implemented; independent acceptance is underway.</p><ul class="links"><li><a href="science/W4_EVIDENCE_RECOVERY.md">Evidence resolving the gaps</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>User supplied follow-up paper and supplement</h3><p>diag030.pdf and diag030_supplementary_data.pdf are assigned to the research subagent. Native implementation and independent tests continue against the frozen contract while new evidence is checked.</p><ul class="links"><li><a href="#W4-19">Follow-up evidence task</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Substantive C++ implementation admitted and started</h3><p>High review approved a bounded native research experiment. Medium implementationworker now owns additive kernel/CLI; independent verification follows. Exact-paper reproduction and calibration remain separate maturity gates.</p><ul class="links"><li><a href="science/W4_RESOLVED_CONTRACT.md">Native contract</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Wave 4 gap resolution resumed</h3><p>User requested active resolution. Two medium workers pursue additional primary evidence and a concrete C++ contract; high validation reviews implementation admission. The work proceeds beyond documenting holds.</p><ul class="links"><li><a href="#W4-13">Resolution tasks</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Unity and C++ architecture reaffirmed</h3><p>User confirmed the production stack. GroIMP source is reference evidence only; paper platform2.1.7 is identified for static semantics checks. Scientific holds and baseline runtime remain unchanged.</p><ul class="links"><li><a href="#W4-12">Architecture and reference task</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Live repository matches the reviewed archive</h3><p>Checked the user-linked upstream repository: HEAD/main and both version tags point to2d727a3, exactly the source already examined. Existing evidence holds are unchanged.</p><ul class="links"><li><a href="#W4-11">Repository check</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Wave 4 evidence pass accepted after medium work and high validation</h3><p>W4-01–04 andW4-09 completed. Supplied supplement recovers parameter/init/sampling tables, confirms published coefficient labels and exposes archive discrepancies. Potential arithmetic is verified; empirical and coupled physiology gates remain held.</p><ul class="links"><li><a href="handoffs/W4_VALIDATION.md">Independent review</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>User supplied A2-008 supplementary evidence</h3><p>The 18-page diaf024 supplement is present (SHA256e8d4132b…). Initial potential arithmetic is accepted. Medium audit/reproduction workers now reassess the supplement, followed by high validation.</p><ul class="links"><li><a href="#W4-09">Supplement tasks</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>W4-01 source audit accepted after high validation</h3><p>Audit75cc402 completed. Independent source check confirms the contract findings and preserves production holds. The potential reproduction and its final validation remain in progress.</p><ul class="links"><li><a href="science/W4_A2_008_CONTRACT.md">Audit and contract</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Wave 4 evidence tasks started at medium reasoning</h3><p>Astra medium audits A2-008 equations/units; Sol medium independently reproduces potential growth and inventories allometry evidence. High validation is conditional. Production physiology remains gated; baseline stays accepted.</p><ul class="links"><li><a href="#wave-4">Wave 4</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Project 1 baseline complete — Wave 5 and SP-08 accepted</h3><p>Final independent review found no open baseline defect. Verified guide03831ed, acceptance/performance53a2b1c and review4df1c9a merged at6c39570. Both Windows packages are delivered. Optional Wave4/SP07 remains unstarted and evidence-held; Project2 is preserved for later.</p><ul class="links"><li><a href="handoffs/W5_REVIEW.md">Final release review</a></li><li><a href="SINGLE_PLANT_GUIDE.md">Open user guide</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Final player and independent artifact gates passed</h3><p>350 Python checks without skips; 18 player cases; 3,144 daily matches; four pairs with 728 hashes and 564 aligned rows; eight seeded scans and 12 reports. The off-screen video decoded all 300 frames. Quiet measurements finished. Final documentation and review are closing.</p><ul class="links"><li><a href="handoffs/W5_PLAYER.md">Player evidence</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Wave 3 and organ/comparison packages accepted</h3><p>The exact merged application 97f1308 passed all 34 managed and 29 Unity tests. SP-05 and SP-06 are accepted. Final release verification proceeds in Wave 5; optional evidence-held Wave 4 remains separate.</p><ul class="links"><li><a href="handoffs/W3_COMPARISON.md">Comparison evidence</a></li><li><a href="#wave-5">Release gate</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Comparison reviewed and merged; final release verification started</h3><p>The forcing-reporting and cancellation corrections passed independent review and 29 Unity cases. Production comparisons and portable reports passed readback. Final player packaging, post-merge checks, off-screen video, performance and user guide work are active.</p><ul class="links"><li><a href="SCENARIO_COMPARISON.md">Comparison guide</a></li><li><a href="#wave-5">Release wave</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Comparison candidate tested; independent review found two open gates</h3><p>The candidate passed 34 managed and 27 Unity checks. Review then identified missing numeric PAR differences and cancellation that could publish a stored-bundle replacement. Both corrections are assigned; SP-06 remains a candidate.</p><ul class="links"><li><a href="#SP-06">Current comparison gates</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Full native gate and reproducible scenario pack accepted</h3><p>The changed native runtime passed both Release compilers, AddressSanitizer, 318 Python checks and 30 managed checks. Six exploratory tomato scenarios passed 14 independent workflow checks and are merged. Comparison UI and production artifact verification remain active.</p><ul class="links"><li><a href="handoffs/W3_NATIVE_GATE.md">Native gate</a></li><li><a href="../examples/single-plant/README.md">Scenario pack</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Observation-seed component accepted and merged</h3><p>Explicit exact 64-bit observation seeds now control TLS dropout and range noise independently of biology. Successful outputs acknowledge the effective seed. Legacy unseeded scans remain byte-identical; comparison UI and full native verification are active.</p><ul class="links"><li><a href="OBSERVATION_SEEDS.md">Observation contract</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Read-only inspector component accepted and merged</h3><p>Review verified stable run-scoped organ selection, stored trait units and provenance. Located [L] evidence is preserved after a focused correction. SP-05 remains active until the comparison controller wiring and Unity integration are verified.</p><ul class="links"><li><a href="#SP-05">SP-05</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Wave 2 accepted; scenario execution and event editor complete</h3><p>The exact merged runtime 585c4c1 passed all compiler, sanitizer, Python, managed and Unity gates. SP-03 and SP-04 are accepted. Work advances to Wave 3 comparison and organ inspection; optional scientific profiles remain held.</p><ul class="links"><li><a href="handoffs/W2_INTEGRATED.md">Acceptance evidence</a></li><li><a href="#wave-3">Wave 3</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Comparison and organ inspection are in development</h3><p>The read-only inspector core passed 30 managed checks, including five new organ cases at 98f1e9. Comparison session ownership and controller integration are agreed. Merged Wave 2 clang checks passed 117 cases; final sanitizer and Unity gates remain open.</p><ul class="links"><li><a href="#wave-3">Wave 3</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Merged MSVC, Python and .NET checks pass</h3><p>Clean 585c4c1 passed 117 native MSVC, 309 Python and 25 managed checks. The remaining Wave 2 matrix and Unity checks are still required.</p><ul class="links"><li><a href="#SP-08">Acceptance package</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Wave 2 components merged</h3><p>Corrected events, independent acceptance, the event editor and the portable glTF sidecar correction reached main. The final integrated gate remains open.</p><ul class="links"><li><a href="#wave-2">Wave 2</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Tomato geometry accepted</h3><p>Reviewed native geometry ed45c82 merged through 32bed3b with independent measurements and preserved biological hashes.</p><ul class="links"><li><a href="handoffs/W2_GEOMETRY.md">Geometry evidence</a></li></ul></div></li><li><time datetime="2026-12-03">2026-12-03</time><div><h3>Wave 1 accepted</h3><p>State extraction, checkpoint fixes and the v1 editor passed the final recorded gate. Clean runtime 171e71d was checked across MSVC, clang and ASan.</p><ul class="links"><li><a href="#wave-1">Wave 1</a></li></ul></div></li><li><time datetime="2026-12-02">2026-12-02</time><div><h3>Wave 0 accepted and v1 frozen</h3><p>Native/Python/C# compatibility evidence and the frozen trajectory set anchored later regression checks for all three crops and F/B/S profiles.</p><ul class="links"><li><a href="#wave-0">Wave 0</a></li></ul></div></li></ol></div></details>
 <details class="section disclosure"><summary id="overview"><h2>Delivery and ownership</h2></summary><div class="disclosure-body"><p>Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.</p><div class="split"><div><p>Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.</p><ul><li>Agent A owns shared main, documentation, roadmap, controller, launcher, build and test registration, the Unity Editor/GPU and Windows packaging. Agent B owns isolated Inventory Lab paths and supplies reviewed commits and precise registration requests to A.</li><li>Use Sol only with medium reasoning for implementation starts and high for independent scientific or numerical review. Each coordinator may have up to 11 active subagents, counting descendants and excluding the coordinator, subject to runtime capacity.</li><li>At most one native job with up to four compilation threads per team, two native jobs combined. Track the teams in unity-fruit-lab-status.md and unity-architecture-lab-status.md. W4-81–88 workload ownership is released. Both new teams are unstarted.</li></ul><ul class="links"><li><a href="W4_RESEARCH_LABS_PLAN.md">Unity Research labs plan</a></li><li><a href="prompts/UNITY_FRUIT_LAB_START.md">Agent A: single-fruit lab start prompt</a></li><li><a href="prompts/UNITY_ARCHITECTURE_LAB_START.md">Agent B: architecture lab start prompt</a></li><li><a href="../examples/research/derived_fruit/report/index.html">Derived-fruit numerical report</a></li><li><a href="handoffs/W4_DERIVED_FRUIT.md">Derived-fruit final handoff</a></li><li><a href="handoffs/W4_DEVELOPMENT_TOPOLOGY.md">Prescribed architecture final handoff</a></li><li><a href="prompts/DERIVED_FRUIT_MODEL_START.md">Executed Agent A assignment</a></li><li><a href="prompts/PRESCRIBED_ARCHITECTURE_START.md">Executed Agent B assignment</a></li><li><a href="../examples/research/model_correction/report/index.html">Reviewed model correction results</a></li><li><a href="handoffs/W4_MODEL_CORRECTION.md">Model correction delivery and held native gate</a></li><li><a href="handoffs/W4_FULL_FRUIT_COMPLETION.md">Bounded full-fruit delivery and unresolved gates</a></li><li><a href="prompts/MODEL_CORRECTION_START.md">Completed assignment scope: model correction</a></li><li><a href="prompts/FULL_FRUIT_COMPLETION_START.md">Completed bounded assignment scope: full-fruit evidence</a></li><li><a href="handoffs/ORCHESTRATOR_SAFE_STOP_CONTEXT.md">Fresh-context safe-stop handoff</a></li><li><a href="file:///E:/cropsim_wt/w4-controlled-tooling/out/w4-depth5-native-ram-20261203/refinement-report/index.html">Accepted depth-5 results and refinement</a></li><li><a href="science/W4_WHOLEPLANT_DATASET_CANDIDATES.md">Verified public measurement datasets</a></li><li><a href="W4_UNITY_PROMOTION_RELEASE_PLAN.md">Next Unity promotion and release plan</a></li><li><a href="file:///E:/cropsim_wt/unity-release-build/out/exact-061f513/stage/CropSim-Research/CropSim.exe">Launch current Research application</a></li><li><a href="W4_RESEARCH_VIEWER_GUIDE.md">Research viewer guide</a></li><li><a href="science/W4_PLANT_USAGE.md">Accepted full-plant run/save/resume</a></li><li><a href="#W4-30">Remaining biological comparison inputs</a></li><li><a href="science/W4_PROFILE_USAGE.md">Accepted native run/save/resume guide</a></li><li><a href="SINGLE_PLANT_GUIDE.md">Release user guide</a></li><li><a href="handoffs/W5_REVIEW.md">Final release review</a></li><li><a href="SINGLE_PLANT_PLAN.md">Single-plant plan</a></li><li><a href="SINGLE_PLANT_EXECUTION_LEDGER.md">Execution ledger</a></li><li><a href="SCENARIO_EDITOR.md">Scenario editor guide</a></li><li><a href="W4_CONTROLLED_PARALLEL_AGENT_PROMPT.md">Parallel controlled tooling agent prompt</a></li><li><a href="handoffs/W4_CONTROLLED_VERIFIED_RUNTIME.md">Verified controlled runtime for experiment agent</a></li><li><a href="W4_CONTROLLED_EXECUTION_AGENT_PROMPT.md">Assigned actual experiment execution</a></li><li><a href="handoffs/W4_CURRENT_SCIENTIFIC_PLAN_REVIEW.md">Scientific plan review</a></li><li><a href="handoffs/W4_CURRENT_DELIVERY_PLAN_REVIEW.md">Delivery plan review</a></li></ul></div><div><h3>Status legend</h3><dl class="legend"><div><dt><span class="status accepted">Accepted</span></dt><dd>Reviewed and accepted for the stated scope.</dd></div><div><dt><span class="status integration">In integration</span></dt><dd>Components have evidence and the combined gate is open.</dd></div><div><dt><span class="status active">In progress</span></dt><dd>Implementation or verification is underway.</dd></div><div><dt><span class="status candidate">Candidate</span></dt><dd>Reviewed or tested in isolation, awaiting integration.</dd></div><div><dt><span class="status planned">Planned</span></dt><dd>Sequenced work with prerequisite gates.</dd></div><div><dt><span class="status held">Held</span></dt><dd>A named prerequisite or evidence decision is unresolved.</dd></div></dl></div></div></div></details>
-<details class="section disclosure"><summary id="maintenance"><h2>Maintenance</h2></summary><div class="disclosure-body"><p>Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page.</p><p><a href="roadmap-status.json">Status data</a> · <a href="handoffs/ROADMAP.md">Maintenance instructions</a></p></div></details>
+<details class="section disclosure"><summary id="legacy-maintenance"><h2>Earlier maintenance note</h2></summary><div class="disclosure-body"><p>Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page.</p></div></details>
+<section class="section" aria-labelledby="project-2"><h2 id="project-2">Project 2 · Deferred backlog</h2><p>The second project remains deferred. Preserve all plans, source literature, maps, code candidates and historic handoffs for its later scope and coupling decisions.</p><ul><li>Coupled greenhouse climate, equipment and operational energy</li><li>Detailed soil/substrate transport, fertigation and salinity</li><li>Plant stands, sensors, controls and resource/economic workflows</li><li>Later decisions on scale, boundary conditions, calibration and integration contracts</li></ul><ul class="links"><li><a href="SINGLE_PLANT_PLAN.md#8-preserved-second-project-backlog">Preserved Project 2 scope</a></li></ul></section>
+</div></details>
 
-<section class="section" aria-labelledby="project-2"><h2 id="project-2">Project 2 · Deferred backlog</h2>
-<p>The second project remains deferred. Preserve all plans, source literature, maps, code candidates and historic handoffs for its later scope and coupling decisions.</p><ul><li>Coupled greenhouse climate, equipment and operational energy</li><li>Detailed soil/substrate transport, fertigation and salinity</li><li>Plant stands, sensors, controls and resource/economic workflows</li><li>Later decisions on scale, boundary conditions, calibration and integration contracts</li></ul><ul class="links"><li><a href="SINGLE_PLANT_PLAN.md#8-preserved-second-project-backlog">Preserved Project 2 scope</a></li></ul></section>
 </main>
 <script id="roadmap-data" type="application/json">
 {
-  "title": "CropSim implementation roadmap",
-  "updated_at": "2026-12-03T22:49:50+01:00",
-  "source_revision": "Plan v2.5 from 1badaae with accepted joint lab module source 9fb08061",
-  "overview": "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
+  "title": "CropSim 1.0 roadmap",
+  "updated_at": "2026-12-03T23:30:00+01:00",
+  "source_revision": "Product plan 1.0 draft",
+  "overview": "CropSim 1.0 is tracked as four parallel tracks (A synthetic LiDAR dataset, B the app, C yield model Y, D methods paper) with four acceptance demos. The earlier Wave 0-5 engineering record, Wave 4 task cards and scientific holds are preserved below under Engineering history.",
+  "product": {
+    "objective": "CropSim 1.0 is one Windows app and toolchain for a literature-driven virtual crop plant, useful for four purposes at once: (1) a synthetic LiDAR dataset of labelled organ-level point clouds checked against real data, (2) teaching and demonstration with one coherent app, (3) a methods paper on provenance-tracked FSPM with virtual LiDAR and honest evaluation, and (4) season yield under scenarios from established, published-validated crop models. Four tracks run in parallel; each milestone ends in something the user can open.",
+    "plan_link": {
+      "label": "Product plan (draft for user approval)",
+      "href": "PRODUCT_PLAN.md"
+    },
+    "tracks": [
+      {
+        "id": "A",
+        "title": "Synthetic LiDAR dataset",
+        "owner_model": "Sonnet",
+        "owned_paths": [
+          "cli/dataset*",
+          "core/observe/**",
+          "tools/dataset/**",
+          "examples/dataset/**"
+        ],
+        "summary": "Native + Python, no Unity. Labelled organ-level point clouds at scale, checked against real data.",
+        "milestones": [
+          {
+            "id": "A1",
+            "title": "cropsim dataset CONFIG sweep",
+            "status": "planned",
+            "accept": "One command sweeps crop x variant x scenario x seed x day x scanner set into PLY/LAZ with per-point class, organ ID and day, JSON ground truth, manifest, hashes and deterministic splits.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              },
+              {
+                "label": "CLI usage",
+                "href": "USAGE.md"
+              }
+            ]
+          },
+          {
+            "id": "A2",
+            "title": "Scanner realism",
+            "status": "planned",
+            "accept": "Multi-view TLS plus laser-triangulation profile matching the Pheno4D sensor, with noise, dropout, density and mixed-pixel models from the sensing corpus.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          },
+          {
+            "id": "A3",
+            "title": "Realism check vs Pheno4D and TomatoWUR",
+            "status": "planned",
+            "accept": "Domain-gap report page: point density, organ size and per-day trait distributions against the two real datasets.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          },
+          {
+            "id": "A4",
+            "title": "Sim-to-real baseline",
+            "status": "planned",
+            "accept": "Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "title": "The app (Unity)",
+        "owner_model": "Sonnet",
+        "owned_paths": [
+          "unity/**",
+          "player build scripts",
+          "release packaging"
+        ],
+        "summary": "Single Unity/GPU/build lane. One app, one release.",
+        "milestones": [
+          {
+            "id": "B1",
+            "title": "Research mode merged into main shell",
+            "status": "planned",
+            "accept": "One crop/model/scenario picker; Research mode is a model profile; Y variant slot ready for Track C.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              },
+              {
+                "label": "Research viewer guide",
+                "href": "W4_RESEARCH_VIEWER_GUIDE.md"
+              }
+            ]
+          },
+          {
+            "id": "B2",
+            "title": "Guided lessons",
+            "status": "planned",
+            "accept": "6-8 preset contrasts (temperature, light, water/N, pruning/topping, determinate vs indeterminate, crop comparison) with explanation panel and fixed camera paths.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              },
+              {
+                "label": "Single-plant guide",
+                "href": "SINGLE_PLANT_GUIDE.md"
+              }
+            ]
+          },
+          {
+            "id": "B3",
+            "title": "Presentation",
+            "status": "planned",
+            "accept": "Yield and fruit panel (from Y), complete HU translation, one-click sci-fi video per lesson, advanced controls behind Expert.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          },
+          {
+            "id": "B4",
+            "title": "Release",
+            "status": "planned",
+            "accept": "Single ZIP/installer, first-run welcome, acceptance demo D1 automated in batch mode.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "title": "Yield model Y",
+        "owner_model": "Sonnet",
+        "owned_paths": [
+          "core/models/yield/**",
+          "data/params/yield/**",
+          "research/yield/**",
+          "examples/yield/**"
+        ],
+        "summary": "Published crop-level tomato models (reduced TOMGRO / TOMSIM / Vanthoor family) as variant Y; calibration allowed and labelled [C].",
+        "milestones": [
+          {
+            "id": "C1",
+            "title": "Model choice memo (Opus)",
+            "status": "planned",
+            "accept": "Short memo naming the published model(s) and the published simulation results to reproduce (Fink 2023, TOMGRO, TOMSIM).",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          },
+          {
+            "id": "C2",
+            "title": "Y for tomato, weather-driven",
+            "status": "planned",
+            "accept": "Daily step with temperature, radiation and CO2 forcing; published curves reproduced within stated tolerance.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          },
+          {
+            "id": "C3",
+            "title": "Y coupled to architecture",
+            "status": "planned",
+            "accept": "Y supplies daily partitioning and fruit growth; truss and fruit sizes in the 3D view follow it, flower/yield anchors preserved.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          },
+          {
+            "id": "C4",
+            "title": "Calibration and scenario library",
+            "status": "planned",
+            "accept": "Calibrate on part of the public tomato data, report held-out error; real-weather scenarios; potato/maize Y after tomato.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "title": "Methods paper",
+        "owner_model": "Sonnet",
+        "owned_paths": [
+          "paper/**"
+        ],
+        "summary": "Q1 paper: provenance-tracked FSPM + virtual LiDAR + honest evaluation (q1-* workflow).",
+        "milestones": [
+          {
+            "id": "D1",
+            "title": "Framing, outline, methods",
+            "status": "planned",
+            "accept": "Target journal chosen; framing, outline and methods text for provenance system, F/B/S architecture and scanner.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          },
+          {
+            "id": "D2",
+            "title": "Reproducible figures and tables",
+            "status": "planned",
+            "accept": "Figures/tables generated by scripts from A3/A4 and C2/C4 outputs.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          },
+          {
+            "id": "D3",
+            "title": "Full draft and submission package",
+            "status": "planned",
+            "accept": "Draft passes citation, placeholder and statistics gates; all numbers traceable to artifacts.",
+            "links": [
+              {
+                "label": "Product plan: tracks",
+                "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "D1",
+        "title": "App demo",
+        "status": "planned",
+        "accept": "Unzip, launch, pick tomato, scenario \"greenhouse spring\", model Y+B, run to season end, see trusses/fruit and cumulative yield, compare with a cooler scenario, export HU DOCX and video; same for maize and potato; unattended in -batchmode.",
+        "links": [
+          {
+            "label": "Product plan: acceptance",
+            "href": "PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10"
+          }
+        ]
+      },
+      {
+        "id": "D2",
+        "title": "Dataset",
+        "status": "planned",
+        "accept": "cropsim dataset examples/dataset/v1.json produces the published dataset; the domain-gap and sim-to-real report reproduces.",
+        "links": [
+          {
+            "label": "Product plan: acceptance",
+            "href": "PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10"
+          }
+        ]
+      },
+      {
+        "id": "D3",
+        "title": "Yield",
+        "status": "planned",
+        "accept": "Y reproduces the chosen published simulation results; held-out public-data error is reported, not hidden.",
+        "links": [
+          {
+            "label": "Product plan: acceptance",
+            "href": "PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10"
+          }
+        ]
+      },
+      {
+        "id": "D4",
+        "title": "Paper",
+        "status": "planned",
+        "accept": "Submission-ready manuscript referencing the D2 and D3 artifacts.",
+        "links": [
+          {
+            "label": "Product plan: acceptance",
+            "href": "PRODUCT_PLAN.md#4-product-acceptance-what-done-means-for-10"
+          }
+        ]
+      }
+    ],
+    "delivered": [
+      {
+        "text": "Single-plant app (Mono and IL2CPP players): tomato, maize, potato with F/B/S variants, daily playback, A/B comparison, organ inspector, forcing and management editors.",
+        "links": [
+          {
+            "label": "Single-plant guide",
+            "href": "SINGLE_PLANT_GUIDE.md"
+          }
+        ]
+      },
+      {
+        "text": "Exports: DOCX EN/HU, TSV, OBJ/glTF, TLS scan with per-point organ ID and class, point-cloud view, off-screen NVENC video.",
+        "links": []
+      },
+      {
+        "text": "CLI: cropsim run | metrics | mesh | scan.",
+        "links": [
+          {
+            "label": "Usage",
+            "href": "USAGE.md"
+          }
+        ]
+      },
+      {
+        "text": "Research mode: Twiggy Red W4 whole-plant and controlled runs, 80 DAT, compare, export (player 061f513, producer 93eee1d).",
+        "links": [
+          {
+            "label": "Research viewer guide",
+            "href": "W4_RESEARCH_VIEWER_GUIDE.md"
+          }
+        ]
+      },
+      {
+        "text": "Bounded modules, verified but uncoupled: derived fruit carbon and water (W4-81 to W4-84) and prescribed plant architecture (W4-85 to W4-88).",
+        "links": []
+      },
+      {
+        "text": "Evidence: 268 mapped papers; public tomato datasets extracted; Pheno4D and TomatoWUR mapped but not yet used for evaluation.",
+        "links": []
+      }
+    ],
+    "shelved": [
+      {
+        "text": "W4-89 to W4-96 Research lab plans: shelved, kept on record, not executed.",
+        "links": [
+          {
+            "label": "Research labs plan",
+            "href": "W4_RESEARCH_LABS_PLAN.md"
+          }
+        ]
+      },
+      {
+        "text": "W4 BIO holds (W4-30, W4-31, W4-32, W4-35, W4-68, W4-69): recorded, no longer gate delivery.",
+        "links": []
+      },
+      {
+        "text": "Depth-6 campaigns: preserved, not scheduled.",
+        "links": []
+      },
+      {
+        "text": "Project 2 (coupled greenhouse, transport, economics, sensing, control): preserved backlog.",
+        "links": [
+          {
+            "label": "Preserved Project 2 scope",
+            "href": "SINGLE_PLANT_PLAN.md#8-preserved-second-project-backlog"
+          }
+        ]
+      }
+    ]
+  },
+  "legacy_header": {
+    "title": "CropSim implementation roadmap",
+    "overview": "Project 1 delivers a reproducible single-plant simulation under prescribed scenarios. Tomato leads the work, with maize, potato and the existing F/B/S profiles retained. Project 2 preserves the coupled greenhouse research backlog.",
+    "updated_at": "2026-12-03T22:49:50+01:00",
+    "source_revision": "Plan v2.5 from 1badaae with accepted joint lab module source 9fb08061",
+    "maintenance": "Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page."
+  },
   "current_wave": "wave-4",
   "current_summary": "W4-89–96 are planned and unstarted. Agent A plans an opt-in single-fruit Unity lab and the joint Windows Research package. Agent B plans the prescribed-architecture lab. The roadmap has 71 accepted, 13 held and 12 planned subtasks. W4-81–88 remain accepted for authored numerical verification and prescribed replay.",
   "current_gates": [
@@ -1352,7 +1737,7 @@ a{color:#175b45;text-underline-offset:.2em;overflow-wrap:anywhere}a:hover{color:
       ]
     }
   ],
-  "maintenance": "Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page.",
+  "maintenance": "Update product milestone and acceptance-demo statuses (planned, active, accepted, held) as tracks deliver; every milestone must link something openable (an exe, dataset folder, report page or document). Run scripts/update_roadmap.py to regenerate this page, then with --check. Engineering history records keep their original wording.",
   "subtasks": [
     {
       "id": "W4-01",

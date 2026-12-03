@@ -47,10 +47,11 @@ a{color:#175b45;text-underline-offset:.2em;overflow-wrap:anywhere}a:hover{color:
 .legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1.8rem;margin:0}.legend div{padding:.45rem 0}.legend dd{margin:.35rem 0 0;font-size:.88rem;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--surface);border:1px solid #4f865d;border-radius:.7rem;padding:1.15rem 1.25rem;min-width:0;overflow-wrap:anywhere}.card[data-status=held]{border-color:#b64646}.card.highlight{border-top-width:4px;padding-top:calc(1.15rem - 3px)}.card-heading{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.55rem .8rem}.card-heading h4{flex:1 1 11rem}.card .meta{color:var(--muted);font-size:.86rem}.id{color:#326052;font-weight:730;font-size:.78rem;letter-spacing:.065em;text-transform:uppercase;display:block;margin-bottom:.3rem}.deps{display:flex;gap:.4rem .65rem;flex-wrap:wrap;margin:.6rem 0;font-size:.86rem}.deps a{font-weight:650}.evidence{border-left:3px solid #bbd0c2;margin:.75rem 0 0;padding:.1rem 0 .1rem .75rem}.evidence p{font-size:.91rem;margin:.22rem 0}.evidence p:first-child{font-weight:675}.links{display:flex;gap:.35rem .85rem;flex-wrap:wrap;list-style:none;padding:0!important;margin:.55rem 0 0!important;font-size:.87rem}.links li{margin:0!important}.links a::after{content:' ↗';font-size:.83em}
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:1.1rem 2rem}.holds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}.hold{border-left:3px solid #a95f72;padding:.55rem .75rem;background:#fbf4f4;border-radius:.15rem}.hold h3{font-size:1.02rem}.hold p{font-size:.91rem}.timeline{list-style:none;padding:0!important;margin:0!important}.timeline li{display:grid;grid-template-columns:8.5rem 1fr;gap:.7rem 1rem;padding:1rem 0;margin:0!important;border-top:1px solid var(--line)}.timeline time{color:var(--muted);font-size:.84rem;font-weight:630}.timeline h3{font-size:1.04rem}.timeline p{margin:.33rem 0}
+.lede{font-size:1.07rem;max-width:62rem}.plan-link{font-weight:650}.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.track-card{background:var(--surface);border:1px solid #4f865d;border-radius:.7rem;padding:1.1rem 1.25rem;min-width:0}.track-card[data-status=held]{border-color:#b64646}.track-card h3{margin:0 0 .3rem}.track-card .meta{color:var(--muted);font-size:.86rem;margin:.2rem 0}.progress{display:flex;align-items:center;gap:.6rem;margin:.55rem 0 .8rem}.bar{flex:1;height:.62rem;border-radius:.4rem;background:#e1e8e2;overflow:hidden}.bar span{display:block;height:100%;background:#4f865d}.progress-text{font-size:.84rem;font-weight:650;color:var(--muted);white-space:nowrap}.ms{list-style:none;padding:0!important;margin:0!important}.ms>li{margin:0!important;padding:.65rem 0;border-top:1px solid var(--line)}.ms-head{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;justify-content:space-between}.ms-head strong{flex:1 1 10rem}.ms p{margin:.25rem 0 0!important;font-size:.9rem}.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 @media(max-width:54rem){.split{grid-template-columns:1fr}}
-@media(max-width:39rem){.shell{width:calc(100% - 1.6rem)}.hero{padding:1.3rem 0}.grid,.holds{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .85rem}.timeline li{grid-template-columns:1fr;gap:.25rem}.section{padding:1.3rem 0}.card{padding:1rem}}
+@media(max-width:39rem){.shell{width:calc(100% - 1.6rem)}.hero{padding:1.3rem 0}.grid,.holds,.tracks,.demos{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .85rem}.timeline li{grid-template-columns:1fr;gap:.25rem}.section{padding:1.3rem 0}.card{padding:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{body{background:#fff;font-size:10pt}.shell{width:auto}.hero{background:#fff;color:#111;padding:0 0 .5rem;border-color:#aaa}.hero p,.hero a{color:#111}.hero h1{font-size:26pt}.grid,.split,.holds{display:block}.jump,.skip{display:none}.section{padding:.85rem 0}.card,.hold,.timeline li{break-inside:avoid;margin-bottom:.55rem}.hold,.timeline li{border-color:#aaa}.section h2,.section h3,summary{break-after:avoid}.status{border:1px solid #a1a1a1;color:#111;background:#fff}.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{body{background:#fff;font-size:10pt}.shell{width:auto}.hero{background:#fff;color:#111;padding:0 0 .5rem;border-color:#aaa}.hero p,.hero a{color:#111}.hero h1{font-size:26pt}.grid,.split,.holds,.tracks,.demos{display:block}.jump,.skip{display:none}.section{padding:.85rem 0}.card,.track-card,.hold,.timeline li{break-inside:avoid;margin-bottom:.55rem}.hold,.timeline li{border-color:#aaa}.section h2,.section h3,summary{break-after:avoid}.status{border:1px solid #a1a1a1;color:#111;background:#fff}.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
 """
 
 SCRIPT = """
@@ -250,7 +251,95 @@ def package_card(row, package_ids):
             f'{proof}{links(row.get("links", []))}</article>')
 
 
+PRODUCT_STATES = ('planned', 'active', 'accepted', 'held')
+
+
+def check_product(product):
+    """Validate the product block: unique IDs, known statuses, existing local link targets."""
+    docs = ROOT / 'docs'
+
+    def check_links(items, owner):
+        for item in items:
+            safe_href(item['href'])
+            parts = urlsplit(item['href'])
+            if parts.scheme == '':
+                target = (docs / parts.path) if parts.path else None
+                if target is None or not target.exists():
+                    raise ValueError(f'{owner}: link target does not exist: {item["href"]!r}')
+
+    check_links([product['plan_link']], 'product')
+    milestone_ids = set()
+    track_ids = set()
+    for track in product['tracks']:
+        if track['id'] in track_ids:
+            raise ValueError(f'Duplicate track ID: {track["id"]}')
+        track_ids.add(track['id'])
+        for ms in track['milestones']:
+            if ms['id'] in milestone_ids:
+                raise ValueError(f'Duplicate milestone ID: {ms["id"]}')
+            milestone_ids.add(ms['id'])
+            if ms['status'] not in PRODUCT_STATES:
+                raise ValueError(f'Milestone {ms["id"]} has invalid status {ms["status"]!r}')
+            if not ms['links']:
+                raise ValueError(f'Milestone {ms["id"]} must link something openable')
+            check_links(ms['links'], ms['id'])
+    demo_ids = set()
+    for demo in product['acceptance']:
+        if demo['id'] in demo_ids:
+            raise ValueError(f'Duplicate acceptance demo ID: {demo["id"]}')
+        demo_ids.add(demo['id'])
+        if demo['status'] not in PRODUCT_STATES:
+            raise ValueError(f'Demo {demo["id"]} has invalid status {demo["status"]!r}')
+        check_links(demo.get('links', []), demo['id'])
+    for key in ('delivered', 'shelved'):
+        for item in product[key]:
+            check_links(item.get('links', []), key)
+
+
+def text_items(items):
+    rows = ''.join(f'<li>{h(item["text"])}{links(item.get("links", []))}</li>' for item in items)
+    return f'<ul>{rows}</ul>'
+
+
+def product_sections(product):
+    tracks = []
+    for track in product['tracks']:
+        ms = track['milestones']
+        done = sum(1 for m in ms if m['status'] == 'accepted')
+        pct = round(100 * done / len(ms)) if ms else 0
+        if any(m['status'] == 'held' for m in ms):
+            status = 'held'
+        elif done == len(ms):
+            status = 'accepted'
+        elif any(m['status'] in ('active', 'accepted') for m in ms):
+            status = 'active'
+        else:
+            status = 'planned'
+        rows = ''.join(
+            f'<li id="ms-{h(m["id"])}"><div class="ms-head"><strong><span class="id">{h(m["id"])}</span>{h(m["title"])}</strong>'
+            f'{badge(m["status"])}</div><p>{h(m["accept"])}</p>{links(m["links"])}</li>' for m in ms)
+        tracks.append(
+            f'<article class="track-card" id="track-{h(track["id"])}" data-status="{status}"><h3>Track {h(track["id"])} · {h(track["title"])}</h3>'
+            f'<p class="meta">{h(track["summary"])}</p>'
+            f'<p class="meta">Coordinator: {h(track["owner_model"])} · Owns: {h(", ".join(track["owned_paths"]))}</p>'
+            f'<div class="progress"><div class="bar" role="img" aria-label="{done} of {len(ms)} milestones accepted"><span style="width:{pct}%"></span></div>'
+            f'<span class="progress-text">{done} / {len(ms)} accepted</span></div><ul class="ms">{rows}</ul></article>')
+    demos = ''.join(
+        f'<article class="track-card" id="demo-{h(d["id"])}" data-status="{h(d["status"])}"><div class="ms-head"><h3><span class="id">Acceptance demo {h(d["id"])}</span>{h(d["title"])}</h3>'
+        f'{badge(d["status"])}</div><p>{h(d["accept"])}</p>{links(d.get("links", []))}</article>' for d in product['acceptance'])
+    all_ms = [m for t in product['tracks'] for m in t['milestones']]
+    accepted = sum(1 for m in all_ms if m['status'] == 'accepted')
+    return (
+        f'<section class="section" aria-labelledby="tracks"><h2 id="tracks">Product tracks <span class="count">{accepted} of {len(all_ms)} milestones accepted</span></h2>'
+        f'<div class="tracks">{"".join(tracks)}</div></section>\n'
+        f'<section class="section" aria-labelledby="acceptance"><h2 id="acceptance">Acceptance demos</h2><div class="demos">{demos}</div></section>\n'
+        f'<section class="section" aria-labelledby="delivered"><h2 id="delivered">Already delivered <span class="count">reused by 1.0</span></h2>{text_items(product["delivered"])}</section>\n'
+        f'<section class="section" aria-labelledby="shelved"><h2 id="shelved">Shelved and preserved</h2>{text_items(product["shelved"])}</section>\n')
+
+
 def render(data):
+    product = data['product']
+    check_product(product)
     timestamp = datetime.fromisoformat(data['updated_at'])
     if timestamp.utcoffset() is None:
         raise ValueError('updated_at must include a UTC offset')
@@ -260,9 +349,10 @@ def render(data):
     package_ids = {row['id'] for row in data['packages']}
     if len(wave_ids) != len(data['waves']) or len(package_ids) != len(data['packages']) or wave_ids & package_ids:
         raise ValueError('Wave and package IDs must be unique')
-    nav = [('subtasks', 'Unfinished work'), ('current-context', 'Current context'),
-           ('completed', 'Completed work'), ('history', 'Milestones'), ('project-2', 'Project 2')]
-    reserved_ids = {key for key, _ in nav} | {
+    nav = [('tracks', 'Tracks'), ('acceptance', 'Acceptance demos'), ('delivered', 'Delivered'),
+           ('shelved', 'Shelved'), ('maintenance', 'Maintenance'), ('engineering-history', 'Engineering history')]
+    old_nav = ('subtasks', 'current-context', 'completed', 'history', 'project-2', 'legacy-maintenance')
+    reserved_ids = {key for key, _ in nav} | set(old_nav) | {
         'overview', 'current-wave', 'roadmap', 'roadmap-data', 'waves', 'packages', 'research', 'maintenance',
         'completed-subtasks', 'completed-waves', 'completed-packages', 'lane-other',
     } | {f'lane-{index}' for index in range(1, len(SUBTASK_LANES) + 1)}
@@ -320,12 +410,21 @@ def render(data):
                           f'<div class="holds">{holds}</div>{links(data["science_links"])}')
     milestones = disclosure('history', 'Milestone history', f'<ol class="timeline">{"".join(history)}</ol>')
     ownership = disclosure('overview', 'Delivery and ownership',
-                           f'<p>{h(data["overview"])}</p><div class="split"><div><p>{h(data["delivery"])}</p>'
+                           f'<p>{h(data["legacy_header"]["overview"])}</p><div class="split"><div><p>{h(data["delivery"])}</p>'
                            f'{bullets(data["coordination"])}{links(data["references"])}</div>'
                            f'<div><h3>Status legend</h3><dl class="legend">{legend}</dl></div></div>')
-    maintenance = disclosure('maintenance', 'Maintenance',
-                             f'<p>{h(data["maintenance"])}</p><p><a href="roadmap-status.json">Status data</a> · '
-                             f'<a href="handoffs/ROADMAP.md">Maintenance instructions</a></p>')
+    maintenance = (f'<section class="section" aria-labelledby="maintenance"><h2 id="maintenance">Maintenance</h2>'
+                   f'<p>{h(data["maintenance"])}</p><p><a href="roadmap-status.json">Status data</a> · '
+                   f'<a href="handoffs/ROADMAP.md">Maintenance instructions</a></p></section>\n')
+    old_maintenance = disclosure('legacy-maintenance', 'Earlier maintenance note', f'<p>{h(data["legacy_header"]["maintenance"])}</p>')
+    project2 = (f'<section class="section" aria-labelledby="project-2"><h2 id="project-2">Project 2 · Deferred backlog</h2>'
+                f'<p>{h(data["project2"]["summary"])}</p>{bullets(data["project2"]["items"])}{links(data["project2"]["links"])}</section>\n')
+    history_body = ('<p>Historical agent labels (Sol/Astra) refer to the previous Codex environment. Records are preserved unchanged; '
+                    'the Wave 4 lab plans and BIO holds below are shelved by the product plan.</p>'
+                    + queue + context + completed + research + milestones + ownership + old_maintenance + project2)
+    history_all = disclosure('engineering-history', 'Engineering history (Waves 0–5, W4 tasks)', history_body,
+                             f'{len(subtask_rows)} subtasks · historical agent labels (Sol/Astra) refer to the previous Codex environment')
+    product_html = product_sections(product)
     raw = json.dumps(data, ensure_ascii=False, indent=2)
     embedded = raw.replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     navigation = ''.join(f'<a href="#{key}">{label}</a>' for key, label in nav)
@@ -341,15 +440,13 @@ def render(data):
 <a class="skip" href="#roadmap">Skip to roadmap</a>
 <header class="hero"><div class="shell">
 <h1>{h(data['title'])}</h1>
-<p class="hero-status" id="current-wave">{badge(current['status'])}
-<a href="#{quote(current['id'], safe='')}">{h(current['label'])} · {h(current['title'])}</a></p>
+<p class="lede">{h(product['objective'])}</p>
+<p class="plan-link"><a href="{safe_href(product['plan_link']['href'])}">{h(product['plan_link']['label'])}</a></p>
 <p class="updated">Last updated <time datetime="{h(data['updated_at'])}">{h(date_label)}</time> · Source snapshot <code>{h(data['source_revision'])}</code></p>
 </div></header>
 <nav class="jump" aria-label="Roadmap sections"><div class="shell">{navigation}</div></nav>
 <main class="shell" id="roadmap">
-{queue}{context}{completed}{research}{milestones}{ownership}{maintenance}
-<section class="section" aria-labelledby="project-2"><h2 id="project-2">Project 2 · Deferred backlog</h2>
-<p>{h(data['project2']['summary'])}</p>{bullets(data['project2']['items'])}{links(data['project2']['links'])}</section>
+{product_html}{maintenance}{history_all}
 </main>
 <script id="roadmap-data" type="application/json">
 {embedded}
