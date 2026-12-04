@@ -93,7 +93,7 @@ ForcingSeries parse_forcing_csv(const std::string& text, const std::string& labe
   std::string line;
   std::vector<std::string> header;
   std::size_t lineno = 0, row = 0;
-  int c_time = -1, c_t = -1, c_par = -1, c_abs = -1, c_glob = -1, c_co2 = -1;
+  int c_time = -1, c_t = -1, c_par = -1, c_abs = -1, c_glob = -1, c_co2 = -1, c_np = -1;
   double transmission = 0, par_per_j = 2.3;
   std::vector<double> times;
   while (std::getline(in, line)) {
@@ -116,6 +116,7 @@ ForcingSeries parse_forcing_csv(const std::string& text, const std::string& labe
         else if (h == "par_canopy_absorbed_umol_m2_s") c_abs = static_cast<int>(i);
         else if (h == "global_rad_out_w_m2") c_glob = static_cast<int>(i);
         else if (h == "co2_ppm") c_co2 = static_cast<int>(i);
+        else if (h == "n_plants_m2") c_np = static_cast<int>(i);  // optional stem/plant density column [D]
       }
       if (c_time < 0) fail(label, "missing column datetime_local");
       if (c_t < 0) fail(label, "missing column t_canopy_degC (or t_air_degC)");
@@ -148,6 +149,10 @@ ForcingSeries parse_forcing_csv(const std::string& text, const std::string& labe
       // Eq. 9.19 [M02 pp. 252-253]: PAR_Gh = tau_Gh * eta_Glob_PAR * I_Glob
       f.par = transmission * par_per_j *
               parse_number(cells[static_cast<std::size_t>(c_glob)], label, row, "global_rad_out_w_m2");
+    }
+    if (c_np >= 0) {
+      f.n_plants = parse_number(cells[static_cast<std::size_t>(c_np)], label, row, "n_plants_m2");
+      if (f.n_plants < 0) fail(label, "row " + std::to_string(row) + ": negative n_plants_m2");
     }
     if (f.par < 0) fail(label, "row " + std::to_string(row) + ": negative PAR");
     if (f.co2 <= 0) fail(label, "row " + std::to_string(row) + ": co2_ppm must be positive");
