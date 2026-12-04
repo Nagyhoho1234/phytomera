@@ -52,7 +52,35 @@ namespace CropSim.Runtime
             _simulationSidebar.style.maxHeight = StyleKeyword.None;
             _simulationSidebar.style.marginTop = 8; _simulationSidebar.style.marginBottom = 8;
             _shell.Refresh();
+            ShowWelcome();
             UiLocalizer.Start(_root, _language);
+        }
+
+        // ---- first-run welcome ------------------------------------------------
+
+        bool _welcomeChecked, _welcomeOpen;
+        WelcomePanel _welcome;
+
+        /// <summary>Adds the welcome card on top of the shell on the first launch of an interactive session (or with -welcome).</summary>
+        void ShowWelcome()
+        {
+            if (!_welcomeChecked)
+            {
+                _welcomeChecked = true;
+                _welcomeOpen = HasArg("-welcome") || (!Application.isBatchMode && !HasSimulationArguments && !File.Exists(WelcomePanel.FlagPath));
+            }
+            if (!_welcomeOpen) return;
+            _welcome = new WelcomePanel(this, _language);
+            _root.Add(_welcome);
+        }
+
+        internal void CloseWelcome(bool startYieldLesson)
+        {
+            _welcomeOpen = false;
+            _welcome?.RemoveFromHierarchy();
+            _welcome = null;
+            if (!HasArg("-welcome")) WelcomePanel.MarkSeen();
+            if (startYieldLesson) StartLesson("yield-season");
         }
 
         public void SelectProfile(string code)

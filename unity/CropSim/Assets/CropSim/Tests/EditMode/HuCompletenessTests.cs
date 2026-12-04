@@ -22,7 +22,7 @@ namespace CropSim.Tests
             "Runtime/AppShell.cs", "Runtime/ComparisonPanel.cs", "Runtime/OrganInspectorPanel.cs", "Runtime/ScenarioEditorPanel.cs",
             "Runtime/ScenarioEventsPanel.cs", "Runtime/SimulationController.cs", "Runtime/SimulationController.Shell.cs", "Runtime/YieldPanel.cs",
             "Runtime/ResearchPanel.cs", "Runtime/ResearchDraftEditor.cs", "Runtime/ResearchDraftEditor.Rows.cs", "Runtime/ResearchContinuationPanel.cs",
-            "Runtime/ResearchExecutionPanel.cs", "Runtime/ResearchPlantView.cs", "Core/ComparisonModel.cs", "Core/ResearchRun.cs", "Core/ScenarioModel.cs", "Core/ScenarioEvents.cs", "Core/ResearchCheckpoint.cs", "Core/ResearchCheckpointPrefix.cs", "Core/ResearchControlledCatalog.cs", "Core/ResearchExecution.cs", "Core/ResearchExecutionProcess.cs", "Core/ResearchExecutionRuntime.cs", "Core/ResearchExecutionScenario.cs", "Core/ResearchExecutionWindowsProcess.cs"
+            "Runtime/ResearchExecutionPanel.cs", "Runtime/ResearchPlantView.cs", "Core/ComparisonModel.cs", "Core/ComparisonReportWriter.cs", "Core/ResearchRun.cs", "Core/ScenarioModel.cs", "Core/ScenarioEvents.cs", "Core/ResearchCheckpoint.cs", "Core/ResearchCheckpointPrefix.cs", "Core/ResearchControlledCatalog.cs", "Core/ResearchExecution.cs", "Core/ResearchExecutionProcess.cs", "Core/ResearchExecutionRuntime.cs", "Core/ResearchExecutionScenario.cs", "Core/ResearchExecutionWindowsProcess.cs"
         };
         // Not scanned, on purpose: RunData (carries its own en/hu pairs), the report writers (DOCX has its own language path) and the
         // parsers of stored files (ResearchRunImporter, ResearchRunRecords, ResearchScenarioDraft, OrganInspectionModel and similar), whose
