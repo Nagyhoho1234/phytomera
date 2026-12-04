@@ -42,6 +42,11 @@ def load_config(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 
 
+def log_prefix(cfg):
+    """File-name prefix of the A5 logs (default a50; the engineering shakedown uses a5shake)."""
+    return cfg.get("log_prefix", "a50")
+
+
 def config_hash(cfg):
     return T.short_hash({k: v for k, v in cfg.items() if k != "notes"})
 
@@ -106,6 +111,10 @@ class Data:
         self.Xt = self.p4["X"][real_test].reshape(-1, N, 3)
         self.Yt = self.p4["Y"][real_test].reshape(-1, N)
         self.Xs_te, self.Ys_te = s["X"][te_syn], s["Y"][te_syn]
+        cap = cfg.get("synthetic_test_max_clouds")  # optional deterministic cap (evaluation cost); default: all
+        if cap and len(self.Xs_te) > cap:
+            keep = np.linspace(0, len(self.Xs_te) - 1, cap).round().astype(int)
+            self.Xs_te, self.Ys_te = self.Xs_te[keep], self.Ys_te[keep]
         self.Xw = self.Yw = None
         if self.wur is not None:
             self.Xw = self.wur["X"].reshape(-1, N, 3)
@@ -601,12 +610,12 @@ def phase_smoke(cfg, crop, out, log):
     want = [e["exp"] for e in expand_arms(scfg, crop)]
     if sorted(names) != sorted(want):
         problems.append(f"entries {sorted(set(want) ^ set(names))} differ from the arm plan")
-    ev = [json.loads(l) for l in Path(sdir / f"a50_{crop}_run.jsonl").read_text(encoding="utf-8").splitlines()]
+    ev = [json.loads(l) for l in Path(sdir / f"{log_prefix(cfg)}_{crop}_run.jsonl").read_text(encoding="utf-8").splitlines()]
     if not any(e.get("phase") == "resume" for e in ev):
         problems.append("no step-level resume event logged")
     if not any(e.get("phase") == "artifact" and e.get("reused") for e in ev):
         problems.append("pretrain artifact was not reused by a later arm")
-    st = json.loads((sdir / f"a50_{crop}_run.status.json").read_text(encoding="utf-8"))
+    st = json.loads((sdir / f"{log_prefix(cfg)}_{crop}_run.status.json").read_text(encoding="utf-8"))
     if st.get("state") != "done":
         problems.append(f"status.json state {st.get('state')}")
     stats = {}
@@ -650,6 +659,7 @@ def main():
     cfg = load_config(a.config)
     if a.n_points:
         cfg["n_points"] = a.n_points
+    T.set_determinism(bool(cfg.get("deterministic", False)))
     crop = a.crop
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -657,7 +667,7 @@ def main():
     phase = "preflight" if a.preflight else "overfit" if a.overfit else "bench" if a.bench else "smoke" if a.smoke else "run"
     if a5:
         ld = Path(a.log_dir) if a.log_dir else out.parent
-        log = RunLog(ld / f"a50_{crop}_{phase}", stall_s=cfg.get("stall_s", 120))
+        log = RunLog(ld / f"{log_prefix(cfg)}_{crop}_{phase}", stall_s=cfg.get("stall_s", 120))
     else:
         log = RunLog(out)  # legacy: <out>.log as in A4
     dev = T.get_device()

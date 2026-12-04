@@ -1,0 +1,137 @@
+{
+ "notes": "ENGINEERING SHAKEDOWN full step budget, seed 0; v1-model data, not a result",
+ "data_dir": "C:/cropsim_work/a5_shakedown/data",
+ "seeds": [
+  0
+ ],
+ "knn": 16,
+ "batch": 16,
+ "n_points": 4096,
+ "amp": "bf16",
+ "ckpt_every": 200,
+ "stall_s": 120,
+ "time_budget_min": 90,
+ "synthetic_early_max_day": {
+  "tomato": 22,
+  "maize": 20
+ },
+ "real_test_plants": [
+  5,
+  6,
+  7
+ ],
+ "real_train_plants": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "store_cloud_cm": true,
+ "arms": [
+  {
+   "name": "T0",
+   "kind": "trivial"
+  },
+  {
+   "name": "S0",
+   "kind": "synth",
+   "mask": "early",
+   "steps": 800,
+   "lr": 0.002,
+   "plateau": {
+    "every": 100,
+    "patience": 300,
+    "delta": 0.002
+   }
+  },
+  {
+   "name": "R",
+   "kind": "real",
+   "budgets": {
+    "tomato": [
+     "c1",
+     "p1",
+     "p4"
+    ],
+    "maize": [
+     "p1"
+    ]
+   },
+   "steps": 400,
+   "lr": 0.002
+  },
+  {
+   "name": "M",
+   "kind": "mixed",
+   "budgets": [
+    "c1",
+    "p1",
+    "p4"
+   ],
+   "steps": 400,
+   "lr": 0.002,
+   "syn_weight": 0.5,
+   "real_frac": 0.5,
+   "crops": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "F",
+   "kind": "finetune",
+   "budgets": [
+    "p1"
+   ],
+   "init": "S0",
+   "steps": 400,
+   "lr_backbone": 0.0002,
+   "lr_head": 0.001,
+   "pct_start": 0.1,
+   "freeze_bn_frac": 0.25,
+   "crops": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "A-v1",
+   "kind": "synth",
+   "mask": "early",
+   "steps": 800,
+   "lr": 0.002,
+   "synthetic_file": "synthetic_tomato_v1.npz",
+   "crops": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "A-L",
+   "kind": "synth",
+   "mask": "early",
+   "steps": 800,
+   "lr": 0.002,
+   "synthetic_file": "synthetic_tomato_v1L.npz",
+   "crops": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "A-LD",
+   "kind": "synth",
+   "mask": "early",
+   "steps": 800,
+   "lr": 0.002,
+   "synthetic_file": "synthetic_tomato_v1LD.npz",
+   "crops": [
+    "tomato"
+   ]
+  }
+ ],
+ "waive": [
+  "class_histograms"
+ ],
+ "engineering_shakedown": true,
+ "ckpt_dir": "C:/cropsim_work/a5_shakedown/full/ckpt",
+ "log_prefix": "a5shake",
+ "synthetic_test_max_clouds": 512,
+ "deterministic": true
+}
