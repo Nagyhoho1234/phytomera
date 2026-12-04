@@ -17,4 +17,4 @@ params:
   NOTINF: {v: 0.0, unit: "-", conf: D, src: "all rain infiltrates [D]"}
   SSMAX:  {v: 0.0, unit: "cm", conf: D, src: "no surface storage [D]"}
   SSI:    {v: 0.0, unit: "cm", conf: D, src: "no initial surface storage [D]"}
-  WAV:    {v: 24.9301, unit: "cm", conf: M, src: shared-093, page: 9, note: "initial available water = (field capacity - wilting) x 120 cm: soil at field capacity after winter [E]"}
+  WAV:    {v: 24.9301, unit: "cm", conf: E, src: shared-093, page: 9, note: "initial available water = (field capacity - wilting) x 120 cm: soil at field capacity after winter [E]"}

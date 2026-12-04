@@ -172,3 +172,33 @@ def test_hungary_results_complete_and_water_balance_closed():
         if r["mode"] == "wlp_fd":
             # WLP can exceed PP by a fraction of a percent in unstressed years (PCSE case 10: 9750 vs 9714 kg/ha)
             assert float(r["twso_kg_ha"]) <= 1.02 * pp[(r["site"], r["crop"], r["paramset"], r["year"])]
+
+
+def test_train_heldout_site_year_overlap_is_detected_and_disclosed():
+    """Overlap check on the stored case ids (no simulation): Welcker l1/l2 repeat DROPS Gai13/Ner13; 12 potato Tylstrup cases."""
+    import heldout_overlap as ho
+    assert ho.site_year_key("potato", "pot_DITY8101_DITY_19810430_kaptah_rf") == ("DITY", 1981)
+    assert ho.site_year_key("maize", "mz_drops_Gai13W") == ho.site_year_key("maize", "mz_welcker_l1") == "Gai13"
+    rep = json.loads((ROOT / "examples/yield/wofost/calibration/report.json").read_text(encoding="utf-8"))
+    mz = ho.overlap_check("maize", rep["crops"]["maize"]["groups"])
+    assert mz["heldout_welcker"]["hard"] == ["mz_welcker_l1", "mz_welcker_l2"]
+    assert mz["heldout_hu"] == {"hard": [], "soft": []}
+    pt = ho.overlap_check("potato", rep["crops"]["potato"]["groups"])
+    assert len(pt["heldout_cultivar"]["hard"]) == 12 and not pt["heldout_central_eu"]["hard"]
+    # stratified numbers are reproduced from stored rows
+    s = ho.stratified("maize", rep["crops"]["maize"]["groups"])
+    w = s["heldout_welcker"]["both"]["default"]
+    assert (w["all"]["n"], w["no_overlap"]["n"]) == (22, 20)
+    assert round(w["no_overlap"]["bias_pct"], 1) == 1.2 and round(w["no_overlap"]["rrmse_pct"], 1) == 46.7
+    hu = s["heldout_hu"]["pp"]["calibrated"]["all"]
+    assert round(hu["bias_pct"], 1) == 1.8 and round(hu["rrmse_pct"], 1) == 19.7
+    # synthetic case: a held-out id sharing a site-year and mode with a train id must be flagged
+    g = {"train": {"default": [{"id": "mz_drops_Aaa11W", "mode": "pp"}]},
+         "ho": {"default": [{"id": "mz_drops_Aaa11W", "mode": "pp"}, {"id": "mz_drops_Aaa11R", "mode": "wlp_fd"}, {"id": "mz_drops_Bbb11W", "mode": "pp"}]}}
+    assert ho.overlap_check("maize", g)["ho"] == {"hard": ["mz_drops_Aaa11W"], "soft": ["mz_drops_Aaa11R"]}
+
+
+def test_hungarian_soil_wav_is_labelled_estimate():
+    for f in (ROOT / "data/params/yield/wofost/soils/hungary").glob("*.yaml"):
+        wav = [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip().startswith("WAV:")][0]
+        assert "conf: E" in wav, f

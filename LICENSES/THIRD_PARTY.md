@@ -32,6 +32,16 @@ LiDAR work packages); they are listed because they are part of the pinned depend
 DocumentFormat.OpenXml and Framework 3.5.1 (MIT), System.IO.Packaging 8.0.1 (MIT), Newtonsoft.Json for Unity (MIT),
 ffmpeg LGPL build (LGPL-2.1+, separate executable, source offer), Unity packages (Unity Companion License).
 
+## Field datasets used by the C6 calibration (research data, not linked code)
+
+| Dataset | DOI | Licence | Files derived from it |
+|---|---|---|---|
+| DROPS maize network (Millet et al. 2016) | 10.15454/IASSTN | **CC BY-SA 4.0 (share-alike)** | `data/weather/field/maize/mz_drops_*.csv`, `data/weather/field/cases_maize.json`, `data/params/yield/maize/calibrated/*.yaml`, `examples/yield/wofost/calibration/report.json` and `index.html`. Anything derived from these must be distributed under CC BY-SA 4.0 or a compatible licence. |
+| Welcker et al. 2022 maize panel | 10.15454/KLD0GH | CC BY 4.0 | `data/weather/field/maize/mz_welcker_*.csv`, `cases_maize.json`, calibration report |
+| Raymundo et al. 2018 global potato set (CHIP, AgMIP format) | 10.7910/DVN/4KJ5ME | CC0 | `data/weather/field/potato/*`, `cases_potato.json` |
+| Open-Meteo / ERA5 daily weather | n/a | CC BY 4.0 | gap-filling and Hungarian scenario weather |
+| WOFOST_crop_parameters (wofost72 branch) | n/a | EUPL | `data/params/yield/wofost/crop_parameters`, `*/wofost72_*.yaml` |
+
 ## Excluded
 
 GPL code (CPlantBox, HELIOS++ linking, GPL ffmpeg builds in distributions).

@@ -1,5 +1,7 @@
 {
  "format": "cropsim-wofost-field-cases-1",
+ "licence_notice": "Contains data derived from the DROPS maize network (doi:10.15454/IASSTN, Millet et al. 2016), licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Share-alike: derivatives of this file must be distributed under CC BY-SA 4.0 or a compatible licence, with attribution.",
+ "licence": "CC BY-SA 4.0 (DROPS-derived cases); Welcker 2022 cases CC BY 4.0 (doi:10.15454/KLD0GH)",
  "crop": "maize",
  "cases": [
   {

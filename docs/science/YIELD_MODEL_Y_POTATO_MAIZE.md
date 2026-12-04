@@ -172,3 +172,24 @@ Applied under standing rule 6 (choose the more complete solution and record it a
 3. Datasets are data, not articles, so direct download is allowed: PCSE tests and crop parameters (pinned commit), Raymundo 2018, DROPS, Welcker 2022, Open-Meteo/ERA5 daily weather. `pcse` is installed in the project venv as the verification oracle. Papers are retrieved only through NOW.
 4. Soil uses HYPRES texture-class averages [E] until the user registers with ESDAC (optional; does not block).
 5. Split: C6a (standalone engine plus verification) starts now; C6b (3D coupling) waits for E4.
+
+## C6 calibration result and held-out status (revised after the independent review, 2026-12-04)
+
+Full report: `examples/yield/wofost/calibration/index.html`; review: `C6_CALIBRATION_REVIEW.md`. Held-out errors below are bias % / RRMSE % of storage-organ dry matter, stratified by water regime (PP watered, WLP-FD rainfed), from the stored per-case outputs.
+
+| Held-out group (watered, PP) | n (all / no overlap) | Default [M-sw] | Phenology [C] | Phenology + growth [C] |
+|---|---|---|---|---|
+| Maize, Hungarian DROPS | 4 | +66.5 / 68.6 | +54.6 / 57.5 | **+1.8 / 19.7** |
+| Maize, Welcker 2022 | 14 / 12 | +31.7 / 33.2 (no overlap +30.1 / 31.8) | +22.2 / 25.0 (+20.3 / 23.4) | **-19.6 / 22.1** (-20.4 / 23.0) |
+| Potato, central-EU Bintje | 5 | -20.2 / 24.8 | -21.3 / 25.8 | -10.5 / 18.7 |
+| Potato, other cultivars | 11 | +14.5 / 22.1 | +12.0 / 20.2 | +25.2 / 29.8 |
+| **Rainfed (WLP-FD)** | | | | |
+| Maize, Hungarian DROPS | 5 | -38.3 / 80.9 | -32.7 / 80.0 | -63.2 / 82.6 |
+| Maize, non-HU rainfed DROPS | 13 | -30.8 / 67.7 | -38.8 / 61.1 | -59.5 / 72.1 |
+| Maize, Welcker 2022 | 8 | -56.0 / 71.6 | -61.9 / 68.9 | -76.2 / 81.7 |
+
+Conclusion. Under watered conditions the calibration transfers in level for maize (Hungary +1.8 % / 19.7 %, Welcker -19.6 % / 22.1 %); the default over-predicts watered maize by 32 to 67 %. Potato is mixed, and its growth multiplier sits on its bound with no across-site skill. The rainfed failure is attributed to the generic soil assumption [E] (DROPS rainfed runs use the generic medium soil; the Hungarian rainfed cases simulate 0.36 to 1.5 t against 4.6 to 6.6 t observed), not to the growth parameters; that attribution is untested. The earlier statements that "yield calibration does not transfer" and that default growth with [C] phenology is recommended are withdrawn: no change to shipped defaults is claimed.
+
+Held-out validity. Only the default [M-sw] errors are untouched. Phenology [C] was fitted on training data only. The growth variant's 0.7 to 1.3 bounds were set after a wider-grid fit had been scored on all held-out groups, and the earlier recommended set was chosen after seeing held-out results. Welcker l1 and l2 repeat the DROPS training site-years Gaillac 2013 and Nerac 2013, and 12 of 23 potato cultivar-transfer cases (Tylstrup 1981 to 1983) share site-years with training cases; the code check is `research/yield/wofost/heldout_overlap.py`, run by the report builder and covered by a test. The access log records guard-mediated accesses only.
+
+Open items: (1) rainfed site-soil gap: site soils for the DROPS rainfed experiments, then a test on unscored cases; (2) Yang 2004 Lincoln PP check, the clean test of the growth variant (not yet run); (3) LINTUL-POTATO TI diagnostic in the Hungarian potato scenarios (not delivered). Corrections: DROPS station/ERA5 radiation ratio is 0.876 to 1.074 over 18 environments; 22 Welcker environments are scored, not 30. DROPS-derived files carry CC BY-SA 4.0 share-alike notices (`LICENSES/THIRD_PARTY.md`).
