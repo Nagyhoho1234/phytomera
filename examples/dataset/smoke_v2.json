@@ -1,0 +1,24 @@
+{
+  "dataset_version": 2,
+  "name": "cropsim-lidar-smoke-v2",
+  "formats": ["ply"],
+  "workers": 4,
+  "split": {"train": 0.5, "val": 0.25, "test": 0.25, "salt": "cropsim-smoke-v2"},
+  "crops": [
+    {"id": "tomato", "template": "../../data/crops/tomato/tomato.yaml", "paramset": "rx958_managed_reference", "days_since_emergence": [1, 6, 14, 25], "days": [45]},
+    {"id": "maize", "template": "../../data/crops/maize/maize.yaml", "paramset": "modern_hybrid", "days_since_emergence": [1, 8, 15]},
+    {"id": "potato", "template": "../../data/crops/potato/potato.yaml", "paramset": "bintje", "days": [35]}
+  ],
+  "variants": ["B", "S"],
+  "scenarios": [
+    {"id": "baseline", "environment": {"mode": "chamber", "temperature": 20, "par_mj_m2_day": 6, "water_stress": 1, "nitrogen_stress": 1}},
+    {"id": "lowlight", "variants": ["S"], "environment": {"mode": "chamber", "temperature": 20, "par_mj_m2_day": 3, "water_stress": 1, "nitrogen_stress": 1}}
+  ],
+  "seeds": {"start": 1, "count": 2},
+  "scanners": [
+    {"id": "tls", "profile": "tls_field_registered", "part_labels": true, "ground_radius_h": 1.8, "max_points": 100000},
+    {"id": "tri_matched", "profile": "triangulation_pheno4d", "part_labels": true, "spacing_rule": "voxel_fraction",
+     "ground_radius_h": 1.8, "ground_sweep_radius_h": 1.2, "pot_rim_probability": 0.5, "pole_probability": 0.3,
+     "randomise": true, "ray_budget": 2500000, "max_points": 200000}
+  ]
+}

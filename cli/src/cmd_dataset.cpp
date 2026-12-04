@@ -40,10 +40,12 @@ std::string utf8string(const fs::path& p) {
 struct Scenario {
   std::string id;
   Json environment, scenario;
+  std::vector<std::string> variants;  // empty = every variant; else only these (D4: no duplicate clouds)
 };
 struct Crop {
   std::string id, template_path, paramset;
-  std::vector<int> days;
+  std::vector<int> days;                  // days since sowing
+  std::vector<int> days_since_emergence;  // scanned at emergence_day + k (dense early window, D4)
 };
 struct Series {
   size_t index = 0;
@@ -65,6 +67,7 @@ struct Config {
   double train = .7, val = .15, test = .15;
   std::string salt = "cropsim-lidar-v1";
   unsigned workers = 16;
+  bool deduplicate = false;  // D4: drop samples whose cloud bytes equal an earlier sample (default on for version 2)
 };
 
 std::string pad(int v, int width) {
@@ -74,7 +77,10 @@ std::string pad(int v, int width) {
 
 Config parse_config(const Json& doc, const fs::path& base) {
   Config c;
-  if (doc.value("dataset_version", 0) != 1) throw std::invalid_argument("dataset_version must be 1");
+  // Version 2 adds per-scenario variant filters, days_since_emergence and the A5.2/A5.3 scanner keys; a version 1
+  // config is accepted unchanged and produces the same files as before (new scanner keys default to off).
+  const int version = doc.value("dataset_version", 0);
+  if (version != 1 && version != 2) throw std::invalid_argument("dataset_version must be 1 or 2");
   c.name = doc.value("name", c.name);
   if (doc.contains("formats")) c.formats = doc.at("formats").get<std::vector<std::string>>();
   for (const auto& f : c.formats)
@@ -86,13 +92,23 @@ Config parse_config(const Json& doc, const fs::path& base) {
     if (t.is_relative()) t = base / t;
     crop.template_path = utf8string(t.lexically_normal());
     crop.paramset = j.value("paramset", std::string{});
-    crop.days = j.at("days").get<std::vector<int>>();
+    crop.days = j.value("days", std::vector<int>{});
+    if (j.contains("days_since_emergence")) {
+      const auto& e = j.at("days_since_emergence");
+      if (e.is_array()) {
+        crop.days_since_emergence = e.get<std::vector<int>>();
+      } else {
+        for (int k = e.at("from").get<int>(); k <= e.at("to").get<int>(); k += e.value("step", 1)) crop.days_since_emergence.push_back(k);
+      }
+    }
+    if (crop.days.empty() && crop.days_since_emergence.empty())
+      throw std::invalid_argument("crop " + crop.id + ": days or days_since_emergence is required");
     c.crops.push_back(crop);
   }
   if (doc.contains("variants")) c.variants = doc.at("variants").get<std::vector<std::string>>();
   for (const auto& j : doc.at("scenarios"))
     c.scenarios.push_back({j.at("id").get<std::string>(), j.value("environment", Json::object()),
-                           j.value("scenario", Json::object())});
+                           j.value("scenario", Json::object()), j.value("variants", std::vector<std::string>{})});
   const auto& s = doc.at("seeds");
   if (s.is_array()) {
     c.seeds = s.get<std::vector<uint64_t>>();
@@ -114,6 +130,7 @@ Config parse_config(const Json& doc, const fs::path& base) {
   }
   if (std::abs(c.train + c.val + c.test - 1.0) > 1e-9) throw std::invalid_argument("split fractions must sum to 1");
   c.workers = doc.value("workers", c.workers);
+  c.deduplicate = doc.value("deduplicate", version >= 2);
   if (c.crops.empty() || c.scenarios.empty() || c.seeds.empty() || c.scanners.empty() || c.variants.empty())
     throw std::invalid_argument("crops, scenarios, seeds, scanners and variants must be non-empty");
   return c;
@@ -160,7 +177,22 @@ SeriesResult run_series(const Config& cfg, const Series& s, const fs::path& out)
     if (!s.scenario->scenario.empty()) spec["scenario"] = s.scenario->scenario;
     cropsim::sim::Simulation sim(spec);
     std::vector<int> days = s.crop->days;
+    if (!s.crop->days_since_emergence.empty()) {
+      // Find the emergence day of this very run by stepping day by day (run_to is incremental), then add the
+      // requested offsets. A run that never emerges within the safety limit contributes no emergence-relative days.
+      int emergence = 0;
+      for (int day = 1; day <= sim.last_day(); ++day) {
+        sim.run_to(day);
+        if (sim.at(day).emergence_day > 0) {
+          emergence = sim.at(day).emergence_day;
+          break;
+        }
+      }
+      if (emergence > 0)
+        for (int k : s.crop->days_since_emergence) days.push_back(emergence + k);
+    }
     std::sort(days.begin(), days.end());
+    days.erase(std::unique(days.begin(), days.end()), days.end());
     for (int day : days) {
       if (day > sim.last_day()) {
         result.skipped.push_back({{"crop", s.crop->id}, {"variant", s.variant}, {"scenario", s.scenario->id},
@@ -232,7 +264,11 @@ SeriesResult run_series(const Config& cfg, const Series& s, const fs::path& out)
                     {"label_classes", {{"0", "soil"}, {"1", "stem"}, {"2", "leaf"}, {"3", "root"}, {"4", "flower"},
                                        {"5", "fruit"}, {"6", "tuber"}, {"7", "kernel"}, {"8", "ear"}, {"9", "stolon"},
                                        {"10", "seed"}, {"11", "cotyledon"}, {"12", "tassel"}, {"13", "coleoptile"},
-                                       {"14", "inflorescence"}, {"15", "mother_tuber"}}},
+                                       {"14", "inflorescence"}, {"15", "mother_tuber"}, {"16", "petiole"},
+                                       {"17", "rachis"}, {"18", "support_pole"}, {"19", "pot_rim"}}},
+                    {"part_class_note", "16 petiole and 17 rachis keep the leaf organ_id (instance) and appear only when "
+                                        "scan_report.params.part_labels is true (tomato); blades stay 2. 18 support_pole and "
+                                        "19 pot_rim use reserved organ_ids 4000000002 and 4000000001."},
                     {"point_attributes", "x y z (m, Z-up), intensity, organ_id (instance; 0 = soil), organ_class (semantic), day"},
                     {"files", files},
                     {"limits", "Virtual literature-driven plant; not an observation, calibration or yield forecast. "
@@ -286,7 +322,9 @@ int dataset(const cropsim::cli::GlobalOptions& global) {
   std::vector<Series> series;
   for (const auto& crop : cfg.crops)
     for (const auto& variant : cfg.variants)
-      for (const auto& scenario : cfg.scenarios)
+      for (const auto& scenario : cfg.scenarios) {
+        if (!scenario.variants.empty() && std::find(scenario.variants.begin(), scenario.variants.end(), variant) == scenario.variants.end())
+          continue;  // D4: this scenario only differentiates the listed variants
         for (uint64_t seed : cfg.seeds) {
           Series s;
           s.index = series.size();
@@ -297,6 +335,7 @@ int dataset(const cropsim::cli::GlobalOptions& global) {
           s.split = split_of(cfg, seed);
           series.push_back(s);
         }
+      }
   if (args.max_series >= 0 && static_cast<size_t>(args.max_series) < series.size()) series.resize(static_cast<size_t>(args.max_series));
   unsigned workers = args.workers ? args.workers : global.threads ? global.threads : cfg.workers;
   workers = std::clamp(workers, 1u, 16u);
@@ -320,8 +359,9 @@ int dataset(const cropsim::cli::GlobalOptions& global) {
   for (unsigned t = 0; t < workers; ++t) pool.emplace_back(work);
   for (auto& t : pool) t.join();
 
-  Json samples = Json::array(), skipped = Json::array(), failures = Json::array();
-  std::map<std::string, size_t> by_split, by_crop;
+  Json samples = Json::array(), skipped = Json::array(), failures = Json::array(), deduplicated = Json::array();
+  std::map<std::string, std::string> seen;  // content sha256 -> first sample id
+  std::map<std::string, size_t> by_split, by_crop, by_scanner;
   uint64_t points = 0;
   for (size_t i = 0; i < results.size(); ++i) {
     if (!results[i].error.empty()) {
@@ -330,8 +370,22 @@ int dataset(const cropsim::cli::GlobalOptions& global) {
       continue;
     }
     for (auto& s : results[i].samples) {
+      if (cfg.deduplicate) {
+        // D4: identical cloud content (same plant geometry, scanner, day and observation seed in two variants or
+        // scenarios) is kept once, in series order, so the manifest is identical for any worker count.
+        const std::string key = s["files"][0]["sha256"].get<std::string>();
+        const auto first = seen.find(key);
+        if (first != seen.end()) {
+          for (const auto& f : s["files"]) fs::remove(out / utf8path(f["path"].get<std::string>()));
+          fs::remove(out / utf8path(s["json"].get<std::string>()));
+          deduplicated.push_back({{"id", s["id"]}, {"duplicate_of", first->second}, {"sha256", key}});
+          continue;
+        }
+        seen.emplace(key, s["id"].get<std::string>());
+      }
       ++by_split[s["split"].get<std::string>()];
       ++by_crop[s["crop"].get<std::string>()];
+      ++by_scanner[s["scanner"].get<std::string>()];
       points += s["points"].get<uint64_t>();
       samples.push_back(std::move(s));
     }
@@ -348,6 +402,9 @@ int dataset(const cropsim::cli::GlobalOptions& global) {
                 {"total_points", points},
                 {"samples_by_split", by_split},
                 {"samples_by_crop", by_crop},
+                {"samples_by_scanner", by_scanner},
+                {"deduplicated_count", deduplicated.size()},
+                {"deduplicated", deduplicated},
                 {"skipped", skipped},
                 {"failed_series", failures},
                 {"samples", samples}};

@@ -1,6 +1,6 @@
 """Validate a `cropsim dataset` output directory.
 
-usage: python -I -X utf8 validate_dataset.py DATASET_DIR [--min-samples N] [--full-clouds]
+usage: python -I -X utf8 validate_dataset.py DATASET_DIR [--min-samples N] [--full-clouds] [--max-duplicate-rate R]
 
 Checks (exit 1 with a list of failures otherwise):
   * manifest structure, sample count, per-split/per-crop totals
@@ -8,6 +8,9 @@ Checks (exit 1 with a list of failures otherwise):
   * seeds are disjoint across splits and match the documented split rule
   * PLY header/length consistency; with --full-clouds every cloud is read and checked for finite coordinates,
     day equal to the sample day, soil (organ id 0) <=> class 0, and a one-to-one organ id -> class mapping
+  * part classes 16 (petiole) / 17 (rachis) only on tomato clouds with part_labels on, never extra ids; scene
+    classes 18 (support pole) / 19 (pot rim) only on their reserved organ ids; the JSON class histogram equals the PLY
+  * randomisation and spacing records present where the scanner uses them; content-hash duplicate rate (D4)
   * sample JSON carries ground truth, scanner provenance with a flag for every parameter, and seeds
 """
 
@@ -22,6 +25,13 @@ import numpy as np
 
 DTYPE = np.dtype([("x", "<f4"), ("y", "<f4"), ("z", "<f4"), ("i", "<f4"), ("id", "<u4"), ("c", "<u2"), ("d", "<u2")])
 HEADER_END = b"end_header\n"
+# Part classes (A5.2, D1): petiole and rachis triangles of a tomato leaf organ keep the leaf organ id (instance)
+# but carry their own semantic class. Scene classes (A5.3, D5): pot rim and support pole have reserved ids.
+LEAF_CLASS = 2
+PART_CLASSES = {16: "petiole", 17: "rachis"}
+SCENE_CLASSES = {18: "support_pole", 19: "pot_rim"}
+SCENE_IDS = {18: 4000000002, 19: 4000000001}
+KNOWN_CLASSES = set(range(0, 16)) | set(PART_CLASSES) | set(SCENE_CLASSES)
 
 
 def sha(path):
@@ -47,6 +57,7 @@ def main():
     ap.add_argument("dataset")
     ap.add_argument("--min-samples", type=int, default=0)
     ap.add_argument("--full-clouds", action="store_true")
+    ap.add_argument("--max-duplicate-rate", type=float, default=0.01, help="D4: content-hash duplicate rate limit")
     args = ap.parse_args()
     root = Path(args.dataset)
     failures = []
@@ -73,6 +84,8 @@ def main():
     seed_split = {}
     by_crop, by_split, points = Counter(), Counter(), 0
     class_points = Counter()
+    content_hashes = Counter()
+    by_profile = Counter()
     for k, s in enumerate(samples):
         by_crop[s["crop"]] += 1
         by_split[s["split"]] += 1
@@ -93,6 +106,20 @@ def main():
             if key not in truth:
                 fail(f"{s['id']}: JSON lacks {key}")
         report = truth.get("scan_report", {})
+        by_profile[truth.get("scanner", {}).get("profile")] += 1
+        part_labels = bool(report.get("params", {}).get("part_labels", False))
+        for key in ("16", "17", "18", "19"):
+            if key not in truth.get("label_classes", {}):
+                fail(f"{s['id']}: label_classes lacks class {key}")
+        rand = report.get("randomisation")
+        if rand is not None:
+            for key in ("enabled", "draws", "scene"):
+                if key not in rand:
+                    fail(f"{s['id']}: randomisation record lacks {key}")
+            if rand.get("enabled") and not rand.get("draws"):
+                fail(f"{s['id']}: randomisation enabled but no draws recorded")
+        if report.get("params", {}).get("spacing_rule", "fixed") != "fixed" and "spacing" not in report:
+            fail(f"{s['id']}: scale-aware spacing rule without a spacing record")
         missing = set(report.get("params", {})) - set(report.get("provenance", {}))
         if missing:
             fail(f"{s['id']}: parameters without provenance flag: {sorted(missing)[:3]}")
@@ -108,6 +135,7 @@ def main():
             if p.stat().st_size != f["bytes"] or sha(p) != f["sha256"]:
                 fail(f"{s['id']}: hash/size mismatch {f['path']}")
                 continue
+            content_hashes[f["sha256"]] += 1
             if p.suffix == ".ply":
                 try:
                     cloud = read_ply(p)
@@ -124,9 +152,28 @@ def main():
                     soil_ids = cloud["id"] == 0
                     if (cloud["c"][soil_ids] != 0).any() or (cloud["c"][~soil_ids] == 0).any():
                         fail(f"{s['id']}: soil label inconsistent between organ_id and organ_class")
-                    pairs = np.unique(np.stack([cloud["id"], cloud["c"]]), axis=1)
+                    unknown = set(int(c) for c in np.unique(cloud["c"])) - KNOWN_CLASSES
+                    if unknown:
+                        fail(f"{s['id']}: unknown classes {sorted(unknown)}")
+                    # Part classes fold back to leaf for the id -> class check; scene classes use reserved ids.
+                    folded = np.where(np.isin(cloud["c"], list(PART_CLASSES)), LEAF_CLASS, cloud["c"])
+                    pairs = np.unique(np.stack([cloud["id"], folded]), axis=1)
                     if len(np.unique(pairs[0])) != pairs.shape[1]:
                         fail(f"{s['id']}: an organ id carries two classes")
+                    part_mask = np.isin(cloud["c"], list(PART_CLASSES))
+                    if part_mask.any():
+                        if not part_labels:
+                            fail(f"{s['id']}: part classes present although part_labels is off")
+                        if s["crop"] != "tomato":
+                            fail(f"{s['id']}: part classes on a non-tomato crop")
+                    for cls, rid in SCENE_IDS.items():
+                        sel = cloud["c"] == cls
+                        if sel.any() and (cloud["id"][sel] != rid).any():
+                            fail(f"{s['id']}: scene class {cls} with an id other than {rid}")
+                    hist = {str(int(c)): int(n) for c, n in zip(*np.unique(cloud["c"], return_counts=True))}
+                    reported = report.get("points_by_class")
+                    if reported is not None and reported != hist:
+                        fail(f"{s['id']}: points_by_class in the JSON differs from the PLY histogram")
                     for c, n in zip(*np.unique(cloud["c"], return_counts=True)):
                         class_points[int(c)] += int(n)
         if (k + 1) % 2000 == 0:
@@ -136,8 +183,12 @@ def main():
             fail(f"{field} disagrees with samples")
     if manifest["total_points"] != points:
         fail("total_points disagrees with samples")
+    duplicates = sum(n - 1 for n in content_hashes.values() if n > 1)
+    dup_rate = duplicates / max(1, sum(content_hashes.values()))
+    if dup_rate > args.max_duplicate_rate:
+        fail(f"content-hash duplicate rate {dup_rate:.4f} exceeds {args.max_duplicate_rate}")
     summary = {"samples": len(samples), "by_crop": dict(by_crop), "by_split": dict(by_split), "total_points": points,
-               "seeds": len(seed_split), "skipped_days": len(manifest.get("skipped", [])), "failures": len(failures)}
+               "seeds": len(seed_split), "by_profile": dict(by_profile), "duplicate_rate": dup_rate, "skipped_days": len(manifest.get("skipped", [])), "failures": len(failures)}
     if class_points:
         summary["points_by_class"] = dict(sorted(class_points.items()))
     print(json.dumps(summary))

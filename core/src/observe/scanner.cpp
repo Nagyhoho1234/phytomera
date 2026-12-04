@@ -58,9 +58,12 @@ class Bvh {
     return {at(m.indices[3 * p]), at(m.indices[3 * p + 1]), at(m.indices[3 * p + 2])};
   }
 
+  std::vector<uint16_t> part_;  // per-triangle part class (0 = organ class); empty when part labels are off
+
  public:
-  explicit Bvh(const sim::Mesh& mesh)
-      : mesh_(mesh), index_(mesh.indices.size() / 3, [&](std::size_t i) { return triangle(mesh, i); }) {}
+  explicit Bvh(const sim::Mesh& mesh, std::vector<uint16_t> part = {})
+      : mesh_(mesh), index_(mesh.indices.size() / 3, [&](std::size_t i) { return triangle(mesh, i); }),
+        part_(std::move(part)) {}
   Hit cast(Vec origin, Vec dir, double maximum) const {
     Hit best;
     double nearest = maximum;
@@ -81,6 +84,7 @@ class Bvh {
     best.organ = mesh_.vertices.at(mesh_.indices[3 * best_id]).organ_id;
     const auto found = mesh_.organ_classes.find(best.organ);
     best.cls = found == mesh_.organ_classes.end() ? 0 : found->second;
+    if (!part_.empty() && part_[best_id] != 0) best.cls = part_[best_id];  // petiole / rachis keep the leaf organ id
     const auto tri = triangle(mesh_, best_id);
     best.normal = norm(cross(sub(tri[1], tri[0]), sub(tri[2], tri[0])));
     return best;
@@ -226,18 +230,107 @@ struct View {
   size_t begin = 0, end = 0;
 };
 
-// Mesh copy with an opaque soil disc (organ id 0, class 0).
-sim::Mesh with_ground(const sim::Mesh& mesh, double z, double cx, double cy, double radius) {
-  sim::Mesh m = mesh;
-  // Triangles entirely below the soil surface (roots) are hidden by the opaque ground.
-  m.indices.clear();
-  for (size_t i = 0; i + 2 < mesh.indices.size(); i += 3) {
-    const auto& a = mesh.vertices[mesh.indices[i]];
-    const auto& b = mesh.vertices[mesh.indices[i + 1]];
-    const auto& c = mesh.vertices[mesh.indices[i + 2]];
-    if (a.z < z - 1e-6 && b.z < z - 1e-6 && c.z < z - 1e-6) continue;
-    m.indices.insert(m.indices.end(), {mesh.indices[i], mesh.indices[i + 1], mesh.indices[i + 2]});
+// Scene objects added around the plant (A5.3, D5). Reserved organ ids sit above any plant organ id; their classes are
+// 18 (support pole) and 19 (pot rim), registered in Mesh::organ_classes so every consumer reads them as ordinary organs.
+constexpr uint32_t pot_rim_id = 4000000001u, pole_id = 4000000002u;
+constexpr uint16_t pot_rim_class = 19, pole_class = 18;
+
+void scene_vertex(sim::Mesh& m, double x, double y, double z, double nx, double ny, double nz, uint32_t color, uint32_t id) {
+  m.vertices.push_back({static_cast<float>(x), static_cast<float>(y), static_cast<float>(z), static_cast<float>(nx),
+                        static_cast<float>(ny), static_cast<float>(nz), color, id});
+}
+// Thin open cylinder wall from z0 to z1 plus a flat annulus on top (pot rim); two-sided through the ray test.
+void add_pot_rim(sim::Mesh& m, double cx, double cy, double z0, double radius, double wall_h, double rim_w) {
+  constexpr int seg = 64;
+  const uint32_t color = 0xff5a6f8c;
+  const auto base = static_cast<uint32_t>(m.vertices.size());
+  for (int i = 0; i < seg; ++i) {
+    const double a = 2 * pi * i / seg, c = std::cos(a), s = std::sin(a);
+    scene_vertex(m, cx + radius * c, cy + radius * s, z0, c, s, 0, color, pot_rim_id);                       // 4 i + 0 wall bottom
+    scene_vertex(m, cx + radius * c, cy + radius * s, z0 + wall_h, c, s, 0, color, pot_rim_id);              // 4 i + 1 wall top
+    scene_vertex(m, cx + (radius + rim_w) * c, cy + (radius + rim_w) * s, z0 + wall_h, 0, 0, 1, color, pot_rim_id);  // 4 i + 2
+    scene_vertex(m, cx + (radius + rim_w) * c, cy + (radius + rim_w) * s, z0, c, s, 0, color, pot_rim_id);   // 4 i + 3
   }
+  for (int i = 0; i < seg; ++i) {
+    const uint32_t a = base + 4 * static_cast<uint32_t>(i), b = base + 4 * static_cast<uint32_t>((i + 1) % seg);
+    m.indices.insert(m.indices.end(), {a, a + 1, b + 1, a, b + 1, b});          // inner wall
+    m.indices.insert(m.indices.end(), {a + 1, a + 2, b + 2, a + 1, b + 2, b + 1});  // top annulus
+    m.indices.insert(m.indices.end(), {a + 2, a + 3, b + 3, a + 2, b + 3, b + 2});  // outer wall
+  }
+  m.organ_classes[pot_rim_id] = pot_rim_class;
+}
+// Vertical round stake.
+void add_pole(sim::Mesh& m, double x, double y, double z0, double height, double radius) {
+  constexpr int seg = 12;
+  const uint32_t color = 0xff3c8f4a;
+  const auto base = static_cast<uint32_t>(m.vertices.size());
+  for (int i = 0; i < seg; ++i) {
+    const double a = 2 * pi * i / seg, c = std::cos(a), s = std::sin(a);
+    scene_vertex(m, x + radius * c, y + radius * s, z0, c, s, 0, color, pole_id);
+    scene_vertex(m, x + radius * c, y + radius * s, z0 + height, c, s, 0, color, pole_id);
+  }
+  for (int i = 0; i < seg; ++i) {
+    const uint32_t a = base + 2 * static_cast<uint32_t>(i), b = base + 2 * static_cast<uint32_t>((i + 1) % seg);
+    m.indices.insert(m.indices.end(), {a, b, a + 1, b, b + 1, a + 1});
+  }
+  scene_vertex(m, x, y, z0 + height, 0, 0, 1, color, pole_id);
+  const auto cap = static_cast<uint32_t>(m.vertices.size() - 1);
+  for (int i = 0; i < seg; ++i)
+    m.indices.insert(m.indices.end(), {cap, base + 2 * static_cast<uint32_t>(i) + 1, base + 2 * static_cast<uint32_t>((i + 1) % seg) + 1});
+  m.organ_classes[pole_id] = pole_class;
+}
+
+void add_soil_disc(sim::Mesh& m, double z, double cx, double cy, double radius);
+
+struct SceneSpec {
+  bool ground = true;
+  double z = 0, cx = 0, cy = 0, ground_r = 0;
+  bool rim = false;
+  double rim_radius = 0, rim_wall = 0, rim_width = 0;
+  bool pole = false;
+  double pole_x = 0, pole_y = 0, pole_h = 0, pole_r = 0;
+};
+struct Scene {
+  sim::Mesh mesh;
+  std::vector<uint16_t> part;  // per-triangle part class; empty when part labels are off
+};
+
+// Mesh copy with an opaque soil disc (organ id 0, class 0), optional pot rim and support pole.
+Scene build_scene(const sim::Mesh& mesh, const SceneSpec& spec, bool part_labels) {
+  Scene scene;
+  sim::Mesh& m = scene.mesh;
+  m = mesh;
+  m.part_spans.clear();
+  std::vector<uint16_t> source_part;
+  if (part_labels) {
+    source_part.assign(mesh.indices.size() / 3, 0);
+    for (const auto& span : mesh.part_spans)
+      for (uint32_t t = span.first_triangle; t < span.first_triangle + span.triangle_count && t < source_part.size(); ++t)
+        source_part[t] = span.part;
+  }
+  const double z = spec.z;
+  if (spec.ground) {
+    // Triangles entirely below the soil surface (roots) are hidden by the opaque ground.
+    m.indices.clear();
+    for (size_t i = 0; i + 2 < mesh.indices.size(); i += 3) {
+      const auto& a = mesh.vertices[mesh.indices[i]];
+      const auto& b = mesh.vertices[mesh.indices[i + 1]];
+      const auto& c = mesh.vertices[mesh.indices[i + 2]];
+      if (a.z < z - 1e-6 && b.z < z - 1e-6 && c.z < z - 1e-6) continue;
+      m.indices.insert(m.indices.end(), {mesh.indices[i], mesh.indices[i + 1], mesh.indices[i + 2]});
+      if (part_labels) scene.part.push_back(source_part[i / 3]);
+    }
+  } else if (part_labels) {
+    scene.part = source_part;
+  }
+  if (spec.ground) add_soil_disc(m, z, spec.cx, spec.cy, spec.ground_r);
+  if (spec.rim) add_pot_rim(m, spec.cx, spec.cy, z, spec.rim_radius, spec.rim_wall, spec.rim_width);
+  if (spec.pole) add_pole(m, spec.pole_x, spec.pole_y, z, spec.pole_h, spec.pole_r);
+  if (part_labels) scene.part.resize(m.indices.size() / 3, 0);
+  return scene;
+}
+
+void add_soil_disc(sim::Mesh& m, double z, double cx, double cy, double radius) {
   const auto base = static_cast<uint32_t>(m.vertices.size());
   constexpr int seg = 48;
   m.vertices.push_back({static_cast<float>(cx), static_cast<float>(cy), static_cast<float>(z), 0, 0, 1, 0xff4a5a6b, 0});
@@ -247,7 +340,6 @@ sim::Mesh with_ground(const sim::Mesh& mesh, double z, double cx, double cy, dou
                           static_cast<float>(z), 0, 0, 1, 0xff4a5a6b, 0});
   }
   for (int i = 0; i < seg; ++i) m.indices.insert(m.indices.end(), {base, base + 1 + static_cast<uint32_t>(i), base + 1 + static_cast<uint32_t>((i + 1) % seg)});
-  return m;
 }
 
 struct Stats {
@@ -391,7 +483,7 @@ void grid_views(Observer& obs, const Params& p, const Json& params, Vec center, 
 // the plant envelope (per height band) at the stand-off; each profile is a fan of rays in the vertical
 // plane spanning profile_width at the stand-off (light-section geometry).
 void sweep_views(Observer& obs, const Params& p, const sim::Mesh& mesh, Vec center, double zmin, double zmax, uint64_t seed,
-                 std::vector<sim::Point>& points, std::vector<View>& views) {
+                 double soil_radius, std::vector<sim::Point>& points, std::vector<View>& views) {
   const double stand = p.num("stand_off_m"), width = p.num("profile_width_m"), pstep = p.num("profile_spacing_m"),
                lstep = p.num("line_spacing_m"), overlap = p.num("band_overlap"), reach = p.num("reach_m"),
                jitter = p.num("spacing_jitter");
@@ -459,6 +551,29 @@ void sweep_views(Observer& obs, const Params& p, const sim::Mesh& mesh, Vec cent
     view.end = points.size();
     views.push_back(view);
     ++pass_index;
+  }
+  // Soil pass (A5.3, D5): top-down profiles on concentric rings out to soil_radius, so the soil patch extends past the
+  // plant footprint. Sensor height is the stand-off above the soil plane; the line fan runs along the radius.
+  if (soil_radius > 0) {
+    View view;
+    view.begin = points.size();
+    const int rings = std::max(1, static_cast<int>(std::ceil(soil_radius / band_h)));
+    for (int k = 0; k < rings; ++k) {
+      const double rho = std::min(soil_radius, (k + .5) * band_h);
+      const int steps = std::max(8, static_cast<int>(std::ceil(2 * pi * rho / pstep)));
+      for (int s = 0; s < steps; ++s) {
+        double theta = -pi + 2 * pi * (s + (jitter > 0 ? jitter * (unit(seed, 121, static_cast<uint64_t>(k) * 7919ull + static_cast<uint64_t>(s)) - .5) : 0)) / steps;
+        theta = std::clamp(theta, -pi, pi - 1e-9);
+        const Vec radial{std::cos(theta), std::sin(theta), 0};
+        const Vec origin = plus(center, plus(mul(radial, rho), {0, 0, zmin + stand - center.z}));
+        for (int m = -half_lines; m <= half_lines; ++m) {
+          const Vec dir = plus(Vec{0, 0, -stand}, mul(radial, m * lstep));
+          obs.emit(origin, dir, stand + reach + std::abs(m * lstep), points);
+        }
+      }
+    }
+    view.end = points.size();
+    views.push_back(view);
   }
 }
 
@@ -541,6 +656,49 @@ Json register_views(std::vector<sim::Point>& points, std::vector<View>& views, c
   }
   return report;
 }
+// Scale-aware sampling rule (A5.3, D3), applied to the sweep or grid spacing when `spacing_rule` is voxel_fraction:
+//   spacing = max(spacing_fraction x spacing_voxel_normalised x spacing_crop_radius_h x H, sensor floor)
+// with H the above-ground plant height of the scanned mesh. With the defaults 0.5 x 0.012 x 1.2 this is 0.0072 H.
+// Rationale: the consumer of a cloud works on a voxel grid of edge v (here v = 0.012 normalised units, 1 unit =
+// spacing_crop_radius_h plant heights, the segmentation harness' voxel size); sampling the surface at half the voxel
+// edge guarantees at least two returns across every cell crossed by a surface (Nyquist-Shannon criterion), so the voxel
+// occupancy is not limited by scan-line striping. The factor 0.5 is [E] (sampling theory, no mapped sensor paper
+// states it). The floor is the real sensor's own along-line resolution (P01 p6). The rule is a function of plant
+// height only. It is never fitted to Pheno4D or TomatoWUR statistics.
+double lerp(double a, double b, double t) {
+  return a + (b - a) * t;
+}
+std::pair<double, double> range_of(const Json& params, const char* key) {
+  const auto v = params.at(key).get<std::vector<double>>();
+  if (v.size() != 2 || !(v[0] <= v[1])) throw std::invalid_argument(std::string(key) + " must be [low, high] with low <= high");
+  return {v[0], v[1]};
+}
+// Draw ranges [D]; log-uniform for multiplicative scales so a factor and its inverse are equally likely.
+double log_uniform(uint64_t seed, uint64_t stream, std::pair<double, double> r) {
+  if (r.first <= 0) throw std::invalid_argument("scale ranges must be positive");
+  return std::exp(lerp(std::log(r.first), std::log(r.second), unit(seed, stream, 0)));
+}
+
+// Estimated ray count of a configuration; used only by the optional ray budget.
+double estimated_rays(const Json& eff, double height, double plant_r, double radius, double ground_sweep_r) {
+  const std::string type = eff.at("type").get<std::string>();
+  if (type == "grid") {
+    const double step = eff.at("angular_step_deg").get<double>() * pi / 180;
+    double dist = eff.at("view_distance_m").get<double>();
+    if (dist <= 0) dist = std::max(1.0, 2.5 * radius);
+    const double fov = 2 * std::atan(radius * 1.05 / std::max(dist, radius * 1.01));
+    const double n = fov / step + 1;
+    return n * n * eff.at("view_count").get<double>();
+  }
+  const double width = eff.at("profile_width_m").get<double>(), band_h = width * (1 - eff.at("band_overlap").get<double>()),
+               ps = eff.at("profile_spacing_m").get<double>(), ls = eff.at("line_spacing_m").get<double>();
+  const double bands = std::max(1.0, std::ceil(height / band_h));
+  const double steps = std::max(8.0, 2 * pi * std::max(plant_r, .02) / ps), lines = 2 * std::floor(width / 2 / ls) + 1;
+  double rays = static_cast<double>(eff.at("elevations_deg").size() * eff.at("depth_levels").size()) * bands * steps * lines;
+  // Soil pass: sum over rings of (2 pi rho / ps) profiles x lines per profile = pi R^2 lines / (ps band_h).
+  if (ground_sweep_r > 0) rays += pi * ground_sweep_r * ground_sweep_r * lines / (ps * band_h);
+  return rays;
+}
 }  // namespace
 
 ScanResult scan(const sim::Mesh& mesh, const Json& scanner, int day, uint64_t seed) {
@@ -552,7 +710,6 @@ ScanResult scan(const sim::Mesh& mesh, const Json& scanner, int day, uint64_t se
     seed = option.get<uint64_t>();
   }
   const Json& params = resolved.at("params");
-  const Params p{params};
   ScanResult result;
   Json report{{"profile", resolved.at("profile")}, {"params", params}, {"provenance", resolved.at("provenance")},
               {"simulated_data", true}, {"effective_observation_seed", seed}};
@@ -577,20 +734,171 @@ ScanResult scan(const sim::Mesh& mesh, const Json& scanner, int day, uint64_t se
   const Vec center = mul(plus(lo, hi), .5);
   const double radius = std::max(.05, .5 * len(sub(hi, lo)));
   const double plant_r = std::max(hi.x - lo.x, hi.y - lo.y) * .5;
-  const bool ground = p.flag("ground_plane");
-  double ground_r = p.num("ground_radius_m");
-  if (ground_r <= 0) ground_r = std::max(.12, plant_r);
-  const sim::Mesh scene = ground ? with_ground(mesh, lo.z, center.x, center.y, ground_r) : mesh;
-  const Bvh bvh(scene);
+  const double height = std::max(hi.z - lo.z, 1e-3);
+
+  // Effective parameters: profile values after randomisation (D6) and the sampling rule (D3).
+  Json eff = params;
+  const std::string type = params.at("type").get<std::string>();
+  const bool user_positions = params.contains("positions");
+  Json draws = Json::object(), scene_record = Json::object();
+  double spacing_scale = 1;
+  const bool randomise = params.at("randomise").get<bool>();
+  if (randomise) {
+    spacing_scale = log_uniform(seed, 201, range_of(params, "randomise_spacing_scale"));
+    const double noise_scale = log_uniform(seed, 202, range_of(params, "randomise_range_noise_scale"));
+    const double pose_scale = log_uniform(seed, 203, range_of(params, "randomise_pose_scale"));
+    const auto drop = range_of(params, "randomise_dropout"), gs = range_of(params, "randomise_grazing_start_deg"),
+               ge = range_of(params, "randomise_grazing_end_deg"), views = range_of(params, "randomise_views");
+    const double dropout = lerp(drop.first, drop.second, unit(seed, 204, 0));
+    const double grazing_start = lerp(gs.first, gs.second, unit(seed, 205, 0));
+    const double grazing_end = std::max(lerp(ge.first, ge.second, unit(seed, 206, 0)), grazing_start + 1.0);
+    const int view_count = static_cast<int>(views.first) +
+                           std::min(static_cast<int>(views.second - views.first),
+                                    static_cast<int>(std::floor(unit(seed, 207, 0) * (views.second - views.first + 1))));
+    eff["range_noise_m"] = params.at("range_noise_m").get<double>() * noise_scale;
+    eff["pose_error_translation_m"] = params.at("pose_error_translation_m").get<double>() * pose_scale;
+    eff["pose_error_rotation_deg"] = params.at("pose_error_rotation_deg").get<double>() * pose_scale;
+    eff["dropout"] = dropout;
+    eff["grazing_start_deg"] = grazing_start;
+    eff["grazing_end_deg"] = grazing_end;
+    draws = {{"spacing_scale", spacing_scale}, {"range_noise_scale", noise_scale}, {"pose_error_scale", pose_scale},
+             {"dropout", dropout}, {"grazing_start_deg", grazing_start}, {"grazing_end_deg", grazing_end},
+             {"view_count", view_count}};
+    if (!user_positions) {
+      if (type == "grid") {
+        eff["view_count"] = view_count;
+      } else {
+        // Sweep passes: view_count elevations evenly spaced between 0 and 80 degrees.
+        Json elevations = Json::array();
+        for (int i = 0; i < view_count; ++i) elevations.push_back(view_count > 1 ? 80.0 * i / (view_count - 1) : 0.0);
+        eff["elevations_deg"] = elevations;
+      }
+    }
+  }
+  Json spacing{{"rule", params.at("spacing_rule")}, {"plant_height_m", height}, {"spacing_scale", spacing_scale}};
+  const std::string rule = params.at("spacing_rule").get<std::string>();
+  if (rule != "fixed" && rule != "voxel_fraction") throw std::invalid_argument("spacing_rule must be fixed or voxel_fraction");
+  double dist = 0;
+  if (type == "grid") {
+    dist = eff.at("view_distance_m").get<double>();
+    if (dist <= 0) dist = std::max(1.0, 2.5 * radius);
+  }
+  double base = 0;  // base spacing in metres before the randomisation scale
+  if (rule == "voxel_fraction") {
+    base = params.at("spacing_fraction").get<double>() * params.at("spacing_voxel_normalised").get<double>() *
+           params.at("spacing_crop_radius_h").get<double>() * height;
+    spacing["rule_spacing_m"] = base;
+    if (type == "grid") {
+      const double floor_deg = params.at("angular_step_min_deg").get<double>();
+      base = std::max(base / dist * 180 / pi, floor_deg);  // grid: degrees
+    } else {
+      base = std::max(base, params.at("spacing_min_m").get<double>());
+    }
+  } else {
+    base = type == "grid" ? params.at("angular_step_deg").get<double>() : params.at("profile_spacing_m").get<double>();
+  }
+  const double line_base = (rule == "voxel_fraction" && type != "grid") ? base : params.at("line_spacing_m").get<double>();
+  double ground_sweep_r = params.at("ground_sweep_radius_h").get<double>() * height;
+  if (type == "grid") ground_sweep_r = 0;
+  auto apply_spacing = [&](double factor) {
+    if (type == "grid") {
+      eff["angular_step_deg"] = base * spacing_scale * factor;
+    } else {
+      eff["profile_spacing_m"] = base * spacing_scale * factor;
+      eff["line_spacing_m"] = line_base * spacing_scale * factor;
+    }
+  };
+  apply_spacing(1.0);
+  double budget_factor = 1.0;
+  const double budget = params.at("ray_budget").get<double>();
+  if (budget > 0) {
+    // Optional safety: coarsen both spacings uniformly until the estimated ray count fits the budget.
+    const double rays = estimated_rays(eff, height, plant_r, radius, ground_sweep_r);
+    if (rays > budget) {
+      budget_factor = std::sqrt(rays / budget);
+      apply_spacing(budget_factor);
+    }
+    spacing["estimated_rays"] = estimated_rays(eff, height, plant_r, radius, ground_sweep_r);
+  }
+  spacing["budget_coarsening_factor"] = budget_factor;
+  if (type == "grid")
+    spacing["angular_step_deg"] = eff.at("angular_step_deg");
+  else {
+    spacing["profile_spacing_m"] = eff.at("profile_spacing_m");
+    spacing["line_spacing_m"] = eff.at("line_spacing_m");
+  }
+
+  // Scene (D5): soil extent, pot rim and support pole, with recorded draws.
+  SceneSpec spec;
+  spec.ground = params.at("ground_plane").get<bool>();
+  spec.z = lo.z;
+  spec.cx = center.x;
+  spec.cy = center.y;
+  double ground_r = params.at("ground_radius_m").get<double>();
+  if (ground_r <= 0) {
+    ground_r = std::max(.12, plant_r);
+    const double h_factor = params.at("ground_radius_h").get<double>();
+    if (h_factor > 0) ground_r = std::max(ground_r, h_factor * height);
+  }
+  spec.ground_r = ground_r;
+  scene_record["soil_radius_m"] = spec.ground ? Json(ground_r) : Json(nullptr);
+  scene_record["soil_sweep_radius_m"] = ground_sweep_r;
+  const double rim_p = params.at("pot_rim_probability").get<double>(), pole_p = params.at("pole_probability").get<double>();
+  Json rim_rec{{"probability", rim_p}, {"present", false}}, pole_rec{{"probability", pole_p}, {"present", false}};
+  if (rim_p > 0) {
+    const auto r = range_of(params, "pot_rim_radius_m");
+    const double u_present = unit(seed, 210, 0), radius_m = lerp(r.first, r.second, unit(seed, 211, 0));
+    rim_rec["draw"] = u_present;
+    rim_rec["radius_m"] = radius_m;
+    if (u_present < rim_p && spec.ground) {
+      spec.rim = true;
+      spec.rim_radius = radius_m;
+      spec.rim_wall = params.at("pot_rim_wall_height_m").get<double>();
+      spec.rim_width = params.at("pot_rim_width_m").get<double>();
+      rim_rec["present"] = true;
+      rim_rec["wall_height_m"] = spec.rim_wall;
+      rim_rec["width_m"] = spec.rim_width;
+    }
+  }
+  if (pole_p > 0) {
+    const auto r = range_of(params, "pole_offset_m");
+    const double u_present = unit(seed, 212, 0), offset = lerp(r.first, r.second, unit(seed, 213, 0)),
+                 azimuth = 2 * pi * unit(seed, 214, 0);
+    pole_rec["draw"] = u_present;
+    pole_rec["offset_m"] = offset;
+    pole_rec["azimuth_deg"] = azimuth * 180 / pi;
+    if (u_present < pole_p) {
+      spec.pole = true;
+      spec.pole_x = center.x + offset * std::cos(azimuth);
+      spec.pole_y = center.y + offset * std::sin(azimuth);
+      spec.pole_r = params.at("pole_radius_m").get<double>();
+      spec.pole_h = std::max(params.at("pole_height_h").get<double>() * height, .05);
+      pole_rec["present"] = true;
+      pole_rec["radius_m"] = spec.pole_r;
+      pole_rec["height_m"] = spec.pole_h;
+    }
+  }
+  scene_record["pot_rim"] = rim_rec;
+  scene_record["pole"] = pole_rec;
+
+  const bool part_labels = params.at("part_labels").get<bool>();
+  const Scene scene = build_scene(mesh, spec, part_labels);
+  const Bvh bvh(scene.mesh, scene.part);
+  const Params p{eff};
   Observer obs(bvh, p, seed, day);
   std::vector<View> views;
-  const std::string type = params.at("type").get<std::string>();
   if (type == "grid")
-    grid_views(obs, p, params, center, radius, result.points, views);
+    grid_views(obs, p, eff, center, radius, result.points, views);
   else if (type == "profile_sweep")
-    sweep_views(obs, p, mesh, center, lo.z, hi.z, seed, result.points, views);
+    sweep_views(obs, p, mesh, center, lo.z, hi.z, seed, spec.ground ? ground_sweep_r : 0.0, result.points, views);
   else
     throw std::invalid_argument("unknown scanner type: " + type);
+  Json effective = Json::object();
+  for (const auto& [key, value] : eff.items())
+    if (!params.contains(key) || params.at(key) != value) effective[key] = value;
+  report["effective_params"] = effective;
+  report["spacing"] = spacing;
+  report["randomisation"] = {{"enabled", randomise}, {"seed", seed}, {"draws", draws}, {"scene", scene_record}};
   report["views"] = views.size();
   report["rays"] = obs.stats.rays;
   report["returns_before_registration"] = result.points.size();

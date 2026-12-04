@@ -102,6 +102,10 @@ if(_py AND EXISTS "${_py}")
   add_test(NAME cli.dataset_smoke COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/dataset_cli.py"
     "$<TARGET_FILE:cropsim>" "${CMAKE_SOURCE_DIR}/examples/dataset/smoke.json")
   set_tests_properties(cli.dataset_smoke PROPERTIES LABELS "unit" TIMEOUT 600)
+  add_test(NAME cli.dataset_smoke_v2 COMMAND "${_py}" -I "${CMAKE_CURRENT_SOURCE_DIR}/capi/dataset_v2_cli.py"
+    "$<TARGET_FILE:cropsim>" "${CMAKE_SOURCE_DIR}/examples/dataset/smoke_v2.json"
+    "${CMAKE_SOURCE_DIR}/tools/dataset/validate_dataset.py")
+  set_tests_properties(cli.dataset_smoke_v2 PROPERTIES LABELS "unit" TIMEOUT 1800)
 endif()
 
 # CLI smoke tests.
