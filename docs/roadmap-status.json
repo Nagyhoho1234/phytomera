@@ -82,7 +82,7 @@
                         "status": "active",
                         "accept": "Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.",
                         "depends_on": ["A3"],
-                        "blockers": [],
+                        "blockers": [{"text": "First run done (3 seeds, tomato+maize; branch agent-a2de1b96, 74288f1): synthetic pretraining gives no gain over real-only on tomato (0.87 vs 0.87 mIoU, n=3), maize ~0.997 suspicious. Improvement plan + training pre-debug protocol in progress (Opus).", "kind": "technical", "since": "2026-12-04"}],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -369,7 +369,7 @@
                     {
                         "id": "E1",
                         "title": "Sourced plausibility benchmarks as tests",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "About 30 literature-sourced checks (height, leaf area, leaf number, biomass, light/temperature response, no frozen growth) run for all crops; current failures reported, not hidden.",
                         "depends_on": [],
                         "blockers": [],
@@ -383,7 +383,7 @@
                     {
                         "id": "E2",
                         "title": "Reduced dry-matter model S v2",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Gradual seed-reserve release, no double respiration, sink-strength allocation, source-dependent fruit set, carbon-driven leaf area; v1 kept for old runs; benchmarks pass for S.",
                         "depends_on": ["E1"],
                         "blockers": [],
@@ -397,7 +397,7 @@
                     {
                         "id": "E3",
                         "title": "Architecture growth fixes",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Gradual internode/stem/root elongation, first-leaf delay, potato multi-stem height, thermal-time leaf lifespan; seedling trajectory within benchmark; anchors preserved.",
                         "depends_on": ["E1"],
                         "blockers": [],
@@ -411,7 +411,7 @@
                     {
                         "id": "E4",
                         "title": "Deliberate re-baseline",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "New golden hashes recorded with a change log; dataset, lessons and app packages regenerated from the fixed models; W4 kernels unchanged.",
                         "depends_on": ["E2", "E3"],
                         "blockers": [],
