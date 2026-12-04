@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Phytomera (CropSim): a literature-driven functional-structural crop plant simulator with yield models and synthetic labelled LiDAR"
+version: 1.0.0
+date-released: 2026-12-04
+license: Apache-2.0
+authors:
+  - family-names: "Fehér"
+    given-names: "Zsolt Zoltán"
+    orcid: "https://orcid.org/0009-0007-6659-4197"
+repository-code: "https://github.com/Nagyhoho1234/phytomera"
+keywords:
+  - functional-structural plant model
+  - crop model
+  - tomato
+  - maize
+  - potato
+  - WOFOST
+  - LiDAR
+  - synthetic point cloud
+  - plant phenotyping
+abstract: >-
+  Phytomera (application name CropSim) simulates a single crop plant (tomato,
+  maize, potato) from seed to maturity with a daily time step and organ-level
+  3D geometry. Every parameter carries a provenance label tracing it to the
+  published literature. It includes the F/B/S architecture models with a
+  plausibility benchmark suite, the Vanthoor (2011) and WOFOST 7.2 yield
+  models, and a virtual LiDAR scanner that produces organ-labelled synthetic
+  point clouds, evaluated against Pheno4D and TomatoWUR.

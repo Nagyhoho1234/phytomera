@@ -1,0 +1,107 @@
+{
+ "notes": "A5.7 pilot config: v1 caches copied to C: (identical content). Interim waivers as config_a5_v1.json. Pilot only.",
+ "data_dir": "C:/cropsim_work/ml-cache-v1",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "knn": 16,
+ "batch": 16,
+ "n_points": 4096,
+ "amp": "bf16",
+ "ckpt_every": 200,
+ "stall_s": 120,
+ "time_budget_min": 90,
+ "dedup": true,
+ "waive": [
+  "class_histograms"
+ ],
+ "allow_sparse_density": [
+  "synthetic_train_early",
+  "pheno4d"
+ ],
+ "synthetic_early_max_day": {
+  "tomato": 22,
+  "maize": 20
+ },
+ "real_test_plants": [
+  5,
+  6,
+  7
+ ],
+ "real_train_plants": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "store_cloud_cm": true,
+ "arms": [
+  {
+   "name": "T0",
+   "kind": "trivial"
+  },
+  {
+   "name": "S0",
+   "kind": "synth",
+   "mask": "early",
+   "steps": 800,
+   "lr": 0.002,
+   "plateau": {
+    "every": 100,
+    "patience": 300,
+    "delta": 0.002
+   }
+  },
+  {
+   "name": "R",
+   "kind": "real",
+   "budgets": {
+    "tomato": [
+     "c1",
+     "p1",
+     "p4"
+    ],
+    "maize": [
+     "p1"
+    ]
+   },
+   "steps": 400,
+   "lr": 0.002
+  },
+  {
+   "name": "M",
+   "kind": "mixed",
+   "budgets": [
+    "c1",
+    "p1",
+    "p4"
+   ],
+   "steps": 400,
+   "lr": 0.002,
+   "syn_weight": 0.5,
+   "real_frac": 0.5,
+   "crops": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "F",
+   "kind": "finetune",
+   "budgets": [
+    "p1"
+   ],
+   "init": "S0",
+   "steps": 400,
+   "lr_backbone": 0.0002,
+   "lr_head": 0.001,
+   "pct_start": 0.1,
+   "freeze_bn_frac": 0.25,
+   "crops": [
+    "tomato"
+   ]
+  }
+ ],
+ "ckpt_dir": "C:/cropsim_work/a57pilot_out/ckpt"
+}

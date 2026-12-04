@@ -1,0 +1,19 @@
+CropSim
+Copyright 2026 Fehér Zsolt Zoltán
+
+The CropSim source code is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The synthetic dataset, documentation, report pages and figures are licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0, see LICENSES/CC-BY-4.0.txt), unless a file says otherwise.
+
+Exceptions and bundled third-party material (full inventory in THIRD_PARTY.md, texts in LICENSES/):
+
+- Files derived from the DROPS maize network (doi:10.15454/IASSTN, Millet et al. 2016) remain under
+  CC BY-SA 4.0 (LICENSES/CC-BY-SA-4.0.txt) and are kept separate from the CC BY 4.0 material.
+- WOFOST / PCSE reference files and WOFOST crop parameters are (c) Wageningen Environmental Research,
+  A. de Wit, under the EUPL (LICENSES/EUPL-1.2.txt; see data/params/yield/wofost/LICENSE_NOTE.md).
+- The release package bundles an unmodified LGPL build of FFmpeg as a separate executable
+  (LICENSES/ffmpeg-LGPL-3.0.txt; source pointer in THIRD_PARTY.md).
+- The Unity runtime in the player is proprietary software under Unity's terms; it is not covered by the
+  Apache-2.0 licence.
+- C++ libraries linked statically from vcpkg keep their own licences (LICENSES/*.copyright.txt).
