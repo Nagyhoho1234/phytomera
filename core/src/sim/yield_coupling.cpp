@@ -5,7 +5,9 @@
 #include <cmath>
 #include <stdexcept>
 
+#include "cropsim/coupling/field_yield_coupler.hpp"
 #include "cropsim/coupling/yield_coupler.hpp"
+#include "cropsim/yield/wofost/io.hpp"
 
 #include "simulation_detail.hpp"
 
@@ -24,6 +26,10 @@ bool alive(const Organ& o) { return !o.harvested && !o.removed; }
 void Simulation::setup_yield_coupling(bool embedded) {
   if (!spec_.contains("model_profile")) return;
   const auto id = spec_.at("model_profile").at("id").get<std::string>();
+  if (cropsim::yield::wofost::is_wofost_architecture_profile(id)) {
+    setup_field_manifest(embedded);
+    return;
+  }
   if (id != "yield-vanthoor-botanical" && id != "yield-vanthoor-fractal") return;
   if (!versioned_management_) invalid("yield coupling requires run_spec_version 2");
   if (crop_ != "tomato") invalid("yield coupling supports tomato only");
@@ -49,6 +55,7 @@ void Simulation::setup_yield_coupling(bool embedded) {
     opt.n_plants = y.value("n_plants_m2", 0.0);
     opt.lai_max = y.value("lai_max", 0.0);
     opt.dt_s = y.value("dt_s", 0.0);
+    opt.leaf_area_cap_ratio = y.value("leaf_area_cap_ratio", opt.leaf_area_cap_ratio);
     if (y.contains("smooth_switches")) opt.smooth = y.at("smooth_switches").get<bool>();
     if (y.contains("overrides"))
       for (const auto& [k, v] : y.at("overrides").items()) opt.overrides[k] = v.get<double>();
@@ -88,13 +95,19 @@ void Simulation::setup_yield_coupling(bool embedded) {
         {"fruit_fresh_mass", "dry mass / fruit dry-matter content, eta_DMFM 15.95e-6 kg mg-1 [M M02 p.126 T5.1]"},
         {"fruit_ripeness", "stage s_i = integral of r_Dev(T24) from the fruit's birth day; ripe at s_i >= 1 [D]"},
         {"harvest", "daily pick of ripe fruit; reported yield is Y's DM_Har [D]"},
-        {"leaf", "Y leaf DM shared by potential leaf area; area = SLA * carbohydrate capped at the architecture's "
-                 "full leaf area [D]; Y pruning removes oldest leaves"},
+        {"leaf", "Y leaf DM shared by potential leaf area; E5 [D]: the drawn leaf area IS Y's leaf area "
+                 "(SLA * carbohydrate = LAI / n), water-filled over the leaves and drawn by enlarging each leaf beyond its "
+                 "template size up to leaf_area_cap_ratio (default 4 [D]) x the template leaf area; any remainder is reported as unplaced; Y pruning removes "
+                 "oldest leaves"},
         {"stem_root", "Y C_Stem shared by potential structural mass [D]"},
         {"fruits_per_truss", "9 [M M02 p.257], set as the architecture default unless overridden"}}}};
 }
 
 void Simulation::couple_yield(StepDraft& draft) {
+  if (field_coupler_) {  // yield-wofost-*-architecture profiles (C6b)
+    couple_field_yield(draft);
+    return;
+  }
   if (!coupler_ || !coupler_->active(draft.day.day)) return;
   namespace K = cropsim::coupling;
   auto& d = draft.day;
@@ -152,7 +165,7 @@ void Simulation::couple_yield(StepDraft& draft) {
       o.mass = out.dry_g / dry_fraction(o, draft.parameters);
       o.area = out.area_m2;
       const double full = full_leaf_area(o);
-      o.growth = std::sqrt(std::clamp(o.area / std::max(1e-12, full), 0., 1.));
+      o.growth = std::sqrt(std::clamp(o.area / std::max(1e-12, full), 0., std::max(1.0, coupler_->leaf_cap_ratio())));  // E5: may exceed the template leaf
     } else if (is_stem_root(o)) {
       o.dry_mass = out.dry_g;
       o.mass = out.dry_g / dry_fraction(o, draft.parameters);
@@ -234,13 +247,21 @@ void Simulation::couple_yield(StepDraft& draft) {
         {"harvested_dm_g_cum", nullptr},
         {"harvested_fw_g_cum", nullptr},
         {"harvest_minus_y_dm_g", nullptr}}},
+      {"leaf_area",  // E5: the one leaf area of a coupled run, labelled
+       {{"label", "Leaf area per plant (yield model LAI / n plants, drawn to scale on the architecture's leaves)"},
+        {"value_m2_plant", leaf_area},
+        {"y_m2_plant", r.leaf_area_y_m2},
+        {"unplaced_m2_plant", r.leaf_area_unplaced_m2},
+        {"max_enlargement_area_ratio", r.leaf_ratio_max},
+        {"cap_enlargement_area_ratio", coupler_->leaf_cap_ratio()}}},
       {"closure", {{"fruit", fruit_res}, {"leaf", leaf_res}, {"stem", stem_res}, {"carbon", r.closure.carbon}}}};
   d.yield["metrics"] = {{"yield_dm_har_g_plant", r.dm_har_g_plant},
                         {"yield_fw_har_g_plant", r.fw_har_g_plant},
                         {"yield_dm_har_g_m2", f.dm_har_g_m2},
                         {"yield_fw_har_kg_m2", f.fresh_yield_kg_m2},
                         {"yield_standing_fruit_dm_g_plant", r.y_fruit_dm_g_plant},
-                        {"yield_lai", f.lai}};
+                        {"yield_lai", f.lai},
+                        {"yield_leaf_area_unplaced_m2_plant", r.leaf_area_unplaced_m2}};
 }
 
 void Simulation::finish_yield_day(Day& d) const {

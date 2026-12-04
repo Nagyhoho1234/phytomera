@@ -39,7 +39,7 @@ namespace CropSim.Core
                 x.WriteEndElement();
                 Paragraph(x, hu ? "Kiválasztott napi mutatók" : "Selected daily metrics", true);
                 Paragraph(x, hu ? "A teljes napi táblázat a metrics.tsv fájlban, a források és becslések a provenance.json fájlban találhatók." : "The complete daily table is in metrics.tsv. Sources, estimated coefficients and model limits are in provenance.json.");
-                string[] selected = new[] { "height_m", "leaf_area_m2", "leaf_count", "biomass_g", "harvest_g", "thermal_time_degC_day" }.Where(keys.Contains).ToArray();
+                string[] selected = new[] { "height_m", "leaf_area_m2", "leaf_count", "biomass_g", "harvest_g", "thermal_time_degC_day", "yield_leaf_area_unplaced_m2_plant" }.Where(keys.Contains).ToArray();
                 StartTable(x, selected.Length + 1);
                 Row(x, new[] { Labels.Get("day", report.Language) }.Concat(selected.Select(k => k.Replace('_', ' '))).ToArray(), true);
                 foreach (var day in report.Days)

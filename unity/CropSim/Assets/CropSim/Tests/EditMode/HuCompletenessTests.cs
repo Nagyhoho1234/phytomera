@@ -126,7 +126,7 @@ namespace CropSim.Tests
             {
                 "height_m", "leaf_area_m2", "biomass_g", "dry_biomass_g", "carbon_g", "harvest_g", "harvest_dry_g", "temperature_degC",
                 "yield_fw_har_g_plant", "yield_fw_har_kg_m2", "yield_dm_har_g_plant", "yield_dm_har_g_m2", "yield_standing_fruit_dm_g_plant",
-                "yield_lai", "yield_leaf_area_y_m2_plant", "yield_leaf_area_display_m2_plant", "yield_fruit_count",
+                "yield_lai", "yield_leaf_area_y_m2_plant", "yield_leaf_area_display_m2_plant", "yield_leaf_area_unplaced_m2_plant", "yield_fruit_count",
                 "yield_display_harvest_dm_g_plant", "leaf_count", "organ_count", "stem_dry_g"
             })
             {

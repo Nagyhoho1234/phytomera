@@ -242,7 +242,8 @@ namespace CropSim.Runtime
                 var report = _owner.Report;
                 _yieldProvenance.text = report == null ? "" : YieldView.ProvenanceLine(YieldProvenance.Parse(report.Provenance), _language);
                 var shown = frame?.A;
-                _yieldNote.text = YieldView.LeafAreaNote(shown?.Measurement(YieldView.LeafAreaY), shown?.Measurement(YieldView.LeafAreaDisplay), _language) ?? "";
+                _yieldNote.text = YieldView.LeafAreaNote(shown?.Measurement(YieldView.LeafAreaY), shown?.Measurement(YieldView.LeafAreaDisplay), _language,
+                    shown?.Measurement(YieldView.PreEmergence) > 0.5, shown?.Measurement(YieldView.LeafCapRatio) is double cap && cap <= 1.0 + 1e-9) ?? "";
             }
             _readout.text = frame == null ? "" : (_language == "hu" ? "nap " : "day ") + frame.Day.ToString(CultureInfo.InvariantCulture)
                 + " · A " + Number(frame.A?.Measurement(_metric)) + " · B " + Number(frame.B?.Measurement(_metric)) + " · B − A " + Number(frame.Delta(_metric));

@@ -16,8 +16,9 @@ namespace CropSim.Runtime
         static readonly string[] CropIds = { "tomato", "maize", "potato" };
         static readonly string[] ProfileIds = { "botanical", "fractal-anchored", "reduced-dm" };
         static readonly string[] ProfileLabels = { "B · Botanical", "F · Fractal anchored", "S · Reduced dry matter" };
-        static readonly string[] YieldProfileIds = { ScenarioModel.YieldBotanical, ScenarioModel.YieldFractal };
-        static readonly string[] YieldProfileLabels = { "Y · Vanthoor yield on botanical architecture", "Y · Vanthoor yield on fractal architecture" };
+        static readonly string[] YieldProfileIds = { ScenarioModel.YieldBotanical, ScenarioModel.YieldFractal, ScenarioModel.YieldPotato, ScenarioModel.YieldMaize };
+        static readonly string[] YieldProfileLabels = { "Y · Vanthoor yield on botanical architecture", "Y · Vanthoor yield on fractal architecture",
+            "Y · WOFOST potato on botanical architecture", "Y · WOFOST maize on botanical architecture" };
         static readonly string[] ForcingLabels = { "Constant", "Daily weather rows", "Daily temperatures", "Weather CSV path", "Synthetic season" };
         readonly VisualElement _form = new VisualElement();
         readonly Label _message = Note("");
@@ -123,10 +124,19 @@ namespace CropSim.Runtime
         internal void ProfileChosen(string label)
         {
             bool coupled = _draft.IsCoupledYield;
-            var ids = coupled ? ProfileIds.Concat(YieldProfileIds).ToArray() : ProfileIds;
-            var labels = coupled ? ProfileLabels.Concat(YieldProfileLabels).ToArray() : ProfileLabels;
+            var (ids, labels) = OfferedProfiles();
             _draft.SetProfile(ids[Array.IndexOf(labels, label)]);
             if (coupled != _draft.IsCoupledYield) BuildForm();
+        }
+
+        /// <summary>The architecture profiles plus the yield profiles that fit the draft: the Vanthoor ones for a coupled tomato draft, the matching WOFOST one for a potato or maize draft that already carries a field-crop yield block.</summary>
+        (string[] Ids, string[] Labels) OfferedProfiles()
+        {
+            var ids = ProfileIds.ToList(); var labels = ProfileLabels.ToList();
+            if (_draft.IsCoupledYield)
+                for (int i = 0; i < YieldProfileIds.Length; i++)
+                    if (ScenarioModel.YieldProfileFitsCrop(YieldProfileIds[i], _draft.Crop)) { ids.Add(YieldProfileIds[i]); labels.Add(YieldProfileLabels[i]); }
+            return (ids.ToArray(), labels.ToArray());
         }
 
         void BuildForm()
@@ -143,8 +153,7 @@ namespace CropSim.Runtime
             });
             if (_draft.Crop == null) _form.Add(Note(_draft.Template));
             BuildParamset();
-            var profileIds = _draft.IsCoupledYield ? ProfileIds.Concat(YieldProfileIds).ToArray() : ProfileIds;
-            var profileLabels = _draft.IsCoupledYield ? ProfileLabels.Concat(YieldProfileLabels).ToArray() : ProfileLabels;
+            var (profileIds, profileLabels) = OfferedProfiles();
             Choice(_form, "Model profile", profileLabels, profileLabels[Math.Max(0, Array.IndexOf(profileIds, _draft.Profile))], ProfileChosen);
             Field(_form, "Seed (uint64)", "seed", _draft.Seed.ToString(CultureInfo.InvariantCulture), _draft.SetSeed);
             _modelSummary = Note("");

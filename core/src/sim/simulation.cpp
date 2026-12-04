@@ -3,6 +3,7 @@
 #include <set>
 
 #include "cropsim/foundation/build_info.hpp"
+#include "cropsim/coupling/field_yield_coupler.hpp"
 #include "cropsim/coupling/yield_coupler.hpp"
 
 #include "simulation_detail.hpp"
@@ -200,6 +201,7 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
                           {"note", "Vanthoor 2011 fruit-set coefficient is per 9-fruit truss [M02 p. 257]; replaces "
                                    "the template prior for yield-coupled profiles"}});
 
+    if (versioned) prepare_field_yield();  // C6b: Y runs first, its key dates become template overrides
     if (spec_.contains("fractal_mode") && spec_["fractal_mode"] != "anchored")
       invalid("only anchored fractal mode is implemented");
     if (spec_.contains("clock")) {
@@ -366,6 +368,9 @@ void Simulation::step() {
   }
   const bool yield_active = coupler_ && coupler_->active(d.day);
   if (yield_active) t = coupler_->mean_temperature(d.day);  // hourly forcing of Y drives the architecture clocks
+  const bool field_active = field_coupler_ && d.day <= field_coupler_->last_day();
+  if (field_active) t = field_coupler_->mean_temperature(d.day);  // daily forcing of WOFOST drives the clocks (C6b)
+  const bool field_end = field_coupler_ && d.day == field_coupler_->last_day();
   d.temperature = t;
   double stress = std::min(number(env, "water_stress", 1), number(env, "nitrogen_stress", 1));
   const auto scheduled = management_due(draft);
@@ -379,7 +384,8 @@ void Simulation::step() {
   couple_yield(draft);
   apply_management_events(draft, scheduled, ManagementPhase::end_of_day);
   bool harvest =
-      yield_active ? management_enabled("harvest", true)  // Y picks ripe fruit every day (continuous outflow)
+      field_coupler_ ? management_enabled("harvest", true) && field_end  // single harvest on the last Y day (C6b)
+      : yield_active ? management_enabled("harvest", true)  // Y picks ripe fruit every day (continuous outflow)
                    : management_enabled("harvest", true) && d.day >= first_harvest_ && first_harvest_ > 0 &&
                          (harvest_interval_ == 0 ? d.day == first_harvest_
                                                  : (d.day - first_harvest_) % harvest_interval_ == 0);
@@ -388,7 +394,7 @@ void Simulation::step() {
     for (auto& o : d.organs)
       if ((o.type == "fruit" || o.type == "tuber" || o.type == "kernel") && !o.harvested &&
           (!versioned_management_ || !o.removed) &&
-          o.maturity >= 1. - 1e-9) {
+          (field_end || o.maturity >= 1. - 1e-9)) {  // C6b: the managed harvest takes every storage organ
         o.harvested = true;
         amount += o.mass;
         dry_amount += o.dry_mass;
@@ -442,6 +448,7 @@ void Simulation::step() {
   finish_yield_day(d);
   commit_day(std::move(draft));
   if (coupler_) coupler_->commit();
+  if (field_coupler_) field_coupler_->commit();
 }
 
 Json Simulation::diagnostics() const {

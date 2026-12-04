@@ -25,23 +25,41 @@ Json date_json(const std::optional<Date>& d) { return d ? Json(d->iso()) : Json(
 
 bool is_wofost_profile(const std::string& id) { return id == "yield-wofost-potato" || id == "yield-wofost-maize"; }
 
-SpecRun run_spec(const Json& document, const std::string& spec_path, std::optional<int> max_days) {
+bool is_wofost_architecture_profile(const std::string& id) {
+  return id == "yield-wofost-potato-architecture" || id == "yield-wofost-maize-architecture";
+}
+std::string wofost_profile_crop(const std::string& id) {
+  if (id == "yield-wofost-potato" || id == "yield-wofost-potato-architecture") return "potato";
+  if (id == "yield-wofost-maize" || id == "yield-wofost-maize-architecture") return "maize";
+  throw std::invalid_argument("not a WOFOST profile: " + id);
+}
+
+PreparedRun prepare_run(const Json& document, const std::string& spec_path, std::optional<int> max_days,
+                        bool architecture) {
   const Json& spec = document.contains("run_spec") ? document.at("run_spec") : document;
   const auto& profile = spec.at("model_profile");
   const std::string pid = profile.at("id").get<std::string>();
-  if (!is_wofost_profile(pid)) throw std::invalid_argument("not a WOFOST profile: " + pid);
+  if (architecture ? !is_wofost_architecture_profile(pid) : !is_wofost_profile(pid))
+    throw std::invalid_argument("not a WOFOST " + std::string(architecture ? "architecture " : "") + "profile: " + pid);
   if (!spec.contains("yield") || !spec.at("yield").is_object())
     throw std::invalid_argument(pid + " run spec needs a 'yield' object");
   const auto& y = spec.at("yield");
   const auto model = y.value("model", std::string("wofost72"));
   if (model != "wofost72") throw std::invalid_argument("yield.model must be 'wofost72'");
-  if (y.value("coupling", std::string("standalone")) != "standalone")
-    throw std::invalid_argument("yield.coupling must be 'standalone' (3D coupling is C6b)");
+  if (architecture) {
+    if (y.value("coupling", std::string("architecture")) != "architecture")
+      throw std::invalid_argument("yield.coupling must be 'architecture' for profile " + pid);
+  } else if (y.value("coupling", std::string("standalone")) != "standalone") {
+    throw std::invalid_argument("yield.coupling must be 'standalone' for profile " + pid);
+  }
   if (!y.contains("params")) throw std::invalid_argument("yield.params (parameter YAML path) is required");
   if (!spec.contains("daily_field_weather_file")) throw std::invalid_argument("daily_field_weather_file is required");
 
-  auto loaded = load_params(resolve(spec_path, y.at("params").get<std::string>()));
-  const std::string want_crop = pid == "yield-wofost-potato" ? "potato" : "maize";
+  PreparedRun prep;
+  prep.profile_id = pid;
+  auto& loaded = prep.loaded;
+  loaded = load_params(resolve(spec_path, y.at("params").get<std::string>()));
+  const std::string want_crop = wofost_profile_crop(pid);
   if (!loaded.crop_kind.empty() && loaded.crop_kind != want_crop)
     throw std::invalid_argument("parameter file is for crop '" + loaded.crop_kind + "' but the profile is " + pid);
   if (y.contains("soil")) {
@@ -60,12 +78,13 @@ SpecRun run_spec(const Json& document, const std::string& spec_path, std::option
       set_param(loaded, k, vals);
     }
 
-  auto forcing = read_forcing_csv(resolve(spec_path, spec.at("daily_field_weather_file").get<std::string>()));
+  prep.forcing = read_forcing_csv(resolve(spec_path, spec.at("daily_field_weather_file").get<std::string>()));
+  const auto& forcing = prep.forcing;
 
-  RunConfig cfg;
-  const auto mode = y.value("mode", std::string("pp"));
-  if (mode == "pp") cfg.mode = WaterMode::PP;
-  else if (mode == "wlp_fd") cfg.mode = WaterMode::WLP_FD;
+  RunConfig& cfg = prep.cfg;
+  prep.mode = y.value("mode", std::string("pp"));
+  if (prep.mode == "pp") cfg.mode = WaterMode::PP;
+  else if (prep.mode == "wlp_fd") cfg.mode = WaterMode::WLP_FD;
   else throw std::invalid_argument("yield.mode must be 'pp' or 'wlp_fd'");
   if (!y.contains("crop_start") || !y.at("crop_start").contains("date"))
     throw std::invalid_argument("yield.crop_start.date is required");
@@ -94,16 +113,27 @@ SpecRun run_spec(const Json& document, const std::string& spec_path, std::option
   cfg.co2_ppm = y.value("co2_ppm", loaded.co2.value_or(forcing.co2_ppm.value_or(360.0)));
 
   // weather window starting at the crop start date
-  std::vector<DailyWeather> rows;
   for (const auto& w : forcing.rows)
-    if (!(w.date < cfg.start_date)) rows.push_back(w);
-  if (rows.empty() || !(rows.front().date == cfg.start_date))
+    if (!(w.date < cfg.start_date)) prep.rows.push_back(w);
+  if (prep.rows.empty() || !(prep.rows.front().date == cfg.start_date))
     throw std::invalid_argument("the weather file does not cover the crop start date " + cfg.start_date.iso());
   const int limit = max_days ? *max_days : y.value("days", 0);
-  if (limit > 0 && static_cast<std::size_t>(limit) < rows.size()) rows.resize(static_cast<std::size_t>(limit));
+  if (limit > 0 && static_cast<std::size_t>(limit) < prep.rows.size()) prep.rows.resize(static_cast<std::size_t>(limit));
+  return prep;
+}
+
+SpecRun run_spec(const Json& document, const std::string& spec_path, std::optional<int> max_days) {
+  const Json& spec = document.contains("run_spec") ? document.at("run_spec") : document;
+  const auto& profile = spec.at("model_profile");
+  const std::string pid = profile.at("id").get<std::string>();
+  if (!is_wofost_profile(pid)) throw std::invalid_argument("not a WOFOST profile: " + pid);
+  auto prep = prepare_run(document, spec_path, max_days, false);
+  const auto& loaded = prep.loaded;
+  const auto& forcing = prep.forcing;
+  const auto& mode = prep.mode;
 
   SpecRun out;
-  out.result = run(cfg, loaded.crop, loaded.soil, rows);
+  out.result = run(prep.cfg, loaded.crop, loaded.soil, prep.rows);
   out.csv = frames_to_csv(out.result.frames);
   Json frames = Json::array();
   for (const auto& f : out.result.frames) frames.push_back(frame_to_json(f));

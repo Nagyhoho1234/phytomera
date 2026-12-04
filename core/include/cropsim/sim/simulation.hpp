@@ -13,6 +13,7 @@
 #include <nlohmann/json.hpp>
 namespace cropsim::coupling {
 class YieldArchitectureCoupler;
+class FieldYieldCoupler;
 }
 namespace cropsim::sim {
 using Json = nlohmann::json;
@@ -164,9 +165,14 @@ class Simulation {
   std::vector<Day> days_;
   std::vector<ManagementEvent> management_events_;
   std::shared_ptr<coupling::YieldArchitectureCoupler> coupler_;  // yield-vanthoor+architecture profiles only
+  std::shared_ptr<coupling::FieldYieldCoupler> field_coupler_;   // yield-wofost-*-architecture profiles only (C6b)
   bool coupled_ = false, coupled_frozen_ = false;
   int coupled_start_day_ = 0;
   void setup_yield_coupling(bool embedded);
+  void prepare_field_yield();                   // C6b: runs Y first and writes its key dates into the template
+  void setup_field_manifest(bool embedded);
+  void couple_field_yield(StepDraft& draft);
+  Json field_timing_;
   void couple_yield(StepDraft& draft);
   void finish_yield_day(Day& day) const;
   Json yield_manifest_;

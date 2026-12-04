@@ -33,6 +33,7 @@
 #include <cmath>
 #include <vector>
 
+#include "cropsim/coupling/leaf_area.hpp"
 #include "simulation_detail.hpp"
 
 namespace cropsim::sim {
@@ -279,7 +280,7 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
       leaf_dry += o.dry_mass;
       const double full_area = std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65;
       // display scale of the blade; an S leaf may outgrow the template blade (drawn at most twice as long) [D]
-      o.growth = std::sqrt(std::clamp(o.area / std::max(1e-12, full_area), 0., 4.));
+      o.growth = std::sqrt(std::clamp(o.area / std::max(1e-12, full_area), 0., cropsim::coupling::kLeafAreaCapRatio));
     }
     if (o.type == "fruit" || o.type == "tuber" || o.type == "kernel")
       o.radius = param("fruit_radius_m", .035) * std::cbrt(std::clamp(o.mass / param("fruit_mass_g", 100), 0., 2.));

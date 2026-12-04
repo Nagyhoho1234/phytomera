@@ -26,6 +26,7 @@ namespace CropSim.Core
             Add("Leaf area index of the yield model (m² m⁻²)", "A termésmodell levélfelület-indexe (m² m⁻²)");
             Add("Leaf area, yield model (m² per plant)", "Levélfelület, termésmodell (m² növényenként)");
             Add("Leaf area, displayed architecture (m² per plant)", "Levélfelület, megjelenített architektúra (m² növényenként)");
+            Add("Leaf area, unplaced (m² per plant)", "Nem elhelyezett levélfelület (m² növényenként)");
             Add("Fruit on the plant", "Termés a növényen");
             Add("Harvest of the displayed fruit (g dry matter per plant)", "A megjelenített termés leszedése (g szárazanyag növényenként)");
             Add("Leaf count", "Levelek száma");

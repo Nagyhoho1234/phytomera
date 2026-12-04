@@ -28,6 +28,7 @@ def test_schemas_are_valid_draft_7_and_catalog_matches_profile_ids():
         "fractal-anchored": "F", "botanical": "B", "reduced-dm": "S",
         "yield-vanthoor": "Y", "yield-vanthoor-botanical": "B", "yield-vanthoor-fractal": "F",
         "yield-wofost-potato": "Y", "yield-wofost-maize": "Y",  # C6a: WOFOST 7.2 standalone
+        "yield-wofost-potato-architecture": "B", "yield-wofost-maize-architecture": "B",  # C6b: WOFOST on the v2 B architecture
     }
 
 

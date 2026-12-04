@@ -41,6 +41,7 @@ namespace CropSim.Core
             ["yield_dm_har_g_m2"] = "Összes leszedett termés (g szárazanyag m²-enként)",
             ["yield_standing_fruit_dm_g_plant"] = "A növényen lévő termés (g szárazanyag növényenként)",
             ["yield_lai"] = "A termésmodell levélfelület-indexe (m² m⁻²)",
+            ["yield_leaf_area_unplaced_m2_plant"] = "Nem elhelyezett levélfelület (m² növényenként)",
             // captions and statuses
             ["No W4 run loaded"] = "Nincs betöltött W4 futtatás",
             ["Run A and B to start playback"] = "Futtassa az A és B futtatást a lejátszáshoz",

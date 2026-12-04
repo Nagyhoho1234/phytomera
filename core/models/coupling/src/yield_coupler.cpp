@@ -6,6 +6,8 @@
 #include <stdexcept>
 #include <string>
 
+#include "cropsim/coupling/leaf_area.hpp"
+
 namespace cropsim::coupling {
 namespace Y = cropsim::yield;
 
@@ -190,16 +192,26 @@ DayResult YieldArchitectureCoupler::advance(int arch_day, const std::vector<Orga
     return share;
   };
 
-  // ---- leaves: dry matter in proportion to the architecture's potential area; area = SLA * carbohydrate [M02 p. 249]
+  // ---- leaves: dry matter in proportion to the architecture's potential area.  E5 [D]: the area is Y's own leaf area
+  // (SLA * leaf carbohydrate [M02 p. 249] = LAI / n_Plants), water-filled over the leaves in proportion to their potential
+  // area and drawn by enlarging each leaf beyond its template size up to cap_ratio times (leaf_area.hpp); the remainder is
+  // reported as unplaced.  Drawn and Y leaf area are therefore the same number unless every leaf is at the cap.
   const auto leaf_dm = distribute(leaves, r.y_leaf_dm_g_plant);
+  std::vector<double> leaf_w, leaf_caps;
+  for (const auto* leaf : leaves) {
+    leaf_w.push_back(leaf->weight);
+    leaf_caps.push_back(leaf->full_area_m2 > 0 ? leaf->full_area_m2 * opt_.leaf_area_cap_ratio : 0.0);
+  }
+  const double y_area = p_.sla * (r.y_leaf_dm_g_plant / eta) * 1e3;  // mg CH2O * m2 mg-1
+  const auto leaf_area = allocate_leaf_area(y_area, leaf_w, leaf_caps, &r.leaf_area_unplaced_m2);
   double leaf_sum = 0;
   for (std::size_t i = 0; i < leaves.size(); ++i) {
     OrganOut o;
     o.id = leaves[i]->id;
     o.dry_g = leaf_dm[i];
-    const double area = p_.sla * (leaf_dm[i] / eta) * 1e3;  // mg CH2O * m2 mg-1
-    o.area_m2 = leaves[i]->full_area_m2 > 0 ? std::min(area, leaves[i]->full_area_m2) : area;
+    o.area_m2 = leaf_area[i];
     r.leaf_area_placed_m2 += o.area_m2;
+    if (leaves[i]->full_area_m2 > 0) r.leaf_ratio_max = std::max(r.leaf_ratio_max, o.area_m2 / leaves[i]->full_area_m2);
     leaf_sum += o.dry_g;
     r.organs.push_back(o);
   }

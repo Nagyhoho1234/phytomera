@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 
+#include "cropsim/coupling/leaf_area.hpp"
 #include "cropsim/yield/io.hpp"
 
 namespace cropsim::coupling {
@@ -41,6 +42,7 @@ struct Options {
   int start_day = 1;                // architecture day on which the first Y day is computed (transplant day) [D]
   int days = 0;                     // 0: whole forcing (non-cycling)
   double n_plants = 0, lai_max = 0, dt_s = 0;
+  double leaf_area_cap_ratio = kLeafAreaCapRatio;  // E5 [D]: largest drawn / template leaf area per leaf
   std::optional<bool> smooth;
   std::map<std::string, double> overrides;
   std::optional<double> c_leaf_mg_m2, c_stem_mg_m2, c_buf_mg_m2, t_can_sum, t_can24, n_fruit1_m2;
@@ -63,6 +65,8 @@ struct DayResult {
   double fruit_dm_placed_g = 0;              // sum over fruit organs
   double fruit_dm_unplaced_g = 0;            // Y fruit DM with no architecture fruit to carry it
   double leaf_area_placed_m2 = 0, leaf_area_y_m2 = 0;
+  double leaf_area_unplaced_m2 = 0;          // Y leaf area that no leaf could carry (every leaf at the cap), E5
+  double leaf_ratio_max = 0;                 // largest drawn / template area over the live leaves
   double dev_today = 0;                      // integral of r_Dev(T24) over the day (fruit stage increment)
   double fresh_per_dry = 0;                  // g fresh per g dry fruit (1 / DMC)
   double harvest_dm_g_plant_today = 0, dm_har_g_plant = 0, fw_har_g_plant = 0;
@@ -75,6 +79,7 @@ class YieldArchitectureCoupler {
   YieldArchitectureCoupler(yield::LoadedParams params, yield::ForcingSeries forcing, Options options);
 
   int start_day() const { return opt_.start_day; }
+  double leaf_cap_ratio() const { return opt_.leaf_area_cap_ratio; }
   int last_day() const { return last_day_; }       // last architecture day with forcing
   bool active(int arch_day) const { return arch_day >= opt_.start_day && arch_day <= last_day_; }
   double n_plants() const { return p_.n_plants; }

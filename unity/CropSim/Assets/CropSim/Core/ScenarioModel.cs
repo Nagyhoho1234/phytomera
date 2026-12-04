@@ -107,8 +107,12 @@ namespace CropSim.Core
                 string folder = Path.GetDirectoryName(fullPath);
                 if (copy["hourly_weather_file"]?.Type == JTokenType.String && !Path.IsPathRooted(copy.Value<string>("hourly_weather_file")))
                     copy["hourly_weather_file"] = Path.GetRelativePath(folder, ResolveAgainst(copy.Value<string>("hourly_weather_file")));
+                if (copy["daily_field_weather_file"]?.Type == JTokenType.String && !Path.IsPathRooted(copy.Value<string>("daily_field_weather_file")))
+                    copy["daily_field_weather_file"] = Path.GetRelativePath(folder, ResolveAgainst(copy.Value<string>("daily_field_weather_file")));
                 if (copy["yield"]?["params"]?.Type == JTokenType.String && !Path.IsPathRooted(copy["yield"].Value<string>("params")))
                     copy["yield"]["params"] = Path.GetRelativePath(folder, ResolveAgainst(copy["yield"].Value<string>("params")));
+                if (copy["yield"]?["soil"]?.Type == JTokenType.String && !Path.IsPathRooted(copy["yield"].Value<string>("soil")))
+                    copy["yield"]["soil"] = Path.GetRelativePath(folder, ResolveAgainst(copy["yield"].Value<string>("soil")));
             }
             string temporary = fullPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try
@@ -125,7 +129,9 @@ namespace CropSim.Core
         void ResolveSidecars(JObject copy)
         {
             if (copy["hourly_weather_file"]?.Type == JTokenType.String) copy["hourly_weather_file"] = ResolveAgainst(copy.Value<string>("hourly_weather_file"));
+            if (copy["daily_field_weather_file"]?.Type == JTokenType.String) copy["daily_field_weather_file"] = ResolveAgainst(copy.Value<string>("daily_field_weather_file"));
             if (copy["yield"]?["params"]?.Type == JTokenType.String) copy["yield"]["params"] = ResolveAgainst(copy["yield"].Value<string>("params"));
+            if (copy["yield"]?["soil"]?.Type == JTokenType.String) copy["yield"]["soil"] = ResolveAgainst(copy["yield"].Value<string>("soil"));
         }
 
         string ResolveTemplate() => Path.GetFullPath(Path.Combine(_templateDirectory ?? Directory.GetCurrentDirectory(), Template));
@@ -221,6 +227,8 @@ namespace CropSim.Core
             string variant = ProjectVariant(profile);
             if (IsYieldProfile(profile) && !IsCoupledYield)
                 throw new FormatException("Select the Y profile in the application bar to load the coupled greenhouse scenario.");
+            if (IsYieldProfile(profile) && !YieldProfileFitsCrop(profile, Crop))
+                throw new FormatException("The yield profile " + profile + " does not fit the " + (Crop ?? "custom") + " template.");
             Set("model_profile", new JObject { ["id"] = profile, ["version"] = ProfileVersion(profile) });
             if (_spec.ContainsKey("variant")) Set("variant", variant);
             if (!IsYieldProfile(profile))
@@ -228,8 +236,9 @@ namespace CropSim.Core
                 // Leaving Y: its hourly forcing and yield block belong to the coupled profiles only.
                 _spec.Remove("yield");
                 _spec.Remove("hourly_weather_file");
+                _spec.Remove("daily_field_weather_file");
                 if (_spec["scenario_info"]?["evidence"] is JArray evidence)
-                    foreach (var stale in evidence.Where(e => { string path = e["path"]?.ToString() ?? ""; return path.StartsWith("/yield") || path.StartsWith("/hourly_weather_file"); }).ToList()) stale.Remove();
+                    foreach (var stale in evidence.Where(e => { string path = e["path"]?.ToString() ?? ""; return path.StartsWith("/yield") || path.StartsWith("/hourly_weather_file") || path.StartsWith("/daily_field_weather_file"); }).ToList()) stale.Remove();
             }
         }
 
@@ -424,13 +433,19 @@ namespace CropSim.Core
 
         public const string YieldBotanical = "yield-vanthoor-botanical", YieldFractal = "yield-vanthoor-fractal";
         /// <summary>Model version for new scenarios (track E4, 2026-12-04): F, B and S run version 2; yield profiles stay at version 1. Saved version 1 scenarios still load and run unchanged.</summary>
-        public static int ProfileVersion(string profile) => Array.IndexOf(Profiles, profile) >= 0 ? 2 : 1;
-        public static bool IsYieldProfile(string profile) => profile == YieldBotanical || profile == YieldFractal;
+        public static int ProfileVersion(string profile) => Array.IndexOf(Profiles, profile) >= 0 || IsFieldYieldProfile(profile) ? 2 : 1;
+        /// <summary>WOFOST 7.2 potato and maize coupled to the version 2 botanical architecture (track C6b); they run model version 2.</summary>
+        public const string YieldPotato = "yield-wofost-potato-architecture", YieldMaize = "yield-wofost-maize-architecture";
+        /// <summary>Vanthoor profiles belong to the tomato template, the WOFOST profiles to their own crop (the core rejects other pairs).</summary>
+        public static bool YieldProfileFitsCrop(string profile, string crop) =>
+            profile == YieldPotato ? crop == "potato" : profile == YieldMaize ? crop == "maize" : (profile == YieldBotanical || profile == YieldFractal) && crop == "tomato";
+        public static bool IsFieldYieldProfile(string profile) => profile == YieldPotato || profile == YieldMaize;
+        public static bool IsYieldProfile(string profile) => profile == YieldBotanical || profile == YieldFractal || IsFieldYieldProfile(profile);
 
         static string ProjectVariant(string profile)
         {
             // The coupled yield profiles take their architecture from B or F; S is deliberately not combined with Y.
-            if (profile == YieldBotanical) return "B";
+            if (profile == YieldBotanical || IsFieldYieldProfile(profile)) return "B";
             if (profile == YieldFractal) return "F";
             int index = Array.IndexOf(Profiles, profile);
             if (index == -1) throw new FormatException("Unknown curated model profile: " + profile + ".");
@@ -528,7 +543,7 @@ namespace CropSim.Core
                     throw new FormatException("Invalid JSON value at " + value.Path + ".");
             Fields(_spec, "", "run_spec_version", "template", "paramset", "model_profile", "variant", "variants", "seed", "memory_budget_bytes",
                 "max_days", "fractal_mode", "clock", "scenario", "overrides", "scenario_info", "management", "environment",
-                "hourly_weather_file", "yield");
+                "hourly_weather_file", "daily_field_weather_file", "yield");
             Text(_spec["template"], "/template");
             if (_spec["paramset"] != null) Text(_spec["paramset"], "/paramset", true);
             if (_spec["seed"] != null) Unsigned(_spec["seed"], "/seed", 0);
@@ -564,13 +579,16 @@ namespace CropSim.Core
             if (_spec["environment"] != null) ValidateEnvironment(Object(_spec["environment"], "/environment"));
             if (_spec["scenario_info"] != null) ValidateEvidence(Object(_spec["scenario_info"], "/scenario_info"));
             if (_spec["hourly_weather_file"] != null) Text(_spec["hourly_weather_file"], "/hourly_weather_file");
+            if (_spec["daily_field_weather_file"] != null) Text(_spec["daily_field_weather_file"], "/daily_field_weather_file");
+            // The field-crop yield profiles (C6b) read daily field weather; the tomato profiles read hourly greenhouse weather.
+            bool forcingPresent = IsFieldYieldProfile(Profile) ? _spec["daily_field_weather_file"] != null : _spec["hourly_weather_file"] != null;
             if (_spec["yield"] != null)
             {
                 var yield = Object(_spec["yield"], "/yield");
                 if (yield["coupling"] != null) OneOf(yield["coupling"], "/yield/coupling", "architecture");
                 if (yield["params"] != null) Text(yield["params"], "/yield/params");
-                if (!IsYieldProfile(Profile)) throw new FormatException("/yield requires a yield-vanthoor profile.");
-                if (_spec["hourly_weather_file"] == null) throw new FormatException("/yield requires /hourly_weather_file.");
+                if (!IsYieldProfile(Profile)) throw new FormatException("/yield requires a yield profile (yield-vanthoor or yield-wofost).");
+                if (!forcingPresent) throw new FormatException(IsFieldYieldProfile(Profile) ? "/yield requires /daily_field_weather_file for the WOFOST profiles." : "/yield requires /hourly_weather_file.");
             }
             else if (IsYieldProfile(Profile)) throw new FormatException("The yield profiles need a /yield block and /hourly_weather_file.");
         }

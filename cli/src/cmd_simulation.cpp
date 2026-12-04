@@ -5,6 +5,7 @@
 #include <CLI/CLI.hpp>
 
 #include "cropsim/sim/simulation.hpp"
+#include "cropsim/yield/wofost/io.hpp"
 
 #include "command.hpp"
 using cropsim::sim::Json;
@@ -49,6 +50,15 @@ cropsim::sim::Simulation load(const std::string& path, const Json& j) {
       spec["model_profile"].value("id", std::string{}).starts_with("yield-vanthoor-")) {
     resolve_next_to_spec(spec, "hourly_weather_file");
     if (spec.contains("yield")) resolve_next_to_spec(spec["yield"], "params");
+  }
+  if (spec.contains("model_profile") && spec["model_profile"].is_object() &&
+      cropsim::yield::wofost::is_wofost_architecture_profile(spec["model_profile"].value("id", std::string{}))) {
+    // WOFOST coupled to the architecture (track C6b)
+    resolve_next_to_spec(spec, "daily_field_weather_file");
+    if (spec.contains("yield")) {
+      resolve_next_to_spec(spec["yield"], "params");
+      resolve_next_to_spec(spec["yield"], "soil");
+    }
   }
   cropsim::sim::Simulation s(spec);
   if (j.contains("last_day")) s.run_to(j["last_day"].get<int>());
