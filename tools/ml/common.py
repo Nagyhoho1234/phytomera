@@ -8,43 +8,28 @@ import numpy as np
 N_POINTS = 4096          # [D] fixed point count per sample, both domains
 RADIUS_H = 1.2           # [D] crop radius around the plant axis, in plant heights; also the unit length
 VOXEL = 0.012            # [D] voxel edge in normalised units (1 unit = 1.2 plant heights), common to all domains
-IGNORE = 255
+import sys
+from pathlib import Path
 
-# Common class sets [D]
-CLASSES = {
-    "tomato": ["other", "stem", "leaf"],   # other = soil, pot, support pole
-    "maize": ["other", "plant"],           # Pheno4D maize labels do not give a clean stem/leaf split (see report)
-}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import labels as _labels  # noqa: E402  (A5.1: label semantics and mapping tables live in labels.py)
+from labels import CLASSES, IGNORE  # noqa: E402,F401  (re-exported: A5.0 and prep.py import them from here)
 
 
-def synth_map(crop):
-    """CropSim organ_class -> common class (255 = ignored in loss and metrics)."""
-    lut = np.full(32, IGNORE, np.uint8)
-    if crop == "tomato":
-        lut[0] = 0; lut[3] = 0            # soil, root (never above ground)
-        lut[1] = 1                         # stem
-        lut[2] = 2; lut[11] = 2            # leaf, cotyledon
-        # flower 4, fruit 5, inflorescence 14, seed 10 etc. stay ignored: no real counterpart in the seedling test set
-    elif crop == "maize":
-        lut[0] = 0; lut[3] = 0
-        for c in (1, 2, 7, 8, 11, 12, 13, 10):  # stem, leaf, kernel, ear, cotyledon, tassel, coleoptile, seed
-            lut[c] = 1
-    return lut
+def synth_map(crop, petiole_as="stem"):
+    """CropSim organ_class -> common class (255 = ignored). Shim over labels.synth_lut; v1 data never contain
+    classes 16/17, so the default behaves exactly as in A4. petiole_as selects the sensitivity arm ('leaf')."""
+    return _labels.synth_lut(_labels.crop_target(crop), petiole_as)
 
 
 def pheno4d_labels(crop, arr):
-    """arr: Pheno4D labelled array. Tomato: col3 0 soil, 1 stem, >=2 leaf instances. Maize: col3 0 soil, else plant."""
-    lab = arr[:, 3].astype(np.int32)
-    if crop == "tomato":
-        return np.where(lab == 0, 0, np.where(lab == 1, 1, 2)).astype(np.uint8)
-    return (lab > 0).astype(np.uint8)
+    """Pheno4D labelled array -> common classes (see labels.pheno4d_labels)."""
+    return _labels.pheno4d_labels(crop, arr)
 
 
 def tomatowur_labels(sem):
-    """TomatoWUR semantic: 1 leaf, 2 main stem, 3 pole, 4 side stem (inferred from counts/geometry, see report)."""
-    lut = np.full(256, IGNORE, np.uint8)
-    lut[1] = 2; lut[2] = 1; lut[4] = 1; lut[3] = 0
-    return lut[sem.astype(np.int32)]
+    """TomatoWUR semantic -> common 3 classes (see labels.tomatowur_labels for the documented 4-class table)."""
+    return _labels.tomatowur_labels(sem, "common3")
 
 
 def normalise(xyz, lab, has_soil=True):
