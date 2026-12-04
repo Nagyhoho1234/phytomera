@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -64,6 +64,8 @@ namespace CropSim.Runtime
             _top.Add(title);
 
             _crop = new Picker(T("Crop", "Növény"), ShellModel.Crops, 130) { name = "shell-crop" };
+            _crop.Display = crop => ShellText.Crop(crop, _language);
+            _crop.SetChoices(ShellModel.Crops);
             _crop.Changed += value => { if (!_syncing) _owner.TryUi(() => _owner.SelectCrop(value)); };
             _top.Add(_crop);
 
@@ -71,9 +73,9 @@ namespace CropSim.Runtime
             model.Add(new Label(T("Model profile", "Modellprofil")) { style = { marginRight = 6 } });
             foreach (var profile in ShellModel.Profiles)
             {
-                var button = new Button { name = "shell-profile-" + profile.Code, text = _language == "hu" ? profile.LabelHu : profile.Label, tooltip = profile.Tooltip };
+                var button = new Button { name = "shell-profile-" + profile.Code, text = _language == "hu" ? profile.LabelHu : profile.Label, tooltip = ShellText.ProfileTooltip(profile, _language) };
                 button.style.marginLeft = 2; button.style.marginRight = 2;
-                if (!profile.Enabled) { button.SetEnabled(false); button.tooltip = profile.Tooltip; button.userData = "reserved"; }
+                if (!profile.Enabled) { button.SetEnabled(false); button.tooltip = ShellText.ProfileTooltip(profile, _language); button.userData = "reserved"; }
                 string code = profile.Code;
                 button.clicked += () => _owner.TryUi(() => _owner.SelectProfile(code));
                 _profileButtons[code] = button;
@@ -82,6 +84,8 @@ namespace CropSim.Runtime
             _top.Add(model);
 
             _scenario = new Picker(T("Scenario", "Forgatókönyv"), ShellModel.SinglePlantScenarios, 170) { name = "shell-scenario" };
+            _scenario.Display = label => ShellText.Scenario(label, _language);
+            _scenario.SetChoices(ShellModel.SinglePlantScenarios);
             _scenario.Changed += value => { if (!_syncing) _owner.TryUi(() => _owner.SelectScenario(value)); };
             _top.Add(_scenario);
             _run.text = T("Run", "Futtatás");
@@ -142,11 +146,11 @@ namespace CropSim.Runtime
                 _crop.SetValueWithoutNotify(research ? "tomato" : _owner.CurrentCrop);
                 _crop.SetEnabled(!research && !_owner.IsBusy);
                 _crop.Tooltip = research ? T("The W4 research profile is a tomato (Twiggy Red) model.", "A W4 kutatási profil paradicsom (Twiggy Red) modell.") : "";
-                string mode = research ? "w4" : "sp";
+                string mode = research ? "w4" : profile == ShellModel.Yield ? "yield" : "sp";
                 if (mode != _scenarioMode)
                 {
                     _scenarioMode = mode;
-                    _scenario.SetChoices(research ? ShellModel.W4Scenarios : ShellModel.SinglePlantScenarios);
+                    _scenario.SetChoices(research ? ShellModel.W4Scenarios : mode == "yield" ? ShellModel.YieldScenarios : ShellModel.SinglePlantScenarios);
                 }
                 _run.text = research ? T("Open / run", "Megnyitás / futtatás") : T("Run", "Futtatás");
                 _run.SetEnabled(!_owner.IsBusy);
@@ -163,6 +167,7 @@ namespace CropSim.Runtime
         }
 
         public string ScenarioChoice => _scenario.Value;
+        public void SetScenarioValue(string label) => _scenario.SetValueWithoutNotify(label);
         public string ScenarioMode => _scenarioMode;
     }
 
@@ -174,6 +179,7 @@ namespace CropSim.Runtime
         readonly string _language;
         readonly ComparisonChart _values = new ComparisonChart(false), _deltas = new ComparisonChart(true);
         readonly Label _readout = new Label { name = "lesson-readout" };
+        readonly Label _yieldProvenance = new Label { name = "lesson-yield-provenance" }, _yieldNote = new Label { name = "lesson-yield-note" };
         string _metric;
 
         public LessonPanel(SimulationController owner, Lesson lesson, string language, string metric)
@@ -192,18 +198,32 @@ namespace CropSim.Runtime
             Add(header);
             Add(new Label(lesson.Title(language)) { name = "lesson-title", style = { fontSize = 17, unityFontStyleAndWeight = FontStyle.Bold, whiteSpace = WhiteSpace.Normal, marginBottom = 6 } });
             Add(new Label(lesson.Body(language)) { name = "lesson-body", style = { whiteSpace = WhiteSpace.Normal, fontSize = 12, marginBottom = 6 } });
-            Add(new Label(T("A: ", "A: ") + lesson.A.Label + "\n" + T("B: ", "B: ") + lesson.B.Label)
+            Add(new Label(T("A: ", "A: ") + ShellText.Text(lesson.A.Label, language) + "\n" + T("B: ", "B: ") + ShellText.Text(lesson.B.Label, language))
                 { name = "lesson-runs", style = { whiteSpace = WhiteSpace.Normal, fontSize = 12, marginBottom = 4 } });
-            Add(new Label(LessonCatalog.Honesty(language)) { name = "lesson-honesty", style = { whiteSpace = WhiteSpace.Normal, fontSize = 11, color = new Color(1, .77f, .36f), marginBottom = 6 } });
-            Add(new Label(T("Key metric: ", "Kulcsmutató: ") + ComparisonModel.MetricLabel(metric)) { name = "lesson-metric", style = { fontSize = 12, unityFontStyleAndWeight = FontStyle.Bold } });
+            Add(new Label(lesson.Honesty(language)) { name = "lesson-honesty", style = { whiteSpace = WhiteSpace.Normal, fontSize = 11, color = new Color(1, .77f, .36f), marginBottom = 6 } });
+            Add(new Label(T("Key metric: ", "Kulcsmutató: ") + ShellText.Metric(metric, language)) { name = "lesson-metric", style = { fontSize = 12, unityFontStyleAndWeight = FontStyle.Bold } });
             _values.style.height = 96; _deltas.style.height = 60;
             Add(_values); Add(_deltas);
             Add(new Label(T("A green   B amber   B − A blue", "A zöld   B borostyán   B − A kék")) { style = { fontSize = 11 } });
             _readout.style.fontSize = 11; _readout.style.whiteSpace = WhiteSpace.Normal;
             Add(_readout);
+            if (lesson.IsYield)
+            {
+                _yieldProvenance.style.fontSize = 11; _yieldProvenance.style.whiteSpace = WhiteSpace.Normal; _yieldProvenance.style.marginTop = 4; Add(_yieldProvenance);
+                _yieldNote.style.fontSize = 11; _yieldNote.style.whiteSpace = WhiteSpace.Normal; _yieldNote.style.marginTop = 4; _yieldNote.style.color = new Color(1, .77f, .36f); Add(_yieldNote);
+            }
             var free = new Toggle(T("Free camera (release the fixed path)", "Szabad kamera (a rögzített pálya feloldása)")) { name = "lesson-free-camera", value = owner.FreeCamera };
             free.RegisterValueChangedCallback(e => owner.FreeCamera = e.newValue);
             Add(free);
+            var record = new Button(() => owner.TryUi(owner.RecordLessonVideo)) { name = "lesson-record", text = T("Record lesson video", "Lecke videó rögzítése") };
+            record.tooltip = T("Off-screen recording of both plants along the lesson camera path to lesson_<id>.mp4 in the output folder", "Mindkét növény kép nélküli (off-screen) rögzítése a lecke kamerapályáján a kimeneti mappába: lesson_<id>.mp4");
+            record.style.marginTop = 4;
+            Add(record);
+            // The text is long: keep the header fixed and scroll the rest between the two bars.
+            style.bottom = AppShell.BottomHeight + 12;
+            var scroll = new ScrollView(ScrollViewMode.Vertical) { name = "lesson-scroll", style = { flexGrow = 1 } };
+            foreach (var child in Children().Skip(1).ToList()) scroll.Add(child);
+            Add(scroll);
             schedule.Execute(Refresh).Every(150);
         }
 
@@ -217,6 +237,13 @@ namespace CropSim.Runtime
             _deltas.Bind(frames, _metric, index);
             var frame = index >= 0 && index < frames.Count ? frames[index] : null;
             string Number(double? v) => v?.ToString("G5", CultureInfo.InvariantCulture) ?? "n/a";
+            if (_lesson.IsYield)
+            {
+                var report = _owner.Report;
+                _yieldProvenance.text = report == null ? "" : YieldView.ProvenanceLine(YieldProvenance.Parse(report.Provenance), _language);
+                var shown = frame?.A;
+                _yieldNote.text = YieldView.LeafAreaNote(shown?.Measurement(YieldView.LeafAreaY), shown?.Measurement(YieldView.LeafAreaDisplay), _language) ?? "";
+            }
             _readout.text = frame == null ? "" : (_language == "hu" ? "nap " : "day ") + frame.Day.ToString(CultureInfo.InvariantCulture)
                 + " · A " + Number(frame.A?.Measurement(_metric)) + " · B " + Number(frame.B?.Measurement(_metric)) + " · B − A " + Number(frame.Delta(_metric));
         }
@@ -232,6 +259,8 @@ namespace CropSim.Runtime
         IReadOnlyList<string> _choices;
         string _value;
         public event Action<string> Changed;
+        /// <summary>Text shown for a choice; the choice itself (the value) stays the identifier the code uses.</summary>
+        public Func<string, string> Display { get; set; } = choice => choice;
 
         public Picker(string label, IReadOnlyList<string> choices, float width, bool menuRight = false, bool showValue = true, bool inline = false)
         {
@@ -265,7 +294,7 @@ namespace CropSim.Runtime
             foreach (string choice in choices)
             {
                 string captured = choice;
-                var item = new Button(() => { SetValueWithoutNotify(captured); SetMenu(false); Changed?.Invoke(captured); }) { text = choice, name = "pick-" + choice };
+                var item = new Button(() => { SetValueWithoutNotify(captured); SetMenu(false); Changed?.Invoke(captured); }) { text = Display(choice), name = "pick-" + choice };
                 item.style.unityTextAlign = TextAnchor.MiddleLeft; item.style.marginLeft = 0; item.style.marginRight = 0; item.style.marginTop = 1; item.style.marginBottom = 0;
                 _menu.Add(item);
             }
@@ -275,7 +304,7 @@ namespace CropSim.Runtime
         public void SetValueWithoutNotify(string value)
         {
             _value = value;
-            _button.text = _showValue ? _label + ": " + value + "  ▾" : _label + "  ▾";
+            _button.text = _showValue ? _label + ": " + (value == null ? "" : Display(value)) + "  ▾" : _label + "  ▾";
         }
 
         void SetMenu(bool open) => _menu.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;

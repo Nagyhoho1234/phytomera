@@ -8,7 +8,7 @@ Usage: ./scripts/unity/lesson_matrix.ps1 -PlayerDirectory E:\cropsim\out\players
 param(
   [Parameter(Mandatory)][string]$PlayerDirectory,
   [Parameter(Mandatory)][string]$Output,
-  [string[]]$Lessons = @('temperature','light','resources','topping','ripe-fruit','tomato-maize','tomato-potato','model-profiles'),
+  [string[]]$Lessons = @('temperature','light','resources','topping','ripe-fruit','tomato-maize','tomato-potato','model-profiles','yield-season'),
   [switch]$Shots,
   [int]$TimeoutSeconds = 240
 )
@@ -30,7 +30,7 @@ foreach ($id in $Lessons) {
   $result = Get-Content -LiteralPath (Join-Path $folder 'lesson_selftest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
   if (-not $result.ok -or -not $result.differs -or $result.a_days -lt 2 -or $result.b_days -lt 2) { throw "Lesson $id failed its checks: $($result | ConvertTo-Json -Compress)" }
   if ($result.sentences_en -lt 3 -or $result.sentences_en -gt 5 -or $result.sentences_hu -lt 3 -or $result.sentences_hu -gt 5) { throw "Lesson $id text length is outside 3-5 sentences." }
-  if (-not $result.honesty_en -or -not $result.honesty_hu) { throw "Lesson $id lacks the not-validated-for-yield statement." }
+  if (-not $result.honesty_en -or -not $result.honesty_hu) { throw "Lesson $id lacks a statement of its limits (not validated for yield, or not calibrated to a cultivar)." }
   foreach ($artifact in @('comparison\comparison.docx','comparison\comparison.tsv')) {
     if ((Get-Item -LiteralPath (Join-Path $folder $artifact)).Length -le 0) { throw "Lesson $id wrote an empty $artifact." }
   }
