@@ -291,10 +291,16 @@ CALIBRATED = {
 # any model change; the review's list for the earlier model (a3e1ce0) is kept in docs/REBASELINE_2026-12.md.
 _DELAY = "anthesis_delay_days [C] (flips when reverted to 25 d)"
 _RAMP = "leaf_rank_first_length_fraction / leaf_rank_full_size_rank [C] (flips when the ramp is off)"
-CALIBRATED_KEYS = {
-    "T9-rx958_managed_reference-S": _DELAY, "T5min-calypso-S": _DELAY, "T5min-calypso_long_cycle-S": _DELAY,
-    "T5min-counter-S": _DELAY, "T5min-merlice-S": _DELAY, "T5max-merlice-F": _DELAY, "T5max-merlice-B": _DELAY,
-    "T11-merlice-B": _DELAY + "; " + _RAMP, "T3@440-merlice-B": _RAMP,
+CALIBRATED_KEYS = {  # regenerated from the probe output (v2.2, 2026-12-04)
+    "T11-merlice-B": _DELAY + "; " + _RAMP,
+    "T3@440-merlice-B": _RAMP,
+    "T5max-merlice-B": _DELAY,
+    "T5max-merlice-F": _DELAY,
+    "T5min-calypso-S": _DELAY,
+    "T5min-calypso_long_cycle-S": _DELAY,
+    "T5min-counter-S": _DELAY,
+    "T5min-rx958_managed_reference-S": _DELAY,
+    "T9-rx958_managed_reference-S": _DELAY,
 }
 
 

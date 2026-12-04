@@ -18,26 +18,21 @@ def _add(id_: str, paramsets, variants, text: str) -> None:
             KNOWN_FAILURES[f"{id_}-{p}-{v}"] = text
 
 
-_SEEDLING = (
-    "TOMSIM's domain starts at first-truss anthesis with vegetative units already growing (tomato-072 p192, model axiom); it "
-    "gives no sink for the seedling before the first true leaf. The first leaf appears 270 degCd after emergence (tomato-038 "
-    "p11 Fig. 6A, mapped, L?); until then the only S sinks are the cotyledons ([E] template expansion, finished about day 12) "
-    "and the roots scaled to them (tomato-072 p238). With no sink left, the free reserve reaches its bound of 30% of the leaf "
-    "dry mass (TOMGRO feedback, tomato-065 p3) and net assimilation is downregulated to zero until leaf 1 appears. Leaf "
-    "primordia, hypocotyl and root growth during the lag are real but have no mapped potential, so no sink was invented.")
-
-_add("T15-nominal", TOMATO, "S", "Week starting day 15 has no assimilation (seedling stall). " + _SEEDLING)
-_add("T15-cool", TOMATO, "S", "Weeks starting days 18 and 25 (16 C, longer lag in days) have no assimilation. " + _SEEDLING)
-_add("T15-warm", ("rx958_managed_reference", "calypso", "calypso_long_cycle"), "S",
-     "Week starting day 14 has no assimilation (24 C; the counter and merlice warm runs pass narrowly). " + _SEEDLING)
-_add("T3@440", TOMATO, "S",
-     "0.05 g against the 0.3 g lower bound (B 1.85-2.04 g is the potential mass, not carbon-limited). The 3 mg seed and the "
-     "cotyledons (about 1 cm2 of carbon-built area) are the only source, and the first-leaf-lag stall (see T15) loses about "
-     "two weeks of exponential growth. The audit value 210 degCd for the lag would shorten the stall but fails T1/T4b (track "
-     "E review probe), so the mapped 270 degCd is kept.")
-_add("T3@690", TOMATO, "S",
-     "1.35 g against the 5 g lower bound (B 10.7-14.1 g): the same seedling limit as T3@440, compounded through the exponential "
-     "phase; the 1035 degCd value passes (25-150 g).")
+# v2.2 (2026-12-04, candidate): the tomato S seedling now has leaf initiation from emergence, a finite cotyledon pair and a
+# sink for every initiated leaf (docs/science/V2_2_SEEDLING_DESIGN.md). The version 2 entries for the seedling stall (T15 x 13,
+# T3@440 x 5, T3@690 x 5) and the entries that now pass with the light-responsive seedling (T12dm@end x 3, T14 x 5,
+# T16-nominal x 5) pass and are removed. The entries below are the checks that fail with the v2.2 seedling.
+_add("T4b", TOMATO, "S",
+     "Leaf area at first-truss anthesis 0.34-0.43 m2 against the 0.25 m2 bound (calypso 0.41 m2; merlice 0.34 m2, Table 3 maximum "
+     "0.18 m2, tomato-072 p25). With leaf initiation the seedling carries a real leaf stock and the plant is 3-4x larger at an "
+     "unchanged anthesis day (identical to version 2: day 57 calypso, day 55 merlice; design memo section 4.3). The T3 source "
+     "(tomato-038 p11, high light and CO2: 14.8 g at 690 degCd) and the T4 source (tomato-072 p25 Table 3: transplants raised at "
+     "low light, 1.42-8.21 g, 35-70 d from sowing) conflict in this 6 MJ PAR chamber, and the check was calibrated against the "
+     "second. Not refitted: `anthesis_delay_days` is retained and its note rewritten. Redefining T4b/T4c on a scenario that matches "
+     "the Table 3 raising (winter light), pre-registered, is a separate decision.")
+_add("T4c", TOMATO, "S",
+     "Structural dry mass at first-truss anthesis 17.0-21.4 g against the 16 g bound (Table 3 1.42-8.21 g, tomato-072 p25): same "
+     "cause as T4b (heavier seedling at an unchanged anthesis day, source conflict with T3). Not refitted.")
 _add("T4b", ("merlice",), "BF",
      "B/F geometry only: 0.27-0.28 m2 against the 0.25 m2 bound (Table 3 maximum 0.18 m2, tomato-072 p25). Merlice has the "
      "largest leaves and 15 leaves at first anthesis; B/F carry no carbon constraint on area (S passes at 0.07 m2).")
@@ -54,7 +49,7 @@ _add("T5min", ("rx958_managed_reference",), "FB",
      "end-of-season practice state, but not the LAI-3 plateau (tomato-072 p31, p117) the window encodes. S passes (0.70 m2) "
      "because its carbon-built leaves are larger.")
 _add("T5max", TOMATO, "S",
-     "Peak leaf area 2.6-2.9 m2 (LAI 6.5-7.3) against 2.0 m2 (LAI 5). S leaf area is leaf carbon x SLA with no cap by the B "
+     "Peak leaf area 2.4-2.8 m2 (LAI 5.9-7.0; v2 2.6-2.9) against 2.0 m2 (LAI 5). S leaf area is leaf carbon x SLA with no cap by the B "
      "blade (P0-5). From about day 65 to 100 the young crop is sink-limited (free reserve at its 30% bound, sink satisfaction 1), "
      "so every vegetative unit grows at its full TOMSIM potential (2.96 x one fruit, tomato-072 p152-153, p191) and the leaves "
      "become larger than the B blades. The peak (2.76 m2 at day 120, calypso) is reached with R = 0.66, so supply covers only 66% "
@@ -68,44 +63,35 @@ _add("T5max", TOMATO, "S",
      "adds that storage of excess assimilates may over-estimate vegetative sink strength. A leaf-area or SLA feedback would "
      "need its own source.")
 _add("T7@d150", TOMATO, "S",
-     "Standing leaf/(leaf+stem) 0.45-0.49 against 0.55 at day 150 (day 100 passes). The evidence is the ratio of PRODUCED dry "
+     "Standing leaf/(leaf+stem) 0.37-0.48 (v2.2; v2 0.45-0.49) against 0.55 at day 150 (day 100 passes). The evidence is the ratio of PRODUCED dry "
      "matter (7:3, tomato-072 p33 'leaf:stem dry matter ratio (produced), constant with development'), which S reproduces by "
      "construction (in-sample). Truss-linked picking removes 21 leaves by day 150 while the stem stays, so the STANDING ratio "
      "falls below the produced one. The check compares a standing ratio with produced-matter evidence.")
 _add("T11", TOMATO, "S",
-     "595-609 g against the 500 g upper bound (measured 197-1025 g m-2 -> 79-410 g per plant, tomato-072 p27). The S crop "
+     "618-642 g (v2.2; v2 595-609 g) against the 500 g upper bound (measured 197-1025 g m-2 -> 79-410 g per plant, tomato-072 p27). The S crop "
      "intercepts with the large S canopy (T5max: unit sink, SLA 334 cm2 g-1 with [E] light thresholds, RUE-LAI feedback; TOMSIM's own "
      "LAI over-prediction, 6.8 vs 3.9 in one pruning treatment, is attributed by its author to overestimated SLA, tomato-072 p247) at "
      "a net RUE of 3.0 g MJ-1 [E inside the mapped 2.60-4.04, tomato-072 p45] with no separate maintenance term; TOMSIM's "
      "full-model validation overestimated final crop dry weight by 0-31% (tomato-072 p245). B: 358-499 g.")
 _add("T12dm@d120", TOMATO, "S",
-     "DM ratio 0.24-0.26 against 0.40-0.75 at day 120. At PAR 3 the seedling is source-limited from emergence (sink "
-     "satisfaction 0.01-0.13 until day 75) and the halved supply compounds through the exponential phase (0.5 vs 9.8 g at day "
-     "60). TOMSIM's elasticities (tomato-018 p4 Table 2) describe an established crop planted at first anthesis, not a "
-     "seed-started plant; the comparison should be redefined and pre-registered before it is used as a pass/fail "
-     "(review section 3). The leaf-area ratios T12la pass.")
-_add("T12dm@end", ("rx958_managed_reference", "counter", "merlice"), "S",
-     "0.39-0.40 against the 0.40 lower bound: same cause as T12dm@d120 (calypso and calypso_long_cycle pass at 0.40-0.43).")
+     "DM ratio 0.24-0.26 (v2) -> 0.35-0.36 (v2.2) against 0.40-0.75 at day 120 (T12dm@end now 0.41-0.45 and passes). At PAR 3 the "
+     "seedling is source-limited from the first leaf on, so the halved supply compounds through the exponential phase. TOMSIM's "
+     "elasticities (tomato-018 p4 Table 2) describe an established crop planted at first anthesis, not a seed-started plant; the "
+     "comparison should be redefined and pre-registered before it is used as a pass/fail (review section 3). The leaf-area ratios "
+     "T12la pass.")
 _add("T13dm", TOMATO, "S",
-     "Total DM at day 120, 24 C vs 16 C: 1.57-1.85 on structural DM, 1.68-1.76 including the free reserve, against a 1.5 upper "
+     "Total DM at day 120, 24 C vs 16 C: 1.71-1.84 on structural DM in v2.2 (v2 1.57-1.85), against a 1.5 upper "
      "bound. Two mechanisms: (1) thermal-time development is faster at 24 C (first anthesis day 48 vs 77) while the net RUE is "
      "temperature independent and there is no maintenance respiration; (2) the slowly developing 16 C plant is sink-limited for "
-     "65 days at the 30% reserve bound (days 17-35 in the first-leaf lag and days 70-114, free reserve up to 21.2 g in calypso at 16 C, 16.3 g in rx958), so the TOMGRO feedback (tomato-065 p3) "
+     "65 days at the 30% reserve bound (v2: days 17-35 in the first-leaf lag, removed in v2.2; days 70-114, free reserve up to 21.2 g in calypso at 16 C, 16.3 g in rx958), so the TOMGRO feedback (tomato-065 p3) "
      "downregulates its assimilation, and 11 g of its day-120 dry matter is non-structural reserve. TOMSIM's local elasticity "
      "around 20 C is -0.06 to -0.10 K-1 (tomato-018 p4) for crops planted at first anthesis; T13 should be redefined for "
      "seed-started runs and pre-registered. The sign disagreement is real.")
-_add("T14", TOMATO, "S",
-     "0.28-0.30 against the 0.35 lower bound: the stress multiplier is min(water 0.6, nitrogen 0.8) = 0.6 (simulation.cpp:370; it "
-     "scales the RUE only, development is not slowed), not the product 0.48. The day-120 ratio of about 0.29 is roughly half of 0.6 "
-     "because the lower production compounds through leaf area (leaf carbon x SLA) and interception during the source-limited "
-     "seedling and exponential phase (same mechanism as T12dm); the window's expectation 'about the multiplier' [D] holds only "
-     "once growth is linear in light. T14 has no literature number (design/consistency check).")
 _RISE = ("Exponential canopy expansion of the young S crop, not a discontinuity: live leaf area rises from 0.23 m2 (LAI 0.58) "
          "to 0.73-1.06 m2 within 10 days (relative rate about 0.115-0.15 d-1) while the crop is sink-limited and its leaves "
          "follow the TOMSIM unit potential (see T5max). Cross-crop evidence for such rates: the LINTUL juvenile relative leaf "
          "growth rate 0.012 (degCd)-1 (potato-033 p40, p124) is 0.19 d-1 at 16 degCd per day. No tomato canopy RGR is mapped.")
-_add("T16-nominal", TOMATO, "S", "One or two 10-day windows (day 71-72) with a >3x rise. " + _RISE)
-_add("T16-warm", TOMATO, "S", "Two or three 10-day windows (days 66-68, 24 C) with a >3x rise. " + _RISE)
+_add("T16-warm", TOMATO, "S", "One 10-day window (24 C; two or three in version 2) with a >3x rise. " + _RISE)
 _add("Z5b", ("modern_hybrid",), "S",
      "Grain harvest index 0.606 against the 0.60 upper bound (maize-032 p15: 0.49-0.54, maize-092 p7: 0.48-0.52). The "
      "aboveground dry matter is at the lower edge (Z5a 150 g, Hybrid-Maize 305-325 g at field radiation) because the runs use "

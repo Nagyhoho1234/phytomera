@@ -28,6 +28,15 @@ std::string Simulation::effective_leaf_clock() const {
                                  : "potato_linear_base0");
 }
 
+bool Simulation::leaf_initiation_active() const {
+  // v2.2 (tomato S only): the record is absent for every other crop, and F/B never carry carbon.
+  const auto& block = parameter_block();
+  if (!carbon_enabled_ || model_version_ < 2 || !block.contains("leaf_initiation_from_emergence")) return false;
+  const auto& record = block["leaf_initiation_from_emergence"];
+  const double value = record.is_object() ? number(record, "v", 0) : (record.is_number() ? record.get<double>() : 0.);
+  return crop_ == "tomato" && value > 0;
+}
+
 void Simulation::validate_parameter_value(std::string_view key, double v) {
   if (!std::isfinite(v)) invalid("simulation parameter must be finite: " + std::string(key));
   static const std::set<std::string_view> positive{"internode_length_m",

@@ -46,6 +46,11 @@ struct Organ {
   // Model version 2 only (organ ontogeny): thermal age since organ birth (degC d above the leaf base), realized
   // fraction of the final organ vector (lateral roots) and the leaf's potential area under today's expansion.
   double thermal_age = 0, elongation = 1, potential_area = 0;
+  // Model version 2.2, tomato S only (leaf_initiation_from_emergence): a leaf and its internode are born at initiation and
+  // are "counted" (leaf count, truss node, ages) once the v2 appearance counter passes their rank. initiation_tt is the
+  // leaf-base thermal time since initiation, count_tt its value at the count. Defaults keep every other run unchanged.
+  double initiation_tt = 0, count_tt = 0;
+  bool counted = true;
   bool harvested = false, removed = false, reproductive_started = false;
 };
 struct Day {
@@ -125,7 +130,7 @@ class Simulation {
     [[noreturn]] void reject(const std::string& reason) const;
   };
   struct Continuation {
-    double leaf_progress = 0, cumulative_harvest = 0, carbon = 0, development_days = 0,
+    double leaf_progress = 0, leaf_initiation_progress = 0, cumulative_harvest = 0, carbon = 0, development_days = 0,
            germination_progress = 0;
     bool tubers_initiated = false;
     size_t next_management_event = 0;
@@ -178,6 +183,7 @@ class Simulation {
   Json yield_manifest_;
   const Json& parameter_block() const;
   std::string effective_leaf_clock() const;
+  bool leaf_initiation_active() const;  // v2.2 tomato S: leaves are initiated before they are counted
   static void validate_parameter_value(std::string_view key, double value);
   double resolve_parameter(std::string_view key, double fallback, ParameterUpdates& updates);
   void restore_parameters(const Json& records);

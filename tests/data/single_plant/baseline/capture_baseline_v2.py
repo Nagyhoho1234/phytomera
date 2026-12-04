@@ -31,7 +31,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("native", type=Path)
     parser.add_argument("--output", type=Path, default=HERE / "daily-hashes-msvc-v2.json")
+    parser.add_argument("--status", default=None,
+                        help="status text; default: approved text for the promoted file, 'candidate, not adopted' for any other --output")
     args = parser.parse_args()
+    default_output = HERE / "daily-hashes-msvc-v2.json"
+    status = args.status or ("approved 2026-12-04 (track E4 re-baseline, model version 2)"
+                             if args.output.resolve() == default_output.resolve()
+                             else "candidate, not adopted (written by capture_baseline_v2.py; promotion needs an independent review)")
     executable = args.native.resolve(strict=True)
     version = json.loads(invoke(executable, "version", "--json"))
     cases = []
@@ -53,7 +59,7 @@ def main():
                 })
                 print(f"{crop}/{named_set}/{variant}: {result['last_day']} days")
     software = {key: version.get(key) for key in ("abi", "build_type", "compiler", "core_version", "git_hash", "git_dirty", "toolchain")}
-    args.output.write_text(json.dumps({"software": software, "status": "approved 2026-12-04 (track E4 re-baseline, model version 2)", "cases": cases}, indent=2) + "\n",
+    args.output.write_text(json.dumps({"software": software, "status": status, "cases": cases}, indent=2) + "\n",
                            encoding="utf-8")
 
 
