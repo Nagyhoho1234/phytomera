@@ -500,3 +500,187 @@ These must be fixed and tested on `a5-harness-fix` before event 11.
 ### 11.11 Status of v3
 
 The v3 matrix now running continues as an interim engineering run on synthetic test. It is not evidence for H1, H2 or H3, and it has no learned-arm held-out scores. It is further qualified by the 11.3 gate violations, an F-only S0 validation prefix, post hoc budget aggregation, warn-only determinism and bf16 kNN. Its numbers may be cited only as engineering history.
+
+## 12. v4 final pre-registration (2026-12-04) [D]
+
+Written before dataset v4 exists, before any v4 cache, preflight, pilot or matrix, and before event 11. Planner: Opus, documents only. No held-out or sealed file was opened. The only data read were code, docs, the two Codex reviews (`C:\cropsim_work\codex_review\review.md`, `C:\cropsim_work\codex_review_dataset\review.md`), the harness worktree `a5-harness-fix` (72da56b), the dataset worktree `dataset-fix2` (62cc0bf) and `EXTERNAL_COHORT_SEAL.md` with the P22 cross-check (8206c37). Every choice below takes the more complete option under the standing rule. Where §12 conflicts with §3, §4, §8, §10, §11 or with `EXTERNAL_COHORT_SEAL.md` §5, **§12 wins**. The seal record's identity, licence, label map, pre-open checks and axis rules stay as they are. Driver spec: `docs/dataset/EXTERNAL_EVAL_DRIVER_SPEC.md`.
+
+Event numbering: **event 11** is the descriptive Pheno4D/TomatoWUR held-out evaluation. **Event 12** is the HR3D external evaluation (the seal's "event after 11").
+
+### 12.1 Mixed-return and class-disagreement points
+
+Facts (dataset-fix2). PLY `flags` (uint8): bit0 = range-mixed return. The sub-ray ranges differed by more than the gap, so the point lies at their mean range. Bit1 = class disagreement: at least one footprint sub-ray hit a different **raw organ class** from the labelled centre ray. Bit1 is computed on raw classes, so it fires on stem–petiole (1/16), petiole–rachis (16/17), leaf–cotyledon (2/11) and soil–rim (0/19) contacts, all of which map to one target class. Ignoring every bit1 point would remove valid stem supervision at exactly the junctions D1 was built to fix. `prep.py` on a5-harness-fix offers `keep | ignore_mixed | ignore_disagree | ignore_any`, applied to raw flags.
+
+**Decision, synthetic training [D]:**
+1. **Inputs keep every point.** Flagged points are never removed from the network input, because real clouds contain mixed pixels too, and removing them would create a new distribution shift.
+2. **Loss: a target-aware ignore.** A point is IGNORE in the loss iff bit1 is set **and** `lut[alt_class] ≠ lut[organ_class]` under the arm's target LUT and petiole policy. Bit0-only points (same target class at two depths) keep their label at weight 1. Down-weighting is rejected because no source gives a weight, and any weight would be an unpiloted degree of freedom.
+3. **v4 generation prerequisite (dataset-fix2):** add a PLY property `ushort alt_class`. It holds the most frequent sub-ray raw class that differs from the centre class, or 65535 if there is none, with ties broken to the lowest class id. Round-trip it in LAZ and the validator. Extend prep with policy `ignore_disagree_target` (the rule above), record it in the cache and the cache hash, and add a unit test with stem/petiole and leaf/soil fixtures. **Fallback, fixed now:** if v4 is generated without `alt_class`, the main policy is `keep`, and the sensitivity arm (item 4) uses raw `ignore_disagree`. The report states which branch was used.
+4. **Sensitivity arm S0-keep** (3 inits, budget B_S): S0 on a cache built with `keep`. The contrast S0 − S0-keep is reported descriptively on all evaluation sets. M arms use the main policy for their synthetic half.
+5. The preflight reports the flagged share (bit0, bit1, target-aware ignore) per crop × variant × dse × target class. This is report-only. The 11.3 class gate is computed after the policy, on non-IGNORE points.
+
+**Decision, evaluation [D]:**
+- **Real data (Pheno4D, TomatoWUR, HR3D):** every labelled point is scored as annotated. Real clouds carry no flags, and the annotator label is the ground truth. TomatoWUR 255 stays IGNORE as before. Nothing is excluded for ambiguity.
+- **Synthetic val/test:** the headline uses the training target definition, with target-aware-disagreement points ignored. The secondary score covers all points with their centre-ray labels, so both are reported. S0 budget selection (11.5) uses the headline definition.
+
+### 12.2 Repeated plant states across splits
+
+Facts: splits are by biological seed, but deterministic early seedlings give identical plant states across seeds. Every retained cloud carries `aliases` with `state_hash_128` and `visible_mesh_hash_256` (dataset-fix2), and the manifest lists `shared_states` by both hashes. The harness separates a repeated-state stratum by state hash only (`preflight.repeated_state_mask`).
+
+**Decision [D]:**
+- **Repeated-state cloud.** A val or test cloud is repeated-state if **any** of its aliases has a `state_hash_128` **or** a `visible_mesh_hash_256` that occurs in **any** alias of **any** training-split sample. This covers all days, all scanners and the whole cache, not only the early `tri_matched` mask. A test cloud is also repeated-state if a hash it carries occurs in the validation split, because validation drives selection.
+- **Novel-plant sets.** Novel validation = val clouds with neither hash in train. Novel test = test clouds with neither hash in train or val. Repeated-state clouds are never deleted. They form the repeated-state stratum and are reported beside the novel set (count, metric and per variant × dse coverage).
+- **Headline:** the **novel-plant** stratum, for synthetic test and for all synthetic validation used in selection (S0 budget, schedule check, pilot S0 curves). Its bootstrap cluster is the biological seed (11.6). Synthetic test is not a hypothesis endpoint. It is reported as an engineering diagnostic.
+- **Thin cells.** If a variant has fewer than 30 novel validation clouds in the early window, it is excluded from the balanced val plant-mIoU (11.4) and listed. If fewer than two variants remain, the balanced metric uses all validation clouds, and the deviation is reported. Variant × dse cells with no novel cloud are reported as "no novel plant exists (identical seedlings)". They are not failures.
+- Training data are not pruned. Repeated states in training are legitimate examples, and the mixture weights (12.3) already handle aliases. Each ablation cache (G-L, G-LD) gets its own strata from its own hashes.
+- **Real data:** the split is by plant (canonical `labels.py`) and every HR3D plant is novel by construction, so the real headline is unaffected.
+
+### 12.3 Training mixture over variant × scenario × stage
+
+Facts: storage dedup keeps the first byte-identical cloud in config order, and the cells it absorbed become `aliases` of the retained sample. Under uniform sampling over stored clouds (the §11.4 rule), config order would set the mixture. In v3, early-window B was almost entirely absorbed into F, leaving 420 B rows and none at dse 1 to 15.
+
+**Decision [D], amends §11.4 "uniform over eligible clouds":** use **hierarchical equal weights over the expected grid**, with aliases restoring the cells they serve.
+- **Grid:** variant {F, B, S} × the scenarios of that variant (F, B: baseline, warm, cool; S: also lowlight) × dse {0..20} tomato, {0..12} maize × training seeds. Scanner `tri_matched` only (D9).
+- **Mass:** each variant gets 1/3. Within a variant, each scenario gets an equal share. Within a scenario, each dse day gets an equal share. Within a cell, each training seed's observation gets an equal share. A stored cloud's sampling probability is the **sum of the masses of all its aliases** (alias cells come from the alias's own variant, scenario and dse). The K = 4 subsets of a cloud split its mass equally.
+- **Empty cells** (skipped or failed days in the inventory) pass their mass to the other days of the same variant × scenario. These cells are listed.
+- **Reasons:** equal mass per variant is an equal prior over the three plant-model hypotheses. Equal mass per scenario and per day keeps any real-data statistic out of the weights; the Pheno4D day distribution may not be used. With aliases summed, the result does not depend on config order or on dedup. This is not reweighting on outcomes: the weights are fixed now, before any v4 data.
+- **Implementation:** a `syn_weights` vector stored in the cache sidecar with its SHA-256, part of the run hash. `_draw` and `MixedSampler` draw synthetic rows with these probabilities from the seeded synthetic RNG. Real draws are unchanged (`RealDrawPlan`). The same rule applies to the pilot, schedule check, S0, S0-keep, M, F (via S0) and to the A arms over their own caches.
+- **Reported:** the realised draw counts per cell, the Kish effective sample size, the class shares under the weights, and the per-variant share of synthetic draws. The 50/50 real/synthetic batch split and the 1.0/0.5 loss weights of M stay unchanged.
+
+### 12.4 Open items from the training review
+
+**Finding 11: initialisation crossed with fixed label selections [D: full crossing].** In v3 the seed rotated the initialisation, the labelled plant and the stage together, so seed dispersion mixed three sources.
+- Label selection ℓ ∈ {0, 1, 2} is the current `select_real_train` rotation, frozen. For c1 it gives plants 1, 2, 3 at relative day indices 0, 3, 6. For p1 it gives plants 1, 2, 3. For p4 there is a single selection (plants 1 to 4).
+- Init seed i ∈ {0, 1, 2} drives the weights, augmentation, the synthetic stream and the `RealDrawPlan` seed.
+- R(c1), R(p1), M(c1) and M(p1) run all 9 (ℓ, i) cells. R(p4) and M(p4) run 3 cells (i only). F(p1) runs the diagonal ℓ = i, 3 cells, with parent S0 of init i. Paired arms share ℓ, i and the draw plan.
+- **Estimate per budget:** Δ̄_b = mean over cells of Δ_c, where Δ_c = metric(M_c) − metric(R_c), each computed from its own pooled confusion. The report gives every Δ_c as a 3 × 3 table, the row means (per selection), the column means (per init), the SD and the sign counts, plus a descriptive two-way decomposition (selection vs init share of variance).
+- The gain conditions in 11.6 and 12.5 replace "Δ_s same sign in all three seeds" with **"all three selection means and all three init means have the same sign"**. For p4 this becomes "all three inits".
+- **Cost bound:** see 12.6 ETA rule.
+
+**Finding 15: headline estimand [D: voxel-once].** This amends §11.8 and seal §5. The headline for every real evaluation (Pheno4D, TomatoWUR, HR3D) is **voxel-once plant-mIoU**: every occupied voxel at 0.012 normalised units is scored exactly once.
+- **Algorithm:** the same representative point per voxel as `voxel_sample`. Then a random permutation of the voxels. With nv < N voxels: one batch of all voxels, padded with masked duplicates, which is the training input distribution. With nv ≥ N: m = ⌈nv/N⌉ disjoint batches of near-equal size, each padded to N with **distinct** masked voxels from the rest of the cloud. Every batch is then a random N-subset of distinct voxels, like training, and every voxel is scored once.
+- **RNG:** `default_rng([10000 + index, 2])` for HR3D. For Pheno4D and TomatoWUR, the same form with their cache indices.
+- **Secondary:** sampled-point IoU (K = 4 fixed subsets), kept for continuity with v1 to v3.
+- **Reason:** sampled-point IoU over-counts padded voxels in sparse clouds and scores only 4N of up to about 37k voxels in dense ones. Voxel-once is the full-cloud quantity at the network's own resolution. It was already a required secondary in §11.8, so the switch adds no new computation.
+- **Unchanged:** the pilot dev metric (plant 4) and synthetic selection stay sampled-point (selection rules, not claims), and raw-point IoU is not computed.
+- Points removed by the `normalise` crop are not scored. Their count per class per cloud is reported. Voxel labels come from the representative point, and the share of voxels whose points carry mixed labels is reported for real data.
+
+### 12.5 HR3D external evaluation (event 12), complete protocol
+
+Identity, licence, label map (sem 0 → stem, 1 → leaf, anything else aborts), seal hashes and pre-open checks: `EXTERNAL_COHORT_SEAL.md` §1 to §5, unchanged. Mechanics: driver spec.
+
+**Checkpoints.** After both matrices pass validation, `freeze_checkpoints` writes `v4_frozen_checkpoints.json`. It lists every expected-matrix row key (12.6), the checkpoint path and SHA-256, step = frozen budget, `stop_reason` = budget, AMP, determinism, N, code id, run hash, dataset and cache hashes, plus the fitted T0 parameters (plants 1 to 4). Its SHA-256 is committed on main before event 11. Events 11 and 12 both load only this manifest. Any hash mismatch refuses the run before the seal opens.
+- **Evaluated on HR3D:** all tomato rows. These are T0 `height` and `height_radius` (Pheno4D-fitted, applied unchanged); R and M at all budgets and cells; F(p1); S0; S0-keep; and A-v1, A-L, A-LD. The A arms are descriptive only, which extends seal §5.
+- The Pheno4D-trained R and M arms are scored on HR3D like the rest. Maize: none. No retraining, fine-tuning, calibration, threshold or test-time adaptation.
+
+**Preprocessing (frozen).**
+- Read `x y z sem ins`. Ignore `ins`.
+- Up axis **+y primary**: (x, y, z) → (z, x, y). **Native +z is a sensitivity analysis only** and is reported in its own table.
+- Lengths in mm with no rescale. `normalise(has_soil=False)`, voxel 0.012, the adopted v4 N, sampled-point K = 4 with `default_rng(10000 + index)`, voxel-once per 12.4.
+- No cloud is excluded. Each arm's own precision settings, strict determinism, FP32 kNN.
+
+**Metrics.**
+- **Headline:** voxel-once plant-mIoU (stem, leaf), pooled confusion over all 312 clouds per run.
+- **Secondary:** sampled-point plant-mIoU; 3-class mIoU ("other" has no ground truth; a predicted "other" counts as an error; 11.8 conventions); per-class IoU with support and predicted counts; the share of points predicted "other".
+- **Strata:**
+  - per plant (17 values per arm);
+  - per condition (5);
+  - per scan-day stratum D00–D10, D11–D20, D21–D34. D00 is 11 days after planting. Emergence dates are [?], so no dse mapping is claimed, and D21–D34 lies beyond the synthetic training window.
+  - per condition × day stratum, as a descriptive table.
+- **Not computed:** instance metrics. P12 (whole compound leaf) and P22 (single leaflet) disagree on HR3D instances. The model is semantic, and `ins` is ignored.
+
+**Known label difference, disclosed.** P22 labels tiny apical leaflets and buds as **stem**. CropSim labels every emitted leaflet blade as leaf (class 2) from initiation, and flowers and inflorescences (4, 14) are IGNORE in training. Arms trained with synthetic labels (S0, M, F, A) are therefore expected to call HR3D apices "leaf" more often. That lowers their stem IoU relative to arms trained only on Pheno4D labels, whose apex convention is [?]. The bias works **against** the H1-ext and H2-ext gain directions, so it makes a positive finding conservative and a negative one ambiguous. No remapping, apex exclusion or geometric correction is applied, and the report states the difference beside every HR3D table.
+
+**Inference.**
+- **Bootstrap:** plant clusters (17), 2,000 resamples, RNG seed 20261204. One shared draw per resample for all arms, cells and strata. Each resample recomputes every run's pooled confusion, then Δ_c, then the cell means. Two-sided p per the §11.6 formula. 95 % intervals everywhere, and 98.33 % intervals for the H1 family.
+- **Leave-out estimates:** leave-one-condition-out (5) and leave-one-plant-out (17).
+- **Per plant:** paired differences for every contrast.
+
+**Contrasts.**
+- **H1-ext (confirmatory family, Holm m = 3, α = 0.05):** M(b) − R(b), b ∈ {c1, p1, p4}, cell-paired (12.4).
+- **H2-ext (confirmatory, single test, α = 0.05, no correction):** S0 − R(p4), paired by init.
+- **Descriptive:**
+  - M(p4) − R(p4) as the H2 companion (it is also in the H1 family);
+  - S0 − R(c1) and S0 − R(p1);
+  - F(p1) − R(p1) on the diagonal;
+  - the H3 chain A-L − A-v1, A-LD − A-L, S0 − A-LD;
+  - S0 − S0-keep;
+  - every arm against T0;
+  - the Pheno4D-minus-HR3D level per arm (the transfer drop; absolute levels are comparable at L?).
+
+**Success criteria [D].**
+
+| Claim | Supported on HR3D iff | Wording otherwise |
+|---|---|---|
+| H1-ext at budget b | Holm-adjusted p < 0.05; Δ̄_b > 0; all 3 selection means and all 3 init means > 0 (p4: all 3 inits); all 5 leave-one-condition-out estimates > 0 | if Holm does not reject, or any sign condition fails: "no consistent gain at b". If Holm rejects with Δ̄_b < 0 and every sign condition is negative: "mixing reduced transfer at b". If the 95 % CI lies inside ±0.02: "no difference larger than 0.02 plant-mIoU at b" |
+| H2-ext | 95 % CI of S0 − R(p4) excludes 0 on the positive side; all 3 init Δ > 0; all 5 leave-one-condition-out estimates > 0 | "no consistent out-of-distribution gain of synthetic-only training over Pheno4D-only training" (or the reverse statement under the mirrored conditions) |
+| Paper-level "independent confirmation of H1" | H1-ext supported at ≥ 1 budget, **and** the event-11 descriptive Pheno4D gain statement (11.6, with 12.4 sign rule) holds at the same b | "the descriptive Pheno4D gain was not confirmed on the independent cohort" |
+
+The smallest effect of interest, 0.02 plant-mIoU [D], is used only for the equivalence wording. A supported claim with Δ̄ < 0.02 is described as "small". Sensitivity results (+z axis, sampled-point, per stratum) are reported, cannot rescue a failed criterion, and are not required for a supported one. A disagreement between the +y and +z results is stated.
+
+**One look.**
+- **Single invocation.** Event 12 runs **in the same queued job directly after event 11 completes**, so no human decision falls between them. Nothing from event 11 can change any event-12 input, because the checkpoint manifest is frozen before event 11.
+- **No metric before completion.** Logs carry progress only, with no metric values. Statistics are written once, atomically, after every run is scored. Nobody reads the staging directory.
+- **After event 12,** HR3D has the same status as Pheno4D: a previously examined benchmark. No later dataset or model version may be called independently confirmed on it.
+
+**Crash midway.**
+1. Failure before the seal opens (preconditions, checkpoint hashes, GPU busy): not a look. Fix and re-invoke.
+2. Seal or schema failure (SHA mismatch, sem ∉ {0, 1}, `NonHarmonisable`): abort. The paper states that no independent confirmation was made. No substitute cohort without a dated amendment written before its data are opened (§11.2 item 4).
+3. Infrastructure failure after opening (OOM, driver, power, stall): resume with `restart_reason` on the same checkpoint manifest, logged and not counted as a new look. Per-checkpoint confusion files already in staging are reused only if their identity record (checkpoint SHA, code id, preprocessing digest) matches. Evaluation batch size may be lowered and is recorded. At most **2 restarts within 7 days**. After that the evaluation is declared failed, staging is archived unread, and the paper states no independent confirmation.
+4. Code defect found after opening and before completion: a fix is allowed only if it does not touch preprocessing, the forward pass or the metric definitions. A reviewer agent with no development role must certify that, a unit test on synthetic fixtures must show the defect, and the fix is committed before the restart. All staging is then recomputed. Any fix that touches estimands ends the evaluation as item 3's failure.
+5. Defect found **after** completion: statistics-only errors are corrected from the saved per-cloud confusion matrices without reopening, with both versions reported. A defect in preprocessing or the forward pass needs a logged `override` reopen. It counts as a second look, both results are reported, and the second is labelled "re-run after correction".
+
+### 12.6 Frozen expected v4 matrix and run order
+
+Inherited unchanged: 11.3 (class gate, no exceptions), 11.5 (pilot design, N criterion, budget and schedule check, seeds 0 to 2), 11.6 (inference, with 12.4's sign rule), 11.7 (strict determinism, FP32 kNN), 11.9 (H3 generation of G-L/G-LD, single held-out phase) and 11.10 (blockers). Petiole policy `stem` for all arms except A-v1 (`leaf`). Flag policy per 12.1. Mixture per 12.3. Real seeds and selections per 12.4. Row key format: `<crop>/<arm>/<budget>/l<ℓ>/i<i>`, with `-` where a dimension does not apply.
+
+| Crop | Arm | Cache | Cells | Rows | Steps |
+|---|---|---|---|---|---|
+| tomato | T0 `height`, `height_radius` (fit plants 1 to 4) | real | none | 2 | 0 |
+| tomato | R(c1), R(p1) | real | ℓ × i, 3 × 3 each | 18 | B_R |
+| tomato | R(p4) | real | i | 3 | B_R |
+| tomato | M(c1), M(p1) | real + v4 main | ℓ × i | 18 | B_R |
+| tomato | M(p4) | real + v4 main | i | 3 | B_R |
+| tomato | F(p1), parent S0 of init i | real + S0 | ℓ = i | 3 | B_R |
+| tomato | S0 | v4 main (`ignore_disagree_target`) | i | 3 | B_S |
+| tomato | S0-keep | v4 `keep` | i | 3 | B_S |
+| tomato | A-v1 / A-L / A-LD | G-L leaf / G-L stem / G-LD stem | i | 9 | B_S |
+| maize | T0 (2 rules) | real | none | 2 | 0 |
+| maize | S0 | v4 main | i | 3 | B_S |
+| maize | R(p1) | real | ℓ = i | 3 | B_R |
+
+Trained arm-runs: **60 tomato (R 21, M 21, F 3, S0 3, S0-keep 3, A 9) + 6 maize = 66**, plus 4 T0 rows, **70 rows** in all. Evaluation sets per row: synthetic test (novel and repeated strata; the A arms on their own and v4 caches), then event 11 (Pheno4D test plants 5 to 7; TomatoWUR for tomato), then event 12 (HR3D, tomato only). Frozen contrasts: 12.5 and §11.9, with H2 on TomatoWUR = S0 − R(p4) and M(p4) − R(p4), plus S0 − S0-keep.
+
+**Run order.**
+1. **Prerequisites (code, no data):**
+   - merge a5-harness-fix and dataset-fix2;
+   - `alt_class` and the target-aware flag policy (12.1);
+   - 12.2 strata using both hashes over aliases;
+   - 12.3 weights;
+   - the 12.4 crossing and cell statistics;
+   - voxel-once evaluation;
+   - `freeze_checkpoints`;
+   - the event-11 `heldout_eval` driver;
+   - the event-12 external driver (spec file);
+   - the gap-tool `guard_path` wiring.
+
+   All CPU tests pass, plus the queue regression test with held-out and sealed loaders patched to raise.
+2. **Dataset v4** with the release-grade validator; ablation datasets G-L and G-LD; the v4 gap report on plants 1 to 4 (not a look).
+3. **Caches:** v4 main, v4 `keep`, G-L (stem and leaf), G-LD, and real plants. Frozen validation selection.
+4. Preflight per crop.
+5. **Pilot** (11.5) and **schedule check**. Commit `config_a5_v4.json` with N, B_R, B_S, and `expected_matrix_v4.json` listing all 70 rows. ETA gate.
+6. **Matrix:** tomato, then maize, one GPU job at a time.
+7. **Validation:** matrix validation and synthetic-test report, then `freeze_checkpoints` with the manifest SHA committed.
+8. **Event 11**, then **event 12** in the same queued job.
+9. Final report: the expected-matrix check, then the wording rules of 11.2 and 12.5.
+
+**Stopping rules.**
+- **S1.** Validator failure or an 11.3 class-gate violation (exit 10) stops the sequence. The fix comes from literature or a documented rule, then regeneration. Thresholds are never relaxed. A D1 to D5 failure does not stop; it is reported with its cause.
+- **S2.** Preflight non-zero stops the sequence until the cause is fixed. A sealed or held-out reference is exit 14 and is investigated as a possible look.
+- **S3.** An invalid pilot (missing, truncated or misaligned curve) is re-run once. A second invalid pilot stops the sequence for code diagnosis.
+- **S4. ETA gate:** tomato `time_budget_min` 900 and maize 120. If tomato exceeds it, the p1 crossing is reduced to the diagonal (R(p1), M(p1): 3 rows each; c1 stays crossed). That rule is fixed now and recorded in the expected matrix. If it still exceeds the budget, stop and write a dated amendment. The budget is not an outcome, so no look is involved.
+- **S5.** Exit 20 (divergence) is deterministic. The row is recorded as `diverged`, with no hyperparameter change and no rerun. Contrasts using the row are "not estimable", and the family is reported PARTIAL. Exits 21 and 30 and infrastructure faults resume from checkpoint. A code fix changes the code digest, and so the run hash. The whole matrix then reruns under the new hash, and the old results are archived and not mixed in.
+- **S6.** No matrix step or arm is stopped, added or changed because of a synthetic-test or log value. There is no futility or success stopping.
+- **S7.** Event 11 starts only when every row is present (or `diverged` under S5) and the checkpoint manifest is committed. A crash in event 11 follows the §11.9 restart rule. An unrecoverable event 11 does not cancel event 12.
+- **S8.** Event 12 follows 12.5. After it, Track A has **no further held-out or external evaluation of v4**. Later work on Pheno4D, TomatoWUR or HR3D is development on previously examined data and is labelled so.
+
+**Compute estimate (from v3 timings, not a commitment):** 0.53 s/step at N = 4096 under strict determinism (0.43 × 1.23). With B_R ≈ 1,200 and B_S ≈ 400, tomato is about 9 h of training (45 runs at B_R, 15 at B_S) plus about 1 h of evaluation, and maize about 0.5 h. Events 11 and 12 take under 1 h together. The pilot is about 1.5 h, with 12 curves.
