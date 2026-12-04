@@ -7,13 +7,16 @@
 //    organ above an elongating internode is translated with it;
 //  - leaf blade size depends on rank (maize-057 p3, maize-052 p7; tomato [E]); leaves expand and age in thermal time;
 //  - lateral and fractal roots grow over a thermal-time duration instead of appearing at full length;
-//  - potato carries its first leaves on the main stem and the remaining leaves on sympodial branches (potato-002 p8);
+//  - potato carries 18 leaves on the main stem, capped by the first inflorescence, and continues in successive
+//    sympodial levels of 5, 6, 3 (and a final [E] level) leaves (potato-002 p8 Fig. 3.8);
 //  - tomato leaves below the lowest ripening truss are picked when leaf removal is enabled (tomato-072 p31);
 //  - water/nitrogen limits act on production only (no mapped source for an effect on appearance or maturation);
 //  - S only: the number of fruits per truss follows the vegetative-unit dry weight (tomato-056 p53) and the recent
 //    source/sink ratio.
-// No new random draws are introduced: elongation, ageing and removal are deterministic functions of the state.
+// No new random draws are introduced: elongation, ageing, sympodial placement and removal are deterministic
+// functions of the state (the version 1 random streams 1-5 keep their meaning).
 #include <algorithm>
+#include <array>
 #include <cmath>
 
 #include "cropsim/lsystem/lsystem.hpp"
@@ -134,7 +137,10 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
   const double divergence = crop_ == "maize" ? pi : 140 * pi / 180;
   const bool potato_branched = crop_ == "potato" && opt("main_stem_leaf_count", 0) > 0;
   const int main_leaves = static_cast<int>(opt("main_stem_leaf_count", 1e9));
-  const int branch_count = std::max(1, static_cast<int>(opt("sympodial_branch_count", 3)));
+  const std::array<int, 4> level_leaves = {static_cast<int>(opt("potato_sympodial_level_1_leaves", 5)),
+                                           static_cast<int>(opt("potato_sympodial_level_2_leaves", 6)),
+                                           static_cast<int>(opt("potato_sympodial_level_3_leaves", 3)),
+                                           static_cast<int>(opt("potato_sympodial_level_4_leaves", 6))};
   const double branch_angle = opt("branch_angle_from_vertical_deg", 35) * pi / 180;
 
   // Rank maps: ordinal of each elongating stem (main axis; potato branches) in creation order equals its leaf rank.
@@ -161,8 +167,10 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
   };
   // Stem radius grows with the internode: a young internode is thin, so seedling stems do not outcompete leaves
   // for carbon (sink strength is proportional to r^2 L). Final radius is the template value [E].
+  const double young_fraction = opt("stem_young_radius_fraction", .25);
+  const double branch_radius_fraction = opt("branch_radius_fraction", .8);
   const auto young_radius = [&](double target, int rank, double length) {
-    return target * (.25 + .75 * std::sqrt(std::clamp(length / std::max(1e-9, max_length(rank)), 0., 1.)));
+    return target * (young_fraction + (1 - young_fraction) * std::sqrt(std::clamp(length / std::max(1e-9, max_length(rank)), 0., 1.)));
   };
 
   // (1) Elongate existing internodes and translate everything attached above them.
@@ -181,7 +189,7 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
         const Vec a = plus_v(o.a, base_shift);
         const double length = logistic_length(rank_of[o.id], o.thermal_age);
         const Vec b = plus_v(a, scale_v(dir, length));
-        o.radius = young_radius(o.parent == 0 ? stemradius : stemradius * .8, rank_of[o.id], length);
+        o.radius = young_radius(o.parent == 0 ? stemradius : stemradius * branch_radius_fraction, rank_of[o.id], length);
         tip[o.id] = minus_v(b, o.b);
         o.a = a;
         o.b = b;
@@ -230,29 +238,31 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
     return std::min(1., first + (1 - first) * (rank - 1) / (full - 1));
   };
 
-  std::vector<uint32_t> new_main_branch_last(static_cast<size_t>(branch_count), 0);
   for (int n = static_cast<int>(opening.leaf_count) + 1; n <= count; ++n) {
     double angle = divergence * n + (uniform(seed_, 1, static_cast<uint64_t>(n)) - .5) * .15;
     const double l0 = logistic_length(n, 0);
     Vec a{}, b{};
     uint32_t stem = 0;
     if (potato_branched && n > main_leaves) {
-      const int j = (n - main_leaves - 1) % branch_count, k = (n - main_leaves - 1) / branch_count;
-      uint32_t parent = 0;
-      if (k == 0) {
-        // Branch j leaves the main stem at an apical or basal node (apical first, then every fifth node down).
-        const int node = std::max(1, std::min(main_leaves, firstnode) - 1 - 5 * j);
-        parent = stem_by_rank.at(static_cast<size_t>(node - 1));
-        a = d.organs[parent - 1].b;
+      // Successive sympodial levels (potato-002 p8): each level continues from the last stem of the previous one and
+      // leans away from the vertical at a level-specific azimuth (golden angle, deterministic).
+      const int idx = n - main_leaves - 1;
+      int level = 0, begin = 0;
+      while (level < 3 && idx >= begin + level_leaves[static_cast<size_t>(level)])
+        begin += level_leaves[static_cast<size_t>(level++)];
+      const uint32_t parent = stem_by_rank.at(static_cast<size_t>(n - 2));
+      a = d.organs[parent - 1].b;
+      Vec dir{};
+      if (idx > begin) {
+        const Vec ax = minus_v(d.organs[parent - 1].b, d.organs[parent - 1].a);
+        const double len = std::sqrt(ax.x * ax.x + ax.y * ax.y + ax.z * ax.z);
+        dir = len > 0 ? scale_v(ax, 1 / len) : Vec{0, 0, 1};
       } else {
-        parent = stem_by_rank.at(static_cast<size_t>(n - branch_count - 1));
-        a = d.organs[parent - 1].b;
+        const double phi = 2.399963 * (level + 1);
+        dir = {std::cos(phi) * std::sin(branch_angle), std::sin(phi) * std::sin(branch_angle), std::cos(branch_angle)};
       }
-      const double phi = 2 * pi * j / branch_count + (uniform(seed_, 6, static_cast<uint64_t>(n)) - .5) * .3;
-      const Vec dir{std::cos(phi) * std::sin(branch_angle), std::sin(phi) * std::sin(branch_angle),
-                    std::cos(branch_angle)};
       b = plus_v(a, scale_v(dir, l0));
-      stem = append_organ(d, "stem", parent, a, b, young_radius(stemradius * .8, n, l0));
+      stem = append_organ(d, "stem", parent, a, b, young_radius(stemradius * branch_radius_fraction, n, l0));
     } else {
       a = axis_top;
       b = {a.x, a.y, a.z + l0};
@@ -286,7 +296,7 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
                    {tip.x + .15 * std::cos(angle + .6), tip.y + .15 * std::sin(angle + .6), tip.z + .05}, .001,
                    leaf_width_nominal * .7);
     }
-    if (crop_ == "potato" && n == firstnode)
+    if (crop_ == "potato" && n == (potato_branched ? main_leaves : firstnode))
       append_organ(d, "inflorescence", stem, b, {b.x + .06, b.y, b.z + .06}, .003);
   }
   rank_of.resize(d.organs.size() + 1, 0);
@@ -325,8 +335,10 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
       if (crop_ == "tomato") {
         int fruits = static_cast<int>(param("fruit_per_truss", 5));
         if (carbon_enabled_ && opt("fruit_set_flowers_intercept", 0) > 0) {
-          // Flowers per truss FLPT = 7.1 + 0.37 VW, VW = dry weight (g) of the vegetative unit below the truss;
-          // set fraction PFS(T) = 97.2 - 1.70 (T-20) - 1.174 (T-20)^2 percent (tomato-056 p53, p55).
+          // Flowers per truss FLPT = 7.1 + 0.37 VW, VW = dry weight (g) of the vegetative unit below the truss
+          // (tomato-056 p53 eqn 3.3.2); fruits = FLPT x PFS(T)/100 with PFS = 97.2 - 1.70 (T-20) - 1.174 (T-20)^2
+          // (p50 eqn 3.3.1, valid 17-23 degC, so the temperature is clamped to that range [E]). The truss is then
+          // limited by the template maximum (round tomato about 10 flowers, p187), not by the version 1 fixed count.
           double unit_dw = 0;
           const int truss_rank = rank_of[o.parent];
           for (const auto& other : d.organs)
@@ -336,18 +348,24 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
               else if (other.type == "leaf") rank = rank_of[other.parent];
               if (rank > 0 && rank > truss_rank - perunit && rank <= truss_rank) unit_dw += other.dry_mass;
             }
-          const double dt = t - 20;
-          const double pfs = std::clamp(97.2 - 1.70 * dt - 1.174 * dt * dt, 0., 100.) / 100;
+          const double dt = std::clamp(t, opt("fruit_set_pfs_temp_min_degC", 17), opt("fruit_set_pfs_temp_max_degC", 23)) -
+                            opt("fruit_set_pfs_reference_temp_degC", 20);
+          const double pfs = std::clamp(opt("fruit_set_pfs_intercept_pct", 97.2) + opt("fruit_set_pfs_linear_pct_per_degC", -1.70) * dt +
+                                            opt("fruit_set_pfs_quadratic_pct_per_degC2", -1.174) * dt * dt,
+                                        0., 100.) / 100;
           const double flowers = opt("fruit_set_flowers_intercept", 7.1) +
                                  opt("fruit_set_flowers_per_g_vegetative", .37) * unit_dw;
-          fruits = std::min(fruits, static_cast<int>(std::floor(flowers * pfs + .5)));
-          // Source/sink abortion [E]: trailing 7-day mean of supply/demand below the full-set threshold.
+          fruits = std::min(static_cast<int>(opt("fruit_set_max_fruits_per_truss", 10)),
+                            static_cast<int>(std::floor(flowers * pfs + .5)));
+          // Source/sink abortion [E]: trailing mean of supply/demand below the full-set threshold.
+          const int window = static_cast<int>(opt("fruit_set_trailing_days", 7));
           double sum = 0;
           int days = 0;
-          for (size_t k = days_.size(); k > 0 && days < 7; --k, ++days) sum += days_[k - 1].sink_satisfaction;
+          for (size_t k = days_.size(); k > 0 && days < window; --k, ++days) sum += days_[k - 1].sink_satisfaction;
           const double mean_ratio = days > 0 ? sum / days : 1.;
           const double full = opt("fruit_set_sink_satisfaction_full", .7);
-          fruits = std::max(1, static_cast<int>(std::floor(fruits * std::min(1., mean_ratio / full) + .5)));
+          fruits = std::max(static_cast<int>(opt("fruit_set_min_fruits_per_truss", 1)),
+                            static_cast<int>(std::floor(fruits * std::min(1., mean_ratio / full) + .5)));
         }
         for (int f = 0; f < fruits; ++f) {
           double a = f * 2 * pi / std::max(1, fruits);
@@ -417,14 +435,14 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
   // Lateral and fractal roots grow over a thermal-time duration. A segment tree scales about the origin of its
   // first segment (the point where it leaves the primary root), so chained segments stay connected.
   {
-    const double duration = opt("root_elongation_degC_day", 0);
+    const double duration = opt("root_elongation_degC_day", 0), root_floor = opt("root_initial_length_fraction", .02);
     if (duration > 0) {
       std::vector<Vec> origin(d.organs.size() + 1);
       for (auto& o : d.organs) {
         if (o.type != "root" || o.parent == 0) continue;
         const bool top = d.organs[o.parent - 1].parent == 0;
         origin[o.id] = top ? o.a : origin[o.parent];
-        const double target = std::max(.02, smoothstep(o.thermal_age / duration));
+        const double target = std::max(root_floor, smoothstep(o.thermal_age / duration));
         const double ratio = target / std::max(1e-9, o.elongation);
         o.a = plus_v(origin[o.id], scale_v(minus_v(o.a, origin[o.id]), ratio));
         o.b = plus_v(origin[o.id], scale_v(minus_v(o.b, origin[o.id]), ratio));
@@ -440,7 +458,7 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
       if (o.type != "inflorescence" || o.removed) continue;
       bool ripening = false;
       for (const auto& f : d.organs)
-        if (f.type == "fruit" && f.parent == o.id && !f.harvested && !f.removed && f.maturity >= .5) {
+        if (f.type == "fruit" && f.parent == o.id && !f.harvested && !f.removed && f.maturity >= opt("leaf_removal_ripening_maturity", .5)) {
           ripening = true;
           break;
         }
@@ -451,7 +469,7 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
     }
   }
 
-  const double ref_thermal_rate = std::max(1., 20 - base);  // degC d per reference day at 20 degC
+  const double ref_thermal_rate = std::max(1., opt("thermal_reference_temp_degC", 20) - base);  // degC d per reference day
   const bool picking_enabled = management_enabled("leaf_removal", false);
   for (auto& o : d.organs) {
     double age = d.day - o.birth;

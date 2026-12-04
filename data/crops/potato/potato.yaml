@@ -262,33 +262,85 @@ phenology:
   simulation_v2:
     # Model version 2 (reduced-dm v2 and architecture v2): records here replace same-named `simulation` records for
     # version 2 runs only. Version 1 never reads this block. Provenance per record; see docs/REBASELINE_2026-12.md.
-    organ_deficit_recovery_per_day:
-      v: 0.25
-      unit: per_day
-      conf: E
-      note: "Fraction of an organ's accumulated growth shortfall (potential minus realized) demanded again each day; a carbon-limited organ keeps expanding later instead of losing the deficit permanently [E]"
-    reserve_pool_max_fraction_of_dry_biomass:
-      v: 0.3
-      unit: g_per_g
-      conf: E
-      note: "Capacity of the free (non-structural) assimilate pool as a fraction of the standing dry mass; production above the capacity is not realized (feedback inhibition of a sink-limited plant) [E]"
-    reserve_pool_min_capacity_g:
-      v: 0.05
-      unit: g
-      conf: E
-      note: "Minimum capacity of the free assimilate pool so that a seedling can bank carbon before its first leaves [E]"
-    reproductive_sink_full_at_lai:
-      v: 1.2
-      unit: "1"
-      conf: E
-      note: "Tuber sink strength scales with canopy LAI up to this value, so a seedling (true potato seed) builds leaves before tubers; threshold 1.2 is a design choice above the LAI 0.75 at which the mother-tuber supply stops (potato-031 p2) [E]"
-      src: [potato-031]
-      rows: ["potato-031:p2"]
     stem_to_leaf_sink_ratio:
       v: 0.3
       unit: "1"
       conf: E
       note: "Stem sink strength as a fraction of the leaf sink; leaf:stem 7:3 of the vegetative dry matter; potato stems are a smaller share, tomato 3:7 lowered [E]"
+    stem_young_radius_fraction:
+      v: 0.25
+      unit: "1"
+      conf: E
+      note: "Radius of a freshly appeared internode as a fraction of its final radius; the radius then grows with the square root of the elongation so seedling stems do not outcompete leaves for carbon (sink strength is proportional to r2 L) [E]"
+    root_initial_length_fraction:
+      v: 0.02
+      unit: "1"
+      conf: E
+      note: "Minimum length fraction of a newly appeared lateral or fractal root segment (the segment grows to full length over root_elongation_degC_day) [E]"
+    thermal_reference_temp_degC:
+      v: 20
+      unit: degC
+      conf: D
+      note: "Reference temperature at which a reference day equals (20 - base) degC d; converts the day-based leaf lifespan, expansion and decline records into thermal time [D]"
+    structural_fresh_density_g_cm3:
+      v: 1.0
+      unit: "g_cm3"
+      conf: D
+      note: "Fresh density of stem and root tissue used for the structural potential mass (pi r2 L x density): water-like tissue [D]"
+    storage_sink_ramp_degC_day:
+      v: 2000
+      unit: degC_day
+      conf: E
+      note: "Thermal time (base 0 degC) after tuber initiation over which the tuber share of the daily supply rises linearly from 0 to the harvest-index target (the linear rise is mapped, potato-031 p4; the duration, about 100 d at 20 degC, is an estimate) [E]"
+      src: [potato-031]
+      rows: ["potato-031:p4"]
+    harvest_index_target:
+      v: 0.75
+      unit: "1"
+      conf: M
+      note: "Harvest index at crop end: tubers take at most this share of the day's supply (LINTUL-POTATO-DSS, rises linearly from 0 at tuber initiation)"
+      src: [potato-031]
+      rows: ["potato-031:p4"]
+    potato_sympodial_level_1_leaves:
+      v: 5
+      unit: count
+      conf: M
+      note: "Leaves of the second-level sympodium: main stem L1-L18, then L19-L23 (Bintje, about 74 DAE)"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    potato_sympodial_level_2_leaves:
+      v: 6
+      unit: count
+      conf: M
+      note: "Leaves of the third-level sympodium: L24-L29"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    potato_sympodial_level_3_leaves:
+      v: 3
+      unit: count
+      conf: M
+      note: "Leaves of the fourth-level sympodium: L30-L32 (total 32 leaves per stem system, mapped range 32-38)"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    potato_sympodial_level_4_leaves:
+      v: 6
+      unit: count
+      conf: E
+      note: "Leaves of a fifth sympodium so that the stem system can reach the upper end (38) of the mapped 32-38 leaves per stem system; no mapped level beyond L32 [E]"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    max_leaf_count:
+      v: 38
+      unit: count
+      conf: M
+      note: "Leaves per stem system capped at the upper end of the mapped 32-38 (potato-002 p8)"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    branch_radius_fraction:
+      v: 0.8
+      unit: "1"
+      conf: E
+      note: "Radius of a sympodial stem as a fraction of the main stem radius [E]"
     propagule_release_rate_per_day:
       v: 0.15
       unit: per_day
@@ -341,11 +393,6 @@ phenology:
       note: "Leaves on the main stem before it ends in an inflorescence; later leaves are carried by sympodial branches"
       src: [potato-002]
       rows: ["potato-002:p8"]
-    sympodial_branch_count:
-      v: 3
-      unit: count
-      conf: D
-      note: "Number of sympodial branches that carry the leaves above the main-stem count [D]"
     branch_angle_from_vertical_deg:
       v: 35
       unit: deg
@@ -366,8 +413,8 @@ phenology:
     specific_leaf_area_low_light_cm2_g:
       v: 270
       unit: cm2_per_g
-      conf: M
-      note: "LINTUL-POTATO early-canopy SLA 270 cm2 g-1"
+      conf: E
+      note: "SLA 270 cm2 g-1 is the value LINTUL-POTATO treats as conservative across conditions and varieties (potato-031 p3), not a measured low-light value; used here as the low-light end of the SLA ramp [M value, E role]"
       src: [potato-031]
       rows: ["potato-031:p3"]
     light_extinction_coefficient:
@@ -384,14 +431,15 @@ phenology:
       rows: ["potato-031:p4"]
     sla_par_low_mj_m2_day:
       v: 3
-      unit: "1"
+      unit: MJ_per_m2_day
       conf: E
       note: "Daily PAR at and below which SLA takes its low-light value (MJ m-2 d-1) [E]"
     sla_par_high_mj_m2_day:
       v: 10
-      unit: "1"
+      unit: MJ_per_m2_day
       conf: E
       note: "Daily PAR at and above which SLA takes its high-light value (MJ m-2 d-1) [E]"
+
   simulation:
     initial_propagule_reserve_dm_g:
       v: 10

@@ -152,6 +152,7 @@ Json Simulation::snapshot(int day) const {
     frame["model_version"] = model_version_;
     frame["metrics"]["seed_pool_dry_g"] = d.seed_pool_dry_g;
     frame["metrics"]["sink_satisfaction"] = d.sink_satisfaction;
+    frame["metrics"]["seed_supply_ended"] = d.seed_supply_ended;
     frame["metrics"]["leaf_thermal_time_degC_day"] = d.leaf_thermal_time;
   }
   if (!d.yield.is_null()) {  // yield-coupled runs only (track C3); other runs keep their exact frame layout
@@ -253,6 +254,7 @@ Simulation Simulation::from_bundle(const Json& bundle) {
     if (s.model_version_ >= 2) {
       d.seed_pool_dry_g = m.at("seed_pool_dry_g");
       d.sink_satisfaction = m.at("sink_satisfaction");
+      d.seed_supply_ended = m.at("seed_supply_ended");
     }
     d.carbon_g = d.assimilated_dry_g;
     d.events = frame.at("events");

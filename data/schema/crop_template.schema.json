@@ -421,6 +421,9 @@
     "density": [
       "g_cm3"
     ],
+    "irradiation_per_day": [
+      "MJ_per_m2_day"
+    ],
     "length": [
       "cm",
       "km",
@@ -547,6 +550,7 @@
           "enum": [
             "g_per_MJ_PAR",
             "g_per_m2",
+            "MJ_per_m2_day",
             "mm",
             "cm",
             "m",
@@ -637,6 +641,7 @@
           "enum": [
             "g_per_MJ_PAR",
             "g_per_m2",
+            "MJ_per_m2_day",
             "mm",
             "cm",
             "m",
@@ -746,6 +751,7 @@
           "enum": [
             "g_per_MJ_PAR",
             "g_per_m2",
+            "MJ_per_m2_day",
             "mm",
             "cm",
             "m",

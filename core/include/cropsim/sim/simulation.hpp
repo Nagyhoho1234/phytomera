@@ -54,6 +54,7 @@ struct Day {
   double seed_source_dry_g = 0, dry_biomass_g = 0, harvest_dry_g = 0, assimilated_dry_g = 0,
          respired_dry_g = 0, reserve_dry_g = 0, removed_dry_g = 0;
   double seed_pool_dry_g = 0, sink_satisfaction = 1;  // model version 2: unreleased propagule reserve, supply/demand
+  double seed_supply_ended = 0;                       // model version 2: 1 once the mother-tuber supply stopped (latched)
   std::string stage;
   bool terminal = false;
   std::string stop_reason;
