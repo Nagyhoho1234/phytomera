@@ -71,6 +71,7 @@ Builder common() {
   // Scene realism (A5.3, D5). Off by default.
   b.set("ground_radius_h", 0.0, "[D] 0 = off; else the soil disc radius is at least this many plant heights (1.8 = 1.5 x the normalisation crop radius 1.2 H)");
   b.set("ground_sweep_radius_h", 0.0, "[D] 0 = off; sweep scanners add a top-down soil pass out to this many plant heights");
+  b.set("soil_extent", "disc", "[D] disc = soil radius from ground_radius_h (scales with plant height); pot = per-sample pot radius drawn from pot_rim_radius_m, independent of plant height, sweep limited to the pot (A5 amendment 2026-12-04, DATASET_V2_GAP_DIAGNOSIS F3); Pheno4D plants grow in pots (P01 p6, p15)");
   b.set("pot_rim_probability", 0.0, "[D] probability that a pot rim (class 19) is present; drawn per sample from the observation seed");
   b.set("pot_rim_radius_m", Json::array({0.05, 0.10}), "[E] pot rim radius range; Pheno4D plants grow in pots (P01 p15) but no pot size is reported");
   b.set("pot_rim_wall_height_m", 0.02, "[E] rim height above the soil plane");
