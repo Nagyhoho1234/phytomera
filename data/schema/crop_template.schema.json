@@ -454,6 +454,9 @@
     "mass_per_energy": [
       "g_per_MJ_PAR"
     ],
+    "mass_per_time": [
+      "mg_per_day"
+    ],
     "rate": [
       "leaves per day",
       "per_day",
@@ -551,6 +554,7 @@
             "g_per_MJ_PAR",
             "g_per_m2",
             "MJ_per_m2_day",
+            "mg_per_day",
             "mm",
             "cm",
             "m",
@@ -642,6 +646,7 @@
             "g_per_MJ_PAR",
             "g_per_m2",
             "MJ_per_m2_day",
+            "mg_per_day",
             "mm",
             "cm",
             "m",
@@ -752,6 +757,7 @@
             "g_per_MJ_PAR",
             "g_per_m2",
             "MJ_per_m2_day",
+            "mg_per_day",
             "mm",
             "cm",
             "m",

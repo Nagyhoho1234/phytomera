@@ -244,6 +244,27 @@ phenology:
       unit: "1"
       conf: E
       note: "Stem sink strength as a fraction of the leaf sink; a maize culm carries about as much dry matter as the leaves at silking [E]"
+    kernel_potential_growth_mg_per_day:
+      v: 8.7
+      unit: mg_per_day
+      conf: M
+      note: "Potential kernel filling rate G5 per kernel (Hybrid-Maize default, CERES genetic coefficient, mean of Jones and Kiniry 1986 Table 3.4); the S version 2 kernel sink during effective grain filling. Applied without the CERES temperature response (runs at constant temperature) [E simplification]"
+      src: [maize-032]
+      rows: ["maize-032:p21"]
+    kernel_growth_lag_degC_day:
+      v: 170
+      unit: degC_day
+      conf: M
+      note: "CERES stage 4: silking to the start of effective grain filling, 170 degCd base 8 degC (kernel thermal age uses the maize leaf base 8 degC); no kernel sink before it"
+      src: [maize-032]
+      rows: ["maize-032:p9"]
+    reserve_max_fraction_of_leaf_dm:
+      v: 0.30
+      unit: g_per_g
+      conf: E
+      note: "Non-structural reserve bound, transferred from the tomato TOMGRO rule (tomato-065 p3: above 30% of leaf weight, net assimilation is reduced to meet sink demand); no mapped maize value [E transfer]. Above the bound the propagule release is reduced first (demand-driven mobilisation [E]), then net assimilation"
+      src: [tomato-065]
+      rows: ["tomato-065:p3"]
     stem_young_radius_fraction:
       v: 0.25
       unit: "1"

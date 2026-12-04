@@ -287,20 +287,67 @@ phenology:
       unit: "g_cm3"
       conf: D
       note: "Fresh density of stem and root tissue used for the structural potential mass (pi r2 L x density): water-like tissue [D]"
-    storage_sink_ramp_degC_day:
-      v: 2000
-      unit: degC_day
-      conf: E
-      note: "Thermal time (base 0 degC) after tuber initiation over which the tuber share of the daily supply rises linearly from 0 to the harvest-index target (the linear rise is mapped, potato-031 p4; the duration, about 100 d at 20 degC, is an estimate) [E]"
-      src: [potato-031]
-      rows: ["potato-031:p4"]
-    harvest_index_target:
-      v: 0.75
-      unit: "1"
+    tuber_relative_growth_rate_per_day:
+      v: 0.37
+      unit: per_day
       conf: M
-      note: "Harvest index at crop end: tubers take at most this share of the day's supply (LINTUL-POTATO-DSS, rises linearly from 0 at tuber initiation)"
-      src: [potato-031]
-      rows: ["potato-031:p4"]
+      note: "Maximum relative tuber growth rate rgr_tb of LINTUL-POTATO (Ingram and McCloud 1984): the S version 2 tuber sink strength is P_tb = rgr_tb x E_T x W_tb with W_tb >= W_tb0 (eqn 3.1a, p58); replaces the harvest-index cap of the previous revision"
+      src: [potato-033]
+      rows: ["potato-033:p59", "potato-033:p123"]
+    tuber_initial_dry_mass_g_m2:
+      v: 1.0
+      unit: g_per_m2
+      conf: M
+      note: "Initial tuber weight at tuber initiation W_tb0 (LINTUL-POTATO Ch3, = TI definition Ch5); per plant = W_tb0 x ground area, shared by the tubers; the lower bound of the sink-strength weight"
+      src: [potato-033]
+      rows: ["potato-033:p55", "potato-033:p95"]
+    tuber_growth_temp_min_degC:
+      v: 2
+      unit: degC
+      conf: M
+      note: "Relative tuber growth rate temperature response E_T,t, piecewise linear (2,0)(19,1)(21,1)(26,0), LINTUL-POTATO Fig. 6.3D read from the figure (+-1 degC, evidence L?)"
+      src: [potato-033]
+      rows: ["potato-033:p117"]
+    tuber_growth_temp_opt_low_degC:
+      v: 19
+      unit: degC
+      conf: M
+      note: "Lower optimum of E_T,t (Fig. 6.3D, L?)"
+      src: [potato-033]
+      rows: ["potato-033:p117"]
+    tuber_growth_temp_opt_high_degC:
+      v: 21
+      unit: degC
+      conf: M
+      note: "Upper optimum of E_T,t (Fig. 6.3D, L?)"
+      src: [potato-033]
+      rows: ["potato-033:p117"]
+    tuber_growth_temp_max_degC:
+      v: 26
+      unit: degC
+      conf: M
+      note: "Upper limit of E_T,t (Fig. 6.3D, L?)"
+      src: [potato-033]
+      rows: ["potato-033:p117"]
+    leaf_final_area_by_rank_cm2:
+      v: [1, 5.5, 10, 28, 50, 82, 121, 148, 228, 241, 303, 354, 351, 348, 310, 262, 235, 188, 210, 233, 209, 105, 163, 155, 158, 137, 65, 77, 42, 53, 55, 48]
+      unit: cm2
+      conf: M
+      note: "Final area per leaf by rank of one Bintje stem system: main stem L1-L18, sympodia L19-L23, L24-L29, L30-L32 (eye-digitised from Fig. 3.8, evidence L?). L2 is not in the figure reading and is interpolated between L1 and L3 [D]; ranks above 32 use the L32 value [E]; true-seed plants use the same profile [E transfer]. S version 2 leaf sink = this area x the blade's expansion fraction x the reference LMA, for every main stem of the plant (propagule.axes_per_propagule)"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    reserve_max_fraction_of_leaf_dm:
+      v: 0.30
+      unit: g_per_g
+      conf: E
+      note: "Non-structural reserve bound, transferred from the tomato TOMGRO rule (tomato-065 p3: above 30% of leaf weight, net assimilation is reduced to meet sink demand); no mapped potato value [E transfer]. Above the bound the propagule release is reduced first (demand-driven mobilisation [E]), then net assimilation"
+      src: [tomato-065]
+      rows: ["tomato-065:p3"]
+    sympodium_azimuth_step_rad:
+      v: 2.399963
+      unit: rad
+      conf: D
+      note: "Azimuth step between successive sympodial levels: the golden angle pi (3 - sqrt 5), a deterministic spread of the level directions [D]"
     potato_sympodial_level_1_leaves:
       v: 5
       unit: count
@@ -363,8 +410,10 @@ phenology:
     root_sink_fraction_of_aboveground_vegetative:
       v: 0.2
       unit: "1"
-      conf: E
-      note: "Root sink as a fraction of aboveground vegetative sink; tomato value 0.15 (tomato-072 p238) raised for potato [E]"
+      conf: M
+      note: "Root growth as a fraction of leaf plus stem growth: SUBSTOR GRORT = (GROLF + GROSTM) x 0.2"
+      src: [potato-035]
+      rows: ["potato-035:p4"]
     internode_length_m:
       v: 0.02
       unit: m

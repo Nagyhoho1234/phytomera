@@ -12,7 +12,12 @@
 //  - tomato leaves below the lowest ripening truss are picked when leaf removal is enabled (tomato-072 p31);
 //  - water/nitrogen limits act on production only (no mapped source for an effect on appearance or maturation);
 //  - S only: the number of fruits per truss follows the vegetative-unit dry weight (tomato-056 p53) and the recent
-//    source/sink ratio.
+//    source/sink ratio;
+//  - S only: the carbon-built live leaf area follows the same thermal-time lifespan as the blade (relative daily change),
+//    so the canopy keeps senescing after a single harvest and after the last truss; in tomato each leaf also carries the
+//    TOMSIM vegetative-unit stage, advancing at the fruit development rate from leaf appearance (tomato-072 p191), which
+//    sets its sink strength in resources_v2.cpp;
+//  - successive sympodial levels are spread by the golden angle 2.399963 rad (sympodium_azimuth_step_rad [D]).
 // No new random draws are introduced: elongation, ageing, sympodial placement and removal are deterministic
 // functions of the state (the version 1 random streams 1-5 keep their meaning).
 #include <algorithm>
@@ -258,7 +263,9 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
         const double len = std::sqrt(ax.x * ax.x + ax.y * ax.y + ax.z * ax.z);
         dir = len > 0 ? scale_v(ax, 1 / len) : Vec{0, 0, 1};
       } else {
-        const double phi = 2.399963 * (level + 1);
+        // golden angle 2.399963 rad = pi (3 - sqrt 5) between successive sympodial levels: a deterministic spread of
+        // the level directions [D] (template record sympodium_azimuth_step_rad)
+        const double phi = opt("sympodium_azimuth_step_rad", 2.399963) * (level + 1);
         dir = {std::cos(phi) * std::sin(branch_angle), std::sin(phi) * std::sin(branch_angle), std::cos(branch_angle)};
       }
       b = plus_v(a, scale_v(dir, l0));
@@ -471,6 +478,15 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
 
   const double ref_thermal_rate = std::max(1., opt("thermal_reference_temp_degC", 20) - base);  // degC d per reference day
   const bool picking_enabled = management_enabled("leaf_removal", false);
+  // S tomato: vegetative units advance at the fruit development rate (TOMSIM, resources_v2.cpp)
+  const bool unit_stage_clock = carbon_enabled_ && opt("vegetative_unit_to_fruit_sink_ratio", 0) > 0;
+  double fruit_period_days = 1;
+  if (unit_stage_clock) {
+    fruit_period_days = param("fruit_growth_days", crop_ == "tomato" ? 59 : crop_ == "potato" ? 70 : 65);
+    if (crop_ == "tomato")
+      for (const auto& c : crop_data["clocks"])
+        if (c.value("id", std::string{}) == "fruit_period_de_koning") fruit_period_days = clock_rate(c, t);
+  }
   for (auto& o : d.organs) {
     double age = d.day - o.birth;
     if (o.harvested || o.removed) continue;
@@ -507,6 +523,17 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
             o.area * param("leaf_mass_per_area_dm_g_m2", 80) / dry_fraction(o, draft.parameters);
       } else if (o.removed) {
         o.area = 0;
+      } else {
+        // S: the carbon-built live area follows the same thermal-time lifespan as the blade (decline factor squared,
+        // as for the potential area), applied as today's relative change, so senescence continues after harvest
+        // or after the last truss.
+        const auto live = [&](double age_tt) {
+          const double g = age_tt > senescence_tt ? std::max(.05, 1 - (age_tt - senescence_tt) / decline_tt) : 1.;
+          return g * g;
+        };
+        o.area *= live(o.thermal_age) / live(o.thermal_age - thermal);
+        // TOMSIM vegetative-unit stage (tomato-072 p191: same development rate as the fruits), from leaf appearance
+        if (o.type == "leaf" && unit_stage_clock) o.maturity = std::min(1., o.maturity + 1. / std::max(1., fruit_period_days));
       }
       (void)age;
     }

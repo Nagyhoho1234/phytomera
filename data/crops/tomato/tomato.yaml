@@ -256,9 +256,51 @@ phenology:
       v: 0.428571
       unit: "1"
       conf: M
-      note: "Stem sink strength as a fraction of the leaf sink; leaf:stem 7:3 of the vegetative dry matter"
+      note: "Stem sink strength as a fraction of the leaf sink; leaf:stem 7:3 of the vegetative dry matter. S version 2 splits each vegetative-unit (phytomer) sink by this ratio between the leaf and its internode"
       src: [tomato-072, tomato-056]
       rows: ["tomato-072:p33", "tomato-056:p137"]
+    vegetative_unit_to_fruit_sink_ratio:
+      v: 2.96
+      unit: "1"
+      conf: M
+      note: "Sink strength of one vegetative unit (3 leaves + internodes) relative to one fruit (steady-state F = nf/(nf + 2.96), p152-153; TOMSIM PVGR = 3.0 x PFGR at 20 degC, temperature term rejected, p191 eqn 6). S version 2 gives each phytomer 2.96/3 of one fruit's potential rate at the phytomer's own stage, which starts at leaf appearance and advances at the fruit development rate (same development rate, p191) [M ratio; D per-phytomer split and start at appearance]. The 2.5x sink of the first unit (p192) is not applied: 9 phytomers below truss 1 already give 3 units"
+      src: [tomato-072]
+      rows: ["tomato-072:p152", "tomato-072:p153", "tomato-072:p191"]
+    fruit_potential_richards_a_g:
+      v: 0.138
+      unit: g
+      conf: M
+      note: "TOMSIM potential fruit growth rate PGR/Nf = a b (1 + e^(-b(s - c)))^(1/(1 - d)) / ((d - 1)(e^(b(s - c)) + 1)) g DM d-1 at fruit stage s (0 at anthesis, 1 at colouring); a = 0.138 (105 degC dry basis, Ch 5.5); maximum about 0.19 g DM d-1 per fruit; temperature-independent on the stage scale. Replaces the 75 g fruit_mass_g proxy as the S fruit sink"
+      src: [tomato-072]
+      rows: ["tomato-072:p190"]
+    fruit_potential_richards_b:
+      v: 4.34
+      unit: "1"
+      conf: M
+      note: "Richards parameter b of the TOMSIM potential fruit growth rate (eqn 5)"
+      src: [tomato-072]
+      rows: ["tomato-072:p190"]
+    fruit_potential_richards_c:
+      v: 0.278
+      unit: "1"
+      conf: M
+      note: "Richards parameter c (stage of the inflexion offset) of the TOMSIM potential fruit growth rate (eqn 5)"
+      src: [tomato-072]
+      rows: ["tomato-072:p190"]
+    fruit_potential_richards_d:
+      v: 1.31
+      unit: "1"
+      conf: M
+      note: "Richards parameter d of the TOMSIM potential fruit growth rate (eqn 5)"
+      src: [tomato-072]
+      rows: ["tomato-072:p190"]
+    reserve_max_fraction_of_leaf_dm:
+      v: 0.30
+      unit: g_per_g
+      conf: M
+      note: "Non-structural (starch) reserve bound: when the free assimilate reserve exceeds 30% of the leaf dry mass, net assimilation is reduced to meet the sink demand (TOMGRO end-product feedback); the surplus is therefore never produced, not discarded. Compare TOMSIM simulated storage 170-420 mg g-1 vegetative DW, plausible against measured starch 140-590 mg g-1 (tomato-072 p195). Above the bound the propagule release is reduced first (demand-driven mobilisation [E]), then net assimilation"
+      src: [tomato-065, tomato-072]
+      rows: ["tomato-065:p3", "tomato-072:p195"]
     stem_young_radius_fraction:
       v: 0.25
       unit: "1"
