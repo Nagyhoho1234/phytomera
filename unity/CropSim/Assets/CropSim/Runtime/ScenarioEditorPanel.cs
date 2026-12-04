@@ -16,6 +16,8 @@ namespace CropSim.Runtime
         static readonly string[] CropIds = { "tomato", "maize", "potato" };
         static readonly string[] ProfileIds = { "botanical", "fractal-anchored", "reduced-dm" };
         static readonly string[] ProfileLabels = { "B · Botanical", "F · Fractal anchored", "S · Reduced dry matter" };
+        static readonly string[] YieldProfileIds = { ScenarioModel.YieldBotanical, ScenarioModel.YieldFractal };
+        static readonly string[] YieldProfileLabels = { "Y · Vanthoor yield on botanical architecture", "Y · Vanthoor yield on fractal architecture" };
         static readonly string[] ForcingLabels = { "Constant", "Daily weather rows", "Daily temperatures", "Weather CSV path", "Synthetic season" };
         readonly VisualElement _form = new VisualElement();
         readonly Label _message = Note("");
@@ -131,8 +133,10 @@ namespace CropSim.Runtime
             });
             if (_draft.Crop == null) _form.Add(Note(_draft.Template));
             BuildParamset();
-            Choice(_form, "Model profile", ProfileLabels, ProfileLabels[Array.IndexOf(ProfileIds, _draft.Profile)], selected =>
-                _draft.SetProfile(ProfileIds[Array.IndexOf(ProfileLabels, selected)]));
+            var profileIds = _draft.IsCoupledYield ? ProfileIds.Concat(YieldProfileIds).ToArray() : ProfileIds;
+            var profileLabels = _draft.IsCoupledYield ? ProfileLabels.Concat(YieldProfileLabels).ToArray() : ProfileLabels;
+            Choice(_form, "Model profile", profileLabels, profileLabels[Math.Max(0, Array.IndexOf(profileIds, _draft.Profile))], selected =>
+                _draft.SetProfile(profileIds[Array.IndexOf(profileLabels, selected)]));
             Field(_form, "Seed (uint64)", "seed", _draft.Seed.ToString(CultureInfo.InvariantCulture), _draft.SetSeed);
             _modelSummary = Note("");
             _form.Add(_modelSummary);

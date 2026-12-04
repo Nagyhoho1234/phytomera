@@ -54,6 +54,10 @@ namespace CropSim.Editor
                     CopyDirectory(Path.Combine(NativePaths.RepoRoot, "data"), Path.Combine(outDir, "data"));
                     // Guided lessons load these scenario files; each resolves its template as ../../data/crops/...
                     CopyDirectory(Path.Combine(NativePaths.RepoRoot, "examples", "single-plant"), Path.Combine(outDir, "examples", "single-plant"));
+                    // The Y profile and the yield lesson load the coupled greenhouse example and its hourly forcing.
+                    CopyDirectory(Path.Combine(NativePaths.RepoRoot, "examples", "yield", "forcing"), Path.Combine(outDir, "examples", "yield", "forcing"));
+                    File.Copy(Path.Combine(NativePaths.RepoRoot, "examples", "yield", "coupled_spring_greenhouse.json"),
+                        Path.Combine(outDir, "examples", "yield", "coupled_spring_greenhouse.json"), true);
                     CopyResearch(outDir, researchNativeDir);
                     code = 0;
                 }

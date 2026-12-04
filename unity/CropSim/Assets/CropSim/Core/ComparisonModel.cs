@@ -87,6 +87,16 @@ namespace CropSim.Core
                 case "harvest_g": return "Fresh harvest (g)";
                 case "harvest_dry_g": return "Dry harvest (gDM)";
                 case "temperature_degC": return "Temperature (°C)";
+                case "yield_fw_har_g_plant": return "Cumulative harvested yield (g fresh mass per plant)";
+                case "yield_fw_har_kg_m2": return "Cumulative harvested yield (kg fresh mass per m²)";
+                case "yield_dm_har_g_plant": return "Cumulative harvested yield (g dry matter per plant)";
+                case "yield_dm_har_g_m2": return "Cumulative harvested yield (g dry matter per m²)";
+                case "yield_standing_fruit_dm_g_plant": return "Standing fruit (g dry matter per plant)";
+                case "yield_lai": return "Leaf area index of the yield model (m² m⁻²)";
+                case "yield_leaf_area_y_m2_plant": return "Leaf area, yield model (m² per plant)";
+                case "yield_leaf_area_display_m2_plant": return "Leaf area, displayed architecture (m² per plant)";
+                case "yield_fruit_count": return "Fruit on the plant";
+                case "yield_display_harvest_dm_g_cum": case "yield_display_harvest_dm_g_plant": return "Harvest of the displayed fruit (g dry matter per plant)";
                 case "leaf_count": return "Leaf count";
                 case "organ_count": return "Organ count";
             }

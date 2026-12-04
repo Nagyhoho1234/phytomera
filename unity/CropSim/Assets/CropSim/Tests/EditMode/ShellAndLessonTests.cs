@@ -25,8 +25,9 @@ namespace CropSim.Tests
             var codes = ShellModel.Profiles.Select(p => p.Code).ToArray();
             Assert.That(codes, Is.EqualTo(new[] { "F", "B", "S", "W4", "Y" }));
             var y = ShellModel.ByCode("Y");
-            Assert.That(y.Enabled, Is.False);
-            Assert.That(y.Tooltip, Is.EqualTo("coming with Track C"));
+            Assert.That(y.Enabled, Is.True);
+            Assert.That(y.NativeProfileId, Is.EqualTo("yield-vanthoor-botanical"));
+            Assert.That(ShellModel.CodeForNative("yield-vanthoor-fractal"), Is.EqualTo("Y"));
             Assert.That(ShellModel.ByCode("W4").Research, Is.True);
             Assert.That(ShellModel.CodeForNative("reduced-dm"), Is.EqualTo("S"));
             Assert.That(ShellModel.CodeForNative("fractal-anchored"), Is.EqualTo("F"));
@@ -36,14 +37,14 @@ namespace CropSim.Tests
         [Test]
         public void CatalogHasSixToEightHonestBilingualLessons()
         {
-            Assert.That(LessonCatalog.All.Count, Is.InRange(6, 8));
+            Assert.That(LessonCatalog.All.Count, Is.InRange(6, 9));
             Assert.That(LessonCatalog.All.Select(l => l.Id).Distinct().Count(), Is.EqualTo(LessonCatalog.All.Count));
             foreach (var lesson in LessonCatalog.All)
             {
                 Assert.That(Sentences(lesson.BodyEn), Is.InRange(3, 5), lesson.Id + " EN");
                 Assert.That(Sentences(lesson.BodyHu), Is.InRange(3, 5), lesson.Id + " HU");
-                Assert.That(lesson.BodyEn, Does.Contain("not validated for yield"), lesson.Id);
-                Assert.That(lesson.BodyHu, Does.Contain("nincs validálva"), lesson.Id);
+                Assert.That(lesson.BodyStatesLimit("en"), Is.True, lesson.Id);
+                Assert.That(lesson.BodyStatesLimit("hu"), Is.True, lesson.Id);
                 Assert.That(lesson.Camera.Evaluate(0).Azimuth, Is.Not.EqualTo(lesson.Camera.Evaluate(1).Azimuth), lesson.Id);
             }
         }
@@ -94,10 +95,7 @@ namespace CropSim.Tests
                 Assert.That(root.Q<Picker>("shell-scenario"), Is.Not.Null);
                 var lessons = root.Q<Picker>("shell-lessons");
                 Assert.That(lessons.Choices.Count, Is.EqualTo(LessonCatalog.All.Count));
-                var yButton = root.Q<Button>("shell-profile-Y");
-                Assert.That(yButton.enabledSelf, Is.False);
-                Assert.That(yButton.tooltip, Is.EqualTo("coming with Track C"));
-                foreach (string code in new[] { "F", "B", "S", "W4" }) Assert.That(root.Q<Button>("shell-profile-" + code).enabledSelf, Is.True, code);
+                foreach (string code in new[] { "F", "B", "S", "W4", "Y" }) Assert.That(root.Q<Button>("shell-profile-" + code).enabledSelf, Is.True, code);
                 Assert.That(root.Q("expert-section"), Is.Not.Null, "Expert section holds the advanced controls.");
 
                 // Selecting F/B/S edits the draft; W4 opens the research panel inside the same shell; Y is inert.
@@ -108,7 +106,10 @@ namespace CropSim.Tests
                 controller.SelectCrop("maize");
                 Assert.That(controller.CurrentCrop, Is.EqualTo("maize"));
                 controller.SelectProfile("Y");
-                Assert.That(controller.ActiveProfile, Is.EqualTo("S"));
+                Assert.That(controller.ActiveProfile, Is.EqualTo("Y"));
+                Assert.That(controller.CurrentCrop, Is.EqualTo("tomato"), "Y is tomato only.");
+                controller.SelectCrop("maize");
+                Assert.That(controller.ActiveProfile, Is.EqualTo("B"), "Another crop leaves the coupled yield profile.");
                 controller.SelectProfile("W4");
                 Assert.That(controller.ActiveProfile, Is.EqualTo("W4"));
                 var research = root.Q<ResearchPanel>("research-panel");

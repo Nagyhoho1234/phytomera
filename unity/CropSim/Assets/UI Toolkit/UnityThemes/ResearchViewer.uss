@@ -254,6 +254,11 @@
     color: #eaf5f0;
 }
 
+/* overflow:hidden on the popup input renders as an opaque white mask in UI Toolkit; keep it visible. */
+.unity-base-popup-field .unity-base-popup-field__input {
+    overflow: visible;
+}
+
 .unity-base-popup-field .unity-base-popup-field__text {
     color: #eaf5f0;
 }

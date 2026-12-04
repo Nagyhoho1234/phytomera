@@ -27,6 +27,8 @@ namespace CropSim.Runtime
         public Lesson ActiveLesson => _lesson;
 
         internal string ActiveProfile => _researchVisible ? ShellModel.W4 : ShellModel.CodeForNative(EditorFor(SelectedSlot).Profile);
+        internal bool ResearchVisible => _researchVisible;
+        YieldPanel _yieldPanel;
         internal string CurrentCrop => EditorFor(SelectedSlot).Crop ?? "tomato";
 
         void BuildShell()
@@ -39,6 +41,8 @@ namespace CropSim.Runtime
                 _lessonPanel = new LessonPanel(this, _lesson, _language, _lessonMetric);
                 _root.Add(_lessonPanel);
             }
+            _yieldPanel = new YieldPanel(this, _language);
+            _root.Add(_yieldPanel);
             // Bars last so pop-up menus from the top bar draw above the lesson panel.
             _root.Add(_shell.Bottom);
             _root.Add(_shell.Top);
@@ -60,6 +64,12 @@ namespace CropSim.Runtime
                 SetResearchVisible(true);
                 if (_researchPanel.RunFor(0) == null && File.Exists(ResearchPanel.BundledExamplePath())) _ = _researchPanel.LoadExampleAsync();
             }
+            else if (code == ShellModel.Yield)
+            {
+                // Y is tomato only: load the coupled greenhouse scenario (Vanthoor yield on the botanical architecture).
+                if (_researchVisible) SetResearchVisible(false);
+                EditorFor(SelectedSlot).ReplaceDraft(LessonCatalog.BuildYieldScenario(ShellModel.YieldSpring, DataDirectory));
+            }
             else
             {
                 if (_researchVisible) SetResearchVisible(false);
@@ -71,6 +81,8 @@ namespace CropSim.Runtime
         public void SelectCrop(string crop)
         {
             if (_busy || Recording || _researchVisible) return;
+            // The coupled yield profile exists for tomato only; another crop leaves it for the botanical profile.
+            if (ActiveProfile == ShellModel.Yield && crop != "tomato") EditorFor(SelectedSlot).SelectProfile("botanical");
             EditorFor(SelectedSlot).SelectCrop(crop);
             _shell?.Refresh();
         }
@@ -79,6 +91,8 @@ namespace CropSim.Runtime
         {
             if (_busy || Recording) return;
             if (_researchVisible) return; // research scenarios run from the Run button
+            _shell?.SetScenarioValue(label);
+            if (ActiveProfile == ShellModel.Yield) { EditorFor(SelectedSlot).ReplaceDraft(LessonCatalog.BuildYieldScenario(label, DataDirectory)); return; }
             EditorFor(SelectedSlot).ApplyPreset(label);
         }
 
@@ -100,17 +114,17 @@ namespace CropSim.Runtime
             {
                 bool has = _researchPanel.RunFor(0) != null;
                 return new ShellPlayback(has, _researchPanel.IsPlaying, _researchPanel.Day, _researchPanel.LastVisibleDay,
-                    has ? "DAT " + _researchPanel.Day + " / " + _researchPanel.LastVisibleDay + " · W4 research" : "No W4 run loaded");
+                    has ? "DAT " + _researchPanel.Day + " / " + _researchPanel.LastVisibleDay + (_language == "hu" ? " · W4 kutatás" : " · W4 research") : ShellText.Text("No W4 run loaded", _language));
             }
             if (Comparing)
             {
-                if (ComparisonFrames.Count == 0) return new ShellPlayback(false, false, 0, 0, "Run A and B to start playback");
+                if (ComparisonFrames.Count == 0) return new ShellPlayback(false, false, 0, 0, ShellText.Text("Run A and B to start playback", _language));
                 var frame = AlignedFrame;
                 return new ShellPlayback(!_busy, _comparisonPlaying, ComparisonIndex, ComparisonFrames.Count - 1,
                     ComparisonModel.AlignmentLabel(Alignment) + " " + (frame?.Day ?? 0));
             }
             var current = Timeline.Current;
-            if (current == null) return new ShellPlayback(false, false, 0, 0, "Run a scenario to start playback");
+            if (current == null) return new ShellPlayback(false, false, 0, 0, ShellText.Text("Run a scenario to start playback", _language));
             return new ShellPlayback(!_busy, Timeline.Playing, Timeline.Index, Timeline.Days.Count - 1,
                 Labels.Get("day", _language) + " " + current.Day + " · " + current.Stage);
         }
@@ -153,7 +167,7 @@ namespace CropSim.Runtime
             if (_researchVisible) { _researchPanel?.Export(organRecords: false, copy: true); return; }
             if (Report == null) throw new InvalidOperationException("Run a scenario first.");
             GUIUtility.systemCopyBuffer = TableExport.Tsv(Timeline.Days);
-            _status.text = "Table copied.";
+            _status.text = ShellText.Text("Table copied.", _language);
         }
 
         internal void ShellExport()
@@ -209,6 +223,31 @@ namespace CropSim.Runtime
             _status.text = (_language == "hu" ? "Lecke: " : "Lesson: ") + lesson.Title(_language);
         }
 
+        // ---- lesson video (paired view with the lesson camera path; same off-screen recorder) ----
+
+        internal int LessonFrameCount => Comparing && _lesson != null ? ComparisonFrames.Count : 0;
+        bool _freeCameraBeforeCapture;
+        internal void BeginLessonCapture() { _comparisonPlaying = false; _freeCameraBeforeCapture = FreeCamera; FreeCamera = false; }
+        internal void ShowLessonFrame(int index)
+        {
+            if (!Comparing || ComparisonFrames.Count == 0) return;
+            ComparisonIndex = Math.Max(0, Math.Min(index, ComparisonFrames.Count - 1));
+            PresentAligned();
+        }
+        internal void EndLessonCapture(int index) { ShowLessonFrame(index); FreeCamera = _freeCameraBeforeCapture; }
+
+        /// <summary>One click: records the active lesson (both plants, the lesson camera path) to lesson_&lt;id&gt;.mp4 under the output folder.</summary>
+        public void RecordLessonVideo()
+        {
+            if (_lesson == null || _busy || Recording) return;
+            string path = Path.Combine(OutputDirectory, "lessons", "lesson_" + _lesson.Id + ".mp4");
+            string hu = _language == "hu" ? "hu" : "en";
+            _status.text = hu == "hu" ? "Lecke videó rögzítése…" : "Recording lesson video…";
+            StartCoroutine(Guarded(GetComponent<GrowthRecorder>().Capture(path, 300, 30,
+                ok => _status.text = ok ? (hu == "hu" ? "Lecke videó mentve: " : "Lesson video saved: ") + path : (hu == "hu" ? "A rögzítés nem sikerült; lásd a naplót." : "Capture failed; see log."),
+                lesson: true)));
+        }
+
         /// <summary>Camera follows the lesson's keyframes as a function of playback progress.</summary>
         internal void ApplyLessonCamera()
         {
@@ -244,6 +283,12 @@ namespace CropSim.Runtime
             if ((start - end).sqrMagnitude < 1e-6f) throw new InvalidOperationException("The lesson camera path did not move.");
             string directory = Path.Combine(OutputDirectory, "comparison");
             ExportComparison(directory);
+            if (HasArg("-lessonVideo"))
+            {
+                bool recorded = false;
+                yield return GetComponent<GrowthRecorder>().Capture(Arg("-lessonVideo"), 300, 30, ok => recorded = ok, lesson: true);
+                if (!recorded) throw new InvalidOperationException("Lesson video capture failed; see the log.");
+            }
             int Sentences(string text) => text.Split(new[] { ". ", "? ", "! " }, StringSplitOptions.RemoveEmptyEntries).Length;
             var result = new JObject
             {
@@ -255,7 +300,7 @@ namespace CropSim.Runtime
                 ["frames"] = ComparisonFrames.Count, ["differs"] = differs,
                 ["camera_start"] = new JArray(start.x, start.y, start.z), ["camera_end"] = new JArray(end.x, end.y, end.z),
                 ["sentences_en"] = Sentences(lesson.BodyEn), ["sentences_hu"] = Sentences(lesson.BodyHu),
-                ["honesty_en"] = lesson.BodyEn.Contains("not validated for yield"), ["honesty_hu"] = lesson.BodyHu.Contains("nincs validálva"),
+                ["honesty_en"] = lesson.BodyStatesLimit("en"), ["honesty_hu"] = lesson.BodyStatesLimit("hu"),
                 ["comparison_report"] = "comparison/comparison.docx",
                 ["adapter"] = SystemInfo.graphicsDeviceName
             };
