@@ -84,15 +84,15 @@ namespace CropSim.Core
             return days[index].Measurement(key);
         }
 
-        /// <summary>The Y model and the displayed architecture differ in leaf area (Y is capped by per-leaf size). Returns the note, or null when they agree within 5 percent.</summary>
+        /// <summary>Since E5 the drawn leaves carry the yield model's leaf area (each leaf is enlarged beyond its template size, up to 4 times the area). They differ only when every leaf is at that limit. Returns the note, or null when they agree within 5 percent.</summary>
         public static string LeafAreaNote(double? yArea, double? displayArea, string language)
         {
             if (!yArea.HasValue || !displayArea.HasValue || yArea.Value <= 0) return null;
             if (Math.Abs(yArea.Value - displayArea.Value) <= 0.05 * yArea.Value) return null;
             string y = yArea.Value.ToString("0.00", CultureInfo.InvariantCulture), d = displayArea.Value.ToString("0.00", CultureInfo.InvariantCulture);
             return language == "hu"
-                ? "A termésmodell levélfelülete (LAI alapú, " + y + " m² növényenként) nagyobb a megjelenített architektúráénál (" + d + " m²), mert az architektúra leveleinek mérete korlátos. A termés a modell saját LAI-jával számolódik; a levélméret kalibrálása még hátravan."
-                : "The yield model's leaf area (LAI based, " + y + " m² per plant) differs from the displayed architecture (" + d + " m²) because leaf size in the architecture is capped. Yield uses the model's own LAI; calibrating leaf size is still to do.";
+                ? "A termésmodell levélfelülete (LAI alapú, " + y + " m² növényenként) nagyobb, mint amennyit a megjelenített levelek hordozni tudnak (" + d + " m²): minden levél már a sablonméret négyszeresére (területben) van nagyítva. A termés a modell saját LAI-jával számolódik."
+                : "The yield model's leaf area (LAI based, " + y + " m² per plant) is larger than the displayed leaves can carry (" + d + " m²): every leaf is already enlarged to 4 times its template area. Yield uses the model's own LAI.";
         }
 
         public static string ProvenanceLine(YieldProvenance p, string language)

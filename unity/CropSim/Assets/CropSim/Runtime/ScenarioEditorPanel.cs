@@ -16,8 +16,9 @@ namespace CropSim.Runtime
         static readonly string[] CropIds = { "tomato", "maize", "potato" };
         static readonly string[] ProfileIds = { "botanical", "fractal-anchored", "reduced-dm" };
         static readonly string[] ProfileLabels = { "B · Botanical", "F · Fractal anchored", "S · Reduced dry matter" };
-        static readonly string[] YieldProfileIds = { ScenarioModel.YieldBotanical, ScenarioModel.YieldFractal };
-        static readonly string[] YieldProfileLabels = { "Y · Vanthoor yield on botanical architecture", "Y · Vanthoor yield on fractal architecture" };
+        static readonly string[] YieldProfileIds = { ScenarioModel.YieldBotanical, ScenarioModel.YieldFractal, ScenarioModel.YieldPotato, ScenarioModel.YieldMaize };
+        static readonly string[] YieldProfileLabels = { "Y · Vanthoor yield on botanical architecture", "Y · Vanthoor yield on fractal architecture",
+            "Y · WOFOST potato on botanical architecture", "Y · WOFOST maize on botanical architecture" };
         static readonly string[] ForcingLabels = { "Constant", "Daily weather rows", "Daily temperatures", "Weather CSV path", "Synthetic season" };
         readonly VisualElement _form = new VisualElement();
         readonly Label _message = Note("");
