@@ -121,7 +121,7 @@ Key values (version 1 -> previous round -> this round; `!` = fails):
 ### 4.1 Open follow-ups (recorded, not implemented)
 
 - **Tomato S seedling sink before the first leaf (review 3, N1).** Between cotyledon completion (about day 12) and leaf 1 (about day 26 at 20 C) S has no sink, and the 30% reserve bound on about 3.2 mg of leaf DM stops assimilation for 10-19 days in every tomato S run (T15 x 13, T3). Needed before E4/G1, because an unprofiled versioned spec selects version 2. Candidate fixes, to be recorded [D] when chosen: start each leaf's sink at initiation on the template `leaf_initiation` clock rather than at appearance, or add an [E] hypocotyl/root sink before leaf 1; then rerun the probe and the tags.
-- **Potato leaf area drawn on one stem (review 3, N4).** The potato S leaf carbon is for 3 main stems (`axes_per_propagule` 3 [E]) but is drawn on one stem system, so drawn leaves are about 3x the mapped area (display clamp 2x length). Documented [D]; mention it in the app notes.
+- **Potato leaf area drawn on one stem (review 3, N4; adopted in section 9).** The potato S leaf carbon is for 3 main stems (`axes_per_propagule` 3 [E]) but is drawn on one stem system, so drawn leaves are about 3x the mapped area (display clamp 2x length). Documented [D]; mention it in the app notes.
 
 ## 5. Decisions and provenance recorded
 
@@ -157,3 +157,34 @@ Key values (version 1 -> previous round -> this round; `!` = fails):
 - `tools/py/tests` plus `tests` (pytest, `CROPSIM_NATIVE_EXE`, worktree package on `PYTHONPATH`): 740 passed, 13 skipped, 89 xfailed, no failure (731 in the merged review plus the nine version 2 golden tests).
 - Plausibility benchmarks (`tests/plausibility/run_benchmarks.py`): 296 of 385 in version 2, 144 of 385 in version 1.
 - C# functional checks (`tools/dotnet/CropSim.Core.Tests`): 77 of 77.
+
+## 9. v2 potato N4 adoption (2026-12-04)
+
+Deliberate potato-only re-baseline (model version 2 -> version 2 with potato N4). Source: the N4 part of the v2.1 candidate (`docs/science/V2_1_REVIEW.md` on branch `worktree-agent-ac995e32760b47df4`), extracted without the tomato seedling sink (N1), which is NOT adopted here. Tomato and maize are untouched. Goldens captured from the clean commit `5bcf7bb` (git_dirty false, Release, msvc). `daily-hashes-msvc-v2.json` changes for the three potato series only; `daily-hashes-msvc.json` (version 1) is unchanged.
+
+**Plausibility counts (385 checks, no window changed), before -> after: no check changes outcome.** Literature-backed independent (T14-T16 excluded) **109 / 140 -> 109 / 140**; independent (all) 120 / 181 -> 120 / 181; in-sample 134 / 150 -> 134 / 150; calibrated 42 / 54 -> 42 / 54; all checks 296 / 385 -> 296 / 385. Version 1 is unchanged (144 / 385). Potato values that move: P1 plant height bintje F 0.748 -> 0.725 m, B and S 0.743 -> 0.719 m (all still inside 0.25-0.8); P3 F peak leaf area 0.960 -> 0.973 m2 (B 0.976 and S 0.930 unchanged). P2a stays 18 leaves per stem system.
+
+**Change log**
+
+| Item | Change |
+|---|---|
+| Architecture (`development_v2.cpp`) | A seed tuber draws all `propagule.axes_per_propagule` main stems (3 [E]; true seed 1 [L]), created together by rank on a base circle (`potato_stem_base_radius_m` 0.03 m [E]), azimuth spread evenly. F/B blade scale 1/sqrt(axes) [D] so the template leaf-area budget is unchanged. Extra stems draw from new keys of the existing streams (n + 1e6 x axis), deterministic. Stolons leave one stem base each; tubers stay on the stolon tips (binding rule 4; checked: 12 of 12 tubers on stolon ends, F/B/S). |
+| Resources (`resources_v2.cpp`) | S gives each drawn stem one mapped stem system (potato-002 p8 Fig. 3.8; multiplier 1 instead of axes), so the S plant total is unchanged. Templates without the branched architecture keep the old multiplier. |
+| Harness (`plausibility_lib.py`) | P2a counts main-axis leaves per stem system. No window changed. |
+| Template (`potato.yaml`) | New record `potato_stem_base_radius_m` 0.03 [E] with the [D] note below. |
+
+**[D] record: stem count and structural dry matter.** F and B structural dry matter is drawn geometry x density (pi r2 L x `structural_fresh_density_g_cm3`), so it scales with the number of drawn stems while leaf area is held per plant. Bintje, 20 C, PAR 6, `axes_per_propagule` overridden:
+
+| Stems | B structural DM (g) | B stem DM (g) | B peak leaf area (m2) | S structural DM (g) | S peak leaf area (m2) | Plant height (m) | Inflorescences |
+|---|---|---|---|---|---|---|---|
+| 1 | 15.4 | 7.3 | 0.976 | 9.4 | 0.391 | 0.743 | 1 |
+| 3 (default) | 29.9 | 21.8 | 0.976 | 22.4 | 0.930 | 0.719 | 3 |
+| 5 | 44.4 | 36.3 | 0.976 | 30.0 | 1.244 | 0.712 | 5 |
+
+(The 1 / 3 / 5 table is the candidate review's measurement; it was not re-run here.) Season-end F/B structural DM goes about 16 -> 31 g with 3 stems. S is unchanged: peak leaf area 0.930 m2, tuber DM 189.7 g, season-end plant dry matter (stem + root + stolon + leaf 70.0 g, tuber 243.8 g) are identical before and after on this build (differences below 1e-12).
+
+**Side effects (disclosed).** P1 plant height falls 0.743 -> 0.719 m (shorter blades set the top); 3 inflorescences instead of 1; `leaf_count` counts leaves per stem system (38) while 114 are drawn, so dataset and UI must label it per stem; the drawn F/B blade is 0.25/sqrt(3) = 14 cm, below the template's 20-30 cm validation range (weak L); the 1/sqrt(axes) rule and the 1-5 clamp are hard-coded [D].
+
+**Golden verification.** Against the promoted v2 file, tomato F/B/S and maize F/B/S daily hashes are bit-identical (212 and 151 days); potato F/B/S differ from day index 15 (161 days).
+
+**Verification** (Release build of `5bcf7bb`, ASCII worktree path, logs `out/logs/n4_*.log`): ctest 256 of 256; template check ok for tomato (283 records), potato (309), maize (260), 0 errors and 0 warnings; pytest (`tools/py/tests` plus `tests`, `CROPSIM_NATIVE_EXE` set, includes the plausibility suite and the v2 golden test against the updated file): 748 passed, 20 skipped, 89 xfailed, 0 failed; plausibility benchmarks 296 of 385 before and after.
