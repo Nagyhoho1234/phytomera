@@ -13,7 +13,13 @@
    "E": 1,
    "M": 72
   },
-  "label": "[C] calibrated on the Reference compartment"
+  "label": "[C] calibrated on the Reference compartment",
+  "fruit_dmc_used": 0.09008333333333333,
+  "fruit_dmc_label": "[M]",
+  "fruit_dmc_source": "mean of measured DMC_fruit in AGC2 Reference/TomQuality.csv (CC0)",
+  "fresh_kg_m2": 12.50945754630355,
+  "fresh_kg_m2_default_dmc_6.27pct": 17.973953461707378,
+  "fresh_comparable_with_measured_fw": true
  },
  "dutch_agc_reference_vanthoor_default": {
   "days": 166,
@@ -27,7 +33,13 @@
    "D": 7,
    "M": 74
   },
-  "label": "[M] unchanged Vanthoor 2011 set"
+  "label": "[M] unchanged Vanthoor 2011 set",
+  "fruit_dmc_used": 0.09008333333333333,
+  "fruit_dmc_label": "[M]",
+  "fruit_dmc_source": "mean of measured DMC_fruit in AGC2 Reference/TomQuality.csv (CC0)",
+  "fresh_kg_m2": 20.30189847835088,
+  "fresh_kg_m2_default_dmc_6.27pct": 29.170359872400162,
+  "fresh_comparable_with_measured_fw": true
  },
  "dwarf_chamber_reference_f12414_c4": {
   "days": 113,
@@ -42,7 +54,13 @@
    "D": 9,
    "M": 71
   },
-  "label": "[C] calibrated on folders 1-4"
+  "label": "[C] calibrated on folders 1-4",
+  "fruit_dmc_used": 0.10964978479196556,
+  "fruit_dmc_label": "[M]",
+  "fruit_dmc_source": "FW-weighted 'Fruit DM content' of the 4TU folder-1 Production file, F12414, 12 harvests",
+  "fresh_kg_m2": 7.175371315640217,
+  "fresh_kg_m2_default_dmc_6.27pct": 12.549107832970163,
+  "fresh_comparable_with_measured_fw": true
  },
  "dwarf_chamber_reference_f12414_righini": {
   "days": 113,
@@ -56,7 +74,13 @@
    "D": 9,
    "M": 76
   },
-  "label": "[M] Righini 2026 Table 4"
+  "label": "[M] Righini 2026 Table 4",
+  "fruit_dmc_used": 0.10964978479196556,
+  "fruit_dmc_label": "[M]",
+  "fruit_dmc_source": "FW-weighted 'Fruit DM content' of the 4TU folder-1 Production file, F12414, 12 harvests",
+  "fresh_kg_m2": 6.430206660352333,
+  "fresh_kg_m2_default_dmc_6.27pct": 11.245878884784178,
+  "fresh_comparable_with_measured_fw": true
  },
  "dwarf_chamber_reference_f13469b_c4": {
   "days": 113,
@@ -71,7 +95,13 @@
    "D": 9,
    "M": 71
   },
-  "label": "[C] calibrated on folders 1-4"
+  "label": "[C] calibrated on folders 1-4",
+  "fruit_dmc_used": 0.09216464471403815,
+  "fruit_dmc_label": "[M]",
+  "fruit_dmc_source": "FW-weighted 'Fruit DM content' of the 4TU folder-1 Production file, F13469B, 13 harvests",
+  "fresh_kg_m2": 7.341532053867715,
+  "fresh_kg_m2_default_dmc_6.27pct": 10.792243609752981,
+  "fresh_comparable_with_measured_fw": true
  },
  "dwarf_chamber_reference_f13469b_righini": {
   "days": 113,
@@ -85,7 +115,13 @@
    "D": 9,
    "M": 76
   },
-  "label": "[M] Righini 2026 Table 4"
+  "label": "[M] Righini 2026 Table 4",
+  "fruit_dmc_used": 0.09216464471403815,
+  "fruit_dmc_label": "[M]",
+  "fruit_dmc_source": "FW-weighted 'Fruit DM content' of the 4TU folder-1 Production file, F13469B, 13 harvests",
+  "fresh_kg_m2": 8.481365183951828,
+  "fresh_kg_m2_default_dmc_6.27pct": 12.467828041459486,
+  "fresh_comparable_with_measured_fw": true
  },
  "hungary_greenhouse_spring_agc_c4": {
   "days": 120,
@@ -101,7 +137,13 @@
    "E": 1,
    "M": 72
   },
-  "label": "[E] prescribed greenhouse climate over real outside weather"
+  "label": "[E] prescribed greenhouse climate over real outside weather",
+  "fruit_dmc_used": 0.06269592476489029,
+  "fruit_dmc_label": "[M]",
+  "fruit_dmc_source": "literature default, Vanthoor 2011 Table 5.1 (eta_dmfm 15.95e-6 kg FM mg-1 DM = 6.27 %), M02 p.126; no measured DMC for this site/scenario",
+  "fresh_kg_m2": 9.35189607860865,
+  "fresh_kg_m2_default_dmc_6.27pct": 9.351896078608654,
+  "fresh_comparable_with_measured_fw": false
  },
  "hungary_greenhouse_spring_vanthoor_default": {
   "days": 120,
@@ -115,7 +157,13 @@
    "D": 7,
    "M": 74
   },
-  "label": "[E] prescribed greenhouse climate over real outside weather"
+  "label": "[E] prescribed greenhouse climate over real outside weather",
+  "fruit_dmc_used": 0.06269592476489029,
+  "fruit_dmc_label": "[M]",
+  "fruit_dmc_source": "literature default, Vanthoor 2011 Table 5.1 (eta_dmfm 15.95e-6 kg FM mg-1 DM = 6.27 %), M02 p.126; no measured DMC for this site/scenario",
+  "fresh_kg_m2": 14.335365884704244,
+  "fresh_kg_m2_default_dmc_6.27pct": 14.335365884704245,
+  "fresh_comparable_with_measured_fw": false
  },
  "hungary_openfield_season_vanthoor_default": {
   "days": 120,
@@ -129,6 +177,12 @@
    "D": 7,
    "M": 74
   },
-  "label": "[E] OUT-OF-DOMAIN (greenhouse model applied to an open-field season)"
+  "label": "[E] OUT-OF-DOMAIN (greenhouse model applied to an open-field season)",
+  "fruit_dmc_used": 0.06269592476489029,
+  "fruit_dmc_label": "[M]",
+  "fruit_dmc_source": "literature default, Vanthoor 2011 Table 5.1 (eta_dmfm 15.95e-6 kg FM mg-1 DM = 6.27 %), M02 p.126; no measured DMC for this site/scenario",
+  "fresh_kg_m2": 14.118804716894052,
+  "fresh_kg_m2_default_dmc_6.27pct": 14.118804716894054,
+  "fresh_comparable_with_measured_fw": false
  }
 }

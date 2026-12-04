@@ -104,8 +104,9 @@ class Runner:
                 forcing = alt
             spec["hourly_weather_file"] = str(forcing)
             y = spec["yield"]
-            if "n_plants_m2" in self.variant and name.startswith("adams"):
-                y["n_plants_m2"] = self.variant["n_plants_m2"]
+            if "n_plants_m2" in self.variant:  # {"adams": x, "diurnal": y}; unlisted families keep the spec density
+                fam = "adams" if name.startswith("adams") else "diurnal"
+                y["n_plants_m2"] = self.variant["n_plants_m2"].get(fam, y["n_plants_m2"])
             if self.variant.get("overrides"):
                 y["overrides"] = dict(self.variant["overrides"])
             spec_path = self.runs / self.tag / "specs" / f"{name}.json"
@@ -144,6 +145,13 @@ def derived(rate: dict, hi: int, lo: int) -> tuple[dict, dict]:
     return absd, ratio
 
 
+# Plant density used per run family (read from the committed specs by main(); provenance text here)
+DENSITY_NOTE = {
+    "V1_adams": {"n_plants_m2": 2.2, "conf": "D", "provenance": "not printed for the simulation (M02 p.69); Adams 2001 chambers hold 20 plants per 3x3 m room = 2.22 plants m-2 (tomato-094 p.2)"},
+    "V2_diurnal": {"n_plants_m2": 2.5, "conf": "D", "provenance": "not printed for the V2 simulations (M02 pp.68-70); 2.5 plants m-2 is the density of the thesis fruit-set worked example (M02 p.257 Eq. 9.30, check V0a)"},
+}
+
+
 # Sensitivity variants (disclosure only): each is another frozen-able [D] choice of the C1 memo or of this implementation.
 VARIANTS = [
     ("eq912_as_printed", "Eq. 9.12 exactly as printed (photorespiration subtracted twice; the C2 implementation before the 2026-12-04 review; GreenLight 2.0.7 does the same)",
@@ -152,7 +160,8 @@ VARIANTS = [
      {"overrides": {"rgr_mode": 2}}),
     ("rgr_inflow", "RGR in Eq. 9.45 = organ buffer inflow / organ C (C1-memo default, used in the FIRST run before the GreenLight cross-check)",
      {"overrides": {"rgr_mode": 1}}),
-    ("n_plants_2.5", "Adams chambers at 2.5 instead of 2.2 plants m-2 (memo sensitivity)", {"n_plants_m2": 2.5}),
+    ("n_plants_swapped", "plant densities swapped: Adams chambers (V1) at 2.5 instead of 2.2 plants m-2, diurnal runs (V2) at 2.2 instead of 2.5 plants m-2 (both [D], neither printed for the simulations)",
+     {"n_plants_m2": {"adams": 2.5, "diurnal": 2.2}}),
     ("hard_switches", "hard if/else switches instead of the smooth forms", {"overrides": {"smooth_switches": 0}}),
     ("par_above", "V2 PAR amplitude fed as PAR above the canopy instead of PAR absorbed by the crop", {"par_above_as_absorbed_false": True}),
 ]
@@ -225,7 +234,8 @@ def main() -> int:
                "adams_dm_g_m2": adams, "diurnal_rates_g_dm_m2_week": {f"{a}|{b}|{c}": v for (a, b, c), v in rate.items()},
                "transient_mean_days_51_100_g_dm_m2_week": transient, "sensitivity": sens, "fig_bars": fig_rows,
                "checks": checks, "tolerance": tg["tolerance"],
-               "assumptions": {"V1": v1["setup"]["text"], "V2": v2["setup"]["text"]}}
+               "assumptions": {"V1": v1["setup"]["text"], "V2": v2["setup"]["text"]},
+               "plant_density_m2": DENSITY_NOTE}
     args.report.mkdir(parents=True, exist_ok=True)
     (args.report / "report.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
     svg = make_plot(adams, base["curves"], v1, rate, ser, fig_rows)
@@ -308,6 +318,15 @@ def make_html(summary, svg, v1) -> str:
     fb = summary.get("fig_bars", [])
     fig_trs = [f"<tr><td>{html.escape(r['scenario'])}</td><td>{r['par']}</td><td>{r['figure']:.1f}</td><td>{r['ours']:.1f}</td>"
                f"<td>{100 * r['rel_error']:+.1f} %</td></tr>" for r in fb]
+    sw = next((x for x in summary["sensitivity"] if x["tag"] == "n_plants_swapped"), None)
+    dens_note = "sensitivity not run."
+    if sw:
+        base_a = [summary["checks"][[c["id"] for c in summary["checks"]].index("V2-" + k)]["ours"] for k in ("A1", "A2", "A3")]
+        d2 = max(abs(sw["A"][k] - b) for k, b in zip(("A1", "A2", "A3"), base_a))
+        d1 = max(abs(sw["adams"][t] - summary["adams_dm_g_m2"][t]) for t in ("14", "18", "22", "26"))
+        dens_note = (f"swapping the two densities moves the V1 Adams yields by at most {d1:.0f} g DM m-2 and the V2 harvest rates by at most "
+                     f"{d2:.3f} g DM m-2 week-1; the fully generative V2 runs are limited by canopy light capture (LAI_max), so their per-m2 rate is "
+                     "nearly independent of density.")
     fig_mae = f"{100 * sum(abs(r['rel_error']) for r in fb) / len(fb):.1f} % over {len(fb)} bars" if fb else "n/a"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>CropSim yield model Y: reproduction of Vanthoor 2011</title>
@@ -336,6 +355,7 @@ P &minus; R is the Farquhar net rate the thesis text describes.</p>
 <td>{" / ".join(f"{summary['checks'][[c['id'] for c in summary['checks']].index('V2-' + k)]['ours']:.1f}" for k in ("A1", "A2", "A3"))}</td>
 <td>{" / ".join(f"{summary['checks'][[c['id'] for c in summary['checks']].index('V2-' + k)]['ours']:.1f}" for k in ("R1", "R2", "R3", "R4", "R5"))}</td></tr>
 {''.join(srows)}</table>
+<p>Plant density: {dens_note}</p>
 <p>V2 transient: the harvest rate depends on the unprinted initial pools. Mean over days 51-100 instead of the last 7 days gives
 A1/A2/A3 = {tr['A1']:.1f} / {tr['A2']:.1f} / {tr['A3']:.1f} g DM m-2 week-1 (last-7-day values above); see the right-hand plot.</p>
 <h2>All diurnal bars of Figs. 3.8-3.9 (informational, not scored)</h2>
@@ -343,7 +363,10 @@ A1/A2/A3 = {tr['A1']:.1f} / {tr['A2']:.1f} / {tr['A3']:.1f} g DM m-2 week-1 (las
 <table><tr><th>Scenario</th><th>PAR (umol m-2 s-1)</th><th>Figure</th><th>Ours</th><th>Error</th></tr>
 {''.join(fig_trs)}</table>
 <h2>Frozen assumptions (not printed in the thesis)</h2>
-<ul><li>V1: {html.escape(summary['assumptions']['V1'])}</li><li>V2: {html.escape(summary['assumptions']['V2'])}</li></ul>
+<ul><li>V1: {html.escape(summary['assumptions']['V1'])}</li><li>V2: {html.escape(summary['assumptions']['V2'])}</li>
+<li>Plant density per run [D]: V1 Adams chambers {summary['plant_density_m2']['V1_adams']['n_plants_m2']} plants m-2 ({html.escape(summary['plant_density_m2']['V1_adams']['provenance'])});
+V2 diurnal runs {summary['plant_density_m2']['V2_diurnal']['n_plants_m2']} plants m-2 ({html.escape(summary['plant_density_m2']['V2_diurnal']['provenance'])}).
+The sensitivity row &quot;plant densities swapped&quot; exchanges the two.</li></ul>
 <p>Not covered here: the third verification target (Righini 2026 comparator, V3) waits for the Righini literature map.</p>
 </body></html>
 """
