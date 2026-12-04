@@ -1,0 +1,928 @@
+{
+ "queries": {
+  "sg_44.9333_11.8833.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=11.8833&lat=44.9333&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:29:51+00:00",
+   "sha256": "cbfa5346ed36911cf408fc1c09e54b9eb1a56aae7ee900b76f5fbda1cc51a90c",
+   "bytes": 3953,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_45.1710_9.5322.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=9.5322&lat=45.1710&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:30:03+00:00",
+   "sha256": "dad5828ea3be78231fb29cdc7ce5c6886b7b3a98f2685889e0eec79ab321144c",
+   "bytes": 3951,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1156_24.3478.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3478&lat=44.1156&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:30:19+00:00",
+   "sha256": "d31b39f1e48da00318427e421429af6cea35494ff0880397ecfd489b1d34ae4f",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1131_24.3453.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3453&lat=44.1131&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:30:32+00:00",
+   "sha256": "a0066d2b844623612e71a217a37f8534bcf13cbb02329cb8aed19ff4d824ae56",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1131_24.3478.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3478&lat=44.1131&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:30:47+00:00",
+   "sha256": "0004d28dda5b474740ad594336f4b25e700d47e20eec264ec3d4bf5a80f0efe7",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1131_24.3503.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3503&lat=44.1131&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:30:59+00:00",
+   "sha256": "55c0054566f2ea44926d175f7589fdd76a623bcc0d0aeea291fb73c7bc18e9b6",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1156_24.3453.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3453&lat=44.1156&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:31:14+00:00",
+   "sha256": "ab3a6af302a43a42cf51a0cd0ce04fdaa09768833b4c098d6dc7f3c3c7eec4f9",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1156_24.3503.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3503&lat=44.1156&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:31:28+00:00",
+   "sha256": "60519ce740345c755a7d182f2b8d6ddb671fcae70219fdf4a53e3d79e36e3892",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1181_24.3453.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3453&lat=44.1181&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:31:46+00:00",
+   "sha256": "f5fd042bce5f31323f872b8a42c4a22ec2e37b999137520a01b17d9190927f07",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1181_24.3478.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3478&lat=44.1181&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:31:57+00:00",
+   "sha256": "43f28f236c2e53e28b7ffaf6e9c9afe9d87e20fdc68f18f62441bd6abc601e23",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1181_24.3503.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3503&lat=44.1181&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:32:12+00:00",
+   "sha256": "543863c4650a463ed850276280c4b439ad46e64f64f3748c938227fa43e856a8",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1106_24.3428.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3428&lat=44.1106&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:32:23+00:00",
+   "sha256": "1394dacc4710cb6c634d8982926ad1bc8cb91f5b5f4f068708516d5df5120f34",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1106_24.3478.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3478&lat=44.1106&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:32:35+00:00",
+   "sha256": "6c0e35813846b7bf0d6871df6b6cadafc289f97d51729dfd100bc87cbdacb689",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1106_24.3528.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3528&lat=44.1106&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:32:48+00:00",
+   "sha256": "7fdf4e257fd5af85952d62bc00e24d36af2524723540423b18b45b0246ea8e85",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1156_24.3428.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3428&lat=44.1156&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:33:02+00:00",
+   "sha256": "f689f71a89783786a97489a0a5ad197c335531dbf6b812c1094b5c19f1213542",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1156_24.3528.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3528&lat=44.1156&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:33:16+00:00",
+   "sha256": "212676b65b28c1047db8fa24e07176724cf3fea0a640ab566a3df341a299606f",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1206_24.3428.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3428&lat=44.1206&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:33:34+00:00",
+   "sha256": "70fa5ef726a4f61d5a174414d23a92c5aeaad6b6d592e7f4b7e448575a34e097",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1206_24.3478.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3478&lat=44.1206&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:33:44+00:00",
+   "sha256": "0c9b1324879295fbeb05152e2766e77d0fabea387ece6abf5bc8fcce3538ed9a",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1206_24.3528.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3528&lat=44.1206&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:34:04+00:00",
+   "sha256": "f420bc507dd322f416da6d956d297e12d0c32dbae6e9ade3113ed1030435c179",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1081_24.3403.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3403&lat=44.1081&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:34:14+00:00",
+   "sha256": "58b3e858391537aa5a508bfeb3982f00b0d8bb04a70000f0f833a70072b0812d",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1081_24.3478.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3478&lat=44.1081&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:34:25+00:00",
+   "sha256": "f401f5d3991d04e030f541691399b1e66b53a83e680cc5ca8d1d08add4592757",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1081_24.3553.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3553&lat=44.1081&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:34:38+00:00",
+   "sha256": "6f7f02e56e96693d748ef21f2a28801159d5212fcb6161b0a63a3056a9a60cba",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1156_24.3403.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3403&lat=44.1156&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:34:51+00:00",
+   "sha256": "8ab31a12c7601acb8845c08dbaf8abf36a3ab18a654a3b543d009d8cdd476781",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1156_24.3553.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3553&lat=44.1156&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:35:05+00:00",
+   "sha256": "cf74b5ef6d331b9af87dbfb2f45f7ed206bc492fd49685e05f94b88759ce3890",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1231_24.3403.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3403&lat=44.1231&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:35:13+00:00",
+   "sha256": "18fb14285730b30ee9c38f1f4f95c86a7c9e7d7f5da2166d7fd8a3573fc05484",
+   "bytes": 3956,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1231_24.3478.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3478&lat=44.1231&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:35:36+00:00",
+   "sha256": "8c1012317333fe53491fb8b5c290c737e935abd4f054245b2860d51c59d72609",
+   "bytes": 3957,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1231_24.3553.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=24.3553&lat=44.1231&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:35:49+00:00",
+   "sha256": "7fb595c8d5809da37c412651983307a62f1671012e34d23a214e4140d99e633e",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.1815_20.5424.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=20.5424&lat=47.1815&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:36:00+00:00",
+   "sha256": "729c3bbfa482ec211a0ca108c78db67efeb1aa0fd9cb61c197d48fae4adcc5ae",
+   "bytes": 3951,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_43.9000_1.8900.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=1.8900&lat=43.9000&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:36:10+00:00",
+   "sha256": "0e2b2857541fd29eee8e403b9fa33e27a8ea2e292d90d5b67b361878d050e734",
+   "bytes": 3951,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_m34.0600_m70.7300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=-70.7300&lat=-34.0600&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:36:24+00:00",
+   "sha256": "ad2a1118747b18c0a2d4ad6a629e834b600bbf36784c6b82d8bfd80a52f4b66e",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_m34.0625_m70.7325.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=-70.7325&lat=-34.0625&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:36:40+00:00",
+   "sha256": "b911fcb57758a5e03a5fde0cf477055c135c3e1146b4ea28564a21d8d91a31f8",
+   "bytes": 3991,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_m34.0625_m70.7300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=-70.7300&lat=-34.0625&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:36:55+00:00",
+   "sha256": "a61c03c52dd62637803a624ae3ee0ebd0a2cd5d258f23576881f54dc3fb37598",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_m34.0625_m70.7275.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=-70.7275&lat=-34.0625&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:37:09+00:00",
+   "sha256": "9afbfdf56b4cdf69ce994297c0092dabb8b34a66da370425b00171810f505c61",
+   "bytes": 3990,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_m34.0600_m70.7325.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=-70.7325&lat=-34.0600&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:37:17+00:00",
+   "sha256": "73d613fd2adef4655eca122b2fca352c30a8fdcfdc8ac3e428bc92a3b2e5e798",
+   "bytes": 3959,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_m34.0600_m70.7275.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=-70.7275&lat=-34.0600&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:37:33+00:00",
+   "sha256": "ad34dd7924164b558bd18447d9a9bf48a4e1711afb16da0552565a18c49977cf",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_m34.0575_m70.7325.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=-70.7325&lat=-34.0575&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:37:44+00:00",
+   "sha256": "a04c1728d59bf64b46da383b1f34810f0e21d56ff624b515f5d7894a7e6d0c58",
+   "bytes": 3959,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_m34.0575_m70.7300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=-70.7300&lat=-34.0575&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:38:02+00:00",
+   "sha256": "f4b01d1bd21f93630c7908c93cd13ae805d269d8a128284e8e505c407f6fd818",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_m34.0575_m70.7275.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=-70.7275&lat=-34.0575&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:38:15+00:00",
+   "sha256": "d652b799f92a9958f70066d5b096bdc930f0ba5accbdb67c856346358eaa20fb",
+   "bytes": 3991,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_49.1000_8.3200.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=8.3200&lat=49.1000&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:38:25+00:00",
+   "sha256": "4be31e21d3a540fe1630f9f5e55bb6e4912d58a22388abad57da35810cfdaa94",
+   "bytes": 3983,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_49.0975_8.3175.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=8.3175&lat=49.0975&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:38:35+00:00",
+   "sha256": "d42672f5c1d8bdea6a2d67a34d041ceeed5697313546bc4beeca8f4d9dc8393e",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_49.0975_8.3200.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=8.3200&lat=49.0975&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:38:48+00:00",
+   "sha256": "ba400162e0f1e1182b034fd5016c65c41f25ad5d85e67fd189d3f3f0b5ebb83c",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_49.0975_8.3225.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=8.3225&lat=49.0975&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:38:57+00:00",
+   "sha256": "1f8ad21e84089dcd07a5219d01eb1782fba3e336e4781835625f7fb8a016727c",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_49.1000_8.3175.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=8.3175&lat=49.1000&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:39:13+00:00",
+   "sha256": "2c8c50b6bd5ae8ea375b514a5fa3376f0b22962753747582e6ae2aa3df96859f",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_49.1000_8.3225.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=8.3225&lat=49.1000&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:39:26+00:00",
+   "sha256": "73eb02cdb5056606e5765f1302683788129c3876663ebb41f3fa9a58f11f44c4",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_49.1025_8.3175.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=8.3175&lat=49.1025&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:39:39+00:00",
+   "sha256": "e54c5c3de0bf37dce204dbedf09752cc0ef455faf0f57bd38b19ec574310632a",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_49.1025_8.3200.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=8.3200&lat=49.1025&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:39:49+00:00",
+   "sha256": "3186d8c1235b9e0443b8c072d89ffdeea157b3d737a628979c33344ff1bdbae8",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_49.1025_8.3225.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=8.3225&lat=49.1025&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:40:02+00:00",
+   "sha256": "510e6c31ca385b6bc922761a70ef6087b6f3d799a96f2931874c853301c1a84c",
+   "bytes": 3952,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.3108_18.7783.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=18.7783&lat=47.3108&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:40:17+00:00",
+   "sha256": "d06e24b378eb15e8fac234bf6c4e6d3bb17a522bfa720580c4c97a45406d5f5f",
+   "bytes": 3951,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_46.7800_21.0500.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.0500&lat=46.7800&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:40:32+00:00",
+   "sha256": "49c7ff45a818646ad3c0f6eb5ab194d6ab7f493ad12ed463a20b26340d528162",
+   "bytes": 3953,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_44.1703_0.3073.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=0.3073&lat=44.1703&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:40:47+00:00",
+   "sha256": "29e464879256d0afd827e86e2a320b2e770446388d5c42248a9f890a8be5ae5f",
+   "bytes": 3952,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:40:56+00:00",
+   "sha256": "601330a99abdfe1edf27934b3e4c2455a4ded86090451c14f069b7134484b982",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5275_21.6275.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6275&lat=47.5275&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:41:08+00:00",
+   "sha256": "6f5bd126ca5c5d55756f34b0d9e640e160af4ea5e529f63673ce6e4a9a412117",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5275_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5275&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:41:24+00:00",
+   "sha256": "17be4fe36b81103df72e3a15a0c21322f492824f002bf50880da3a5f8d7c7efa",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5275_21.6325.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6325&lat=47.5275&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:41:36+00:00",
+   "sha256": "475428e83ca92c3c732ccd1d85c90b5802125241ca2a24749d647ffbcc2113f2",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6275.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6275&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:41:49+00:00",
+   "sha256": "a73df0d89528d4a27545c5a972b45f95fcc9864a81f0086c381c1cbdd67f90a8",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6325.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6325&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:42:01+00:00",
+   "sha256": "2090a6c9c92196929eeb8bfcf16d7a47e4cdb3147bb67c38fd3a2f3715d330c5",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5325_21.6275.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6275&lat=47.5325&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:42:16+00:00",
+   "sha256": "0f826e0e8787aeed362584f0670e7e36a129849a2392cc4f6270a2d16ef24be1",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5325_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5325&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:42:28+00:00",
+   "sha256": "ef42da29fb936da2e60ba5c49c3f606fc49399c801a266b480b3774c75c85f62",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5325_21.6325.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6325&lat=47.5325&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:42:41+00:00",
+   "sha256": "528f4c8ddb32c96c9277ac5ed2d88565dc277eb73c879a00bb8264b9b67517c1",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5250_21.6250.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6250&lat=47.5250&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:42:53+00:00",
+   "sha256": "2f342a4badb3c3614faaa23a1362c63336c0472171f07ecc7c8f5ddc46ad4a7c",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5250_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5250&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:43:08+00:00",
+   "sha256": "0ba4499f64e135a85e3bfa27e54cd4e5cd4fe83ac8413c3d3c381d36f6f7f1b5",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5250_21.6350.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6350&lat=47.5250&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:43:18+00:00",
+   "sha256": "f72843b46e85de33f19da743c29999c3bf29dcc8545419954183918987d3e839",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6250.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6250&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:43:32+00:00",
+   "sha256": "ea336a4f00e60ac50c90b8cead6440eeda78660a6b18170195827c48e7aeeaff",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6350.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6350&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:43:44+00:00",
+   "sha256": "586710ab1ceb35173a2cf78501ab450bc59fa3d7c34610d7409651586f44c958",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5350_21.6250.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6250&lat=47.5350&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:44:01+00:00",
+   "sha256": "0c52c8466df3f15bed5640e4117413767e1ceee43c9d1635fa6aa07287ba4487",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5350_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5350&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:44:14+00:00",
+   "sha256": "e298a183f4eddb95c320089359f3b21f2726c411e54c9ec7a0c812af67668103",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5350_21.6350.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6350&lat=47.5350&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:44:26+00:00",
+   "sha256": "917fbb95215ec165b68a56de6c7cce81104632e8fd03c7c837ddeeda87ad0508",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5225_21.6225.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6225&lat=47.5225&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:44:37+00:00",
+   "sha256": "0b47fca4268a43a54694261fcf8a3da3a3a1515ab9ae8e31fb801b8639f967cc",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5225_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5225&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:44:50+00:00",
+   "sha256": "6b30d7dbb11cd01b3006a1b5a04a717ea204c1c30eb3fe3974474cce69682b28",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5225_21.6375.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6375&lat=47.5225&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:45:03+00:00",
+   "sha256": "5a4390a4bd3f41f07c766e3077d08fbf9c19de292002f0136ddd2478a322c322",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6225.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6225&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:45:16+00:00",
+   "sha256": "efe74729c05aa91574f4dd35f680a5e62b63fc270146989be17505c5e8b1417a",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6375.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6375&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:45:28+00:00",
+   "sha256": "55b505fde40a65adb947068a9a34d70ffdc2b9fd1bbf280138f8c7b001522bdc",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5375_21.6225.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6225&lat=47.5375&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:45:43+00:00",
+   "sha256": "ce269e85016a2aadda1ff41dc74f167d4a867fbcd0bafaf55547dc4773a7a6ba",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5375_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5375&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:45:57+00:00",
+   "sha256": "c014326b9e7a47f2c83b51b7b3646a81b9d3031789c4d6fe7a178a0937cdf197",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5375_21.6375.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6375&lat=47.5375&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:46:07+00:00",
+   "sha256": "4be1bbbd50e345132a376f0ba4f515f4b2c31cee5b66c58764b7af2d1e8c8b2b",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5200_21.6200.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6200&lat=47.5200&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:46:21+00:00",
+   "sha256": "73cdb3fceafb23ca14b1b8f154a872ce24a40f0f8fae162f5fa1143f7d5b7ecb",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5200_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5200&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:46:34+00:00",
+   "sha256": "4b7ac008a24f685b12c0b0c1c9ff93e76f3d54188e8091d40ee71245c8f55709",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5200_21.6400.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6400&lat=47.5200&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:46:48+00:00",
+   "sha256": "e16462ef230af71be8fdf44ed5ef99ea228cd9bac75ea6739cd82a69a0ab9aef",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6200.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6200&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:46:59+00:00",
+   "sha256": "d5b39eb6cc8a28a12d110272d2690618c2eb8dfd09855d3133179a1ad41657d4",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6400.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6400&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:47:12+00:00",
+   "sha256": "43bda582808cfaf15070ce45f532110b908e157b7d5448efe9937e960adab2e2",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5400_21.6200.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6200&lat=47.5400&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:47:29+00:00",
+   "sha256": "0e505879966e0dbbb47934bbe4e0f88d9fee3c37e539ddde3d79df1ae8ea3e7e",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5400_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5400&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:47:43+00:00",
+   "sha256": "20acbcab7a4da811294b42a1e1e49e0472155ea38e22cec253e3a3d812ba5455",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5400_21.6400.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6400&lat=47.5400&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:47:52+00:00",
+   "sha256": "0f13ec3dc9ff76383fced141709ea47d3191cb5bc7ae82fdcd32202607c19fee",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.3100_18.7800.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=18.7800&lat=47.3100&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:48:06+00:00",
+   "sha256": "9c37f3a35af72152a68dae29a873d3898b746b06594339c617419b29b989ce1a",
+   "bytes": 3947,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5175_21.6175.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6175&lat=47.5175&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:49:01+00:00",
+   "sha256": "aa1dd50b70738d1280d043b727d606cf33f228cdd24d42794ba3af275d5336ec",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5175_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5175&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:49:12+00:00",
+   "sha256": "c1d000b9348f48655821d28c7114d8ca7962aa93a820d1cf431d8d0a3dba71ae",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5175_21.6425.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6425&lat=47.5175&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:49:28+00:00",
+   "sha256": "a8a3d5e8617349c6eed00b3a980949886d77778ab0f1641d39665e12bad1efd8",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6175.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6175&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:49:37+00:00",
+   "sha256": "66253e24c6fc023c345a4497ab0a0b07282d7260ad4031b7e9d24e47d7dfbbb8",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6425.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6425&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:49:50+00:00",
+   "sha256": "895373d3296747592d892739e2cc0e9911f4209c6860a4ebeaf39a05532db6b5",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5425_21.6175.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6175&lat=47.5425&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:50:00+00:00",
+   "sha256": "9d17335ba9451be486913e99621bcfd7420a663cd5269b4b63b445c0511b3209",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5425_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5425&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:50:13+00:00",
+   "sha256": "af547579f1e756c9b6795b259aa970559afbe8c8882eddaa36dff1850294f1c3",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5425_21.6425.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6425&lat=47.5425&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:50:30+00:00",
+   "sha256": "4f2115d52fb50b82899e580cd1a3ad98a441aa5a70092f9259f842da0b636c5e",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5150_21.6150.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6150&lat=47.5150&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:50:44+00:00",
+   "sha256": "204d1ce04b2825e0c463721854a9f54b8c9ae8de41a91b1ca4ba7f66ed87e5f5",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5150_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5150&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:50:53+00:00",
+   "sha256": "f89ab341dc408c2e3ff6af3d90834a3ec75fb9286543a62b1f45affa0f58aba4",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5150_21.6450.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6450&lat=47.5150&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:51:08+00:00",
+   "sha256": "253b8c964870ba943c574522e0d0aca96187d7b4eed891a9eedc96d4688a7d9d",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6150.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6150&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:51:25+00:00",
+   "sha256": "5bb4a2ae39829c62a3336d17062d914816baee856bcd3f7964f3e1e24c4729c9",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6450.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6450&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:51:37+00:00",
+   "sha256": "67fc92a5348a7f2431e4396479858f923cfabe1a7b14ec197c769ee555fc52cb",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5450_21.6150.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6150&lat=47.5450&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:51:51+00:00",
+   "sha256": "8a520bf0a1d901331b73706ea7825413de3cefd4cc40a4484338fc6d2ea4daa5",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5450_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5450&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:52:01+00:00",
+   "sha256": "a32d06babb136b49379bdb1bf8348f5b07e0ff14c52f288a855b01c402e16dd9",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5450_21.6450.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6450&lat=47.5450&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:52:20+00:00",
+   "sha256": "a1b995a2108c6850fe55787f71ffab3d87e967d57424c120f52fcb0b35968a14",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5125_21.6125.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6125&lat=47.5125&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:52:27+00:00",
+   "sha256": "2f5ad9863e964d860661b737b5426c5ef49a59fb5f193e904a6e054d50623838",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5125_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5125&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:52:43+00:00",
+   "sha256": "98ad170d94871c8489ce2cb1d3f7092b96e6aece8f615ecee516ffffd5689708",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5125_21.6475.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6475&lat=47.5125&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:52:52+00:00",
+   "sha256": "049435cc1bb55a288efe80ea308c5b34cfc70546ea65cc67c22aa88c7dbb3a9f",
+   "bytes": 3988,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6125.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6125&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:53:11+00:00",
+   "sha256": "0948f4b1b071bf3ffbcc478176e7cc99bd1c188b6b7bdb48f08a523b09f241c7",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6475.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6475&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:53:26+00:00",
+   "sha256": "c30b62cd432db133ebb9d78c1c47240c24e655878350397c766ba308eb83985a",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5475_21.6125.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6125&lat=47.5475&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:53:42+00:00",
+   "sha256": "06c2ca4887e3578a4c1d43a4e1a27e085c21b1bddea5569093381d1a45a85211",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5475_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5475&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:53:56+00:00",
+   "sha256": "8cf9a7de2095b79c8b98a1dc94cdd73eb267d050eeb214838cb67244dba428b2",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5475_21.6475.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6475&lat=47.5475&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:54:10+00:00",
+   "sha256": "a6e238143f0f2a7cee4dd57a63034148eb1e1819f74a48a65d8f47e2fa2176a7",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5100_21.6100.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6100&lat=47.5100&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:54:23+00:00",
+   "sha256": "3185598627195212116966dba9b6ef630ead94d9a3df988c7be9078256449cb3",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5100_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5100&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:54:35+00:00",
+   "sha256": "315188ebece874811753d639423ff0f839bc24a7e6adc12a46144137c612292c",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5100_21.6500.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6500&lat=47.5100&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:54:47+00:00",
+   "sha256": "fc3ccb53f5742175971a8c216468c4ea61469332590d4e267589bdeeb0cbafdf",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6100.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6100&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:55:00+00:00",
+   "sha256": "50c2f28ba95b51e564439e157173b0509d6f495c54b5842336ac869ffe288afe",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6500.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6500&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:55:11+00:00",
+   "sha256": "7980bf5856be758468872118f46f473f3b776024b75b2352694a96ad4ad65885",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5500_21.6100.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6100&lat=47.5500&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:55:24+00:00",
+   "sha256": "b75f7332afb54011f3eeaee00d18d97ff38848f885674e6a795170bc68411d96",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5500_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5500&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:55:39+00:00",
+   "sha256": "0833790df3d5221bb72a66caaa2d2738944bc143dfbf94fa1e13bc2f702683a2",
+   "bytes": 3985,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5500_21.6500.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6500&lat=47.5500&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:55:55+00:00",
+   "sha256": "c738a74ee4429d5f386f870d394b5460f6a1489a8cd0285498b2a2aba416f996",
+   "bytes": 3984,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5075_21.6075.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6075&lat=47.5075&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:56:07+00:00",
+   "sha256": "8627231e4981efbb0d022922c1e4ac0e5057043cc0d671c270bfb82cca3c6a6a",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5075_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5075&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:56:16+00:00",
+   "sha256": "a7f1fed48b42569d0c6a65d0398bb3dd3fa08ed331d0ce5860ac182d5004f71c",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5075_21.6525.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6525&lat=47.5075&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:56:35+00:00",
+   "sha256": "f277f9e94a026f9426eef87b0d9f3919afb86f93873c2312a1f31f098a213a3f",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6075.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6075&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:56:45+00:00",
+   "sha256": "7c7a15fd9d038e3ca27ffca27527b223241cef6a4adc5eb06892ef3ba01913ea",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6525.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6525&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:57:04+00:00",
+   "sha256": "fc0cc5298246b74951a3d9b5afeaa020332d04d046215fe5f8924aa7c51f721e",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5525_21.6075.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6075&lat=47.5525&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:57:19+00:00",
+   "sha256": "123fd2804c03503d03db0e7b23cd14a4b2d0a225f54248e181fec6303d2e28f7",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5525_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5525&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:57:33+00:00",
+   "sha256": "1e8e139f612991e289ff8e9d4ee9a2fd0240c700adf93b53ecc4a6d5b4e1e65d",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5525_21.6525.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6525&lat=47.5525&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:57:47+00:00",
+   "sha256": "a10ed6f0527b185dd6af09b1d4293a0af9f69cf888cdc31387f26c56bed42200",
+   "bytes": 3989,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5050_21.6050.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6050&lat=47.5050&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:58:02+00:00",
+   "sha256": "81a30dae7d7da547a581ea3f6405328da7ce47a95078a0c6dc199b1f3453de8d",
+   "bytes": 3950,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5050_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5050&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:58:21+00:00",
+   "sha256": "8e235f7662116267627e72795137b5ed304ce2b4b6008357f23e6fc10ba1b400",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5050_21.6550.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6550&lat=47.5050&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:58:34+00:00",
+   "sha256": "10f1829d4d1a3f94a263fe76f1ca560fab9f7c1631feee416370e889cca754bd",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6050.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6050&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:58:49+00:00",
+   "sha256": "51748742d7ee01ee3018a7224ffb93e235e89501bd1dee28934afc204e5a9414",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5300_21.6550.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6550&lat=47.5300&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:59:05+00:00",
+   "sha256": "a58ad73ae0b5e790e7704fa5304f7e5826688b2f5bcdc6116d46b72796232502",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5550_21.6050.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6050&lat=47.5550&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:59:23+00:00",
+   "sha256": "3a09ffca028bc292dc99e306c949fd19fa1ac82252ed078bbfe6069fa86071f8",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5550_21.6300.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6300&lat=47.5550&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:59:37+00:00",
+   "sha256": "62cf01c8a2415b7ec5e27c16b52e942a62875ad654d6dbfe2929a35f4a118af4",
+   "bytes": 3986,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  },
+  "sg_47.5550_21.6550.json": {
+   "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=21.6550&lat=47.5550&property=clay&property=sand&property=silt&property=bdod&property=soc&property=cfvo&depth=0-5cm&depth=5-15cm&depth=15-30cm&depth=30-60cm&depth=60-100cm&value=mean",
+   "retrieved_utc": "2026-12-04T04:59:49+00:00",
+   "sha256": "2bc46f143378c022306b1faddc0276cdd7d9e396e40f11989b6b5b341fb44f8b",
+   "bytes": 3987,
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+  }
+ }
+}
