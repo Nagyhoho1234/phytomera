@@ -6,6 +6,7 @@ using CropSim.Core;
 using CropSim.Native;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
+using UnityEngine.UIElements;
 
 namespace CropSim.Tests
 {
@@ -37,6 +38,19 @@ namespace CropSim.Tests
             Assert.That(run["hourly_weather_file"], Is.Null);
             Assert.That(run["scenario_info"]["evidence"].Any(e => e.Value<string>("path").StartsWith("/yield")), Is.False);
             Assert.That(ScenarioModel.Parse(run.ToString()).Profile, Is.EqualTo("botanical"));
+        }
+
+        [Test]
+        public void EditorProfileDropdownDropsYieldChoicesAfterLeavingYield()
+        {
+            var panel = new CropSim.Runtime.ScenarioEditorPanel(Data, Path.GetTempPath(), request => { });
+            panel.ReplaceDraft(ScenarioModel.LoadFile(Example).PrepareRun());
+            DropdownField Profiles() => panel.Query<DropdownField>().ToList().Single(field => field.label == "Model profile");
+            Assert.That(Profiles().choices.Any(choice => choice.StartsWith("Y")), Is.True, "Y choices are offered while the draft is coupled");
+            panel.ProfileChosen(Profiles().choices.First(choice => choice.StartsWith("B")));
+            Assert.That(panel.Profile, Is.EqualTo("botanical"));
+            Assert.That(Profiles().choices.Any(choice => choice.StartsWith("Y")), Is.False, "the rebuilt dropdown no longer offers Y");
+            Assert.That(Profiles().value, Does.StartWith("B"));
         }
 
         [Test]
