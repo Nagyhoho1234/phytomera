@@ -321,3 +321,15 @@ What the paper reports if synthetic data still does not help in-domain:
   in-domain segmentation over real-only training with ≥ 1 labelled plant." The dataset's value is then stated as
   label-complete organ geometry for robustness, stage coverage beyond public data, and methods development, not as a substitute for real labels.
 - Synthetic data is never presented as measured. Pheno4D and TomatoWUR are stated as held out from all simulator and scanner settings.
+
+## 8. Coordinator decision after the v1 pilot (2026-12-04) [D]
+
+The v1 pilot (`examples/dataset/sim2real_v2/pilot_v1/`) found 2048 vs 4096 points borderline. On final-point validation mIoU the gap is +0.011, above the 0.01 threshold. It passes only on summary statistics that were chosen after the curves were seen.
+Decision:
+- **Default stays N = 4096.** The full matrix takes about 3 h of GPU time, which is acceptable.
+- **Pre-registered v2 pilot criterion:** written here before any v2 pilot is run. N = 2048 is adopted only if, on the v2 caches, the mean over the last 5 validation evaluations differs by ≤ 0.01 from N = 4096 in each of 2 seeds, for both the R and the S0 arm.
+- **Step budgets:** re-pilot on the v2 caches and freeze them before the matrix.
+  - R arms: use the first step within 0.005 of the curve maximum on the dev plant (training plant 4). The v1 value was 1000.
+  - S0 (synthetic-only): stop on the synthetic-validation plateau, so no real data enters synthetic-only model selection. The v1 value was about 900.
+  - M, F and A arms inherit from R or S0 as in §4.2 unless they are piloted.
+- The smoke code-path check that reads test clouds with 30-step models stays, because it is a code-path check only. Its outputs are never used or reported.
