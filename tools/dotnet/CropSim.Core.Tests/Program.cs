@@ -37,6 +37,19 @@ foreach (string language in new[] { "en", "hu" })
     });
 }
 Check("DOCX rejects empty and unsupported language", () => { Throws<ArgumentException>(() => ReportWriter.WriteDocx(Path.Combine(output,"empty.docx"), new RunReport())); Throws<ArgumentException>(() => ReportWriter.WriteDocx(Path.Combine(output,"bad.docx"), new RunReport { Language = "xx", Days = new() { first } })); });
+Check("yield model attribution follows the run model (EN and HU)", () => {
+    var vanthoor = YieldProvenance.Parse("{\"yield_coupling\":{\"model\":\"Vanthoor 2011 tomato yield model (M02 Ch. 9)\"}}");
+    var wofost = YieldProvenance.Parse("{\"yield_coupling\":{\"model\":\"WOFOST 7.2 (maize)\"}}");
+    Assert(YieldView.Honesty(vanthoor, "en").Contains("Vanthoor") && !YieldView.Honesty(wofost, "en").Contains("Vanthoor"));
+    Assert(YieldView.Honesty(wofost, "en").Contains("WOFOST 7.2") && YieldView.Honesty(wofost, "hu").Contains("WOFOST 7.2") && !YieldView.Honesty(wofost, "hu").Contains("Vanthoor"));
+});
+Check("yield profiles fit their crop only; unplaced note variants", () => {
+    Assert(ScenarioModel.YieldProfileFitsCrop(ScenarioModel.YieldMaize, "maize") && !ScenarioModel.YieldProfileFitsCrop(ScenarioModel.YieldMaize, "tomato"));
+    Assert(ScenarioModel.YieldProfileFitsCrop(ScenarioModel.YieldBotanical, "tomato") && !ScenarioModel.YieldProfileFitsCrop(ScenarioModel.YieldPotato, "tomato"));
+    Assert(YieldView.LeafAreaNote(1.0, 0.1, "en", sourcedLeafSize: true).Contains("never enlarged"));
+    Assert(YieldView.LeafAreaNote(0.03, 0.0, "en", preEmergence: true).Contains("not emerged"));
+    Assert(YieldView.LeafAreaNote(0.03, 0.0, "hu", preEmergence: true).Contains("kelt ki"));
+});
 ScenarioTests.Register(Check);
 OrganInspectionTests.Register(Check);
 ComparisonTests.Register(Check);

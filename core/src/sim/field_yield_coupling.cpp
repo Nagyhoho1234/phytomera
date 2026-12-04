@@ -51,7 +51,7 @@ void Simulation::prepare_field_yield() {
     opt.n_plants = y.value("n_plants_m2", 0.0);
     opt.kernel_rule = y.value("kernel_rule", std::string("ceres_maize"));
     opt.kernel_g2 = y.value("kernel_g2", opt.kernel_g2);
-    opt.leaf_area_cap_ratio = y.value("leaf_area_cap_ratio", opt.leaf_area_cap_ratio);
+    opt.leaf_area_cap_ratio = y.value("leaf_area_cap_ratio", opt.leaf_area_cap_ratio);  // [E]-sized leaves only
     field_coupler_ = std::make_shared<C::FieldYieldCoupler>(std::move(prepared), std::move(opt));
   } catch (const foundation::ErrorException&) {
     throw;
@@ -143,8 +143,9 @@ void Simulation::setup_field_manifest(bool embedded) {
                   "architecture stays the only authority on organ identity, position and count [D]"},
         {"per_plant", "every stand pool (kg ha-1) x 0.1 / n_plants = g per plant [D]"},
         {"leaf", "live leaf dry matter WLV shared by potential leaf area; E5 [D]: the drawn leaf area IS Y's LAI / n, "
-                 "water-filled over the leaves and drawn by enlarging each leaf beyond its template size up to 4 x the "
-                 "template leaf area; any remainder is reported as unplaced; dead leaf matter removes the oldest leaves "
+                 "water-filled over the leaves and drawn by enlarging each leaf beyond its template size up to the "
+                 "leaf_area_cap_ratio [D, default 4] x the template leaf area where the template size is [E] (potato); "
+                 "where it is mapped [M] (maize) a leaf is never drawn beyond its sourced size at its current age; any remainder is reported as unplaced; dead leaf matter removes the oldest leaves "
                  "whole, never the last one"},
         {"stem_root", "WST shared over stem and stolon organs, WRT over root organs, by potential structural mass [D]"},
         {"storage", field_coupler_->crop() == "potato"
@@ -214,7 +215,7 @@ void Simulation::couple_field_yield(StepDraft& draft) {
       o.mass = out.dry_g / dry_fraction(o, draft.parameters);
       o.area = out.area_m2;
       const double full = full_leaf_area(o);
-      o.growth = std::sqrt(std::clamp(o.area / std::max(1e-12, full), 0., C::kLeafAreaCapRatio));  // E5
+      o.growth = std::sqrt(std::clamp(o.area / std::max(1e-12, full), 0., std::max(1.0, field_coupler_->options().leaf_area_cap_ratio)));  // E5
     } else if (o.type == storage_type) {
       o.dry_mass = out.dry_g;
       o.mass = out.fresh_g;
@@ -304,16 +305,19 @@ void Simulation::couple_field_yield(StepDraft& draft) {
         {"value_m2_plant", leaf_area},
         {"y_m2_plant", r.leaf_area_y_m2},
         {"pre_emergence", f.stage == W::Stage::Emerging},  // seed-reserve leaf pool of WOFOST, no organ yet
-        {"unplaced_m2_plant", f.stage == W::Stage::Emerging ? 0. : r.leaf_area_unplaced_m2},
+        {"unplaced_m2_plant", r.leaf_area_unplaced_m2},  // before emergence: all of Y's seed-reserve leaf area (no organ yet)
         {"max_enlargement_area_ratio", r.leaf_ratio_max},
-        {"cap_enlargement_area_ratio", C::kLeafAreaCapRatio}}},
+        {"cap_enlargement_area_ratio", field_coupler_->leaf_size_sourced() ? 1.0 : field_coupler_->options().leaf_area_cap_ratio},
+        {"cap_basis", field_coupler_->leaf_size_sourced() ? "1 x the sourced [M] leaf size at its current age"
+                                                          : "leaf_area_cap_ratio x the template leaf area ([E] size, [D] ratio)"}}},
       {"closure", {{"leaf", leaf_res}, {"stem", stem_res}, {"root", root_res}, {"storage", store_res}}}};
   d.yield["metrics"] = {{"yield_dm_har_g_plant", r.storage_dm_y},
                         {"yield_fw_har_g_plant", fresh_pp},
                         {"yield_dm_har_g_m2", f.wso * 0.1},
                         {"yield_fw_har_kg_m2", fresh_pp * n * 1e-3},
                         {"yield_standing_fruit_dm_g_plant", r.storage_dm_y},
-                        {"yield_lai", f.lai}};
+                        {"yield_lai", f.lai},
+                        {"yield_leaf_area_unplaced_m2_plant", r.leaf_area_unplaced_m2}};
 }
 
 }  // namespace cropsim::sim

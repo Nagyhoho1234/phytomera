@@ -79,6 +79,7 @@ class YieldArchitectureCoupler {
   YieldArchitectureCoupler(yield::LoadedParams params, yield::ForcingSeries forcing, Options options);
 
   int start_day() const { return opt_.start_day; }
+  double leaf_cap_ratio() const { return opt_.leaf_area_cap_ratio; }
   int last_day() const { return last_day_; }       // last architecture day with forcing
   bool active(int arch_day) const { return arch_day >= opt_.start_day && arch_day <= last_day_; }
   double n_plants() const { return p_.n_plants; }

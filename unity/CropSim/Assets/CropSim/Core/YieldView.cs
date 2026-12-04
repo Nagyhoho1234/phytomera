@@ -45,6 +45,7 @@ namespace CropSim.Core
             DmPerM2 = "yield_dm_har_g_m2", FwPerM2 = "yield_fw_har_kg_m2",
             StandingFruit = "yield_standing_fruit_dm_g_plant", Lai = "yield_lai",
             LeafAreaY = "yield_leaf_area_y_m2_plant", LeafAreaDisplay = "yield_leaf_area_display_m2_plant",
+            LeafAreaUnplaced = "yield_leaf_area_unplaced_m2_plant", LeafCapRatio = "yield_leaf_cap_ratio", PreEmergence = "yield_pre_emergence",
             FruitCount = "yield_fruit_count", RipeCount = "yield_ripe_count", DisplayHarvestDm = "yield_display_harvest_dm_g_plant";
 
         /// <summary>Adds the architecture-versus-model quantities of a frame's yield block to its flat metrics (charts and tables read them).</summary>
@@ -56,6 +57,10 @@ namespace CropSim.Core
             Put(LeafAreaY, perPlant?["leaf_area_m2"]);
             Put(LeafAreaDisplay, display?["leaf_area_m2"]);
             Put(FruitCount, display?["fruit_count"]);
+            var leafArea = yield["leaf_area"] as JObject;
+            Put(LeafAreaUnplaced, leafArea?["unplaced_m2_plant"]);
+            Put(LeafCapRatio, leafArea?["cap_enlargement_area_ratio"]);
+            if (leafArea?["pre_emergence"] is JToken pre && pre.Type == JTokenType.Boolean) metrics[PreEmergence] = pre.Value<bool>() ? 1 : 0;
             Put(RipeCount, display?["ripe_count"]);
             Put(DisplayHarvestDm, display?["harvested_dm_g_cum"]);
         }
@@ -85,11 +90,19 @@ namespace CropSim.Core
         }
 
         /// <summary>Since E5 the drawn leaves carry the yield model's leaf area (each leaf is enlarged beyond its template size, up to 4 times the area). They differ only when every leaf is at that limit. Returns the note, or null when they agree within 5 percent.</summary>
-        public static string LeafAreaNote(double? yArea, double? displayArea, string language)
+        public static string LeafAreaNote(double? yArea, double? displayArea, string language, bool preEmergence = false, bool sourcedLeafSize = false)
         {
             if (!yArea.HasValue || !displayArea.HasValue || yArea.Value <= 0) return null;
             if (Math.Abs(yArea.Value - displayArea.Value) <= 0.05 * yArea.Value) return null;
             string y = yArea.Value.ToString("0.00", CultureInfo.InvariantCulture), d = displayArea.Value.ToString("0.00", CultureInfo.InvariantCulture);
+            if (preEmergence)
+                return language == "hu"
+                    ? "A növény még nem kelt ki: a termésmodell levélfelülete (" + y + " m² növényenként) a magtartalékból származik, levélszerv még nincs, ezért a különbözet a nem elhelyezett levélfelület."
+                    : "The plant has not emerged: the yield model's leaf area (" + y + " m² per plant) comes from the seed reserve and no leaf organ exists yet, so the difference is reported as unplaced leaf area.";
+            if (sourcedLeafSize)
+                return language == "hu"
+                    ? "A termésmodell levélfelülete (LAI alapú, " + y + " m² növényenként) nagyobb, mint a megjelenített levelek forrásokból vett méretének összege az adott napon (" + d + " m²): a forrásból származó levélméretet nem nagyítjuk, a különbözet a nem elhelyezett levélfelület. A termés a modell saját LAI-jával számolódik."
+                    : "The yield model's leaf area (LAI based, " + y + " m² per plant) is larger than the sum of the sourced leaf sizes at their current age (" + d + " m²). Sourced leaf sizes are never enlarged; the difference is reported as unplaced leaf area. Yield uses the model's own LAI.";
             return language == "hu"
                 ? "A termésmodell levélfelülete (LAI alapú, " + y + " m² növényenként) nagyobb, mint amennyit a megjelenített levelek hordozni tudnak (" + d + " m²): minden levél már a sablonméret négyszeresére (területben) van nagyítva. A termés a modell saját LAI-jával számolódik."
                 : "The yield model's leaf area (LAI based, " + y + " m² per plant) is larger than the displayed leaves can carry (" + d + " m²): every leaf is already enlarged to 4 times its template area. Yield uses the model's own LAI.";
@@ -108,6 +121,16 @@ namespace CropSim.Core
 
         public static string Source(YieldProvenance p, string language) => p == null ? "" :
             (language == "hu" ? "Modell: " : "Model: ") + p.Model + " (" + p.ParamsId + ")";
+
+        /// <summary>True when the coupled yield model is WOFOST (potato/maize), false for the Vanthoor tomato model or when unknown.</summary>
+        public static bool IsWofost(YieldProvenance p) => p != null && p.Model.IndexOf("wofost", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        public const string HonestyWofostEn = "Yield comes from the WOFOST 7.2 crop model (de Wit et al. 2019; Boons-Prins et al. 1993 reference parameters), run with the PCSE reference parameter set of the crop. It is not calibrated to a cultivar, so treat it as a model result, not a forecast.";
+        public const string HonestyWofostHu = "A termést a WOFOST 7.2 növénymodell adja (de Wit és mtsai. 2019; Boons-Prins és mtsai. 1993 referenciaparaméterei), a növény PCSE-referenciaparaméter-készletével. Fajtára nincs kalibrálva, ezért modelleredmény, nem előrejelzés.";
+
+        /// <summary>Model attribution that follows the run's own yield model instead of a fixed text.</summary>
+        public static string Honesty(YieldProvenance p, string language) =>
+            IsWofost(p) ? (language == "hu" ? HonestyWofostHu : HonestyWofostEn) : Honesty(language);
 
         public const string HonestyEn = "Yield comes from the Vanthoor (2011) model, checked against published simulations within documented deviations. It is not calibrated to a cultivar, so treat it as a model result, not a forecast.";
         public const string HonestyHu = "A termést a Vanthoor (2011) modell adja; közölt szimulációkkal vetették össze, a dokumentált eltérések keretein belül. Fajtára nincs kalibrálva, ezért modelleredmény, nem előrejelzés.";

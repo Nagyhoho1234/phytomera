@@ -63,6 +63,7 @@ namespace CropSim.Runtime
             _source = new Label { name = "yield-source" }, _note = new Label { name = "yield-leaf-note" }, _chartTitle = new Label { name = "yield-chart-title" };
         readonly Button _mass = new Button { name = "yield-mass" }, _basis = new Button { name = "yield-basis" };
         bool _fresh = true, _perPlant = true;
+        Label _honesty;
         YieldProvenance _parsed;
         string _parsedFrom;
 
@@ -95,7 +96,8 @@ namespace CropSim.Runtime
             _readout.style.fontSize = 11; _readout.style.whiteSpace = WhiteSpace.Normal; _readout.style.marginTop = 6; Add(_readout);
             _note.style.fontSize = 11; _note.style.whiteSpace = WhiteSpace.Normal; _note.style.marginTop = 4; _note.style.color = new Color(1, .77f, .36f); Add(_note);
             _provenance.style.fontSize = 11; _provenance.style.whiteSpace = WhiteSpace.Normal; _provenance.style.marginTop = 4; Add(_provenance);
-            Add(new Label(YieldView.Honesty(language)) { name = "yield-honesty", style = { fontSize = 11, whiteSpace = WhiteSpace.Normal, marginTop = 4, color = new Color(1, .77f, .36f) } });
+            _honesty = new Label(YieldView.Honesty(language)) { name = "yield-honesty", style = { fontSize = 11, whiteSpace = WhiteSpace.Normal, marginTop = 4, color = new Color(1, .77f, .36f) } };
+            Add(_honesty);
             _standing.SetSeries(S(d => d.Measurement(YieldView.StandingFruit), Green));
             _leaf.SetSeries(S(d => d.Measurement(YieldView.LeafAreaY), Green), S(d => d.Measurement(YieldView.LeafAreaDisplay), Amber));
             style.display = DisplayStyle.None;
@@ -129,7 +131,9 @@ namespace CropSim.Runtime
                 + " · " + T("standing fruit ", "termés a növényen ") + N(day.Measurement(YieldView.StandingFruit)) + " g DM"
                 + " · LAI " + N(day.Measurement(YieldView.Lai))
                 + (day.Measurement(YieldView.FruitCount).HasValue ? " · " + T("fruit on plant ", "termés a növényen ") + N(day.Measurement(YieldView.FruitCount)) : "");
-            string note = YieldView.LeafAreaNote(day.Measurement(YieldView.LeafAreaY), day.Measurement(YieldView.LeafAreaDisplay), _language);
+            if (_honesty != null) _honesty.text = YieldView.Honesty(_parsed, _language);  // model attribution follows the run's yield model
+            string note = YieldView.LeafAreaNote(day.Measurement(YieldView.LeafAreaY), day.Measurement(YieldView.LeafAreaDisplay), _language,
+                day.Measurement(YieldView.PreEmergence) > 0.5, day.Measurement(YieldView.LeafCapRatio) is double cap && cap <= 1.0 + 1e-9);
             _note.text = note ?? ""; _note.style.display = note == null ? DisplayStyle.None : DisplayStyle.Flex;
             _provenance.text = YieldView.ProvenanceLine(_parsed, _language);
             _source.text = YieldView.Source(_parsed, _language);

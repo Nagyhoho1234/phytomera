@@ -44,9 +44,9 @@ struct FieldOrganOut {
 
 struct FieldOptions {
   double n_plants = 0;                  // plants per m2; 0 = crop default (potato 4.4 [M], maize 7.9 [M])
-  double leaf_area_cap_ratio = 4.0;     // largest drawn / template leaf area per leaf [D], same limit as S v2
+  double leaf_area_cap_ratio = kLeafAreaCapRatio;  // largest drawn / template leaf area per leaf [D] ([E]-sized leaves only)
   std::string kernel_rule = "ceres_maize";  // or "andrade1999" (maize only)
-  double kernel_g2 = 697.0;             // potential kernels per plant: midpoint of Table 3.4 (560-834) [E]
+  double kernel_g2 = 697.0;             // potential kernels per plant [E]: about the mean (699) of the 21 printed Table 3.4 values (520-834)
   double kernel_dmc = 0.86;             // grain dry-matter fraction on the standard 14 % moisture basis [D]
   double tuber_density_g_cm3 = 1.08;    // tuber fresh density for the displayed radius [E]
   double tuber_dmc_intercept = 0.11;    // Tdmc = 11 % + a * HI [M potato-031 p. 8 Eq. 4]
@@ -83,6 +83,7 @@ struct FieldDayResult {
   double leaf_dm_unplaced = 0, stem_dm_unplaced = 0, root_dm_unplaced = 0, storage_dm_unplaced = 0;
   double leaf_area_y_m2 = 0, leaf_area_placed_m2 = 0, leaf_area_unplaced_m2 = 0;
   double leaf_ratio_max = 0;     // largest drawn / template area over the live leaves
+  double leaf_ratio_vs_current_max = 0;  // sourced-size crops: largest drawn / current potential area (<= 1)
   double dead_leaf_dm_g = 0;     // Y dead leaf dry matter per plant (cumulative, not on any organ)
   double storage_fresh_per_dry = 0;
   double harvest_index = 0;
@@ -100,6 +101,7 @@ class FieldYieldCoupler {
   const yield::wofost::PreparedRun& prepared() const { return prep_; }
   const yield::wofost::RunResult& result() const { return result_; }
   const FieldOptions& options() const { return opt_; }
+  bool leaf_size_sourced() const { return leaf_size_sourced_; }  // maize: leaf sizes are [M], cap = 1 x current size
 
   double mean_temperature(int arch_day) const;  // (tmin + tmax) / 2 of the forcing row = WOFOST TEMP
 
@@ -118,6 +120,7 @@ class FieldYieldCoupler {
   };
   yield::wofost::PreparedRun prep_;
   FieldOptions opt_;
+  bool leaf_size_sourced_ = false;  // leaf sizes are [M]: cap at 1 x the current size
   yield::wofost::RunResult result_;
   std::string crop_;
   double n_ = 0;

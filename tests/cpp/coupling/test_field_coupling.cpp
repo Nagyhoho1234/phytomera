@@ -321,9 +321,10 @@ TEST_CASE("Field coupling: the run is deterministic and a coupled bundle replays
 }
 
 TEST_CASE("E5: one consistent leaf area in every coupled profile", "[field-coupling][e5]") {
-  const auto check_area = [](const Json& b, bool allow_unplaced) {
+  // cap_ratio: the reported cap (4 = [D] ratio on [E]-sized leaves, 1 = sourced [M] leaf sizes are never enlarged)
+  const auto check_area = [](const Json& b, bool allow_unplaced, double cap_ratio) {
     const auto& cap = b.at("frames").back().at("yield").at("leaf_area").at("cap_enlargement_area_ratio");
-    CHECK(cap.get<double>() == 4.0);
+    CHECK(cap.get<double>() == cap_ratio);
     int days = 0;
     double max_unplaced_share = 0;
     for (std::size_t d = 1; d < b.at("frames").size(); ++d) {
@@ -342,24 +343,47 @@ TEST_CASE("E5: one consistent leaf area in every coupled profile", "[field-coupl
         CHECK(drawn + unplaced == Approx(ya).epsilon(1e-9).margin(1e-12));
         if (unplaced > 1e-12) {
           CHECK(allow_unplaced);
-          CHECK(la.at("max_enlargement_area_ratio").get<double>() == Approx(4.0).epsilon(1e-9));
         }
         if (ya > 0) max_unplaced_share = std::max(max_unplaced_share, unplaced / ya);
       }
-      CHECK(la.at("max_enlargement_area_ratio").get<double>() <= 4.0 + 1e-9);
+      CHECK(la.at("max_enlargement_area_ratio").get<double>() <= cap_ratio + 1e-9);
+      CHECK(f.at("metrics").at("yield_leaf_area_unplaced_m2_plant").get<double>() == Approx(unplaced).epsilon(1e-12).margin(1e-15));
       ++days;
     }
     CHECK(days > 50);
     return max_unplaced_share;
   };
-  SECTION("potato") { CHECK(check_area(potato_run(), false) == 0.0); }
+  SECTION("potato") { CHECK(check_area(potato_run(), false, 4.0) == 0.0); }
   SECTION("maize") {
-    // the v2 maize leaves are small early in the season: Y's area exceeds what the capped leaves can carry; this is
-    // reported as unplaced, never rescaled away (recorded open item)
-    const double share = check_area(maize_run(), true);
-    CHECK(share <= 1.0);  // largest unplaced share of Y's area; about 0.69 in this season, on the first small leaves
-    for (std::size_t d = 70; d < maize_run().at("frames").size(); ++d)
-      CHECK(maize_run().at("frames")[d].at("yield").at("leaf_area").at("unplaced_m2_plant").get<double>() == 0.0);
+    // maize leaf sizes are sourced [M] (maize-052 p7, maize-057 p3): no leaf is drawn beyond its sourced size at its
+    // current age, so Y's larger early LAI is reported as unplaced, never rescaled into the leaves (B1 of the review)
+    const double share = check_area(maize_run(), true, 1.0);
+    CHECK(share <= 1.0);
+    CHECK(share > 0.0);
+  }
+  SECTION("a drawn leaf never exceeds its sourced size at its current age (maize), nor 4 x the template (potato)") {
+    for (const std::string crop : {"maize", "potato"}) {
+      CAPTURE(crop);
+      const auto spec = field_spec(crop);
+      const auto& coupled = crop == "potato" ? potato_run() : maize_run();
+      Simulation s(architecture_only(spec, coupled));
+      s.run_to(coupled.at("last_day").get<int>());
+      const auto plain = s.bundle();
+      const double limit = crop == "maize" ? 1.0 : 2.0;  // growth is the linear scale = sqrt(area ratio)
+      std::size_t checked = 0;
+      for (std::size_t d = 0; d < plain.at("frames").size(); ++d) {
+        const auto& oa = plain.at("frames")[d].at("organs");
+        const auto& ob = coupled.at("frames")[d].at("organs");
+        for (std::size_t i = 0; i < ob.size() && i < oa.size(); ++i) {
+          if (ob[i].at("type") != "leaf" || !alive(ob[i]) || !alive(oa[i])) continue;
+          const double g_plain = oa[i].at("growth").get<double>(), g_coupled = ob[i].at("growth").get<double>();
+          if (crop == "maize") CHECK(g_coupled <= g_plain * (1 + 1e-9) + 1e-12);
+          CHECK(g_coupled <= limit + 1e-9);
+          ++checked;
+        }
+      }
+      CHECK(checked > 500);
+    }
   }
   SECTION("tomato (C3 profile): the drawn leaf area is Y's leaf area, 1.2 m2 per plant, not 0.6") {
     auto spec = cropsim::sim::read_document(str(root / "examples" / "yield" / "coupled_spring_greenhouse.json"));
@@ -367,7 +391,7 @@ TEST_CASE("E5: one consistent leaf area in every coupled profile", "[field-coupl
     spec["hourly_weather_file"] = str(root / "examples" / "yield" / "forcing" / "greenhouse_spring.csv");
     spec["yield"]["params"] = str(root / "data" / "params" / "yield" / "tomato" / "vanthoor2011.yaml");
     const auto b = run_bundle(spec);
-    CHECK(check_area(b, false) == 0.0);
+    CHECK(check_area(b, false, 4.0) == 0.0);
     const auto& last = b.at("frames").back();
     CHECK(last.at("yield").at("leaf_area").at("value_m2_plant").get<double>() == Approx(1.2).epsilon(1e-6));
     CHECK(last.at("metrics").at("leaf_area_m2").get<double>() == Approx(1.2).epsilon(1e-6));

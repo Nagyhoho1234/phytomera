@@ -101,6 +101,27 @@ namespace CropSim.Tests
         }
 
         [Test]
+        public void ModelAttributionFollowsTheRunsYieldModel()
+        {
+            var tomato = YieldProvenance.Parse("{\"yield_coupling\":{\"model\":\"Vanthoor 2011 tomato yield model (M02 Ch. 9)\"}}");
+            var potato = YieldProvenance.Parse("{\"yield_coupling\":{\"model\":\"WOFOST 7.2 (potato)\"}}");
+            Assert.That(YieldView.Honesty(tomato, "en"), Does.Contain("Vanthoor"));
+            Assert.That(YieldView.Honesty(potato, "en"), Does.Contain("WOFOST 7.2").And.Not.Contain("Vanthoor"));
+            Assert.That(YieldView.Honesty(potato, "hu"), Does.Contain("WOFOST 7.2").And.Not.Contain("Vanthoor"));
+            Assert.That(YieldView.Honesty(null, "en"), Is.EqualTo(YieldView.HonestyEn));
+        }
+
+        [Test]
+        public void YieldProfilesFitTheirCropOnly()
+        {
+            Assert.That(ScenarioModel.YieldProfileFitsCrop(ScenarioModel.YieldPotato, "potato"), Is.True);
+            Assert.That(ScenarioModel.YieldProfileFitsCrop(ScenarioModel.YieldPotato, "tomato"), Is.False);
+            Assert.That(ScenarioModel.YieldProfileFitsCrop(ScenarioModel.YieldMaize, "maize"), Is.True);
+            Assert.That(ScenarioModel.YieldProfileFitsCrop(ScenarioModel.YieldBotanical, "tomato"), Is.True);
+            Assert.That(ScenarioModel.YieldProfileFitsCrop(ScenarioModel.YieldBotanical, "maize"), Is.False);
+        }
+
+        [Test]
         public void HarvestSelectionAndLeafAreaNote()
         {
             Assert.That(YieldView.HarvestKey(true, true), Is.EqualTo("yield_fw_har_g_plant"));

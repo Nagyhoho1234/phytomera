@@ -36,6 +36,7 @@ double rel(double a, double b) { return std::abs(a - b) / std::max(1e-300, std::
 FieldYieldCoupler::FieldYieldCoupler(W::PreparedRun prepared, FieldOptions options)
     : prep_(std::move(prepared)), opt_(std::move(options)) {
   crop_ = W::wofost_profile_crop(prep_.profile_id);
+  leaf_size_sourced_ = (crop_ == "maize");  // [M] rank profile
   n_ = opt_.n_plants > 0 ? opt_.n_plants : (crop_ == "potato" ? 4.4 : 7.9);
   dvsend_ = prep_.loaded.crop.dvsend > 1.0 ? prep_.loaded.crop.dvsend : 2.0;
   require(opt_.leaf_area_cap_ratio >= 1.0, "leaf_area_cap_ratio must be >= 1");
@@ -69,9 +70,12 @@ Json FieldYieldCoupler::kernel_rule(int silking_day, int* count) const {
   }
   const bool window_complete = sumdtt >= 170.0;
   const double g2 = opt_.kernel_g2;
-  // PSKER (mg plant-1 d-1).  CERES: SUMP * 1000 / IDURP * 3.4 / 5.0 with SUMP its RUE-5.0 carbon supply; WOFOST's DMI is
-  // already the net dry-matter increase, so the 3.4/5.0 rescaling to a net basis is not applied [D].
-  const double psker = idurp > 0 ? dm_sum * 1000.0 / idurp : 0.0;
+  // PSKER (mg plant-1 d-1).  CERES: SUMP * 1000 / IDURP * 3.4 / 5.0 [M maize-095 p. 86, p. 90].  The factor converts the RUE-5.0
+  // carbon supply to the older RUE-3.4 basis on which the constants 195 and 1213.2 were fitted, so it is applied to WOFOST's
+  // DMI as well (review E5/C6b: omitting it raised PSKER by 47 % and the kernel count from 422 to 488).  Both are reported.
+  const double psker_unscaled = idurp > 0 ? dm_sum * 1000.0 / idurp : 0.0;
+  const double psker = psker_unscaled * 3.4 / 5.0;
+  const double gpp_unscaled = std::max(0.0, g2 * (psker_unscaled - 195.0) / (1213.2 + psker_unscaled - 195.0));
   const double gpp = std::max(0.0, g2 * (psker - 195.0) / (1213.2 + psker - 195.0));
   double ears = 1.0;  // ears per plant: CERES barrenness EARS/PLANTS
   if (gpp < 0.55 * g2) ears = gpp < 50.0 ? 0.0 : std::pow((gpp - 50.0) / (g2 - 50.0), 0.33);
@@ -94,9 +98,13 @@ Json FieldYieldCoupler::kernel_rule(int silking_day, int* count) const {
               {"window_complete", window_complete},
               {"sum_dtt_degC_d", sumdtt},
               {"psker_mg_plant_d", psker},
+              {"psker_without_3p4_5p0_mg_plant_d", psker_unscaled},
+              {"ceres_gpp_without_3p4_5p0_kernels_plant", gpp_unscaled},
               {"g2_kernels_plant", g2},
               {"ceres_gpp_kernels_plant", gpp},
               {"ceres_ears_per_plant", ears},
+              {"ceres_ears_applied", false},  // computed only: the single-ear anchor wins (rule 4)
+              {"andrade_pgr_basis", "total DMI incl. roots (Andrade's PGR is a shoot growth rate) [D]"},
               {"pgr_g_plant_d", pgr},
               {"andrade_kernels_plant", k_andrade},
               {"kernel_count", *count}};
@@ -224,7 +232,7 @@ Json FieldYieldCoupler::parameters_json() const {
   } else {
     out.push_back(p("kernel_rule", opt_.kernel_rule, "", "D", "maize-095 p. 86 / maize-082 p. 4", "kernel number rule"));
     out.push_back(p("kernel_g2", opt_.kernel_g2, "kernels plant-1", "E", "maize-095 Table 3.4 pp. 61-62",
-                    "midpoint of the printed range 560-834; no cultivar match"));
+                    "about the mean (699) of the 21 printed values, range 520-834; the WOFOST maize case names no cultivar"));
     out.push_back(p("kernel_dmc", opt_.kernel_dmc, "g g-1", "D", "", "standard 14 % moisture grain basis; black-layer moisture not modelled"));
   }
   return out;
@@ -291,7 +299,11 @@ FieldDayResult FieldYieldCoupler::advance(int arch_day, const std::vector<FieldO
     std::vector<double> weights, caps;
     for (const auto* l : leaves) {
       weights.push_back(l->weight);
-      caps.push_back(l->full_area_m2 > 0 ? l->full_area_m2 * opt_.leaf_area_cap_ratio : 0.0);
+      // E5/B1: [E]-sized leaves (potato) may be enlarged up to the [D] ratio of their template size; maize leaf sizes
+      // are mapped [M] (maize-052 p7, maize-057 p3), so a leaf is never drawn beyond its sourced size at its current age.
+      double cap = l->full_area_m2 > 0 ? l->full_area_m2 * opt_.leaf_area_cap_ratio : 0.0;
+      if (leaf_size_sourced_) cap = std::max(1e-12, std::min(cap > 0 ? cap : l->weight, l->weight));
+      caps.push_back(cap);
     }
     const auto area = allocate_leaf_area(r.leaf_area_y_m2, weights, caps, &r.leaf_area_unplaced_m2);
     for (std::size_t i = 0; i < leaves.size(); ++i) {
@@ -300,6 +312,7 @@ FieldDayResult FieldYieldCoupler::advance(int arch_day, const std::vector<FieldO
       o.dry_g = dm[i];
       o.area_m2 = area[i];
       r.leaf_area_placed_m2 += area[i];
+      if (leaf_size_sourced_ && leaves[i]->weight > 0) r.leaf_ratio_vs_current_max = std::max(r.leaf_ratio_vs_current_max, area[i] / leaves[i]->weight);
       if (leaves[i]->full_area_m2 > 0) r.leaf_ratio_max = std::max(r.leaf_ratio_max, area[i] / leaves[i]->full_area_m2);
       dm_sum += dm[i];
       r.organs.push_back(o);

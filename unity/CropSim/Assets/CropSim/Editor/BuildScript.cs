@@ -58,6 +58,12 @@ namespace CropSim.Editor
                     CopyDirectory(Path.Combine(NativePaths.RepoRoot, "examples", "yield", "forcing"), Path.Combine(outDir, "examples", "yield", "forcing"));
                     File.Copy(Path.Combine(NativePaths.RepoRoot, "examples", "yield", "coupled_spring_greenhouse.json"),
                         Path.Combine(outDir, "examples", "yield", "coupled_spring_greenhouse.json"), true);
+                    // The field-crop (WOFOST potato and maize) examples with their daily forcing and parameter files, referenced relative to examples/yield.
+                    File.Copy(Path.Combine(NativePaths.RepoRoot, "examples", "yield", "coupled_potato_pcse40.json"),
+                        Path.Combine(outDir, "examples", "yield", "coupled_potato_pcse40.json"), true);
+                    File.Copy(Path.Combine(NativePaths.RepoRoot, "examples", "yield", "coupled_maize_pcse13.json"),
+                        Path.Combine(outDir, "examples", "yield", "coupled_maize_pcse13.json"), true);
+                    CopyDirectory(Path.Combine(NativePaths.RepoRoot, "examples", "yield", "wofost"), Path.Combine(outDir, "examples", "yield", "wofost"));
                     CopyResearch(outDir, researchNativeDir);
                     code = 0;
                 }

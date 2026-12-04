@@ -96,6 +96,7 @@ namespace CropSim.Core
                 case "yield_standing_fruit_dm_g_plant": return "Standing fruit (g dry matter per plant)";
                 case "yield_lai": return "Leaf area index of the yield model (m² m⁻²)";
                 case "yield_leaf_area_y_m2_plant": return "Leaf area, yield model (m² per plant)";
+                case "yield_leaf_area_unplaced_m2_plant": return "Leaf area, unplaced (m² per plant)";
                 case "yield_leaf_area_display_m2_plant": return "Leaf area, displayed architecture (m² per plant)";
                 case "yield_fruit_count": return "Fruit on the plant";
                 case "yield_display_harvest_dm_g_cum": case "yield_display_harvest_dm_g_plant": return "Harvest of the displayed fruit (g dry matter per plant)";

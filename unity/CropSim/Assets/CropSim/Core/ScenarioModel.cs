@@ -227,6 +227,8 @@ namespace CropSim.Core
             string variant = ProjectVariant(profile);
             if (IsYieldProfile(profile) && !IsCoupledYield)
                 throw new FormatException("Select the Y profile in the application bar to load the coupled greenhouse scenario.");
+            if (IsYieldProfile(profile) && !YieldProfileFitsCrop(profile, Crop))
+                throw new FormatException("The yield profile " + profile + " does not fit the " + (Crop ?? "custom") + " template.");
             Set("model_profile", new JObject { ["id"] = profile, ["version"] = ProfileVersion(profile) });
             if (_spec.ContainsKey("variant")) Set("variant", variant);
             if (!IsYieldProfile(profile))
@@ -434,6 +436,9 @@ namespace CropSim.Core
         public static int ProfileVersion(string profile) => Array.IndexOf(Profiles, profile) >= 0 || IsFieldYieldProfile(profile) ? 2 : 1;
         /// <summary>WOFOST 7.2 potato and maize coupled to the version 2 botanical architecture (track C6b); they run model version 2.</summary>
         public const string YieldPotato = "yield-wofost-potato-architecture", YieldMaize = "yield-wofost-maize-architecture";
+        /// <summary>Vanthoor profiles belong to the tomato template, the WOFOST profiles to their own crop (the core rejects other pairs).</summary>
+        public static bool YieldProfileFitsCrop(string profile, string crop) =>
+            profile == YieldPotato ? crop == "potato" : profile == YieldMaize ? crop == "maize" : (profile == YieldBotanical || profile == YieldFractal) && crop == "tomato";
         public static bool IsFieldYieldProfile(string profile) => profile == YieldPotato || profile == YieldMaize;
         public static bool IsYieldProfile(string profile) => profile == YieldBotanical || profile == YieldFractal || IsFieldYieldProfile(profile);
 
@@ -582,8 +587,8 @@ namespace CropSim.Core
                 var yield = Object(_spec["yield"], "/yield");
                 if (yield["coupling"] != null) OneOf(yield["coupling"], "/yield/coupling", "architecture");
                 if (yield["params"] != null) Text(yield["params"], "/yield/params");
-                if (!IsYieldProfile(Profile)) throw new FormatException("/yield requires a yield-vanthoor profile.");
-                if (!forcingPresent) throw new FormatException("/yield requires /hourly_weather_file.");
+                if (!IsYieldProfile(Profile)) throw new FormatException("/yield requires a yield profile (yield-vanthoor or yield-wofost).");
+                if (!forcingPresent) throw new FormatException(IsFieldYieldProfile(Profile) ? "/yield requires /daily_field_weather_file for the WOFOST profiles." : "/yield requires /hourly_weather_file.");
             }
             else if (IsYieldProfile(Profile)) throw new FormatException("The yield profiles need a /yield block and /hourly_weather_file.");
         }

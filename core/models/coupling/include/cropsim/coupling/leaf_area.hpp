@@ -8,8 +8,11 @@
 
 namespace cropsim::coupling {
 
-// Largest ratio of drawn leaf area to the template (full-size) leaf area per leaf [D].  Same limit as the S v2
-// resource model, which lets leaf area exceed the blade by at most this ratio (linear scale 2).
+// Largest ratio of drawn leaf area to the template (full-size) leaf area per leaf [D] (linear scale 2).  One shared
+// constant: the S v2 resource model (resources_v2.cpp) clamps its DRAWING `growth` with it too, but S leaves its area
+// itself uncapped and reports no unplaced area, whereas the coupled E5 allocation caps the area and reports the excess.
+// It applies only where the template leaf size is an [E] prior (tomato, potato).  Leaves whose size is mapped [M]
+// (maize rank profile) are never drawn beyond their sourced size at their current age (cap = 1 x current area).
 constexpr double kLeafAreaCapRatio = 4.0;
 
 // Capped water-filling of a total area over leaves in proportion to `weights`.  caps[i] <= 0 means no cap for leaf i.

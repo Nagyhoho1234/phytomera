@@ -57,8 +57,9 @@ namespace CropSim.Core
             Add("The editor requires scenario JSON with run_spec_version set to 1 or 2.", "A szerkesztőhöz 1-es vagy 2-es run_spec_version értékű forgatókönyv-JSON kell.");
             Add("Invalid JSON value at ", "Érvénytelen JSON-érték itt: ");
             Add("/variant must agree with /model_profile.", "A /variant értéke egyezzen a /model_profile értékével.");
-            Add("/yield requires a yield-vanthoor profile.", "A /yield yield-vanthoor profilt igényel.");
+            Add("/yield requires a yield profile (yield-vanthoor or yield-wofost).", "A /yield termésprofilt igényel (yield-vanthoor vagy yield-wofost).");
             Add("/yield requires /hourly_weather_file.", "A /yield a /hourly_weather_file mezőt igényli.");
+            Add("/yield requires /daily_field_weather_file for the WOFOST profiles.", "A /yield a WOFOST profilokhoz a /daily_field_weather_file mezőt igényli.");
             Add("The seasonal cycle must stay within −30 to 60 °C.", "A szezonális ciklus −30 és 60 °C között maradjon.");
             Add("Provide a weather CSV path or embedded rows.", "Adjon meg időjárási CSV-útvonalat vagy beágyazott sorokat.");
             Add("A weather hash requires embedded weather rows.", "Az időjárási lenyomathoz beágyazott időjárási sorok kellenek.");

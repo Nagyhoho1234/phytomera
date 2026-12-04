@@ -84,6 +84,13 @@ Owns: `core/models/yield/**`, `data/params/yield/**`, `research/yield/**`, `exam
 - C5 Potato and maize yield-model choice memo (Opus), same rigour as C1.
 - C6 Implement, verify and couple potato/maize Y to their architectures (tubers on stolon tips; ear ~5 leaves below
   tassel); calibrate/test on public field data with Hungarian weather scenarios.
+- **Status note 2026-12-04 (C6b / E5, branch `worktree-agent-a653b66ed4ed14b13`, after independent review `docs/science/E5_C6B_REVIEW.md`):**
+  WOFOST potato and maize are coupled to the v2 architectures (profiles `yield-wofost-*-architecture`, examples
+  `examples/yield/coupled_{potato_pcse40,maize_pcse13}.json`); yield equals standalone WOFOST, anchors and topology are
+  tested. E5: the drawn leaf area is Y's own leaf area; the 4x cap [D] applies only to [E]-sized leaves (tomato, potato);
+  sourced [M] maize leaf sizes are never enlarged, so 86-98% of Y's maize leaf area is unplaced on days 20-58 (25% of
+  the season's area-days; reported, not hidden). Unplaced area is in CSV/TSV/DOCX. The app attributes the model per run
+  (Vanthoor 2011 vs WOFOST 7.2). Open: v2 maize seedling-sink hook; G1/calibration (C4) not started for these crops.
 - **Accept:** published-curve reproduction within stated tolerance; held-out error reported; Y selectable in app.
 
 ### Track D — Methods paper (writing; uses q1-* workflow)
