@@ -285,8 +285,14 @@ void tomato_foliage(Mesh& mesh, const Organ& organ, uint32_t color, int lod) {
     const Vec split = plus(organ.a, mul(blades.axis, .23));
     const double radius = organ.radius * std::sqrt(organ.growth);
     const uint32_t vein = mix_color(color, 0xff91b7a3, .50);
+    // Part tags (A5.2): the tube geometry is unchanged; the triangles it appends are tagged petiole (16) / rachis (17).
+    const auto petiole_first = static_cast<uint32_t>(mesh.indices.size() / 3);
     tube(mesh, organ.a, split, radius, vein, organ.id, 6);
+    const auto rachis_first = static_cast<uint32_t>(mesh.indices.size() / 3);
     tube(mesh, split, blades.end, radius * .55, vein, organ.id, 6);
+    const auto rachis_end = static_cast<uint32_t>(mesh.indices.size() / 3);
+    mesh.part_spans.push_back({petiole_first, rachis_first - petiole_first, 16});
+    mesh.part_spans.push_back({rachis_first, rachis_end - rachis_first, 17});
   }
 }
 

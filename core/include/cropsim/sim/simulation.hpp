@@ -66,11 +66,19 @@ struct Vertex {
   float x, y, z, nx, ny, nz;
   uint32_t rgba, organ_id;
 };
+// Optional per-triangle part tag (A5.2): triangles [first_triangle, first_triangle + triangle_count) belong to a
+// sub-part of their organ (16 petiole, 17 rachis of a tomato leaf). The tag changes no vertex, index or hash; a
+// scanner that asks for part labels reports the tag instead of the organ class. Spans are ascending and disjoint.
+struct PartSpan {
+  uint32_t first_triangle = 0, triangle_count = 0;
+  uint16_t part = 0;
+};
 struct Mesh {
   std::vector<Vertex> vertices;
   std::vector<uint32_t> indices;
   std::array<float, 6> bounds{};
   std::map<uint32_t, uint16_t> organ_classes;
+  std::vector<PartSpan> part_spans;
 };
 struct Point {
   double x, y, z;
