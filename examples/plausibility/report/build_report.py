@@ -35,6 +35,8 @@ def previous_category(r):
         return "in_sample"
     return "independent"
 
+# Track E review 3, N6: checks tagged independent that carry no literature numbers (stress multiplier, liveness and smoothness rules [D]).
+NO_LITERATURE = ("T14", "T15", "T16")
 BEFORE_C, AFTER_C, B_C, REF_C = "#8a8f98", "#1f6fb5", "#d9822b", "#2a9d5b"
 CROPS = (("tomato", "calypso", "Tomato (calypso)"), ("maize", "modern_hybrid", "Maize (modern_hybrid)"),
          ("potato", "bintje", "Potato (bintje)"))
@@ -193,6 +195,9 @@ def evidence_table(before, after, previous=None):
                     for rs, f in cols]
     rows.append("<tr class='tot'><td>passing independent checks that do not depend on the amended T15/T16 rules</td>"
                 + "".join(f"<td>{n}</td>" for n in indep_not_a1) + "</tr>")
+    nolit = [sum(1 for r in rs if r["pass"] and f(r) == "independent" and r["id"][:3] not in NO_LITERATURE) for rs, f in cols]
+    rows.append("<tr class='tot'><td>passing independent checks with literature evidence only (T14/T15/T16 excluded: design/consistency "
+                "checks without literature numbers; not re-tagged)</td>" + "".join(f"<td>{n}</td>" for n in nolit) + "</tr>")
     for key, label in names:
         cells = []
         for rs, f in cols:
@@ -295,6 +300,8 @@ def main() -> int:
     out = Path(args[4]) if len(args) > 4 else HERE / "index.html"
     undocumented = [r["key"] for r in after if not r["pass"] and r["key"] not in KNOWN_FAILURES]
     evidence, independent, independent_all = evidence_table(before, after, previous)
+    _ind = [r for r in after if r.get("category") == "independent" and r["id"][:3] not in NO_LITERATURE]
+    nolit_indep, nolit_total = sum(r["pass"] for r in _ind), len(_ind)
     passed_b, passed_a = sum(r["pass"] for r in before), sum(r["pass"] for r in after)
     ratio = {r["key"]: r["value"] for r in after if r["id"] in ("T12dm@d120", "T12la@peak")}
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CropSim baseline plausibility: before / after (track E)</title>
@@ -302,7 +309,8 @@ def main() -> int:
 <h1>CropSim baseline F/B/S plausibility: model version 1 vs version 2</h1>
 <p class="note"><b>Headline.</b> <b>{independent}</b> passing checks on version 2 are independent of the model's own parameter sources, of
 calibration and of the amended T15/T16 rules ({independent_all} independent checks pass in all; table 1b). Counting in-sample and calibrated
-checks too, {passed_a} of {len(after)} pass (version 1: {passed_b}); those extra passes are consistency checks, not independent agreement. Benchmarks: <code>tests/plausibility</code> (spec: <code>docs/science/BASELINE_MODEL_AUDIT.md</code> section 7).
+checks too, {passed_a} of {len(after)} pass (version 1: {passed_b}); those extra passes are consistency checks, not independent agreement. T14, T15 and T16 are tagged independent but are design/consistency
+checks without literature numbers; without them {nolit_indep} of {nolit_total} independent checks pass (table 1b; not re-tagged). Benchmarks: <code>tests/plausibility</code> (spec: <code>docs/science/BASELINE_MODEL_AUDIT.md</code> section 7).
 Version 1 is the frozen legacy model; version 2 is the source/sink reduced-dm S and the thermal-time architecture. The {len(after) - passed_a} remaining
 version 2 failures are documented with a source in <code>tests/plausibility/known_failures.py</code> (strict xfail); documenting a failure
 does not make the value acceptable. Failures without a documented reason: {len(undocumented)}.</p>

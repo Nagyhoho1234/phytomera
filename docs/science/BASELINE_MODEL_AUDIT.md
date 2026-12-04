@@ -2,7 +2,7 @@
 
 > Status 2026-12-04 (track E, second round after the follow-up review `TRACK_E_REVIEW.md` F.0-F.8): the fix plan is implemented as
 > model version 2 (version 1 stays frozen). **113** passing checks are independent of the model's own parameter sources, of
-> calibration and of the amended T15/T16 rules (previous round, re-tagged per review F2: 120; version 1: 93). By evidence category
+> calibration and of the amended T15/T16 rules (previous round, re-tagged per review F2: 120; version 1: 93). T14/T15/T16 are design/consistency checks without literature numbers; without them the figure is 109 of 140 independent checks. By evidence category
 > (version 1 / previous round / this round): independent 101 / 147 / 120 passing, in-sample 32 / 146 / 134, calibrated [C] 11 / 40 /
 > 42. Counting in-sample and calibrated checks too, 296 of 385 pass (previous round 333, version 1 144); the drop comes from P0-5:
 > S sink strengths are now mapped organ potentials (TOMSIM fruit and vegetative unit, tomato-072; maize kernel G5, maize-032;
@@ -10,8 +10,8 @@
 > SLA without the B cap, and the free reserve is bounded at 30% of the leaf dry mass (TOMGRO feedback, tomato-065 p3) and
 > reported (`nonstructural_reserve_dry_g`, `total_dry_matter_g`). 89 checks fail on version 2; each has a written, sourced reason in
 > `tests/plausibility/known_failures.py` (strict xfail), which documents a limitation and does not make the value acceptable. Main
-> open limitations: the tomato seedling has no mapped sink during the first-leaf lag (T15, T3), TOMSIM's over-predicted canopy
-> (T5max, T11, T16 rise; tomato-072 p247), seed-started temperature and light contrasts (T12dm, T13dm, T14), true-seed potato.
+> open limitations: the tomato seedling has no mapped sink during the first-leaf lag (T15, T3), the large S canopy from the TOMSIM unit sink, SLA 334 cm2 g-1
+> with [E] light thresholds and the RUE-LAI feedback (T5max, T11, T16 rise; TOMSIM's own LAI over-prediction, tomato-072 p247, is attributed there to overestimated SLA), seed-started temperature and light contrasts (T12dm, T13dm, T14), true-seed potato.
 > See `docs/REBASELINE_2026-12.md`; before/after report `examples/plausibility/report/index.html`.
 
 Audit date 2026-12-04, repository `main` at `b726a70`. Diagnosis and fix plan only; no model code or parameter was changed. Pages are one-based physical PDF pages from `literature/maps/<id>.md`, `literature/PARAMETER_TABLE.csv` and `literature/addendum/`. Provenance flags follow the project rule: **[M]** mapped, **[E]** estimate, **[D]** design/derived, **[?]** unknown. Pheno4D and TomatoWUR are held out. They appear below only as a symptom and must never be used for fitting.

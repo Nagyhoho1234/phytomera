@@ -57,9 +57,16 @@ _add("T5max", TOMATO, "S",
      "Peak leaf area 2.6-2.9 m2 (LAI 6.5-7.3) against 2.0 m2 (LAI 5). S leaf area is leaf carbon x SLA with no cap by the B "
      "blade (P0-5). From about day 65 to 100 the young crop is sink-limited (free reserve at its 30% bound, sink satisfaction 1), "
      "so every vegetative unit grows at its full TOMSIM potential (2.96 x one fruit, tomato-072 p152-153, p191) and the leaves "
-     "become larger than the B blades; SLA at 6 MJ PAR is 333 cm2 g-1 (between the mapped 245 [E within M] and 400 cm2 g-1, "
-     "tomato-072 p31). TOMSIM itself overpredicts LAI this way: 6.8 simulated against 3.9 measured (tomato-072 p247), because "
-     "LAI = leaf dry weight x SLA has no canopy-level limit. A leaf-area or SLA feedback would need its own source.")
+     "become larger than the B blades. The peak (2.76 m2 at day 120, calypso) is reached with R = 0.66, so supply covers only 66% "
+     "of demand and the canopy is not limited to the sink-limited window. Drivers in S (track E review 3, R1): (1) the TOMSIM "
+     "vegetative-unit sink (about 2.8 g d-1 at 20 C, comparable to TOMSIM's calibrated 2.8 g d-1, tomato-072 p191); (2) SLA 334 "
+     "cm2 g-1 at the peak, an interpolation between the mapped 245 [E within M] and 400 cm2 g-1 (tomato-072 p31) with the light "
+     "thresholds sla_par_low/high_mj_m2_day [E]; (3) the RUE-LAI feedback (more leaf area, more interception, more supply). "
+     "Source evidence is only that TOMSIM's own LAI was over-predicted (6.8 simulated vs 3.9 measured, one fruit-pruning "
+     "treatment, Exp 3, tomato-072 p247, map row 'SLA overestimated'), which the author attributes to a strong overestimation "
+     "of SLA over the whole experimental period (Fig. 7A). p247 does not attribute it to a missing canopy-level limit. p191 "
+     "adds that storage of excess assimilates may over-estimate vegetative sink strength. A leaf-area or SLA feedback would "
+     "need its own source.")
 _add("T7@d150", TOMATO, "S",
      "Standing leaf/(leaf+stem) 0.45-0.49 against 0.55 at day 150 (day 100 passes). The evidence is the ratio of PRODUCED dry "
      "matter (7:3, tomato-072 p33 'leaf:stem dry matter ratio (produced), constant with development'), which S reproduces by "
@@ -67,7 +74,8 @@ _add("T7@d150", TOMATO, "S",
      "falls below the produced one. The check compares a standing ratio with produced-matter evidence.")
 _add("T11", TOMATO, "S",
      "595-609 g against the 500 g upper bound (measured 197-1025 g m-2 -> 79-410 g per plant, tomato-072 p27). The S crop "
-     "intercepts with the over-predicted TOMSIM canopy (T5max; LAI 6.8 vs 3.9 in TOMSIM's own validation, tomato-072 p247) at "
+     "intercepts with the large S canopy (T5max: unit sink, SLA 334 cm2 g-1 with [E] light thresholds, RUE-LAI feedback; TOMSIM's own "
+     "LAI over-prediction, 6.8 vs 3.9 in one pruning treatment, is attributed by its author to overestimated SLA, tomato-072 p247) at "
      "a net RUE of 3.0 g MJ-1 [E inside the mapped 2.60-4.04, tomato-072 p45] with no separate maintenance term; TOMSIM's "
      "full-model validation overestimated final crop dry weight by 0-31% (tomato-072 p245). B: 358-499 g.")
 _add("T12dm@d120", TOMATO, "S",
@@ -82,14 +90,16 @@ _add("T13dm", TOMATO, "S",
      "Total DM at day 120, 24 C vs 16 C: 1.57-1.85 on structural DM, 1.68-1.76 including the free reserve, against a 1.5 upper "
      "bound. Two mechanisms: (1) thermal-time development is faster at 24 C (first anthesis day 48 vs 77) while the net RUE is "
      "temperature independent and there is no maintenance respiration; (2) the slowly developing 16 C plant is sink-limited for "
-     "65 days at the 30% reserve bound (days 17-35 in the first-leaf lag and days 70-114, up to 17 g of free reserve), so the TOMGRO feedback (tomato-065 p3) "
+     "65 days at the 30% reserve bound (days 17-35 in the first-leaf lag and days 70-114, free reserve up to 21.2 g in calypso at 16 C, 16.3 g in rx958), so the TOMGRO feedback (tomato-065 p3) "
      "downregulates its assimilation, and 11 g of its day-120 dry matter is non-structural reserve. TOMSIM's local elasticity "
      "around 20 C is -0.06 to -0.10 K-1 (tomato-018 p4) for crops planted at first anthesis; T13 should be redefined for "
      "seed-started runs and pre-registered. The sign disagreement is real.")
 _add("T14", TOMATO, "S",
-     "0.28-0.30 against the 0.35 lower bound: the combined multiplier 0.6 x 0.8 = 0.48 on production compounds during the "
-     "source-limited seedling and exponential phase (same mechanism as T12dm); the window's expectation 'about the multiplier' "
-     "[D] holds only once growth is linear in light.")
+     "0.28-0.30 against the 0.35 lower bound: the stress multiplier is min(water 0.6, nitrogen 0.8) = 0.6 (simulation.cpp:370; it "
+     "scales the RUE only, development is not slowed), not the product 0.48. The day-120 ratio of about 0.29 is roughly half of 0.6 "
+     "because the lower production compounds through leaf area (leaf carbon x SLA) and interception during the source-limited "
+     "seedling and exponential phase (same mechanism as T12dm); the window's expectation 'about the multiplier' [D] holds only "
+     "once growth is linear in light. T14 has no literature number (design/consistency check).")
 _RISE = ("Exponential canopy expansion of the young S crop, not a discontinuity: live leaf area rises from 0.23 m2 (LAI 0.58) "
          "to 0.73-1.06 m2 within 10 days (relative rate about 0.115-0.15 d-1) while the crop is sink-limited and its leaves "
          "follow the TOMSIM unit potential (see T5max). Cross-crop evidence for such rates: the LINTUL juvenile relative leaf "
