@@ -295,7 +295,7 @@ SeriesResult run_series(const Config& cfg, const Series& s, const fs::path& out)
 void setup(CLI::App& a) {
   a.add_option("config", args.config)->required();
   a.add_option("--out", args.out)->required();
-  a.add_option("--workers", args.workers, "worker threads (capped at 16)");
+  a.add_option("--workers", args.workers, "worker threads (capped at 64)");
   a.add_option("--max-series", args.max_series, "debug: run only the first N series");
   a.add_flag("--quiet", args.quiet);
 }
@@ -338,7 +338,7 @@ int dataset(const cropsim::cli::GlobalOptions& global) {
       }
   if (args.max_series >= 0 && static_cast<size_t>(args.max_series) < series.size()) series.resize(static_cast<size_t>(args.max_series));
   unsigned workers = args.workers ? args.workers : global.threads ? global.threads : cfg.workers;
-  workers = std::clamp(workers, 1u, 16u);
+  workers = std::clamp(workers, 1u, 64u);
   workers = std::min<unsigned>(workers, static_cast<unsigned>(series.size()));
   std::vector<SeriesResult> results(series.size());
   std::atomic<size_t> next{0}, done{0};
