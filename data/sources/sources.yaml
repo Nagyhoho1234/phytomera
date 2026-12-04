@@ -613,7 +613,7 @@ sources:
     status: mapped
     map: [potato-015]
   potato-035:
-    citation: "Raymundo R et al. (2016) Performance of the SUBSTOR-potato model across contrasting growing conditions. Field Crops Research (accepted manuscript/proof; volume and pages not printed in this copy)"
+    citation: "Raymundo R et al. (2017) Performance of the SUBSTOR-potato model across contrasting growing conditions. Field Crops Research 202:57-76"
     doi: 10.1016/j.fcr.2016.04.012
     class: B
     status: mapped
