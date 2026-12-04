@@ -1,6 +1,17 @@
 # CropSim software
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24813941.svg)](https://doi.org/10.5281/zenodo.24813941)
+[![Release](https://img.shields.io/github/v/release/Nagyhoho1234/phytomera?label=release)](https://github.com/Nagyhoho1234/phytomera/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Nagyhoho1234/phytomera/total)](https://github.com/Nagyhoho1234/phytomera/releases)
+[![Code licence: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
+[![Data licence: CC BY 4.0](https://img.shields.io/badge/data%20%26%20docs-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
+[![Cite: CITATION.cff](https://img.shields.io/badge/cite-CITATION.cff-blueviolet.svg)](CITATION.cff)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--6659--4197-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-6659-4197)
+[![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6?logo=windows&logoColor=white)](https://github.com/Nagyhoho1234/phytomera/releases/latest)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)](core/)
+[![Unity 6](https://img.shields.io/badge/Unity-6000.3-000000?logo=unity&logoColor=white)](unity/)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](tools/py/)
+[![Last commit](https://img.shields.io/github/last-commit/Nagyhoho1234/phytomera)](https://github.com/Nagyhoho1234/phytomera/commits/main)
 
 Repository: https://github.com/Nagyhoho1234/phytomera. Cite the concept DOI [10.5281/zenodo.24813941](https://doi.org/10.5281/zenodo.24813941) (all versions) or the 1.0.0 version DOI [10.5281/zenodo.24813942](https://doi.org/10.5281/zenodo.24813942); see `CITATION.cff`.
 
