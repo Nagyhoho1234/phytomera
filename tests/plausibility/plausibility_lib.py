@@ -114,7 +114,7 @@ def _summarise(bundle: dict[str, Any], crop: str, paramset: str, variant: str, s
                temperature=float(spec["environment"]["temperature"]))
     metric_names = ["height_m", "leaf_area_m2", "leaf_count", "dry_biomass_g", "harvest_dry_g", "removed_dry_g",
                     "assimilated_dry_g", "respired_dry_g", "reserve_dry_g", "seed_source_dry_g", "biomass_g",
-                    "harvest_g", "seed_pool_dry_g"]
+                    "harvest_g", "seed_pool_dry_g", "seed_supply_ended"]
     for frame in bundle["frames"]:
         s.days.append(frame["day"])
         metrics = frame["metrics"]
@@ -217,16 +217,55 @@ class Check:
         return f"{self.id}-{self.paramset}-{self.variant}"
 
     def evaluate(self) -> dict[str, Any]:
+        global _AMENDED
         try:
             value = self.func()
             error = None
         except Exception as exc:  # noqa: BLE001 - a failing run must show up as a failed benchmark, not a crash
             value, error = None, f"{type(exc).__name__}: {exc}"
         ok = value is not None and self.window[0] <= value <= self.window[1]
+        category, basis = classify(self.id)
+        amended_dependent = False
+        if self.id.startswith(("T15", "T16")) and ok:
+            _AMENDED = False
+            try:
+                original = self.func()
+                amended_dependent = not (original is not None and self.window[0] <= original <= self.window[1])
+            except Exception:  # noqa: BLE001
+                amended_dependent = True
+            finally:
+                _AMENDED = True
         return {"key": self.key, "id": self.id, "quantity": self.quantity, "source": self.source,
                 "crop": self.crop, "paramset": self.paramset, "variant": self.variant, "unit": self.unit,
                 "window": list(self.window), "value": value, "pass": bool(ok), "error": error,
-                "scope": self.scope, "model_version": model_version()}
+                "scope": self.scope, "model_version": model_version(), "category": category, "basis": basis,
+                "amended_rule_dependent": amended_dependent}
+
+
+
+# Evidence category of every benchmark (track E review): ``in_sample`` = a parameter under test was set from the same source
+# and quantity as the benchmark evidence (a consistency check, not independent agreement); ``calibrated`` = a parameter
+# was chosen so that the benchmark passes ([C]); everything else is ``independent``.
+IN_SAMPLE = {
+    "T1": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)", "T2": "tomato-038 p8/p11 (klen/tmlen, lag)",
+    "T3": "tomato-038 p11 (lag)", "T7": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
+    "Z2a": "maize-057 p3 (leaf area profile)", "Z2b": "maize-052 p7 (leaf area profile)", "Z2c": "maize-052 p7",
+    "Z6a": "maize-009 p4 (seed supply rate)", "P1": "potato-015 p12/potato-004 p5 (internode length)",
+    "P2a": "potato-002 p8 (main-stem leaf count)", "P6a": "potato-031 p2 (supply stop)", "P6b": "potato-031 p2 (supply stop)",
+}
+CALIBRATED = {
+    "T4a": "anthesis_delay_days [C]", "T4b": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
+    "T4c": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
+}
+
+
+def classify(check_id: str) -> tuple[str, str]:
+    check_id = check_id.split("@")[0]
+    if check_id in CALIBRATED:
+        return "calibrated", CALIBRATED[check_id]
+    if check_id in IN_SAMPLE:
+        return "in_sample", IN_SAMPLE[check_id]
+    return "independent", ""
 
 
 def _live_la(s: Series, day: float) -> float:
@@ -398,27 +437,31 @@ def tomato_checks() -> list[Check]:
     return checks
 
 
-def _terminal_senescence_day(s: Series) -> int:
-    """First day after the leaf-area peak on which live leaf area is below 15% of the peak (end of the green season)."""
-    la = s.agg["live_leaf_area"]
-    peak_day = max(range(len(la)), key=lambda d: la[d])
-    for d in range(peak_day, len(la)):
-        if la[d] < 0.15 * la[peak_day]:
-            return d
-    return len(la) - 1
+# T15/T16 rule set. ORIGINAL = the rules as first committed with the suite (2c05c3d: assimilation and standing-plus-removed
+# dry matter must both rise; windows run to the end of the series). AMENDED = the dated [D] amendment of audit section 7
+# (2026-12-04, track E): see docs/science/BASELINE_MODEL_AUDIT.md. Checks that pass only under the amended rules are
+# reported separately (``amended_rule_dependent``).
+_AMENDED = True
+GROUND_AREA_M2 = {"tomato": 0.4, "maize": 0.127, "potato": 0.25}
+
+
+def _season_end_day(s: Series) -> int | None:
+    """Amended rule: a single-harvest crop (maize, potato) is finished at physiological maturity or its harvest event."""
+    if s.crop == "tomato":
+        return None
+    days = [d for d in (s.first_event_day("harvest"), s.lifecycle.get("physiological_maturity_day")) if d]
+    return int(min(days)) if days else None
 
 
 def liveness(s: Series) -> float:
-    """Minimum weekly relative increase of assimilated and of produced dry matter, emergence to cessation (T15)."""
+    """Minimum weekly relative increase of assimilated dry matter, emergence to cessation (T15)."""
     end = s.days[-1]
     maturity = s.lifecycle.get("physiological_maturity_day")
     if maturity:
         end = min(end, int(maturity))
     leaf_count = s.m["leaf_count"]
-    if s.crop != "tomato" and s.first_event_day("harvest") is not None:
-        end = min(end, s.first_event_day("harvest"))  # the single harvest ends the season: nothing left to produce
-    if s.crop != "tomato":
-        end = min(end, _terminal_senescence_day(s))
+    if _AMENDED and _season_end_day(s) is not None:
+        end = min(end, _season_end_day(s))
     if s.crop == "tomato":
         top = max((d for d in s.days[1:] if leaf_count[d] > leaf_count[d - 1]), default=None)
         if top is not None and top < s.days[-1] - 1:
@@ -427,9 +470,10 @@ def liveness(s: Series) -> float:
     d = s.emergence_day + 1
     while d + 7 <= end:
         if s.agg["live_leaf_area"][d] > 0:
-            # both the cumulative assimilation and the total dry matter produced must keep increasing: a plant whose
-            # reserve is exhausted and whose carbon only feeds respiration is frozen even if assimilation accrues
-            for series in (s.m["assimilated_dry_g"], [s.total_dm(k) for k in (d, d + 7)]):
+            # ORIGINAL additionally required the standing-plus-removed dry matter to rise; with the net-LUE profile
+            # there is no respiration, so a plant that banks assimilate in its reserve (first-leaf lag) is not frozen
+            series_list = [s.m["assimilated_dry_g"]] if _AMENDED else [s.m["assimilated_dry_g"], [s.total_dm(k) for k in (d, d + 7)]]
+            for series in series_list:
                 a0, a1 = (series[d], series[d + 7]) if len(series) > 2 else (series[0], series[1])
                 if a0 > 0:
                     worst = min(worst, (a1 - a0) / a0)
@@ -440,23 +484,25 @@ def liveness(s: Series) -> float:
 
 
 def smoothness(s: Series) -> float:
-    """Count 10-day windows with an unexplained >50% live-LA drop or (after day 60) a >3x rise (T16)."""
+    """Count 10-day windows with an unexplained >50% live-LA drop or a >3x rise once the canopy is established (T16).
+
+    ORIGINAL: rise rule after day 60 whatever the canopy. AMENDED (crop-consistent, LAI based): rise rule only when the
+    canopy at the start of the window has LAI >= 0.5 (a cool or late seedling is still exponential at day 60), and windows
+    after the season end event (maturity or harvest) of a single-harvest crop are excused.
+    """
     la = s.agg["live_leaf_area"]
     removed = s.agg["removed_leaves"]
-    bad = 0
+    ground = GROUND_AREA_M2[s.crop]
     stop = len(la)
-    if s.crop != "tomato" and s.first_event_day("harvest") is not None:
-        stop = min(stop, s.first_event_day("harvest") + 1)  # post-harvest senescence is the end of the season
-    if s.crop != "tomato":
-        stop = min(stop, _terminal_senescence_day(s) + 1)
+    if _AMENDED and _season_end_day(s) is not None:
+        stop = min(stop, _season_end_day(s) + 1)
+    bad = 0
     for d in range(10, stop):
         before = la[d - 10]
         if before > 1e-4 and la[d] < 0.5 * before and removed[d] == removed[d - 10]:
             bad += 1
-        # a seedling canopy below 0.25 m2 (LAI 0.1) is still in its exponential phase (RGR up to ~0.18 d-1 = 6x in 10 d
-        # at 6 MJ PAR with the mapped RUE and SLA): a cool or late-cultivar crop is still there at day 60, so only an
-        # established canopy is checked
-        if d > 60 and before > 0.25 and la[d] > 3 * before:
+        established = (before / ground >= 0.5) if _AMENDED else (d > 60)
+        if d > 60 and established and before > 1e-4 and la[d] > 3 * before:
             bad += 1
     return float(bad)
 

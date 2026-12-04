@@ -158,6 +158,26 @@ def summary_table(before, after):
             + "".join(rows) + "</tbody></table>")
 
 
+def evidence_table(before, after):
+    """Pass counts by evidence category (independent / in-sample / calibrated) and the amended-rule dependents."""
+    names = (("independent", "independent: no parameter was set from this source or tuned to this benchmark"),
+             ("in_sample", "in-sample: a parameter under test was set from the same source and quantity (consistency check)"),
+             ("calibrated", "calibrated: a parameter was chosen so that this benchmark passes [C]"))
+    rows = []
+    for key, label in names:
+        b = [r for r in before if r.get("category") == key]
+        a = [r for r in after if r.get("category") == key]
+        rows.append(f"<tr><td>{html.escape(label)}</td><td>{sum(r['pass'] for r in b)} / {len(b)}</td><td>{sum(r['pass'] for r in a)} / {len(a)}</td></tr>")
+    ib = sum(1 for r in before if r["pass"] and r.get("category") == "independent" and not r.get("amended_rule_dependent"))
+    ia = sum(1 for r in after if r["pass"] and r.get("category") == "independent" and not r.get("amended_rule_dependent"))
+    ab = sum(1 for r in before if r["pass"] and r.get("amended_rule_dependent"))
+    aa = sum(1 for r in after if r["pass"] and r.get("amended_rule_dependent"))
+    rows.append(f"<tr class='tot'><td>passing independent checks that do not depend on the amended T15/T16 rules</td><td>{ib}</td><td>{ia}</td></tr>")
+    rows.append(f"<tr><td>passing checks that pass only under the amended T15/T16 rules (dated [D] amendment, audit section 7)</td><td>{ab}</td><td>{aa}</td></tr>")
+    return ("<table><thead><tr><th>evidence category</th><th>v1 pass</th><th>v2 pass</th></tr></thead><tbody>" + "".join(rows)
+            + "</tbody></table>"), ia
+
+
 def benchmark_table(before, after):
     by_id_b, by_id_a = defaultdict(list), defaultdict(list)
     for r in before:
@@ -173,9 +193,10 @@ def benchmark_table(before, after):
         cls = "ok" if not fails else "warn"
         rows.append(f"<tr class='{cls}'><td>{html.escape(bid)}</td><td>{html.escape(rs[0]['quantity'])}</td>"
                     f"<td>{html.escape(str(rs[0]['window']))}</td><td>{pb} / {len(rb)}</td><td>{pa} / {len(rs)}</td>"
+                    f"<td>{html.escape(rs[0].get('category', ''))}{' (amended T15/T16 rule)' if any(r.get('amended_rule_dependent') for r in rs) else ''}</td>"
                     f"<td class='just'>{html.escape(just) if fails else ''}</td></tr>")
     return ("<table class='bench'><thead><tr><th>id</th><th>quantity</th><th>window</th><th>v1 pass</th><th>v2 pass</th>"
-            "<th>justified remaining failures</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
+            "<th>category</th><th>documented remaining failures (not a claim of acceptability)</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
 
 
 CSS = """
@@ -194,15 +215,21 @@ def main() -> int:
     after = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
     before_dir, after_dir = Path(sys.argv[3]), Path(sys.argv[4])
     out = Path(sys.argv[5]) if len(sys.argv) > 5 else HERE / "index.html"
-    unjustified = [r["key"] for r in after if not r["pass"] and r["key"] not in KNOWN_FAILURES]
+    undocumented = [r["key"] for r in after if not r["pass"] and r["key"] not in KNOWN_FAILURES]
+    evidence, independent = evidence_table(before, after)
+    passed_b, passed_a = sum(r["pass"] for r in before), sum(r["pass"] for r in after)
+    ratio = {r["key"]: r["value"] for r in after if r["id"] in ("T12dm@d120", "T12la@peak")}
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CropSim baseline plausibility: before / after (track E)</title>
 <style>{CSS}</style></head><body>
 <h1>CropSim baseline F/B/S plausibility: model version 1 vs version 2</h1>
-<p class="note">Benchmarks: <code>tests/plausibility</code> (spec: <code>docs/science/BASELINE_MODEL_AUDIT.md</code> section 7). Version 1 is the frozen
-legacy model on main 5a9bcdf; version 2 adds the reduced-dm S v2 budget and the thermal-time architecture. Provenance of every window is in the
-table; every remaining v2 failure carries a written justification (<code>tests/plausibility/known_failures.py</code>).
-Unjustified failures: <b>{len(unjustified)}</b>.</p>
+<p class="note"><b>Headline.</b> {passed_a} of {len(after)} benchmarks pass on version 2 (version 1: {passed_b}), but this is not
+independent agreement: only <b>{independent}</b> passing checks are independent of the model's own parameter sources, of calibration and of the
+amended T15/T16 rules (table 1b). Benchmarks: <code>tests/plausibility</code> (spec: <code>docs/science/BASELINE_MODEL_AUDIT.md</code> section 7).
+Version 1 is the frozen legacy model; version 2 is the source/sink reduced-dm S and the thermal-time architecture. The {len(after) - passed_a} remaining
+version 2 failures are documented with a source in <code>tests/plausibility/known_failures.py</code> (strict xfail); documenting a failure
+does not make the value acceptable. Failures without a documented reason: {len(undocumented)}.</p>
 <h2>1. Pass counts</h2>{summary_table(before, after)}
+<h3>1b. By evidence category</h3>{evidence}
 <h2>2. Trajectories (nominal 20 C, PAR 6 MJ/day)</h2>
 <p class="note">Grey = version 1, blue = version 2 reduced-dm (S), orange = version 2 botanical (B); light grey dotted = version 1 B.</p>
 {crop_charts(before_dir, after_dir)}
@@ -211,12 +238,13 @@ Unjustified failures: <b>{len(unjustified)}</b>.</p>
 {merlice_chart(before_dir, after_dir)}
 <h2>4. Half-light response (PAR 3 versus PAR 6 MJ/day)</h2>
 <p class="note">Target (tomato-018 p4 Table 2, TOMSIM elasticities): total dry matter ratio 0.40-0.75 and leaf area ratio 0.35-0.85.
-Version 1 gave 0.010 for both. Dry matter is standing + harvested + removed.</p>
+Version 1 gave 0.010 for both. In version 2 the leaf-area response emerges from source limitation (no catch-up rule); the dry-matter
+ratio at day 120 is too low (documented failure: seed-started crop compounds the lower relative growth rate). Dry matter is standing + harvested + removed.</p>
 {light_charts(before_dir, after_dir)}
 <h2>5. All benchmarks</h2>{benchmark_table(before, after)}
 </body></html>"""
     out.write_text(page, encoding="utf-8")
-    print(f"wrote {out} ({len(page) // 1024} KiB), unjustified failures: {len(unjustified)}")
+    print(f"wrote {out} ({len(page) // 1024} KiB), independent passing {independent}, undocumented failures {len(undocumented)}")
     return 0
 
 

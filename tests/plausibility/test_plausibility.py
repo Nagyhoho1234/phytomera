@@ -35,13 +35,14 @@ def _prefetch():
 
 
 @pytest.mark.parametrize("check", CHECKS, ids=[c.key for c in CHECKS])
-def test_benchmark(check):
+def test_benchmark(check, request):
+    if check.key in KNOWN_FAILURES and lib.model_version() >= 2:
+        # strict: a documented failure that starts passing must be removed from KNOWN_FAILURES
+        request.applymarker(pytest.mark.xfail(reason=KNOWN_FAILURES[check.key], strict=True, raises=pytest.fail.Exception))
     result = check.evaluate()
     if result["error"]:
         pytest.fail(f"{check.key}: run error {result['error']}")
     message = (f"{check.id} {check.quantity} [{check.paramset}/{check.variant}] = {result['value']:.5g} {check.unit}; "
                f"window {check.window}; source {check.source}")
     if not result["pass"]:
-        if check.key in KNOWN_FAILURES and lib.model_version() >= 2:
-            pytest.xfail(f"{message}; justified: {KNOWN_FAILURES[check.key]}")
         pytest.fail(message)
