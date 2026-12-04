@@ -119,6 +119,16 @@ namespace CropSim.Runtime
             BuildForm();
         }
 
+        /// <summary>Applies a profile picked in the editor. Leaving (or entering) the coupled yield profile changes the offered profiles and fields, so the form is rebuilt.</summary>
+        internal void ProfileChosen(string label)
+        {
+            bool coupled = _draft.IsCoupledYield;
+            var ids = coupled ? ProfileIds.Concat(YieldProfileIds).ToArray() : ProfileIds;
+            var labels = coupled ? ProfileLabels.Concat(YieldProfileLabels).ToArray() : ProfileLabels;
+            _draft.SetProfile(ids[Array.IndexOf(labels, label)]);
+            if (coupled != _draft.IsCoupledYield) BuildForm();
+        }
+
         void BuildForm()
         {
             _form.Clear();
@@ -135,8 +145,7 @@ namespace CropSim.Runtime
             BuildParamset();
             var profileIds = _draft.IsCoupledYield ? ProfileIds.Concat(YieldProfileIds).ToArray() : ProfileIds;
             var profileLabels = _draft.IsCoupledYield ? ProfileLabels.Concat(YieldProfileLabels).ToArray() : ProfileLabels;
-            Choice(_form, "Model profile", profileLabels, profileLabels[Math.Max(0, Array.IndexOf(profileIds, _draft.Profile))], selected =>
-                _draft.SetProfile(profileIds[Array.IndexOf(profileLabels, selected)]));
+            Choice(_form, "Model profile", profileLabels, profileLabels[Math.Max(0, Array.IndexOf(profileIds, _draft.Profile))], ProfileChosen);
             Field(_form, "Seed (uint64)", "seed", _draft.Seed.ToString(CultureInfo.InvariantCulture), _draft.SetSeed);
             _modelSummary = Note("");
             _form.Add(_modelSummary);

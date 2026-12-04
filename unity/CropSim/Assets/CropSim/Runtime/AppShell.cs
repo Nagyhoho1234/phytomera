@@ -161,7 +161,7 @@ namespace CropSim.Runtime
                 _slider.highValue = Math.Max(0, state.Max);
                 _slider.SetValueWithoutNotify(Math.Max(0, Math.Min(state.Index, state.Max)));
                 _play.text = state.Playing ? T("Pause", "Szünet") : T("Play", "Lejátszás");
-                _caption.text = state.Caption;
+                _caption.text = UiText.Translate(state.Caption, _language);
             }
             finally { _syncing = false; }
         }
@@ -201,7 +201,7 @@ namespace CropSim.Runtime
             Add(new Label(T("A: ", "A: ") + ShellText.Text(lesson.A.Label, language) + "\n" + T("B: ", "B: ") + ShellText.Text(lesson.B.Label, language))
                 { name = "lesson-runs", style = { whiteSpace = WhiteSpace.Normal, fontSize = 12, marginBottom = 4 } });
             Add(new Label(lesson.Honesty(language)) { name = "lesson-honesty", style = { whiteSpace = WhiteSpace.Normal, fontSize = 11, color = new Color(1, .77f, .36f), marginBottom = 6 } });
-            Add(new Label(T("Key metric: ", "Kulcsmutató: ") + ShellText.Metric(metric, language)) { name = "lesson-metric", style = { fontSize = 12, unityFontStyleAndWeight = FontStyle.Bold } });
+            Add(new Label(T("Key metric: ", "Kulcsmutató: ") + ShellText.Metric(metric, language)) { name = "lesson-metric", style = { fontSize = 12, unityFontStyleAndWeight = FontStyle.Bold, whiteSpace = WhiteSpace.Normal } });
             _values.style.height = 96; _deltas.style.height = 60;
             Add(_values); Add(_deltas);
             Add(new Label(T("A green   B amber   B − A blue", "A zöld   B borostyán   B − A kék")) { style = { fontSize = 11 } });

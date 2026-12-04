@@ -50,7 +50,7 @@ namespace CropSim.Core
         public static string Text(string key, string language) => language == "hu" && Hu.TryGetValue(key, out string value) ? value : key;
         public static string Crop(string crop, string language) => Text(crop, language);
         /// <summary>Label of a chart metric: Hungarian where translated, otherwise the English label from ComparisonModel.</summary>
-        public static string Metric(string metric, string language) => language == "hu" && Hu.TryGetValue(metric, out string value) ? value : ComparisonModel.MetricLabel(metric);
+        public static string Metric(string metric, string language) => language == "hu" && Hu.TryGetValue(metric, out string value) ? value : UiText.Translate(ComparisonModel.MetricLabel(metric), language);
         public static string Scenario(string label, string language) => Text(label, language);
         public static string ProfileTooltip(ShellProfile profile, string language) =>
             language == "hu" && Hu.TryGetValue("tip:" + profile.Code, out string value) ? value : profile.Tooltip;

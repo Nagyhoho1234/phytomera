@@ -137,7 +137,7 @@ namespace CropSim.Runtime
                 || HasArg("-researchExport") || HasArg("-quitAfterResearch"))
             {
                 yield return RunResearchArguments();
-                if (HasArg("-shot")) { for (int i = 0; i < 30; i++) yield return null; yield return CaptureShell(Option("-shot", true)); }
+                if (HasArg("-shot")) { for (int i = 0; i < 30; i++) yield return null; if (HasArg("-textDump")) { UiLocalizer.Apply(_root, _language); File.WriteAllLines(Option("-textDump", true), CollectVisibleText(_root)); } yield return CaptureShell(Option("-shot", true)); }
                 if (HasArg("-quitAfterResearch"))
                 {
                     Application.Quit(0);
@@ -383,7 +383,9 @@ namespace CropSim.Runtime
             foreach (var shared in new VisualElement[] { play, step, _slider }) { shared.style.display = DisplayStyle.None; side.Add(shared); }
             _day = new Label { style = { whiteSpace = WhiteSpace.Normal } }; side.Add(_day);
             _chart = new MetricsChart { Days = Timeline.Days }; _chart.style.height = 140; side.Add(_chart);
-            var metric = new Picker("Chart metric", new List<string> { "height_m", "leaf_area_m2", "leaf_count", "biomass_g", "harvest_g" }, 150, inline: true) { name = "chart-metric" };
+            var metricKeys = new List<string> { "height_m", "leaf_area_m2", "leaf_count", "biomass_g", "harvest_g" };
+            var metric = new Picker("Chart metric", metricKeys, 150, inline: true) { name = "chart-metric" };
+            metric.Display = key => ShellText.Metric(key, _language); metric.SetChoices(metricKeys);
             metric.Changed += value => { _chart.Metric = value; _chart.MarkDirtyRepaint(); }; side.Add(metric);
             if (Comparing) foreach (var single in new VisualElement[] { _chart, metric }) single.style.display = DisplayStyle.None;
             side.Add(new Button(FitCamera) { text = "Fit plant in view" });
