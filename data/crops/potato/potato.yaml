@@ -348,6 +348,11 @@ phenology:
       unit: rad
       conf: D
       note: "Azimuth step between successive sympodial levels: the golden angle pi (3 - sqrt 5), a deterministic spread of the level directions [D]"
+    potato_stem_base_radius_m:
+      v: 0.03
+      unit: m
+      conf: E
+      note: "Potato N4 adoption (track E, 2026-12-04): radius of the circle on which the bases of the main stems of one seed tuber are drawn when propagule.axes_per_propagule > 1 (3 [E] for a seed tuber, 1 [L Gu24] for a true seed); the stems are spread evenly in azimuth. The drawn whole-plant blade area is shared between the stems (linear scale 1/sqrt(axes) [D]) so the template leaf-area budget of F and B is unchanged, and S gives each stem one mapped stem system (potato-002 p8 Fig. 3.8), so the S plant total is the mapped system x axes as before. Stolons leave the underground base of one stem each and tubers stay on the stolon tips. Spacing is a drawing value with no mapped source [E]. [D] Structural dry matter of F and B scales with the stem count, because it is drawn geometry x density (pi r2 L x structural_fresh_density) while the leaf area is held per plant: bintje B structural dry matter (stem + root + stolon) 15.5 / 30.0 / 44.5 g for 1 / 3 / 5 stems (stem part 7.3 / 21.8 / 36.3 g; B peak leaf area 0.976 m2 in all three; S leaf area 0.39 / 0.93 / 1.24 m2, S structural 9.4 / 22.4 / 30.0 g). A whole-plant stem dry matter of about 22 g with 3 stems is not implausible next to S (12 g); no benchmark uses F/B potato dry matter. Side effects: P1 plant height 0.743 -> 0.719 m (B, S) because the blades are shorter, 3 inflorescences instead of 1 (one per stem), the leaf_count metric counts leaves per stem system (38) while 114 leaves are drawn, and the drawn F/B blade is 0.25/sqrt(3) = 14 cm, below the 20-30 cm leaf-length validation range of the template (Britannica, weak L). The 1/sqrt(axes) blade share and the 1-5 stem clamp are hard-coded [D] (a template record would follow the sympodium_azimuth_step_rad precedent)"
     potato_sympodial_level_1_leaves:
       v: 5
       unit: count

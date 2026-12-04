@@ -17,8 +17,11 @@
 //    so the canopy keeps senescing after a single harvest and after the last truss; in tomato each leaf also carries the
 //    TOMSIM vegetative-unit stage, advancing at the fruit development rate from leaf appearance (tomato-072 p191), which
 //    sets its sink strength in resources_v2.cpp;
+//  - potato N4 (2026-12-04): a potato seed tuber draws all its main stems (propagule.axes_per_propagule, 3 [E]) on a small base
+//    circle, created together by rank; stolons leave the stem bases and tubers stay on the stolon tips;
 //  - successive sympodial levels are spread by the golden angle 2.399963 rad (sympodium_azimuth_step_rad [D]).
-// No new random draws are introduced: elongation, ageing, sympodial placement and removal are deterministic
+// No new random streams are introduced (the potato N4 change draws the extra potato stems 1-2 from new keys of the
+// existing streams, n + 1e6 x axis, so they stay deterministic): elongation, ageing, sympodial placement and removal are deterministic
 // functions of the state (the version 1 random streams 1-5 keep their meaning).
 #include <algorithm>
 #include <array>
@@ -147,17 +150,32 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
                                            static_cast<int>(opt("potato_sympodial_level_3_leaves", 3)),
                                            static_cast<int>(opt("potato_sympodial_level_4_leaves", 6))};
   const double branch_angle = opt("branch_angle_from_vertical_deg", 35) * pi / 180;
+  // Potato N4: a potato seed tuber carries propagule.axes_per_propagule main stems (3 [E], true seed 1 [L]),
+  // all drawn. Every stem system follows the same rank sequence; the stems are created together (interleaved by axis)
+  // and the whole-plant blade area of the template is shared between them (linear blade scale 1/sqrt(axes) [D]).
+  const int drawn_axes =
+      potato_branched
+          ? static_cast<int>(std::clamp(number(crop_data.value("propagule", Json::object()), "axes_per_propagule", 1), 1., 5.))
+          : 1;
+  const double stem_blade_share = 1. / std::sqrt(static_cast<double>(drawn_axes));
+  const double stem_base_radius = drawn_axes > 1 ? opt("potato_stem_base_radius_m", .03) : 0.;
+  const auto axis_base = [&](int axis) {
+    const double phi = 2 * pi * axis / drawn_axes;
+    return Vec{stem_base_radius * std::cos(phi), stem_base_radius * std::sin(phi), 0.};
+  };
 
   // Rank maps: ordinal of each elongating stem (main axis; potato branches) in creation order equals its leaf rank.
   const auto elongating = [&](const Organ& o) {
     return o.type == "stem" && (o.parent == 0 || (crop_ == "potato" && potato_branched));
   };
-  std::vector<uint32_t> stem_by_rank;  // rank - 1 -> stem organ id
-  std::vector<int> rank_of(d.organs.size() + 1, 0);
+  std::vector<uint32_t> stem_by_rank;  // creation ordinal ((rank - 1) x axes + axis) -> stem organ id
+  std::vector<int> rank_of(d.organs.size() + 1, 0), axis_of(d.organs.size() + 1, 0);
   for (const auto& o : d.organs)
     if (elongating(o)) {
+      const int ordinal = static_cast<int>(stem_by_rank.size());
       stem_by_rank.push_back(o.id);
-      rank_of[o.id] = static_cast<int>(stem_by_rank.size());
+      rank_of[o.id] = ordinal / drawn_axes + 1;
+      axis_of[o.id] = ordinal % drawn_axes;
     }
   const auto max_length = [&](int rank) {
     double m = internode_max;
@@ -181,13 +199,13 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
   // (1) Elongate existing internodes and translate everything attached above them.
   {
     std::vector<Vec> tip(d.organs.size() + 1);
-    Vec last_main_tip{};
+    std::vector<Vec> last_main_tip(static_cast<size_t>(drawn_axes));
     for (auto& o : d.organs) {
       if (o.harvested || o.removed) {
         // Detached organs keep their pose but still define the chain for later organs on the same axis.
       }
       if (elongating(o)) {
-        const Vec base_shift = o.parent == 0 ? last_main_tip : tip[o.parent];
+        const Vec base_shift = o.parent == 0 ? last_main_tip[static_cast<size_t>(axis_of[o.id])] : tip[o.parent];
         const Vec axis = minus_v(o.b, o.a);
         const double old_length = std::sqrt(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z);
         const Vec dir = old_length > 0 ? scale_v(axis, 1 / old_length) : Vec{0, 0, 1};
@@ -198,7 +216,7 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
         tip[o.id] = minus_v(b, o.b);
         o.a = a;
         o.b = b;
-        if (o.parent == 0) last_main_tip = tip[o.id];
+        if (o.parent == 0) last_main_tip[static_cast<size_t>(axis_of[o.id])] = tip[o.id];
       } else if (o.parent > 0 && o.type != "root" && o.type != "stolon") {
         const Vec shift = tip[o.parent];
         o.a = plus_v(o.a, shift);
@@ -207,9 +225,10 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
       }
     }
   }
-  Vec axis_top{};
+  std::vector<Vec> axis_top(static_cast<size_t>(drawn_axes));
+  for (int k = 0; k < drawn_axes; ++k) axis_top[static_cast<size_t>(k)] = axis_base(k);
   for (const auto& o : d.organs)
-    if (o.type == "stem" && o.parent == 0) axis_top = o.b;
+    if (o.type == "stem" && o.parent == 0) axis_top[static_cast<size_t>(axis_of[o.id])] = o.b;
 
   if (d.day == emerge) {
     append_organ(d, "root", 0, {0, 0, 0}, {0, 0, -.01}, .002);
@@ -243,8 +262,12 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
     return std::min(1., first + (1 - first) * (rank - 1) / (full - 1));
   };
 
-  for (int n = static_cast<int>(opening.leaf_count) + 1; n <= count; ++n) {
-    double angle = divergence * n + (uniform(seed_, 1, static_cast<uint64_t>(n)) - .5) * .15;
+  for (int n = static_cast<int>(opening.leaf_count) + 1; n <= count; ++n)
+    for (int axis = 0; axis < drawn_axes; ++axis) {
+    // random-stream key: axis 0 keeps the single-stem key n, further axes use a disjoint key range
+    const uint64_t key = static_cast<uint64_t>(n) + 1000000ULL * static_cast<uint64_t>(axis);
+    const double axis_azimuth = 2 * pi * axis / drawn_axes;
+    double angle = divergence * n + axis_azimuth + (uniform(seed_, 1, key) - .5) * .15;
     const double l0 = logistic_length(n, 0);
     Vec a{}, b{};
     uint32_t stem = 0;
@@ -255,7 +278,7 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
       int level = 0, begin = 0;
       while (level < 3 && idx >= begin + level_leaves[static_cast<size_t>(level)])
         begin += level_leaves[static_cast<size_t>(level++)];
-      const uint32_t parent = stem_by_rank.at(static_cast<size_t>(n - 2));
+      const uint32_t parent = stem_by_rank.at(static_cast<size_t>((n - 2) * drawn_axes + axis));
       a = d.organs[parent - 1].b;
       Vec dir{};
       if (idx > begin) {
@@ -265,23 +288,25 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
       } else {
         // golden angle 2.399963 rad = pi (3 - sqrt 5) between successive sympodial levels: a deterministic spread of
         // the level directions [D] (template record sympodium_azimuth_step_rad)
-        const double phi = opt("sympodium_azimuth_step_rad", 2.399963) * (level + 1);
+        const double phi = opt("sympodium_azimuth_step_rad", 2.399963) * (level + 1) + axis_azimuth;
         dir = {std::cos(phi) * std::sin(branch_angle), std::sin(phi) * std::sin(branch_angle), std::cos(branch_angle)};
       }
       b = plus_v(a, scale_v(dir, l0));
       stem = append_organ(d, "stem", parent, a, b, young_radius(stemradius * branch_radius_fraction, n, l0));
     } else {
-      a = axis_top;
+      a = axis_top[static_cast<size_t>(axis)];
       b = {a.x, a.y, a.z + l0};
-      axis_top = b;
+      axis_top[static_cast<size_t>(axis)] = b;
       stem = append_organ(d, "stem", 0, a, b, young_radius(stemradius, n, l0));
     }
     stem_by_rank.push_back(stem);
     rank_of.resize(d.organs.size() + 1, 0);
+    axis_of.resize(d.organs.size() + 1, 0);
     rank_of[stem] = n;
-    double scale = size_scale(n);
+    axis_of[stem] = axis;
+    double scale = size_scale(n) * stem_blade_share;
     double len = leaf_length_nominal * scale, w = leaf_width_nominal * scale;
-    if (group_variant("leaves") == "F") len *= .88 + .24 * uniform(seed_, 2, static_cast<uint64_t>(n));
+    if (group_variant("leaves") == "F") len *= .88 + .24 * uniform(seed_, 2, key);
     append_organ(d, "leaf", stem, b, {b.x + std::cos(angle) * len, b.y + std::sin(angle) * len, b.z + len * .22},
                  .001, w);
     if (crop_ == "tomato" && n >= firstnode && (n - firstnode) % perunit == 0) {
@@ -389,7 +414,9 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
     for (int i = 0; i < n; ++i) {
       double a = 2 * pi * i / std::max(1, n), r = .12 + .08 * uniform(seed_, 3, static_cast<uint64_t>(i));
       Vec p{r * std::cos(a), r * std::sin(a), -depth};
-      auto stolon = append_organ(d, "stolon", 1, {0, 0, -.04}, p, .002);
+      // each stolon leaves the underground base of one main stem (axis i mod axes); tubers stay on the stolon tips
+      const Vec base = axis_base(i % drawn_axes);
+      auto stolon = append_organ(d, "stolon", 1, {base.x, base.y, -.04}, p, .002);
       append_organ(d, "tuber", stolon, p, p, .006);
     }
     d.events.push_back({{"kind", "tuber_initiation"}});
