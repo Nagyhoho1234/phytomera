@@ -15,7 +15,8 @@
    "max_duration": 230
   }
  },
- "soil_classes": {
+ "soil_mode": "site",
+ "soil_classes_v1": {
   "debrecen": "medium",
   "martonvasar": "medium_fine"
  },
@@ -38,19 +39,19 @@
   },
   "debrecen/potato/wlp_fd/default": {
    "n": 40,
-   "mean_kg_ha": 6284.6475,
-   "sd_kg_ha": 2529.5420969997217,
-   "min_kg_ha": 2144.7,
-   "max_kg_ha": 10871.0,
-   "cv_pct": 40.24954616785941
+   "mean_kg_ha": 6017.3225,
+   "sd_kg_ha": 2543.7671765009763,
+   "min_kg_ha": 1829.7,
+   "max_kg_ha": 10783.0,
+   "cv_pct": 42.27407084298666
   },
   "debrecen/potato/wlp_fd/c6_pheno": {
    "n": 40,
-   "mean_kg_ha": 6091.795,
-   "sd_kg_ha": 2510.6303039227023,
-   "min_kg_ha": 1827.7,
-   "max_kg_ha": 10537.9,
-   "cv_pct": 41.21330911369641
+   "mean_kg_ha": 5837.9575,
+   "sd_kg_ha": 2518.6785495461204,
+   "min_kg_ha": 1636.2,
+   "max_kg_ha": 10471.6,
+   "cv_pct": 43.1431463751855
   },
   "debrecen/maize/pp/default": {
    "n": 40,
@@ -70,19 +71,19 @@
   },
   "debrecen/maize/wlp_fd/default": {
    "n": 40,
-   "mean_kg_ha": 6765.64,
-   "sd_kg_ha": 3220.784690785772,
-   "min_kg_ha": 405.3,
-   "max_kg_ha": 11571.6,
-   "cv_pct": 47.60502614365783
+   "mean_kg_ha": 6021.845,
+   "sd_kg_ha": 3344.792797091473,
+   "min_kg_ha": 120.8,
+   "max_kg_ha": 11402.6,
+   "cv_pct": 55.544319010062075
   },
   "debrecen/maize/wlp_fd/c6_pheno": {
    "n": 40,
-   "mean_kg_ha": 5483.445,
-   "sd_kg_ha": 3276.2321877386835,
-   "min_kg_ha": 161.3,
+   "mean_kg_ha": 4924.2725,
+   "sd_kg_ha": 3291.340874171764,
+   "min_kg_ha": 59.9,
    "max_kg_ha": 11039.5,
-   "cv_pct": 59.74769853146486
+   "cv_pct": 66.83912951957399
   },
   "martonvasar/potato/pp/default": {
    "n": 40,
@@ -102,19 +103,19 @@
   },
   "martonvasar/potato/wlp_fd/default": {
    "n": 40,
-   "mean_kg_ha": 6399.2275,
-   "sd_kg_ha": 2403.7133526054536,
-   "min_kg_ha": 2652.3,
-   "max_kg_ha": 12022.9,
-   "cv_pct": 37.562555052238004
+   "mean_kg_ha": 5354.615,
+   "sd_kg_ha": 2391.1166239384897,
+   "min_kg_ha": 1850.6,
+   "max_kg_ha": 11233.4,
+   "cv_pct": 44.655248303351215
   },
   "martonvasar/potato/wlp_fd/c6_pheno": {
    "n": 40,
-   "mean_kg_ha": 6131.835,
-   "sd_kg_ha": 2397.697705669962,
-   "min_kg_ha": 2468.4,
-   "max_kg_ha": 11609.1,
-   "cv_pct": 39.10244984853575
+   "mean_kg_ha": 5142.1325,
+   "sd_kg_ha": 2372.759201371633,
+   "min_kg_ha": 1778.6,
+   "max_kg_ha": 11196.4,
+   "cv_pct": 46.14348621649935
   },
   "martonvasar/maize/pp/default": {
    "n": 40,
@@ -134,19 +135,19 @@
   },
   "martonvasar/maize/wlp_fd/default": {
    "n": 40,
-   "mean_kg_ha": 7440.235,
-   "sd_kg_ha": 3155.243432094424,
-   "min_kg_ha": 2007.6,
+   "mean_kg_ha": 4765.2175,
+   "sd_kg_ha": 3277.782823105239,
+   "min_kg_ha": 281.4,
    "max_kg_ha": 12292.7,
-   "cv_pct": 42.407846420098615
+   "cv_pct": 68.78558687206281
   },
   "martonvasar/maize/wlp_fd/c6_pheno": {
    "n": 40,
-   "mean_kg_ha": 5952.3975,
-   "sd_kg_ha": 3152.339687080653,
-   "min_kg_ha": 855.5,
+   "mean_kg_ha": 3910.8425,
+   "sd_kg_ha": 3025.1308236907294,
+   "min_kg_ha": 122.1,
    "max_kg_ha": 11100.3,
-   "cv_pct": 52.95915951649152
+   "cv_pct": 77.35240740814106
   }
  },
  "rain_rank_years": {

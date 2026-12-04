@@ -11,7 +11,7 @@
     "mode": "pp",
     "coupling": "standalone",
     "params": "../../../../data/params/yield/potato/calibrated/wofost72_potato_701_c6cal_pheno.yaml",
-    "soil": "../../../../data/params/yield/wofost/soils/hungary/hungary_medium_fine.yaml",
+    "soil": "../../../../data/params/yield/wofost/soils/sites/martonvasar_scenario_potato.yaml",
     "crop_start": {
       "date": "1997-04-20",
       "type": "sowing"
