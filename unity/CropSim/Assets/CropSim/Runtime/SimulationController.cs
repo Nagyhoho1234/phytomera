@@ -727,7 +727,7 @@ namespace CropSim.Runtime
         {
             if (_busy || Recording) throw new InvalidOperationException("Wait for the active job before exporting.");
             EnsureCommittedInputs();
-            ComparisonReportWriter.Write(directory, _runA.Report, _runB.Report, Alignment);
+            ComparisonReportWriter.Write(directory, _runA.Report, _runB.Report, Alignment, _language);
             _status.text = "Paired report, daily table and native provenance saved.";
         }
 

@@ -11,7 +11,7 @@ namespace CropSim.Core
             Add("Aligned metric", "Igazított mutató");
             Add("Aligned day", "Igazított nap");
             Add("A green   B amber   B − A blue", "A zöld   B borostyán   B − A kék");
-            Add("Observation seed", "Megfigyelési mag");
+            Add("Observation seed", "Megfigyelési véletlenmag");
             Add("Draft input differences", "A tervezet bemeneti eltérései");
             Add("The selected run owns the editor, inspection and individual exports below.", "A kiválasztott futtatáshoz tartozik az alábbi szerkesztő, a vizsgálat és az egyedi exportok.");
             Add("Play / pause aligned days", "Igazított napok lejátszása / szünet");
@@ -19,12 +19,12 @@ namespace CropSim.Core
             Add("Comparison drafts and observation", "Összehasonlítási tervezetek és megfigyelés");
             Add("Exploratory contrast [D]", "Feltáró kontraszt [D]");
             Add("Ripe-fruit management", "Érett termés kezelése");
-            Add("Apply a paired contrast from draft A. A supplies crop, model and the paired biological seed.", "Páros kontraszt alkalmazása az A tervezetből. Az A adja a növényt, a modellt és a páros biológiai magot.");
+            Add("Apply a paired contrast from draft A. A supplies crop, model and the paired biological seed.", "Páros kontraszt alkalmazása az A tervezetből. Az A adja a növényt, a modellt és a páros biológiai véletlenmagot.");
             Add("Apply paired contrast", "Páros kontraszt alkalmazása");
-            Add("Use A's biological seed in B", "Az A biológiai magjának használata a B-ben");
+            Add("Use A's biological seed in B", "Az A biológiai véletlenmagjának használata a B-ben");
             Add("Inspect draft input differences", "A tervezet bemeneti eltéréseinek vizsgálata");
             Add("Inspect committed input differences", "A rögzített bemenetek eltéréseinek vizsgálata");
-            Add("Optional uint64 for the selected run's TLS randomness. Blank uses the legacy biological-seed fallback.", "Opcionális uint64 a kiválasztott futtatás TLS-véletlenségéhez. Üresen a régi biológiai mag szolgál tartalékként.");
+            Add("Optional uint64 for the selected run's TLS randomness. Blank uses the legacy biological-seed fallback.", "Opcionális uint64 a kiválasztott futtatás TLS-véletlenségéhez. Üresen a régi biológiai véletlenmag szolgál tartalékként.");
             Add("Paired files", "Páros fájlok");
             Add("Paired manifest path", "Páros jegyzék elérési útja");
             Add("Save both runs and paired manifest", "Mindkét futtatás és a páros jegyzék mentése");
@@ -38,7 +38,7 @@ namespace CropSim.Core
             Add("Draft requests, scenario fields and native parameters are shown. The comparison manifest retains complete inputs after a run.", "A tervezet kérései, a forgatókönyv mezői és a natív paraméterek láthatók. A páros jegyzék futtatás után megőrzi a teljes bemenetet.");
             Add("Committed native input differences", "A rögzített natív bemenetek eltérései");
             Add("No differences found.", "Nincs eltérés.");
-            Add(" · seed ", " · mag ");
+            Add(" · seed ", " · véletlenmag ");
             Add("day unavailable", "nap nem érhető el");
             AddExact("day ", "nap ");
             Add("A day ", "A nap ");

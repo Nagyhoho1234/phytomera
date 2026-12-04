@@ -39,15 +39,17 @@ namespace CropSim.Runtime
             _metric.RegisterValueChangedCallback(_ => ShowFrame());
             _observationSeed.RegisterValueChangedCallback(change => _owner.TryUi(() => _owner.SetObservationSeed(_owner.SelectedSlot, change.newValue)));
 
+            // Stack label above field so long (Hungarian) labels and values are not truncated in the narrow sidebar.
+            foreach (var field in new VisualElement[] { _slot, _alignment, _metric, _observationSeed }) field.style.flexDirection = FlexDirection.Column;
             _controls.Add(_slot);
             _controls.Add(Note("The selected run owns the editor, inspection and individual exports below."));
             _controls.Add(_a);
             _controls.Add(_b);
             _controls.Add(_alignment);
             _controls.Add(_days);
-            var navigation = new VisualElement { style = { flexDirection = FlexDirection.Row } };
-            navigation.Add(new Button(_owner.ToggleComparisonPlayback) { text = "Play / pause aligned days" });
-            navigation.Add(new Button(() => _owner.ShowAlignedIndex(_owner.ComparisonIndex + 1)) { text = "Next aligned day" });
+            var navigation = new VisualElement { style = { flexDirection = FlexDirection.Row, flexWrap = Wrap.Wrap } };
+            navigation.Add(new Button(_owner.ToggleComparisonPlayback) { text = "Play / pause aligned days", style = { whiteSpace = WhiteSpace.Normal, flexShrink = 0 } });
+            navigation.Add(new Button(() => _owner.ShowAlignedIndex(_owner.ComparisonIndex + 1)) { text = "Next aligned day", style = { whiteSpace = WhiteSpace.Normal, flexShrink = 0 } });
             _controls.Add(navigation);
             _controls.Add(_metric);
             _controls.Add(_axis);

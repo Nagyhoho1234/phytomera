@@ -21,7 +21,7 @@ namespace CropSim.Core
             Add("\" applied to the draft.", "\" forgatókönyv alkalmazva a tervezetre.");
             Add("Custom template", "Egyéni sablon");
             Add("Model profile", "Modellprofil");
-            Add("Seed (uint64)", "Mag (uint64)");
+            Add("Seed (uint64)", "Véletlenmag (uint64)");
             Add("Exploratory presets [D]", "Feltáró előbeállítások [D]");
             Add("Forcing preset", "Környezeti hajtóerő előbeállítása");
             Add("Exploratory forcing applied to the draft.", "A feltáró környezeti hajtóerő alkalmazva a tervezetre.");

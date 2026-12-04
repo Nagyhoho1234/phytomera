@@ -28,8 +28,10 @@ namespace CropSim.Runtime
             _recording = true; controller.Recording = true;
             if (lesson) controller.BeginLessonCapture(); else { controller.SetCaptureView(true); controller.Timeline.Playing = false; }
             int width = 1280, height = 720;
-            string ffmpeg = Environment.GetEnvironmentVariable("CROPSIM_FFMPEG") ?? @"E:\tools\ffmpeg-lgpl\ffmpeg-n8.1.4-win64-lgpl-shared-8.1\bin\ffmpeg.exe";
-            if (!File.Exists(ffmpeg)) ffmpeg = Path.Combine(Application.dataPath, "..", "ffmpeg", "ffmpeg.exe");
+            // Order: CROPSIM_FFMPEG, the ffmpeg folder shipped beside the player, then the developer copy.
+            string ffmpeg = Environment.GetEnvironmentVariable("CROPSIM_FFMPEG");
+            string bundled = Path.Combine(Application.dataPath, "..", "ffmpeg", "ffmpeg.exe");
+            if (string.IsNullOrEmpty(ffmpeg)) ffmpeg = File.Exists(bundled) ? bundled : @"E:\tools\ffmpeg-lgpl\ffmpeg-n8.1.4-win64-lgpl-shared-8.1\bin\ffmpeg.exe";
             if (!File.Exists(ffmpeg)) { Debug.LogError("[Capture] Set CROPSIM_FFMPEG to the compatible LGPL ffmpeg executable."); _recording = false; controller.Recording = false; if (lesson) controller.EndLessonCapture(controller.ComparisonIndex); else controller.SetCaptureView(false); completed?.Invoke(false); yield break; }
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output)));
             string forced = Environment.GetEnvironmentVariable("CROPSIM_ENCODER"); string encoder = !string.IsNullOrEmpty(forced) ? forced : (GpuGate.ProbeNvenc(ffmpeg, "h264_nvenc") ? "h264_nvenc" : "h264_mf");

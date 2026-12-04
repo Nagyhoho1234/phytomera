@@ -10,7 +10,7 @@ namespace CropSim.Core
             Add("MJ/m²/day", "MJ/m²/nap");
             Add(" · water ", " · víz ");
             Add(" · nitrogen ", " · nitrogén ");
-            Add("Observation seed must be a decimal uint64.", "A megfigyelési mag decimális uint64 szám legyen.");
+            Add("Observation seed must be a decimal uint64.", "A megfigyelési véletlenmag decimális uint64 szám legyen.");
             Add("' shows no difference between A and B in ", "' leckében nincs különbség A és B között ebben: ");
             Add("Run A and B to start playback", "Futtassa az A és B futtatást a lejátszáshoz");
             Add("Expected boolean terminal and text stop_reason for run ", "Logikai terminal és szöveges stop_reason szükséges ehhez a futtatáshoz: ");
@@ -125,6 +125,28 @@ namespace CropSim.Core
             Add("  flower · ", "  virág · ");
             Add("  stem · ", "  szár · ");
             Add("  inflorescence · ", "  virágzat · ");
+            // Paired DOCX report (ComparisonReportWriter).
+            Add("Two committed runs are needed for a paired report.", "A páros jelentéshez két rögzített futtatás kell.");
+            Add("Paired simulation report","Páros szimulációs jelentés");
+            Add("Difference B − A", "B − A különbség");
+            Add("A and B refer to separate committed simulations. Empty cells in comparison.tsv identify unavailable days or metrics. Differences use aligned days with both values present.", "Az A és a B külön, rögzített szimuláció. A comparison.tsv üres cellái a nem elérhető napokat vagy mutatókat jelölik. A különbségek az igazított napokon készülnek, ahol mindkét érték megvan.");
+            AddExact("Run identity", "A futtatás azonosítása");
+            AddExact("Crop and model", "Növény és modell");
+            AddExact("Biological seed", "Biológiai véletlenmag");
+            AddExact("Last committed day and stop", "Utolsó rögzített nap és leállás");
+            AddExact("Emergence day", "Kelési nap");
+            AddExact("Final state hash", "Végállapot-kivonat");
+            AddExact("Native provenance with source labels", "Natív eredet a forráscímkékkel");
+            AddExact("Metrics on overlapping aligned days", "Mutatók az átfedő, igazított napokon");
+            AddExact("Paired days", "Párosított napok");
+            AddExact("Mean B − A", "Átlagos B − A");
+            AddExact("Last paired day", "Utolsó párosított nap");
+            AddExact("Last B − A", "Utolsó B − A");
+            AddExact("Scenario input differences", "Forgatókönyv-bemeneti különbségek");
+            Add("These differences come from committed native inputs and parameter records. The paired manifest stores submitted drafts separately when available.", "Ezek a különbségek a rögzített natív bemenetekből és paraméterrekordokból származnak. A páros jegyzék a beküldött tervezeteket külön tárolja, ha elérhetők.");
+            AddExact("Input path", "Bemeneti útvonal");
+            Add("further input differences are available in the committed comparison view and the native inputs in the paired manifest.", "további bemeneti különbség érhető el a rögzített összehasonlító nézetben és a páros jegyzék natív bemeneteiben.");
+            Add(" · template set · ", " · sablonkészlet · ");
             Add("\nScenario v2 · ", "\nv2 forgatókönyv · ");
         }
     }

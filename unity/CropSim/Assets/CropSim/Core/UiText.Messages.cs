@@ -15,7 +15,7 @@ namespace CropSim.Core
             Add("Unknown crop.", "Ismeretlen növény.");
             Add("Remove the draft's scheduled events before changing crops.", "Növényváltás előtt távolítsa el a tervezet ütemezett eseményeit.");
             Add("This scenario has explicit crop overrides or a leaf clock. Remove those inputs in the source JSON before changing crop.", "Ez a forgatókönyv kifejezett növényi felülírásokat vagy levélórát tartalmaz. Növényváltás előtt távolítsa el ezeket a forrás-JSON-ban.");
-            Add("Seed must be an integer from 0 to 18446744073709551615.", "A mag 0 és 18446744073709551615 közötti egész szám legyen.");
+            Add("Seed must be an integer from 0 to 18446744073709551615.", "A véletlenmag 0 és 18446744073709551615 közötti egész szám legyen.");
             Add("Select the Y profile in the application bar to load the coupled greenhouse scenario.", "A kapcsolt üvegházi forgatókönyv betöltéséhez válassza az Y profilt az alkalmazássávban.");
             Add("Hourly forcing applies to the coupled yield profiles only.", "Az órás hajtóerő csak a kapcsolt termésprofilokra vonatkozik.");
             Add("This crop does not support ", "Ez a növény nem támogatja ezt: ");

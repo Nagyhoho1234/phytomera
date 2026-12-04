@@ -70,13 +70,13 @@ namespace CropSim.Core
             Add("Scheduled management applied", "Ütemezett kezelés alkalmazva");
             Add("Comparison plant B", "B összehasonlító növény");
             Add("Scanning day ", "Letapogatás, nap: ");
-            Add("The native scanner did not acknowledge the independent observation seed.", "A natív letapogató nem fogadta el a független megfigyelési magot.");
+            Add("The native scanner did not acknowledge the independent observation seed.", "A natív letapogató nem fogadta el a független megfigyelési véletlenmagot.");
             Add(" simulated TLS returns (", " szimulált TLS-visszaverődés (");
             Add(" plant) at day ", " növény) a következő napon: ");
             Add("; see-through soil FICTION.", "; átlátszó talaj (KITALÁLT).");
             Add("; soil occludes underground organs.", "; a talaj takarja a föld alatti szerveket.");
             Add("crop calendar origin", "a növényi naptár kezdete");
-            Add(" · seed ", " · mag ");
+            Add(" · seed ", " · véletlenmag ");
             Add("\nDay 0 · ", "\n0. nap · ");
             Add(" forcing · ", " hajtóerő · ");
             Add(" endpoint · safety day ", " végpont · biztonsági nap ");
@@ -112,7 +112,7 @@ namespace CropSim.Core
             Add("Missing run ", "Hiányzó futtatás: ");
             Add(" in the paired manifest.", " a páros jegyzékben.");
             Add("Invalid integer ", "Érvénytelen egész szám: ");
-            Add("Expected an exact unsigned 64-bit seed in the paired manifest.", "A páros jegyzékben pontos, előjel nélküli 64 bites mag szükséges.");
+            Add("Expected an exact unsigned 64-bit seed in the paired manifest.", "A páros jegyzékben pontos, előjel nélküli 64 bites véletlenmag szükséges.");
             Add("The standalone native bundle has no run_spec object.", "Az önálló natív csomagban nincs run_spec objektum.");
             Add("Draft input differences", "A tervezet bemeneti eltérései");
         }
