@@ -1,5 +1,5 @@
-﻿{
-  "data_dir": "E:/Paradicsom_fejlÅ‘dÃ©s/data_ml/sim2real",
+{
+  "data_dir": "E:/Paradicsom_fejlődés/data_ml/sim2real",
   "seeds": [0, 1, 2],
   "knn": 16,
   "batch": 16,

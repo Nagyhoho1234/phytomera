@@ -217,7 +217,7 @@ def main():
             if tag == "synth_all_days" and not cfg.get("run_all_days_ablation", True):
                 continue
             need_ft = tag == "synth_only"
-            fts = [f"synth_ft_n{n}" for n in cfg["finetune_n"]]
+            fts = [f"synth_ft_n{n}" for n in cfg["finetune_n"]] + [f"synth_fteq_n{n}" for n in cfg.get("finetune_eq_n", [])]
             if not (want(tag, seed) or (need_ft and any(want(f, seed) for f in fts))):
                 continue
             torch.manual_seed(seed)
@@ -238,6 +238,18 @@ def main():
                     Xr, Yr, plants = real_train_set(n, seed)
                     t1 = time.time()
                     train(model, Xr, Yr, n_cls, cfg["ft_steps"], cfg["batch"], cfg["lr_ft"], np.random.default_rng(seed + 1000),
+                          seed, class_weights(Yr, n_cls), log)
+                    record(exp, seed, model, {"train_plants": [int(p) for p in plants], "train_clouds": int(len(Xr)),
+                                              "train_seconds": time.time() - t1})
+                for n in cfg.get("finetune_eq_n", []):
+                    # equal-budget fine-tune: same steps and learning rate as the real-only baseline (fairness ablation)
+                    exp = f"synth_fteq_n{n}"
+                    if not want(exp, seed):
+                        continue
+                    model.load_state_dict(state)
+                    Xr, Yr, plants = real_train_set(n, seed)
+                    t1 = time.time()
+                    train(model, Xr, Yr, n_cls, cfg["real_steps"], cfg["batch"], cfg["lr_real"], np.random.default_rng(seed + 3000),
                           seed, class_weights(Yr, n_cls), log)
                     record(exp, seed, model, {"train_plants": [int(p) for p in plants], "train_clouds": int(len(Xr)),
                                               "train_seconds": time.time() - t1})
