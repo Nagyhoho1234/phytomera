@@ -253,3 +253,162 @@ Items 1–5 are documentation, flag and test-definition changes. Item 6 is a two
 - `test_paramtable.py` and `test_run_spec_contract.py` are reported as failing already at 5a9bcdf (REBASELINE §6). This review did not re-verify them.
 - Maize S aboveground DM (150 g) is half of the Hybrid-Maize simulation value (305–325 g, maize-092 p7) at 6 MJ PAR. That PAR is low for field maize, so Z5a is light-dependent and passes only at its bound.
 - potato-031 p5 gives LUE 1.25 g MJ⁻¹ of **global** radiation (≈ 2.5–2.7 g MJ⁻¹ PAR). The unchanged potato RUE 2.35 [E] lies just below that and could be reflagged [E near M].
+
+## Follow-up review, 2026-12-04
+
+Scope: commits 5cc88d1, bb8c865 and a3e1ce0 on top of 30206ea (which equals 934381c for `data/crops`). Checked against §6 above and against the coordinator's additional requirements (P0-5 as a genuine source/sink model, effective source-dependent fruit set, potato successive sympodia, the two guard bugs). Read-only: the only change is this section.
+
+### F.0 Verdict
+
+**Not acceptable yet. One coordinator requirement is unmet but described as done (F1). Every other item is either done or needs only a small fix (F2–F7).** If the coordinator explicitly defers the mapped sink potentials to a follow-up track and the F1(b) documentation alternative is applied, the verdict becomes "merge after the small fixes F2–F7".
+
+### F.1 Reproduction
+
+- `cropsim.exe` in `out/` was older than `resources_v2.cpp` (built 01:56, source changed 02:02). I rebuilt it with 4 threads in the existing `out/build/msvc` through the U: subst that was already present (not created or removed by me). Only build artifacts changed.
+- Plausibility: v2 gives **333 / 385** and v1 gives **144 / 385**. Both match `after_v2.json` and `before_v1_final_rules.json` value for value.
+- ctest: **232 / 232**.
+- pytest (`tools/py/tests` + `tests`, with `CROPSIM_NATIVE_EXE`): **769 passed, 12 skipped, 52 xfailed**, no XPASS and no failure.
+- The xfails are strict (`strict=True`, `raises=pytest.fail.Exception`). The 52 failing keys are exactly the `KNOWN_FAILURES` keys.
+- v2 candidate hashes: two fresh captures are identical to each other and to the committed `daily-hashes-msvc-v2-candidate.json` (deterministic).
+- The file's software stamp reads `30206ea054cb-dirty`, so it was captured from an uncommitted tree (F7).
+- v1:
+  - `daily-hashes-msvc.json` is unchanged against main 388704b, and its test passes.
+  - Every core change outside `*_v2.cpp` is gated on `model_version_ >= 2`.
+  - `core/models/yield/**`, `core/models/coupling/**` and W4 are unchanged against main.
+
+### F.2 Coordinator requirements
+
+| Requirement | State | Evidence |
+|---|---|---|
+| Tuned catch-up rules removed | Done | `leaf_catchup_until_lai`, `organ_deficit_recovery_per_day` (all three crops) and `reproductive_sink_full_at_lai` were deleted. `recovery` defaults to 0 (`resources_v2.cpp:110`). |
+| Surplus to reserves, nothing discarded | Done | The NSC cap is gone. `assimilated += gross` and `reserve = available − allocated + seed_pool` (`resources_v2.cpp:199-201`). The mass-balance residual `assimilated + seed₀ − (standing + harvested + removed + reserve)` is ≤ 2.4e-12 g on every day of all 29 S series. |
+| Half-light response emerges from source limitation | Done, with a caveat | T12la passes 10/10 without catch-up. Restoring a 0.25 d⁻¹ recovery collapses the LA ratio to 0.94–1.00. It still depends on the SLA plasticity thresholds (3 and 10 MJ m⁻² d⁻¹ [E]; the low threshold equals the T12 PAR). With a fixed SLA, T12la@d120 ×5 and T12dm@end ×2 fail. "No tuned parameter" is accurate. "Depends only on mapped values" would not be. |
+| **S not capped by B's potentials** | **Not done (F1)** | See below. |
+| Effective source-dependent fruit set (tomato-056 p50/p53) | Done | PFS coefficients are records citing p50 ✓ (97.2/−1.70/−1.174, 17–23 °C ✓). FLPT 7.1 + 0.37 VW comes from p53 ✓. The cap is 10 fruits (p187 "circa 10" ✓), no longer `fruit_per_truss` 7. Fruit counts on calypso S at d100: 53 at PAR 6 against 28 at PAR 3, and 59 at 24 °C against 24 at 16 °C. Lowering the cap to 7 would *gain* 7 passes, which is evidence against tuning. |
+| Potato successive sympodia, 32–38 leaves | Done | Levels 18 + 5 + 6 + 3 [M] (potato-002 p8 rows ✓) + 6 [E], `max_leaf_count` 38 [M] (p8 "38 leaves at about 74 DAE" ✓). Each level continues from the tip of the previous stem. The inflorescence now caps the main stem at node 18 (verified on the bintje/TPS B bundles; stem 19's parent is stem 18). |
+| Mother-tuber supply latch | Done | `seed_supply_ended` is latched and serialized (`state.cpp`). The guard test passes. |
+| No growth after the single harvest | Done | Early return in `resources_v2.cpp:53-60`. The guard covers potato ×2 and maize. Side effect: the S canopy is *frozen green* after harvest (TPS S live LA stays at 0.269 m² while B senesces to 0.087 m²). Non-blocking. |
+
+**F1 detail: S is still bounded by the B potentials.**
+
+- Leaf sink demand is the increment of the B blade's `potential_area` divided by SLA (`resources_v2.cpp:130`). Realized area is `area += give·SLA` and then `min(area, potential_area)` (`:185, :191`). An S leaf can therefore never exceed the B blade.
+- The fruit sink is the increment of `fruit_mass_g · smoothstep(maturity)` (`development_v2.cpp:524`). For tomato, `fruit_mass_g` is 75 g [E], whose own note says "Commercial 50–95 g proxy; not potential fruit mass".
+- The audit's P0-4/P0-5 basis was not implemented: the fruit potential growth rate from a mapped potential, and the vegetative unit at 2.96× one fruit (tomato-072 p152, p191). tomato-056 p187 maps "fruit FW at half potential ≈ 80 g", which puts the 75 g proxy well below the potential.
+
+Consequences at nominal light (20 °C, 6 MJ PAR):
+
+1. **Tomato S leaf area converges on B.** Calypso S/B is 1.403 / 1.430 m² at d120 and 1.290 / 1.290 m² at d150.
+2. **Assimilate piles up without limit in the free reserve.** This reserve is excluded from `dry_biomass_g` and from the benchmarks' `total_dm`.
+
+| Run (end of run) | Reserve (g) | Standing DM (g) | Reserve / standing |
+|---|---|---|---|
+| rx958 20 °C | 252 | 38 | 6.6 |
+| rx958 24 °C | 291 | 36 | 8.2 |
+| calypso 16 °C | 292 | 201 | 1.5 |
+| calypso_long_cycle 24 °C | 261 | 94 | 2.8 |
+| TPS S | 75 | 27 | 2.8 |
+
+A non-structural pool several times the plant's structural mass is not physiological.
+
+The source/sink *mechanics* are sound: R = supply/demand, permanent shortfall, and carry-over of the surplus. But the requirement "not capped by B's potentials" is not met. `REBASELINE_2026-12.md` §3 and the audit status note ("P0-5 … is implemented as a genuine source/sink budget") overstate it.
+
+### F.3 First-review §6 items
+
+| §6 item | State |
+|---|---|
+| 1 [C] parameters | `anthesis_delay_days` and the leaf-rank ramp carry "[C] calibrated against T4a/T4b/T4c" in the note, with conf E (the schema has no C flag; REBASELINE §3 says so). That is acceptable. The two other (c) parameters were removed, and the misleading citations went with them. |
+| 2 Reporting | Category tags are present in the JSON, the report (table 1b), REBASELINE §4 and the audit note. "Unjustified failures: 0" is gone. **But** the headline in the report and in the audit note still opens with 333 / 385 and only then gives the independent count (F5). The tagging misses three groups (F2). |
+| 3 T15/T16 amendment | Recorded as **Amendment A1 (2026-12-04, [D])** in audit §7 with its reasons. The 15%-of-peak and 0.25 m² cut-offs are gone. The season end is the maturity/harvest event, and the rise rule uses LAI ≥ 0.5. T15 is back to the audit table text (assimilation only). That is legitimate: the table at audit line 152 names only `assimilated_dry_g`. 27 v2 checks are flagged `amended_rule_dependent`, computed by re-evaluating under the original rules, and are reported separately. One mismatch: the code keeps `d > 60` **and** LAI ≥ 0.5 (`plausibility_lib.py` smoothness), while A1 says the LAI rule *replaces* "after d60" (F6). |
+| 4 Wrong justifications / strict xfail | The four corrections are in, and the xfails are strict. Three new or remaining factual errors are listed in F.6. |
+| 5 Provenance | Done: `first_leaf_delay` [M, L?] with the tomato-038 p11 row; klen/tmlen [E transfer]; SLA 245 [E within M]; potato SLA 270 and maize SLA 300 [M value, E role]; PFS at p50; the `sla_par_*` unit `MJ_per_m2_day` (schema and units.yaml extended); records for young radius, branch radius, root floor, ripening maturity, reference temperature, `structural_fresh_density_g_cm3`, fruit-set window and minimum. The three-branch origin rule and the RNG stream 6 jitter were removed, so the header comment is now true. Still unrecorded: the golden-angle constant `2.399963` in the sympodium azimuth (`development_v2.cpp`) (F7). New role issue: see F4. |
+| 6 Latch | Done, with a guard test. |
+| 7 Document S ≡ B | Replaced by a claim that P0-5 is implemented. See F1. |
+
+### F.4 Parameter diff against 934381c (and therefore against main for `simulation_v2`)
+
+- **Removed:**
+  - All three crops: catch-up/recovery, the NSC cap and its minimum.
+  - Potato: `reproductive_sink_full_at_lai` and `sympodial_branch_count`.
+- **Flag or note changes only, no value changes:** `first_leaf_delay` (D→M), klen/tmlen (M→E transfer), SLA 245 (M→E), maize SLA 300 and potato SLA 270 (M→E role), `anthesis_delay_days` and the rank ramp ([C] note), and the `sla_par_*` unit.
+- **New values:**
+  - **(a) Sourced and verified against `PARAMETER_TABLE.csv`:** PFS ×6 (tomato-056 p50), fruit cap 10 (p187, p53 7.8–10.1), potato levels 5/6/3 and `max_leaf_count` 38 (potato-002 p8), `harvest_index_target` 0.75 (potato-031 p4, "HI linear in thermal time from 0 at tuber initiation" ✓; role issue in F4).
+  - **(b) [E] or [D]:** young radius 0.25, branch radius 0.8, root floor 0.02, ripening 0.5, fruit-set window 7 d, minimum 1 fruit, reference 20 °C [D], density 1.0 g cm⁻³ [D], potato level 4 = 6 [E], `storage_sink_ramp_degC_day` 2000 [E].
+  - **(c):** none new.
+- **Sensitivity probes** (review-only wrapper that copies `data/crops` and edits one `simulation_v2` record):
+  - storage ramp 1000/1500/2500: 0 flips.
+  - potato level 4 = 0: 0 flips.
+  - `harvest_index_target` off: 1 flip (P4-bintje-S 980 → 1220).
+  - fruit cap 7: +7.
+  - `anthesis_delay_days` 6: +9 / −2.
+  - None of the new [E] values is load-bearing in the direction of passing, so no new tuning was found.
+
+### F.5 Evidence-category spot check (all 47 check ids reviewed; sources from `plausibility_lib.py` and template rows)
+
+**Correct:**
+
+- T1, T2, T3, T7, Z2a–c, Z6a, P1, P2a, P6a/b: in-sample.
+- T4a–c: calibrated.
+- Independent: T6, T8a/b, T9, T11 (all but Merlice-B), T12la/dm, T13dm, T14, T15/T16, Z1, Z3–Z5, Z6b, P3, P4, P5a/b, C1.
+
+**Mis-tagged as independent (all passing):**
+
+| Checks | Should be | Reason |
+|---|---|---|
+| P2b ×6 | in_sample | `max_leaf_count` 38 and levels 5/6/3 come from potato-002 p8, the same source and quantity as P2b ("32–38 leaves per stem system"). Bintje passes at exactly 38. TPS passes at exactly 25, the window's lower edge. |
+| T10 ×10 | in_sample | DM per fruit = `fruit_mass_g` 75 (tomato-056 **p165**) × DMC 0.056. T10's evidence is tomato-056 **p165** harvested fruit DW 2.6–5.4 g. |
+| T13la-calypso, -calypso_long_cycle, -counter; T5max-merlice F/B/S; T11-merlice-B (7) | calibrated | All flip when `anthesis_delay_days` is set to its v1 value of 25 (probe). T11-merlice-B (499.3 against 500) also flips with no rank ramp and with delay 6. |
+
+**Borderline (not counted):** T16-nominal/warm-rx958-S depend on `leaf_senescence_days_with_picking` 200 (setting it to 80 flips them), which cites tomato-072 p31, the T5 evidence.
+
+**Corrected accounting (v2):**
+
+| Group | Passing checks |
+|---|---|
+| independent | **147** (not 170) |
+| independent and not dependent on amendment A1 | **120** (not 143) |
+| in-sample | 146 |
+| calibrated | 40 |
+
+### F.6 `known_failures` justifications that are wrong or incomplete
+
+1. **T5min-rx958 (F/B/S) and T9-rx958-S** say the plant is "topped at day 91". That is false. The 10th truss is initiated on d112, the leaf count rises to 38 by d120, and the S run has no topping event before `management_termination` on d211.
+2. **T13dm (all tomato S)** blames only fast thermal development against a temperature-independent RUE. The ratio on the benchmark's `total_dm` is 3.0–3.2. Counting the reserve it is 1.66–1.74, which equals the assimilation ratio. Half of the excess is assimilate banked, but not counted, by the sink-limited 16 °C plant (F1). The sign disagreement with TOMSIM remains real at 1.7 > 1.5.
+3. **P3-tps-S and P5a-tps-S** attribute part of the shortfall to "the harvest-index ramp". The ramp at 1000–2500 °Cd, and removing the HI cap altogether, change neither value. Drop that clause.
+
+### F.7 Hard anchors (v2 B bundles, d120 tomato / d100 maize and potato)
+
+- Tomato: inflorescences at main-axis nodes 9, 12, …, 36 (every third leaf), and every fruit's parent is an inflorescence ✓.
+- Maize: ear at node 15, tassel at node 20, 20 leaves, so the ear is five leaves below the tassel ✓.
+- Potato (bintje and TPS): 12 tubers, all on stolon tips at z = −0.15 m. The terminal inflorescence is on main-stem node 18 ✓ (fixes §5.3).
+
+### F.8 Remaining required fixes
+
+**F1 (not small).** Do one of the following:
+
+- **(a) Meet P0-5 as the coordinator required.** S sink strengths must come from mapped potentials, not from the B geometry:
+  - a fruit potential growth rate from a mapped potential (tomato-056 / tomato-072; p187 suggests about 160 g FW potential against the 75 g proxy);
+  - the vegetative unit at 2.96× one fruit (tomato-072 p152, p191);
+  - no `min(area, potential_area)` cap on growing S leaves.
+
+  Then re-run and re-tag.
+- **(b) If the coordinator defers (a):** correct `REBASELINE_2026-12.md` §3/§5, the audit status note and the `resources_v2.cpp` header so they state that S organs are bounded by the B potentials by construction. Record it as an open deviation from P0-5, and keep the P2-2 lessons on hold.
+
+In both cases, make the reserve visible: report reserve / standing DM in the report and state the unbounded-reserve limitation, or add a mapped NSC capacity together with a declared fate of the surplus.
+
+**F2.** Re-tag P2b → in_sample (potato-002 p8) and T10 → in_sample (tomato-056 p165). Tag T13la ×3, T5max-merlice ×3 and T11-merlice-B as calibrated (dependent on `anthesis_delay_days`). Update the counts everywhere (REBASELINE §4, audit note, report 1b, `after_v2.json`).
+
+**F3.** Correct the three justifications in F.6.
+
+**F4.** `harvest_index_target`: mark it [M value, E role]. LINTUL's HI is a cumulative tuber / total ratio (potato-031 p4). Using it as a cap on the *daily* tuber share is a model construction. Reword the `resources_v2.cpp` comment to match.
+
+**F5.** Put the independent count first in the report headline and the audit status note. Make 333 / 385 the secondary figure.
+
+**F6.** Bring the T16 rise-rule code and amendment A1 into agreement: either drop `d > 60` or state both conditions in A1.
+
+**F7.** Add a [D] record (or a named constant with its flag) for the golden-angle sympodium azimuth. Regenerate the v2 candidate hashes from a clean committed build so the stamp is not `-dirty`. The hashes themselves are unchanged.
+
+**Non-blocking:**
+
+- The S canopy stays frozen green after the single harvest and after rx958's last truss.
+- T12la relies on [E] SLA–PAR thresholds.
+- Versioned specs without `model_profile` default to v2. This is pre-existing and was accepted in the first review.
