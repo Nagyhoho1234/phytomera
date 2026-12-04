@@ -8,6 +8,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <mutex>
 #include <thread>
 
@@ -46,6 +47,7 @@ struct Crop {
   std::string id, template_path, paramset;
   std::vector<int> days;                  // days since sowing
   std::vector<int> days_since_emergence;  // scanned at emergence_day + k (dense early window, D4)
+  int model_version = 0;                  // dataset_version >= 2: pinned model profile version (>= 2); 0 = current
 };
 struct Series {
   size_t index = 0;
@@ -67,6 +69,7 @@ struct Config {
   double train = .7, val = .15, test = .15;
   std::string salt = "cropsim-lidar-v1";
   unsigned workers = 16;
+  bool versioned_models = false;  // dataset_version >= 2: versioned run spec, model profile >= 2 (never the frozen v1 models)
   bool deduplicate = false;  // D4: drop samples whose cloud bytes equal an earlier sample (default on for version 2)
 };
 
@@ -82,6 +85,7 @@ Config parse_config(const Json& doc, const fs::path& base) {
   const int version = doc.value("dataset_version", 0);
   if (version != 1 && version != 2) throw std::invalid_argument("dataset_version must be 1 or 2");
   c.name = doc.value("name", c.name);
+  c.versioned_models = version >= 2;
   if (doc.contains("formats")) c.formats = doc.at("formats").get<std::vector<std::string>>();
   for (const auto& f : c.formats)
     if (f != "ply" && f != "laz") throw std::invalid_argument("formats must be ply and/or laz: " + f);
@@ -92,6 +96,11 @@ Config parse_config(const Json& doc, const fs::path& base) {
     if (t.is_relative()) t = base / t;
     crop.template_path = utf8string(t.lexically_normal());
     crop.paramset = j.value("paramset", std::string{});
+    crop.model_version = j.value("model_version", 0);
+    if (version >= 2 && crop.model_version != 0 && crop.model_version < 2)
+      throw std::invalid_argument("crop " + crop.id + ": dataset_version 2 requires model_version >= 2 (v1 plant models are not allowed)");
+    if (version < 2 && crop.model_version != 0)
+      throw std::invalid_argument("crop " + crop.id + ": model_version needs dataset_version 2");
     crop.days = j.value("days", std::vector<int>{});
     if (j.contains("days_since_emergence")) {
       const auto& e = j.at("days_since_emergence");
@@ -172,10 +181,26 @@ SeriesResult run_series(const Config& cfg, const Series& s, const fs::path& out)
   SeriesResult result;
   try {
     Json spec{{"template", s.crop->template_path}, {"variant", s.variant}, {"seed", s.seed}};
+    // Dataset version >= 2 must run the current (model version >= 2) plant models: a versioned run spec selects the
+    // current profile of the variant; without it the frozen version 1 baseline would run (diagnosis F1).
+    if (cfg.versioned_models) {
+      spec["run_spec_version"] = 1;
+      static const std::map<std::string, std::string> profile_of{{"F", "fractal-anchored"}, {"B", "botanical"}, {"S", "reduced-dm"}};
+      if (s.crop->model_version >= 2) {
+        const auto it = profile_of.find(s.variant);
+        if (it == profile_of.end()) throw std::invalid_argument("no model profile for variant " + s.variant);
+        spec["model_profile"] = {{"id", it->second}, {"version", s.crop->model_version}};
+      }
+    }
     if (!s.crop->paramset.empty()) spec["paramset"] = s.crop->paramset;
     if (!s.scenario->environment.empty()) spec["environment"] = s.scenario->environment;
     if (!s.scenario->scenario.empty()) spec["scenario"] = s.scenario->scenario;
     cropsim::sim::Simulation sim(spec);
+    Json model{{"run_spec_version", sim.spec().value("run_spec_version", 0)},
+               {"profile", sim.spec().contains("model_profile") ? sim.spec().at("model_profile").at("id") : Json("unversioned-v1")},
+               {"version", sim.spec().contains("model_profile") ? sim.spec().at("model_profile").at("version").get<int>() : 1}};
+    if (cfg.versioned_models && model.at("version").get<int>() < 2)
+      throw std::runtime_error("dataset_version 2 resolved a version 1 plant model; refusing to generate");
     std::vector<int> days = s.crop->days;
     if (!s.crop->days_since_emergence.empty()) {
       // Find the emergence day of this very run by stepping day by day (run_to is incremental), then add the
@@ -256,6 +281,7 @@ SeriesResult run_series(const Config& cfg, const Series& s, const fs::path& out)
                     {"variant", s.variant},
                     {"scenario", {{"id", s.scenario->id}, {"environment", s.scenario->environment}, {"scenario", s.scenario->scenario}}},
                     {"paramset", s.crop->paramset},
+                    {"model", model},
                     {"day", day},
                     {"biological_seed", s.seed},
                     {"observation_seed", oseed},
@@ -283,6 +309,8 @@ SeriesResult run_series(const Config& cfg, const Series& s, const fs::path& out)
         }
         result.samples.push_back({{"id", id}, {"split", s.split}, {"crop", s.crop->id}, {"variant", s.variant},
                                   {"scenario", s.scenario->id}, {"seed", s.seed}, {"day", day}, {"scanner", sid},
+                                  {"model_version", model.at("version")},
+                                  {"days_since_emergence", day - d.emergence_day},
                                   {"points", scan.points.size()}, {"state_hash_128", state_hash},
                                   {"json", utf8string(jrel)}, {"json_sha256", cropsim::observe::sha256_file(out / jrel)},
                                   {"files", files}});
@@ -363,7 +391,7 @@ int dataset(const cropsim::cli::GlobalOptions& global) {
 
   Json samples = Json::array(), skipped = Json::array(), failures = Json::array(), deduplicated = Json::array();
   std::map<std::string, std::string> seen;  // content sha256 -> first sample id
-  std::map<std::string, size_t> by_split, by_crop, by_scanner;
+  std::map<std::string, size_t> by_split, by_crop, by_scanner, by_model;
   uint64_t points = 0;
   for (size_t i = 0; i < results.size(); ++i) {
     if (!results[i].error.empty()) {
@@ -388,6 +416,7 @@ int dataset(const cropsim::cli::GlobalOptions& global) {
       ++by_split[s["split"].get<std::string>()];
       ++by_crop[s["crop"].get<std::string>()];
       ++by_scanner[s["scanner"].get<std::string>()];
+      ++by_model["v" + std::to_string(s["model_version"].get<int>())];
       points += s["points"].get<uint64_t>();
       samples.push_back(std::move(s));
     }
@@ -405,6 +434,8 @@ int dataset(const cropsim::cli::GlobalOptions& global) {
                 {"samples_by_split", by_split},
                 {"samples_by_crop", by_crop},
                 {"samples_by_scanner", by_scanner},
+                {"model_versions", {{"dataset_requires_model_version_at_least", cfg.versioned_models ? 2 : 1},
+                                    {"samples_by_model_version", by_model}}},
                 {"deduplicated_count", deduplicated.size()},
                 {"deduplicated", deduplicated},
                 {"skipped", skipped},
