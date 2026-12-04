@@ -17,7 +17,7 @@ namespace CropSim.Tests
         static string Data => Path.Combine(NativePaths.RepoRoot, "data");
         static string Examples => Path.Combine(NativePaths.RepoRoot, "examples", "single-plant");
 
-        static int Sentences(string text) => text.Split(new[] { ". ", "? ", "! " }, StringSplitOptions.RemoveEmptyEntries).Length;
+        static int Sentences(string text) => System.Text.RegularExpressions.Regex.Split(text, @"(?<!\d)[.?!]\s+").Count(part => part.Length > 0); // Hungarian ordinals such as "45. nap" do not end a sentence
 
         [Test]
         public void ProfilesIncludeResearchAndReserveYieldWithTooltip()

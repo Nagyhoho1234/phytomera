@@ -42,7 +42,8 @@ namespace CropSim.Core
             FreshMassG = Number(row["mass_g"], path + "/mass_g", nonnegative: true);
             DryMassGdm = Number(row["dry_mass_g"], path + "/dry_mass_g", nonnegative: true);
             Maturity = Fraction(row["maturity"], path + "/maturity");
-            Growth = Fraction(row["growth"], path + "/growth");
+            // Model version 2 S leaves carry realised area over the botanical potential, which may exceed 1 (E4); version 1 stays within 0..1.
+            Growth = Number(row["growth"], path + "/growth", nonnegative: true);
             bool? removed = Flag(row["removed"], path + "/removed"), harvested = Flag(row["harvested"], path + "/harvested");
             Presence = removed == true && harvested == true ? OrganPresence.RemovedAndHarvested
                 : harvested == true ? OrganPresence.Harvested : removed == true ? OrganPresence.Removed

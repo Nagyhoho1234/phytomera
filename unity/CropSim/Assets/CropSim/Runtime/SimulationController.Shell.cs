@@ -318,7 +318,7 @@ namespace CropSim.Runtime
                 yield return GetComponent<GrowthRecorder>().Capture(Arg("-lessonVideo"), 300, 30, ok => recorded = ok, lesson: true);
                 if (!recorded) throw new InvalidOperationException("Lesson video capture failed; see the log.");
             }
-            int Sentences(string text) => text.Split(new[] { ". ", "? ", "! " }, StringSplitOptions.RemoveEmptyEntries).Length;
+            int Sentences(string text) => System.Text.RegularExpressions.Regex.Split(text, @"(?<!\d)[.?!]\s+").Count(part => part.Length > 0); // Hungarian ordinals such as "45. nap" do not end a sentence
             var result = new JObject
             {
                 ["ok"] = true, ["lesson"] = id, ["metric"] = metric,
