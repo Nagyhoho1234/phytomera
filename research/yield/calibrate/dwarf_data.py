@@ -140,6 +140,28 @@ def read_production(ds: Path) -> list[tuple[dt.date, float, float]]:
 
 
 
+def read_dmc_weighted(ds: Path) -> tuple[float, int]:
+    """Fresh-weight-weighted fruit DM fraction of one folder's Production file (= total DM / total FW), and the row count."""
+    path = glob.glob(str(ds / "Production*.csv"))[0]
+    rows = list(_cells(Path(path)))
+    hdr = rows[0]
+    i_fw = [i for i, h in enumerate(hdr) if h.startswith("Fresh fruit yield")][0]
+    i_dmc = [i for i, h in enumerate(hdr) if h.startswith("Fruit DM content")][0]
+    tot_fw = tot_dm = 0.0
+    n = 0
+    for r in rows[1:]:
+        if not r[i_fw]:
+            continue
+        raw = r[i_dmc]
+        dmc = float(raw[:-1]) / 100.0 if raw.endswith("%") else float(raw)
+        dmc = dmc / 100.0 if dmc > 1.0 else dmc
+        fw = float(r[i_fw])
+        tot_fw += fw
+        tot_dm += fw * dmc
+        n += 1
+    return tot_dm / tot_fw, n
+
+
 def par_factor() -> float:
     """PAR (umol m-2 s-1) per W m-2 of the file column Rad_in [D].
 
