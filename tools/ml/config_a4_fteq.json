@@ -1,0 +1,19 @@
+{
+  "data_dir": "E:/Paradicsom_fejlődés/data_ml/sim2real",
+  "seeds": [0, 1, 2],
+  "knn": 16,
+  "batch": 16,
+  "synthetic_early_max_day": {"tomato": 22, "maize": 20},
+  "real_test_plants": [5, 6, 7],
+  "real_train_plants": [1, 2, 3, 4],
+  "real_only_n": [],
+  "finetune_n": [],
+  "finetune_eq_n": [1, 3],
+  "synth_steps": 800,
+  "ft_steps": 200,
+  "real_steps": 400,
+  "lr_synth": 0.002,
+  "lr_ft": 0.0005,
+  "lr_real": 0.002,
+  "run_all_days_ablation": false
+}

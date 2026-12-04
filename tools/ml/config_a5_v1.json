@@ -1,0 +1,28 @@
+{
+  "notes": "Interim A5 config on the v1 caches: documented waivers for the known v1 data defects (22-38 % duplicate clouds, 65-68 % sparse clouds; plan 1.2, D3, D4) so the harness can run before A5.3/A5.6 land. Never use for the final matrix. A arms are omitted (need the A5.5 caches).",
+  "data_dir": "E:/Paradicsom_fejlődés/data_ml/sim2real",
+  "seeds": [0, 1, 2],
+  "knn": 16,
+  "batch": 16,
+  "n_points": 4096,
+  "amp": "bf16",
+  "ckpt_every": 200,
+  "stall_s": 120,
+  "time_budget_min": 90,
+  "dedup": true,
+  "waive": ["class_histograms"],
+  "allow_sparse_density": ["synthetic_train_early", "pheno4d"],
+  "synthetic_early_max_day": {"tomato": 22, "maize": 20},
+  "real_test_plants": [5, 6, 7],
+  "real_train_plants": [1, 2, 3, 4],
+  "store_cloud_cm": true,
+  "arms": [
+    {"name": "T0", "kind": "trivial"},
+    {"name": "S0", "kind": "synth", "mask": "early", "steps": 800, "lr": 0.002,
+     "plateau": {"every": 100, "patience": 300, "delta": 0.002}},
+    {"name": "R", "kind": "real", "budgets": {"tomato": ["c1", "p1", "p4"], "maize": ["p1"]}, "steps": 400, "lr": 0.002},
+    {"name": "M", "kind": "mixed", "budgets": ["c1", "p1", "p4"], "steps": 400, "lr": 0.002, "syn_weight": 0.5, "real_frac": 0.5, "crops": ["tomato"]},
+    {"name": "F", "kind": "finetune", "budgets": ["p1"], "init": "S0", "steps": 400, "lr_backbone": 0.0002, "lr_head": 0.001,
+     "pct_start": 0.1, "freeze_bn_frac": 0.25, "crops": ["tomato"]}
+  ]
+}

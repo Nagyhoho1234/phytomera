@@ -46,7 +46,7 @@ namespace CropSim.Core
             var spec = new JObject
             {
                 ["run_spec_version"] = 1, ["template"] = template,
-                ["model_profile"] = new JObject { ["id"] = profile, ["version"] = 1 }, ["seed"] = seed
+                ["model_profile"] = new JObject { ["id"] = profile, ["version"] = ProfileVersion(profile) }, ["seed"] = seed
             };
             if (!string.IsNullOrEmpty(paramset)) spec["paramset"] = paramset;
             return new ScenarioModel(spec, null);
@@ -221,7 +221,7 @@ namespace CropSim.Core
             string variant = ProjectVariant(profile);
             if (IsYieldProfile(profile) && !IsCoupledYield)
                 throw new FormatException("Select the Y profile in the application bar to load the coupled greenhouse scenario.");
-            Set("model_profile", new JObject { ["id"] = profile, ["version"] = 1 });
+            Set("model_profile", new JObject { ["id"] = profile, ["version"] = ProfileVersion(profile) });
             if (_spec.ContainsKey("variant")) Set("variant", variant);
             if (!IsYieldProfile(profile))
             {
@@ -423,6 +423,8 @@ namespace CropSim.Core
         string[] Options => Crop == "tomato" ? TomatoOptions : Crop == "potato" ? PotatoOptions : Array.Empty<string>();
 
         public const string YieldBotanical = "yield-vanthoor-botanical", YieldFractal = "yield-vanthoor-fractal";
+        /// <summary>Model version for new scenarios (track E4, 2026-12-04): F, B and S run version 2; yield profiles stay at version 1. Saved version 1 scenarios still load and run unchanged.</summary>
+        public static int ProfileVersion(string profile) => Array.IndexOf(Profiles, profile) >= 0 ? 2 : 1;
         public static bool IsYieldProfile(string profile) => profile == YieldBotanical || profile == YieldFractal;
 
         static string ProjectVariant(string profile)
@@ -539,7 +541,7 @@ namespace CropSim.Core
                 var profile = Object(_spec["model_profile"], "/model_profile");
                 Fields(profile, "/model_profile", "id", "version");
                 Text(profile["id"], "/model_profile/id");
-                Integer(profile["version"] ?? JValue.CreateNull(), "/model_profile/version", 1, 1);
+                Integer(profile["version"] ?? JValue.CreateNull(), "/model_profile/version", 1, 2);
                 string variant = ProjectVariant(profile.Value<string>("id"));
                 if (_spec["variant"] != null && variant != _spec.Value<string>("variant")) throw new FormatException("/variant must agree with /model_profile.");
             }

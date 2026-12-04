@@ -24,7 +24,7 @@
   "potato-botanical-temperature": {
     "crop": "potato",
     "paramset": "tps_reference",
-    "model_profile": {"id": "botanical", "version": 1},
+    "model_profile": {"id": "botanical", "version": 2},
     "initial_state": {
       "day": 0, "origin": "propagule_initialization", "calendar_origin": {"v": "sowing"}, "propagule": {"v": "true_seed"}
     },

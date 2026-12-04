@@ -113,7 +113,7 @@ static class OrganInspectionTests
         {
             ("id", new JValue(uint.MaxValue + 1UL)), ("id", new JValue(4.0)), ("id", new JValue(-1)),
             ("parent", new JValue(1)), ("mass_g", new JValue(double.NaN)), ("dry_mass_g", new JValue(double.PositiveInfinity)),
-            ("birth_day", new JValue(11)), ("growth", new JValue(1.25)), ("start", new JArray(0, 0, "NaN")),
+            ("birth_day", new JValue(11)), ("growth", new JValue(-0.25)), ("start", new JArray(0, 0, "NaN")),
             ("removed", new JValue(1)), ("type", new JObject())
         })
         {
@@ -125,6 +125,9 @@ static class OrganInspectionTests
         Refuse(() => model.Load("invalid", Day(10, Organ(7, 5, "leaf", 9))), "/organs");
         Refuse(() => model.Load("invalid", Day(10, Organ(1, 0, "stem", 7), Organ(1, 0, "stem", 7))), "/organs/1/id");
         Refuse(() => model.Load("invalid", new JObject { ["day"] = 10 }), "/organs");
+        var overPotential = Organ(1, 0, "leaf", 7); overPotential["growth"] = 1.25;  // model version 2: realised area over potential
+        model.Load("v2-over-potential", Day(10, overPotential));
+        Assert(model.Select(1) && model.Selected.Growth == 1.25);
     }
 
     static void Historical()

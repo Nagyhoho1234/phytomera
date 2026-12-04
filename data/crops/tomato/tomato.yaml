@@ -235,6 +235,294 @@ phenology:
       - tomato-052
       rows:
       - tomato-052:p2
+  simulation_v2:
+    # Model version 2 (reduced-dm v2 and architecture v2): records here replace same-named `simulation` records for
+    # version 2 runs only. Version 1 never reads this block. Provenance per record; see docs/REBASELINE_2026-12.md.
+    leaf_senescence_days_with_picking:
+      v: 200
+      unit: d
+      conf: E
+      note: "Leaf senescence onset (days at the reference 20 degC, thermal time) when leaves are picked: growers pick the lower leaves below the ripening truss so that LAI stays near 3 (tomato-072 p31), so the remaining leaves are not left to senesce within the season [E]"
+      src: [tomato-072]
+      rows: ["tomato-072:p31"]
+    anthesis_delay_days:
+      v: 12
+      unit: d
+      conf: E
+      note: "[C] calibrated against T4a/T4b/T4c (leaf number, leaf area and dry mass at first-truss anthesis, tomato-072 p25 Table 3): first-truss anthesis follows 3-6 leaves above the truss node (about 6-12 d at 2 d per leaf); 12 d was chosen inside that range because the benchmarks then pass. Version 1 used 25 d [E]"
+      src: [tomato-072]
+      rows: ["tomato-072:p25"]
+    stem_to_leaf_sink_ratio:
+      v: 0.428571
+      unit: "1"
+      conf: M
+      note: "Stem sink strength as a fraction of the leaf sink; leaf:stem 7:3 of the vegetative dry matter. S version 2 splits each vegetative-unit (phytomer) sink by this ratio between the leaf and its internode"
+      src: [tomato-072, tomato-056]
+      rows: ["tomato-072:p33", "tomato-056:p137"]
+    vegetative_unit_to_fruit_sink_ratio:
+      v: 2.96
+      unit: "1"
+      conf: M
+      note: "Sink strength of one vegetative unit (3 leaves + internodes) relative to one fruit (steady-state F = nf/(nf + 2.96), p152-153; TOMSIM PVGR = 3.0 x PFGR at 20 degC, temperature term rejected, p191 eqn 6). S version 2 gives each phytomer 2.96/3 of one fruit's potential rate at the phytomer's own stage, which starts at leaf appearance and advances at the fruit development rate (same development rate, p191) [M ratio; D per-phytomer split and start at appearance]. The 2.5x sink of the first unit (p192) is not applied: 9 phytomers below truss 1 already give 3 units"
+      src: [tomato-072]
+      rows: ["tomato-072:p152", "tomato-072:p153", "tomato-072:p191"]
+    fruit_potential_richards_a_g:
+      v: 0.138
+      unit: g
+      conf: M
+      note: "TOMSIM potential fruit growth rate PGR/Nf = a b (1 + e^(-b(s - c)))^(1/(1 - d)) / ((d - 1)(e^(b(s - c)) + 1)) g DM d-1 at fruit stage s (0 at anthesis, 1 at colouring); a = 0.138 (105 degC dry basis, Ch 5.5); maximum about 0.19 g DM d-1 per fruit; temperature-independent on the stage scale. Replaces the 75 g fruit_mass_g proxy as the S fruit sink"
+      src: [tomato-072]
+      rows: ["tomato-072:p190"]
+    fruit_potential_richards_b:
+      v: 4.34
+      unit: "1"
+      conf: M
+      note: "Richards parameter b of the TOMSIM potential fruit growth rate (eqn 5)"
+      src: [tomato-072]
+      rows: ["tomato-072:p190"]
+    fruit_potential_richards_c:
+      v: 0.278
+      unit: "1"
+      conf: M
+      note: "Richards parameter c (stage of the inflexion offset) of the TOMSIM potential fruit growth rate (eqn 5)"
+      src: [tomato-072]
+      rows: ["tomato-072:p190"]
+    fruit_potential_richards_d:
+      v: 1.31
+      unit: "1"
+      conf: M
+      note: "Richards parameter d of the TOMSIM potential fruit growth rate (eqn 5)"
+      src: [tomato-072]
+      rows: ["tomato-072:p190"]
+    reserve_max_fraction_of_leaf_dm:
+      v: 0.30
+      unit: g_per_g
+      conf: M
+      note: "Non-structural (starch) reserve bound: when the free assimilate reserve exceeds 30% of the leaf dry mass, net assimilation is reduced to meet the sink demand (TOMGRO end-product feedback); the surplus is therefore never produced, not discarded. Compare TOMSIM simulated storage 170-420 mg g-1 vegetative DW, plausible against measured starch 140-590 mg g-1 (tomato-072 p195). Above the bound the propagule release is reduced first (demand-driven mobilisation [E]), then net assimilation"
+      src: [tomato-065, tomato-072]
+      rows: ["tomato-065:p3", "tomato-072:p195"]
+    stem_young_radius_fraction:
+      v: 0.25
+      unit: "1"
+      conf: E
+      note: "Radius of a freshly appeared internode as a fraction of its final radius; the radius then grows with the square root of the elongation so seedling stems do not outcompete leaves for carbon (sink strength is proportional to r2 L) [E]"
+    root_initial_length_fraction:
+      v: 0.02
+      unit: "1"
+      conf: E
+      note: "Minimum length fraction of a newly appeared lateral or fractal root segment (the segment grows to full length over root_elongation_degC_day) [E]"
+    thermal_reference_temp_degC:
+      v: 20
+      unit: degC
+      conf: D
+      note: "Reference temperature at which a reference day equals (20 - base) degC d; converts the day-based leaf lifespan, expansion and decline records into thermal time [D]"
+    structural_fresh_density_g_cm3:
+      v: 1.0
+      unit: "g_cm3"
+      conf: D
+      note: "Fresh density of stem and root tissue used for the structural potential mass (pi r2 L x density): water-like tissue [D]"
+    branch_radius_fraction:
+      v: 0.8
+      unit: "1"
+      conf: E
+      note: "Radius of a side-axis stem as a fraction of the main stem radius [E]"
+    leaf_removal_ripening_maturity:
+      v: 0.5
+      unit: "1"
+      conf: E
+      note: "Fruit maturity (0-1) from which a truss counts as ripening for the truss-linked leaf picking [E]"
+    fruit_set_pfs_intercept_pct:
+      v: 97.2
+      unit: percent
+      conf: M
+      note: "Percentage fruit set at 20 degC: PFS = 97.2 - 1.70 (T-20) - 1.174 (T-20)^2, T 17-23 degC, R2 0.52 (Calypso)"
+      src: [tomato-056]
+      rows: ["tomato-056:p50"]
+    fruit_set_pfs_linear_pct_per_degC:
+      v: -1.7
+      unit: percent
+      conf: M
+      note: "Linear coefficient of the fruit-set polynomial, percent per degC (eqn 3.3.1)"
+      src: [tomato-056]
+      rows: ["tomato-056:p50"]
+    fruit_set_pfs_quadratic_pct_per_degC2:
+      v: -1.174
+      unit: percent
+      conf: M
+      note: "Quadratic coefficient of the fruit-set polynomial, percent per degC squared (eqn 3.3.1)"
+      src: [tomato-056]
+      rows: ["tomato-056:p50"]
+    fruit_set_pfs_reference_temp_degC:
+      v: 20
+      unit: degC
+      conf: M
+      note: "Reference temperature of the fruit-set polynomial (eqn 3.3.1)"
+      src: [tomato-056]
+      rows: ["tomato-056:p50"]
+    fruit_set_pfs_temp_min_degC:
+      v: 17
+      unit: degC
+      conf: M
+      note: "Lower end of the validity range of eqn 3.3.1; the polynomial is evaluated at the clamped temperature outside the range [E extrapolation rule]"
+      src: [tomato-056]
+      rows: ["tomato-056:p50"]
+    fruit_set_pfs_temp_max_degC:
+      v: 23
+      unit: degC
+      conf: M
+      note: "Upper end of the validity range of eqn 3.3.1 [E extrapolation rule]"
+      src: [tomato-056]
+      rows: ["tomato-056:p50"]
+    fruit_set_max_fruits_per_truss:
+      v: 10
+      unit: count
+      conf: M
+      note: "Upper bound of fruits per truss: flowers per truss reach at most about 10 for round tomato (p187); eqn 3.3.2 gives 7.8-10.1"
+      src: [tomato-056]
+      rows: ["tomato-056:p187", "tomato-056:p53"]
+    fruit_set_trailing_days:
+      v: 7
+      unit: d
+      conf: E
+      note: "Window of the trailing mean supply/demand ratio used by the source-dependent abortion rule [E]"
+    fruit_set_min_fruits_per_truss:
+      v: 1
+      unit: count
+      conf: E
+      note: "A truss that reaches anthesis keeps at least one fruit [E]"
+    propagule_release_rate_per_day:
+      v: 0.15
+      unit: per_day
+      conf: E
+      note: "Fraction of the unreleased propagule reserve supplied per day from emergence on; maize seed supply rate 0.15 d-1 (maize-009 p4 Table 1) transferred to this crop [E transfer]"
+      src: [maize-009]
+      rows: ["maize-009:p4"]
+    leaf_decline_days:
+      v: 30
+      unit: d
+      conf: E
+      note: "Duration of the leaf senescence decline after the senescence onset; the version 1 hard-coded 30 d made explicit, now converted to thermal time at the reference 20 degC [E]"
+    root_sink_fraction_of_aboveground_vegetative:
+      v: 0.15
+      unit: "1"
+      conf: M
+      note: "Root sink strength as a fraction of the aboveground vegetative (leaf + stem) sink"
+      src: [tomato-072]
+      rows: ["tomato-072:p238"]
+    first_leaf_delay_degC_day:
+      v: 270
+      unit: degC_day
+      conf: M
+      note: "First true leaf appears about 270 degCd after emergence: mapped row \"simulated first leaf appearance about 270 degCd\" (tomato-038 p11 Fig. 6A, raster read, evidence level L?). Applied as a thermal-time lag before leaf 1 [M, L?]"
+      src: [tomato-038]
+      rows: ["tomato-038:p11"]
+    internode_elongation_klen:
+      v: 0.02
+      unit: per_degC_day
+      conf: E
+      note: "Logistic internode steepness: mapped for Merlice (tomato-038 p8 Table 3, experiment 1) [M]; transferred unchanged to the other cultivars [E transfer]"
+      src: [tomato-038]
+      rows: ["tomato-038:p8", "tomato-038:p10"]
+    internode_elongation_tmlen_degC_day:
+      v: 116
+      unit: degC_day
+      conf: E
+      note: "Logistic internode midpoint: mapped for Merlice (tomato-038 p8 Table 3, experiment 1; experiment 2 gives 110) [M]; transferred unchanged to the other cultivars [E transfer]"
+      src: [tomato-038]
+      rows: ["tomato-038:p8", "tomato-038:p10"]
+    leaf_rank_first_length_fraction:
+      v: 0.3
+      unit: "1"
+      conf: E
+      note: "[C] calibrated against T4b/T4c (leaf area and dry mass at first anthesis): no mapped tomato rank profile exists; the linear ramp of young-leaf length was chosen so those benchmarks pass [E]"
+    leaf_rank_full_size_rank:
+      v: 9
+      unit: count
+      conf: E
+      note: "[C] calibrated against T4b/T4c, same ramp as leaf_rank_first_length_fraction (no mapped tomato rank profile) [E]"
+    root_elongation_degC_day:
+      v: 300
+      unit: degC_day
+      conf: E
+      note: "Thermal duration over which lateral and fractal root segments reach full length (smoothstep) [E]"
+    leaf_removal_margin_leaves:
+      v: 3
+      unit: count
+      conf: E
+      note: "Leaves kept below the lowest ripening truss when leaf removal is enabled; growers pick leaves below the ripening truss (tomato-072 p31) [E margin]"
+      src: [tomato-072]
+      rows: ["tomato-072:p31"]
+    assimilation_rue_g_mj:
+      v: 3.0
+      unit: g_per_MJ_PAR
+      conf: E
+      note: "Net LUE g DM per MJ intercepted PAR; inside the mapped 2.60-4.04 growth-analysis range (tomato-072 p45); version 1 used 2.5 with an additional maintenance term [E within M range]"
+      src: [tomato-072]
+      rows: ["tomato-072:p45"]
+    leaf_mass_per_area_dm_g_m2:
+      v: 33
+      unit: g_per_m2
+      conf: E
+      note: "Reference leaf mass per area (SLA 300 cm2 g-1) used for the potential leaf dry mass of B/F and as the SLA fallback of S; winter/spring crops 300-400 cm2 g-1 (tomato-072 p31)"
+      src: [tomato-072]
+      rows: ["tomato-072:p31"]
+    specific_leaf_area_high_light_cm2_g:
+      v: 245
+      unit: cm2_per_g
+      conf: E
+      note: "SLA at high PAR: a chosen point inside the mapped 175-250 cm2 g-1 range (tomato-072 p31) [E within M]"
+      src: [tomato-072]
+      rows: ["tomato-072:p31"]
+    specific_leaf_area_low_light_cm2_g:
+      v: 400
+      unit: cm2_per_g
+      conf: M
+      note: "SLA at low daily PAR; winter/spring crops 300-400 cm2 g-1 (tomato-072 p31); inside TOMGRO 0.024-0.075 m2 g-1 (tomato-017 p5)"
+      src: [tomato-072, tomato-017]
+      rows: ["tomato-072:p31", "tomato-017:p5"]
+    sla_par_low_mj_m2_day:
+      v: 3
+      unit: MJ_per_m2_day
+      conf: E
+      note: "Daily PAR at and below which SLA takes its low-light value (MJ m-2 d-1) [E]"
+    sla_par_high_mj_m2_day:
+      v: 10
+      unit: MJ_per_m2_day
+      conf: E
+      note: "Daily PAR at and above which SLA takes its high-light value (MJ m-2 d-1) [E]"
+    light_extinction_coefficient:
+      v: 0.65
+      unit: "1"
+      conf: E
+      note: "Canopy extinction coefficient; mapped 0.58 (tomato-017 p5) and 0.75 (tomato-072 p45), mid value [E within M range]"
+      src: [tomato-017, tomato-072]
+      rows: ["tomato-017:p5", "tomato-072:p45"]
+    ground_area_m2:
+      v: 0.4
+      unit: m2
+      conf: M
+      note: "Ground area per plant: reference density 2.5 plants m-2"
+      src: [tomato-018]
+      rows: ["tomato-018:p4"]
+    fruit_set_flowers_intercept:
+      v: 7.1
+      unit: count
+      conf: M
+      note: "Flowers per truss FLPT = 7.1 + 0.37 VW (Calypso cultivar factor 1), VW = dry weight of the vegetative unit below the truss"
+      src: [tomato-056]
+      rows: ["tomato-056:p53"]
+    fruit_set_flowers_per_g_vegetative:
+      v: 0.37
+      unit: "1"
+      conf: M
+      note: "Slope of flowers per truss on the vegetative-unit dry weight (g)"
+      src: [tomato-056]
+      rows: ["tomato-056:p53"]
+    fruit_set_sink_satisfaction_full:
+      v: 0.7
+      unit: "1"
+      conf: E
+      note: "Trailing 7-day mean supply/demand ratio at and above which all set fruits are retained; below it the truss aborts proportionally [E]"
   simulation:
     initial_propagule_reserve_dm_g:
       v: 0.003

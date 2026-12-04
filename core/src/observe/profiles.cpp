@@ -58,6 +58,36 @@ Builder common() {
   b.set("icp_max_pair_dist_m", 0.03, "[D]");
   b.set("icp_sample_stride", 4, "[D]");
   b.set("max_points", 0, "[D] 0 = unlimited; otherwise a deterministic uniform thinning cap");
+  // Part labels (A5.2, D1).
+  b.set("part_labels", false, "[D] true reports petiole (16) / rachis (17) triangles of tomato leaves as their own class; off keeps the leaf class");
+  // Scale-aware sampling rule (A5.3, D3). Off by default so existing configs reproduce.
+  b.set("spacing_rule", "fixed", "[D] fixed = the spacing keys below; voxel_fraction = spacing_fraction x spacing_voxel_normalised x spacing_crop_radius_h x H");
+  b.set("spacing_fraction", 0.5, "[E] Nyquist-Shannon half-sampling: at least two returns across the consumer voxel edge; sampling theory, no mapped sensor paper states it");
+  b.set("spacing_voxel_normalised", 0.012, "[D] consumer voxel edge in normalised units (tools/ml/common.py VOXEL)");
+  b.set("spacing_crop_radius_h", 1.2, "[D] normalisation unit length in plant heights (tools/ml/common.py RADIUS_H)");
+  b.set("spacing_min_m", 0.0, "[D] sensor floor for sweep spacing; 0 = none");
+  b.set("angular_step_min_deg", 0.0, "[D] sensor floor for the grid angular step; 0 = none");
+  b.set("ray_budget", 0, "[D] 0 = unlimited; otherwise both spacings are coarsened uniformly until the estimated ray count fits");
+  // Scene realism (A5.3, D5). Off by default.
+  b.set("ground_radius_h", 0.0, "[D] 0 = off; else the soil disc radius is at least this many plant heights (1.8 = 1.5 x the normalisation crop radius 1.2 H)");
+  b.set("ground_sweep_radius_h", 0.0, "[D] 0 = off; sweep scanners add a top-down soil pass out to this many plant heights");
+  b.set("pot_rim_probability", 0.0, "[D] probability that a pot rim (class 19) is present; drawn per sample from the observation seed");
+  b.set("pot_rim_radius_m", Json::array({0.05, 0.10}), "[E] pot rim radius range; Pheno4D plants grow in pots (P01 p15) but no pot size is reported");
+  b.set("pot_rim_wall_height_m", 0.02, "[E] rim height above the soil plane");
+  b.set("pot_rim_width_m", 0.006, "[E] rim lip width");
+  b.set("pole_probability", 0.0, "[D] probability that a vertical support pole (class 18) is present; drawn per sample");
+  b.set("pole_offset_m", Json::array({0.025, 0.06}), "[E] horizontal pole offset from the plant axis; TomatoWUR scenes contain a pole (P02 p9) without dimensions");
+  b.set("pole_radius_m", 0.006, "[E] round stake radius");
+  b.set("pole_height_h", 1.1, "[D] pole height in plant heights");
+  // Scanner domain randomisation (A5.3, D6). Ranges [D]; log-uniform for scales; every draw is recorded per sample.
+  b.set("randomise", false, "[D] per-sample draws from the observation seed; recorded in scan_report.randomisation");
+  b.set("randomise_spacing_scale", Json::array({0.5, 2.0}), "[D] multiplies the sampling spacing");
+  b.set("randomise_range_noise_scale", Json::array({0.5, 2.0}), "[D] multiplies range_noise_m");
+  b.set("randomise_pose_scale", Json::array({0.5, 2.0}), "[D] multiplies the pose errors");
+  b.set("randomise_dropout", Json::array({0.0, 0.05}), "[E] random return loss range");
+  b.set("randomise_grazing_start_deg", Json::array({65.0, 80.0}), "[E] grazing-angle fade start range");
+  b.set("randomise_grazing_end_deg", Json::array({85.0, 89.5}), "[E] grazing-angle fade end range");
+  b.set("randomise_views", Json::array({2, 4}), "[D] view count (grid) or elevation passes (sweep)");
   return b;
 }
 
@@ -91,6 +121,7 @@ Builder tls_field() {
   b.set("icp_iterations", 30, "[D]");
   b.set("icp_max_pair_dist_m", 0.015, "[D]");
   b.set("icp_sample_stride", 1, "[D]");
+  b.set("angular_step_min_deg", 0.023, "[M] L11 p3: ~2 mm spacing at ~5 m = 0.023 deg is the sensor floor for the sampling rule (derived)");
   return b;
 }
 
@@ -121,6 +152,7 @@ Builder triangulation() {
   b.set("pose_error_rotation_deg", 0.002, "[E]");
   b.set("icp_enabled", false, "[M] P01 p5: arm pose registers profiles in the arm frame; no ICP between sweeps");
   b.set("ground_plane", true, "[M] P01 p6: clouds still contain pot and soil");
+  b.set("spacing_min_m", 0.000012, "[M] P01 p6: along-line point spacing 0.012-0.018 mm is the sensor floor for the sampling rule");
   return b;
 }
 }  // namespace

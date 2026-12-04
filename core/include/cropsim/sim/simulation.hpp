@@ -42,6 +42,9 @@ struct Organ {
   Vec a, b;
   double radius = 0, width = 0, mass = 0, maturity = 0, dry_mass = 0, potential_mass = 0, area = 0,
          growth = 0, development_age = 0;
+  // Model version 2 only (organ ontogeny): thermal age since organ birth (degC d above the leaf base), realized
+  // fraction of the final organ vector (lateral roots) and the leaf's potential area under today's expansion.
+  double thermal_age = 0, elongation = 1, potential_area = 0;
   bool harvested = false, removed = false, reproductive_started = false;
 };
 struct Day {
@@ -50,6 +53,8 @@ struct Day {
          harvest_g = 0, biomass_g = 0, carbon_g = 0;
   double seed_source_dry_g = 0, dry_biomass_g = 0, harvest_dry_g = 0, assimilated_dry_g = 0,
          respired_dry_g = 0, reserve_dry_g = 0, removed_dry_g = 0;
+  double seed_pool_dry_g = 0, sink_satisfaction = 1;  // model version 2: unreleased propagule reserve, supply/demand
+  double seed_supply_ended = 0;                       // model version 2: 1 once the mother-tuber supply stopped (latched)
   std::string stage;
   bool terminal = false;
   std::string stop_reason;
@@ -61,11 +66,19 @@ struct Vertex {
   float x, y, z, nx, ny, nz;
   uint32_t rgba, organ_id;
 };
+// Optional per-triangle part tag (A5.2): triangles [first_triangle, first_triangle + triangle_count) belong to a
+// sub-part of their organ (16 petiole, 17 rachis of a tomato leaf). The tag changes no vertex, index or hash; a
+// scanner that asks for part labels reports the tag instead of the organ class. Spans are ascending and disjoint.
+struct PartSpan {
+  uint32_t first_triangle = 0, triangle_count = 0;
+  uint16_t part = 0;
+};
 struct Mesh {
   std::vector<Vertex> vertices;
   std::vector<uint32_t> indices;
   std::array<float, 6> bounds{};
   std::map<uint32_t, uint16_t> organ_classes;
+  std::vector<PartSpan> part_spans;
 };
 struct Point {
   double x, y, z;
@@ -140,6 +153,7 @@ class Simulation {
   std::string crop_, variant_;
   std::map<std::string, std::string, std::less<>> group_variants_;
   bool carbon_enabled_ = false;
+  int model_version_ = 1;  // 1: frozen baseline behaviour; 2: plausibility-fixed (reduced-dm v2, architecture v2)
   bool maturity_endpoint_ = false;
   bool versioned_management_ = false;
   std::string_view group_variant(std::string_view group) const;
@@ -170,6 +184,8 @@ class Simulation {
   Json management_checkpoint() const;
   void restore_management(const Json& checkpoint, const Json& resolved);
   Development advance_development(StepDraft& draft, double temperature, double stress);
+  Development advance_development_v2(StepDraft& draft, double temperature, double stress);
+  void realize_resources_v2(StepDraft& draft, const Json& environment, double stress);
   double dry_fraction(const Organ& organ, ParameterUpdates& updates);
   void realize_resources(StepDraft& draft, const Json& environment, double stress);
   void commit_day(StepDraft&& draft);

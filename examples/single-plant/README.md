@@ -1,6 +1,6 @@
 # Reproducible RX958 scenario pack
 
-These six tomato scenarios share the RX958 managed reference parameter set, the reduced dry-matter model S, and biological seed `18446744073709551615`. The inputs use run specification v2 and carry exploratory [D] evidence. They exercise model responses to prescribed conditions. They do not calibrate cultivar responses or predict observed yields. [Forcing presets](../../unity/CropSim/Assets/CropSim/Core/ScenarioPresets.cs)
+These six tomato scenarios share the RX958 managed reference parameter set, the reduced dry-matter model S (model version 2 since the E4 re-baseline, 2026-12-04; version 1 stays available for old runs), and biological seed `18446744073709551615`. The inputs use run specification v2 and carry exploratory [D] evidence. They exercise model responses to prescribed conditions. They do not calibrate cultivar responses or predict observed yields. [Forcing presets](../../unity/CropSim/Assets/CropSim/Core/ScenarioPresets.cs)
 
 | Input | Daily mean temperature (°C) | PAR (MJ m⁻² d⁻¹) | Water multiplier | Nitrogen multiplier | Management contrast |
 |---|---:|---:|---:|---:|---|
@@ -9,9 +9,9 @@ These six tomato scenarios share the RX958 managed reference parameter set, the 
 | [Warmer](warmer.json) | 24 | 6 | 1 | 1 | |
 | [Lower PAR](lower-par.json) | 20 | 3 | 1 | 1 | |
 | [Imposed water and nitrogen limits](resource-limits.json) | 20 | 6 | 0.6 | 0.8 | |
-| [Topped](topped.json) | 20 | 6 | 1 | 1 | Primary shoot arrest at the opening of day 43 |
+| [Topped](topped.json) | 20 | 6 | 1 | 1 | Primary shoot arrest at the opening of day 70 |
 
-Water and nitrogen values are dimensionless prescribed multipliers. The model uses their minimum. The topping date follows the existing exploratory management example. On day 42 the matching baseline has an established primary stem and initiated trusses. The event targets the primary shoot and leaves those trusses in place. All six scenarios share the template's automatic picking of eligible ripe fruit. [Event contract](../../docs/SINGLE_PLANT_EVENTS.md) [Forcing and model units](../../docs/SINGLE_PLANT_CONTRACT_V1.md)
+Water and nitrogen values are dimensionless prescribed multipliers. The model uses their minimum. The topping date is an exploratory management choice (E4 re-baseline: day 70, was 43 under model version 1). On day 69 the matching model-version-2 baseline has an established primary stem and four initiated trusses; the first truss appears on day 45. The event targets the primary shoot and leaves those trusses in place. All six scenarios share the template's automatic picking of eligible ripe fruit. [Event contract](../../docs/SINGLE_PLANT_EVENTS.md) [Forcing and model units](../../docs/SINGLE_PLANT_CONTRACT_V1.md)
 
 Day 0 is sowing. The RX958 template resolves a managed termination on day 211 and a numerical safety limit of day 280. Those values describe the model settings and carry their own evidence in the bundle.
 

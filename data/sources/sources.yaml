@@ -576,3 +576,63 @@ sources:
     class: A
     status: mapped
     map: [potato-010]
+  maize-004:
+    citation: "Fournier C et al. (1999) ADEL-maize: an L-system based model for the integration of growth processes from the organ to the canopy. Application to regulation of morphogenesis by light availability. Agronomie 19(3-4): 313-327"
+    doi: 10.1051/agro:19990311
+    class: A
+    status: mapped
+    map: [maize-004]
+  maize-009:
+    citation: "Jean‐Louis Drouet et al. (2003) GRAAL: a model of GRowth, Architecture and carbon ALlocation during the vegetative phase of the whole maize plant. Ecological Modelling"
+    doi: 10.1016/s0304-3800(03)00072-3
+    class: A
+    status: mapped
+    map: [maize-009]
+  maize-032:
+    citation: "Yang HS et al. (2004) Hybrid-maize - a maize simulation model that combines two crop modeling approaches. Field Crops Research 87(2-3):131-154"
+    doi: 10.1016/j.fcr.2003.10.003
+    class: B
+    status: mapped
+    map: [maize-032]
+  maize-052:
+    citation: "Fan PP et al. (2020) A new empirical equation to describe the vertical leaf distribution profile of maize. The Journal of Agricultural Science 158:676-686"
+    doi: 10.1017/S0021859621000010
+    class: B
+    status: mapped
+    map: [maize-052]
+  maize-057:
+    citation: "Birch CJ et al. (1998) Improved methods for predicting individual leaf area and leaf senescence in maize (Zea mays). Australian Journal of Agricultural Research 49:249-262"
+    doi: 10.1071/A97010
+    class: B
+    status: mapped
+    map: [maize-057]
+  potato-015:
+    citation: "Fleisher DH et al. (2011) Potato Stem Density Effects on Canopy Development and Production. Potato Research 54:137-155"
+    doi: 10.1007/s11540-011-9185-2
+    class: B
+    status: mapped
+    map: [potato-015]
+  potato-035:
+    citation: "Raymundo R et al. (2017) Performance of the SUBSTOR-potato model across contrasting growing conditions. Field Crops Research 202:57-76"
+    doi: 10.1016/j.fcr.2016.04.012
+    class: B
+    status: mapped
+    map: [potato-035]
+  tomato-017:
+    citation: "James W. Jones et al. (1991) A DYNAMIC TOMATO GROWTH AND YIELD MODEL (TOMGRO). Transactions of the ASAE"
+    doi: 10.13031/2013.31715
+    class: B
+    status: mapped
+    map: [tomato-017]
+  tomato-018:
+    citation: "E. Heuvelink (1999) Evaluation of a Dynamic Simulation Model for Tomato Crop Growth and Development. Annals of Botany"
+    doi: 10.1006/anbo.1998.0832
+    class: B
+    status: mapped
+    map: [tomato-018]
+  tomato-065:
+    citation: "Christian Gary et al. (1995) SIMULATION OF INDIVIDUAL ORGAN GROWTH AND DEVELOPMENT ON A TOMATO PLANT: A MODEL AND A USER-FRIENDLY INTERFACE. Acta Horticulturae"
+    doi: 10.17660/actahortic.1995.399.23
+    class: A
+    status: mapped
+    map: [tomato-065]

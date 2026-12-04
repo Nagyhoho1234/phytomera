@@ -236,6 +236,182 @@ phenology:
       - maize-092
       rows:
       - maize-092:p7
+  simulation_v2:
+    # Model version 2 (reduced-dm v2 and architecture v2): records here replace same-named `simulation` records for
+    # version 2 runs only. Version 1 never reads this block. Provenance per record; see docs/REBASELINE_2026-12.md.
+    stem_to_leaf_sink_ratio:
+      v: 1.0
+      unit: "1"
+      conf: E
+      note: "Stem sink strength as a fraction of the leaf sink; a maize culm carries about as much dry matter as the leaves at silking [E]"
+    kernel_potential_growth_mg_per_day:
+      v: 8.7
+      unit: mg_per_day
+      conf: M
+      note: "Potential kernel filling rate G5 per kernel (Hybrid-Maize default, CERES genetic coefficient, mean of Jones and Kiniry 1986 Table 3.4); the S version 2 kernel sink during effective grain filling. Applied without the CERES temperature response (runs at constant temperature) [E simplification]"
+      src: [maize-032]
+      rows: ["maize-032:p21"]
+    kernel_growth_lag_degC_day:
+      v: 170
+      unit: degC_day
+      conf: M
+      note: "CERES stage 4: silking to the start of effective grain filling, 170 degCd base 8 degC (kernel thermal age uses the maize leaf base 8 degC); no kernel sink before it"
+      src: [maize-032]
+      rows: ["maize-032:p9"]
+    reserve_max_fraction_of_leaf_dm:
+      v: 0.30
+      unit: g_per_g
+      conf: E
+      note: "Non-structural reserve bound, transferred from the tomato TOMGRO rule (tomato-065 p3: above 30% of leaf weight, net assimilation is reduced to meet sink demand); no mapped maize value [E transfer]. Above the bound the propagule release is reduced first (demand-driven mobilisation [E]), then net assimilation"
+      src: [tomato-065]
+      rows: ["tomato-065:p3"]
+    stem_young_radius_fraction:
+      v: 0.25
+      unit: "1"
+      conf: E
+      note: "Radius of a freshly appeared internode as a fraction of its final radius; the radius then grows with the square root of the elongation so seedling stems do not outcompete leaves for carbon (sink strength is proportional to r2 L) [E]"
+    root_initial_length_fraction:
+      v: 0.02
+      unit: "1"
+      conf: E
+      note: "Minimum length fraction of a newly appeared lateral or fractal root segment (the segment grows to full length over root_elongation_degC_day) [E]"
+    thermal_reference_temp_degC:
+      v: 20
+      unit: degC
+      conf: D
+      note: "Reference temperature at which a reference day equals (20 - base) degC d; converts the day-based leaf lifespan, expansion and decline records into thermal time [D]"
+    structural_fresh_density_g_cm3:
+      v: 1.0
+      unit: "g_cm3"
+      conf: D
+      note: "Fresh density of stem and root tissue used for the structural potential mass (pi r2 L x density): water-like tissue [D]"
+    propagule_release_rate_per_day:
+      v: 0.15
+      unit: per_day
+      conf: M
+      note: "Seed supply rate of the GRAAL maize parameterization"
+      src: [maize-009]
+      rows: ["maize-009:p4"]
+    leaf_decline_days:
+      v: 30
+      unit: d
+      conf: E
+      note: "Duration of the leaf senescence decline after onset; version 1 hard-coded 30 d made explicit (thermal time at 20 degC) [E]"
+    root_sink_fraction_of_aboveground_vegetative:
+      v: 0.2
+      unit: "1"
+      conf: E
+      note: "Root sink as a fraction of aboveground vegetative sink; tomato value 0.15 (tomato-072 p238) raised for a fibrous root system [E]"
+    internode_elongation_klen:
+      v: 0.02
+      unit: per_degC_day
+      conf: E
+      note: "Logistic internode steepness transferred from tomato Merlice (tomato-038 p8); no mapped maize internode function [?]"
+      src: [tomato-038]
+      rows: ["tomato-038:p8"]
+    internode_elongation_tmlen_degC_day:
+      v: 116
+      unit: degC_day
+      conf: E
+      note: "Logistic internode midpoint transferred from tomato Merlice (tomato-038 p8); no mapped maize internode function [?]"
+      src: [tomato-038]
+      rows: ["tomato-038:p8"]
+    stem_elongation_start_rank:
+      v: 6
+      unit: count
+      conf: E
+      note: "Internodes up to this rank stay compressed before stem elongation begins; no mapped maize function [?]"
+    compressed_internode_fraction:
+      v: 0.15
+      unit: "1"
+      conf: E
+      note: "Final length of a compressed early internode as a fraction of the full internode length [E]"
+    leaf_area_rank_peak_m2:
+      v: 0.0855
+      unit: m2
+      conf: M
+      note: "Largest blade area of the Gaussian rank profile: 855 cm2 at rank 13.8, width 4.5"
+      src: [maize-052]
+      rows: ["maize-052:p7"]
+    leaf_area_rank_peak_position:
+      v: 13.8
+      unit: count
+      conf: M
+      note: "Leaf rank of the largest blade"
+      src: [maize-052]
+      rows: ["maize-052:p7"]
+    leaf_area_rank_width:
+      v: 4.5
+      unit: count
+      conf: M
+      note: "Width (standard deviation, ranks) of the Gaussian rank profile"
+      src: [maize-052]
+      rows: ["maize-052:p7"]
+    leaf_area_rank_linear_m2_per_rank:
+      v: 0.00098
+      unit: m2
+      conf: M
+      note: "Area of leaves 1-4 is 9.8 x rank cm2"
+      src: [maize-057]
+      rows: ["maize-057:p3"]
+    leaf_area_rank_linear_until:
+      v: 4
+      unit: count
+      conf: M
+      note: "Last rank that follows the linear early-leaf law before the Gaussian profile"
+      src: [maize-057]
+      rows: ["maize-057:p3"]
+    root_elongation_degC_day:
+      v: 300
+      unit: degC_day
+      conf: E
+      note: "Thermal duration over which lateral and fractal root segments reach full length [E]"
+    leaf_mass_per_area_dm_g_m2:
+      v: 36
+      unit: g_per_m2
+      conf: M
+      note: "Structural leaf mass per area 36.1 g m-2 (SLA 277 cm2 g-1)"
+      src: [maize-004]
+      rows: ["maize-004:p8"]
+    specific_leaf_area_high_light_cm2_g:
+      v: 277
+      unit: cm2_per_g
+      conf: M
+      note: "SLA at high PAR = 1 / 36.1 g m-2"
+      src: [maize-004]
+      rows: ["maize-004:p8"]
+    specific_leaf_area_low_light_cm2_g:
+      v: 300
+      unit: cm2_per_g
+      conf: E
+      note: "Low-light end of the SLA ramp: the field maximum of 300 cm2 g-1 (maize-032 p8) used as the low-light value is an [E] construction [M value, E role]"
+      src: [maize-032]
+      rows: ["maize-032:p8"]
+    light_extinction_coefficient:
+      v: 0.6
+      unit: "1"
+      conf: E
+      note: "Canopy extinction coefficient; Hybrid-Maize 0.55 and CERES 0.65 (maize-032 p7), mid value [E within M range]"
+      src: [maize-032]
+      rows: ["maize-032:p7"]
+    ground_area_m2:
+      v: 0.127
+      unit: m2
+      conf: M
+      note: "Ground area per plant at 79,000 plants ha-1"
+      src: [maize-092]
+      rows: ["maize-092:p7"]
+    sla_par_low_mj_m2_day:
+      v: 3
+      unit: MJ_per_m2_day
+      conf: E
+      note: "Daily PAR at and below which SLA takes its low-light value (MJ m-2 d-1) [E]"
+    sla_par_high_mj_m2_day:
+      v: 10
+      unit: MJ_per_m2_day
+      conf: E
+      note: "Daily PAR at and above which SLA takes its high-light value (MJ m-2 d-1) [E]"
+
   simulation:
     initial_propagule_reserve_dm_g:
       v: 0.25

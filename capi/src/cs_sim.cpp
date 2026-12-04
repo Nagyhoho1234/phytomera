@@ -218,7 +218,9 @@ CS_API cs_status CS_CALL cs_sim_metrics_table(cs_sim* h, cs_table_view* out) {
                      {"leaf_count", "count"},
                      {"fresh_biomass_g", "g_fresh"},
                      {"dry_biomass_g", "gDM"},
-                     {"harvest_g", "g_fresh"}},
+                     {"harvest_g", "g_fresh"},
+                     {"nonstructural_reserve_dry_g", "gDM"},
+                     {"total_dry_matter_g", "gDM"}},
                     out);
   CS_GUARD_END
 }

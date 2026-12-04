@@ -56,6 +56,8 @@ FIELD_DIMENSIONS: dict[str, str] = {
     # density / mass / area
     "tissue_density": "density", "dry_matter_fraction": "mass_fraction", "specific_leaf_area": "area_per_mass",
     "total_length": "length_density", "leaf_area": "area",
+    # model version 2 leaf-area-by-rank profile parameters that are ranks (counts), not areas (E4)
+    "leaf_area_rank_peak_position": "count", "leaf_area_rank_width": "count", "leaf_area_rank_linear_until": "count",
 }
 
 

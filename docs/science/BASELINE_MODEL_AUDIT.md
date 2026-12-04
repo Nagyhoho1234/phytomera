@@ -1,5 +1,19 @@
 # Baseline single-plant model plausibility audit (F/B/S, tomato, maize, potato)
 
+> Status 2026-12-04 (track E, second round after the follow-up review `TRACK_E_REVIEW.md` F.0-F.8): the fix plan is implemented as
+> model version 2 (version 1 stays frozen). **113** passing checks are independent of the model's own parameter sources, of
+> calibration and of the amended T15/T16 rules (previous round, re-tagged per review F2: 120; version 1: 93). T14/T15/T16 are design/consistency checks without literature numbers; without them the figure is 109 of 140 independent checks. By evidence category
+> (version 1 / previous round / this round): independent 101 / 147 / 120 passing, in-sample 32 / 146 / 134, calibrated [C] 11 / 40 /
+> 42. Counting in-sample and calibrated checks too, 296 of 385 pass (previous round 333, version 1 144); the drop comes from P0-5:
+> S sink strengths are now mapped organ potentials (TOMSIM fruit and vegetative unit, tomato-072; maize kernel G5, maize-032;
+> LINTUL-POTATO tuber sink, potato-033; potato leaf area by rank, potato-002) instead of the B potentials, leaf area is S carbon x
+> SLA without the B cap, and the free reserve is bounded at 30% of the leaf dry mass (TOMGRO feedback, tomato-065 p3) and
+> reported (`nonstructural_reserve_dry_g`, `total_dry_matter_g`). 89 checks fail on version 2; each has a written, sourced reason in
+> `tests/plausibility/known_failures.py` (strict xfail), which documents a limitation and does not make the value acceptable. Main
+> open limitations: the tomato seedling has no mapped sink during the first-leaf lag (T15, T3), the large S canopy from the TOMSIM unit sink, SLA 334 cm2 g-1
+> with [E] light thresholds and the RUE-LAI feedback (T5max, T11, T16 rise; TOMSIM's own LAI over-prediction, tomato-072 p247, is attributed there to overestimated SLA), seed-started temperature and light contrasts (T12dm, T13dm, T14), true-seed potato.
+> See `docs/REBASELINE_2026-12.md`; before/after report `examples/plausibility/report/index.html`.
+
 Audit date 2026-12-04, repository `main` at `b726a70`. Diagnosis and fix plan only; no model code or parameter was changed. Pages are one-based physical PDF pages from `literature/maps/<id>.md`, `literature/PARAMETER_TABLE.csv` and `literature/addendum/`. Provenance flags follow the project rule: **[M]** mapped, **[E]** estimate, **[D]** design/derived, **[?]** unknown. Pheno4D and TomatoWUR are held out. They appear below only as a symptom and must never be used for fitting.
 
 ## 1. Method
@@ -163,6 +177,16 @@ Proposed test module: `tools/py/tests/test_plausibility_benchmarks.py`. It uses 
 | P4 | Thermal time emergence → LA 0.75 m² plant⁻¹ (LAI 3) | 650 °Cd base 0, no stress, `potato-031` p4 | 450–1000 °Cd (seed tuber) | B ~1000 (edge); S never: fail |
 | P5 | Tuber DM per plant at harvest; tuber dry fraction | TPS stand 511 g m⁻², 19.6% DM, `potato-005` p12; large-tuber DM 3.30 g per MJ intercepted PAR, `potato-025` p10 | seed tuber 80–350 g; TPS 40–250 g; fraction 0.17–0.23 | bintje B 240 pass, S 84 pass; TPS S 1.1 fail |
 | P6 | Mother-tuber supply | stops at LAI 0.75, `potato-031` p2 | reserve exhausted by LAI ≤ 1.0, not on the emergence day | check after P0-1 |
+
+**Amendment A1 (2026-12-04, [D], track E): T15/T16 definitions.** The rules above were first committed in the suite in a stricter
+form (T15 also required the standing-plus-removed dry matter to rise) and were then re-stated crop-consistently, with the reasons:
+(1) T15 follows the table text: only `assimilated_dry_g` must rise (the net-LUE profile has no respiration, so a seedling that banks
+assimilate in its reserve during the first-leaf lag is not frozen); (2) for the single-harvest crops (maize, potato) T15 ends and T16
+windows after the season-end event (physiological maturity or the harvest event, whichever is first) are excused, which the table
+already allows for harvest events and CLAUDE.md rule 9 requires for a managed season end; (3) the rise rule of T16 ("after d60") is
+replaced by the crop-consistent condition LAI >= 0.5 at the window start (ground areas 0.4, 0.127 and 0.25 m2 per plant), because a
+cool or late seedling is still exponential at d60. A check that passes only under the amended rules is flagged
+`amended_rule_dependent` in the results and counted separately in the report. (The suite's code first kept "after day 60" as an extra condition; it was aligned with this text on 2026-12-04, review F6.)
 
 Run every benchmark for F, B and S. Mark T12–T14, T15–T16, Z6 and P6 as **S-only** (B/F ignore carbon by design). Mark T3 S-and-B and the rest geometry/all-variant.
 

@@ -1,66 +1,52 @@
-"""Domain-gap report: synthetic CropSim clouds vs Pheno4D (tomato, maize) and TomatoWUR (tomato).
+"""Domain-gap report v2 (A5.4): synthetic CropSim clouds vs Pheno4D (tomato, maize) and TomatoWUR (tomato).
 
-usage: python -I -X utf8 domain_gap.py --synthetic DIR --pheno4d Pheno4D.zip --tomatowur TomatoWUR.zip --out report_dir
+usage:
+  python -I -X utf8 domain_gap.py --synthetic DIR --pheno4d Pheno4D.zip --tomatowur TomatoWUR.zip --out report_dir
+         [--cache-dir DIR] [--workers 40] [--data-info JSON] [--legacy-summary JSON] [--force-real]
 
-The real datasets are untrusted data used read-only to MEASURE the gap; no CropSim parameter is tuned on them
-(PRODUCT_PLAN decision 5). Pheno4D is read straight from the zip; TomatoWUR members are read from the zip as well.
-Units: Pheno4D is in millimetres, TomatoWUR and CropSim in metres; the report is in millimetres.
-Pheno4D day index: file date 0305 -> day 1 (tomato) and 0313 -> day 1 (maize); the synthetic day axis is
-days since emergence + 1 (an alignment assumption stated in the report, not a fit).
+Runs unchanged on any dataset version (path argument). Metrics: tools/dataset/gap_metrics.py (unit-tested).
+Defaults: --workers 40, --cache-dir C:/cropsim_work/a54 (fast SSD; real and synthetic stat caches).
+Outputs in --out: gap_summary.json (D1-D5 pass/fail, per-profile tables, signatures, class shares, stage windows),
+index.html, v2_*.png, holdout_looks.jsonl (append-only look log).
+
+Held-out discipline (binding): Pheno4D and TomatoWUR are evaluation-only and are read to MEASURE the gap. Nothing computed
+here is written back to any generator, scanner or plant parameter. Every run that touches real-data statistics appends a
+line to holdout_looks.jsonl. A failed check leads to a fix justified from literature, sensor specification or design rule.
+
+Units: report in millimetres; Pheno4D is mm, TomatoWUR and CropSim are metres. Day axis: synthetic = days since emergence + 1;
+Pheno4D file date 0305 (tomato) / 0313 (maize) = day 1 (an alignment assumption, not a fit).
 """
 
 import argparse
-import io
+import datetime
+import hashlib
 import json
 import re
+import subprocess
 import sys
 import zipfile
 from multiprocessing import Pool
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I removes the script dir from sys.path
+
 import numpy as np
 import pandas as pd
-from scipy.spatial import cKDTree
 
-MIN_LEAF_PTS = 30
+import gap_metrics as gm
+
 DT = np.dtype([("x", "<f4"), ("y", "<f4"), ("z", "<f4"), ("i", "<f4"), ("id", "<u4"), ("c", "<u2"), ("d", "<u2")])
+PRIMARY_PROFILE = "triangulation_pheno4d"   # the Pheno4D-matched scanner (D3, D9)
+SIG_KEYS = ["stem_z50", "stem_r50", "leaf_z50", "leaf_r50", "soil_z50", "soil_r50"]
 
 
-def cloud_stats(xyz_mm, soil, stem, leaf_ids, rng_seed=0):
-    """xyz in mm. soil/stem boolean masks, leaf_ids int array (0 = not a leaf instance)."""
-    n = len(xyz_mm)
-    out = {"points": int(n), "soil_points": int(soil.sum()), "stem_points": int(stem.sum())}
-    nonsoil = ~soil
-    out["nonsoil_points"] = int(nonsoil.sum())
-    ground = float(np.median(xyz_mm[soil, 2])) if soil.sum() > 100 else 0.0
-    zs = xyz_mm[nonsoil, 2]
-    out["height_mm"] = float(np.percentile(zs, 99.9) - ground) if len(zs) else 0.0
-    lens, pts = [], []
-    if (leaf_ids > 0).any():
-        order = np.argsort(leaf_ids, kind="stable")
-        ids_sorted = leaf_ids[order]
-        starts = np.flatnonzero(np.r_[True, ids_sorted[1:] != ids_sorted[:-1]])
-        ends = np.r_[starts[1:], len(ids_sorted)]
-        for a, b in zip(starts, ends):
-            if ids_sorted[a] == 0 or b - a < MIN_LEAF_PTS:
-                continue
-            p = xyz_mm[order[a:b]].astype(np.float64)
-            p -= p.mean(0)
-            _, vec = np.linalg.eigh(np.cov(p.T))
-            t = p @ vec[:, -1]
-            lens.append(float(np.percentile(t, 99) - np.percentile(t, 1)))
-            pts.append(int(b - a))
-    out["leaf_count"] = len(lens)
-    out["leaf_lengths_mm"] = lens
-    out["leaf_points"] = pts
-    if len(zs) > 1000:
-        rng = np.random.default_rng(rng_seed)
-        pts_ns = xyz_mm[nonsoil]
-        tree = cKDTree(pts_ns)
-        q = pts_ns[rng.choice(len(pts_ns), min(20000, len(pts_ns)), replace=False)]
-        d, _ = tree.query(q, k=2)
-        out["nn_spacing_median_mm"] = float(np.median(d[:, 1]))
-    return out
+def finish(rec, mm_scale):
+    """Convert input-unit lengths to mm and flatten."""
+    rec["height_mm"] = rec.pop("H_in") * mm_scale
+    rec["unit_mm"] = rec.pop("unit_in") * mm_scale
+    rec["nn_mm"] = rec["nn_norm"] * rec["unit_mm"]
+    rec["leaf_lengths_mm"] = [v * mm_scale for v in rec.pop("leaf_lengths_in")]
+    return rec
 
 
 def real_task(task):
@@ -68,10 +54,11 @@ def real_task(task):
     with zipfile.ZipFile(zip_path) as z, z.open(member) as f:
         d = pd.read_csv(f, sep=" ", header=None, engine="c")
     xyz = d.iloc[:, :3].to_numpy(np.float32)
-    lab = d.iloc[:, 3].to_numpy(np.int32)  # tomato: label; maize: leaf-collar label
-    s = cloud_stats(xyz, lab == 0, lab == 1, np.where(lab >= 2, lab, 0))
-    s.update({"dataset": "pheno4d", "crop": kind, "plant": plant, "day": day})
-    return s
+    lab = d.iloc[:, 3].to_numpy(np.int32)   # tomato: label; maize: leaf-collar label (column 4)
+    group = np.where(lab == 0, 0, np.where(lab == 1, 1, 2)).astype(np.uint8)
+    rec = finish(gm.cloud_record(xyz, group, np.where(lab >= 2, lab, 0)), 1.0)
+    rec.update({"dataset": "pheno4d", "crop": kind, "plant": plant, "day": day})
+    return rec
 
 
 def pheno4d_tasks(zip_path):
@@ -84,9 +71,27 @@ def pheno4d_tasks(zip_path):
             kind = m.group(1).lower()
             first = 305 if kind == "tomato" else 313
             date = int(m.group(3))
-            day = (date - first + 1) - (7 if date >= 400 else 0)  # March dates only; guards odd names
+            day = (date - first + 1) - (7 if date >= 400 else 0)
             tasks.append((str(zip_path), name, kind, int(m.group(2)), day))
     return tasks
+
+
+def tomatowur_records(zip_path):
+    """Whole-plant clouds (metres, no soil, no labels in the cloud files): label-free metrics only."""
+    out = []
+    with zipfile.ZipFile(zip_path) as z:
+        for n in sorted(x for x in z.namelist() if re.search(r"point_clouds/.*\.(csv|txt|ply)$", x)):
+            with z.open(n) as f:
+                d = pd.read_csv(f, engine="c")
+            cols = {c.lower(): c for c in d.columns}
+            xyz = d[[cols[k] for k in ("x", "y", "z")]].to_numpy(np.float32) * 1000.0
+            rec = finish(gm.cloud_record(xyz, np.full(len(xyz), 3, np.uint8), np.zeros(len(xyz), np.int64), has_soil=False), 1.0)
+            for k in [k for k in rec if k.startswith(("share_", "plant_", "stem_of", "counts")) or k.split("_")[0] in ("stem", "leaf", "soil", "other")]:
+                if k not in ("leaf_count", "leaf_lengths_mm"):
+                    rec.pop(k, None)
+            rec.update({"dataset": "tomatowur", "crop": "tomato", "plant": Path(n).stem, "day": -1})
+            out.append(rec)
+    return out
 
 
 def synth_task(args):
@@ -96,149 +101,268 @@ def synth_task(args):
     end = data.index(b"end_header\n") + len(b"end_header\n")
     a = np.frombuffer(data, dtype=DT, offset=end)
     xyz = np.stack([a["x"], a["y"], a["z"]], 1) * 1000.0
-    cls, ids = a["c"], a["id"]
-    soil = ids == 0
-    stem = cls == 1
-    leaf = np.where((cls == 2) | (cls == 11), ids, 0).astype(np.int64)
-    s = cloud_stats(xyz.astype(np.float32), soil, stem, leaf)
+    group = gm.group_from_synthetic(a["c"], a["id"])
+    leaf_ids = np.where(group == 2, a["id"], 0).astype(np.int64)
+    rec = finish(gm.cloud_record(xyz.astype(np.float32), group, leaf_ids), 1.0)
+    rec["hash"] = hashlib.sha256(data[end:]).hexdigest()
     truth = json.loads(Path(root, sample["json"]).read_text(encoding="utf-8"))["ground_truth"]
-    s.update({"dataset": "synthetic", "crop": sample["crop"], "variant": sample["variant"], "scenario": sample["scenario"],
-              "scanner": sample["scanner"], "seed": sample["seed"], "split": sample["split"],
-              "sim_day": sample["day"], "day": truth["days_since_emergence"] + 1,
-              "truth_height_mm": truth["plant_height_m"] * 1000, "truth_leaf_count": truth["organ_counts"].get("leaf", 0),
-              "truth_leaf_area_m2": truth["leaf_area_m2"]})
-    return s
+    rec.update({"dataset": "synthetic", "crop": sample["crop"], "variant": sample["variant"], "scenario": sample["scenario"],
+                "scanner": sample["scanner"], "seed": sample["seed"], "split": sample["split"], "sim_day": sample["day"],
+                "day": truth["days_since_emergence"] + 1, "id": sample["id"]})
+    return rec
 
 
-def tomatowur_stats(zip_path):
-    """Whole-plant clouds (metres): x y z b g r nx ny nz. Annotated labels are in the 0-paper-2Dto3D CSVs."""
-    out = []
-    with zipfile.ZipFile(zip_path) as z:
-        names = z.namelist()
-        clouds = [n for n in names if re.search(r"point_clouds/.*\.(csv|txt|ply)$", n)]
-        ann = {re.search(r"annotations/([^/]+)/", n).group(1): n for n in names
-               if re.search(r"0-paper-2Dto3D/annotations/[^/]+/[^/]+\.csv$", n)
-               and not n.endswith("_labels.csv") and not n.endswith("_skeleton.csv")}
-        for n in sorted(clouds):
-            plant = Path(n).stem
-            with z.open(n) as f:
-                d = pd.read_csv(f, engine="c")
-            cols = {c.lower(): c for c in d.columns}
-            xyz = d[[cols[k] for k in ("x", "y", "z")]].to_numpy(np.float32) * 1000.0
-            s = cloud_stats(xyz, np.zeros(len(xyz), bool), np.zeros(len(xyz), bool), np.zeros(len(xyz), np.int32))
-            s.update({"dataset": "tomatowur", "crop": "tomato", "plant": plant, "annotated": plant in ann})
-            out.append(s)
-    return out
+def git_head():
+    try:
+        return subprocess.run(["git", "-c", "safe.directory=*", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                              cwd=Path(__file__).resolve().parent, timeout=20).stdout.strip() or None
+    except Exception:
+        return None
 
 
-def figures(stats, out):
+def load_real(args, cache_dir):
+    cache = cache_dir / "cache_real_v2.json"
+    if cache.exists() and not args.force_real:
+        return json.loads(cache.read_text(encoding="utf-8")), True
+    print("Pheno4D...", file=sys.stderr, flush=True)
+    with Pool(args.workers) as pool:
+        recs = pool.map(real_task, pheno4d_tasks(args.pheno4d), chunksize=1)
+    print("TomatoWUR...", file=sys.stderr, flush=True)
+    recs += tomatowur_records(args.tomatowur)
+    cache.write_text(json.dumps(recs), encoding="utf-8")
+    return recs, False
+
+
+def load_synth(args, manifest, cache_dir):
+    cache = cache_dir / f"synth_v2_{manifest['config_sha256'][:12]}_{manifest['sample_count']}.json"
+    if cache.exists():
+        return json.loads(cache.read_text(encoding="utf-8"))
+    print("synthetic...", file=sys.stderr, flush=True)
+    samples = [(args.synthetic, s) for s in manifest["samples"] if s["crop"] in ("tomato", "maize")]
+    with Pool(args.workers) as pool:
+        recs = pool.map(synth_task, samples, chunksize=16)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(recs), encoding="utf-8")
+    return recs
+
+
+# ------------------------------------------------------------------ tables
+
+def med(s):
+    s = s.dropna()
+    return float(s.median()) if len(s) else None
+
+
+def group_row(g, label, extra=None):
+    ll = [v for L in g.leaf_lengths_mm for v in L]
+    row = {"group": label, "clouds": int(len(g)), "points_median": med(g.points), "nvox_median": med(g.nvox),
+           "nvox_p10": float(g.nvox.quantile(.1)), "share_below_4096_vox": float((g.nvox < gm.N_POINTS).mean()),
+           "nn_spacing_mm_median": med(g.nn_mm), "nn_spacing_norm_median": med(g.nn_norm), "height_mm_median": med(g.height_mm),
+           "leaf_instances_median": med(g.leaf_count), "leaf_length_mm_median": float(np.median(ll)) if ll else None}
+    for k in ("share_soil", "stem_of_stemleaf", "plant_leaf_share", "plant_stem_share") + tuple(SIG_KEYS):
+        row[k + "_median"] = med(g[k]) if k in g else None
+    if "hash" in g:
+        row["duplicate_rate"] = gm.duplicate_rate(g.hash)
+        row["unique_clouds"] = int(g.hash.nunique())
+    row.update(extra or {})
+    return row
+
+
+def build(df, profiles, scanner_profile):
+    """All per-profile outputs. `profiles`: list of profile names; scanner_profile: scanner id -> profile name."""
+    df = df.copy()
+    df["profile"] = df.scanner.map(scanner_profile) if "scanner" in df else None
+    real = df[df.dataset == "pheno4d"]
+    syn = df[df.dataset == "synthetic"]
+    wur = df[df.dataset == "tomatowur"]
+    checks, tables, shares, windows = [], [], [], []
+    for crop in ("tomato", "maize"):
+        r = real[real.crop == crop]
+        if r.empty:
+            continue
+        rmax = int(r.day.max())
+        tables.append({"crop": crop, "profile": "real", "rows": [group_row(r, f"Pheno4D {crop}")] +
+                       ([group_row(wur, "TomatoWUR (label-free metrics only)")] if crop == "tomato" and len(wur) else [])})
+        for prof in profiles:
+            s = syn[(syn.crop == crop) & (syn.profile == prof)]
+            if s.empty:
+                continue
+            checks.append(gm.evaluate_checks(r, s, crop, prof, real_max_day=rmax))
+            win = s[s.day.between(1, rmax)]
+            rows = [group_row(s, "all days"), group_row(win, f"matched window days 1-{rmax}")] if len(win) else [group_row(s, "all days")]
+            for v, sv in s.groupby("variant"):
+                rows.append(group_row(sv, f"variant {v}, all days"))
+                wv = sv[sv.day.between(1, rmax)]
+                if len(wv):
+                    rows.append(group_row(wv, f"variant {v}, matched window"))
+            tables.append({"crop": crop, "profile": prof, "rows": rows})
+            for v, sv in s.groupby("variant"):
+                for dd, sd in sv.groupby("day"):
+                    shares.append({"crop": crop, "profile": prof, "variant": v, "day": int(dd), "clouds": int(len(sd)),
+                                   "plant_leaf_share_median": med(sd.plant_leaf_share), "plant_stem_share_median": med(sd.plant_stem_share),
+                                   "share_soil_median": med(sd.share_soil), "stem_of_stemleaf_median": med(sd.stem_of_stemleaf)})
+            windows += gm.stage_window_table(r, s, crop, prof, rmax)
+    for crop in ("tomato", "maize"):
+        for d, g in real[real.crop == crop].groupby("day"):
+            shares.append({"crop": crop, "profile": "pheno4d", "variant": "real", "day": int(d), "clouds": int(len(g)),
+                           "plant_leaf_share_median": med(g.plant_leaf_share), "plant_stem_share_median": med(g.plant_stem_share),
+                           "share_soil_median": med(g.share_soil), "stem_of_stemleaf_median": med(g.stem_of_stemleaf)})
+    dup = []
+    for crop in ("tomato", "maize"):
+        for prof in profiles:
+            s = syn[(syn.crop == crop) & (syn.profile == prof)]
+            if len(s):
+                dup.append({"crop": crop, "profile": prof, "clouds": int(len(s)), "unique": int(s.hash.nunique()),
+                            "duplicate_rate": gm.duplicate_rate(s.hash),
+                            "duplicate_rate_by_variant": {v: gm.duplicate_rate(g.hash) for v, g in s.groupby("variant")},
+                            "duplicate_rate_by_scenario": {v: gm.duplicate_rate(g.hash) for v, g in s.groupby("scenario")}})
+    return {"checks": checks, "tables": tables, "class_shares_per_variant_day": shares, "stage_windows": windows, "duplicates": dup}
+
+
+# ------------------------------------------------------------------ figures
+
+def figures(df, built, scanner_profile, out):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    df = pd.DataFrame(stats)
-    figs = {}
+    df = df.copy()
+    df["profile"] = df.scanner.map(scanner_profile) if "scanner" in df else None
+    profs = sorted(df[df.dataset == "synthetic"].profile.dropna().unique())
+    names = []
 
-    def save(name):
+    def save(n):
         plt.tight_layout()
-        plt.savefig(out / name, dpi=110)
+        plt.savefig(out / n, dpi=110)
         plt.close()
-        figs[name] = name
+        names.append(n)
 
-    groups = [("Pheno4D tomato", (df.dataset == "pheno4d") & (df.crop == "tomato")),
-              ("Pheno4D maize", (df.dataset == "pheno4d") & (df.crop == "maize")),
-              ("TomatoWUR", df.dataset == "tomatowur"),
-              ("synthetic tomato TLS", (df.dataset == "synthetic") & (df.crop == "tomato") & (df.scanner == "tls")),
-              ("synthetic tomato triangulation", (df.dataset == "synthetic") & (df.crop == "tomato") & (df.scanner == "tri")),
-              ("synthetic maize TLS", (df.dataset == "synthetic") & (df.crop == "maize") & (df.scanner == "tls")),
-              ("synthetic maize triangulation", (df.dataset == "synthetic") & (df.crop == "maize") & (df.scanner == "tri"))]
-    fig, ax = plt.subplots(1, 2, figsize=(13, 4.6))
-    for k, key, title in ((0, "points", "points per cloud"), (1, "nn_spacing_median_mm", "median nearest-neighbour spacing (mm, plant points)")):
-        data = [df.loc[m, key].dropna().to_numpy() for _, m in groups]
-        ax[k].boxplot(data, orientation="horizontal", tick_labels=[g for g, _ in groups], showfliers=False)
-        ax[k].set_xscale("log")
-        ax[k].set_title(title)
-    save("density.png")
-    fig, ax = plt.subplots(1, 3, figsize=(16, 4.6))
-    for k, (crop, key, title) in enumerate((("tomato", "height_mm", "tomato plant height (mm)"),
-                                            ("maize", "height_mm", "maize plant height (mm)"),
-                                            ("tomato", "leaf_count", "tomato leaf instances per cloud"))):
-        r = df[(df.dataset == "pheno4d") & (df.crop == crop)]
-        g = r.groupby("day")[key].agg(["mean", "std"]).reset_index()
-        ax[k].errorbar(g["day"], g["mean"], g["std"], color="k", marker="o", label="Pheno4D (mean, sd)")
-        s = df[(df.dataset == "synthetic") & (df.crop == crop) & (df.scanner == "tls") & (df.day <= 30)]
-        if len(s):
-            q = s.groupby("day")[key].quantile([.1, .5, .9]).unstack().reset_index()
-            ax[k].plot(q["day"], q[.5], color="tab:green", marker="s", label="synthetic median")
-            ax[k].fill_between(q["day"], q[.1], q[.9], color="tab:green", alpha=.25, label="synthetic 10-90%")
-        ax[k].set_xlabel("day since emergence (alignment assumption)")
-        ax[k].set_title(title)
-        ax[k].legend()
-    save("traits_per_day.png")
-    fig, ax = plt.subplots(1, 2, figsize=(13, 4.6))
+    fig, ax = plt.subplots(1, 2, figsize=(14, 4.6))
     for k, crop in enumerate(("tomato", "maize")):
-        lo, hi = 12, 21
-        real = [v for L in df[(df.dataset == "pheno4d") & (df.crop == crop) & (df.day.between(lo, hi))].leaf_lengths_mm for v in L]
-        syn = [v for L in df[(df.dataset == "synthetic") & (df.crop == crop) & (df.scanner == "tls") & (df.day.between(lo, hi))].leaf_lengths_mm for v in L]
-        bins = np.linspace(0, 450, 46)
-        ax[k].hist(real, bins=bins, density=True, alpha=.5, color="k", label=f"Pheno4D (n={len(real)})")
-        ax[k].hist(syn, bins=bins, density=True, alpha=.5, color="tab:green", label=f"synthetic (n={len(syn)})")
-        ax[k].set_title(f"{crop}: leaf-instance length, days {lo}-{hi} since emergence")
-        ax[k].set_xlabel("PCA extent (mm)")
-        ax[k].legend()
-    save("leaf_size.png")
-    return figs
+        data, labels = [], []
+        r = df[(df.dataset == "pheno4d") & (df.crop == crop)]
+        data.append(r.nvox.to_numpy()); labels.append("Pheno4D")
+        if crop == "tomato":
+            data.append(df[df.dataset == "tomatowur"].nvox.to_numpy()); labels.append("TomatoWUR")
+        for p in profs:
+            data.append(df[(df.dataset == "synthetic") & (df.crop == crop) & (df.profile == p)].nvox.to_numpy()); labels.append(p)
+        ax[k].boxplot(data, orientation="horizontal", tick_labels=labels, showfliers=False)
+        ax[k].axvline(gm.N_POINTS, color="r", ls="--", label="4096 input points")
+        ax[k].set_xscale("log"); ax[k].set_title(f"{crop}: occupied voxels at 0.012 normalised"); ax[k].legend()
+    save("v2_occupancy.png")
+    fig, ax = plt.subplots(1, 3, figsize=(16, 4.4))
+    for k, (key, title) in enumerate((("stem_r50", "stem radial median"), ("leaf_z50", "leaf height median"), ("soil_r50", "soil radial median"))):
+        for j, crop in enumerate(("tomato", "maize")):
+            r = df[(df.dataset == "pheno4d") & (df.crop == crop)]
+            rmax = int(r.day.max())
+            vals = [med(r[key])] + [med(df[(df.dataset == "synthetic") & (df.crop == crop) & (df.profile == p) & df.day.between(1, rmax)][key]) for p in profs]
+            ax[k].bar(np.arange(len(vals)) + j * (len(vals) + 1), [v or 0 for v in vals],
+                      tick_label=["real"] + [p[:6] for p in profs], color=["k"] + ["tab:green", "tab:blue", "tab:orange"][:len(profs)])
+        ax[k].set_title(title + " (normalised, tomato | maize, matched window)")
+    save("v2_signature.png")
+    fig, ax = plt.subplots(1, len(profs), figsize=(7 * len(profs), 4.4), squeeze=False)
+    s = pd.DataFrame(built["class_shares_per_variant_day"])
+    for k, p in enumerate(profs):
+        a = ax[0][k]
+        for v, c in zip("FBS", ("tab:blue", "tab:orange", "tab:red")):
+            q = s[(s.crop == "tomato") & (s.profile == p) & (s.variant == v) & (s.day <= 40)].sort_values("day")
+            a.plot(q.day, q.plant_leaf_share_median, marker="o", color=c, label=f"synthetic {v}")
+        q = s[(s.crop == "tomato") & (s.variant == "real")].sort_values("day")
+        a.plot(q.day, q.plant_leaf_share_median, "k-s", label="Pheno4D")
+        a.axhline(0.10, color="gray", ls=":", label="D2 minimum 0.10")
+        a.set_title(f"tomato leaf share of plant points, {p}"); a.set_xlabel("day since emergence + 1"); a.legend()
+    save("v2_leaf_share_variants.png")
+    fig, ax = plt.subplots(1, 2, figsize=(14, 4.4))
+    w = pd.DataFrame(built["stage_windows"])
+    for k, crop in enumerate(("tomato", "maize")):
+        q = w[(w.crop == crop) & (w.variant == "all") & (w.trait == "height_mm")]
+        for j, p in enumerate(profs):
+            for i, (_, row) in enumerate(q[q.profile == p].iterrows()):
+                b = row.synthetic_p10_p50_p90
+                x = i + 0.15 * j - 0.1
+                ax[k].plot([x, x], [b[0], b[2]], color=["tab:green", "tab:blue", "tab:orange"][j], lw=4, label=p if i == 0 else None)
+                ax[k].plot(x, b[1], "wo", ms=4)
+                if j == 0 and row.real_p10_p50_p90:
+                    rb = row.real_p10_p50_p90
+                    ax[k].plot([i + 0.2, i + 0.2], [rb[0], rb[2]], color="k", lw=4, label="Pheno4D" if i == 0 else None)
+                    ax[k].plot(i + 0.2, rb[1], "wo", ms=4)
+        ax[k].set_yscale("log"); ax[k].set_title(f"{crop} height by stage window, p10-p50-p90 (mm)"); ax[k].legend()
+        ax[k].set_xticks(range(len(q[q.profile == profs[0]]))); ax[k].set_xticklabels([f"{r.window[0]}-{r.window[1]}" for _, r in q[q.profile == profs[0]].iterrows()])
+    save("v2_stage_windows.png")
+    return names
 
 
-def summary_tables(stats):
-    df = pd.DataFrame(stats)
-    rows = []
-    for (ds, crop, scanner), g in df.assign(scanner=df.get("scanner", pd.Series(dtype=object)).fillna("-")).groupby(["dataset", "crop", "scanner"]):
-        rows.append({"dataset": ds, "crop": crop, "scanner": scanner, "clouds": len(g),
-                     "points_median": float(g.points.median()), "points_p10": float(g.points.quantile(.1)),
-                     "points_p90": float(g.points.quantile(.9)),
-                     "nn_spacing_median_mm": float(g.nn_spacing_median_mm.median()),
-                     "height_median_mm": float(g.height_mm.median()), "leaf_instances_median": float(g.leaf_count.median()),
-                     "leaf_length_median_mm": float(np.median([v for L in g.leaf_lengths_mm for v in L]) if sum(len(L) for L in g.leaf_lengths_mm) else float("nan")),
-                     "soil_fraction": float((g.soil_points / g.points).median())})
-    return rows
+# ------------------------------------------------------------------ HTML
+
+def f(v, d=2):
+    return "n/a" if v is None or (isinstance(v, float) and not np.isfinite(v)) else f"{v:,.{d}f}" if isinstance(v, float) else f"{v:,}" if isinstance(v, int) else str(v)
 
 
-def matched(stats, crop):
-    """Day 12-21 since emergence: real vs synthetic (tls) numbers quoted in the findings."""
-    df = pd.DataFrame(stats)
-    sel = lambda m: df[m & df.day.between(12, 21)]
-    real = sel((df.dataset == "pheno4d") & (df.crop == crop))
-    syn = sel((df.dataset == "synthetic") & (df.crop == crop) & (df.scanner == "tls"))
-    flat = lambda r: [v for L in r.leaf_lengths_mm for v in L]
-    return {"crop": crop, "real_clouds": len(real), "synthetic_clouds": len(syn),
-            "height_mm": [float(real.height_mm.median()), float(syn.height_mm.median())] if len(real) and len(syn) else None,
-            "leaf_instances": [float(real.leaf_count.median()), float(syn.leaf_count.median())] if len(real) and len(syn) else None,
-            "leaf_length_mm": [float(np.median(flat(real))), float(np.median(flat(syn)))] if flat(real) and flat(syn) else None,
-            "points": [float(real.points.median()), float(syn.points.median())] if len(real) and len(syn) else None}
-
-
-HTML = """<!doctype html><html lang="en"><meta charset="utf-8"><title>CropSim domain-gap report: synthetic vs Pheno4D / TomatoWUR</title>
-<style>body{{font:15px/1.5 system-ui,sans-serif;max-width:1100px;margin:2em auto;padding:0 1em;color:#222}}table{{border-collapse:collapse;font-size:13px}}td,th{{border:1px solid #bbb;padding:3px 8px;text-align:right}}th{{background:#eee}}td:first-child,td:nth-child(2),td:nth-child(3){{text-align:left}}img{{max-width:100%}}.note{{background:#fff7e0;border-left:4px solid #e0a800;padding:.5em 1em}}code{{background:#f2f2f2;padding:0 3px}}</style>
-<h1>Domain gap: synthetic CropSim clouds vs real point clouds</h1>
-<p class="note"><b>Held-out comparison.</b> Pheno4D and TomatoWUR were used only to measure this gap. No CropSim or scanner parameter was tuned on them. All synthetic data are simulated; the plants are literature-driven virtual plants, not observations.</p>
-<h2>Data</h2>
-{data_table}
-<h2>Summary statistics</h2>
-<p>Median over clouds. Soil fraction is of all points. Leaf instance = a labelled leaf (Pheno4D: leaf/leaflet instance; CropSim: one organ id of class leaf or cotyledon). Leaf length = 1st-99th percentile extent along the instance's first principal axis.</p>
-{summary_table}
-<h2>1. Point density</h2><img src="density.png">
-<p>{density_text}</p>
-<h2>2. Per-day traits</h2><img src="traits_per_day.png">
-<p>{traits_text}</p>
-<h2>3. Organ size</h2><img src="leaf_size.png">
-<p>{leaf_text}</p>
-<h2>Caveats</h2>
-<ul><li>Day alignment: Pheno4D day 1 is shortly after first sprouts (P01 p5, p9); the synthetic axis is model days since emergence + 1. This is an assumption, not a fit.</li>
-<li>Leaf instance granularity differs: Pheno4D tomato instances are leaflet-scale (up to {max_real_leaf} per cloud), CropSim tomato leaves are whole compound leaves.</li>
-<li>Pheno4D covers only seedlings (21 d tomato, 13 d maize); TomatoWUR plants are medium-sized (<80 cm) and come from shape-from-silhouette (15 cameras), so their density is not a laser sensor's.</li>
-<li>CropSim triangulation spacing is a deliberate design choice about 300x coarser than the real sensor (see <code>docs/DATASET.md</code>); the gap in density is therefore expected and is reported, not corrected.</li>
-<li>CropSim geometry has no leaf curvature, wilting or occluding clutter such as pot rims and supports.</li></ul>
-<p>Generated by <code>tools/dataset/domain_gap.py</code>. Machine-readable numbers: <a href="gap_summary.json">gap_summary.json</a>.</p></html>"""
+def render(built, summary, legacy, figs, primary, info):
+    css = ("body{font:15px/1.5 system-ui,sans-serif;max-width:1250px;margin:2em auto;padding:0 1em;color:#222}table{border-collapse:collapse;font-size:12px;margin:.5em 0}"
+           "td,th{border:1px solid #bbb;padding:3px 7px;text-align:right}th{background:#eee}td:first-child{text-align:left}img{max-width:100%}"
+           ".note{background:#fff7e0;border-left:4px solid #e0a800;padding:.5em 1em}.pass{background:#d9f2d9}.fail{background:#f6d0d0}.na{background:#eee}code{background:#f2f2f2;padding:0 3px}")
+    h = [f"<!doctype html><html lang='en'><meta charset='utf-8'><title>CropSim domain-gap report v2</title><style>{css}</style>",
+         "<h1>Domain gap v2: synthetic CropSim clouds vs real point clouds</h1>",
+         "<p class='note'><b>Held-out comparison.</b> Pheno4D and TomatoWUR are evaluation-only; they were used to measure this gap, never to set a CropSim, plant or scanner parameter. "
+         f"Each measurement is logged in <code>holdout_looks.jsonl</code>. Synthetic data are simulated virtual plants. Dataset: <b>{summary['dataset']['name']}</b> (config hash {summary['dataset']['config_sha256'][:12]}). "
+         "The first-generation report (A3, profiles pooled) is kept at <a href='index_a3_legacy.html'>index_a3_legacy.html</a> and its numbers are in the comparison table below.</p>"]
+    h.append("<h2>1. D1 to D5 pass/fail</h2><p>One row per check, separately for each scanner profile. The Pheno4D-matched profile "
+             f"(<code>{primary}</code>) decides; other profiles are shown so the mixed reporting of A3 cannot hide a failure. Thresholds are the [D] values of the improvement plan, section 2. D1 unit test (petiole/rachis classes) and D4 training-curve check are generator/training-side and are not assessed here.</p>")
+    for c in built["checks"]:
+        h.append(f"<h3>{c['crop']} / {c['profile']}{' (matched profile)' if c['profile'] == primary else ''}: matched window days {c['window_days'][0]}-{c['window_days'][1]}, "
+                 f"{c['real_clouds']} real and {c['synthetic_clouds']} synthetic clouds</h3><table><tr><th>D</th><th>check</th><th>value</th><th>rule</th><th>status</th></tr>")
+        for k in ("D1", "D2", "D3", "D4", "D5"):
+            for it in c["checks"][k]:
+                st = it["status"]
+                extra = ""
+                if it.get("offending_variant_days"):
+                    extra = " (below: " + ", ".join(sorted({f"{o['variant']}" for o in it["offending_variant_days"]})) + ")"
+                h.append(f"<tr><td>{k}</td><td style='text-align:left'>{it['name']}{extra}</td><td>{f(it['value'], 4)}</td><td>{' '.join(map(str, it['rule'])) if isinstance(it['rule'], list) else it['rule']}</td>"
+                         f"<td class='{ {'pass': 'pass', 'fail': 'fail'}.get(st, 'na') }'>{st}</td></tr>")
+        h.append("</table>")
+    cols = [("group", "group"), ("clouds", "clouds"), ("points_median", "points"), ("nvox_median", "voxels (0.012)"), ("nvox_p10", "vox p10"),
+            ("share_below_4096_vox", "share <4096 vox"), ("nn_spacing_mm_median", "NN mm"), ("nn_spacing_norm_median", "NN norm"), ("height_mm_median", "height mm"),
+            ("leaf_instances_median", "leaf inst."), ("leaf_length_mm_median", "leaf len mm"), ("share_soil_median", "soil share"),
+            ("stem_of_stemleaf_median", "stem/(stem+leaf)"), ("plant_leaf_share_median", "leaf share of plant"), ("stem_r50_median", "stem r50"),
+            ("leaf_z50_median", "leaf z50"), ("soil_r50_median", "soil r50"), ("duplicate_rate", "dup. rate")]
+    h.append("<h2>2. Per-profile tables (profiles never pooled)</h2><p>Normalised signature columns (r = radial, z = height; 1 unit = 1.2 plant heights) are medians over clouds of the per-cloud class median.</p>")
+    for t in built["tables"]:
+        h.append(f"<h3>{t['crop']} / {t['profile']}</h3><table><tr>" + "".join(f"<th>{n}</th>" for _, n in cols) + "</tr>")
+        for r in t["rows"]:
+            h.append("<tr>" + "".join(f"<td>{f(r.get(k), 3 if k.endswith(('share', 'norm_median', 'rate', 'r50_median', 'z50_median')) or 'share' in k else 1)}</td>" if k != "group" else f"<td>{r[k]}</td>" for k, _ in cols) + "</tr>")
+        h.append("</table>")
+    h.append("<h2>3. Normalised voxel occupancy</h2><img src='v2_occupancy.png'><h2>4. Per-class geometric signatures</h2><img src='v2_signature.png'>")
+    h.append("<h2>5. Per-variant class shares</h2><img src='v2_leaf_share_variants.png'><p>Per-variant, per-day tables are in <code>gap_summary.json</code> key <code>class_shares_per_variant_day</code>.</p>")
+    h.append("<table><tr><th>crop</th><th>profile</th><th>variant</th><th>min over days: leaf share of plant points</th><th>days below 0.10</th></tr>")
+    sh = pd.DataFrame(built["class_shares_per_variant_day"])
+    for (crop, prof, v), g in sh[sh.variant != "real"].groupby(["crop", "profile", "variant"]):
+        gm_ = g[g.day <= (21 if crop == "tomato" else 13)]
+        bad = int((gm_.plant_leaf_share_median <= 0.10).sum())
+        h.append(f"<tr><td>{crop}</td><td>{prof}</td><td>{v}</td><td class='{'fail' if bad else 'pass'}'>{f(gm_.plant_leaf_share_median.min() if len(gm_) else None, 4)}</td><td>{bad} of {len(gm_)} matched days</td></tr>")
+    h.append("</table><h2>6. Duplicate-cloud rate</h2><table><tr><th>crop</th><th>profile</th><th>clouds</th><th>unique</th><th>duplicate rate</th><th>by variant</th><th>by scenario</th></tr>")
+    for d in built["duplicates"]:
+        h.append(f"<tr><td>{d['crop']}</td><td>{d['profile']}</td><td>{d['clouds']}</td><td>{d['unique']}</td><td>{f(d['duplicate_rate'], 4)}</td>"
+                 f"<td>{', '.join(f'{k} {v:.3f}' for k, v in d['duplicate_rate_by_variant'].items())}</td><td>{', '.join(f'{k} {v:.3f}' for k, v in d['duplicate_rate_by_scenario'].items())}</td></tr>")
+    h.append("</table><h2>7. Stage-window trait distributions (D8)</h2><img src='v2_stage_windows.png'><p>Coverage = fraction of the real central-80 % interval covered by the synthetic central-80 % interval. Full table (all traits, variants, profiles) in <code>gap_summary.json</code> key <code>stage_windows</code>; rows below are variant 'all'.</p>")
+    h.append("<table><tr><th>crop</th><th>profile</th><th>window</th><th>trait</th><th>synthetic p10/p50/p90</th><th>real p10/p50/p90</th><th>coverage</th></tr>")
+    tri = lambda b: "n/a" if not b else " / ".join(f(x, 2) for x in b)
+    for w in built["stage_windows"]:
+        if w["variant"] == "all":
+            h.append(f"<tr><td>{w['crop']}</td><td>{w['profile']}</td><td>{w['window'][0]}-{w['window'][1] if w['window'][1] < 999 else 'end'}</td><td>{w['trait']}</td><td>{tri(w['synthetic_p10_p50_p90'])}</td><td>{tri(w['real_p10_p50_p90'])}</td><td>{f(w['coverage_of_real_central80'], 2)}</td></tr>")
+    h.append("</table>")
+    if legacy:
+        h.append("<h2>8. Comparison with the first-generation A3 report (v1 numbers kept)</h2><p>The A3 table pooled nothing across datasets but gave one headline point-count ratio and did not report voxel occupancy, duplicates, class shares or signatures. Old per-(dataset, crop, scanner) medians:</p>"
+                 "<table><tr><th>dataset</th><th>crop</th><th>scanner</th><th>clouds</th><th>points median</th><th>NN spacing mm</th><th>height mm</th><th>leaf inst.</th><th>leaf len mm</th><th>soil fraction</th></tr>")
+        for r in legacy["table"]:
+            h.append("<tr>" + "".join(f"<td>{f(r[k], 2) if isinstance(r[k], float) else r[k]}</td>" for k in ("dataset", "crop", "scanner", "clouds", "points_median", "nn_spacing_median_mm", "height_median_mm", "leaf_instances_median", "leaf_length_median_mm", "soil_fraction")) + "</tr>")
+        h.append("</table>")
+        h.append(f"<p>Old matched window (days 12-21, TLS only): tomato height [real, synthetic] {legacy['matched_tomato']['height_mm']}, leaf instances {legacy['matched_tomato']['leaf_instances']}, leaf length {legacy['matched_tomato']['leaf_length_mm']}. "
+                 "Differences to section 2: v2 reports the window days 1-21 (real range), voxel-level density and profiles separately.</p>")
+    h.append("<h2>Caveats</h2><ul><li>Day alignment is an assumption (see header). Leaf-instance granularity differs for tomato (leaflets vs whole leaves).</li>"
+             "<li>TomatoWUR clouds carry no labels and no soil; only label-free metrics (voxel occupancy, NN spacing, height) are computed for it. The pole check of D5 needs scene metadata and is not assessed.</li>"
+             "<li>Synthetic class groups: stem = classes 1, 16, 17; leaf = 2, 11 (petiole and rachis are still leaf-labelled in v1).</li></ul>"
+             f"<p>Generated by <code>tools/dataset/domain_gap.py</code> at commit {summary['code_commit']}. Machine-readable: <a href='gap_summary.json'>gap_summary.json</a>.</p></html>")
+    return "".join(h)
 
 
 def main():
@@ -247,53 +371,45 @@ def main():
     ap.add_argument("--pheno4d", required=True)
     ap.add_argument("--tomatowur", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--data-info", help="JSON with url/hash/size entries for the real datasets")
+    ap.add_argument("--cache-dir", default=None)
+    ap.add_argument("--workers", type=int, default=40)
+    ap.add_argument("--data-info")
+    ap.add_argument("--legacy-summary", default=None, help="old A3 gap_summary.json to embed for comparison")
+    ap.add_argument("--force-real", action="store_true")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    cache = out / "cache_stats.json"
-    if cache.exists():
-        stats = json.loads(cache.read_text(encoding="utf-8"))
-    else:
-        manifest = json.loads((Path(args.synthetic) / "manifest.json").read_text(encoding="utf-8"))
-        with Pool(args.workers) as pool:
-            print("Pheno4D...", file=sys.stderr)
-            stats = pool.map(real_task, pheno4d_tasks(args.pheno4d), chunksize=1)
-            print("synthetic...", file=sys.stderr)
-            samples = [(args.synthetic, s) for s in manifest["samples"] if s["crop"] in ("tomato", "maize")]
-            stats += pool.map(synth_task, samples, chunksize=16)
-        print("TomatoWUR...", file=sys.stderr)
-        stats += tomatowur_stats(args.tomatowur)
-        cache.write_text(json.dumps(stats), encoding="utf-8")
-    figures(stats, out)
-    table = summary_tables(stats)
-    m_t, m_m = matched(stats, "tomato"), matched(stats, "maize")
-    df = pd.DataFrame(stats)
-    fmt = lambda v: "n/a" if v is None else f"{v:.0f}" if abs(v) >= 100 else f"{v:.1f}"
-    pair = lambda p: "n/a" if p is None else f"real {fmt(p[0])} vs synthetic {fmt(p[1])}"
-    tw = df[df.dataset == "tomatowur"]
-    syn_t = df[(df.dataset == "synthetic") & (df.crop == "tomato") & (df.scanner == "tls")]
-    syn_tri = df[(df.dataset == "synthetic") & (df.crop == "tomato") & (df.scanner == "tri")]
-    p4 = df[(df.dataset == "pheno4d") & (df.crop == "tomato")]
-    dens = (f"Pheno4D tomato clouds hold a median {p4.points.median():,.0f} points (median plant-point NN spacing {p4.nn_spacing_median_mm.median():.2f} mm); "
-            f"TomatoWUR clouds {tw.points.median():,.0f} points ({tw.nn_spacing_median_mm.median():.2f} mm). Synthetic tomato TLS clouds hold {syn_t.points.median():,.0f} points "
-            f"({syn_t.nn_spacing_median_mm.median():.2f} mm) and triangulation clouds {syn_tri.points.median():,.0f} ({syn_tri.nn_spacing_median_mm.median():.2f} mm). "
-            f"Synthetic clouds are about {p4.points.median() / max(syn_tri.points.median(), 1):.0f} times sparser than Pheno4D at the point-count level.")
-    traits = (f"Matched stage (days 12-21 since emergence), tomato: height {pair(m_t['height_mm'])} mm; leaf instances {pair(m_t['leaf_instances'])}. "
-              f"Maize: height {pair(m_m['height_mm'])} mm; leaf instances {pair(m_m['leaf_instances'])}.")
-    leaf = (f"Median leaf-instance length, tomato: {pair(m_t['leaf_length_mm'])} mm; maize: {pair(m_m['leaf_length_mm'])} mm. "
-            "Tomato instance granularity differs (leaflets vs whole leaves), so the tomato comparison is indicative only.")
+    cache_dir = Path(args.cache_dir or "C:/cropsim_work/a54")
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads((Path(args.synthetic) / "manifest.json").read_text(encoding="utf-8"))
+    scanner_profile = {s["id"]: s["profile"] for s in manifest["config"]["scanners"]}
+    real, cached = load_real(args, cache_dir)
+    syn = load_synth(args, manifest, cache_dir)
+    df = pd.DataFrame(real + syn)
+    profiles = sorted(set(scanner_profile.values()), key=lambda p: (p != PRIMARY_PROFILE, p))
+    built = build(df, profiles, scanner_profile)
+    figs = figures(df, built, scanner_profile, out)
+    legacy = None
+    if args.legacy_summary and Path(args.legacy_summary).exists():
+        legacy = json.loads(Path(args.legacy_summary).read_text(encoding="utf-8"))
+    summary = {"schema": "gap_summary_v2", "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+               "code_commit": git_head(),
+               "dataset": {"name": manifest["name"], "config_sha256": manifest["config_sha256"], "sample_count": manifest["sample_count"],
+                           "path": str(args.synthetic)},
+               "primary_profile": PRIMARY_PROFILE, "scanner_profile": scanner_profile, "thresholds": gm.THRESHOLDS,
+               "day_alignment": "synthetic day = days_since_emergence + 1; Pheno4D 0305 (tomato) / 0313 (maize) = day 1 (assumption, not a fit)",
+               "summary_by_check": {f"{c['crop']}/{c['profile']}": {k: c["checks"][k + "_status"] for k in ("D1", "D2", "D3", "D4", "D5")} for c in built["checks"]},
+               "legacy_a3": legacy, **built}
+    (out / "gap_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     info = json.loads(Path(args.data_info).read_text(encoding="utf-8")) if args.data_info else []
-    data_table = "<table><tr><th>dataset</th><th>source</th><th>file</th><th>bytes</th><th>sha256</th></tr>" + "".join(
-        f"<tr><td>{i['name']}</td><td>{i['url']}</td><td>{i['file']}</td><td>{i['bytes']:,}</td><td style='font-size:10px'>{i['sha256']}</td></tr>" for i in info) + "</table>"
-    cols = ["dataset", "crop", "scanner", "clouds", "points_median", "nn_spacing_median_mm", "height_median_mm", "leaf_instances_median", "leaf_length_median_mm", "soil_fraction"]
-    summary_table = "<table><tr>" + "".join(f"<th>{c}</th>" for c in cols) + "</tr>" + "".join(
-        "<tr>" + "".join(f"<td>{r[c]:,.2f}</td>" if isinstance(r[c], float) else f"<td>{r[c]}</td>" for c in cols) + "</tr>" for r in table) + "</table>"
-    max_real = int(p4.leaf_count.max())
-    (out / "index.html").write_text(HTML.format(data_table=data_table, summary_table=summary_table, density_text=dens,
-                                                traits_text=traits, leaf_text=leaf, max_real_leaf=max_real), encoding="utf-8")
-    (out / "gap_summary.json").write_text(json.dumps({"table": table, "matched_tomato": m_t, "matched_maize": m_m}, indent=1), encoding="utf-8")
+    (out / "index.html").write_text(render(built, summary, legacy, figs, PRIMARY_PROFILE, info), encoding="utf-8")
+    look = {"date": summary["generated"], "dataset": summary["dataset"]["name"], "dataset_config_sha256": manifest["config_sha256"],
+            "samples": manifest["sample_count"], "code_commit": summary["code_commit"], "real_data": ["Pheno4D", "TomatoWUR"],
+            "real_statistics_recomputed": not cached, "metrics": ["voxel_occupancy", "class_shares", "class_signatures", "duplicate_rate", "stage_windows", "D1-D5 checks"],
+            "purpose": "evaluation only; no real statistic is used to set generation parameters",
+            "results": summary["summary_by_check"]}
+    with open(out / "holdout_looks.jsonl", "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(look) + "\n")
     print(f"report written to {out / 'index.html'}")
 
 

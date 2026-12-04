@@ -357,6 +357,9 @@
     "lateral_spread": "length",
     "leaf_appearance_rate": "rate",
     "leaf_area": "area",
+    "leaf_area_rank_linear_until": "count",
+    "leaf_area_rank_peak_position": "count",
+    "leaf_area_rank_width": "count",
     "leaf_initiation_rate": "rate",
     "leaflet_count": "count",
     "leaves_above_ear": "count",
@@ -421,6 +424,9 @@
     "density": [
       "g_cm3"
     ],
+    "irradiation_per_day": [
+      "MJ_per_m2_day"
+    ],
     "length": [
       "cm",
       "km",
@@ -450,6 +456,9 @@
     ],
     "mass_per_energy": [
       "g_per_MJ_PAR"
+    ],
+    "mass_per_time": [
+      "mg_per_day"
     ],
     "rate": [
       "leaves per day",
@@ -547,6 +556,8 @@
           "enum": [
             "g_per_MJ_PAR",
             "g_per_m2",
+            "MJ_per_m2_day",
+            "mg_per_day",
             "mm",
             "cm",
             "m",
@@ -637,6 +648,8 @@
           "enum": [
             "g_per_MJ_PAR",
             "g_per_m2",
+            "MJ_per_m2_day",
+            "mg_per_day",
             "mm",
             "cm",
             "m",
@@ -746,6 +759,8 @@
           "enum": [
             "g_per_MJ_PAR",
             "g_per_m2",
+            "MJ_per_m2_day",
+            "mg_per_day",
             "mm",
             "cm",
             "m",

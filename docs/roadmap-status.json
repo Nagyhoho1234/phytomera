@@ -79,14 +79,28 @@
                     {
                         "id": "A4",
                         "title": "Sim-to-real baseline",
-                        "status": "active",
-                        "accept": "Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.",
+                        "status": "accepted",
+                        "accept": "Accepted 2026-12-04 as v1 baseline + diagnosis (synthetic pretraining no gain in-domain; label mismatch petiole/rachis, tomato 3.4x too tall, sparse clouds; synth-only beats real-only on TomatoWUR +0.061). Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.",
                         "depends_on": ["A3"],
                         "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    }
+                    ,{
+                        "id": "A5",
+                        "title": "Sim-to-real v2: label parity, matched scanner, v2 plants, pre-debugged training",
+                        "status": "active",
+                        "accept": "Preflight + smoke pass; dataset v2 passes D1-D5 (or failures reported with cause); revised matrix runs end-to-end within budget (~1.2 h GPU); report with paired statistics. WPs: A5.0 harness, A5.1 labels, A5.4 gap metrics, A5.2+A5.3 part labels + scanner realism (running); A5.6 dataset v2 and A5.7 matrix after E4.",
+                        "depends_on": ["A4", "E4"],
+                        "blockers": [],
+                        "links": [
+                            {
+                                "label": "Track A improvement plan",
+                                "href": "TRACK_A_IMPROVEMENT_PLAN.md"
                             }
                         ]
                     }
@@ -156,7 +170,7 @@
                     {
                         "id": "B4",
                         "title": "Release",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Single ZIP/installer, first-run welcome, acceptance gate G1 automated in batch mode.",
                         "depends_on": ["B3"],
                         "blockers": [],
@@ -369,7 +383,7 @@
                     {
                         "id": "E1",
                         "title": "Sourced plausibility benchmarks as tests",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "About 30 literature-sourced checks (height, leaf area, leaf number, biomass, light/temperature response, no frozen growth) run for all crops; current failures reported, not hidden.",
                         "depends_on": [],
                         "blockers": [],
@@ -383,7 +397,7 @@
                     {
                         "id": "E2",
                         "title": "Reduced dry-matter model S v2",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Gradual seed-reserve release, no double respiration, sink-strength allocation, source-dependent fruit set, carbon-driven leaf area; v1 kept for old runs; benchmarks pass for S.",
                         "depends_on": ["E1"],
                         "blockers": [],
@@ -397,7 +411,7 @@
                     {
                         "id": "E3",
                         "title": "Architecture growth fixes",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Gradual internode/stem/root elongation, first-leaf delay, potato multi-stem height, thermal-time leaf lifespan; seedling trajectory within benchmark; anchors preserved.",
                         "depends_on": ["E1"],
                         "blockers": [],
@@ -411,7 +425,7 @@
                     {
                         "id": "E4",
                         "title": "Deliberate re-baseline",
-                        "status": "planned",
+                        "status": "accepted",
                         "accept": "New golden hashes recorded with a change log; dataset, lessons and app packages regenerated from the fixed models; W4 kernels unchanged.",
                         "depends_on": ["E2", "E3"],
                         "blockers": [],
@@ -443,8 +457,8 @@
             {
                 "id": "G1",
                 "title": "App demo",
-                "status": "planned",
-                "accept": "Unzip, launch, pick tomato, scenario \"greenhouse spring\", model Y+B, run to season end, see trusses/fruit and cumulative yield, compare with a cooler scenario, export HU DOCX and video; same for maize and potato; unattended in -batchmode.",
+                "status": "accepted",
+                "accept": "PASSED 2026-12-04 on CropSim-1.0.0-win64.zip (SHA-256 8291e58f..., docs/RELEASE_1.0.0.md): tomato Y+B spring 6244 g vs cooler 4052 g/plant, HU DOCX + video; maize/potato single B runs (their Y coupling is C6b). Unzip, launch, pick tomato, scenario \"greenhouse spring\", model Y+B, run to season end, see trusses/fruit and cumulative yield, compare with a cooler scenario, export HU DOCX and video; same for maize and potato; unattended in -batchmode.",
                 "depends_on": ["B4", "C3", "E4"],
                 "blockers": [],
                 "links": [
@@ -459,7 +473,7 @@
                 "title": "Dataset",
                 "status": "planned",
                 "accept": "cropsim dataset examples/dataset/v1.json produces the published dataset; the domain-gap and sim-to-real report reproduces.",
-                "depends_on": ["A4", "E4"],
+                "depends_on": ["A5", "E4"],
                 "blockers": [],
                 "links": [
                     {

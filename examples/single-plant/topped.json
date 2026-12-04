@@ -4,7 +4,7 @@
   "paramset": "rx958_managed_reference",
   "model_profile": {
     "id": "reduced-dm",
-    "version": 1
+    "version": 2
   },
   "seed": 18446744073709551615,
   "scenario": {
@@ -50,7 +50,7 @@
       {
         "path": "/management/events/0",
         "conf": "D",
-        "note": "Opening day 43 follows the established shoot and initiated trusses in the paired eventless graph. This exploratory schedule uses the documented single-plant event example day."
+        "note": "Opening day 70 follows the established shoot and four initiated trusses in the paired eventless model-version-2 graph (first inflorescence on day 45, fourth on day 67). The earlier day 43 predates every truss in version 2 and was changed in the E4 re-baseline."
       }
     ]
   },
@@ -58,7 +58,7 @@
     "events": [
       {
         "id": "stop-primary",
-        "day": 43,
+        "day": 70,
         "phase": "start_of_day",
         "action": "top",
         "target": {
