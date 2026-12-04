@@ -32,6 +32,7 @@ Evidence for the HR3D semantics:
 1. P12 p. 8: classes are the "stem system" and the "leaves" per species. There is no soil, pot or background class, and only leaves have instances.
 2. P12 p. 9, Fig. 6(b), Sem.GT for tomato plants 1 to 4, read from the published figure rendered at 400 dpi. The stem colour runs from the main stem **along the petioles to the leaflet bases**. Leaflet blades carry the leaf colour. HR3D therefore labels petiole and rachis as stem, as Pheno4D (P01) and TomatoWUR (P02) do. The text has no explicit petiole rule, so confidence is L? (figure read-off).
 3. P12 p. 10, Fig. 7(b): one leaf instance = one whole compound leaf. This does not affect semantic scoring.
+4. Cross-check (2026-12-04, P22 PlantNet labels, Li et al. 2022, doi:10.1016/j.isprsjprs.2022.01.007, now mapped): P22 **confirms** petiole and rachis = stem, and also labels tiny apical leaflets and buds as stem. It **conflicts** with item 3 on instances: P22 treats each leaflet as one instance. Instance-level HR3D results are therefore not pre-registered as headline; the semantic stem/leaf mapping is unaffected. P22's published split is by cloud within growth period, so its published scores may include plant leakage.
 4. Cotyledons, flowers and buds are not mentioned. Because the scheme has only two classes, every point is stem or leaf, and the mapping needs no ignore class.
 
 **Frozen mapping [D]:**
