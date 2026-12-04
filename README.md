@@ -46,6 +46,14 @@ triplet `x64-windows-static`). The first configure builds them (Embree takes a w
 - The C ABI wave-1 subset is frozen (design 5.3). `cs_*.h` headers of unowned areas are reserved stubs.
 - Golden files live in `tests\golden\<toolchain>\`; regenerate with `scripts\test.ps1 -UpdateGolden`.
 
+## Licence
+
+Copyright 2026 Fehér Zsolt Zoltán. Code: Apache-2.0 (`LICENSE`, `NOTICE`). Synthetic dataset, documentation, report pages and
+figures: CC BY 4.0 (`LICENSES/CC-BY-4.0.txt`). Exceptions: DROPS-derived files stay CC BY-SA 4.0; WOFOST/PCSE parameter data
+keeps its EUPL attribution; the bundled LGPL ffmpeg and the proprietary Unity runtime keep their own terms. The full inventory
+is `THIRD_PARTY.md`; licence texts are in `LICENSES/`. File-level notes follow the REUSE idea: a directory or file header states
+the licence where it differs from the default; source files carry no per-file header.
+
 ## Git
 
 - Git LFS is initialised locally (`git lfs install --local`); rules are in `.gitattributes`.

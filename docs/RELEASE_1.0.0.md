@@ -23,6 +23,12 @@
 - Temperature and tomato-versus-maize lessons no longer carry "(updating)"; their texts, and the light and topping texts, quote the model version 2 outputs (EN and HU). The topping lesson tops on day 70 (version 2 forms its first truss on day 45).
 - Organ inspector accepts an expansion above 100 percent: S leaves carry realised area over the botanical potential.
 
+## Licence
+
+Decision of 2026-12: code Apache-2.0; synthetic dataset, documentation, report pages and figures CC BY 4.0; copyright 2026 Fehér Zsolt Zoltán. Exceptions: DROPS-derived files CC BY-SA 4.0; WOFOST/PCSE parameter data EUPL attribution; bundled LGPL ffmpeg (separate executable, licence text and source pointer); Unity runtime proprietary under Unity's terms; statically linked vcpkg libraries keep their licences.
+
+This 1.0.0 ZIP was built before the licence files existed and does not contain them. The next packaging, 1.0.1, includes `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, `LICENSES/`, `ffmpeg\LICENSE.txt`, `ffmpeg\SOURCE.txt` and `UNITY_NOTICE.txt` (`scripts/package_release.ps1` now adds them).
+
 ## Known limits shipped (recorded, not hidden)
 
 - Tomato S seedling assimilates nothing for 10 to 19 days after cotyledon expansion (Track E review 3, N1); fixing it needs a new re-baseline.

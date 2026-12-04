@@ -80,6 +80,10 @@ TLS and triangulation clouds are separate scanners with separate ids in the v2 c
 
 `examples/dataset/smoke_v2.json` (3 crops, variants B and S, 2 seeds; 108 samples, 84 after de-duplication, 9.5 M points): 62 s wall. The triangulation scanner is 95 % of it: about 5 CPU-s per sample at 0.4 to 2.5 M rays (about 6 microseconds per ray with the finite-footprint sub-rays), the TLS scanner under 1 CPU-s. One v2 tomato series (30 days, both scanners) takes 118 s on one worker. Estimate for the full v2 on 16 workers: 1,800 series and about 72,000 samples before de-duplication, about 150,000 CPU-s, so roughly 2.5 to 3.5 hours, and about 170 GB of PLY (2.6 MB per sample on average; the matched scanner writes up to 200 000 points x 24 bytes).
 
+## Licence
+
+The synthetic dataset (point clouds, sample JSON, manifest, report pages and figures) is licensed under CC BY 4.0, copyright 2026 Fehér Zsolt Zoltán; the code that generates it is Apache-2.0. Cite the dataset with its manifest `name`, config SHA-256 and the CropSim version. `manifest.json` carries `"license": "CC-BY-4.0"`. The clouds are simulated; no Pheno4D or TomatoWUR data is included. Parameter inputs keep their own licences (`THIRD_PARTY.md`); DROPS-derived calibration files are CC BY-SA 4.0 and are not part of the dataset licence. Card template: `docs/dataset/CARD_TEMPLATE.md`.
+
 ## Limits
 
 The plant geometry is the existing procedural organ mesh (no leaf curvature, hairs or specular behaviour). Noise and dropout values flagged [E] have no mapped source. Real data (Pheno4D, TomatoWUR) is held out: it is never used to set a parameter, only to measure the domain gap (`tools/dataset/domain_gap.py`).
