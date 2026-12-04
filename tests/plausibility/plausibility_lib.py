@@ -94,6 +94,8 @@ class Series:
 
     def at(self, name: str, day: float, source: str = "m") -> float:
         """Linear interpolation of a per-day series at a (fractional) day."""
+        if _WITH_RESERVE and source == "m" and name == "dry_biomass_g" and not math.isnan(self.m["total_dry_matter_g"][0]):
+            name = "total_dry_matter_g"  # reporting view: standing structural DM plus the free non-structural reserve
         values = getattr(self, source)[name]
         day = min(max(day, self.days[0]), self.days[-1])
         lo = int(math.floor(day))
@@ -114,7 +116,8 @@ def _summarise(bundle: dict[str, Any], crop: str, paramset: str, variant: str, s
                temperature=float(spec["environment"]["temperature"]))
     metric_names = ["height_m", "leaf_area_m2", "leaf_count", "dry_biomass_g", "harvest_dry_g", "removed_dry_g",
                     "assimilated_dry_g", "respired_dry_g", "reserve_dry_g", "seed_source_dry_g", "biomass_g",
-                    "harvest_g", "seed_pool_dry_g", "seed_supply_ended"]
+                    "harvest_g", "seed_pool_dry_g", "seed_supply_ended", "sink_satisfaction",
+                    "nonstructural_reserve_dry_g", "total_dry_matter_g"]
     for frame in bundle["frames"]:
         s.days.append(frame["day"])
         metrics = frame["metrics"]
@@ -168,6 +171,9 @@ def _summarise(bundle: dict[str, Any], crop: str, paramset: str, variant: str, s
 
 
 _cache: dict[str, Series] = {}
+# Reporting view only (never used for pass/fail): when True, "dry_biomass_g" reads the standing DM including the free
+# non-structural reserve (metric total_dry_matter_g), the quantity an oven-dry destructive harvest measures.
+_WITH_RESERVE = False
 
 
 def run(crop: str, paramset: str, variant: str, **kwargs: Any) -> Series:
@@ -224,7 +230,7 @@ class Check:
         except Exception as exc:  # noqa: BLE001 - a failing run must show up as a failed benchmark, not a crash
             value, error = None, f"{type(exc).__name__}: {exc}"
         ok = value is not None and self.window[0] <= value <= self.window[1]
-        category, basis = classify(self.id)
+        category, basis = classify(self.id, self.paramset, self.variant)
         amended_dependent = False
         if self.id.startswith(("T15", "T16")) and ok:
             _AMENDED = False
@@ -235,36 +241,68 @@ class Check:
                 amended_dependent = True
             finally:
                 _AMENDED = True
+        global _WITH_RESERVE
+        _WITH_RESERVE = True
+        try:
+            with_reserve = self.func()
+        except Exception:  # noqa: BLE001
+            with_reserve = None
+        finally:
+            _WITH_RESERVE = False
+        if with_reserve is not None and value is not None and abs(with_reserve - value) <= 1e-12 * max(1.0, abs(value)):
+            with_reserve = value
         return {"key": self.key, "id": self.id, "quantity": self.quantity, "source": self.source,
                 "crop": self.crop, "paramset": self.paramset, "variant": self.variant, "unit": self.unit,
                 "window": list(self.window), "value": value, "pass": bool(ok), "error": error,
                 "scope": self.scope, "model_version": model_version(), "category": category, "basis": basis,
-                "amended_rule_dependent": amended_dependent}
+                "amended_rule_dependent": amended_dependent, "value_incl_reserve": with_reserve,
+                "pass_incl_reserve": with_reserve is not None and self.window[0] <= with_reserve <= self.window[1]}
 
 
 
-# Evidence category of every benchmark (track E review): ``in_sample`` = a parameter under test was set from the same source
-# and quantity as the benchmark evidence (a consistency check, not independent agreement); ``calibrated`` = a parameter
-# was chosen so that the benchmark passes ([C]); everything else is ``independent``.
+# Evidence category of every benchmark (track E review, F.5 and F2): ``in_sample`` = a parameter under test was set from the
+# same source and quantity as the benchmark evidence (a consistency check, not independent agreement); ``calibrated`` = the check
+# depends on a value chosen so that a benchmark passes ([C]); everything else is ``independent``.
 IN_SAMPLE = {
     "T1": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)", "T2": "tomato-038 p8/p11 (klen/tmlen, lag)",
     "T3": "tomato-038 p11 (lag)", "T7": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
     "Z2a": "maize-057 p3 (leaf area profile)", "Z2b": "maize-052 p7 (leaf area profile)", "Z2c": "maize-052 p7",
     "Z6a": "maize-009 p4 (seed supply rate)", "P1": "potato-015 p12/potato-004 p5 (internode length)",
-    "P2a": "potato-002 p8 (main-stem leaf count)", "P6a": "potato-031 p2 (supply stop)", "P6b": "potato-031 p2 (supply stop)",
+    "P2a": "potato-002 p8 (main-stem leaf count)",
+    "P2b": "potato-002 p8 (max_leaf_count 38 and sympodial levels 5/6/3 from the same 32-38 leaves per stem system)",
+    "P6a": "potato-031 p2 (supply stop)", "P6b": "potato-031 p2 (supply stop)",
+}
+# Per-variant in-sample tags (a quantity that only one variant takes from the benchmark source).
+IN_SAMPLE_VARIANT = {
+    ("T10", "B"): "tomato-056 p165 (B/F fruit dry mass = fruit_mass_g 75 g x dry-matter content, the same page as the evidence)",
 }
 CALIBRATED = {
     "T4a": "anthesis_delay_days [C]", "T4b": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
     "T4c": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
 }
+# Checks outside T4 that flip from pass to fail when a [C] record is reverted (anthesis_delay_days 12 -> v1 25; rank ramp
+# off), probe tests/plausibility/probe_calibration.py on the current model (track E, 2026-12-04). Re-run the probe after
+# any model change; the review's list for the earlier model (a3e1ce0) is kept in docs/REBASELINE_2026-12.md.
+_DELAY = "anthesis_delay_days [C] (flips when reverted to 25 d)"
+_RAMP = "leaf_rank_first_length_fraction / leaf_rank_full_size_rank [C] (flips when the ramp is off)"
+CALIBRATED_KEYS = {
+    "T9-rx958_managed_reference-S": _DELAY, "T5min-calypso-S": _DELAY, "T5min-calypso_long_cycle-S": _DELAY,
+    "T5min-counter-S": _DELAY, "T5min-merlice-S": _DELAY, "T5max-merlice-F": _DELAY, "T5max-merlice-B": _DELAY,
+    "T11-merlice-B": _DELAY + "; " + _RAMP, "T3@440-merlice-B": _RAMP,
+}
 
 
-def classify(check_id: str) -> tuple[str, str]:
-    check_id = check_id.split("@")[0]
-    if check_id in CALIBRATED:
-        return "calibrated", CALIBRATED[check_id]
-    if check_id in IN_SAMPLE:
-        return "in_sample", IN_SAMPLE[check_id]
+def classify(check_id: str, paramset: str = "", variant: str = "") -> tuple[str, str]:
+    key = f"{check_id}-{paramset}-{variant}"
+    base = check_id.split("@")[0]
+    if key in CALIBRATED_KEYS:
+        return "calibrated", CALIBRATED_KEYS[key]
+    if base in CALIBRATED:
+        return "calibrated", CALIBRATED[base]
+    if base in IN_SAMPLE:
+        return "in_sample", IN_SAMPLE[base]
+    if (base, variant) in IN_SAMPLE_VARIANT:
+        return "in_sample", IN_SAMPLE_VARIANT[(base, variant)]
     return "independent", ""
 
 
@@ -486,8 +524,8 @@ def liveness(s: Series) -> float:
 def smoothness(s: Series) -> float:
     """Count 10-day windows with an unexplained >50% live-LA drop or a >3x rise once the canopy is established (T16).
 
-    ORIGINAL: rise rule after day 60 whatever the canopy. AMENDED (crop-consistent, LAI based): rise rule only when the
-    canopy at the start of the window has LAI >= 0.5 (a cool or late seedling is still exponential at day 60), and windows
+    ORIGINAL: rise rule after day 60 whatever the canopy. AMENDED (A1, crop-consistent, LAI based): the LAI >= 0.5 condition
+    at the start of the window REPLACES "after day 60" (a cool or late seedling is still exponential at day 60), and windows
     after the season end event (maturity or harvest) of a single-harvest crop are excused.
     """
     la = s.agg["live_leaf_area"]
@@ -502,7 +540,7 @@ def smoothness(s: Series) -> float:
         if before > 1e-4 and la[d] < 0.5 * before and removed[d] == removed[d - 10]:
             bad += 1
         established = (before / ground >= 0.5) if _AMENDED else (d > 60)
-        if d > 60 and established and before > 1e-4 and la[d] > 3 * before:
+        if established and before > 1e-4 and la[d] > 3 * before:
             bad += 1
     return float(bad)
 

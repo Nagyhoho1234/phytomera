@@ -32,7 +32,8 @@ def main() -> int:
             env = spec["environment"]
             tag = f"{s.crop}_{s.paramset}_{s.variant}_T{env['temperature']:g}_P{env['par_mj_m2_day']:g}_W{env['water_stress']:g}_N{env['nitrogen_stress']:g}"
             payload = {"crop": s.crop, "paramset": s.paramset, "variant": s.variant, "spec": spec, "days": s.days,
-                       "m": s.m, "agg": s.agg, "emergence_day": s.emergence_day}
+                       "m": s.m, "agg": s.agg, "emergence_day": s.emergence_day,
+                       "events": s.events, "lifecycle": s.lifecycle}
             (directory / f"{tag}.json").write_text(json.dumps(payload), encoding="utf-8")
     return 0
 
