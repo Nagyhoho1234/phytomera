@@ -1,0 +1,24 @@
+{
+  "run_spec_version": 2,
+  "template": "../../../../data/crops/maize/maize.yaml",
+  "model_profile": {
+    "id": "yield-wofost-maize",
+    "version": 1
+  },
+  "daily_field_weather_file": "../../../../data/weather/field/hungary/martonvasar_1986_2025.csv",
+  "yield": {
+    "model": "wofost72",
+    "mode": "wlp_fd",
+    "coupling": "standalone",
+    "params": "../../../../data/params/yield/maize/calibrated/wofost72_grain_maize_203_c6cal_pheno.yaml",
+    "soil": "../../../../data/params/yield/wofost/soils/hungary/hungary_medium_fine.yaml",
+    "crop_start": {
+      "date": "2003-04-25",
+      "type": "sowing"
+    },
+    "crop_end": {
+      "type": "maturity",
+      "max_duration": 230
+    }
+  }
+}

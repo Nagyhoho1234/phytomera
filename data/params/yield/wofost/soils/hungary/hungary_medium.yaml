@@ -1,0 +1,19 @@
+# Hungarian scenario soil, HYPRES texture class medium [E]: field capacity = theta(pF 2.0), wilting = theta(pF 4.2).
+format: cropsim-wofost72-params-1
+id: hungary_medium
+crop: ""
+params:
+  SMW:    {v: 0.1499, unit: "cm3 cm-3", conf: E, src: "HYPRES topsoil class 'medium' van Genuchten (theta_r 0.01, theta_s 0.439, alpha 0.0314 cm-1, n 1.1804, Ks 12.06 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; theta at h = 15849 cm"}
+  SMFCF:  {v: 0.3469, unit: "cm3 cm-3", conf: E, src: "HYPRES topsoil class 'medium' van Genuchten (theta_r 0.01, theta_s 0.439, alpha 0.0314 cm-1, n 1.1804, Ks 12.06 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; theta at h = 100 cm"}
+  SM0:    {v: 0.4390, unit: "cm3 cm-3", conf: E, src: "HYPRES topsoil class 'medium' van Genuchten (theta_r 0.01, theta_s 0.439, alpha 0.0314 cm-1, n 1.1804, Ks 12.06 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; theta_s"}
+  SMLIM:  {v: 0.4390, unit: "cm3 cm-3", conf: E, src: "initial moisture limit set equal to SM0 [E]"}
+  CRAIRC: {v: 0.06, unit: "cm3 cm-3", conf: E, src: "pcse DummySoilDataProvider default"}
+  SOPE:   {v: 12.0600, unit: "cm d-1", conf: E, src: "HYPRES topsoil class 'medium' van Genuchten (theta_r 0.01, theta_s 0.439, alpha 0.0314 cm-1, n 1.1804, Ks 12.06 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; Ks used as maximum percolation rate of the root zone [E]"}
+  KSUB:   {v: 12.0600, unit: "cm d-1", conf: E, src: "HYPRES topsoil class 'medium' van Genuchten (theta_r 0.01, theta_s 0.439, alpha 0.0314 cm-1, n 1.1804, Ks 12.06 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; topsoil Ks reused for the subsoil [E]"}
+  K0:     {v: 12.0600, unit: "cm d-1", conf: E, src: "HYPRES topsoil class 'medium' van Genuchten (theta_r 0.01, theta_s 0.439, alpha 0.0314 cm-1, n 1.1804, Ks 12.06 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; Ks"}
+  RDMSOL: {v: 120.0, unit: "cm", conf: E, src: "memo section 6: rooting depth 120 cm [E]"}
+  IFUNRN: {v: 0.0, unit: "-", conf: D, src: "no intensity-dependent non-infiltrating rain [D]"}
+  NOTINF: {v: 0.0, unit: "-", conf: D, src: "all rain infiltrates [D]"}
+  SSMAX:  {v: 0.0, unit: "cm", conf: D, src: "no surface storage [D]"}
+  SSI:    {v: 0.0, unit: "cm", conf: D, src: "no initial surface storage [D]"}
+  WAV:    {v: 23.6391, unit: "cm", conf: E, src: "initial available water = (field capacity - wilting) x 120 cm: soil at field capacity after winter [E]"}
