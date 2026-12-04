@@ -65,14 +65,25 @@ void Simulation::commit_day(StepDraft&& draft) {
 Json Simulation::snapshot(int day) const {
   const auto& d = at(day);
   Json organs = Json::array();
-  double height = 0, area = 0;
+  const bool initiation = leaf_initiation_active();
+  double height = 0, area = 0, uncounted_area = 0;
+  int initiated = 0;
   Json counts = Json::object();
   for (const auto& o : d.organs) {
-    height = std::max(height, std::max(o.a.z, o.b.z));
+    if (initiation && (o.type == "leaf" || o.type == "cotyledon") && !o.counted) {
+      // v2.2 tomato S: an uncounted leaf is drawn at its own growth scale, so its undrawn template tip does not lift the height
+      height = std::max(height, std::max(o.a.z, o.a.z + (o.b.z - o.a.z) * o.growth));
+    } else {
+      height = std::max(height, std::max(o.a.z, o.b.z));
+    }
     counts[o.type] = counts.value(o.type, 0) + 1;
     // Model version 2 reports the intercepting canopy: cotyledons count (the S source already uses them).  Coupled yield
     // runs carry Y's leaf area on cotyledons too (E5), so the reported area is the same number there.
     if ((o.type == "leaf" || ((model_version_ >= 2 || coupled_) && o.type == "cotyledon")) && !o.removed) area += o.area;
+    if (initiation && o.type == "leaf") {
+      ++initiated;
+      if (!o.counted && !o.removed) uncounted_area += o.area;
+    }
     Json organ = {{"id", o.id},
                       {"parent", o.parent},
                       {"type", o.type},
@@ -95,6 +106,12 @@ Json Simulation::snapshot(int day) const {
       organ["thermal_age"] = o.thermal_age;
       organ["elongation"] = o.elongation;
       organ["potential_area_m2"] = o.potential_area;
+      if (initiation) {  // v2.2 tomato S only: additive fields, absent elsewhere so other frames stay byte-identical
+        organ["counted"] = o.counted;
+        organ["initiation_tt"] = o.initiation_tt;
+        organ["count_tt"] = o.count_tt;
+        organ["unit_stage"] = o.unit_stage;
+      }
     }
     organs.push_back(std::move(organ));
   }
@@ -160,6 +177,10 @@ Json Simulation::snapshot(int day) const {
     const double reserve = std::max(0., d.reserve_dry_g - d.seed_pool_dry_g);
     frame["metrics"]["nonstructural_reserve_dry_g"] = reserve;
     frame["metrics"]["total_dry_matter_g"] = d.dry_biomass_g + reserve;
+    if (initiation) {  // v2.2 tomato S: leaf_count stays the counted (tomato-038 >= 5 cm) leaves
+      frame["metrics"]["initiated_leaf_count"] = initiated;
+      frame["metrics"]["uncounted_leaf_area_m2"] = uncounted_area;
+    }
   }
   if (!d.yield.is_null()) {  // yield-coupled runs only (track C3); other runs keep their exact frame layout
     frame["yield"] = d.yield;
@@ -200,6 +221,7 @@ Json Simulation::bundle() const {
             {"germination_progress", continuation_.germination_progress},
             {"tubers_initiated", continuation_.tubers_initiated}}},
           {"manifest", diagnostics()}};
+  if (leaf_initiation_active()) result["continuation"]["leaf_initiation_progress"] = continuation_.leaf_initiation_progress;
   if (versioned_management_) result["continuation"]["management"] = management_checkpoint();
   return result;
 }
@@ -306,6 +328,12 @@ Simulation Simulation::from_bundle(const Json& bundle) {
         o.thermal_age = j.at("thermal_age");
         o.elongation = j.at("elongation");
         o.potential_area = j.at("potential_area_m2");
+        if (j.contains("counted")) {
+          o.counted = j.at("counted");
+          o.initiation_tt = j.at("initiation_tt");
+          o.count_tt = j.at("count_tt");
+          o.unit_stage = j.at("unit_stage");
+        }
       }
       d.organs.push_back(o);
     }
@@ -327,6 +355,7 @@ Simulation Simulation::from_bundle(const Json& bundle) {
       invalid("bundle /continuation/carbon does not match the final frame");
   }
   s.continuation_.leaf_progress = c.at("leaf_progress");
+  if (c.contains("leaf_initiation_progress")) s.continuation_.leaf_initiation_progress = c.at("leaf_initiation_progress");
   s.continuation_.cumulative_harvest = c.at("cumulative_harvest");
   s.continuation_.carbon = c.at("carbon");
   s.continuation_.development_days = c.at("development_days");

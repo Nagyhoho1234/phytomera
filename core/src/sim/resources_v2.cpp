@@ -27,10 +27,16 @@
 //    [E transfer]). Above the bound the propagule release is reduced first (demand-driven mobilisation [E]), then net
 //    assimilation, so nothing is discarded and the mass balance closes. The free reserve is reported
 //    (nonstructural_reserve_dry_g; total_dry_matter_g = standing structural DM + free reserve, state.cpp).
+//  - tomato S (v2.2, docs/science/V2_2_SEEDLING_DESIGN.md): leaves are initiated before they are counted and are sinks from
+//    initiation. The Richards rate of a young leaf is evaluated on its lower tail s in [s_init, 1) (domain extension [D]),
+//    the cotyledon area never exceeds the template blade (the excess carbon stays in the free reserve), the drawn
+//    blade scale equals the exported area (no display clamp), and the propagule release serves the cotyledon demand
+//    first (fallback F1 [D], epigeal cotyledon expansion is reserve-fed), then the common pool.
 //  - A single-harvest crop stops growing and assimilating after its harvest (season end).
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <limits>
 #include <vector>
 
 #include "cropsim/coupling/leaf_area.hpp"
@@ -42,8 +48,8 @@ using detail::pi;
 
 namespace {
 // Richards growth-rate curve of TOMSIM (tomato-072 p190 eqn 5): potential growth (g DM d-1) of one fruit at stage s.
-double richards_rate(double s, double a, double b, double c, double d) {
-  if (s < 0 || s >= 1 || d <= 1) return 0;
+double richards_rate(double s, double a, double b, double c, double d, double s_min = 0) {
+  if (s < s_min || s >= 1 || d <= 1) return 0;
   const double u = b * (s - c);
   return a * b * std::pow(1 + std::exp(-u), 1 / (1 - d)) / ((d - 1) * (std::exp(u) + 1));
 }
@@ -131,6 +137,8 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
   }
 
   // Organ potentials (sink strengths). Each family is active when its records are present.
+  const bool initiation = leaf_initiation_active();  // v2.2 tomato S
+  const double stage_origin = initiation ? opt("leaf_initiation_stage_offset", 0) : 0.;
   const double unit_ratio = opt("vegetative_unit_to_fruit_sink_ratio", 0);  // tomato TOMSIM
   const bool tomsim = unit_ratio > 0;
   const double ra = opt("fruit_potential_richards_a_g", .138), rb = opt("fruit_potential_richards_b", 4.34),
@@ -193,7 +201,7 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
       if (tomsim && o.type == "leaf") {
         // TOMSIM vegetative unit: phytomer sink = 2.96 / 3 x one fruit's potential rate at the unit stage (o.maturity),
         // split leaf:stem by the 7:3 ratio; the stem part goes to the internode that carries the leaf.
-        const double unit = unit_ratio / phytomers_per_unit * richards_rate(o.maturity, ra, rb, rc, rd);
+        const double unit = unit_ratio / phytomers_per_unit * richards_rate(initiation ? o.unit_stage : o.maturity, ra, rb, rc, rd, stage_origin);
         const double leaf_rate = unit / (1 + stem_ratio), stem_rate = unit - leaf_rate;
         if (leaf_rate > 0) {
           sinks.push_back({i, 0, leaf_rate});
@@ -269,11 +277,28 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
                                  ? param("root_sink_fraction_of_aboveground_vegetative", .15) * (demand[0] + demand[2])
                                  : 0.;
   const double total_demand = demand[0] + demand[1] + demand[2] + root_demand;
-  const double satisfaction = total_demand > 0 ? std::min(1., available / total_demand) : 1.;
+  // v2.2 fallback F1 [D] (tomato S): epigeal cotyledon expansion is reserve-fed, so today's propagule release serves the
+  // cotyledon demand first and only the remainder goes to the common pool (no new number). The root demand keeps its
+  // 0.15 rule on the full aboveground demand.
+  double cot_demand = 0;
+  const bool cotyledon_first = initiation && opt("cotyledon_reserve_first", 0) > 0;
+  if (cotyledon_first)
+    for (const auto& s : sinks)
+      if (d.organs[s.index].type == "cotyledon") cot_demand += s.rate;
+  const double cot_priority = std::min(cot_demand, release);
+  const double pool_demand = total_demand - cot_priority;
+  const double satisfaction = pool_demand > 0 ? std::min(1., (available - cot_priority) / pool_demand) : 1.;
+  const double cot_priority_share = cot_demand > 0 ? cot_priority / cot_demand : 0.;
   double allocated = 0;
   for (const auto& s : sinks) {
     auto& o = d.organs[s.index];
-    const double give = satisfaction * (s.group == 3 ? root_demand * s.rate / root_weight_sum : s.rate);
+    const double rate = s.group == 3 ? root_demand * s.rate / root_weight_sum : s.rate;
+    double give = (cotyledon_first && o.type == "cotyledon" ? cot_priority_share + (1 - cot_priority_share) * satisfaction : satisfaction) * rate;
+    if (initiation && o.type == "cotyledon") {
+      // v2.2 D4: the cotyledon pair never exceeds the template blade; the carbon that would exceed it stays in the free reserve
+      const double full_area = std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65;
+      give = std::min(give, std::max(0., full_area - o.area) / sla);
+    }
     o.dry_mass += give;
     allocated += give;
     o.mass = o.dry_mass / dry_fraction(o, draft.parameters);
@@ -286,7 +311,9 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
       leaf_dry += o.dry_mass;
       const double full_area = std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65;
       // display scale of the blade; an S leaf may outgrow the template blade (drawn at most twice as long) [D]
-      o.growth = std::sqrt(std::clamp(o.area / std::max(1e-12, full_area), 0., cropsim::coupling::kLeafAreaCapRatio));
+      // v2.2 tomato S: no display clamp, so the drawn blade scale squared times the full blade equals the exported area
+      o.growth = std::sqrt(std::clamp(o.area / std::max(1e-12, full_area), 0.,
+                                      initiation ? std::numeric_limits<double>::infinity() : cropsim::coupling::kLeafAreaCapRatio));
     }
     if (o.type == "fruit" || o.type == "tuber" || o.type == "kernel")
       o.radius = param("fruit_radius_m", .035) * std::cbrt(std::clamp(o.mass / param("fruit_mass_g", 100), 0., 2.));

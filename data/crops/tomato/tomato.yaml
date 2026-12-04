@@ -249,7 +249,7 @@ phenology:
       v: 12
       unit: d
       conf: E
-      note: "[C] calibrated against T4a/T4b/T4c (leaf number, leaf area and dry mass at first-truss anthesis, tomato-072 p25 Table 3): first-truss anthesis follows 3-6 leaves above the truss node (about 6-12 d at 2 d per leaf); 12 d was chosen inside that range because the benchmarks then pass. Version 1 used 25 d [E]"
+      note: "Days from the first-truss flowering gate to its anthesis: first-truss anthesis follows 3-6 leaves above the truss node (about 6-12 d at 2 d per leaf, tomato-072 p25 Table 3); 12 d was originally set inside that range against T4a/T4b/T4c (leaf number, leaf area and dry mass at first-truss anthesis) [C, historical]. Under v2.2 the value is RETAINED, NOT REFITTED: it is supported by T4a (leaf number at anthesis, timing) and by the days-to-first-anthesis check only. T4b/T4c for S no longer pass because the seedling carries a real leaf stock, so the plant is heavier at an unchanged anthesis day; those two checks conflict with the T3 source (tomato-038 p11, high light and CO2) and the tomato-072 p25 Table 3 raising (low-light transplants), so they are not a basis for this value and it must not be refitted to them (docs/science/V2_2_SEEDLING_DESIGN.md section 4.3). Version 1 used 25 d [E]"
       src: [tomato-072]
       rows: ["tomato-072:p25"]
     stem_to_leaf_sink_ratio:
@@ -413,9 +413,33 @@ phenology:
       v: 270
       unit: degC_day
       conf: M
-      note: "First true leaf appears about 270 degCd after emergence: mapped row \"simulated first leaf appearance about 270 degCd\" (tomato-038 p11 Fig. 6A, raster read, evidence level L?). Applied as a thermal-time lag before leaf 1 [M, L?]"
+      note: "Thermal lag between the initiation of a true leaf and its COUNT, with the leaf count defined as in tomato-038 (a leaf counts once it is at least 5 cm long): mapped row \"simulated first leaf appearance about 270 degCd\" (tomato-038 p11 Fig. 6A, raster read, evidence level L?). Reinterpreted in v2.2 [D]: the lag is the count rule (leaf count, truss node, internode elongation), not the birth of the leaf organ. Under S each leaf exists, is a sink and intercepts light from initiation (record leaf_initiation_from_emergence); under F/B the leaf is created at the count as in version 2 [M, L?; D reinterpretation]. Plausibility only: seven plastochrons of 38.5 degCd (tomato-038 p5, p8, p14) are about 270 degCd"
       src: [tomato-038]
       rows: ["tomato-038:p11"]
+    leaf_initiation_from_emergence:
+      v: 1
+      unit: "1"
+      conf: D
+      note: "Switch (1 = on; absent = version 2 behaviour, as for maize and potato). Tomato S only: every true leaf and its internode are born at initiation, on the leaf initiation clock (3 x the truss rate, tomato-056 p31, p47; same rate law as the counted leaf rate, from emergence, not gated by first_leaf_delay_degC_day), as uncounted organs with a zero-length internode; the count (leaf_count, truss node, ages from the count) still follows the version 2 appearance counter. A sink from initiation is required because tomato-038 counts leaves of 5 cm or more only (p11 Fig. 6A) while A2-006 p4 and p20 (evidence brief, adoption check pending), tomato-060 p3 and tomato-048 p5 Table 4 show several true leaves in the same period [D]. F and B are unchanged. Alternative considered: uncounted organs in F/B as well, rejected (changes F/B hashes without changing a F/B quantity). Disclosed consequence: with the counter rate law leaf 9 is initiated about 19 d after emergence at 20 degC, later than 10-14 d after cotyledon expansion (tomato-072 p25)"
+      src: [tomato-056, tomato-038]
+      rows: ["tomato-056:p31", "tomato-056:p47", "tomato-038:p11"]
+    leaf_initiation_stage_offset:
+      v: -0.286
+      unit: "1"
+      conf: D
+      note: "TOMSIM vegetative-unit stage of a leaf at its initiation: the stage advances at the fruit development rate (tomato-072 p191) from initiation and is 0 at the count for a leaf that waits first_leaf_delay_degC_day at the reference temperature: s_init = -270 / ((20 - 4) x 59) = -0.286 (P_fruit at 20 degC = 59 d, interpolated from 62 and 56 d at 19 and 21 degC, tomato-056 p57) [D, derived from mapped values; no fitted constant]. The Richards sink rate (tomato-072 p190 eqn 5, same record set as the fruit) is evaluated on its lower tail for s in [s_init, 0) [D domain extension]; the stage at the count is within about 0.05 of 0 at 16-24 degC. It reproduces TOMSIM's own initial unit stages at first anthesis in order of magnitude (0.38/0.25/0.13, tomato-072 p192). At the count the sink equals the version 2 value"
+      src: [tomato-072, tomato-056]
+      rows: ["tomato-072:p190", "tomato-072:p191", "tomato-072:p192", "tomato-056:p57"]
+    cotyledon_expansion_days:
+      v: 4
+      unit: d
+      conf: E
+      note: "Reference days (at the reference temperature, converted to thermal time) over which a cotyledon expands from its initial 20% to its full template blade (2 x 2.5 x 1.2 cm x 0.65 = 3.9 cm2 for the pair); the cotyledon sink ends with the expansion [E]. No tomato cotyledon mass, area or lifespan is mapped [?]: A2-006 p20 (evidence brief, adoption check pending) shows 0.91-2.17 cm2 projected canopy at cotyledon unfolding. v2.2 (S): the cotyledon area never exceeds the template blade; carbon beyond it stays in the free reserve [D]. Value unchanged from the version 2 default"
+    cotyledon_reserve_first:
+      v: 1
+      unit: "1"
+      conf: D
+      note: "Switch (1 = on; absent = version 2 behaviour). Tomato S only, fallback F1 of docs/science/V2_2_SEEDLING_DESIGN.md section 6, adopted after its pre-registered trigger fired (cotyledon pair 0.88 cm2 at 20 degC, PAR 6, below the 0.9 cm2 trigger; independent review V2_2_REVIEW.md section 1). Tomato cotyledons are epigeal and their expansion is fed by the seed reserve, so the day's propagule release (propagule_release_rate_per_day x seed pool) serves the cotyledon sink first and only the remainder joins the common pool (free reserve + assimilation) shared by all sinks, including the unmet part of the cotyledon sink [D, physiological reasoning; no new number, no fitted constant]. The root sink keeps its 0.15 rule on the full aboveground demand. Consequence: the root:shoot share needs about 3 more days to reach 0.10 after emergence. The area bound at the template blade is unchanged"
     internode_elongation_klen:
       v: 0.02
       unit: per_degC_day

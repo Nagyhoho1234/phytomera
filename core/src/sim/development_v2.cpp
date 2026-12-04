@@ -20,6 +20,12 @@
 //  - potato N4 (2026-12-04): a potato seed tuber draws all its main stems (propagule.axes_per_propagule, 3 [E]) on a small base
 //    circle, created together by rank; stolons leave the stem bases and tubers stay on the stolon tips;
 //  - successive sympodial levels are spread by the golden angle 2.399963 rad (sympodium_azimuth_step_rad [D]).
+//  - tomato S only (v2.2, docs/science/V2_2_SEEDLING_DESIGN.md): each true leaf and its internode are BORN at initiation on the
+//    leaf initiation clock (3 x the truss rate, tomato-056 p31/p47, from emergence) and are COUNTED (leaf count, truss node,
+//    internode elongation, ages, picking) when the unchanged appearance counter passes their rank. The 270 degCd lag stays
+//    the count rule (tomato-038 counts leaves of at least 5 cm, p11 Fig. 6A); it is no longer the birth of the leaf.
+//    Uncounted internodes have zero length. Counted leaves have exactly the pose of the B/F leaf of the same rank. After the
+//    counter stops (topping, maturity, cessation) already initiated leaves stay uncounted.
 // No new random streams are introduced (the potato N4 change draws the extra potato stems 1-2 from new keys of the
 // existing streams, n + 1e6 x axis, so they stay deterministic): elongation, ageing, sympodial placement and removal are deterministic
 // functions of the state (the version 1 random streams 1-5 keep their meaning).
@@ -96,7 +102,10 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
   }
   if (d.day > emerge) draft.continuation.development_days += development_rate;
   const size_t existing_organs = d.organs.size();
+  const bool initiation = leaf_initiation_active();
   for (auto& o : d.organs) {
+    if (initiation && o.type == "leaf") o.initiation_tt += thermal;
+    if (!o.counted) continue;  // an uncounted leaf or internode has no age until the count
     o.development_age += development_rate;
     o.thermal_age += thermal;
   }
@@ -132,6 +141,34 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
   if (cessation > 0 && d.day > cessation) draft.continuation.leaf_progress = opening.leaf_count;
   int count = std::min(maxleaf, static_cast<int>(draft.continuation.leaf_progress));
   d.leaf_count = count;
+  // v2.2 leaf initiation counter I(t): the same rate law as the counted leaf rate, from emergence and not gated by the lag.
+  int initiated_target = 0;
+  if (initiation) {
+    double& progress = draft.continuation.leaf_initiation_progress;
+    // Same rate expression as the counted leaf rate of the active leaf clock: the log-rate law with its own truss number, or
+    // (a paramset that selects the thermal-time phyllochron, e.g. Merlice) the unchanged phyllochron rate.
+    double init_rate = rate;
+    if (clock == "tomato_log_rate")
+      for (const auto& c : crop_data["clocks"])
+        if (c.value("id", std::string{}) == "truss_appearance") init_rate = 3 * clock_rate(c, t, std::max(0., (progress - 9) / 3));
+    // Optional sensitivity S2 (record absent in the shipped template, so off): Paul's seedling primordium initiation rate
+    // per degCd (tomato-048 p5 Table 4) until the first truss node is initiated, then the rate law above.
+    const double early_rate = opt("leaf_initiation_early_rate_per_degC_day", 0);
+    if (early_rate > 0 && progress < param("first_reproductive_node", 9)) init_rate = early_rate * thermal;
+    bool stop = false;
+    if (management_enabled("topping", false)) {
+      const double cap_leaf = param("first_reproductive_node", 9) +
+                              (number(crop_data["phenology"].value("stop_rule", Json::object()), "truss_limit", 7) - 1) *
+                                  param("leaves_per_reproductive_unit", 3) +
+                              param("leaves_above_final_truss", 2);
+      stop = std::floor(progress) >= cap_leaf;
+    }
+    if (d.day >= emerge && !stop && capped == 0 && d.maturity_day == 0 && !draft.continuation.primary_shoot_topped)
+      progress += init_rate;
+    if (cessation > 0 && d.day > cessation) progress = std::floor(progress);
+    progress = std::max(progress, draft.continuation.leaf_progress);  // the counter can never run ahead of initiation
+    initiated_target = std::min(maxleaf, static_cast<int>(progress));
+  }
   const double internode_max = param("internode_length_m", crop_ == "maize"    ? .12
                                                            : crop_ == "potato" ? .035
                                                                                : .065),
@@ -196,52 +233,6 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
     return target * (young_fraction + (1 - young_fraction) * std::sqrt(std::clamp(length / std::max(1e-9, max_length(rank)), 0., 1.)));
   };
 
-  // (1) Elongate existing internodes and translate everything attached above them.
-  {
-    std::vector<Vec> tip(d.organs.size() + 1);
-    std::vector<Vec> last_main_tip(static_cast<size_t>(drawn_axes));
-    for (auto& o : d.organs) {
-      if (o.harvested || o.removed) {
-        // Detached organs keep their pose but still define the chain for later organs on the same axis.
-      }
-      if (elongating(o)) {
-        const Vec base_shift = o.parent == 0 ? last_main_tip[static_cast<size_t>(axis_of[o.id])] : tip[o.parent];
-        const Vec axis = minus_v(o.b, o.a);
-        const double old_length = std::sqrt(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z);
-        const Vec dir = old_length > 0 ? scale_v(axis, 1 / old_length) : Vec{0, 0, 1};
-        const Vec a = plus_v(o.a, base_shift);
-        const double length = logistic_length(rank_of[o.id], o.thermal_age);
-        const Vec b = plus_v(a, scale_v(dir, length));
-        o.radius = young_radius(o.parent == 0 ? stemradius : stemradius * branch_radius_fraction, rank_of[o.id], length);
-        tip[o.id] = minus_v(b, o.b);
-        o.a = a;
-        o.b = b;
-        if (o.parent == 0) last_main_tip[static_cast<size_t>(axis_of[o.id])] = tip[o.id];
-      } else if (o.parent > 0 && o.type != "root" && o.type != "stolon") {
-        const Vec shift = tip[o.parent];
-        o.a = plus_v(o.a, shift);
-        o.b = plus_v(o.b, shift);
-        tip[o.id] = shift;
-      }
-    }
-  }
-  std::vector<Vec> axis_top(static_cast<size_t>(drawn_axes));
-  for (int k = 0; k < drawn_axes; ++k) axis_top[static_cast<size_t>(k)] = axis_base(k);
-  for (const auto& o : d.organs)
-    if (o.type == "stem" && o.parent == 0) axis_top[static_cast<size_t>(axis_of[o.id])] = o.b;
-
-  if (d.day == emerge) {
-    append_organ(d, "root", 0, {0, 0, 0}, {0, 0, -.01}, .002);
-    if (crop_ == "tomato" || (crop_ == "potato" && text(crop_data["propagule"], "type", "") == "true_seed")) {
-      append_organ(d, "cotyledon", 0, {0, 0, .01}, {.025, 0, .01}, .001, .012);
-      append_organ(d, "cotyledon", 0, {0, 0, .01}, {-.025, 0, .01}, .001, .012);
-    } else if (crop_ == "maize")
-      append_organ(d, "coleoptile", 0, {0, 0, -.015}, {0, 0, .025}, .003);
-    else if (crop_ == "potato")
-      append_organ(d, "mother_tuber", 0, {0, 0, -.08}, {0, 0, -.08}, .025);
-    d.events.push_back({{"kind", "emergence"}, {"day", d.day}});
-  }
-
   // Leaf blade scale for a rank: area profile (maize), or linear length ramp (tomato). Returns the area factor
   // relative to the template's nominal blade, applied to length and width by its square root.
   const double leaf_length_nominal = param("leaf_length_m", crop_ == "maize" ? .65 : crop_ == "potato" ? .18 : .4),
@@ -262,13 +253,28 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
     return std::min(1., first + (1 - first) * (rank - 1) / (full - 1));
   };
 
-  for (int n = static_cast<int>(opening.leaf_count) + 1; n <= count; ++n)
-    for (int axis = 0; axis < drawn_axes; ++axis) {
+  std::vector<Vec> axis_top(static_cast<size_t>(drawn_axes));
+  const auto refresh_axis_top = [&]() {
+    for (int k = 0; k < drawn_axes; ++k) axis_top[static_cast<size_t>(k)] = axis_base(k);
+    for (const auto& o : d.organs)
+      if (o.type == "stem" && o.parent == 0) axis_top[static_cast<size_t>(axis_of[o.id])] = o.b;
+  };
+  struct NodeInfo {
+    uint32_t stem;
+    Vec b;
+    double angle;
+  };
+  const auto node_angle = [&](int n, int axis) {
+    const uint64_t key = static_cast<uint64_t>(n) + 1000000ULL * static_cast<uint64_t>(axis);
+    return divergence * n + 2 * pi * axis / drawn_axes + (uniform(seed_, 1, key) - .5) * .15;
+  };
+  // Stem + leaf of node n on one axis. `uncounted` (v2.2 tomato S) creates the internode with zero length.
+  const auto make_node = [&](int n, int axis, bool uncounted) -> NodeInfo {
     // random-stream key: axis 0 keeps the single-stem key n, further axes use a disjoint key range
     const uint64_t key = static_cast<uint64_t>(n) + 1000000ULL * static_cast<uint64_t>(axis);
     const double axis_azimuth = 2 * pi * axis / drawn_axes;
-    double angle = divergence * n + axis_azimuth + (uniform(seed_, 1, key) - .5) * .15;
-    const double l0 = logistic_length(n, 0);
+    const double angle = node_angle(n, axis);
+    const double l0 = uncounted ? 0. : logistic_length(n, 0);
     Vec a{}, b{};
     uint32_t stem = 0;
     if (potato_branched && n > main_leaves) {
@@ -307,8 +313,20 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
     double scale = size_scale(n) * stem_blade_share;
     double len = leaf_length_nominal * scale, w = leaf_width_nominal * scale;
     if (group_variant("leaves") == "F") len *= .88 + .24 * uniform(seed_, 2, key);
-    append_organ(d, "leaf", stem, b, {b.x + std::cos(angle) * len, b.y + std::sin(angle) * len, b.z + len * .22},
-                 .001, w);
+    const uint32_t leaf = append_organ(d, "leaf", stem, b,
+                                       {b.x + std::cos(angle) * len, b.y + std::sin(angle) * len, b.z + len * .22}, .001, w);
+    if (uncounted) {
+      // v2.2: born at initiation, counted later. Stage of the TOMSIM unit starts on the lower tail of the Richards curve.
+      for (const uint32_t id : {stem, leaf}) d.organs[id - 1].counted = false;
+      d.organs[leaf - 1].unit_stage = opt("leaf_initiation_stage_offset", 0);
+    }
+    rank_of.resize(d.organs.size() + 1, 0);
+    return NodeInfo{stem, b, angle};
+  };
+  // Reproductive and side organs of node n, created when the node is counted.
+  const auto finish_node = [&](int n, int axis, uint32_t stem, Vec b, double angle) {
+    (void)axis;
+    (void)stem;
     if (crop_ == "tomato" && n >= firstnode && (n - firstnode) % perunit == 0) {
       auto truss = append_organ(d, "inflorescence", stem, b,
                                 {b.x + .15 * std::cos(angle + .8), b.y + .15 * std::sin(angle + .8), b.z + .025},
@@ -330,6 +348,79 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
     }
     if (crop_ == "potato" && n == (potato_branched ? main_leaves : firstnode))
       append_organ(d, "inflorescence", stem, b, {b.x + .06, b.y, b.z + .06}, .003);
+    };
+  refresh_axis_top();
+  if (initiation) {
+    // v2.2: leaves initiated since the last day (uncounted), then hand-over of the leaves the counter just passed.
+    for (int n = static_cast<int>(stem_by_rank.size()) / drawn_axes + 1; n <= std::max(initiated_target, count); ++n)
+      make_node(n, 0, true);
+  }
+  for (int n = static_cast<int>(opening.leaf_count) + 1; initiation && n <= count; ++n) {
+    const uint32_t stem_id = stem_by_rank.at(static_cast<size_t>(n - 1));
+    for (auto& o : d.organs)
+      if ((o.type == "leaf" && o.parent == stem_id) || o.id == stem_id) {
+        o.counted = true;
+        o.thermal_age = 0;
+        o.development_age = 0;
+        if (o.type == "leaf") o.count_tt = o.initiation_tt;
+      }
+  }
+
+  // (1) Elongate existing internodes and translate everything attached above them.
+  {
+    std::vector<Vec> tip(d.organs.size() + 1);
+    std::vector<Vec> last_main_tip(static_cast<size_t>(drawn_axes));
+    for (auto& o : d.organs) {
+      if (o.harvested || o.removed) {
+        // Detached organs keep their pose but still define the chain for later organs on the same axis.
+      }
+      if (elongating(o)) {
+        const Vec base_shift = o.parent == 0 ? last_main_tip[static_cast<size_t>(axis_of[o.id])] : tip[o.parent];
+        const Vec axis = minus_v(o.b, o.a);
+        const double old_length = std::sqrt(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z);
+        const Vec dir = old_length > 0 ? scale_v(axis, 1 / old_length) : Vec{0, 0, 1};
+        const Vec a = plus_v(o.a, base_shift);
+        const double length = o.counted ? logistic_length(rank_of[o.id], o.thermal_age) : 0.;
+        const Vec b = plus_v(a, scale_v(dir, length));
+        o.radius = young_radius(o.parent == 0 ? stemradius : stemradius * branch_radius_fraction, rank_of[o.id], length);
+        tip[o.id] = minus_v(b, o.b);
+        o.a = a;
+        o.b = b;
+        if (o.parent == 0) last_main_tip[static_cast<size_t>(axis_of[o.id])] = tip[o.id];
+      } else if (o.parent > 0 && o.type != "root" && o.type != "stolon") {
+        const Vec shift = tip[o.parent];
+        o.a = plus_v(o.a, shift);
+        o.b = plus_v(o.b, shift);
+        tip[o.id] = shift;
+      }
+    }
+  }
+  refresh_axis_top();
+
+  if (d.day == emerge) {
+    append_organ(d, "root", 0, {0, 0, 0}, {0, 0, -.01}, .002);
+    if (crop_ == "tomato" || (crop_ == "potato" && text(crop_data["propagule"], "type", "") == "true_seed")) {
+      append_organ(d, "cotyledon", 0, {0, 0, .01}, {.025, 0, .01}, .001, .012);
+      append_organ(d, "cotyledon", 0, {0, 0, .01}, {-.025, 0, .01}, .001, .012);
+    } else if (crop_ == "maize")
+      append_organ(d, "coleoptile", 0, {0, 0, -.015}, {0, 0, .025}, .003);
+    else if (crop_ == "potato")
+      append_organ(d, "mother_tuber", 0, {0, 0, -.08}, {0, 0, -.08}, .025);
+    d.events.push_back({{"kind", "emergence"}, {"day", d.day}});
+  }
+
+  if (initiation) {
+    for (int n = static_cast<int>(opening.leaf_count) + 1; n <= count; ++n) {
+      const uint32_t stem_id = stem_by_rank.at(static_cast<size_t>(n - 1));
+      const Organ& stem_organ = d.organs[stem_id - 1];
+      finish_node(n, 0, stem_id, stem_organ.b, node_angle(n, 0));
+    }
+  } else {
+    for (int n = static_cast<int>(opening.leaf_count) + 1; n <= count; ++n)
+      for (int axis = 0; axis < drawn_axes; ++axis) {
+        const auto node = make_node(n, axis, false);
+        finish_node(n, axis, node.stem, node.b, node.angle);
+      }
   }
   rank_of.resize(d.organs.size() + 1, 0);
 
@@ -560,7 +651,14 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
         };
         o.area *= live(o.thermal_age) / live(o.thermal_age - thermal);
         // TOMSIM vegetative-unit stage (tomato-072 p191: same development rate as the fruits), from leaf appearance
-        if (o.type == "leaf" && unit_stage_clock) o.maturity = std::min(1., o.maturity + 1. / std::max(1., fruit_period_days));
+        if (o.type == "leaf" && unit_stage_clock) {
+          if (initiation) {  // the stage may be below 0 before the count; `maturity` stays inside its 0-1 contract
+            o.unit_stage = std::min(1., o.unit_stage + 1. / std::max(1., fruit_period_days));
+            o.maturity = std::max(0., o.unit_stage);
+          } else {
+            o.maturity = std::min(1., o.maturity + 1. / std::max(1., fruit_period_days));
+          }
+        }
       }
       (void)age;
     }
