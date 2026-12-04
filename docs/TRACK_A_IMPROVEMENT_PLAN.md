@@ -343,3 +343,160 @@ Written before any new look at real data. Source: `docs/dataset/DATASET_V2_GAP_D
 3. **Density gate waiver (F5).** `allow_sparse_density: ["pheno4d"]` in `tools/ml/config_a5_v2.json`. The preflight density rule (fail above 50 % of clouds under 4096 voxels, warn above 20 %) exists to catch synthetic padding duplicates (section 1.2 cause 3); applied to the held-out real domain it hard-fails a property of the real data that no data fix can change (real maize: 69 % under 4096 voxels under the [D] normalisation). Real domains are reported as warn; synthetic domains keep the hard rule; thresholds 0.20/0.50 and N = 4096 (section 8) are unchanged. The maize D3 sparse share is reported as fail with this cause.
 4. **Harness (F4).** (a) the early window is by days since emergence (`synthetic_early_max_dse`: tomato 20, maize 12, i.e. Pheno4D days 21 and 13, P01 p5 and p9), not simulation day; (b) synthetic arms train on `tri_matched` only (`synthetic_scanners`, D9); (c) the D2 leaf-share metric and the label maps put classes 18 (pole) and 19 (pot rim) in the scene group / `other` (they were counted as plant "other" and diluted the leaf share and were ignored in training), as `gap_metrics` already documented. These are corrections of metric implementation to the stated definitions.
 5. **Not applied now.** F2 (seedling-window geometry, hypocotyl, maize pseudostem) needs a Track E decision and independent literature sources; F6, F7, F8, F9 are not needed for this candidate. The candidate is therefore expected to still fail D2 height and D1 stem share on the low side (diagnosis section 4) and is reported with that cause.
+
+## 10. A5.7 log on dataset v3 (2026-12-04)
+
+Dataset `C:\cropsim_work\dataset-v3` (manifest: main e91a91d + dataset-fixes 4df8009), caches `C:\cropsim_work\ml-cache-v3` (prep tools, built after the dataset manifest; tomato 26,657 and maize 21,240 synthetic clouds, scanners tls and tri_matched). The dataset still fails D1 to D3 and D5 (tomato D2 height ratio 0.31, D3 NN spacing 4.62; maize D1/D2/D3/D5), so every result below carries that caveat. Preflight (CPU checks, overfit-one-batch, throughput gate) passed for both crops with the only waiver `allow_sparse_density: ["pheno4d"]` (section 9, item 3).
+
+**Pilot (section 3.7, section 8 criterion), tomato, dev = Pheno4D plant 4, test plants and TomatoWUR not opened (`test_looks: 0`).** 1600-step curves, R (plant 1) and S0, N = 2048 and 4096, seeds 0 and 1 for both arms (the pilot plan was extended from S0 seed 0 only to S0 seeds 0 and 1, because the section 8 criterion requires 2 seeds for both arms). Wall 68 min. Results in `C:\cropsim_work\a57_v3\pilot\pilot_summary.json`.
+
+- N decision (section 8): mean over the last 5 evaluations, dev mIoU, N=4096 minus N=2048: R +0.004 / -0.004 (pass), S0 -0.051 (seed 0) / -0.009 (seed 1). S0 seed 0 exceeds 0.01, so the criterion fails: **N = 4096 is kept.**
+- R budget: first step within 0.005 of the curve maximum on the dev plant (plant mIoU), N=4096: 1300 (seed 0) and 1000 (seed 1). Rule applied to two seeds [D, stated here when the numbers were read]: mean 1150 rounded up to the 100-step grid = **1200**. M and F inherit (section 8). Maize R(1 plant) inherits 1200 too (control arm, not piloted).
+- S0 budget: first step within 0.005 of the maximum of the synthetic-validation curve, N=4096: 300 (seed 0), 400 (seed 1) (the synthetic-val curve at N=2048 seed 1 peaked at 1300, so the plateau is flat); frozen at **400** (larger of the two), with the plateau stop of the config kept. No real data entered S0 selection. Note: S0 dev mIoU on real plant 4 is low (0.23 to 0.36 at all N), i.e. synthetic-only transfer is weak on v3 too.
+- Deviation: the A-v1, A-L and A-LD arms are not run. Their v1-plant caches (A5.5) do not exist, so H3 (the label/density/plant-model ablation) is not tested here.
+- Report changes before the matrix: paired bootstrap now uses 2,000 resamples (was 1,000), the cluster is the cloud (4 subsets are summed into one plant-day cloud, 33 Pheno4D test clouds) and TomatoWUR pairs were added (44 plants); the per-subset matrices for TomatoWUR are now stored.
+- Preflight ETA with the frozen budgets: tomato 209 min (3 seeds, deterministic), so `time_budget_min` is 240.
+- Config: `tools/ml/config_a5_v3.json`, `deterministic: true`, 3 seeds, `synthetic_test_max_clouds` 512.
+- **Held-out look deferred (coordinator decision, 2026-12-04, before any look).** Dataset v3 is interim: v2.3 (seedling geometry) will be regenerated as v4, and the single pre-registered held-out look is reserved for the final v4 training. This run therefore evaluates on synthetic test only (`holdout_eval: false`: the Pheno4D test plants and TomatoWUR are dropped from memory and no metric is computed on them; `holdout_looks.jsonl` is not appended). Report banner: "interim, dataset v3, no held-out look". Disclosure: the preflight throughput benchmark (`phase_bench`, both preflight runs before this decision) ran a forward pass of an untrained model over the held-out test arrays only to time evaluation; the output was discarded and no metric was computed or logged. The bench now times the synthetic test set instead when `holdout_eval` is false. Paired comparisons in this report are therefore on the synthetic test set (the H1 to H3 claims about Pheno4D and TomatoWUR are not tested here).
+- **Correction (2026-12-04, after the adversarial review of c1337fa; the bullet above is kept verbatim for the record and is wrong in two points).** (1) It is not true that the only preflight exposure was a timing pass. `holdout_eval: false` cleared the evaluation aliases but not the real dictionaries passed to `run_cpu_checks`. Every v3 preflight therefore fitted the §3.1 item 7 height and height-radius rules on Pheno4D train plants 1 to 4, scored both on test plants 5 to 7 (540,672 sampled test-point observations each), and saved the scores together with density and height/normalisation summaries over all Pheno4D plants and all 44 TomatoWUR plants. This includes the queue preflight that gates the running matrix (14:06, code `c1337fa+27df2549`, config `886a6e73a8b9`, artifact `C:\cropsim_work\a57_v3\results_tomato.preflight.json`, SHA-256 `df3f6b4e739f…`). The 12:50 tomato and 12:51 maize preflights (code 881eeba) did the same, and their artifacts were overwritten. (2) "`holdout_looks.jsonl` is not appended" left this look unlogged. It is now logged and counted as look 10 (§11.1). No learned arm was scored on held-out data in v3: `results_tomato.json` holds synthetic-test scores only. Evidence that the scores were not used for tuning is in §11.1.
+- Reuse on v4: pilot decision (N = 4096 stays; S0 dev-mIoU parity between 2048 and 4096 fails at -0.051), step budgets R/M/F 1200 and S0 400 (re-pilot on v4 data before freezing again), pilot wall 68 min, pilot throughput 0.15 s/step at N=2048 and 0.42 to 0.44 s/step at N=4096 (non-deterministic). Matrix timing is recorded below when finished.
+
+## 11. Amendment after adversarial review (2026-12-04) [D]
+
+Written before any v4 look, v4 pilot or v4 preflight, and before dataset v4 exists. Source: the Codex devil's-advocate review of commit c1337fa (`C:\cropsim_work\codex_review\review.md`, 15 findings). Branch `a5-harness-fix` implements the code. This section is the binding specification for that branch and for every v4 run. Where it conflicts with §3, §4.3, §8 or §10, this section wins. No value here was chosen from a held-out score. The v3 preflight artifact was read only to confirm what it contains (11.1). Planner: Opus. Under the standing rule, each open choice takes the more complete option.
+
+### 11.1 Look record correction and complete ledger
+
+**Definition.** A held-out look is any event that computes, saves or displays a statistic derived from Pheno4D test plants 5 to 7 (tomato or maize) or from any TomatoWUR cloud, or that opens one of their raw files, whatever the purpose. Rereading an aggregate that already exists is a *consultation*. Consultations are listed but not counted. Train plants 1 to 4 and dev plant 4 are not held out.
+
+| # | When (2026-12-04, local) | Event | What was exposed | Logged before this amendment |
+|---|---|---|---|---|
+| 1 | 00:15 to 03:49 | A4 v1 matrix, both crops | learned-arm scores on Pheno4D test and all of TomatoWUR | results JSON only |
+| 2 | morning, before the plan | A4 planning probes (§1) | trivial-rule test scores, maize thresholds, raw file `T05_0315_a.txt`, eval timing on the 132 test subsets | plan §1, LABEL_PARITY §1 |
+| 3 | 04:09 | A3/A5.4 gap report v1 (real statistics recomputed) | label-derived statistics, all 7 plants per crop and TomatoWUR | yes |
+| 4 | 04:42 | gap report v1, second render | same | yes |
+| 5 | 04:59 | A5.7 v1 pilot preflight and smoke (`a57pilot_out`) | trivial-rule test scores, real-domain summaries; 30-step smoke models on test clouds (§8) | no |
+| 6 | 06:43 to 06:44 | A5.6 v2 preflights, tomato and maize (`ml-cache-v2/preflight`) | trivial-rule test scores, real-domain summaries | no |
+| 7 | 06:51 | gap report v2 (`bb44616516b2`) | D1 to D5 against real statistics | only in the untracked `report_v2/holdout_looks.jsonl` |
+| 8 | 11:51 | gap report, v3 candidate (`965484dd`) | D1 to D5 against real statistics | yes |
+| 9 | 12:50 to 12:51 | A5.7 v3 preflights, tomato and maize (code 881eeba) | trivial-rule test scores, real-domain summaries, timing forward pass | no (only the timing pass was disclosed) |
+| 10 | 14:06 | A5.7 v3 queue preflight, tomato (`holdout_eval: false`, code `c1337fa+27df2549`) | rules `height` and `height_radius` fitted on plants 1 to 4, scored on plants 5 to 7: plant-mIoU, mIoU, OA, per-class IoU, support 540,672 each; density and H/soil/z summaries for all Pheno4D plants and all 44 TomatoWUR plants | no (wrongly stated as not a look in §10) |
+
+Consultations of existing aggregates: a58diag (08:10, `out/logs/a58diag_holdout_looks.jsonl`), hgap (`out/logs/hgap_holdout_looks.jsonl`), and the v3 candidate report. Not looks: the A5.1 label audit (plants 1 to 4), the pilots (dev plant 4, `test_looks: 0`), and the A5 shakedown, whose `pheno4d_*`/`tomatowur_*` files are synthetic stand-ins (hash `efa5981c5eeb` against the real `cc21e2817be2`; `ENGINEERING_SHAKEDOWN.json`).
+
+**Total: 10 held-out look events, counting the v3 preflight.** One of them (event 1, A4 v1) scored learned models. The other nine exposed trivial rules, label-derived statistics or raw files. The canonical log listed three of them (events 3, 4 and 8). The others are now appended as a ledger entry. The v4 held-out evaluation (11.9) will be event 11. After it, the only permitted held-out evaluation is the external cohort (11.2).
+
+**Evidence that event 10 was not used for tuning:**
+1. *Order.* Every learned-arm setting was committed before the artifact existed. N, budgets, arms and seeds came from the pilot in 5d54b17 (14:01:17); `holdout_eval` came in c00956d (14:04:14); the time budget in c1337fa (14:05:50). The pilot used dev plant 4 and synthetic validation (`test_looks: 0`). The preflight header is 14:06:08 with config `886a6e73a8b9`. The queue started the matrix automatically on exit 0 at 14:07:17 (`out/logs/a57v3_queue.log`). The run header has the same config hash and code id. There is no commit on `a57-v3` after c1337fa.
+2. *No new information.* The two fitted rules, their scores and the real-domain density and normalisation summaries in the 14:06 artifact are bit-identical to those saved by events 5 and 6. The planner checked this by JSON equality, printing only the equality flags. The real tomato cache hash `cc21e2817be2` is the same in all three. The rules depend only on the real caches, not on synthetic data or on any learned arm.
+3. *No consumer.* No config field, harness path or plan decision reads `trivial_baselines`. The run log prints "(no held-out look)" for every arm. The reviewer reports no evidence of use.
+
+### 11.2 Benchmark reuse, framing and independent confirmation
+
+**Facts.** Pheno4D and TomatoWUR have been examined repeatedly (11.1). The H2 definition (§4.1) cites the v1 TomatoWUR result (+0.061). Test plant T05 was opened for label semantics. The gap reports and preflights summarised all plants. The soil-rule amendment (§9 item 2) cites real-versus-synthetic soil measurements, and the diagnoses read the all-plant aggregates when choosing which fixes to pursue. Independent literature support for each fix does not remove that influence. No test label entered a gradient update.
+
+**Framing [D].** All v4 results on Pheno4D (tomato and maize) and TomatoWUR are reported as **"descriptive results on a previously examined benchmark"**. The phrase appears in Methods, in the caption of every table or figure that shows them, and in the report banner. The words "confirmatory", "independent test" and "held-out validation" are not used for them. The §4.3/11.6 statistics are still computed exactly as registered. Their intervals and p-values are described as conditional on this history.
+
+**Untouched plants.** None. The tomato cache holds plants 1 to 7 × 11 labelled days (77 clouds), and maize holds 1 to 7 × 7 days (49). Plants 1 to 4 are training plants, and plants 5 to 7 were scored in events 1, 2, 5, 6, 9 and 10. All 44 TomatoWUR plants (the complete published set, P02 p. 8) were scored in event 1. Unlabelled Pheno4D scan days cannot score segmentation. Newly sequestered plants from these benchmarks are therefore impossible, and this project collects no real observations.
+
+**Independent confirmation [D]: yes, through an external cohort.** Primary candidate: the HR3D tomato subset, laser scans by Conn et al. (2017) with stem/leaf labels from Li et al. (2022). The corpus records 312 tomato clouds scanned with a Faro Edge ScanArm HD, a triangulation arm scanner like Pheno4D's (maps P12 p. 7, P10 p. 8 to 9, P17 Table 3 p. 12). Availability, licence, plant identifiers and petiole/rachis semantics are [?].
+1. A custodian agent with no development role acquires the data and records URL, licence and file SHA-256. It checks the schema from documentation and file headers only (column count and the set of label values). It computes no geometry, class share or density statistic. The data stay at a sequestered path. The preflight leakage check rejects any development config that references it.
+2. Preprocessing equals the Pheno4D path (normalisation, voxel 0.012, N and subsets). Any cohort-specific step, such as a missing ground plane, is specified from documentation in a dated plan entry before scoring. The label mapping to stem/leaf is fixed from documentation the same way. If petiole and rachis are labelled leaf there (P12 notes that a compound leaf is one leaf instance), absolute levels are not comparable to Pheno4D. The paired contrasts remain the confirmatory quantity, and the mismatch is stated.
+3. Confirmatory contrasts, on the frozen v4 checkpoints with no retraining or tuning: H1-ext, M(b) − R(b) for the three budgets, plant-mIoU, Holm (m = 3, α = 0.05); H2-ext, S0 − R(4 plants). The bootstrap cluster is the plant if the cohort has plant identifiers, otherwise the cloud, and the report says which. There is one evaluation invocation, logged as its own look after event 11.
+4. If the cohort cannot be obtained or harmonised from documentation alone before the v4 evaluation, the paper states that no independent confirmation was made. A substitute cohort may be named only in a dated amendment before its data are opened. Maize is a control only and gets no external cohort.
+
+**Development data rule [D], effective now.** All future gap-driven development uses Pheno4D train plants 1 to 4 only, for both crops. This covers diagnoses, generator and scanner fixes, D1 to D5 checks, preflight signatures, density and normalisation summaries, development trivial baselines and pilots. The A5.4 real tables and `cache_real_*` aggregates are recomputed on plants 1 to 4. The existing all-plant aggregates (`gap_summary.json` v1 to v3, `cache_real_v2.json`) may not be consulted for new decisions. D1 to D5 thresholds are unchanged and are evaluated against the plants 1 to 4 reference. All-plant values are reported once, descriptively, in the held-out phase. TomatoWUR-specific checks, such as the D5 pole, use documentation (P02) and synthetic data only. Parameter values still come from literature, sensor specifications or [D] rules (§2, §9). A v4 dataset report that follows this rule is not a held-out look.
+
+### 11.3 Class-share gate (finding 4)
+
+- Groups: synthetic training split, crop × variant × scanner × day, each group separately, never pooled over days or variants. Classes: every class included in training (tomato other/stem/leaf, maize other/plant). Requirement: share ≥ 0.005 of the non-IGNORE points in the group. The preflight JSON stores per-group class counts, denominator, shares, cloud count and the list of violations. Any violation not covered by a pre-registered exception exits 10.
+- The synthetic val/test splits and real plants 1 to 4 get the same table as report-only (warn). Held-out domains are not computed.
+- **Exceptions.** An exception must be in a dated plan amendment written before the preflight that applies it. It names crop, variant, scanner, day range and class. It is justified by a literature source ([M], map id and page) that the organ is absent or below 0.5 % in a real plant at that stage, or by a documented label-definition rule. It may not cite Pheno4D or TomatoWUR statistics. It states whether the group stays in training (gate skipped for that class) or is excluded. The engineering `waive` key is forbidden in the confirmatory profile: a config with `confirmatory: true` and any `waive` exits 10. The §9 item 3 density rule for real domains stays as a pre-registered amendment.
+- **F stem on days 8 to 19 (v3).** Not a justified exception. A tomato seedling has a hypocotyl (stem tissue) from emergence (`docs/science/HYPOCOTYL_SOURCES.md`, v2.3 final length 30 mm). The v3 zero is the model defect diagnosed in `HEIGHT_GAP_DIAGNOSIS.md` §0 (no drawn hypocotyl). v4 must pass without it. **Pre-registered v4 exceptions: none.**
+- Ablation caches (A-v1, A-L, A-LD; 11.9) contain the v1 plant model, whose defects (such as the leafless v1 S variant) are the ablated factor. Their class-share tables are reported, and violations do not fail their preflight. Label wiring is still checked: the overfit test, and classes 16/17 present before mapping in the G-L and G-LD caches.
+- v3 record: under the written rule, the v3 tomato training cache has 23 failing variant/day/class combinations (review count, not re-verified here) without an authorised waiver. This further qualifies the v3 interim results.
+
+### 11.4 Synthetic validation selection and training mixture (finding 5)
+
+- Selection: **all** eligible synthetic validation clouds (split val, `tri_matched`, early window, after de-duplication). Prep writes them as a manifest `val_selection.json` (sorted sample ids and SHA-256) before the pilot. Pilot, matrix and schedule check load it and refuse a mismatch. The cache-order prefix of 64 is abolished.
+- Metric: the "balanced val plant-mIoU" is the plant-mIoU from pooled confusion per variant, averaged with equal weight over F, B and S. The report also gives per-variant and all-pooled values.
+- Fallback, fixed now: if the preflight bench measures more than 60 s per validation pass, use a deterministic stratified subset of at least 384 clouds, equal per variant × 4-day dse bin, drawn round-robin over biological seeds, with tie-break seed 0. The subset is written to the same manifest.
+- Training mixture: uniform sampling over eligible synthetic training clouds stays as registered. Reweighting would add an unpiloted degree of freedom. The preflight writes the realised mixture (share per variant × dse bin). The report publishes it with each arm's real and synthetic draw counts.
+
+### 11.5 Pilot criterion, budget aggregation, schedule check (finding 6)
+
+- **The pilot is re-run on v4: yes.** The data, the validation selection (11.4) and the criterion all changed. v3 budgets are not reused. This supersedes the budget part of the §10 "Reuse on v4" bullet.
+- Design: tomato, dev = Pheno4D plant 4. R trains on plant 1; S0 trains on synthetic data. N ∈ {2048, 4096}, **seeds 0, 1, 2** for both arms (12 curves), 1,600 steps with an evaluation every 100 steps. Curves and selection state persist across resume (finding 10). Every curve must be complete and on the same step grid. A missing or truncated curve invalidates the pilot, which is re-run. It never counts as a pass.
+- N criterion (replaces §8): adopt N = 2048 only if |mean of the last five evaluations at 4096 − the same at 2048| ≤ 0.01, unrounded, for every seed and both arms. The metric is dev plant-mIoU on plant 4 for R and S0. S0 must also pass on the balanced val plant-mIoU. Otherwise N = 4096. The analyzer's absolute last-five test is the authoritative output. Signed final-point values are not used.
+- Budgets: for each seed, the first evaluation step whose metric is ≥ (curve maximum − 0.005) at the adopted N. **Arm budget = the maximum over the three seeds**, already on the 100-step grid. The same rule applies to both arms. R uses dev plant-mIoU. S0 uses the balanced val plant-mIoU, so no real data enters S0 selection. M and F inherit R; the A arms inherit S0.
+- Schedule check: with the budgets frozen, train R(1 plant) and S0 at the adopted N on their real short schedule, seeds 0 to 2. Each seed passes if its final metric is ≥ (its pilot-curve maximum − 0.01). If any seed fails, the budget becomes min(2 × budget, 1600) and the check runs once more. If it fails again, the budget is 1600.
+- In the matrix every arm runs exactly its frozen budget. The S0 plateau early stop of §3.5 is removed, and the plateau curve is logged as information only.
+- v3 reconciliation: R 1200 used the mean of two seeds rounded up, and S0 400 used the larger of two. These rules were chosen after the curves were seen. They stand only for the interim v3 run, as a recorded deviation. The v3 N decision (keep 4096) was right under the corrected criterion. The saved machine flags were wrong.
+
+### 11.6 Inference (findings 7 and 8)
+
+- **Point estimate** for every contrast A − B: the per-seed paired difference Δ_s, each from that seed's pooled confusion over the evaluation set. The report gives every signed Δ_s, their mean and SD, and the counts of positive, negative and zero Δ_s (no majority-direction count). The seed-pooled-confusion difference is a labelled secondary estimate.
+- **Bootstrap:** 2,000 resamples with a recorded RNG seed. Each resample draws one cluster sample, used for both arms and all seeds, recomputes each Δ_s from pooled confusion and averages them. Clusters:
+  - Pheno4D test: (a) the registered cloud bootstrap (33 plant-day clouds, 4 subsets summed), interpreted as conditional on these three plants; (b) a two-stage plant bootstrap (plants with replacement, then clouds within each drawn plant), a sensitivity analysis only, because three clusters cannot support a population claim; (c) per-plant paired results for every contrast and seed; (d) leave-one-plant-out, giving three estimates.
+  - TomatoWUR: the plant (= cloud), 44.
+  - Synthetic test: the biological seed (11 in v3), not the cloud.
+- **Holm:** the H1 family is the three M(b) − R(b) contrasts on Pheno4D plant-mIoU. Two-sided bootstrap p = min(1, 2 × min((k≤0 + 1)/(B + 1), (k≥0 + 1)/(B + 1))), from the registered cloud bootstrap, Holm step-down at α = 0.05. The report gives the adjusted p and 98.33 % (Bonferroni) intervals beside the 95 % intervals. H2 and H3 are estimates with 95 % intervals and no correction (§4.3).
+- **Descriptive gain statement on Pheno4D:** only if Holm rejects, Δ_s has the same sign in all three seeds, and all three per-plant results and all three leave-one-plant-out estimates share that sign. Otherwise the report says "no consistent gain".
+- The report gives per-class IoU mean ± SD per arm and the per-class paired differences. A report missing any expected row is marked PARTIAL and states no hypothesis result (11.9).
+
+### 11.7 Numerics (finding 14)
+
+- Strict determinism in pilot, schedule check, matrix and held-out evaluation: `torch.use_deterministic_algorithms(True)` without `warn_only`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, cuDNN deterministic with benchmark off, and seeded Python, NumPy and Torch. A missing deterministic kernel fails the run (exit 30). Preflight adds a check: two 50-step runs (one R, one S0 configuration) must give bit-identical losses and weights (exit 12). The measured cost is about +23 % step time (`A5_SHAKEDOWN.md`). Accepted.
+- kNN distances and top-k run in FP32 with autocast disabled locally, in training and evaluation. The rest stays bf16 with the loss in fp32 (§3.6). Evaluation uses each arm's own precision settings. Unit test: indices equal a float64 reference on fixed inputs, except at exact ties. AMP and determinism settings are part of every artifact key (finding 9).
+
+### 11.8 Metric conventions (finding 15)
+
+- IoU_c = TP / (TP + FP + FN). It is undefined (stored as NaN, never 0) iff TP + FP + FN = 0. A class absent from ground truth but predicted has IoU 0 and is included. mIoU and plant-mIoU (stem, leaf) average the defined IoUs. Each per-class record stores ground-truth support, predicted count, union and a defined flag. This matters for per-cloud, per-plant, per-stratum and resampled values.
+- **Primary estimand (unchanged, now named):** "sampled-point IoU", pooled over 4 fixed voxel-sampled subsets of N points per real cloud (drawn with replacement where occupied voxels < N). Every table says "sampled point observations".
+- **Secondary estimand [D, complete option]:** "voxel-once IoU". Every occupied voxel at the 0.012 normalised voxel size is scored exactly once (disjoint batches of N, with the last batch padded by masked duplicates). It is reported for every arm and contrast on synthetic test and in the held-out phase. Its real-domain cache is built inside the held-out phase only. Raw-point IoU is not computed.
+
+### 11.9 H3 on v4, single held-out phase, frozen expected matrix
+
+**H3 is run on v4 [D].** Two ablation datasets are generated by the v4 generator with model version 1 forced (explicit versioned run spec). Seeds, splits, days, scene and labels are the same as v4 (with classes 16/17 emitted):
+- G-L: v1 scanner spacing (`profile_spacing_m` 0.010, `line_spacing_m` 0.008, `examples/dataset/v1.json`);
+- G-LD: the v4 matched scanner.
+
+Arms: A-v1 = G-L with `petiole_as: leaf` (v1 label semantics); A-L = G-L with `petiole_as: stem`; A-LD = G-LD with `petiole_as: stem`; S0 = v4. The chain isolates labels (A-v1 → A-L), density (A-L → A-LD) and plant model (A-LD → S0), with the scene held at v4. A-v1 therefore differs from the historic v1 dataset in scene and seeds, by design. Each ablation cache gets its own split and leakage audit (finding 12) and the 11.3 report.
+
+**Single held-out phase.** Pilot, matrix and schedule check cannot load held-out arrays: the held-out loader raises unless phase = `heldout_eval`. During development, preflight trivial baselines are fitted on plants 1 to 3 and scored on dev plant 4 and synthetic test. Real-domain summaries use plants 1 to 4. A regression test runs the actual queue sequence with the held-out loader patched to raise. After both crops' matrices are complete and pass the expected-matrix validation, one `heldout_eval` invocation loads the frozen checkpoints by expected-matrix key. It scores all arms and the T0 rules on Pheno4D test plants and TomatoWUR, and appends one look-log entry (event 11). Nobody reads partial held-out output. A crash may be resumed only on the same checkpoints, and the restart is logged. The external cohort follows as its own invocation (11.2).
+
+**Frozen expected matrix (v4).** Seeds {0, 1, 2}. B_R and B_S come from the v4 pilot (11.5). Real budgets b ∈ {1 cloud, 1 plant, 4 plants}.
+
+| Crop | Arm | Rows | Steps | Evaluated on |
+|---|---|---|---|---|
+| tomato | T0 `height`, `height_radius` (fit on plants 1 to 4) | 2, no seed | 0 | Pheno4D test, TomatoWUR, external (held-out phase) |
+| tomato | R(b) | 9 | B_R | synthetic test, Pheno4D test, TomatoWUR, external |
+| tomato | M(b), 50/50 batches, weights 1.0/0.5 | 9 | B_R | same |
+| tomato | F(1 plant), parent S0 of the same seed | 3 | B_R | same |
+| tomato | S0 | 3 | B_S | same |
+| tomato | A-v1, A-L, A-LD | 9 | B_S | synthetic test (own and v4), Pheno4D test, TomatoWUR |
+| maize | T0 (2 rules), S0, R(1 plant) | 2 + 3 + 3 | B_S, B_R | synthetic test, Pheno4D maize test |
+
+Trained arm-runs: 33 tomato + 6 maize = 39. Frozen contrasts:
+- H1: M(b) − R(b), b = 3 budgets, Pheno4D plant-mIoU (Holm).
+- H2: S0 − R(4 plants) and M(4 plants) − R(4 plants), TomatoWUR plant-mIoU.
+- Protocol: F(1 plant) − R(1 plant).
+- H3: A-L − A-v1, A-LD − A-L, S0 − A-LD, Pheno4D plant-mIoU (TomatoWUR secondary).
+- External cohort: H1-ext and H2-ext (11.2).
+- Every arm against T0 as the floor. Secondary metrics: 3-class mIoU and per-class IoU.
+
+A final report validates every row against the run hash, dataset hash, code id and evaluation-set hash. Missing or mismatched rows mark it PARTIAL with no hypothesis statements.
+
+### 11.10 Other findings: blockers for the v4 held-out phase
+
+These must be fixed and tested on `a5-harness-fix` before event 11.
+- Finding 2: run, crop, dataset, evaluation-set and per-row identity validated before any skip. Mismatches are rejected, and output directories are separated by run hash.
+- Finding 9: artifacts keyed on the files actually opened, the training code digest, AMP and determinism settings. Gap statistics are bound to input and metric-code digests. The hash memo is no longer keyed on path, size and mtime alone.
+- Finding 10: plateau/selection state, pilot curves, the actual stop step and the stop reason persist in checkpoints. A regression test compares interrupted and uninterrupted selection outcomes.
+- Finding 11: real draws for paired arms are precomputed independently of augmentation, so R and M see the same real-cloud sequence. The report discloses real and synthetic exposure and the dev labels used. The seed rotation of label selections stays as registered and is described: seed dispersion mixes initialisation, plant identity and stage.
+- Finding 12: the canonical real split from `labels.py` is enforced, every arm's actual cache is audited, and source series/mesh identities are compared across all three synthetic splits before point sampling.
+- Finding 13: stand-in status propagates into every result row and forces the report label. A partially assessed gate (D5 with `not_assessed` pole) gets a distinct status, not `pass`.
+
+### 11.11 Status of v3
+
+The v3 matrix now running continues as an interim engineering run on synthetic test. It is not evidence for H1, H2 or H3, and it has no learned-arm held-out scores. It is further qualified by the 11.3 gate violations, an F-only S0 validation prefix, post hoc budget aggregation, warn-only determinism and bf16 kNN. Its numbers may be cited only as engineering history.
