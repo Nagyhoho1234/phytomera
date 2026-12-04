@@ -23,7 +23,11 @@ def test_schemas_are_valid_draft_7_and_catalog_matches_profile_ids():
         schema = json.loads((data_dir() / "schema" / f"{name}.schema.json").read_text(encoding="utf-8"))
         Draft7Validator.check_schema(schema)
     assert set(schema["properties"]["id"]["enum"]) == set(schema["x-cropsim-profiles"])
-    assert {profile["variant"] for profile in schema["x-cropsim-profiles"].values()} == {"F", "B", "S"}
+    # Y = standalone yield stand model (C2); the two coupled yield profiles ride on B and F (C3, docs/YIELD_COUPLING.md).
+    assert {pid: profile["variant"] for pid, profile in schema["x-cropsim-profiles"].items()} == {
+        "fractal-anchored": "F", "botanical": "B", "reduced-dm": "S",
+        "yield-vanthoor": "Y", "yield-vanthoor-botanical": "B", "yield-vanthoor-fractal": "F",
+    }
 
 
 @pytest.mark.parametrize("name", ["rx958-reduced-weather", "potato-botanical-temperature", "tomato-fractal-mixed"])
