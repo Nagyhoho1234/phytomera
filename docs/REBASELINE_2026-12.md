@@ -1,6 +1,6 @@
 # Re-baseline proposal 2026-12 (track E: baseline model plausibility, model version 2)
 
-Status: CANDIDATE, not approved. No approved golden file was changed. The coordinator decides the re-baseline (track E4) separately.
+Status: ADOPTED 2026-12-04 (track E4, section 7). The text below is the candidate proposal as reviewed; the v1 golden files were not changed.
 This revision answers the follow-up review (`docs/science/TRACK_E_REVIEW.md` F.0-F.8) with coordinator option (a): P0-5 is met with
 mapped organ sink potentials, the reserve is bounded and visible, and the review fixes F2-F7 are applied.
 
@@ -137,3 +137,23 @@ Key values (version 1 -> previous round -> this round; `!` = fails):
 - `tests/cpp/sim/test_run_spec_contract.cpp`: the invalid-version probe uses 3. `tests/data/single_plant/contracts/expected-resolved.json`: the potato fixture without an explicit profile resolves to version 2.
 - `tests/plausibility/test_guards.py` (latched supply stop, no growth after the single harvest); `tests/plausibility/probe_calibration.py` (review aid, not a test).
 - `data/schema/units.yaml` and the generated `crop_template.schema.json` gained the units `MJ_per_m2_day` and `mg_per_day`.
+
+## 7. E4 adoption and change log (2026-12-04, deliberate re-baseline)
+
+| Item | Change |
+|---|---|
+| Version 2 goldens | `daily-hashes-msvc-v2-candidate.json` is promoted to `tests/data/single_plant/baseline/daily-hashes-msvc-v2.json` (status "approved 2026-12-04"; `capture_baseline_v2_candidate.py` renamed `capture_baseline_v2.py`). A fresh Release build of the merged tree (main d4a6a67) reproduces every one of the nine series; `test_model_version_2_golden_hashes` (9 cases) guards them. Rerunning the capture script is a deliberate re-baseline and must be logged here. |
+| Version 1 | Frozen. `daily-hashes-msvc.json` and `weather-checkpoint-v2.json` are unchanged and pass. The crop templates are byte-identical to the merged tree, so the version 1 template hash is unchanged. |
+| Defaults and profiles | The six scenario-pack examples (`examples/single-plant/*.json`) and every new scenario made in the Unity app (`ScenarioModel.Create`, `SetProfile`) select `model_profile.version` 2 for F, B and S (`ScenarioModel.ProfileVersion`); the editor accepts versions 1 and 2, so saved version 1 scenarios still load and replay. Yield profiles (Y) stay at version 1 (their schema allows only 1). A versioned spec without `model_profile` already resolved to version 2; an unversioned spec stays version 1. |
+| Topping example | `topped.json` tops on day 70 (was 43). Under version 2 the first inflorescence appears on day 45 and the fourth on day 67, so the old day 43 predates every truss; at day 70 four trusses exist and keep developing. The topping lesson and its EN/HU labels follow. |
+| Data validation (repair) | The merged tree failed `tools/py` validation: the version 2 block cited ten registered maps (tomato-017, tomato-018, tomato-065, potato-015, potato-035, maize-004, maize-009, maize-032, maize-052, maize-057) that were not in `data/sources/sources.yaml`, and three rank fields carried an area dimension. Entries added with status `mapped`; `leaf_area_rank_peak_position`, `leaf_area_rank_width` and `leaf_area_rank_linear_until` are counts (`schemagen.py`, schema regenerated); the checker no longer requires version 2 block sources in the template `sources` list, because that list is part of the frozen version 1 template hash. |
+| Tests adapted to version 2 behaviour | `test_single_plant_workflow.py`: profile version 2; cotyledons count in `leaf_area_m2`; light levels identical only before emergence (the seed-supplied cotyledons use the light-dependent SLA) and the first-source assimilation scales with the cotyledon area; topping day 70 and the ripe fruit of all four opening trusses. |
+| Counts | ctest 243 of 243. Plausibility suite (385 checks): 296 pass in version 2, 144 in version 1, as in the merged report; the 89 strict xfail reasons are unchanged. See section 8 for the final pytest total. |
+| Not done | Review 3 N1 (tomato S seedling stall, T15 x 13, T3) is not fixed here: fixing it changes the v2 series and the 296/385 count and needs its own re-baseline. The released app shows a tomato S seedling that assimilates nothing for 10-19 days after cotyledon expansion (S profile only). N4 (potato S leaves drawn on one stem system, about 3x the mapped area) is unchanged. Both are listed in the release note. |
+
+## 8. E4 verification (2026-12-04, clean Release build of the adopted tree, `msvc` preset)
+
+- ctest: 243 of 243 pass.
+- `tools/py/tests` plus `tests` (pytest, `CROPSIM_NATIVE_EXE`, worktree package on `PYTHONPATH`): 740 passed, 13 skipped, 89 xfailed, no failure (731 in the merged review plus the nine version 2 golden tests).
+- Plausibility benchmarks (`tests/plausibility/run_benchmarks.py`): 296 of 385 in version 2, 144 of 385 in version 1.
+- C# functional checks (`tools/dotnet/CropSim.Core.Tests`): 77 of 77.
