@@ -291,10 +291,12 @@ void prepare_versioned_run_spec(Json& spec) {
       run_error("/variant", "base variant conflicts with /model_profile");
     selected = variant;
     // Profile version 2 (plausibility-fixed models) exists only for the single-plant F/B/S profiles.
-    if (profile.at("version") != 1) {
+    {
       const auto& versions = profiles.at(profile.at("id").get<std::string>()).at("versions");
       if (std::find(versions.begin(), versions.end(), profile.at("version")) == versions.end())
-        run_error("/model_profile/version", "this profile is available as version 1 only");
+        run_error("/model_profile/version", versions.size() == 1 && versions[0] == 1
+                                                ? "this profile is available as version 1 only"
+                                                : "this profile is not available as version " + profile.at("version").dump());
     }
   } else {
     // A versioned run specification without a model profile selects the current (version 2) model of the

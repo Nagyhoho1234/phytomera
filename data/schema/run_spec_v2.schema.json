@@ -75,6 +75,9 @@
         "dt_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 3600 },
         "smooth_switches": { "type": "boolean" },
         "cycle_forcing": { "type": "boolean" },
+        "kernel_rule": { "enum": ["ceres_maize", "andrade1999"] },
+        "kernel_g2": { "type": "number", "exclusiveMinimum": 0 },
+        "leaf_area_cap_ratio": { "type": "number", "minimum": 1 },
         "overrides": {
           "type": "object",
           "additionalProperties": { "oneOf": [{ "type": "number" }, { "type": "array", "items": { "type": "number" } }] }

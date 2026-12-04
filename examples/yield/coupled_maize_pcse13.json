@@ -1,0 +1,30 @@
+{
+  "run_spec_version": 2,
+  "template": "../../data/crops/maize/maize.yaml",
+  "model_profile": { "id": "yield-wofost-maize-architecture", "version": 2 },
+  "seed": 42,
+  "scenario_info": {
+    "id": "coupled_maize_pcse13",
+    "label": "Coupled grain maize (WOFOST 7.2 + B v2), PCSE reference case 13 forcing",
+    "evidence": [
+      { "path": "/daily_field_weather_file", "conf": "D", "note": "[M-sw] PCSE WOFOST 7.2 reference case 13 weather, pinned test data, EUPL." },
+      { "path": "/yield/params", "conf": "D", "note": "[M-sw] Crop and soil parameters of the same PCSE reference case (grain maize)." },
+      { "path": "/yield/crop_start", "conf": "D", "note": "[M-sw] Emergence date of the PCSE reference case." },
+      { "path": "/yield/n_plants_m2", "conf": "D", "note": "[M] 7.9 plants m-2, maize-092 p. 6." },
+      { "path": "/yield/kernel_g2", "conf": "E", "note": "Potential kernels per plant: midpoint of the CERES-Maize Table 3.4 range (maize-095 pp. 61-62); no cultivar match." }
+    ]
+  },
+  "environment": { "mode": "constant", "temperature": 18 },
+  "daily_field_weather_file": "wofost/pcse/forcing/maize_13_pp.csv",
+  "yield": {
+    "model": "wofost72",
+    "mode": "pp",
+    "coupling": "architecture",
+    "params": "wofost/pcse/params/maize_13_pp.yaml",
+    "n_plants_m2": 7.9,
+    "kernel_rule": "ceres_maize",
+    "kernel_g2": 697,
+    "crop_start": { "date": "2010-05-10", "type": "emergence" },
+    "crop_end": { "type": "maturity", "max_duration": 365 }
+  }
+}

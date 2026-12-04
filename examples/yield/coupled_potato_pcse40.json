@@ -1,0 +1,27 @@
+{
+  "run_spec_version": 2,
+  "template": "../../data/crops/potato/potato.yaml",
+  "model_profile": { "id": "yield-wofost-potato-architecture", "version": 2 },
+  "seed": 42,
+  "scenario_info": {
+    "id": "coupled_potato_pcse40",
+    "label": "Coupled potato (WOFOST 7.2 + B v2), PCSE reference case 40 forcing",
+    "evidence": [
+      { "path": "/daily_field_weather_file", "conf": "D", "note": "[M-sw] PCSE WOFOST 7.2 reference case 40 weather (2010), pinned test data, EUPL." },
+      { "path": "/yield/params", "conf": "D", "note": "[M-sw] Crop and soil parameters of the same PCSE reference case (potato)." },
+      { "path": "/yield/crop_start", "conf": "D", "note": "[M-sw] Sowing date of the PCSE reference case." },
+      { "path": "/yield/n_plants_m2", "conf": "D", "note": "[M] 4.4 plants m-2, Kooman 1995 (potato-033 p. 123)." }
+    ]
+  },
+  "environment": { "mode": "constant", "temperature": 15 },
+  "daily_field_weather_file": "wofost/pcse/forcing/potato_40_pp.csv",
+  "yield": {
+    "model": "wofost72",
+    "mode": "pp",
+    "coupling": "architecture",
+    "params": "wofost/pcse/params/potato_40_pp.yaml",
+    "n_plants_m2": 4.4,
+    "crop_start": { "date": "2010-04-16", "type": "sowing" },
+    "crop_end": { "type": "maturity", "max_duration": 260 }
+  }
+}

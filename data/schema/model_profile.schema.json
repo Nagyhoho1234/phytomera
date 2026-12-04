@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["id", "version"],
   "properties": {
-    "id": { "enum": ["fractal-anchored", "botanical", "reduced-dm", "yield-vanthoor", "yield-vanthoor-botanical", "yield-vanthoor-fractal", "yield-wofost-potato", "yield-wofost-maize"] },
+    "id": { "enum": ["fractal-anchored", "botanical", "reduced-dm", "yield-vanthoor", "yield-vanthoor-botanical", "yield-vanthoor-fractal", "yield-wofost-potato", "yield-wofost-maize", "yield-wofost-potato-architecture", "yield-wofost-maize-architecture"] },
     "version": { "type": "integer", "enum": [1, 2] }
   },
   "x-cropsim-profiles": {
@@ -56,15 +56,29 @@
       "versions": [1],
       "variant": "Y",
       "crops": ["potato"],
-      "architecture": "none (standalone stand model per ha of ground; 3D coupling is C6b)",
+      "architecture": "none (standalone stand model per ha of ground; for the 3D plant use yield-wofost-potato-architecture)",
       "source": "WOFOST 7.2 (PCSE reference algorithm), potential and water-limited (free drainage) production, daily step"
     },
     "yield-wofost-maize": {
       "versions": [1],
       "variant": "Y",
       "crops": ["maize"],
-      "architecture": "none (standalone stand model per ha of ground; 3D coupling is C6b)",
+      "architecture": "none (standalone stand model per ha of ground; for the 3D plant use yield-wofost-maize-architecture)",
       "source": "WOFOST 7.2 (PCSE reference algorithm), grain maize, potential and water-limited (free drainage) production, daily step"
+    },
+    "yield-wofost-potato-architecture": {
+      "versions": [2],
+      "variant": "B",
+      "crops": ["potato"],
+      "architecture": "crop-specific botanical phytomers and reproductive anchors (v2 potato); tubers on stolon tips; organ masses and leaf area follow WOFOST",
+      "source": "WOFOST 7.2 yield model coupled to the botanical v2 architecture (track C6b, run_spec_v2 yield.coupling=architecture)"
+    },
+    "yield-wofost-maize-architecture": {
+      "versions": [2],
+      "variant": "B",
+      "crops": ["maize"],
+      "architecture": "crop-specific botanical phytomers and reproductive anchors (v2 maize); ear in a mid-stem leaf axil; organ masses and leaf area follow WOFOST",
+      "source": "WOFOST 7.2 yield model coupled to the botanical v2 architecture (track C6b, run_spec_v2 yield.coupling=architecture)"
     }
   }
 }

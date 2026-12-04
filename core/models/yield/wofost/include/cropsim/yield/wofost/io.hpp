@@ -81,6 +81,19 @@ struct SpecRun {
   RunResult result;
 };
 bool is_wofost_profile(const std::string& profile_id);
+// C6b: yield-wofost-potato-architecture | yield-wofost-maize-architecture (WOFOST coupled to the v2 architecture).
+bool is_wofost_architecture_profile(const std::string& profile_id);
+std::string wofost_profile_crop(const std::string& profile_id);  // "potato" | "maize"; throws on other ids
+// Everything a WOFOST run needs, read from a run spec (shared by the standalone runner and the C6b coupler).
+struct PreparedRun {
+  std::string profile_id, mode;
+  LoadedParams loaded;
+  ForcingFile forcing;
+  RunConfig cfg;
+  std::vector<DailyWeather> rows;  // weather window starting on cfg.start_date
+};
+PreparedRun prepare_run(const nlohmann::json& spec, const std::string& spec_path, std::optional<int> max_days,
+                        bool architecture);
 SpecRun run_spec(const nlohmann::json& spec, const std::string& spec_path, std::optional<int> max_days = std::nullopt);
 
 }  // namespace cropsim::yield::wofost

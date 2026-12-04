@@ -70,8 +70,9 @@ Json Simulation::snapshot(int day) const {
   for (const auto& o : d.organs) {
     height = std::max(height, std::max(o.a.z, o.b.z));
     counts[o.type] = counts.value(o.type, 0) + 1;
-    // Model version 2 reports the intercepting canopy: cotyledons count (the S source already uses them).
-    if ((o.type == "leaf" || (model_version_ >= 2 && o.type == "cotyledon")) && !o.removed) area += o.area;
+    // Model version 2 reports the intercepting canopy: cotyledons count (the S source already uses them).  Coupled yield
+    // runs carry Y's leaf area on cotyledons too (E5), so the reported area is the same number there.
+    if ((o.type == "leaf" || ((model_version_ >= 2 || coupled_) && o.type == "cotyledon")) && !o.removed) area += o.area;
     Json organ = {{"id", o.id},
                       {"parent", o.parent},
                       {"type", o.type},
