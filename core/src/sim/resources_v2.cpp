@@ -200,7 +200,7 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
       if (tomsim && o.type == "leaf") {
         // TOMSIM vegetative unit: phytomer sink = 2.96 / 3 x one fruit's potential rate at the unit stage (o.maturity),
         // split leaf:stem by the 7:3 ratio; the stem part goes to the internode that carries the leaf.
-        const double unit = unit_ratio / phytomers_per_unit * richards_rate(o.maturity, ra, rb, rc, rd, stage_origin);
+        const double unit = unit_ratio / phytomers_per_unit * richards_rate(initiation ? o.unit_stage : o.maturity, ra, rb, rc, rd, stage_origin);
         const double leaf_rate = unit / (1 + stem_ratio), stem_rate = unit - leaf_rate;
         if (leaf_rate > 0) {
           sinks.push_back({i, 0, leaf_rate});

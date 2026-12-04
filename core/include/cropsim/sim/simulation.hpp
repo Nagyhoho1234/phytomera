@@ -49,7 +49,7 @@ struct Organ {
   // Model version 2.2, tomato S only (leaf_initiation_from_emergence): a leaf and its internode are born at initiation and
   // are "counted" (leaf count, truss node, ages) once the v2 appearance counter passes their rank. initiation_tt is the
   // leaf-base thermal time since initiation, count_tt its value at the count. Defaults keep every other run unchanged.
-  double initiation_tt = 0, count_tt = 0;
+  double initiation_tt = 0, count_tt = 0, unit_stage = 0;  // unit_stage: TOMSIM stage, may be below 0 before the count
   bool counted = true;
   bool harvested = false, removed = false, reproductive_started = false;
 };

@@ -148,6 +148,10 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
     double init_rate = 0;
     for (const auto& c : crop_data["clocks"])
       if (c.value("id", std::string{}) == "truss_appearance") init_rate = 3 * clock_rate(c, t, std::max(0., (progress - 9) / 3));
+    // Optional sensitivity S2 (record absent in the shipped template, so off): Paul's seedling primordium initiation rate
+    // per degCd (tomato-048 p5 Table 4) until the first truss node is initiated, then the rate law above.
+    const double early_rate = opt("leaf_initiation_early_rate_per_degC_day", 0);
+    if (early_rate > 0 && progress < param("first_reproductive_node", 9)) init_rate = early_rate * thermal;
     bool stop = false;
     if (management_enabled("topping", false)) {
       const double cap_leaf = param("first_reproductive_node", 9) +
@@ -311,7 +315,7 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
     if (uncounted) {
       // v2.2: born at initiation, counted later. Stage of the TOMSIM unit starts on the lower tail of the Richards curve.
       for (const uint32_t id : {stem, leaf}) d.organs[id - 1].counted = false;
-      d.organs[leaf - 1].maturity = opt("leaf_initiation_stage_offset", 0);
+      d.organs[leaf - 1].unit_stage = opt("leaf_initiation_stage_offset", 0);
     }
     rank_of.resize(d.organs.size() + 1, 0);
     return NodeInfo{stem, b, angle};
@@ -644,7 +648,14 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
         };
         o.area *= live(o.thermal_age) / live(o.thermal_age - thermal);
         // TOMSIM vegetative-unit stage (tomato-072 p191: same development rate as the fruits), from leaf appearance
-        if (o.type == "leaf" && unit_stage_clock) o.maturity = std::min(1., o.maturity + 1. / std::max(1., fruit_period_days));
+        if (o.type == "leaf" && unit_stage_clock) {
+          if (initiation) {  // the stage may be below 0 before the count; `maturity` stays inside its 0-1 contract
+            o.unit_stage = std::min(1., o.unit_stage + 1. / std::max(1., fruit_period_days));
+            o.maturity = std::max(0., o.unit_stage);
+          } else {
+            o.maturity = std::min(1., o.maturity + 1. / std::max(1., fruit_period_days));
+          }
+        }
       }
       (void)age;
     }

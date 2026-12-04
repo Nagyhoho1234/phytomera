@@ -78,7 +78,7 @@ def stage_at_count(frames: list[dict]) -> float | None:
             if o["type"] != "leaf" or "counted" not in o:
                 continue
             if o["counted"] and not seen.get(o["id"]):
-                values.append(o["maturity"])
+                values.append(o["unit_stage"])
             seen[o["id"]] = o["counted"]
     return sum(values) / len(values) if values else None
 

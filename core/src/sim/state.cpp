@@ -105,6 +105,7 @@ Json Simulation::snapshot(int day) const {
         organ["counted"] = o.counted;
         organ["initiation_tt"] = o.initiation_tt;
         organ["count_tt"] = o.count_tt;
+        organ["unit_stage"] = o.unit_stage;
       }
     }
     organs.push_back(std::move(organ));
@@ -326,6 +327,7 @@ Simulation Simulation::from_bundle(const Json& bundle) {
           o.counted = j.at("counted");
           o.initiation_tt = j.at("initiation_tt");
           o.count_tt = j.at("count_tt");
+          o.unit_stage = j.at("unit_stage");
         }
       }
       d.organs.push_back(o);

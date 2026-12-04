@@ -300,12 +300,14 @@ TEST_CASE("v2.2 A7 uncounted organs: zero-length internodes, 270 degCd to the co
           REQUIRE(std::hypot(std::hypot(e[0].get<double>() - a[0].get<double>(), e[1].get<double>() - a[1].get<double>()),
                              e[2].get<double>() - a[2].get<double>()) == 0.0);
         }
+        REQUIRE(o.at("maturity").get<double>() >= 0.);  // the frame contract keeps maturity inside 0-1
+        REQUIRE(o.at("maturity").get<double>() <= 1.);
         if (o.at("type") != "leaf") continue;
         const bool counted = o.at("counted").get<bool>();
         if (counted && !was_counted[id] && o.at("birth_day").get<int>() > 0) {
           // a leaf that has just been counted: tomato-038 270 degCd from initiation to the count, stage near 0
           CHECK(std::abs(o.at("count_tt").get<double>() - 270.) <= 1.5 * day_tt);
-          CHECK(std::abs(o.at("maturity").get<double>()) <= 0.05);
+          CHECK(std::abs(o.at("unit_stage").get<double>()) <= 0.05);
           ++observed;
         }
         was_counted[id] = counted;
