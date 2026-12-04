@@ -1,0 +1,27 @@
+{
+  "dataset_version": 2,
+  "name": "cropsim-lidar-v2",
+  "formats": ["ply"],
+  "workers": 16,
+  "deduplicate": true,
+  "split": {"train": 0.7, "val": 0.15, "test": 0.15, "salt": "cropsim-lidar-v2"},
+  "crops": [
+    {"id": "tomato", "template": "../../data/crops/tomato/tomato.yaml", "paramset": "rx958_managed_reference", "days_since_emergence": {"from": 1, "to": 25}, "days": [35, 42, 56, 70, 98]},
+    {"id": "maize", "template": "../../data/crops/maize/maize.yaml", "paramset": "modern_hybrid", "days_since_emergence": {"from": 1, "to": 15}, "days": [32, 40, 55, 75, 100]},
+    {"id": "potato", "template": "../../data/crops/potato/potato.yaml", "paramset": "bintje", "days": [20, 28, 36, 44, 52, 64, 76, 90, 105, 120]}
+  ],
+  "variants": ["F", "B", "S"],
+  "scenarios": [
+    {"id": "baseline", "environment": {"mode": "chamber", "temperature": 20, "par_mj_m2_day": 6, "water_stress": 1, "nitrogen_stress": 1}},
+    {"id": "warm", "environment": {"mode": "chamber", "temperature": 24, "par_mj_m2_day": 6, "water_stress": 1, "nitrogen_stress": 1}},
+    {"id": "cool", "environment": {"mode": "chamber", "temperature": 16, "par_mj_m2_day": 6, "water_stress": 1, "nitrogen_stress": 1}},
+    {"id": "lowlight", "variants": ["S"], "environment": {"mode": "chamber", "temperature": 20, "par_mj_m2_day": 3, "water_stress": 1, "nitrogen_stress": 1}}
+  ],
+  "seeds": {"start": 1, "count": 60},
+  "scanners": [
+    {"id": "tls", "profile": "tls_field_registered", "part_labels": true, "ground_radius_h": 1.8, "max_points": 100000},
+    {"id": "tri_matched", "profile": "triangulation_pheno4d", "part_labels": true, "spacing_rule": "voxel_fraction",
+     "ground_radius_h": 1.8, "ground_sweep_radius_h": 1.2, "pot_rim_probability": 0.5, "pole_probability": 0.3,
+     "randomise": true, "ray_budget": 2500000, "max_points": 200000}
+  ]
+}
