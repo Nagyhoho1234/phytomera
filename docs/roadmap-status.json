@@ -79,14 +79,28 @@
                     {
                         "id": "A4",
                         "title": "Sim-to-real baseline",
-                        "status": "active",
-                        "accept": "Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.",
+                        "status": "accepted",
+                        "accept": "Accepted 2026-12-04 as v1 baseline + diagnosis (synthetic pretraining no gain in-domain; label mismatch petiole/rachis, tomato 3.4x too tall, sparse clouds; synth-only beats real-only on TomatoWUR +0.061). Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.",
                         "depends_on": ["A3"],
-                        "blockers": [{"text": "First run done (3 seeds, tomato+maize; branch agent-a2de1b96, 74288f1): synthetic pretraining gives no gain over real-only on tomato (0.87 vs 0.87 mIoU, n=3), maize ~0.997 suspicious. Improvement plan + training pre-debug protocol in progress (Opus).", "kind": "technical", "since": "2026-12-04"}],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    }
+                    ,{
+                        "id": "A5",
+                        "title": "Sim-to-real v2: label parity, matched scanner, v2 plants, pre-debugged training",
+                        "status": "active",
+                        "accept": "Preflight + smoke pass; dataset v2 passes D1-D5 (or failures reported with cause); revised matrix runs end-to-end within budget (~1.2 h GPU); report with paired statistics. WPs: A5.0 harness, A5.1 labels, A5.4 gap metrics, A5.2+A5.3 part labels + scanner realism (running); A5.6 dataset v2 and A5.7 matrix after E4.",
+                        "depends_on": ["A4", "E4"],
+                        "blockers": [],
+                        "links": [
+                            {
+                                "label": "Track A improvement plan",
+                                "href": "TRACK_A_IMPROVEMENT_PLAN.md"
                             }
                         ]
                     }
@@ -459,7 +473,7 @@
                 "title": "Dataset",
                 "status": "planned",
                 "accept": "cropsim dataset examples/dataset/v1.json produces the published dataset; the domain-gap and sim-to-real report reproduces.",
-                "depends_on": ["A4", "E4"],
+                "depends_on": ["A5", "E4"],
                 "blockers": [],
                 "links": [
                     {
