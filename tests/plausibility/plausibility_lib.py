@@ -126,8 +126,14 @@ def _summarise(bundle: dict[str, Any], crop: str, paramset: str, variant: str, s
         leaf_dry = stem_dry = root_dry = fruit_dry = fruit_all_dry = leaf_area = 0.0
         fruit_count = removed = fruit_fresh = main_leaves = 0.0
         stem_len = 0.0
-        main_axis = {o["id"] for o in frame["organs"]
-                     if o["type"] == "stem" and abs(o["end"][0]) + abs(o["end"][1]) < 1e-9}
+        # main axis = a vertical stem of the main chain (parent 0). Potato N4: a potato seed tuber draws
+        # several main stems at different base positions, so the leaves are counted per stem system (divided by the
+        # number of distinct main-stem bases; always 1 for the single-stem architectures and for version 1).
+        main_stems = [o for o in frame["organs"]
+                      if o["type"] == "stem" and o["parent"] == 0
+                      and abs(o["end"][0] - o["start"][0]) + abs(o["end"][1] - o["start"][1]) < 1e-9]
+        main_axis = {o["id"] for o in main_stems}
+        stem_systems = max(1, len({(round(o["start"][0], 6), round(o["start"][1], 6)) for o in main_stems}))
         for o in frame["organs"]:
             t = o["type"]
             live = not o["removed"] and not o["harvested"]
@@ -161,7 +167,7 @@ def _summarise(bundle: dict[str, Any], crop: str, paramset: str, variant: str, s
         s.agg.setdefault("stem_length", []).append(stem_len)
         s.agg.setdefault("fruit_count", []).append(fruit_count)
         s.agg.setdefault("fruit_fresh", []).append(fruit_fresh)
-        s.agg.setdefault("main_axis_leaves", []).append(main_leaves)
+        s.agg.setdefault("main_axis_leaves", []).append(main_leaves / stem_systems)
         s.events.append([e.get("kind", "") for e in frame["events"]])
     last = bundle["frames"][-1]
     s.lifecycle = last["lifecycle"]

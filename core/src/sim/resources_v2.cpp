@@ -157,15 +157,21 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
     if (record.contains("v") && record["v"].is_array())
       for (const auto& value : record["v"]) rank_area.push_back(value.get<double>() * 1e-4);
     draft.parameters.records["leaf_final_area_by_rank_cm2"] = record;
-    // main stems per plant (propagule.axes_per_propagule: seed tuber 3 [E], true seed 1 [L Gu24]); the architecture
-    // shows one representative stem system [D]
+    // main stems per plant (propagule.axes_per_propagule: seed tuber 3 [E], true seed 1 [L Gu24]). Potato N4:
+    // the architecture draws every main stem (development_v2.cpp), so each drawn stem carries one mapped stem system
+    // (multiplier 1) and the plant total is unchanged; a template without the branched architecture keeps the former
+    // single drawn stem with the plant total multiplied by the number of stems.
     axes = std::max(1., number(template_.value("propagule", Json::object()), "axes_per_propagule", 1));
   }
+  const bool stems_drawn = crop_ == "potato" && opt("main_stem_leaf_count", 0) > 0;
+  const int drawn_axes = stems_drawn ? static_cast<int>(std::clamp(axes, 1., 5.)) : 1;
+  const double area_multiplier = stems_drawn ? 1. : axes;
+  // leaf rank = position along a stem system; the drawn main stems are created together, interleaved by axis
   std::vector<int> rank_of(d.organs.size() + 1, 0);
   {
-    int rank = 0;
+    int ordinal = 0;
     for (const auto& o : d.organs)
-      if (o.type == "stem" && (o.parent == 0 || crop_ == "potato")) rank_of[o.id] = ++rank;
+      if (o.type == "stem" && (o.parent == 0 || crop_ == "potato")) rank_of[o.id] = (ordinal++) / drawn_axes + 1;
   }
 
   struct Sink {
@@ -174,7 +180,7 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
     double rate;
   };
   std::vector<Sink> sinks;
-  std::array<double, 4> demand{};
+  std::array<double, 4> demand{};  // leaf, reproductive, stem, root
   double root_weight_sum = 0, stem_weight_sum = 0;
   std::vector<Sink> stem_weights;
   for (size_t i = 0; i < d.organs.size(); ++i) {
@@ -206,7 +212,7 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
       if (!rank_area.empty() && o.type == "leaf" && o.parent > 0 && rank_of[o.parent] > 0) {
         // mapped final area of this rank x today's expansion fraction of the blade (f^2 = potential / full blade)
         const double full = std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65;
-        const double target = rank_area[std::min(rank_area.size(), static_cast<size_t>(rank_of[o.parent])) - 1] * axes;
+        const double target = rank_area[std::min(rank_area.size(), static_cast<size_t>(rank_of[o.parent])) - 1] * area_multiplier;
         const double now = target * std::clamp(o.potential_area / std::max(1e-12, full), 0., 1.),
                      before = prev ? target * std::clamp(prev_area / std::max(1e-12, full), 0., 1.) : 0;
         rate = std::max(0., now - before) * lma_reference;
