@@ -142,10 +142,16 @@
                     {
                         "id": "B3",
                         "title": "Presentation",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "Yield and fruit panel (from Y), complete HU translation, one-click sci-fi video per lesson, advanced controls behind Expert.",
                         "depends_on": ["B2", "C3"],
-                        "blockers": [],
+                        "blockers": [
+                            {
+                                "text": "Yield panel, Y profile, yield lesson and IL2CPP video done; Hungarian translation still incomplete (sidebar, lesson labels, status lines).",
+                                "kind": "technical",
+                                "since": "2026-12-04"
+                            }
+                        ],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
