@@ -350,15 +350,9 @@
                         "id": "D3",
                         "title": "Full draft and submission package",
                         "status": "planned",
-                        "accept": "Draft passes citation, placeholder and statistics gates; all numbers traceable to artifacts.",
+                        "accept": "Licence decided 2026-12-04: code Apache-2.0, dataset/docs CC BY 4.0 (DROPS-derived files CC BY-SA). Draft passes citation, placeholder and statistics gates; all numbers traceable to artifacts.",
                         "depends_on": ["D2"],
-                        "blockers": [
-                            {
-                                "text": "User decision: software and dataset licence (needed for the data-availability statement).",
-                                "kind": "user",
-                                "since": "2026-12-04"
-                            }
-                        ],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
