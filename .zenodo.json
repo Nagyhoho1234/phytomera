@@ -5,7 +5,8 @@
   "publication_date": "2026-12-04",
   "creators": [
     {
-      "name": "Fehér, Zsolt Zoltán"
+      "name": "Fehér, Zsolt Zoltán",
+      "orcid": "0009-0007-6659-4197"
     }
   ],
   "description": "<p>Phytomera (application name CropSim) simulates a single crop plant from seed to maturity with a daily time step. It covers tomato (flagship), maize and potato, and gives each organ explicit 3D geometry. Every parameter is taken from published models and carries a provenance label: [M] mapped from a paper with map id and page, [M-sw] from a pinned software dataset, [E] estimate, [D] design decision, [C] calibrated with its dataset, or [?] unknown.</p><p>Components:</p><ul><li>a C++20 simulation core with a native plugin, a command-line interface (<code>cropsim</code>) and a Unity 6 desktop application (Windows), with English and Hungarian interfaces and reports;</li><li>three architecture models, F (fractal), B (botanical) and S (reduced source/sink dry matter, v2), checked by an automated plausibility benchmark suite whose checks are tagged independent, in-sample or calibrated;</li><li>yield models: Vanthoor (2011) for tomato and WOFOST 7.2 for potato and maize, the latter reproducing all 24 PCSE reference cases, calibrated and tested on public field data with an explicit train/held-out split;</li><li>a virtual LiDAR scanner (TLS and laser-triangulation profiles) that produces organ-labelled synthetic point clouds, with a domain-gap analysis and sim-to-real segmentation baselines against Pheno4D and TomatoWUR, used for evaluation only.</li></ul><p>Outputs are deterministic for a given scenario and seed (Philox4x32-10, golden-file tests).</p>",
