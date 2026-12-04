@@ -798,7 +798,13 @@ ScanResult scan(const sim::Mesh& mesh, const Json& scanner, int day, uint64_t se
     base = type == "grid" ? params.at("angular_step_deg").get<double>() : params.at("profile_spacing_m").get<double>();
   }
   const double line_base = (rule == "voxel_fraction" && type != "grid") ? base : params.at("line_spacing_m").get<double>();
-  double ground_sweep_r = params.at("ground_sweep_radius_h").get<double>() * height;
+  const std::string soil_extent = params.at("soil_extent").get<std::string>();
+  if (soil_extent != "disc" && soil_extent != "pot") throw std::invalid_argument("soil_extent must be disc or pot");
+  // Pot-limited soil: the pot radius is drawn once per sample from the pre-existing [E] pot_rim_radius_m range and
+  // does not depend on plant height. It also bounds the sweep soil pass.
+  const auto pot_range = range_of(params, "pot_rim_radius_m");
+  const double pot_radius_m = lerp(pot_range.first, pot_range.second, unit(seed, 211, 0));
+  double ground_sweep_r = soil_extent == "pot" ? pot_radius_m : params.at("ground_sweep_radius_h").get<double>() * height;
   if (type == "grid") ground_sweep_r = 0;
   auto apply_spacing = [&](double factor) {
     if (type == "grid") {
@@ -835,7 +841,9 @@ ScanResult scan(const sim::Mesh& mesh, const Json& scanner, int day, uint64_t se
   spec.cx = center.x;
   spec.cy = center.y;
   double ground_r = params.at("ground_radius_m").get<double>();
-  if (ground_r <= 0) {
+  if (soil_extent == "pot") {
+    ground_r = pot_radius_m;
+  } else if (ground_r <= 0) {
     ground_r = std::max(.12, plant_r);
     const double h_factor = params.at("ground_radius_h").get<double>();
     if (h_factor > 0) ground_r = std::max(ground_r, h_factor * height);
@@ -843,11 +851,11 @@ ScanResult scan(const sim::Mesh& mesh, const Json& scanner, int day, uint64_t se
   spec.ground_r = ground_r;
   scene_record["soil_radius_m"] = spec.ground ? Json(ground_r) : Json(nullptr);
   scene_record["soil_sweep_radius_m"] = ground_sweep_r;
+  scene_record["soil_extent"] = soil_extent;
   const double rim_p = params.at("pot_rim_probability").get<double>(), pole_p = params.at("pole_probability").get<double>();
   Json rim_rec{{"probability", rim_p}, {"present", false}}, pole_rec{{"probability", pole_p}, {"present", false}};
   if (rim_p > 0) {
-    const auto r = range_of(params, "pot_rim_radius_m");
-    const double u_present = unit(seed, 210, 0), radius_m = lerp(r.first, r.second, unit(seed, 211, 0));
+    const double u_present = unit(seed, 210, 0), radius_m = pot_radius_m;
     rim_rec["draw"] = u_present;
     rim_rec["radius_m"] = radius_m;
     if (u_present < rim_p && spec.ground) {

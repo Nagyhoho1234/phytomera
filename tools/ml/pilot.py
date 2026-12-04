@@ -137,9 +137,8 @@ def main():
             dmask = p4["plant"] == DEV_PLANT
             Xd = p4["X"][dmask].reshape(-1, n, 3)
             Yd = p4["Y"][dmask].reshape(-1, n)
-            day_max = cfg["synthetic_early_max_day"]["tomato"]
-            s_tr = (syn["split"] == "train") & (syn["day"] <= day_max)
-            s_va = np.flatnonzero((syn["split"] == "val") & (syn["day"] <= day_max))[:64]
+            _, s_tr, s_va_mask, _ = pf.synthetic_masks(cfg, "tomato", syn)
+            s_va = np.flatnonzero(s_va_mask)[:64]
             if kind == "real":
                 mask, plants = pf.select_real_train(p4["plant"], p4["day"], TRAIN_POOL, "p1", seed)
                 assert DEV_PLANT not in plants and not set(plants) & set(cfg["real_test_plants"])

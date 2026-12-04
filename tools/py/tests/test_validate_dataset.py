@@ -124,3 +124,12 @@ def test_content_duplicate_rate_limit(tmp_path):
     r = validate(tmp_path)  # identical clouds: 2 of 3 are duplicates
     assert r.returncode == 1 and "duplicate rate" in r.stderr
     assert validate(tmp_path, "--max-duplicate-rate", "0.9").returncode == 0
+
+
+def test_gap_metrics_scene_classes_are_group_zero():
+    sys.path.insert(0, str(VALIDATOR.parent))
+    import gap_metrics as gm
+
+    cls = np.array([1, 2, 16, 17, 11, 18, 19, 0, 5])
+    ids = np.array([1, 2, 2, 2, 3, 4000000002, 4000000001, 0, 7])
+    assert gm.group_from_synthetic(cls, ids).tolist() == [1, 2, 1, 1, 2, 0, 0, 0, 3]

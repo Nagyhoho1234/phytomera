@@ -4,6 +4,7 @@
 |---|---|
 | Name / version | `<manifest.name>`, `dataset_version` <1 or 2> |
 | Generator | CropSim `<version>` (`cropsim dataset <config>`), config SHA-256 `<manifest.config_sha256>` |
+| Plant model | `manifest.model_versions` (required version >= 2 for `dataset_version` 2) and `model.profile` / `model.version` in every sample JSON; v1 frozen baseline models are refused |
 | Licence | CC BY 4.0 (`"license": "CC-BY-4.0"` in `manifest.json`); full text `LICENSES/CC-BY-4.0.txt` |
 | Copyright | Copyright 2026 Fehér Zsolt Zoltán |
 | Data type | Simulated labelled LiDAR point clouds (`simulated_data: true`); not observations |

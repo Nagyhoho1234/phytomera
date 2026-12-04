@@ -34,12 +34,16 @@ THRESHOLDS = {
 }
 
 
+SCENE_CLASSES = (18, 19)
+
+
 def group_from_synthetic(organ_class, organ_id):
     """CropSim organ class / id arrays -> point group array (uint8)."""
     g = np.full(len(organ_class), 3, np.uint8)
     g[np.isin(organ_class, STEM_CLASSES)] = 1
     g[np.isin(organ_class, LEAF_CLASSES)] = 2
-    g[(organ_id == 0) | (organ_class == 0)] = 0
+    # Scene classes 18 (support pole) and 19 (pot rim) are scene, not plant: group 0 (diagnosis F4c; P01 p6, P02 p9)
+    g[(organ_id == 0) | (organ_class == 0) | np.isin(organ_class, SCENE_CLASSES)] = 0
     return g
 
 

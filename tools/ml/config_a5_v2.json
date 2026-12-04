@@ -1,0 +1,141 @@
+{
+ "notes": "A5 v2 matrix config (docs/TRACK_A_IMPROVEMENT_PLAN.md 4.2 and section 9 amendment 2026-12-04). Early window by days since emergence (tomato <=20, maize <=12, i.e. Pheno4D day <= 21 and 13, P01 p5 and p9); synthetic training uses tri_matched only (D9); the density gate waives the held-out real domain only (amendment 2). data_dir points at the candidate ML cache.",
+ "data_dir": "C:/cropsim_work/ml-cache-v3",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "knn": 16,
+ "batch": 16,
+ "n_points": 4096,
+ "amp": "bf16",
+ "ckpt_every": 200,
+ "stall_s": 120,
+ "time_budget_min": 90,
+ "synthetic_early_max_day": {
+  "tomato": 22,
+  "maize": 20
+ },
+ "real_test_plants": [
+  5,
+  6,
+  7
+ ],
+ "real_train_plants": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "store_cloud_cm": true,
+ "arms": [
+  {
+   "name": "T0",
+   "kind": "trivial"
+  },
+  {
+   "name": "S0",
+   "kind": "synth",
+   "mask": "early",
+   "steps": 800,
+   "lr": 0.002,
+   "plateau": {
+    "every": 100,
+    "patience": 300,
+    "delta": 0.002
+   }
+  },
+  {
+   "name": "R",
+   "kind": "real",
+   "budgets": {
+    "tomato": [
+     "c1",
+     "p1",
+     "p4"
+    ],
+    "maize": [
+     "p1"
+    ]
+   },
+   "steps": 400,
+   "lr": 0.002
+  },
+  {
+   "name": "M",
+   "kind": "mixed",
+   "budgets": [
+    "c1",
+    "p1",
+    "p4"
+   ],
+   "steps": 400,
+   "lr": 0.002,
+   "syn_weight": 0.5,
+   "real_frac": 0.5,
+   "crops": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "F",
+   "kind": "finetune",
+   "budgets": [
+    "p1"
+   ],
+   "init": "S0",
+   "steps": 400,
+   "lr_backbone": 0.0002,
+   "lr_head": 0.001,
+   "pct_start": 0.1,
+   "freeze_bn_frac": 0.25,
+   "crops": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "A-v1",
+   "kind": "synth",
+   "mask": "early",
+   "steps": 800,
+   "lr": 0.002,
+   "synthetic_file": "synthetic_tomato_v1.npz",
+   "crops": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "A-L",
+   "kind": "synth",
+   "mask": "early",
+   "steps": 800,
+   "lr": 0.002,
+   "synthetic_file": "synthetic_tomato_v1L.npz",
+   "crops": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "A-LD",
+   "kind": "synth",
+   "mask": "early",
+   "steps": 800,
+   "lr": 0.002,
+   "synthetic_file": "synthetic_tomato_v1LD.npz",
+   "crops": [
+    "tomato"
+   ]
+  }
+ ],
+ "synthetic_early_max_dse": {
+  "tomato": 20,
+  "maize": 12
+ },
+ "synthetic_scanners": [
+  "tri_matched"
+ ],
+ "allow_sparse_density": [
+  "pheno4d"
+ ]
+}

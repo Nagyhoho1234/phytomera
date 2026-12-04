@@ -33,7 +33,10 @@ def synth_task(a):
     r = voxel_sample(p, l, rng, 1)
     if r is None:
         return None
-    return r[0][0], r[1][0], (s["seed"], s["day"], s["split"], s["scanner"], s["variant"], s["scenario"], H, r[2])
+    dse = s.get("days_since_emergence")
+    if dse is None:  # manifests written before F4a: read the sample JSON (ground_truth.days_since_emergence)
+        dse = json.loads(Path(root, s["json"]).read_text(encoding="utf-8"))["ground_truth"]["days_since_emergence"]
+    return r[0][0], r[1][0], (s["seed"], s["day"], s["split"], s["scanner"], s["variant"], s["scenario"], H, r[2], int(dse))
 
 
 def real_pheno(a):
@@ -86,7 +89,7 @@ def main():
                                 day=np.array([q[1] for q in m]), split=np.array([q[2] for q in m]),
                                 scanner=np.array([q[3] for q in m]), variant=np.array([q[4] for q in m]),
                                 scenario=np.array([q[5] for q in m]), H=np.array([q[6] for q in m]),
-                                nvox=np.array([q[7] for q in m]))
+                                nvox=np.array([q[7] for q in m]), dse=np.array([q[8] for q in m]))
             print(crop, X.shape, "ignored frac", float((Y == IGNORE).mean()), flush=True)
     elif a.what == "pheno4d":
         tasks = {"tomato": [], "maize": []}

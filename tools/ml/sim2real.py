@@ -99,12 +99,8 @@ class Data:
         self.cls = CLASSES[crop]
         self.n_cls = len(self.cls)
         self.syn, self.p4, self.wur = pf.load_arrays(cfg, crop)
-        day_max = cfg["synthetic_early_max_day"][crop]
         s = self.syn
-        self.tr_all = s["split"] == "train"
-        self.tr_early = self.tr_all & (s["day"] <= day_max)
-        self.val_early = (s["split"] == "val") & (s["day"] <= day_max)
-        te_syn = (s["split"] == "test") & (s["day"] <= day_max)
+        self.tr_all, self.tr_early, self.val_early, te_syn = pf.synthetic_masks(cfg, crop, s)
         N = self.p4["X"].shape[2]
         real_test = np.isin(self.p4["plant"], cfg["real_test_plants"])
         self.Xt = self.p4["X"][real_test].reshape(-1, N, 3)
@@ -139,9 +135,8 @@ class Data:
                 d["X"], d["Y"] = d["X"][..., :n, :], d["Y"][..., :n]
             self._alt[f] = d
         d = self._alt[f]
-        dm = self.cfg["synthetic_early_max_day"][self.crop]
-        m = d["split"] == "train"
-        return d, (m & (d["day"] <= dm)) if arm.get("mask", "early") == "early" else m
+        m_all, m_early, _, _ = pf.synthetic_masks(self.cfg, self.crop, d)
+        return d, m_early if arm.get("mask", "early") == "early" else m_all
 
     def real_train(self, budget, seed):
         """Real training clouds for a budget. Only Pheno4D train-pool plants can be selected; asserted here."""
@@ -284,9 +279,14 @@ class Matrix:
     def pretrain_path(self, arm, seed):
         sf = arm.get("synthetic_file") or f"synthetic_{self.crop}.npz"
         sh = self.cache_hashes.get(sf) or self.cache_hashes[f"synthetic_{self.crop}.npz"]
+        extra = {}  # only present when configured, so older checkpoint keys stay valid
+        if self.cfg.get("synthetic_early_max_dse"):
+            extra["dse_max"] = self.cfg["synthetic_early_max_dse"][self.crop]
+        if self.cfg.get("synthetic_scanners"):
+            extra["scanners"] = self.cfg["synthetic_scanners"]
         key = T.short_hash({"arm": {k: arm.get(k) for k in ("steps", "lr", "mask", "plateau", "pct_start")}, "knn": self.cfg["knn"],
                             "batch": self.cfg["batch"], "n_points": self.cfg.get("n_points"), "cache": sh, "seed": seed,
-                            "day_max": self.cfg["synthetic_early_max_day"][self.crop], "v": T.TRAIN_VERSION})
+                            "day_max": self.cfg["synthetic_early_max_day"][self.crop], "v": T.TRAIN_VERSION, **extra})
         return self.ckpt_root / "pretrain" / f"{arm['name']}_{key}_s{seed}.pt"
 
     def new_model(self):

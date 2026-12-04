@@ -55,9 +55,23 @@ def main():
         if manifest["deduplicated_count"] < 1 or summary["duplicate_rate"] > 0.01:
             raise SystemExit(f"de-duplication not effective: {manifest['deduplicated_count']}, {summary['duplicate_rate']}")
         profiles = Counter()
+        if manifest["model_versions"]["dataset_requires_model_version_at_least"] < 2 or                 set(manifest["model_versions"]["samples_by_model_version"]) != {"v2"}:
+            raise SystemExit(f"manifest model versions: {manifest['model_versions']}")
+        bad = json.loads((a / "manifest.json").read_text(encoding="utf-8"))["config"]
+        bad["crops"][0]["model_version"] = 1
+        badcfg = base / "bad_v1.json"
+        badcfg.write_text(json.dumps(bad), encoding="utf-8")
+        r = subprocess.run([exe, "dataset", str(badcfg), "--out", str(base / "bad"), "--quiet"], capture_output=True, text=True, timeout=120)
+        if r.returncode == 0:
+            raise SystemExit("a dataset_version 2 config pinned to model_version 1 was accepted")
         for s in manifest["samples"]:
             truth = json.loads((a / s["json"]).read_text(encoding="utf-8"))
             profiles[truth["scanner"]["profile"]] += 1
+            # Fix F1: the dataset must never run the frozen v1 plant models (diagnosis: tomato S height 137 mm at dse 3).
+            if truth["model"]["version"] < 2 or truth["model"]["run_spec_version"] != 1 or s["model_version"] < 2:
+                raise SystemExit(f"{s['id']}: built with plant model {truth['model']} (v1 models are not allowed)")
+            if s["crop"] == "tomato" and s["variant"] == "S" and truth["ground_truth"]["days_since_emergence"] == 3                     and abs(truth["ground_truth"]["plant_height_m"] - 0.137) < 0.002:
+                raise SystemExit(f"{s['id']}: tomato S height equals the v1 model value")
             if s["scenario"] == "lowlight" and s["variant"] != "S":
                 raise SystemExit("lowlight scenario leaked into a non-S variant")
             report = truth["scan_report"]
@@ -65,6 +79,9 @@ def main():
                 rec = report["randomisation"]
                 if not rec["enabled"] or len(rec["draws"]) < 7 or "pole" not in rec["scene"] or "pot_rim" not in rec["scene"]:
                     raise SystemExit(f"{s['id']}: incomplete randomisation record")
+                sc = rec["scene"]
+                if sc.get("soil_extent") != "pot" or not (0.05 - 1e-9 <= sc["soil_radius_m"] <= 0.10 + 1e-9):
+                    raise SystemExit(f"{s['id']}: soil is not pot-limited: {sc.get('soil_extent')} {sc.get('soil_radius_m')}")
                 if report["spacing"]["rule"] != "voxel_fraction":
                     raise SystemExit(f"{s['id']}: spacing rule not applied")
             if s["scanner"] == "tls" and rec_enabled(report):

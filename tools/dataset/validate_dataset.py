@@ -76,6 +76,14 @@ def main():
         fail(f"{len(manifest['failed_series'])} failed series recorded")
     if len(samples) < args.min_samples:
         fail(f"only {len(samples)} samples, expected at least {args.min_samples}")
+    # Fix F1 (DATASET_V2_GAP_DIAGNOSIS): dataset version >= 2 must come from model version >= 2 plant models.
+    dataset_version = int(manifest.get("config", {}).get("dataset_version", 0))
+    if dataset_version >= 2:
+        mv = manifest.get("model_versions", {})
+        if mv.get("dataset_requires_model_version_at_least", 0) < 2:
+            fail("manifest.model_versions lacks the model version >= 2 requirement")
+        if not mv.get("samples_by_model_version"):
+            fail("manifest.model_versions.samples_by_model_version missing")
     ids = Counter(s["id"] for s in samples)
     for k, n in ids.items():
         if n > 1:
@@ -102,6 +110,10 @@ def main():
             fail(f"{s['id']}: sample JSON missing or hash mismatch")
             continue
         truth = json.loads(jpath.read_text(encoding="utf-8"))
+        if dataset_version >= 2:
+            ver = truth.get("model", {}).get("version", 0)
+            if ver < 2 or s.get("model_version", 0) < 2:
+                fail(f"{s['id']}: dataset_version {dataset_version} sample built with plant model version {ver} (< 2)")
         for key in ("ground_truth", "scan_report", "state_hash_128", "biological_seed", "observation_seed", "label_classes"):
             if key not in truth:
                 fail(f"{s['id']}: JSON lacks {key}")

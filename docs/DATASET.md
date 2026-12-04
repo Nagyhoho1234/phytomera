@@ -2,6 +2,8 @@
 
 Track A of the CropSim 1.0 plan. One command sweeps crop x model variant x scenario x seed x day x scanner and writes labelled point clouds with sample-level ground truth. Everything is simulated: the plants are literature-driven virtual plants and the scanners are models, so the output is neither an observation nor a calibrated yield forecast.
 
+**Plant model version.** `dataset_version` 2 runs the version 2 plant models (versioned run spec, `run_spec_version` 1 with the variant's current `model_profile`, version >= 2). Each sample JSON has `model.{run_spec_version,profile,version}`; `manifest.model_versions` records the requirement and the per-version sample counts. The generator refuses a v2 config pinned to model version 1, and the validator fails a v2 dataset that contains any version 1 sample. (Dataset `cropsim-lidar-v2`, config hash `bb44616516b2`, was built with the v1 models by mistake: see `docs/dataset/DATASET_V2_GAP_DIAGNOSIS.md`.)
+
 ```powershell
 $native = 'E:/cropsim/out/install/msvc/Release/bin/cropsim.exe'
 & $native dataset examples/dataset/smoke.json --out out/dataset-smoke --workers 4    # 24 samples, seconds
@@ -59,6 +61,7 @@ Source and provenance. The factors 0.012 and 1.2 are the consumer's own voxel ed
 |---|---|---|
 | `ground_radius_h` | soil disc radius of at least this many plant heights; v2 uses 1.8 = 1.5 x the normalisation crop radius (1.2 H) | [D] |
 | `ground_sweep_radius_h` | sweep scanners add a top-down soil pass on concentric rings out to this many plant heights (v2: 1.2, the crop radius) | [D] |
+| `soil_extent` | `disc` (default: radius from `ground_radius_h`) or `pot`: soil disc and sweep pass limited to a per-sample pot radius drawn from `pot_rim_radius_m`, independent of plant height; the rim sits at the soil edge. Used by `tri_matched` from the 2026-12-04 amendment (plan section 9) | [D] design rule, range [E]; Pheno4D plants grow in pots (P01 p6, p15) |
 | `pot_rim_probability`, `pot_rim_radius_m` [0.05, 0.10], `pot_rim_wall_height_m`, `pot_rim_width_m` | thin pot wall and rim lip at the soil plane around the plant axis | [E]: Pheno4D plants grow in pots (P01 p15), no dimension reported |
 | `pole_probability`, `pole_offset_m` [0.025, 0.06], `pole_radius_m`, `pole_height_h` | vertical round stake beside the plant | [E]: TomatoWUR scenes contain a pole (P02 p9), no dimension reported |
 

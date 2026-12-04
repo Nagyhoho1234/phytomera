@@ -114,11 +114,13 @@ def synth_lut(target, petiole_as="stem"):
         lut[2] = 2; lut[11] = 2               # leaflet blade, cotyledon
         pol = {"stem": 1, "leaf": 2, "ignore": IGNORE}[petiole_as]
         lut[PETIOLE] = pol; lut[RACHIS] = pol
+        lut[18] = 0; lut[19] = 0              # support pole, pot rim: scene = other (P01 p6 pot in clouds; P02 p9 pole = other)
         # flower 4, fruit 5, inflorescence 14, seed 10 stay ignored: no counterpart in the seedling test sets
     elif target == "pheno4d_maize":
         lut[0] = 0; lut[3] = 0
         for c in (1, 2, 7, 8, 11, 12, 13, 10):   # stem, leaf, kernel, ear, cotyledon, tassel, coleoptile, seed
             lut[c] = 1
+        lut[18] = 0; lut[19] = 0              # support pole, pot rim: scene = other
     else:
         raise ValueError(f"unknown target {target}")
     return lut

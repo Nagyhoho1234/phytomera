@@ -21,7 +21,7 @@
   "scanners": [
     {"id": "tls", "profile": "tls_field_registered", "part_labels": true, "ground_radius_h": 1.8, "max_points": 100000},
     {"id": "tri_matched", "profile": "triangulation_pheno4d", "part_labels": true, "spacing_rule": "voxel_fraction",
-     "ground_radius_h": 1.8, "ground_sweep_radius_h": 1.2, "pot_rim_probability": 0.5, "pole_probability": 0.3,
+     "soil_extent": "pot", "pot_rim_probability": 0.5, "pole_probability": 0.3,
      "randomise": true, "ray_budget": 2500000, "max_points": 200000}
   ]
 }
