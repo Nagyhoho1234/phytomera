@@ -135,13 +135,40 @@ PenmanResult penman(const Date& day, const Site& site, double tmin, double tmax,
   return {std::max(0.0, e0), std::max(0.0, es0), std::max(0.0, et0)};
 }
 
+// pcse.util.penman_monteith (FAO-56 reference crop ET0, mm d-1); vap in hPa
+double penman_monteith(const Date& day, const Site& site, double tmin, double tmax, double avrad, double vap,
+                       double wind2) {
+  const double psycon = 0.665, refcfc = 0.23, cres = 70.0, lhvap = 2.45e6, stbc = 4.903e-3, g = 0.0;
+  const double tmpa = (tmin + tmax) / 2.0;
+  vap = vap / 10.0;  // hPa -> kPa
+  const double t = 293.0;
+  const double patm = 101.3 * std::pow((t - (0.0065 * site.elev)) / t, 5.26);
+  const double gamma = psycon * patm * 1.0e-3;
+  auto svp = [](double temp) { return 0.6108 * std::exp((17.27 * temp) / (237.3 + temp)); };
+  const double delta = (4098.0 * svp(tmpa)) / std::pow(tmpa + 237.3, 2);
+  const double svap = (svp(tmax) + svp(tmin)) / 2.0;
+  vap = std::min(vap, svap);
+  const double stb_tmax = stbc * std::pow(tmax + 273.16, 4);
+  const double stb_tmin = stbc * std::pow(tmin + 273.16, 4);
+  const double rnl_tmp = ((stb_tmax + stb_tmin) / 2.0) * (0.34 - 0.14 * std::sqrt(vap));
+  const AstroResult r = astro(day, site.lat, avrad);
+  const double cskyrad = (0.75 + (2e-05 * site.elev)) * r.angot;
+  if (!(cskyrad > 0)) return 0.0;
+  const double rnl = rnl_tmp * (1.35 * (avrad / cskyrad) - 0.35);
+  const double rn = ((1 - refcfc) * avrad - rnl) / lhvap;
+  const double ea = (900.0 / (tmpa + 273)) * wind2 * (svap - vap);
+  const double mgamma = gamma * (1.0 + (cres / 208.0 * wind2));
+  return std::max(0.0, (delta * (rn - g)) / (delta + mgamma) + (gamma * ea) / (delta + mgamma));
+}
+
+// PCSE reference_ET with the default ETMODEL "PM": E0 and ES0 from Penman, ET0 from Penman-Monteith.
 void fill_penman(std::vector<DailyWeather>& rows, const Site& site) {
   for (auto& w : rows) {
     if (w.e0 >= 0 && w.es0 >= 0 && w.et0 >= 0) continue;
     const auto p = penman(w.date, site, w.tmin, w.tmax, w.irrad, w.vap, w.wind);
     w.e0 = p.e0 / 10.0;
     w.es0 = p.es0 / 10.0;
-    w.et0 = p.et0 / 10.0;
+    w.et0 = penman_monteith(w.date, site, w.tmin, w.tmax, w.irrad, w.vap, w.wind) / 10.0;
   }
 }
 

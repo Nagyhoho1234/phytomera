@@ -128,6 +128,7 @@ struct Engine::Impl {
   double evwmx = 0, evsmx = 0, tramx = 0, tra = 0, rfws = 1, rfos = 1, rftra = 1;
   bool rates_valid = false;  // false while emerging (PCSE: kiosk has no TRA)
   std::deque<double> tmnsav;
+  double wx_e0 = 0, wx_es0 = 0, wx_et0 = 0;  // weather of the current day, for the output frame
 
   Impl(RunConfig c, WofostCropParams cp, WofostSoilParams s) : cfg(std::move(c)), p(std::move(cp)), sp(s) {}
 
@@ -341,6 +342,9 @@ struct Engine::Impl {
   // Wofost72.calc_rates
   void calc_rates(const DailyWeather& w) {
     CropToSoil cs;
+    wx_e0 = w.e0;
+    wx_es0 = w.es0;
+    wx_et0 = w.et0;
     rates_valid = false;
     gass = mres = asrc = dmi = admi = 0.0;
     tra = tramx = evwmx = evsmx = 0.0;
@@ -540,6 +544,9 @@ struct Engine::Impl {
     f.perc = soil->perc;
     f.loss = soil->loss;
     f.ss = soil->ss;
+    f.e0 = wx_e0;
+    f.es0 = wx_es0;
+    f.et0 = wx_et0;
     return f;
   }
 

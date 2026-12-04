@@ -39,7 +39,9 @@ double daylength(const Date& day, double lat, double angle = -4.0);
 struct PenmanResult { double e0, es0, et0; };
 PenmanResult penman(const Date& day, const Site& site, double tmin, double tmax, double avrad, double vap, double wind2);
 
-// Fill e0/es0/et0 (cm d-1) of every row with penman() where the row has e0 < 0 (i.e. not supplied).
+// pcse.util.penman_monteith (ET0, mm d-1)
+double penman_monteith(const Date& day, const Site& site, double tmin, double tmax, double avrad, double vap, double wind2);
+// Fill e0/es0 (Penman) and et0 (Penman-Monteith, the PCSE default) in cm d-1 where a row has e0 < 0 (not supplied).
 void fill_penman(std::vector<DailyWeather>& rows, const Site& site);
 
 }  // namespace cropsim::yield::wofost

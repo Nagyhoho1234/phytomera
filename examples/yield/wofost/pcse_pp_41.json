@@ -1,0 +1,24 @@
+{
+  "run_spec_version": 2,
+  "template": "../../../data/crops/potato/potato.yaml",
+  "model_profile": {
+    "id": "yield-wofost-potato",
+    "version": 1
+  },
+  "daily_field_weather_file": "pcse/forcing/potato_41_pp.csv",
+  "yield": {
+    "model": "wofost72",
+    "mode": "pp",
+    "coupling": "standalone",
+    "params": "pcse/params/potato_41_pp.yaml",
+    "crop_start": {
+      "date": "2010-04-16",
+      "type": "sowing"
+    },
+    "crop_end": {
+      "type": "harvest",
+      "max_duration": 260,
+      "date": "2010-12-31"
+    }
+  }
+}

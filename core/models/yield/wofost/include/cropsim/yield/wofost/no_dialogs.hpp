@@ -29,10 +29,12 @@ inline void suppress_error_dialogs() noexcept {
   _set_error_mode(_OUT_TO_STDERR);
   _set_abort_behavior(0, _WRITE_ABORT_MSG | _CALL_REPORTFAULT);
   _set_invalid_parameter_handler(invalid_parameter_to_stderr);
-  for (int t : {_CRT_WARN, _CRT_ERROR, _CRT_ASSERT}) {
-    _CrtSetReportMode(t, _CRTDBG_MODE_FILE);
-    _CrtSetReportFile(t, _CRTDBG_FILE_STDERR);
-  }
+  _CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_FILE);
+  _CrtSetReportFile(_CRT_WARN, _CRTDBG_FILE_STDERR);
+  _CrtSetReportMode(_CRT_ERROR, _CRTDBG_MODE_FILE);
+  _CrtSetReportFile(_CRT_ERROR, _CRTDBG_FILE_STDERR);
+  _CrtSetReportMode(_CRT_ASSERT, _CRTDBG_MODE_FILE);
+  _CrtSetReportFile(_CRT_ASSERT, _CRTDBG_FILE_STDERR);
 #endif
 #endif
 }

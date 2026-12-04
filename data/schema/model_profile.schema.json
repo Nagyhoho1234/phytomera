@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["id", "version"],
   "properties": {
-    "id": { "enum": ["fractal-anchored", "botanical", "reduced-dm", "yield-vanthoor", "yield-vanthoor-botanical", "yield-vanthoor-fractal"] },
+    "id": { "enum": ["fractal-anchored", "botanical", "reduced-dm", "yield-vanthoor", "yield-vanthoor-botanical", "yield-vanthoor-fractal", "yield-wofost-potato", "yield-wofost-maize"] },
     "version": { "type": "integer", "const": 1 }
   },
   "x-cropsim-profiles": {
@@ -45,6 +45,18 @@
       "crops": ["tomato"],
       "architecture": "bounded stochastic dimensions with crop-specific botanical anchors; organ masses follow Y",
       "source": "Vanthoor 2011 yield model Y coupled to the fractal-anchored architecture (track C3)"
+    },
+    "yield-wofost-potato": {
+      "variant": "Y",
+      "crops": ["potato"],
+      "architecture": "none (standalone stand model per ha of ground; 3D coupling is C6b)",
+      "source": "WOFOST 7.2 (PCSE reference algorithm), potential and water-limited (free drainage) production, daily step"
+    },
+    "yield-wofost-maize": {
+      "variant": "Y",
+      "crops": ["maize"],
+      "architecture": "none (standalone stand model per ha of ground; 3D coupling is C6b)",
+      "source": "WOFOST 7.2 (PCSE reference algorithm), grain maize, potential and water-limited (free drainage) production, daily step"
     }
   }
 }

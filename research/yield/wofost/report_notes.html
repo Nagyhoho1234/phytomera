@@ -1,0 +1,19 @@
+<h2>Provenance and what the numbers mean</h2>
+<ul>
+<li><b>Labels.</b> Every crop and soil value in the 24 case parameter files is <b>[M-sw]</b>: a pinned value from the PCSE reference-case file
+(<code>pcse@cb2286e6:tests/test_data/wofost72/&lt;file&gt;#ModelParameters/&lt;key&gt;</code>, file SHA-256 in each value). The starting sets
+<code>data/params/yield/potato/wofost72_potato_701.yaml</code> and <code>data/params/yield/maize/wofost72_grain_maize_203.yaml</code> are [M-sw] from
+<code>WOFOST_crop_parameters@fc6eda46</code> (branch wofost72). Where the printed value in Boons-Prins et al. 1993 (corpus map shared-090) equals the pinned
+value, the parameter also carries the physical page (corroboration [M]); the pin stays [M-sw] because PCSE is the verification oracle.</li>
+<li><b>Differences from the printed Boons-Prins tables</b> (<code>data/params/yield/wofost/boons_prins_crosscheck.json</code>): potato TSUMEM printed 200 (App. F3b), pinned 170;
+potato FRTB/FLTB/FSTB have blank cells in print (kept as pinned); RDRRTB/RDRSTB second node printed 1.5001, crop file 1.51 (the case files use 1.5001);
+the print comments on the root and stem death-rate lines look swapped (the values are identical). All other potato 0701 and maize 0203 values match.</li>
+<li><b>Not [M]/[M-sw].</b> Soil file <code>soils/generic_medium_texture.yaml</code> is [E]/[D] (PCSE dummy-soil defaults, not a Hungarian soil). Engine settings
+[D]: <code>max_duration</code> 365 d is a numerical safeguard, not biological longevity; CO2 tables off by default (unverified, equal to 7.2 at 360 ppm by construction);
+irrigation, snow, groundwater, nitrogen and multi-layer soil are not modelled.</li>
+<li><b>Reference weather.</b> The case files supply E0/ES0/ET0. Penman and Penman-Monteith are implemented and equal the pcse 6.1.0 oracle to 1e-9, but the files'
+E0/ES0 columns come from other inputs and ET0 from unrounded weather, so engine verification uses the supplied values (daily ET0 differs by up to about 0.03 cm from a recomputation on the rounded stored weather).</li>
+<li><b>PCSE version.</b> Reference data: PCSE <code>cb2286e6</code> (generated with 5.3.3). Oracle used for spot checks: <code>pip pcse 6.1.0</code>.</li>
+<li><b>Not part of C6a</b> (continuation): V0 component cases, LINTUL-POTATO and SIMPLE fallbacks, tuber DMC and kernel display rules, 3D coupling (C6b), calibration and held-out tests
+(Raymundo, DROPS, Welcker), Hungarian weather and soils, PCSE cross-check on Hungarian forcing.</li>
+</ul>

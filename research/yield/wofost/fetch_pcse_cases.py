@@ -57,7 +57,7 @@ def main():
                 "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b)}
     with concurrent.futures.ThreadPoolExecutor(6) as ex:
         manifest["files"] = sorted(ex.map(one, jobs), key=lambda f: f["path"])
-    (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
     print(len(manifest["files"]), "files; crop params commit", crop_full)
 
 

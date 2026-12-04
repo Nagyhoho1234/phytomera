@@ -24,6 +24,27 @@ catch_discover_tests(cropsim_yield_tests
   PROPERTIES LABELS "yield"
   DISCOVERY_MODE PRE_TEST)
 
+# WOFOST 7.2 (potato, maize) engine tests, ctest label "yield" / "wofost" (tests/cpp/yield/wofost/*.cpp).
+file(GLOB _wofost_srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cpp/yield/wofost/*.cpp")
+add_executable(cropsim_wofost_tests ${_wofost_srcs})
+cropsim_apply_warnings(cropsim_wofost_tests)
+target_link_libraries(cropsim_wofost_tests PRIVATE cropsim_wofost Catch2::Catch2WithMain)
+target_compile_definitions(cropsim_wofost_tests PRIVATE "CROPSIM_SOURCE_DIR=\"${CMAKE_SOURCE_DIR}\"")
+catch_discover_tests(cropsim_wofost_tests
+  TEST_PREFIX "wofost."
+  PROPERTIES LABELS "yield;wofost"
+  DISCOVERY_MODE PRE_TEST)
+add_test(NAME wofost.verify_pcse_cases
+  COMMAND cropsim_wofost_verify "${CMAKE_SOURCE_DIR}/data/params/yield/wofost/wofost72")
+set_tests_properties(wofost.verify_pcse_cases PROPERTIES LABELS "yield;wofost;yield-repro" TIMEOUT 300)
+if(DEFINED ENV{CROPSIM_PYTHON} AND EXISTS "$ENV{CROPSIM_PYTHON}")
+  add_test(NAME wofost.compare_cli
+    COMMAND "$ENV{CROPSIM_PYTHON}" -I -X utf8 "${CMAKE_SOURCE_DIR}/research/yield/wofost/compare.py"
+      --exe "$<TARGET_FILE:cropsim>" --runs "${CMAKE_BINARY_DIR}/wofost_runs"
+      --report "${CMAKE_BINARY_DIR}/wofost_report")
+  set_tests_properties(wofost.compare_cli PROPERTIES LABELS "yield;wofost;yield-repro" TIMEOUT 600)
+endif()
+
 # V1/V2 reproduction of the published Vanthoor 2011 simulations through `cropsim run` (exits non-zero when a target fails).
 if(DEFINED ENV{CROPSIM_PYTHON} AND EXISTS "$ENV{CROPSIM_PYTHON}")
   add_test(NAME yield.repro_v1_v2
