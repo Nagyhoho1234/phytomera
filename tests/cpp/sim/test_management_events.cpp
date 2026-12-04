@@ -21,6 +21,9 @@ Json spec(const std::string& variant = "S") {
           {"template", (root / "data/crops/tomato/tomato.yaml").string()},
           {"paramset", "rx958_managed_reference"},
           {"variant", variant},
+          // organ ids and day-29 geometry below belong to the frozen version-1 architecture
+          {"model_profile",
+           {{"id", variant == "S" ? "reduced-dm" : variant == "B" ? "botanical" : "fractal-anchored"}, {"version", 1}}},
           {"seed", 42},
           {"scenario", {{"harvest", "keep_ripe"}, {"leaf_removal", false}}}};
 }

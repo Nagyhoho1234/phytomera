@@ -277,6 +277,13 @@ phenology:
       unit: g
       conf: E
       note: "Minimum capacity of the free assimilate pool so that a seedling can bank carbon before its first leaves [E]"
+    reproductive_sink_full_at_lai:
+      v: 1.2
+      unit: "1"
+      conf: E
+      note: "Tuber sink strength scales with canopy LAI up to this value, so a seedling (true potato seed) builds leaves before tubers; threshold 1.2 is a design choice above the LAI 0.75 at which the mother-tuber supply stops (potato-031 p2) [E]"
+      src: [potato-031]
+      rows: ["potato-031:p2"]
     stem_to_leaf_sink_ratio:
       v: 0.3
       unit: "1"

@@ -398,6 +398,16 @@ def tomato_checks() -> list[Check]:
     return checks
 
 
+def _terminal_senescence_day(s: Series) -> int:
+    """First day after the leaf-area peak on which live leaf area is below 15% of the peak (end of the green season)."""
+    la = s.agg["live_leaf_area"]
+    peak_day = max(range(len(la)), key=lambda d: la[d])
+    for d in range(peak_day, len(la)):
+        if la[d] < 0.15 * la[peak_day]:
+            return d
+    return len(la) - 1
+
+
 def liveness(s: Series) -> float:
     """Minimum weekly relative increase of assimilated and of produced dry matter, emergence to cessation (T15)."""
     end = s.days[-1]
@@ -405,6 +415,10 @@ def liveness(s: Series) -> float:
     if maturity:
         end = min(end, int(maturity))
     leaf_count = s.m["leaf_count"]
+    if s.crop != "tomato" and s.first_event_day("harvest") is not None:
+        end = min(end, s.first_event_day("harvest"))  # the single harvest ends the season: nothing left to produce
+    if s.crop != "tomato":
+        end = min(end, _terminal_senescence_day(s))
     if s.crop == "tomato":
         top = max((d for d in s.days[1:] if leaf_count[d] > leaf_count[d - 1]), default=None)
         if top is not None and top < s.days[-1] - 1:
@@ -430,11 +444,19 @@ def smoothness(s: Series) -> float:
     la = s.agg["live_leaf_area"]
     removed = s.agg["removed_leaves"]
     bad = 0
-    for d in range(10, len(la)):
+    stop = len(la)
+    if s.crop != "tomato" and s.first_event_day("harvest") is not None:
+        stop = min(stop, s.first_event_day("harvest") + 1)  # post-harvest senescence is the end of the season
+    if s.crop != "tomato":
+        stop = min(stop, _terminal_senescence_day(s) + 1)
+    for d in range(10, stop):
         before = la[d - 10]
         if before > 1e-4 and la[d] < 0.5 * before and removed[d] == removed[d - 10]:
             bad += 1
-        if d > 60 and before > 1e-4 and la[d] > 3 * before:
+        # a seedling canopy below 0.25 m2 (LAI 0.1) is still in its exponential phase (RGR up to ~0.18 d-1 = 6x in 10 d
+        # at 6 MJ PAR with the mapped RUE and SLA): a cool or late-cultivar crop is still there at day 60, so only an
+        # established canopy is checked
+        if d > 60 and before > 0.25 and la[d] > 3 * before:
             bad += 1
     return float(bad)
 

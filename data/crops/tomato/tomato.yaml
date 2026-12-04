@@ -238,6 +238,13 @@ phenology:
   simulation_v2:
     # Model version 2 (reduced-dm v2 and architecture v2): records here replace same-named `simulation` records for
     # version 2 runs only. Version 1 never reads this block. Provenance per record; see docs/REBASELINE_2026-12.md.
+    leaf_catchup_until_lai:
+      v: 0.6
+      unit: "1"
+      conf: E
+      note: "A fully expanded leaf makes good its growth shortfall only while canopy LAI is below this value (a seedling canopy that is source-limited expands later); in an established canopy the leaf size is permanent, so a shaded canopy keeps a smaller leaf area (LAI elasticity to radiation 0.51-0.92, tomato-018 p4) [E]"
+      src: [tomato-018]
+      rows: ["tomato-018:p4"]
     organ_deficit_recovery_per_day:
       v: 0.25
       unit: per_day

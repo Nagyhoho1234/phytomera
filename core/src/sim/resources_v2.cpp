@@ -88,6 +88,13 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
     double rate;
   };
   const double recovery = std::clamp(param("organ_deficit_recovery_per_day", .25), 0., 1.);
+  const double canopy_lai = source_area / std::max(.001, ground_area);
+  const double catchup_until_lai = opt("leaf_catchup_until_lai", 1e9);
+  // Storage-organ sinks grow with the established canopy: a seedling with a tiny canopy puts its carbon into leaves first
+  // (LINTUL-POTATO keeps the leaf allocation high until the canopy intercepts light, potato-031 p3) [E].
+  const double repro_lai_full = opt("reproductive_sink_full_at_lai", 0);
+  const double repro_factor =
+      repro_lai_full > 0 ? std::clamp(source_area / std::max(.001, ground_area) / repro_lai_full, 0., 1.) : 1.;
   std::vector<Sink> sinks;
   std::array<double, 4> demand{};
   double root_weight_sum = 0, stem_weight_sum = 0;
@@ -101,7 +108,11 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
       group = 0;
       const double prev_area = prev ? prev->potential_area : 0;
       // today's potential growth plus a fraction of the accumulated shortfall (organs expand later when carbon allows)
-      rate = (std::max(0., o.potential_area - prev_area) + recovery * std::max(0., prev_area - o.area)) / sla;
+      // an expanded leaf does not catch up: the shortfall is only made good while the blade is still expanding, so a
+      // shaded canopy keeps a smaller leaf area (LAI elasticity to light 0.51-0.92, tomato-018 p4) [E]
+      const double growth = std::max(0., o.potential_area - prev_area);
+      const bool catch_up = growth > 1e-9 || canopy_lai < catchup_until_lai;
+      rate = (growth + (catch_up ? recovery * std::max(0., prev_area - o.area) : 0.)) / sla;
       o.potential_mass = o.potential_area / sla / dry_fraction(o, draft.parameters);
     } else {
       const double dry_f = dry_fraction(o, draft.parameters);
@@ -125,6 +136,7 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
         continue;
       }
     }
+    if (group == 1) rate *= repro_factor;
     if (group < 0 || rate <= 0) continue;
     sinks.push_back({i, group, rate});
     demand[static_cast<size_t>(group)] += rate;
@@ -163,13 +175,17 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
   double free_new = available - allocated, realized_gross = gross;
   const double cap = opt("reserve_pool_max_fraction_of_dry_biomass", 1e9) * opening.dry_biomass_g +
                      opt("reserve_pool_min_capacity_g", 0.);
+  double returned = 0;
   if (free_new > cap) {
-    const double excess = std::min(gross, free_new - cap);
+    // surplus first stays in the propagule (seed supply is demand-driven), only then is assimilation not realized
+    returned = std::min(release, free_new - cap);
+    free_new -= returned;
+    const double excess = std::min(gross, std::max(0., free_new - cap));
     realized_gross -= excess;
     free_new -= excess;
   }
   d.assimilated_dry_g += realized_gross;
-  d.seed_pool_dry_g = pool_open - release;
+  d.seed_pool_dry_g = pool_open - release + returned;
   d.reserve_dry_g = free_new + d.seed_pool_dry_g;
   d.sink_satisfaction = satisfaction;
   draft.continuation.carbon = d.assimilated_dry_g;
