@@ -285,9 +285,10 @@ TEST_CASE("v2.2 A6 every counted S leaf has the pose of the B leaf of the same r
 
 TEST_CASE("v2.2 A7 uncounted organs: zero-length internodes, 270 degCd to the count, stage 0 at the count",
           "[seedling-v22]") {
-  for (double t : {16., 20., 24.}) {
-    CAPTURE(t);
-    const auto& f = chamber("calypso", "S", t, 6.);
+  for (const char* set : {"calypso", "merlice"})  // merlice selects the thermal-time phyllochron leaf clock
+   for (double t : {16., 20., 24.}) {
+    CAPTURE(set, t);
+    const auto& f = chamber(set, "S", t, 6.);
     const double day_tt = t - 4.;  // one day of leaf thermal time
     std::map<uint32_t, bool> was_counted;
     int observed = 0;

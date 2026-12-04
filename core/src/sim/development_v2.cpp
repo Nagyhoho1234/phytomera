@@ -145,9 +145,12 @@ Simulation::Development Simulation::advance_development_v2(StepDraft& draft, dou
   int initiated_target = 0;
   if (initiation) {
     double& progress = draft.continuation.leaf_initiation_progress;
-    double init_rate = 0;
-    for (const auto& c : crop_data["clocks"])
-      if (c.value("id", std::string{}) == "truss_appearance") init_rate = 3 * clock_rate(c, t, std::max(0., (progress - 9) / 3));
+    // Same rate expression as the counted leaf rate of the active leaf clock: the log-rate law with its own truss number, or
+    // (a paramset that selects the thermal-time phyllochron, e.g. Merlice) the unchanged phyllochron rate.
+    double init_rate = rate;
+    if (clock == "tomato_log_rate")
+      for (const auto& c : crop_data["clocks"])
+        if (c.value("id", std::string{}) == "truss_appearance") init_rate = 3 * clock_rate(c, t, std::max(0., (progress - 9) / 3));
     // Optional sensitivity S2 (record absent in the shipped template, so off): Paul's seedling primordium initiation rate
     // per degCd (tomato-048 p5 Table 4) until the first truss node is initiated, then the rate law above.
     const double early_rate = opt("leaf_initiation_early_rate_per_degC_day", 0);

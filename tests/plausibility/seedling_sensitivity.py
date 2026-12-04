@@ -5,7 +5,7 @@ S2: Paul's seedling primordium initiation rate (0.040 per degCd above 4 degC, to
     then 3 x FR (optional record leaf_initiation_early_rate_per_degC_day, absent in the shipped template).
 Each scenario runs in a temporary copy of ``data/``; the committed template is never touched. Report only.
 
-Usage: python -I -X utf8 tests/plausibility/seedling_sensitivity.py <cropsim.exe> <baseline_results.json> <out_dir>
+Usage: python -I -X utf8 tests/plausibility/seedling_sensitivity.py <cropsim.exe> <baseline_results.json> <out_dir> [S1|S2]
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ def scenario(name: str, edits: dict[str, str], extra: str = "") -> Path:
         if count != 1:
             raise SystemExit(f"record {key} not found")
     if extra:
-        text = text.replace("\n    leaf_initiation_stage_offset:", extra + "\n    leaf_initiation_stage_offset:", 1)
+        text = text.replace("\n    leaf_initiation_stage_offset:", "\n" + extra + "\n    leaf_initiation_stage_offset:", 1)
     template.write_text(text, encoding="utf-8", newline="\n")
     return tmp
 
@@ -47,7 +47,11 @@ def main() -> int:
         "S1_L210": scenario("s1", {"first_leaf_delay_degC_day": "210", "leaf_initiation_stage_offset": f"{-210 / (16 * 59):.4f}"}),
         "S2_paul": scenario("s2", {}, "    leaf_initiation_early_rate_per_degC_day:\n      v: 0.040\n      unit: per_degC_day\n      conf: E\n      note: \"sensitivity only\""),
     }
+    only = sys.argv[4] if len(sys.argv) > 4 else ""
     for name, tmp in scenarios.items():
+        if only and only not in name:
+            shutil.rmtree(tmp, ignore_errors=True)
+            continue
         lib.CROPS = tmp / "data" / "crops"
         lib._cache.clear()  # noqa: SLF001
         lib.prefetch_all()
