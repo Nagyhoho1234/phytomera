@@ -154,6 +154,11 @@ Json Simulation::snapshot(int day) const {
     frame["metrics"]["sink_satisfaction"] = d.sink_satisfaction;
     frame["metrics"]["seed_supply_ended"] = d.seed_supply_ended;
     frame["metrics"]["leaf_thermal_time_degC_day"] = d.leaf_thermal_time;
+    // free non-structural reserve (assimilate pool, without the unmobilised propagule pool) and the standing plant dry
+    // matter including it: destructive oven-dry weights contain the non-structural carbohydrates (track E review)
+    const double reserve = std::max(0., d.reserve_dry_g - d.seed_pool_dry_g);
+    frame["metrics"]["nonstructural_reserve_dry_g"] = reserve;
+    frame["metrics"]["total_dry_matter_g"] = d.dry_biomass_g + reserve;
   }
   if (!d.yield.is_null()) {  // yield-coupled runs only (track C3); other runs keep their exact frame layout
     frame["yield"] = d.yield;
@@ -167,6 +172,11 @@ Json Simulation::metrics() const {
   auto result = Json::array();
   for (const auto& d : days_) {
     auto j = snapshot(d.day)["metrics"];
+    if (!j.contains("nonstructural_reserve_dry_g")) {  // version 1: one legacy reserve pool (frames stay unchanged)
+      const double reserve = std::max(0., d.reserve_dry_g);
+      j["nonstructural_reserve_dry_g"] = reserve;
+      j["total_dry_matter_g"] = d.dry_biomass_g + reserve;
+    }
     j["day"] = d.day;
     j["stage"] = d.stage;
     result.push_back(j);
