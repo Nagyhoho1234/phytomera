@@ -126,3 +126,11 @@ model remains an unvalidated research profile. Never present synthetic data as m
 ## 6. Shelved / preserved
 W4-89–96 (lab prompts, plan `W4_RESEARCH_LABS_PLAN.md`), W4-30/31/32/35/68/69 BIO holds, depth-6 campaigns, Project 2.
 All files, worktrees, packages and receipts stay untouched.
+
+## 7. Status
+
+Status note, 2026-12-04 (main at 6b688ae; the plan above is unchanged). Source: `docs/roadmap-status.json`.
+
+- **Accepted milestones:** A1 to A4 (dataset sweep, scanner realism, domain-gap check, sim-to-real baseline), B1 to B4 (research mode, lessons, presentation, release 1.0.0), C1 to C5 (yield model choice, tomato Y, coupling, calibration and scenario library, potato and maize model-choice memo), D1 (framing, outline, methods), E1 to E4 (plausibility benchmarks, reduced dry-matter model S v2, architecture growth fixes, re-baseline with version 2 as default), G1 (app demo, `docs/RELEASE_1.0.0.md`) and G3 (yield).
+- **Active work:** A5 (sim-to-real v2: label parity, matched scanner, version 2 plants, pre-debugged matrix; A5.0 to A5.4 merged, dataset v2 and the matrix pending), C6 (potato and maize Y implemented, verified and coupled; the WOFOST 7.2 reproduction C6a passes 24 of 24 PCSE cases, see `examples/yield/wofost/report`), D2 (reproducible paper figures and tables, refreshed for E4, C4, C6a, A4 and A5.4).
+- **Open items:** dataset v2 (A5.6) and the v2 sim-to-real matrix with confidence intervals (A5.7), which also gate the v2 paper results and G2; the v1 domain-gap checks D1 to D5 all fail on the v1 dataset and are the baseline for v2 (`docs/TRACK_A_IMPROVEMENT_PLAN.md`); C6 coupling of potato and maize Y to the architecture; E5 (reconcile Y leaf area with the displayed architecture); 89 documented plausibility failures of version 2 (`tests/plausibility/known_failures.py`); D3 (full draft) and G4 (paper); optional Project 1 physiology items (SP-07) and the held W4 items stay gated by the scientific adoption checks. Project 2 remains preserved and is not a release dependency.
