@@ -29,6 +29,8 @@ const Entry kTable[] = {
     P(s_tsum_mn), P(s_tcan_min), P(k_tcan_min), P(s_tcan_max), P(k_tcan_max), P(s_tcan24_min), P(k_tcan24_min),
     P(s_tcan24_max), P(k_tcan24_max), P(s_fruitset), P(k_fruitset), P(smooth_eps_b6), P(n_plants), P(lai_max),
     P(r_dev_floor), P(dt_s), P(rgr_const), P(rgr_mode), P(tau_rgr), P(gross_mode)};
+// Optional determinate-habit extension keys (Righini 2026): absent in vanthoor2011.yaml, default = off.
+const Entry kOptional[] = {P(t_base_dev), P(t_sum_final), P(s_tsum_final), P(h24_from_cardinals)};
 #undef P
 
 }  // namespace
@@ -50,6 +52,7 @@ LoadedParams parse_params(const std::string& text, const std::string& label) {
   out.id = root["model"] ? root["model"].as<std::string>() : "";
   std::set<std::string> known{"n_dev", "smooth_switches"};
   for (const auto& e : kTable) known.insert(e.name);
+  for (const auto& e : kOptional) known.insert(e.name);
 
   std::map<std::string, double> values;
   for (const auto& kv : params) {
@@ -74,11 +77,15 @@ LoadedParams parse_params(const std::string& text, const std::string& label) {
     values[name] = pr.value;
     out.provenance.push_back(std::move(pr));
   }
+  std::set<std::string> optional_keys;
+  for (const auto& e : kOptional) optional_keys.insert(e.name);
   for (const auto& name : known)
-    if (!values.count(name)) throw std::invalid_argument(label + ": missing parameter '" + name + "'");
+    if (!values.count(name) && !optional_keys.count(name)) throw std::invalid_argument(label + ": missing parameter '" + name + "'");
   if (static_cast<int>(values.at("n_dev")) != kNDev)
     throw std::invalid_argument(label + ": n_dev must be " + std::to_string(kNDev));
   for (const auto& e : kTable) out.p.*(e.member) = values.at(e.name);
+  for (const auto& e : kOptional)
+    if (values.count(e.name)) out.p.*(e.member) = values.at(e.name);
   out.p.smooth = values.at("smooth_switches") != 0.0;
   return out;
 }
@@ -89,6 +96,11 @@ void set_param(VanthoorParams& p, const std::string& name, double value) {
     return;
   }
   for (const auto& e : kTable)
+    if (name == e.name) {
+      p.*(e.member) = value;
+      return;
+    }
+  for (const auto& e : kOptional)
     if (name == e.name) {
       p.*(e.member) = value;
       return;

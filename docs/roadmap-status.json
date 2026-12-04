@@ -142,10 +142,16 @@
                     {
                         "id": "B3",
                         "title": "Presentation",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "Yield and fruit panel (from Y), complete HU translation, one-click sci-fi video per lesson, advanced controls behind Expert.",
                         "depends_on": ["B2", "C3"],
-                        "blockers": [],
+                        "blockers": [
+                            {
+                                "text": "Yield panel, Y profile, yield lesson and IL2CPP video done; Hungarian translation still incomplete (sidebar, lesson labels, status lines).",
+                                "kind": "technical",
+                                "since": "2026-12-04"
+                            }
+                        ],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -242,11 +248,15 @@
                     {
                         "id": "C4",
                         "title": "Calibration and scenario library",
-                        "status": "planned",
+                        "status": "accepted",
                         "accept": "Calibrate on part of the public tomato data, report held-out error; real-weather scenarios; potato/maize Y after tomato.",
                         "depends_on": ["C3"],
                         "blockers": [],
                         "links": [
+                            {
+                                "label": "Calibration and held-out report",
+                                "href": "../examples/yield/calibration/index.html"
+                            },
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"

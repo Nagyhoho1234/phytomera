@@ -1,0 +1,90 @@
+# Righini et al. 2026 (A2-030) dwarf-tomato set on the Vanthoor 2011 base, written by research/yield/calibrate/paramsets.py.
+# Changed values cite A2-030 + physical page [M]; the extension switches are design decisions [D]. Paper content is data.
+format: cropsim-yield-params-1
+model: vanthoor2011-dwarf-f12414
+params:
+  alpha: {"v": 0.385, "unit": "umol e- umol-1 photons", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1; M03 p.6 Table 4"}
+  theta: {"v": 0.7, "unit": "-", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1"}
+  rho_can: {"v": 0.07, "unit": "-", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1 canopy PAR reflection"}
+  rho_flr: {"v": 0.5, "unit": "-", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1 floor PAR reflection (white mulch assumed); climate model uses 0.65 (Table 8.2) but the stand-alone yield model uses 0.5"}
+  eta_co2air_stom: {"v": 0.67, "unit": "-", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1 (unit printed umol mol-1, dimensionless)"}
+  eta_glob_par: {"v": 2.3, "unit": "umol photons J-1", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1; I_Glob to PAR (Eq. 9.19), used only for forcing built from global radiation"}
+  tau_gh: {"v": 0.78, "unit": "-", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1 cover transmission, Dutch growers; used only for forcing built from global radiation"}
+  c_gamma: {"v": 1.7, "unit": "umol mol-1 K-1", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1 Eq. 9.22-9.23"}
+  e_j: {"v": 37000, "unit": "J mol-1", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1 activation energy J_POT"}
+  h_deact: {"v": 220000, "unit": "J mol-1", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1 deactivation energy H"}
+  s_entropy: {"v": 710, "unit": "J mol-1 K-1", "conf": "M", "src": "M02", "page": 271, "note": "Table 9.1 entropy term S"}
+  j25_leaf_max: {"v": 210, "unit": "umol e- m-2 leaf s-1", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1 J_25,Leaf^MAX"}
+  k1: {"v": 0.7, "unit": "-", "conf": "M", "src": "M02", "page": 271, "note": "Table 9.1 PAR extinction"}
+  k2: {"v": 0.7, "unit": "-", "conf": "M", "src": "M02", "page": 271, "note": "Table 9.1 floor-reflected PAR extinction (= K1)"}
+  m_ch2o: {"v": 0.03, "unit": "mg umol-1", "conf": "M", "src": "M02", "page": 271, "note": "Table 9.1 molar mass CH2O 30e-3"}
+  r_g: {"v": 8.314, "unit": "J mol-1 K-1", "conf": "M", "src": "M02", "page": 271, "note": "Table 9.1 gas constant"}
+  t25_k: {"v": 298.15, "unit": "K", "conf": "M", "src": "M02", "page": 271, "note": "Table 9.1 reference temperature"}
+  sla: {"v": 1.75e-05, "unit": "m2 leaf mg-1 CH2O", "conf": "M", "src": "A2-030", "page": 9, "note": "Table 5: SLA 175 cm2 g-1 DW (both cultivars), eta_c_dm = 1; not listed in Table 4"}
+  c_buf_max: {"v": 20000, "unit": "mg CH2O m-2", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1 (assumed = daily potential photosynthesis)"}
+  c_buf_min: {"v": 1000, "unit": "mg CH2O m-2", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1 (5% of C_Buf^Max)"}
+  rg_fruit: {"v": 0.656, "unit": "mg CH2O m-2 s-1", "conf": "M", "src": "A2-030", "page": 7, "note": "Table 4 (best fit on dataset 1, x2 of Vanthoor)"}
+  rg_leaf: {"v": 0.095, "unit": "mg CH2O m-2 s-1", "conf": "M", "src": "M02", "page": 271, "note": "Table 9.1, Appendix C p.267"}
+  rg_stem: {"v": 0.074, "unit": "mg CH2O m-2 s-1", "conf": "M", "src": "M02", "page": 271, "note": "Table 9.1 stem including roots, Appendix C p.267"}
+  gt_slope: {"v": 0.047, "unit": "degC-1", "conf": "M", "src": "M02", "page": 256, "note": "Eq. 9.28 g_Tcan24 = 0.047*T24 + 0.060; text layer shows reversed decimals, g=1 at 20 degC confirms"}
+  gt_intercept: {"v": 0.06, "unit": "-", "conf": "M", "src": "M02", "page": 256, "note": "Eq. 9.28"}
+  t_sum_start: {"v": 0, "unit": "degC d", "conf": "M", "src": "M02", "page": 255, "note": "by definition: T_CanSum = 0 at start of the generative phase"}
+  t_sum_end: {"v": 756.0, "unit": "degC d", "conf": "M", "src": "A2-030", "page": 7, "note": "Table 4 T_sum^Need (F12414); one FGP above T_base; the orange value is not reproducible from Table C1 (map section 6 gap 3)"}
+  t_base_24: {"v": 15.5, "unit": "degC", "conf": "M", "src": "A2-030", "page": 7, "note": "Table 4 24 h cardinal temperature (F12414)"}
+  t_opt1_24: {"v": 18.0, "unit": "degC", "conf": "M", "src": "A2-030", "page": 7, "note": "Table 4 24 h cardinal temperature (F12414)"}
+  t_opt2_24: {"v": 21.0, "unit": "degC", "conf": "M", "src": "A2-030", "page": 7, "note": "Table 4 24 h cardinal temperature (F12414)"}
+  t_max_24: {"v": 30.5, "unit": "degC", "conf": "M", "src": "A2-030", "page": 7, "note": "Table 4 24 h cardinal temperature (F12414)"}
+  t_base_inst: {"v": 6, "unit": "degC", "conf": "M", "src": "M02", "page": 272, "note": "Table 9.1 instantaneous inhibition"}
+  t_opt1_inst: {"v": 14, "unit": "degC", "conf": "M", "src": "M02", "page": 272, "note": "Table 9.1"}
+  t_opt2_inst: {"v": 28, "unit": "degC", "conf": "M", "src": "M02", "page": 272, "note": "Table 9.1"}
+  t_max_inst: {"v": 40, "unit": "degC", "conf": "M", "src": "M02", "page": 272, "note": "Table 9.1"}
+  c1_fruit_set: {"v": -1.71e-07, "unit": "fruits plant-1 s-1", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1 (De Koning 1994, 9 fruits per truss); Eq. 9.30 p.257"}
+  c2_fruit_set: {"v": 7.31e-07, "unit": "fruits plant-1 s-1 degC-1", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1; Eq. 9.30 p.257"}
+  r_maxfrtset: {"v": 0.1, "unit": "mg CH2O m-2 s-1", "conf": "M", "src": "M02", "page": 271, "note": "Table 9.1 flow to fruit above which fruit set is maximal"}
+  c_dev1: {"v": -8.44e-08, "unit": "s-1", "conf": "M", "src": "A2-030", "page": 7, "note": "Table 4 (F12414), Fig. C2"}
+  c_dev2: {"v": 1.62e-08, "unit": "s-1 degC-1", "conf": "M", "src": "A2-030", "page": 7, "note": "Table 4 (F12414), Fig. C2"}
+  g_max: {"v": 10000, "unit": "mg CH2O fruit-1", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1 potential fruit weight at harvest, Eq. 9.38"}
+  gm_a: {"v": -4.93, "unit": "d", "conf": "M", "src": "M02", "page": 259, "note": "Eq. 9.40 M = -4.93 + 0.548*FGP (text layer reversed decimals; consistency check M(20 degC)=23.4 d, map section 4)"}
+  gm_b: {"v": 0.548, "unit": "-", "conf": "M", "src": "M02", "page": 259, "note": "Eq. 9.40"}
+  gb_a: {"v": 2.44, "unit": "d", "conf": "M", "src": "M02", "page": 259, "note": "Eq. 9.41 B = 1/(2.44 + 0.403*M); B(20 degC)=0.0843 d-1"}
+  gb_b: {"v": 0.403, "unit": "-", "conf": "M", "src": "M02", "page": 259, "note": "Eq. 9.41"}
+  n_dev: {"v": 50, "unit": "-", "conf": "M", "src": "M02", "page": 271, "note": "Table 9.1 (assumption of the thesis); compiled constant kNDev, the loader checks equality"}
+  c_fruit_m: {"v": 1.16e-07, "unit": "mg mg-1 s-1", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1 Heuvelink 1996"}
+  c_fruit_g: {"v": 0.27, "unit": "-", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1"}
+  c_leaf_m: {"v": 3.47e-07, "unit": "mg mg-1 s-1", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1"}
+  c_leaf_g: {"v": 0.28, "unit": "-", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1"}
+  c_stem_m: {"v": 1.47e-07, "unit": "mg mg-1 s-1", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1"}
+  c_stem_g: {"v": 0.3, "unit": "-", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1"}
+  q10_m: {"v": 2, "unit": "-", "conf": "M", "src": "M02", "page": 272, "note": "Table 9.1 maintenance Q10"}
+  c_rgr: {"v": "2.85e6", "unit": "s", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1; equals f = 33 d of Heuvelink 1996 (tomato-072 pp. 113, 237), the source Vanthoor cites for Eq. 9.45. How RGR is computed is not printed in M02 [?]: see rgr_mode"}
+  eta_c_dm: {"v": 1, "unit": "mg DM mg-1 CH2O", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1 (growth respiration explicit, no lignification)"}
+  tau_24: {"v": 86400, "unit": "s", "conf": "M", "src": "M02", "page": 269, "note": "Table 9.1 / Appendix A p.264"}
+  k_24: {"v": 1, "unit": "-", "conf": "M", "src": "M02", "page": 270, "note": "Table 9.1 filter gain"}
+  eta_dmfm: {"v": 1.595e-05, "unit": "kg FM mg-1 DM", "conf": "M", "src": "M02", "page": 126, "note": "Table 5.1 Ch.5 dry-to-fresh factor 15.95e-6 (about 6.27 % fruit DMC); reported fresh yield only, not used in the dynamics"}
+  s_buf_airbuf: {"v": 0.0005, "unit": "mg-1 m2", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2 Eq. 9.11 (k_Switch = C_Buf^Max)"}
+  s_buf_buforg: {"v": -0.005, "unit": "mg-1 m2", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2 Eq. 9.26 (k_Switch = C_Buf^Min)"}
+  s_tsum_mn: {"v": -0.05, "unit": "degC-1 d-1", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2 Eq. 9.33 (k_Switch = 0 degC d)"}
+  s_tcan_min: {"v": -0.869, "unit": "degC-1", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2 S_Tcan^Min"}
+  k_tcan_min: {"v": 10, "unit": "degC", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2"}
+  s_tcan_max: {"v": 0.5793, "unit": "degC-1", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2 S_Tcan^Max"}
+  k_tcan_max: {"v": 34, "unit": "degC", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2"}
+  s_tcan24_min: {"v": -1.1587, "unit": "degC-1", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2 S_Tcan24^Min"}
+  k_tcan24_min: {"v": 15, "unit": "degC", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2"}
+  s_tcan24_max: {"v": 1.3904, "unit": "degC-1", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2 S_Tcan24^Max"}
+  k_tcan24_max: {"v": 24.5, "unit": "degC", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2"}
+  s_fruitset: {"v": -58.9, "unit": "mg-1 m2 s", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2 Eq. B.4 fruit set switch"}
+  k_fruitset: {"v": 0.05, "unit": "mg CH2O m-2 s-1", "conf": "M", "src": "M02", "page": 273, "note": "Table 9.2 switch point"}
+  smooth_eps_b6: {"v": 0.0001, "unit": "-", "conf": "M", "src": "M02", "page": 266, "note": "Eq. B.6 smoothing constant, bounded-linear ramp (Van Ooteghem 2007)"}
+  n_plants: {"v": 16.2, "unit": "plants m-2", "conf": "M", "src": "A2-030", "page": 9, "note": "Table 5 fixed density (stage III)"}
+  lai_max: {"v": 2.0, "unit": "m2 m-2", "conf": "M", "src": "A2-030", "page": 9, "note": "Table 5 LAI_max chamber runs"}
+  dt_s: {"v": 60, "unit": "s", "conf": "D", "src": "M02", "page": 258, "note": "fixed RK4 inner step (YIELD_MODEL_Y_CHOICE.md section 3); convergence check against 10 s in tests"}
+  rgr_const: {"v": 3e-06, "unit": "s-1", "conf": "D", "src": "M12", "page": "GreenLight crop_vanthoor_2011_chapter_9_simplified.json, parameter rgr", "note": "used when rgr_mode = 0. RGR constant 3e-6 s-1 as in the GreenLight reference code (greenlight 2.0.7, BSD-3-Clause-Clear, from davkat1/GreenLight setGlParams.m), so (1-exp(-c_RGR*RGR)) = 0.9998, i.e. unreduced Heuvelink maintenance. Adopted AFTER the first V1/V2 run (organ-inflow rule); see rgr_mode for the evidence review of 2026-12-04."}
+  rgr_mode: {"v": 0, "unit": "flag", "conf": "D", "src": "M02", "page": 260, "note": "[D] RGR rule of Eq. 9.45 (not printed [?]): 0 = constant rgr_const (GreenLight; default); 1 = organ buffer inflow / organ C (C1 memo); 2 = net RGR of the standing crop averaged over tau_rgr, the definition of Heuvelink 1996 (tomato-072 pp. 113, 237). Review 2026-12-04: mode 2 is the cited-source definition but over-predicts V1 (+11 %) and the 460-PAR bars of Figs. 3.8-3.9 (+6 %); mode 0 fits V1 and the 460-PAR bars, so Vanthoor's runs show no Heuvelink maintenance reduction. Choice made after seeing targets: disclosed, modes 1 and 2 reported as sensitivity. Appendix check 2026-12-04: Eq. 9.45 RGR is defined only verbally (M02 p.260). Appendix C (p.267, 0.027 mg m-2 s-1 at 20 degC) implies an effective (1-exp(-c_RGR RGR)) of about 0.7-0.8 if standing fruit C is about 430 g m-2. V2 gaps (A1-A3, M14, M26) require 0.4-0.7; mode 0 caps A1 at about 117 g week-1 (YIELD_Y_APPENDIX_CHECK.md section 4)."}
+  gross_mode: {"v": 1, "unit": "flag", "conf": "D", "src": "M02", "page": 251, "note": "[D, review 2026-12-04] Eq. 9.12 as printed, P = J(C-G)/(4(C+2G)), is the Farquhar electron-transport-limited rate already NET of photorespiration (e.g. tomato-008 p.4: A = J(pi-G)/[4(pi+2G)] - Rd); Eq. 9.10 then subtracts R = P G/C (Eq. 9.13) a second time, -14 % at 370 ppm and 20 degC. 1 = gross carboxylation P = J C/(4(C+2G)), so P - R is the Farquhar net rate the text describes (gross minus photorespiration, M02 p.250, printed p.246). Evidence: reproduces the 460-PAR bars of Figs. 3.8-3.9 (M02 pp.75-76; base -16 % -> within -7..+9 %), the low-PAR night optimum 5 degC (p.74) and R1/R2/R5. 0 = literal print (GreenLight 2.0.7 also implements the literal print). Ceiling check 2026-12-04: the literal print caps A1 at <= 118 g DM m-2 week-1 (< 129.1 published, M03 p.14) for any RGR rule; YIELD_Y_APPENDIX_CHECK.md section 1."}
+  tau_rgr: {"v": 432000, "unit": "s", "conf": "M", "src": "tomato-072", "page": "113, 237", "note": "Heuvelink 1996: RGR of the crop averaged over the preceding five days (3, 5 or 10 d changed final DM < 0.5 %, p.114)"}
+  smooth_switches: {"v": 1, "unit": "flag", "conf": "D", "src": "M02", "page": 265, "note": "1 = smooth switches (the thesis results were produced with the smoothed model, map section 2); 0 = hard if/else"}
+  r_dev_floor: {"v": 1e-09, "unit": "s-1", "conf": "D", "src": "M02", "page": 258, "note": "numerical lower bound of r_Dev (Eq. 9.32 turns non-positive below 6.6 degC; valid range 17-27 degC); not biological"}
+  t_sum_final: {"v": 1588.0, "unit": "degC d", "conf": "M", "src": "A2-030", "page": 7, "note": "Table 4 T_Sum^Final (F12414); Eqs. 3-6 p. 8"}
+  h24_from_cardinals: {"v": 1, "unit": "flag", "conf": "D", "src": "A2-030", "page": 19, "note": "[D] smooth h_Tcan24 rebuilt from the cardinal temperatures (3 %/97 % at each), as Righini Fig. C3 p. 19 implements the trapezoid 'as the product of two smooth switches'"}
+  t_base_dev: {"v": 0, "unit": "degC", "conf": "D", "src": "A2-030", "page": 8, "note": "[D] Eq. 2 (p. 8) is printed WITHOUT a base temperature, so T_CanSum accumulates T_Can; Table 4 T_base (5.04) enters only through c_dev1/c_dev2 (T_base = -c_dev1/c_dev2). Evidence: with T_CanSum0 and a T_CanSum without base, T_CanSum = 0 falls on the measured date of flowering (stage III, Table 2) within 3 d for both cultivars; the base-subtracted reading (t_base_dev = 5.04) delays it by about 12 days. Disclosed as a sensitivity"}
+  s_tsum_final: {"v": 0.05, "unit": "degC-1 d-1", "conf": "D", "src": "A2-030", "page": 8, "note": "[D] logistic slope of h_Tsum24Final = 1/(1+exp(s (T_Sum - T_Sum^Final))), equal to -s_Tsum_MN (M02 Table 9.2 p. 273) so the switch is 1 before and 0 after; Righini give no smoothing for Eq. 5"}

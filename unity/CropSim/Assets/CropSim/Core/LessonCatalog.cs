@@ -20,12 +20,14 @@ namespace CropSim.Core
         public string CropOptionKey { get; }
         public string CropOptionValue { get; }
         public int? RequestedDay { get; }
+        /// <summary>Hourly greenhouse forcing file (relative to the example) for coupled yield runs, or null to keep the example's.</summary>
+        public string HourlyWeather { get; }
 
         public LessonRun(string label, string example = null, string crop = "tomato", string profile = null, string preset = null,
-            string cropOptionKey = null, string cropOptionValue = null, int? requestedDay = null)
+            string cropOptionKey = null, string cropOptionValue = null, int? requestedDay = null, string hourlyWeather = null)
         {
             Label = label; Example = example; Crop = crop; Profile = profile; Preset = preset;
-            CropOptionKey = cropOptionKey; CropOptionValue = cropOptionValue; RequestedDay = requestedDay;
+            CropOptionKey = cropOptionKey; CropOptionValue = cropOptionValue; RequestedDay = requestedDay; HourlyWeather = hourlyWeather;
         }
     }
 
@@ -73,14 +75,30 @@ namespace CropSim.Core
         /// <summary>Preferred key metric; the first available metric is used when a run lacks it.</summary>
         public string Metric { get; }
         public CameraPath Camera { get; }
+        string HonestyOverrideEn { get; }
+        string HonestyOverrideHu { get; }
+        /// <summary>True for lessons that show the coupled yield model (they get the yield summary and their own honesty note).</summary>
+        public bool IsYield => Metric != null && Metric.StartsWith("yield_", StringComparison.Ordinal);
 
-        public Lesson(string id, string titleEn, string titleHu, string bodyEn, string bodyHu, LessonRun a, LessonRun b, string metric, CameraPath camera)
+        public Lesson(string id, string titleEn, string titleHu, string bodyEn, string bodyHu, LessonRun a, LessonRun b, string metric, CameraPath camera,
+            string honestyEn = null, string honestyHu = null)
         {
             Id = id; TitleEn = titleEn; TitleHu = titleHu; BodyEn = bodyEn; BodyHu = bodyHu; A = a; B = b; Metric = metric; Camera = camera;
+            HonestyOverrideEn = honestyEn; HonestyOverrideHu = honestyHu;
         }
+
+        /// <summary>The honesty line shown under the lesson text: the lesson's own, or the general not-validated-for-yield statement.</summary>
+        public string Honesty(string language) => language == "hu" ? (HonestyOverrideHu ?? LessonCatalog.HonestyHu) : (HonestyOverrideEn ?? LessonCatalog.HonestyEn);
+        /// <summary>The lesson body states its own limit: not validated for yield, or (yield lesson) not calibrated to a cultivar.</summary>
+        public bool BodyStatesLimit(string language) => language == "hu"
+            ? Body(language).Contains("nincs validálva") || Body(language).Contains("nincs kalibrálva")
+            : Body(language).Contains("not validated for yield") || Body(language).Contains("not calibrated to a cultivar");
 
         public string Title(string language) => language == "hu" ? TitleHu : TitleEn;
         public string Body(string language) => language == "hu" ? BodyHu : BodyEn;
+        /// <summary>Lessons whose model behaviour is being corrected (Track E); flagged in the menu until re-baselined.</summary>
+        public bool Updating => Id == "temperature" || Id == "tomato-maize";
+        public string MenuTitle(string language) => Updating ? Title(language) + (language == "hu" ? " (frissítés alatt \u2013 modellkorrekció folyamatban)" : " (updating \u2013 model fix in progress)") : Title(language);
     }
 
     public static class LessonCatalog
@@ -139,7 +157,15 @@ namespace CropSim.Core
                 "Ugyanaz a paradicsom, két modellprofil",
                 "Both runs use identical inputs. Run A uses the botanical profile (B), whose architecture follows botanical anchors without a resource budget. Run B uses the reduced dry-matter profile (S), where assimilate supply feeds back on leaf expansion and fruit size. Differences in leaf area show what the source/sink budget adds to the botanical skeleton. Both profiles are literature-based simplifications and are not validated for yield.",
                 "Mindkét futtatás azonos bemenetekkel dolgozik. Az A futtatás a botanikai profilt (B) használja, amelynek architektúrája botanikai horgonyokat követ erőforrás-keret nélkül. A B futtatás a redukált szárazanyag-profilt (S) használja, ahol az asszimiláta-ellátás visszahat a levélnövekedésre és a termésméretre. A levélfelület-különbség megmutatja, mit ad a forrás-nyelő keret a botanikai vázhoz. Mindkét profil szakirodalmi egyszerűsítés, termésre nincs validálva.",
-                new LessonRun("Botanical profile (B)", Baseline, profile: "botanical"), new LessonRun("Reduced dry matter (S)", Baseline, profile: "reduced-dm"), "leaf_area_m2", Orbit)
+                new LessonRun("Botanical profile (B)", Baseline, profile: "botanical"), new LessonRun("Reduced dry matter (S)", Baseline, profile: "reduced-dm"), "leaf_area_m2", Orbit),
+
+            new Lesson("yield-season", "Yield under a greenhouse season",
+                "Termés egy üvegházi szezonban",
+                "Both plants are the same tomato under the Vanthoor (2011) yield model coupled to the botanical architecture, from transplanting through a 120-day greenhouse season. Run A grows under a spring greenhouse climate and run B under a cooler one; only the hourly forcing differs. The yield model supplies the dry-matter budget while the architecture keeps the positions of trusses and fruit, so harvested yield builds up as a curve you can compare between A and B. The leaf area drawn on the 3D plant is smaller than the model's own LAI-based leaf area, and the panel reports both. Yield comes from the Vanthoor model, verified against published simulations within documented deviations, and is not calibrated to a cultivar, so read it as a model result rather than a forecast.",
+                "Mindkét növény ugyanaz a paradicsom, a botanikai architektúrához kapcsolt Vanthoor (2011) termésmodellel, az átültetéstől egy 120 napos üvegházi szezonon át. Az A futtatás tavaszi üvegházi klímában nő, a B hűvösebben; csak az óránkénti kényszerítés különbözik. A termésmodell adja a szárazanyag-keretet, az architektúra pedig a fürtök és termések helyét, így a leszedett termés görbeként épül fel, amelyet A és B között hasonlíthat össze. A 3D növényen rajzolt levélfelület kisebb a modell saját, LAI-alapú levélfelületénél, az oldalpanel mindkettőt közli. A termés a Vanthoor-modellből származik, közölt szimulációkkal vetették össze a dokumentált eltérések keretein belül, fajtára nincs kalibrálva, ezért modelleredmény, nem előrejelzés.",
+                new LessonRun("Spring greenhouse", "../yield/" + ShellModel.YieldExample),
+                new LessonRun("Cooler greenhouse", "../yield/" + ShellModel.YieldExample, hourlyWeather: ShellModel.YieldCoolerForcing),
+                YieldView.FwPerPlant, Orbit, YieldView.HonestyEn, YieldView.HonestyHu)
         });
 
         public static Lesson ById(string id) => All.FirstOrDefault(l => string.Equals(l.Id, id, StringComparison.OrdinalIgnoreCase))
@@ -165,9 +191,21 @@ namespace CropSim.Core
                 draft = ScenarioModel.Create(Path.Combine(dataDirectory, "crops", run.Crop, run.Crop + ".yaml"), null, "reduced-dm", ulong.MaxValue);
                 if (run.Preset != null) ScenarioPreset.Choices.Single(p => p.Label == run.Preset).Apply(draft);
             }
+            if (run.HourlyWeather != null) draft.SetHourlyWeather(run.HourlyWeather);
             if (run.Profile != null) draft.SetProfile(run.Profile);
             if (run.CropOptionKey != null) draft.SetCropOption(run.CropOptionKey, run.CropOptionValue);
             return draft.PrepareRun(run.RequestedDay);
+        }
+
+        /// <summary>The coupled yield scenario for the shell's Y profile (spring or cooler greenhouse), as a frozen native request.</summary>
+        public static ScenarioRunRequest BuildYieldScenario(string label, string dataDirectory)
+        {
+            string path = Path.GetFullPath(Path.Combine(dataDirectory, "..", "examples", "yield", ShellModel.YieldExample));
+            if (!File.Exists(path)) throw new FileNotFoundException("The coupled yield example scenario is missing.", path);
+            var draft = ScenarioModel.LoadFile(path);
+            if (label == ShellModel.YieldCooler) draft.SetHourlyWeather(ShellModel.YieldCoolerForcing);
+            else if (label != ShellModel.YieldSpring) throw new ArgumentException("Unknown coupled yield scenario '" + label + "'.", nameof(label));
+            return draft.PrepareRun(null);
         }
 
         public static string ExamplesDirectory(string dataDirectory) =>

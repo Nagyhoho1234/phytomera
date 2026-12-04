@@ -19,7 +19,7 @@ namespace CropSim.Runtime
     /// <summary>ffmpeg child process fed through stdin by a dedicated writer thread. The slot ring bounds the queue.</summary>
     public sealed class FfmpegSink : IDisposable
     {
-        readonly Process _proc;
+        readonly NativeProcess _proc;
         readonly Thread _writer;
         readonly BlockingCollection<Slot> _queue = new BlockingCollection<Slot>(new ConcurrentQueue<Slot>());
         readonly Stopwatch _clock;
@@ -34,16 +34,7 @@ namespace CropSim.Runtime
         {
             Arguments = arguments;
             _clock = clock;
-            var psi = new ProcessStartInfo(ffmpegExe, arguments)
-            {
-                UseShellExecute = false, CreateNoWindow = true,
-                RedirectStandardInput = true, RedirectStandardError = true, RedirectStandardOutput = true,
-            };
-            _proc = Process.Start(psi);
-            _proc.ErrorDataReceived += (s, e) => { if (e.Data != null) Debug.Log("[ffmpeg] " + e.Data); };
-            _proc.OutputDataReceived += (s, e) => { };
-            _proc.BeginErrorReadLine();
-            _proc.BeginOutputReadLine();
+            _proc = NativeProcess.Start(ffmpegExe, arguments, true, line => Debug.Log("[ffmpeg] " + line));
             _writer = new Thread(WriteLoop) { IsBackground = true, Name = "ffmpeg-writer" };
             _writer.Start();
         }
@@ -52,7 +43,7 @@ namespace CropSim.Runtime
 
         unsafe void WriteLoop()
         {
-            var stdin = _proc.StandardInput.BaseStream;
+            var stdin = _proc.StandardInput;
             foreach (var s in _queue.GetConsumingEnumerable())
             {
                 try
@@ -68,7 +59,7 @@ namespace CropSim.Runtime
                 catch (Exception e) { Failed = true; FailMessage = e.Message; }
                 Free.Enqueue(s);
             }
-            try { stdin.Flush(); stdin.Close(); }
+            try { _proc.CloseStdin(); }
             catch (Exception e) { if (!Failed) { Failed = true; FailMessage = e.Message; } }
         }
 
@@ -78,10 +69,9 @@ namespace CropSim.Runtime
             _queue.CompleteAdding();
             _writer.Join();
             if (!_proc.WaitForExit(180000)) { try { _proc.Kill(); } catch { } return -2; }
-            _proc.WaitForExit();
             return _proc.ExitCode;
         }
 
-        public void Dispose() { try { if (!_proc.HasExited) _proc.Kill(); } catch { } }
+        public void Dispose() { try { if (!_proc.HasExited) _proc.Kill(); _proc.Dispose(); } catch { } }
     }
 }

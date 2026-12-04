@@ -58,7 +58,7 @@ namespace CropSim.Runtime
         Toggle _cloudToggle;
         MetricsChart _chart;
         Foldout _parametersPanel;
-        string _language = "en";
+        string _language = Arg("-language", "en") == "hu" ? "hu" : "en";
         bool _busy;
         float _elapsed;
         NativeJob _activeJob;
@@ -92,7 +92,7 @@ namespace CropSim.Runtime
         }
         public static bool HasArg(string name) => Environment.GetCommandLineArgs().Contains(name);
         static bool HasSimulationArguments => HasArg("-selftest") || HasArg("-runSpec") || HasArg("-bundle")
-            || HasArg("-comparisonA") || HasArg("-comparisonB") || HasArg("-capture") || HasArg("-scan") || HasArg("-lesson") || HasArg("-shot");
+            || HasArg("-comparisonA") || HasArg("-comparisonB") || HasArg("-capture") || HasArg("-scan") || HasArg("-lesson") || HasArg("-shot") || HasArg("-shellProfile");
         public static string DataDirectory
         {
             get
@@ -172,6 +172,14 @@ namespace CropSim.Runtime
             }
             string spec = Arg("-runSpec");
             if (HasArg("-bundle")) yield return RunScenario("{}", Arg("-bundle"));
+            else if (HasArg("-shellProfile") && spec == null)
+            {
+                // Same path as the shell's Model profile button and Run: select the profile, then run its draft.
+                SelectProfile(Arg("-shellProfile"));
+                if (HasArg("-shellScenario")) SelectScenario(Arg("-shellScenario"));
+                var request = EditorFor(SelectedSlot).SnapshotDraft();
+                yield return RunScenario(request.InputJson, requestedDay: request.RequestedDay);
+            }
             else if (spec != null)
             {
                 string json = File.ReadAllText(spec);
@@ -655,6 +663,7 @@ namespace CropSim.Runtime
                 if (final["metrics"] is JObject metrics)
                     foreach (var property in metrics.Properties())
                         if (property.Value.Type == JTokenType.Float || property.Value.Type == JTokenType.Integer) summary.Metrics[property.Name] = property.Value.Value<double>();
+                YieldView.AddFrameMetrics(summary.Metrics, final["yield"] as JObject);
                 report.Days.Add(summary);
                 if (day % 30 == 0) { _status.text = "Reading " + slot + " · day " + day + " / " + finalDay; yield return null; }
             }

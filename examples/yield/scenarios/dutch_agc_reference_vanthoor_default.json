@@ -1,0 +1,27 @@
+{
+  "run_spec_version": 2,
+  "template": "../../../data/crops/tomato/tomato.yaml",
+  "model_profile": {
+    "id": "yield-vanthoor",
+    "version": 1
+  },
+  "scenario_info": {
+    "name": "dutch_agc_reference_vanthoor_default",
+    "label": "[M] unchanged Vanthoor 2011 set",
+    "note": "Same climate with the unchanged Vanthoor 2011 parameters (uncalibrated baseline); initial states [E]"
+  },
+  "hourly_weather_file": "forcing/dutch_agc_reference.csv",
+  "yield": {
+    "coupling": "standalone",
+    "params": "../../../data/params/yield/tomato/vanthoor2011.yaml",
+    "n_plants_m2": 2.5,
+    "lai_max": 3.0,
+    "days": 166,
+    "cycle_forcing": false,
+    "initial": {
+      "c_leaf_mg_m2": 15037.593984962406,
+      "c_stem_mg_m2": 9924.812030075189,
+      "t_can_sum_degC_d": 0.0
+    }
+  }
+}
