@@ -1,19 +1,20 @@
-# Hungarian scenario soil, HYPRES texture class coarse [E]: field capacity = theta(pF 2.0), wilting = theta(pF 4.2).
+# Hungarian scenario soil, HYPRES texture class coarse: class parameters [M] shared-093 p. 9 Table 4; field capacity = theta(pF 2.0), wilting = theta(pF 4.2) [E].
+# Ks unit assumption [D]: cm d-1 (not printed in the table; map flag L? kept).  Site-to-class assignment is [E].
 format: cropsim-wofost72-params-1
 id: hungary_coarse
 crop: ""
 params:
-  SMW:    {v: 0.0587, unit: "cm3 cm-3", conf: E, src: "HYPRES topsoil class 'coarse' van Genuchten (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; theta at h = 15849 cm"}
-  SMFCF:  {v: 0.2438, unit: "cm3 cm-3", conf: E, src: "HYPRES topsoil class 'coarse' van Genuchten (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; theta at h = 100 cm"}
-  SM0:    {v: 0.4030, unit: "cm3 cm-3", conf: E, src: "HYPRES topsoil class 'coarse' van Genuchten (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; theta_s"}
+  SMW:    {v: 0.0587, unit: "cm3 cm-3", conf: E, src: "[M] HYPRES topsoil class 'coarse' (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0), Wosten et al. 1999 Table 4, shared-093 physical p. 9 (doi:10.1016/S0016-7061(98)00132-3); theta at h = 15849 cm (pF 4.2 wilting convention [E]); van Genuchten evaluation of mapped values"}
+  SMFCF:  {v: 0.2438, unit: "cm3 cm-3", conf: E, src: "[M] HYPRES topsoil class 'coarse' (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0), Wosten et al. 1999 Table 4, shared-093 physical p. 9 (doi:10.1016/S0016-7061(98)00132-3); theta at h = 100 cm (pF 2.0 field-capacity convention [E]); van Genuchten evaluation of mapped values"}
+  SM0:    {v: 0.4030, unit: "cm3 cm-3", conf: M, src: shared-093, page: 9, note: "[M] HYPRES topsoil class 'coarse' (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0), Wosten et al. 1999 Table 4, shared-093 physical p. 9 (doi:10.1016/S0016-7061(98)00132-3); theta_s"}
   SMLIM:  {v: 0.4030, unit: "cm3 cm-3", conf: E, src: "initial moisture limit set equal to SM0 [E]"}
   CRAIRC: {v: 0.06, unit: "cm3 cm-3", conf: E, src: "pcse DummySoilDataProvider default"}
-  SOPE:   {v: 60.0000, unit: "cm d-1", conf: E, src: "HYPRES topsoil class 'coarse' van Genuchten (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; Ks used as maximum percolation rate of the root zone [E]"}
-  KSUB:   {v: 60.0000, unit: "cm d-1", conf: E, src: "HYPRES topsoil class 'coarse' van Genuchten (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; topsoil Ks reused for the subsoil [E]"}
-  K0:     {v: 60.0000, unit: "cm d-1", conf: E, src: "HYPRES topsoil class 'coarse' van Genuchten (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0 cm d-1), entered from memory of Wosten et al. 1999, not verified in corpus [E][?]; Ks"}
+  SOPE:   {v: 60.0000, unit: "cm d-1", conf: E, src: "[M] HYPRES topsoil class 'coarse' (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0), Wosten et al. 1999 Table 4, shared-093 physical p. 9 (doi:10.1016/S0016-7061(98)00132-3); Ks (L?) used as maximum percolation rate of the root zone [E]; Ks unit not printed in Table 4: cm d-1 assumed [D] (HYPRES convention, WOFOST K0/KSUB/SOPE are cm d-1); map flag L?"}
+  KSUB:   {v: 70.0000, unit: "cm d-1", conf: M, src: shared-093, page: 9, note: "[M] HYPRES subsoil class 'coarse' (theta_r 0.025, theta_s 0.366, alpha 0.043 cm-1, n 1.5206, Ks 70.0), Wosten et al. 1999 Table 4, shared-093 physical p. 9 (doi:10.1016/S0016-7061(98)00132-3); subsoil Ks (L?); Ks unit not printed in Table 4: cm d-1 assumed [D] (HYPRES convention, WOFOST K0/KSUB/SOPE are cm d-1); map flag L?"}
+  K0:     {v: 60.0000, unit: "cm d-1", conf: M, src: shared-093, page: 9, note: "[M] HYPRES topsoil class 'coarse' (theta_r 0.025, theta_s 0.403, alpha 0.0383 cm-1, n 1.3774, Ks 60.0), Wosten et al. 1999 Table 4, shared-093 physical p. 9 (doi:10.1016/S0016-7061(98)00132-3); topsoil Ks (L?); Ks unit not printed in Table 4: cm d-1 assumed [D] (HYPRES convention, WOFOST K0/KSUB/SOPE are cm d-1); map flag L?"}
   RDMSOL: {v: 120.0, unit: "cm", conf: E, src: "memo section 6: rooting depth 120 cm [E]"}
   IFUNRN: {v: 0.0, unit: "-", conf: D, src: "no intensity-dependent non-infiltrating rain [D]"}
   NOTINF: {v: 0.0, unit: "-", conf: D, src: "all rain infiltrates [D]"}
   SSMAX:  {v: 0.0, unit: "cm", conf: D, src: "no surface storage [D]"}
   SSI:    {v: 0.0, unit: "cm", conf: D, src: "no initial surface storage [D]"}
-  WAV:    {v: 22.2147, unit: "cm", conf: E, src: "initial available water = (field capacity - wilting) x 120 cm: soil at field capacity after winter [E]"}
+  WAV:    {v: 22.2147, unit: "cm", conf: M, src: shared-093, page: 9, note: "initial available water = (field capacity - wilting) x 120 cm: soil at field capacity after winter [E]"}

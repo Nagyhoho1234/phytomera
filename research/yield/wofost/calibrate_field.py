@@ -33,7 +33,7 @@ SPLIT_PATH = ROOT / "data/params/yield/wofost/field_split_v1.json"
 SCRATCH = ROOT / "out/c6cal"
 LOGS = ROOT / "out/logs"
 AUDIT = LOGS / "c6cal_heldout_access.jsonl"
-WORKERS = 4
+WORKERS = 24
 
 
 class HeldOutLeakageError(RuntimeError):
