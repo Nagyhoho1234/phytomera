@@ -1,0 +1,28 @@
+{
+  "run_spec_version": 2,
+  "template": "../../../data/crops/tomato/tomato.yaml",
+  "model_profile": {
+    "id": "yield-vanthoor",
+    "version": 1
+  },
+  "scenario_info": {
+    "name": "dwarf_chamber_reference_f12414_c4",
+    "label": "[C] calibrated on folders 1-4",
+    "note": "Dwarf determinate tomato F12414, chamber folder 1 climate (measured), parameter set dwarf_f12414_c4.yaml; initial states Righini Table 5 [M]",
+    "observations": "cumulative dry fruit yield in the 4TU Production file (kg DM m-2), see examples/yield/calibration"
+  },
+  "hourly_weather_file": "forcing/dwarf_chamber_reference_f12414.csv",
+  "yield": {
+    "coupling": "standalone",
+    "params": "../../../data/params/yield/tomato/dwarf_f12414_c4.yaml",
+    "n_plants_m2": 16.2,
+    "lai_max": 2.0,
+    "days": 113,
+    "cycle_forcing": false,
+    "initial": {
+      "c_leaf_mg_m2": 6800.0,
+      "c_stem_mg_m2": 6800.0,
+      "t_can_sum_degC_d": -700.0
+    }
+  }
+}

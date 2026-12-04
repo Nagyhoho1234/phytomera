@@ -102,3 +102,8 @@ Scope: Vanthoor Y standalone (no 3D coupling; that is C3), verification V0–V2,
 3. **Allow direct 4TU download of the dwarf greenhouse deposit 5a/5b** (a dataset, not an article). Optional holdout.
 4. **NOW retrieval list (not downloaded):** Kenig & Jones 1997 (TOMGRO v3.0, BARD report); Vázquez-Cruz et al. 2014; Adams, Cockshull & Cave 2001 (Ann. Bot. 88:869, original chamber data); Zhao et al. 2019 (SIMPLE); PCSE/WOFOST 7.2 documentation.
 5. The Hungarian field-season scenario will be shown as **[E] out-of-domain** (greenhouse model). This follows the standing rule [D]; say so if a field-specific tomato model should be planned instead.
+
+## C4 status (2026-12-04): calibration and scenario library
+
+Harness `research/yield/calibrate/`; report `examples/yield/calibration/index.html`; parameter sets `data/params/yield/tomato/{righini2026_*,dwarf_*_c4,agc_axiany_reference_c4*}.yaml`; scenarios `examples/yield/scenarios/`.
+Dwarf chamber: the five-parameter fit improves calibration folders but does NOT beat Righini's published sets on the held-out folders (red 1a/2a/3a RRMSE 24/62/65 % vs 27/38/26 %; orange 39/45/1064 % vs 43/54/1582 %); rg_fruit and T_Opt2_24 sit at bounds. Treat the C4 dwarf sets as a documented attempt, not an improvement. Greenhouse 5a/5b is not scorable (the deposit lacks the yield series). AGC: two-parameter fit (rg_fruit, T_CanSum0; LAI_max 3.0 [E]) cuts the Vanthoor default's ~45 % over-prediction; held-out RRMSE 9-17 %. Held-out data were not blind (published); they were not used in fitting (code-enforced). Y defaults unchanged.

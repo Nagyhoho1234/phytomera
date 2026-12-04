@@ -1,0 +1,28 @@
+{
+  "run_spec_version": 2,
+  "template": "../../../data/crops/tomato/tomato.yaml",
+  "model_profile": {
+    "id": "yield-vanthoor",
+    "version": 1
+  },
+  "scenario_info": {
+    "name": "dutch_agc_reference_c4",
+    "label": "[C] calibrated on the Reference compartment",
+    "note": "Dutch glasshouse season 16 Dec 2019 - 30 May 2020 (AGC 2nd edition Reference compartment, measured Tair, CO2, total PAR). Initial states [E], T_CanSum0 [C].",
+    "observations": "cumulative ProdA+ProdB x measured DMC, see examples/yield/calibration"
+  },
+  "hourly_weather_file": "forcing/dutch_agc_reference.csv",
+  "yield": {
+    "coupling": "standalone",
+    "params": "../../../data/params/yield/tomato/agc_axiany_reference_c4.yaml",
+    "n_plants_m2": 2.5,
+    "lai_max": 3.0,
+    "days": 166,
+    "cycle_forcing": false,
+    "initial": {
+      "c_leaf_mg_m2": 15037.593984962406,
+      "c_stem_mg_m2": 9924.812030075189,
+      "t_can_sum_degC_d": -516.9332610801978
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "generated_by": "research/yield/calibrate/make_scenarios.py",
+  "scenarios": {
+    "dwarf_chamber_reference_f12414_c4": {
+      "forcing": "dwarf_chamber_reference_f12414.csv",
+      "forcing_sha256": "fe1fd8efb56831276bc6903c33b1ad9a29f77c10783195f625829d38de89d8c8",
+      "label": "[C] calibrated on folders 1-4"
+    },
+    "dwarf_chamber_reference_f12414_righini": {
+      "forcing": "dwarf_chamber_reference_f12414.csv",
+      "forcing_sha256": "fe1fd8efb56831276bc6903c33b1ad9a29f77c10783195f625829d38de89d8c8",
+      "label": "[M] Righini 2026 Table 4"
+    },
+    "dwarf_chamber_reference_f13469b_c4": {
+      "forcing": "dwarf_chamber_reference_f13469b.csv",
+      "forcing_sha256": "fe1fd8efb56831276bc6903c33b1ad9a29f77c10783195f625829d38de89d8c8",
+      "label": "[C] calibrated on folders 1-4"
+    },
+    "dwarf_chamber_reference_f13469b_righini": {
+      "forcing": "dwarf_chamber_reference_f13469b.csv",
+      "forcing_sha256": "fe1fd8efb56831276bc6903c33b1ad9a29f77c10783195f625829d38de89d8c8",
+      "label": "[M] Righini 2026 Table 4"
+    },
+    "dutch_agc_reference_c4": {
+      "forcing": "dutch_agc_reference.csv",
+      "forcing_sha256": "53135aef6acb1d225775398992016696743a8243e5532e2c8dbe3bd2f56ff0c8",
+      "label": "[C]"
+    },
+    "dutch_agc_reference_vanthoor_default": {
+      "forcing": "dutch_agc_reference.csv",
+      "forcing_sha256": "53135aef6acb1d225775398992016696743a8243e5532e2c8dbe3bd2f56ff0c8",
+      "label": "[M]/[E]"
+    },
+    "hungary_greenhouse_spring_vanthoor_default": {
+      "forcing": "hungary_greenhouse_spring.csv",
+      "forcing_sha256": "8eddc207d9a220b285a7a5d363937b1a15be00f7105524c583ed3f3499120d18",
+      "label": "[E]"
+    },
+    "hungary_greenhouse_spring_agc_c4": {
+      "forcing": "hungary_greenhouse_spring.csv",
+      "forcing_sha256": "8eddc207d9a220b285a7a5d363937b1a15be00f7105524c583ed3f3499120d18",
+      "label": "[E]"
+    },
+    "hungary_openfield_season_vanthoor_default": {
+      "forcing": "hungary_openfield_season.csv",
+      "forcing_sha256": "8e8126d6d25007f4656f073a353fb00ee366d599d6eea3101e2e73dad792daed",
+      "label": "[E] out-of-domain"
+    }
+  },
+  "note": "forcing files carry source, licence, label and hash in their # header lines"
+}
