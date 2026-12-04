@@ -23,7 +23,7 @@ using cropsim::sim::Json;
 namespace fs = std::filesystem;
 
 struct Args {
-  std::string config, out;
+  std::string config, out, source_commit;
   unsigned workers = 0;
   int max_series = -1;
   bool quiet = false;
@@ -326,6 +326,7 @@ void setup(CLI::App& a) {
   a.add_option("config", args.config)->required();
   a.add_option("--out", args.out)->required();
   a.add_option("--workers", args.workers, "worker threads (capped at 64)");
+  a.add_option("--source-commit", args.source_commit, "git commit of the plant-model source tree, recorded in the manifest");
   a.add_option("--max-series", args.max_series, "debug: run only the first N series");
   a.add_flag("--quiet", args.quiet);
 }
@@ -427,6 +428,7 @@ int dataset(const cropsim::cli::GlobalOptions& global) {
                 {"simulated_data", true},
                 {"config_sha256", cropsim::observe::sha256_hex(doc.dump().data(), doc.dump().size())},
                 {"config", doc},
+                {"generator", {{"source_commit", args.source_commit.empty() ? Json(nullptr) : Json(args.source_commit)}}},
                 {"split_rule", {{"by", "biological seed"}, {"salt", cfg.salt}, {"train", cfg.train}, {"val", cfg.val}, {"test", cfg.test},
                                 {"method", "u = first 32 bits of SHA-256(salt:seed) / 2^32; train if u<train, val if u<train+val, else test"}}},
                 {"sample_count", samples.size()},
