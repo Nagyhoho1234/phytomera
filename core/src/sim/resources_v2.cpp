@@ -29,8 +29,9 @@
 //    (nonstructural_reserve_dry_g; total_dry_matter_g = standing structural DM + free reserve, state.cpp).
 //  - tomato S (v2.2, docs/science/V2_2_SEEDLING_DESIGN.md): leaves are initiated before they are counted and are sinks from
 //    initiation. The Richards rate of a young leaf is evaluated on its lower tail s in [s_init, 1) (domain extension [D]),
-//    the cotyledon area never exceeds the template blade (the excess carbon stays in the free reserve), and the drawn
-//    blade scale equals the exported area (no display clamp).
+//    the cotyledon area never exceeds the template blade (the excess carbon stays in the free reserve), the drawn
+//    blade scale equals the exported area (no display clamp), and the propagule release serves the cotyledon demand
+//    first (fallback F1 [D], epigeal cotyledon expansion is reserve-fed), then the common pool.
 //  - A single-harvest crop stops growing and assimilating after its harvest (season end).
 #include <algorithm>
 #include <array>
@@ -276,11 +277,23 @@ void Simulation::realize_resources_v2(StepDraft& draft, const Json& env, double 
                                  ? param("root_sink_fraction_of_aboveground_vegetative", .15) * (demand[0] + demand[2])
                                  : 0.;
   const double total_demand = demand[0] + demand[1] + demand[2] + root_demand;
-  const double satisfaction = total_demand > 0 ? std::min(1., available / total_demand) : 1.;
+  // v2.2 fallback F1 [D] (tomato S): epigeal cotyledon expansion is reserve-fed, so today's propagule release serves the
+  // cotyledon demand first and only the remainder goes to the common pool (no new number). The root demand keeps its
+  // 0.15 rule on the full aboveground demand.
+  double cot_demand = 0;
+  const bool cotyledon_first = initiation && opt("cotyledon_reserve_first", 0) > 0;
+  if (cotyledon_first)
+    for (const auto& s : sinks)
+      if (d.organs[s.index].type == "cotyledon") cot_demand += s.rate;
+  const double cot_priority = std::min(cot_demand, release);
+  const double pool_demand = total_demand - cot_priority;
+  const double satisfaction = pool_demand > 0 ? std::min(1., (available - cot_priority) / pool_demand) : 1.;
+  const double cot_priority_share = cot_demand > 0 ? cot_priority / cot_demand : 0.;
   double allocated = 0;
   for (const auto& s : sinks) {
     auto& o = d.organs[s.index];
-    double give = satisfaction * (s.group == 3 ? root_demand * s.rate / root_weight_sum : s.rate);
+    const double rate = s.group == 3 ? root_demand * s.rate / root_weight_sum : s.rate;
+    double give = (cotyledon_first && o.type == "cotyledon" ? cot_priority_share + (1 - cot_priority_share) * satisfaction : satisfaction) * rate;
     if (initiation && o.type == "cotyledon") {
       // v2.2 D4: the cotyledon pair never exceeds the template blade; the carbon that would exceed it stays in the free reserve
       const double full_area = std::hypot(o.b.x - o.a.x, o.b.y - o.a.y) * o.width * .65;

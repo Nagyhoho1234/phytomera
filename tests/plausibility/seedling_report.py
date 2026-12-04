@@ -93,17 +93,28 @@ def report(exe: str, paramset: str, temperature: float, par: float) -> dict:
     for label, day in (("270 degCd", emerge + math.ceil(270 / per_day_tt)), ("d14", emerge + 14), ("d21", emerge + 21),
                        ("d30", emerge + 30)):
         rows.append(row(frames[day], label))
-    dm = {}
+    dm, dm_total = {}, {}
+
+    def at_fraction(name: str, day: float) -> float:  # as plausibility_lib.Series.at: linear between daily frames
+        day = min(max(day, 0.0), len(frames) - 1)
+        lo = int(math.floor(day))
+        hi = min(lo + 1, len(frames) - 1)
+        w = day - lo
+        return frames[lo]["metrics"][name] * (1 - w) + frames[hi]["metrics"][name] * w
+
     for tt in (440, 690, 800, 1035):
+        # T3 metric: standing structural dry matter (dry_biomass_g) at the interpolated day emergence + tt / (T - 4)
+        dm[str(tt)] = at_fraction("dry_biomass_g", emerge + tt / per_day_tt)
+        # earlier report metric, kept for comparison: total_dry_matter_g (incl. free reserve) at the day rounded up
         day = min(len(frames) - 1, emerge + math.ceil(tt / per_day_tt))
-        dm[str(tt)] = frames[day]["metrics"]["total_dry_matter_g"]
-    zero = 0
-    for d in range(emerge, len(frames)):
+        dm_total[str(tt)] = frames[day]["metrics"]["total_dry_matter_g"]
+    first_anthesis = next((f["day"] for f in frames if any(e.get("kind") == "anthesis" for e in f["events"])), None)
+    zero = 0  # zero-assimilation days after the emergence day up to first anthesis (the seedling window)
+    for d in range(emerge + 1, first_anthesis if first_anthesis else len(frames)):
         if frames[d]["metrics"]["assimilated_dry_g"] - frames[d - 1]["metrics"]["assimilated_dry_g"] <= 0:
             zero += 1
-    first_anthesis = next((f["day"] for f in frames if any(e.get("kind") == "anthesis" for e in f["events"])), None)
     return {"paramset": paramset, "temperature": temperature, "par": par, "emergence_day": emerge, "rows": rows,
-            "dm_g": dm, "zero_assimilation_days": zero, "stage_at_count": stage_at_count(frames),
+            "dm_g": dm, "dm_total_incl_reserve_g": dm_total, "zero_assimilation_days": zero, "stage_at_count": stage_at_count(frames),
             "first_anthesis_day": first_anthesis, "days_to_first_anthesis_from_sowing": first_anthesis}
 
 
@@ -125,7 +136,7 @@ def main() -> int:
                   f"{x['initiated']} | {x['ge1cm']} | {x['ge5cm']} | {x['counted']} | {x['largest_leaf_cm']:.1f} | "
                   f"{x['true_leaf_cm2']:.1f} | {x['drawn_over_exported']:.6f} | {x['R']:.2f} | {x['reserve_mg']:.1f} | "
                   f"{x['root_shoot']:.3f} | {x['dm_mg']:.1f} |")
-    print("\n| set | T | PAR | DM@440 g | DM@690 g | DM@800 g | DM@1035 g | zero-assimilation days | stage at count | first anthesis day |")
+    print("\n| set | T | PAR | structural DM@440 g (T3 metric) | @690 | @800 | @1035 | zero-assimilation days | stage at count | first anthesis day |")
     print("|---|---|---|---|---|---|---|---|---|---|")
     for r in results:
         d = r["dm_g"]

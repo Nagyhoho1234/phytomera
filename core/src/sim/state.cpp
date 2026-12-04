@@ -70,7 +70,12 @@ Json Simulation::snapshot(int day) const {
   int initiated = 0;
   Json counts = Json::object();
   for (const auto& o : d.organs) {
-    height = std::max(height, std::max(o.a.z, o.b.z));
+    if (initiation && (o.type == "leaf" || o.type == "cotyledon") && !o.counted) {
+      // v2.2 tomato S: an uncounted leaf is drawn at its own growth scale, so its undrawn template tip does not lift the height
+      height = std::max(height, std::max(o.a.z, o.a.z + (o.b.z - o.a.z) * o.growth));
+    } else {
+      height = std::max(height, std::max(o.a.z, o.b.z));
+    }
     counts[o.type] = counts.value(o.type, 0) + 1;
     // Model version 2 reports the intercepting canopy: cotyledons count (the S source already uses them).  Coupled yield
     // runs carry Y's leaf area on cotyledons too (E5), so the reported area is the same number there.

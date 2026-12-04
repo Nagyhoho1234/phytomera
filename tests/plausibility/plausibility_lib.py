@@ -291,7 +291,7 @@ CALIBRATED = {
 # any model change; the review's list for the earlier model (a3e1ce0) is kept in docs/REBASELINE_2026-12.md.
 _DELAY = "anthesis_delay_days [C] (flips when reverted to 25 d)"
 _RAMP = "leaf_rank_first_length_fraction / leaf_rank_full_size_rank [C] (flips when the ramp is off)"
-CALIBRATED_KEYS = {  # regenerated from the probe output (v2.2, 2026-12-04)
+CALIBRATED_KEYS = {  # regenerated from the probe output (tests/plausibility/probe_calibration.py, v2.2 fixes, 2026-12-04)
     "T11-merlice-B": _DELAY + "; " + _RAMP,
     "T3@440-merlice-B": _RAMP,
     "T5max-merlice-B": _DELAY,
@@ -299,7 +299,11 @@ CALIBRATED_KEYS = {  # regenerated from the probe output (v2.2, 2026-12-04)
     "T5min-calypso-S": _DELAY,
     "T5min-calypso_long_cycle-S": _DELAY,
     "T5min-counter-S": _DELAY,
+    "T5min-merlice-S": _DELAY,
     "T5min-rx958_managed_reference-S": _DELAY,
+    "T8b-calypso-S": _DELAY,
+    "T8b-calypso_long_cycle-S": _DELAY,
+    "T8b-rx958_managed_reference-S": _DELAY,
     "T9-rx958_managed_reference-S": _DELAY,
 }
 
@@ -406,7 +410,7 @@ def tomato_checks() -> list[Check]:
                     s = run("tomato", p, "S")
                     return s.at("root_dry", day, "agg") / max(1e-9, s.at("dry_biomass_g", day))
 
-                def root_at_anthesis(p=p):
+                def root_at_anthesis(p=p, root_share=root_share):
                     s = run("tomato", p, "S")
                     return root_share(s.first_event_day("anthesis") or 60)
 
@@ -414,7 +418,7 @@ def tomato_checks() -> list[Check]:
                     "tomato-072 p115, p134: 13%; tomato-056 p16", (0.05, 0.20), p, v, root_at_anthesis, "-", "S")
                 add("T8b", "Root share of standing dry matter after first harvest",
                     "tomato-072 p115, p134: 4%; tomato-056 p16: ~6%", (0.02, 0.10), p, v,
-                    lambda p=p: root_share(_first_harvest_day(run("tomato", p, "S")) + 14), "-", "S")
+                    lambda p=p, root_share=root_share: root_share(_first_harvest_day(run("tomato", p, "S")) + 14), "-", "S")
 
                 def fruit_share(p=p):
                     s = run("tomato", p, "S")

@@ -435,6 +435,11 @@ phenology:
       unit: d
       conf: E
       note: "Reference days (at the reference temperature, converted to thermal time) over which a cotyledon expands from its initial 20% to its full template blade (2 x 2.5 x 1.2 cm x 0.65 = 3.9 cm2 for the pair); the cotyledon sink ends with the expansion [E]. No tomato cotyledon mass, area or lifespan is mapped [?]: A2-006 p20 (evidence brief, adoption check pending) shows 0.91-2.17 cm2 projected canopy at cotyledon unfolding. v2.2 (S): the cotyledon area never exceeds the template blade; carbon beyond it stays in the free reserve [D]. Value unchanged from the version 2 default"
+    cotyledon_reserve_first:
+      v: 1
+      unit: "1"
+      conf: D
+      note: "Switch (1 = on; absent = version 2 behaviour). Tomato S only, fallback F1 of docs/science/V2_2_SEEDLING_DESIGN.md section 6, adopted after its pre-registered trigger fired (cotyledon pair 0.88 cm2 at 20 degC, PAR 6, below the 0.9 cm2 trigger; independent review V2_2_REVIEW.md section 1). Tomato cotyledons are epigeal and their expansion is fed by the seed reserve, so the day's propagule release (propagule_release_rate_per_day x seed pool) serves the cotyledon sink first and only the remainder joins the common pool (free reserve + assimilation) shared by all sinks, including the unmet part of the cotyledon sink [D, physiological reasoning; no new number, no fitted constant]. The root sink keeps its 0.15 rule on the full aboveground demand. Consequence: the root:shoot share needs about 3 more days to reach 0.10 after emergence. The area bound at the template blade is unchanged"
     internode_elongation_klen:
       v: 0.02
       unit: per_degC_day
