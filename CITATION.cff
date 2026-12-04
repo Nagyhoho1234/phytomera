@@ -8,6 +8,14 @@ authors:
   - family-names: "Fehér"
     given-names: "Zsolt Zoltán"
     orcid: "https://orcid.org/0009-0007-6659-4197"
+doi: "10.5281/zenodo.24813941"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24813941"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24813942"
+    description: "Version 1.0.0"
 repository-code: "https://github.com/Nagyhoho1234/phytomera"
 keywords:
   - functional-structural plant model

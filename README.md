@@ -1,5 +1,9 @@
 # CropSim software
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24813941.svg)](https://doi.org/10.5281/zenodo.24813941)
+
+Repository: https://github.com/Nagyhoho1234/phytomera. Cite the concept DOI [10.5281/zenodo.24813941](https://doi.org/10.5281/zenodo.24813941) (all versions) or the 1.0.0 version DOI [10.5281/zenodo.24813942](https://doi.org/10.5281/zenodo.24813942); see `CITATION.cff`.
+
 C++20 simulation core, C ABI DLL (`cropsim_native.dll`), CLI (`cropsim.exe`), Unity 6 front end, Python tools.
 Architecture: `SOFTWARE_DESIGN.md`; work packages: `WORK_PACKAGES.md`; decisions: `DECISIONS.md`.
 
