@@ -1,11 +1,11 @@
-<#
+﻿<#
 Builds the single CropSim release ZIP from a finished Windows player directory (B4).
 
   ./scripts/package_release.ps1 -PlayerDirectory E:\cropsim\out\players\release-il2cpp -OutputZip E:\cropsim\out\release\CropSim-1.0.0-win64.zip
 
 The ZIP holds: the player (no Unity back-up / Burst debug folders), the LGPL ffmpeg used for off-screen video encoding in
 `ffmpeg\` (the app looks there when CROPSIM_FFMPEG is unset), README_FIRST.txt (EN + HU), Install-CropSim.ps1 (optional
-per-user install with a Start Menu shortcut), VERSION.txt and SHA256SUMS.txt over every file. The ZIP also runs unpacked
+per-user install with a Start Menu shortcut), VERSION.txt, SHA256SUMS.txt over every file, and the licence set (LICENSE, NOTICE, THIRD_PARTY.md, LICENSES\, ffmpeg\SOURCE.txt, UNITY_NOTICE.txt). The ZIP also runs unpacked
 anywhere; nothing is written outside the folder except per-user logs and the first-run flag in the Unity persistent data path.
 No machine-wide settings are touched. Run the G1 acceptance demo on the result with scripts/unity/g1_demo.ps1 -Zip <zip>.
 #>
@@ -39,7 +39,21 @@ Get-ChildItem -LiteralPath $FfmpegBin -Filter *.dll | Copy-Item -Destination $ff
 $ffLicense = Join-Path (Split-Path -Parent $FfmpegBin) 'LICENSE.txt'
 if (Test-Path -LiteralPath $ffLicense) { Copy-Item -LiteralPath $ffLicense -Destination (Join-Path $ffDest 'LICENSE.txt') }
 
+# Licence files (Apache-2.0 code, CC BY 4.0 data/docs, third-party texts), ffmpeg source pointer, Unity notice.
+$repoRoot = Split-Path -Parent $PSScriptRoot
+foreach ($f in 'LICENSE', 'NOTICE', 'THIRD_PARTY.md') {
+  $src = Join-Path $repoRoot $f
+  if (-not (Test-Path -LiteralPath $src)) { throw "Licence file missing: $src" }
+  Copy-Item -LiteralPath $src -Destination $root
+}
+$licSrc = Join-Path $repoRoot 'LICENSES'
+if (-not (Test-Path -LiteralPath $licSrc)) { throw "LICENSES folder missing: $licSrc" }
+Copy-Item -LiteralPath $licSrc -Destination (Join-Path $root 'LICENSES') -Recurse
+if (-not (Test-Path -LiteralPath (Join-Path $ffDest 'LICENSE.txt'))) { Copy-Item -LiteralPath (Join-Path $licSrc 'ffmpeg-LGPL-3.0.txt') -Destination (Join-Path $ffDest 'LICENSE.txt') }
 $utf8 = [Text.UTF8Encoding]::new($true)
+[IO.File]::WriteAllText((Join-Path $ffDest 'SOURCE.txt'), "FFmpeg 8.1.4 LGPL shared build, unmodified, shipped as a separate executable with its DLLs.`r`nLicence: LGPL-3.0, see LICENSE.txt in this folder.`r`nCorresponding source: https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz (https://ffmpeg.org/download.html).`r`nYou may replace these files with your own build; set CROPSIM_FFMPEG to point to it.`r`n", $utf8)
+[IO.File]::WriteAllText((Join-Path $root 'UNITY_NOTICE.txt'), "CropSim player: built with Unity 6000.3.28f1 (Personal licence).`r`nThe Unity runtime, engine libraries and Unity packages in this player are proprietary software of Unity Technologies, used under Unity's terms (https://unity.com/legal). They are not covered by CropSim's Apache-2.0 licence.`r`nCropSim's own code: Apache-2.0 (LICENSE). Third-party components: THIRD_PARTY.md.`r`nCopyright 2026 Fehér Zsolt Zoltán.`r`n", $utf8)
+
 [IO.File]::WriteAllText((Join-Path $root 'VERSION.txt'), "CropSim $Version`r`nPackaged $([DateTime]::UtcNow.ToString('o'))`r`n", $utf8)
 $readme = @"
 CropSim $Version - virtual crop plant growth simulator (Windows 10/11, 64-bit)
@@ -68,6 +82,10 @@ What the numbers are
 Unattended use (batch)
   CropSim.exe -batchmode -selftest -lesson yield-season -language hu -output <folder>
   See docs\SINGLE_PLANT_GUIDE.md in the source repository for every switch. Logs: pass -logFile <file>.
+
+Licence
+  CropSim code: Apache-2.0 (LICENSE); dataset, documentation, figures: CC BY 4.0. Third-party licences: THIRD_PARTY.md and LICENSES\.
+  Copyright 2026 Fehér Zsolt Zoltán. Unity runtime: Unity's terms (UNITY_NOTICE.txt). ffmpeg: LGPL (ffmpeg\LICENSE.txt, SOURCE.txt).
 
 Integrity
   SHA256SUMS.txt lists every file in this package.

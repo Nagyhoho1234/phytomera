@@ -249,6 +249,8 @@ SeriesResult run_series(const Config& cfg, const Series& s, const fs::path& out)
                    {"stage", d.stage}};
         Json sample{{"id", id},
                     {"simulated_data", true},
+                {"license", "CC-BY-4.0"},
+                {"copyright", "Copyright 2026 Fehér Zsolt Zoltán"},
                     {"split", s.split},
                     {"crop", s.crop->id},
                     {"variant", s.variant},
