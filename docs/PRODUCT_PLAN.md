@@ -80,7 +80,10 @@ Owns: `core/models/yield/**`, `data/params/yield/**`, `research/yield/**`, `exam
 - C3 Couple Y → architecture: Y supplies daily dry-matter partitioning and fruit growth; the plant's trusses/fruit
   sizes in the 3D view follow it (flower/yield anchors preserved).
 - C4 Calibrate on part of the public tomato data, test on the rest; scenario library with real weather (greenhouse
-  climate + Hungarian field season). Potato/maize Y (e.g. LINTUL/SUBSTOR-type, CERES/Hybrid-Maize-type) after tomato.
+  climate + Hungarian field season).
+- C5 Potato and maize yield-model choice memo (Opus), same rigour as C1.
+- C6 Implement, verify and couple potato/maize Y to their architectures (tubers on stolon tips; ear ~5 leaves below
+  tassel); calibrate/test on public field data with Hungarian weather scenarios.
 - **Accept:** published-curve reproduction within stated tolerance; held-out error reported; Y selectable in app.
 
 ### Track D — Methods paper (writing; uses q1-* workflow)
@@ -90,8 +93,19 @@ Owns: `paper/**` (new, outside the software repo or as `software/paper/`).
 - D3 Full draft → q1 integrity gates → submission package.
 - **Accept:** draft passes citation/placeholder/statistics gates with all numbers traceable to artifacts.
 
+### Track E — Baseline model plausibility (added 2026-12-04)
+Owns: `core/src/sim/*_v2*`, crop templates under `data/`, `tests/plausibility/**`, `examples/plausibility/**`.
+Source: `docs/science/BASELINE_MODEL_AUDIT.md` (S budget, seedling/internode growth, potato axis, leaf lifespan).
+- E1 Sourced plausibility benchmarks as automated tests, each tagged independent / in-sample / calibrated.
+- E2 Reduced dry-matter model S v2 as a genuine source/sink model (v1 kept for old runs).
+- E3 Architecture growth fixes (gradual elongation, first-leaf lag, potato sympodia, thermal-time leaf lifespan).
+- E4 Deliberate re-baseline with change log; dataset, lessons and packages regenerated.
+- E5 Reconcile Y leaf area (LAI-based) with displayed architecture leaf area.
+- **Accept:** independent benchmark count reported first; no tuned value presented as sourced; two independent reviews.
+
 ### Dependencies
 A, C, D1 start immediately and independently. B1–B2 start immediately; B3 consumes C3. D2 consumes A3/A4/C2/C4.
+E gates G1/G2 (app and dataset must use the fixed models). C5 → C6; E4 → C6, E5.
 Unity builds: only Track B. Native heavy builds: at most one per track, ≤4 compile threads each.
 
 ## 4. Product acceptance (what "done" means for 1.0)
