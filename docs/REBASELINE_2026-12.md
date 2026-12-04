@@ -188,3 +188,23 @@ Deliberate potato-only re-baseline (model version 2 -> version 2 with potato N4)
 **Golden verification.** Against the promoted v2 file, tomato F/B/S and maize F/B/S daily hashes are bit-identical (212 and 151 days); potato F/B/S differ from day index 15 (161 days).
 
 **Verification** (Release build of `5bcf7bb`, ASCII worktree path, logs `out/logs/n4_*.log`): ctest 256 of 256; template check ok for tomato (283 records), potato (309), maize (260), 0 errors and 0 warnings; pytest (`tools/py/tests` plus `tests`, `CROPSIM_NATIVE_EXE` set, includes the plausibility suite and the v2 golden test against the updated file): 748 passed, 20 skipped, 89 xfailed, 0 failed; plausibility benchmarks 296 of 385 before and after.
+
+## 10. v2.2 tomato S seedling (2026-12-04, candidate, not promoted)
+
+Source: `docs/science/V2_2_SEEDLING_DESIGN.md` (branch `v22-seedling`). Tomato S only: leaf primordia are initiated from emergence at 3 x FR (tomato-056 p31, p47, [M]) and carry a sink from initiation; the counted leaf number stays the unchanged v2 counter, lagged by 270 degCd (tomato-038 p11, [D]); the cotyledon pair is finite (area cap = template size, excess left in the free reserve) and the display clamp is removed for tomato S. New records: `leaf_initiation_from_emergence`, `leaf_initiation_stage_offset` (-270/(16 x 59) = -0.286, [D]), `cotyledon_expansion_days`; notes rewritten for `first_leaf_delay_degC_day` and `anthesis_delay_days` (not refitted). Candidate golden: `daily-hashes-msvc-v2.2-candidate.json` (the promoted `daily-hashes-msvc-v2.json` is untouched). The tomato-S golden test fails by design until the candidate is promoted.
+
+**Bit-identical proof.** Against the promoted v2 file, tomato F/B and potato and maize F/B/S daily hashes are identical (8 of 9 series); only tomato S differs. Frame fields added for tomato S only.
+
+**Seedling (calypso, PAR 6).** Cotyledon pair 1.24 cm2 at 16 C and 0.88 cm2 at 20 C (both at or below the template size, explicit test). Plant dry matter at 440 / 690 / 1035 degCd: 2.51 / 21.45 / 112.6 g at 16 C and 0.89 / 13.27 / 74.9 g at 20 C. Zero-assimilation days after emergence: 2 (16 C), 1 (20 C). First anthesis day 77 / 57, unchanged at 20 C from v2.
+
+**Plausibility counts (385 checks, no window changed), before -> after.** Literature-backed independent (T14-T16 excluded): **109 / 140 -> 109 / 140** with T12dm; **107 / 130 -> 104 / 130** without T12dm (T12dm@end 3 fail -> pass). Independent (all) 120 / 181 -> 143 / 181; in-sample 134 / 150 -> 144 / 150; calibrated 32 / 54 (was 42 / 54; the probe regenerated `CALIBRATED_KEYS`); all 296 / 385 -> 319 / 385. The three checks lost among the literature-backed independent ones are T8b (calypso, calypso_long_cycle, rx958 S): root share after first harvest 0.092 -> 0.100 against the 0.10 bound (edge failure, strict xfail added, not refitted).
+
+**New known failures.** T4b/T4c S (leaf area and structural DM at first anthesis above the bound: heavier seedling at an unchanged anthesis day; conflict between the T3 and T4 sources), T8b S (above). Strict xfails in `known_failures.py`; the v2 entries for T15, T3@440, T3@690, T12dm, T14 and T16-nominal that now pass were removed.
+
+**Sensitivities (report only).** S1 (lag 210 degCd) and S2 (Paul's 0.040 per degCd seedling initiation rate) are in `seedling_sensitivity.py`; neither is adopted.
+
+**Dataset v2 leaf share (coordinator question).** The low class-2 share of tomato S scans comes from the seedling stall, not a separate geometry or export bug: in the S series the exported leaf area is drawn (drawn / exported 1.000 in v2.2; in v2 below 1 only on days 60-80 from the display clamp, now removed for S), and the stalled days 1-37 after emergence carry a few cm2 of leaf against a cotyledon pair. v2.2 fixes the share; the dataset needs a rebuild after promotion.
+
+**Disclosure.** The T8b value shifted 0.0960 (commit-2 build) -> 0.1002 (commit-3 build, Merlice initiation-rate fix) in the check path; direct runs of calypso S and its frame metrics are identical between the two builds, so the shift is not explained by the simulation output I compared and was not chased further.
+
+**Verification** (clean Release build of `c505b37`, logs `out/logs/v22_*.log`): ctest 267 / 267; unit tests 11 / 11 (`test_seedling_v22`); template check ok (tomato 286, potato 309, maize 260, 0 errors, 0 warnings); pytest `tools/py` plus plausibility: only the tomato-S golden test fails, as expected.

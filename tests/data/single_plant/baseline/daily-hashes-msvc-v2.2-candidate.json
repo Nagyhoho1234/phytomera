@@ -4,7 +4,7 @@
     "build_type": "Release",
     "compiler": "msvc 19.51.36263.0",
     "core_version": "0.1.0",
-    "git_hash": "942af94556c2",
+    "git_hash": "c505b3718d99",
     "git_dirty": false,
     "toolchain": "msvc"
   },

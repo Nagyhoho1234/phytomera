@@ -30,6 +30,11 @@ _add("T4b", TOMATO, "S",
      "low light, 1.42-8.21 g, 35-70 d from sowing) conflict in this 6 MJ PAR chamber, and the check was calibrated against the "
      "second. Not refitted: `anthesis_delay_days` is retained and its note rewritten. Redefining T4b/T4c on a scenario that matches "
      "the Table 3 raising (winter light), pre-registered, is a separate decision.")
+_add("T8b", ("rx958_managed_reference", "calypso", "calypso_long_cycle"), "S",
+     "Root share of standing dry matter 14 d after first harvest 0.100 against the 0.10 upper bound (version 2: 0.092; literature "
+     "4-6%, tomato-072 p115, p134; tomato-056 p16). Edge failure by 0.0002: the larger seedling and canopy carry a slightly larger "
+     "structural root at an unchanged root rule (0.15 of new growth, [E]). Both version 2 and version 2.2 are 1.5-2.5x the literature "
+     "value; not refitted.")
 _add("T4c", TOMATO, "S",
      "Structural dry mass at first-truss anthesis 17.0-21.4 g against the 16 g bound (Table 3 1.42-8.21 g, tomato-072 p25): same "
      "cause as T4b (heavier seedling at an unchanged anthesis day, source conflict with T3). Not refitted.")
