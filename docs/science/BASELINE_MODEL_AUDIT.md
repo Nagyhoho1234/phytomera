@@ -1,5 +1,10 @@
 # Baseline single-plant model plausibility audit (F/B/S, tomato, maize, potato)
 
+> Status 2026-12-04 (track E): the fix plan was implemented as model version 2 (version 1 stays frozen). The plausibility suite
+> `tests/plausibility` (ctest label `plausibility`) passes with 346 of 385 benchmarks met on version 2 (version 1: 136) and 39
+> documented exceptions in `tests/plausibility/known_failures.py`. Before/after report: `examples/plausibility/report/index.html`.
+> Re-baseline candidates and the list of changed series: `docs/REBASELINE_2026-12.md`.
+
 Audit date 2026-12-04, repository `main` at `b726a70`. Diagnosis and fix plan only; no model code or parameter was changed. Pages are one-based physical PDF pages from `literature/maps/<id>.md`, `literature/PARAMETER_TABLE.csv` and `literature/addendum/`. Provenance flags follow the project rule: **[M]** mapped, **[E]** estimate, **[D]** design/derived, **[?]** unknown. Pheno4D and TomatoWUR are held out. They appear below only as a symptom and must never be used for fitting.
 
 ## 1. Method

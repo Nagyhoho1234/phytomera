@@ -1,0 +1,224 @@
+"""Build examples/plausibility/report/index.html (before/after plausibility report, track E).
+
+Usage: python -I -X utf8 build_report.py <before.json> <after.json> <series_before_dir> <series_after_dir> [out.html]
+Inputs come from tests/plausibility/run_benchmarks.py (before = model version 1, after = version 2, --series-dir).
+Pure standard library; the page is static HTML with inline SVG.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / "tests" / "plausibility"))
+from known_failures import KNOWN_FAILURES  # noqa: E402
+
+BEFORE_C, AFTER_C, B_C, REF_C = "#8a8f98", "#1f6fb5", "#d9822b", "#2a9d5b"
+CROPS = (("tomato", "calypso", "Tomato (calypso)"), ("maize", "modern_hybrid", "Maize (modern_hybrid)"),
+         ("potato", "bintje", "Potato (bintje)"))
+
+
+def load_series(directory: Path, crop, paramset, variant, t=20, p=6, w=1, n=1):
+    name = f"{crop}_{paramset}_{variant}_T{t:g}_P{p:g}_W{w:g}_N{n:g}.json"
+    path = directory / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def svg_chart(title, xlabel, ylabel, lines, width=420, height=250, points=(), xmax=None):
+    """lines: [(label, color, dash, xs, ys)], points: [(x, y, color, label)] reference markers."""
+    left, right, top, bottom = 52, 10, 26, 40
+    xs_all = [x for _, _, _, xs, _ in lines for x in xs] + [x for x, *_ in points]
+    ys_all = [y for _, _, _, _, ys in lines for y in ys] + [y for _, y, *_ in points]
+    x1 = xmax or max(xs_all or [1])
+    y1 = max(ys_all or [1]) * 1.05 or 1
+    sx = lambda x: left + (width - left - right) * x / x1  # noqa: E731
+    sy = lambda y: height - bottom - (height - top - bottom) * y / y1  # noqa: E731
+    out = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(title)}" class="chart">',
+           f'<text x="{left}" y="16" class="ct">{html.escape(title)}</text>']
+    for i in range(5):
+        v = y1 * i / 4
+        out.append(f'<line x1="{left}" x2="{width - right}" y1="{sy(v):.1f}" y2="{sy(v):.1f}" class="grid"/>'
+                   f'<text x="{left - 5}" y="{sy(v) + 4:.1f}" class="tick" text-anchor="end">{v:.3g}</text>')
+    for i in range(5):
+        v = x1 * i / 4
+        out.append(f'<text x="{sx(v):.1f}" y="{height - bottom + 15}" class="tick" text-anchor="middle">{v:.0f}</text>')
+    out.append(f'<text x="{(left + width - right) / 2:.0f}" y="{height - 6}" class="axl" text-anchor="middle">{html.escape(xlabel)}</text>')
+    out.append(f'<text x="12" y="{(top + height - bottom) / 2:.0f}" class="axl" text-anchor="middle" '
+               f'transform="rotate(-90 12 {(top + height - bottom) / 2:.0f})">{html.escape(ylabel)}</text>')
+    for label, color, dash, xs, ys in lines:
+        d = " ".join(f"{'M' if i == 0 else 'L'}{sx(x):.1f},{sy(y):.1f}" for i, (x, y) in enumerate(zip(xs, ys)))
+        out.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2"{f" stroke-dasharray={dash!r}".replace(chr(39), chr(34)) if dash else ""}/>')
+    for x, y, color, label in points:
+        out.append(f'<circle cx="{sx(x):.1f}" cy="{sy(y):.1f}" r="4.5" fill="{color}" stroke="#fff"><title>{html.escape(label)}</title></circle>')
+    lx = left + 8
+    for i, (label, color, dash, *_rest) in enumerate(lines):
+        out.append(f'<line x1="{lx}" x2="{lx + 16}" y1="{top + 6 + 13 * i}" y2="{top + 6 + 13 * i}" stroke="{color}" stroke-width="2"'
+                   f'{" stroke-dasharray=" + chr(34) + dash + chr(34) if dash else ""}/>'
+                   f'<text x="{lx + 21}" y="{top + 10 + 13 * i}" class="leg">{html.escape(label)}</text>')
+    if points:
+        out.append(f'<circle cx="{lx + 8}" cy="{top + 6 + 13 * len(lines)}" r="4" fill="{points[0][2]}"/>'
+                   f'<text x="{lx + 21}" y="{top + 10 + 13 * len(lines)}" class="leg">{html.escape(points[0][3].split(":")[0])}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def series_xy(s, key, scale=1.0, agg=False):
+    src = s["agg" if agg else "m"][key]
+    return list(range(len(src))), [v * scale for v in src]
+
+
+def crop_charts(before_dir, after_dir):
+    parts = []
+    for crop, paramset, title in CROPS:
+        b = load_series(before_dir, crop, paramset, "S")
+        a = load_series(after_dir, crop, paramset, "S")
+        ab = load_series(after_dir, crop, paramset, "B")
+        bb = load_series(before_dir, crop, paramset, "B")
+        charts = []
+        for key, label, scale, agg in (("height_m", "Plant height (m)", 1, False),
+                                       ("live_leaf_area", "Live leaf area (m2/plant)", 1, True),
+                                       ("dry_biomass_g", "Standing dry mass (g/plant)", 1, False)):
+            lines = []
+            for name, s, color, dash in (("v1 S", b, BEFORE_C, "5 3"), ("v2 S", a, AFTER_C, None)):
+                if s:
+                    xs, ys = series_xy(s, key, scale, agg)
+                    lines.append((name, color, dash, xs, ys))
+            if key != "dry_biomass_g":
+                for name, s, color, dash in (("v1 B", bb, "#b9bec6", "2 3"), ("v2 B", ab, B_C, None)):
+                    if s:
+                        xs, ys = series_xy(s, key, scale, agg)
+                        lines.append((name, color, dash, xs, ys))
+            charts.append(svg_chart(f"{title}: {label}", "day", label, lines))
+        parts.append(f'<h3>{html.escape(title)}</h3><div class="row">{"".join(charts)}</div>')
+    return "".join(parts)
+
+
+def merlice_chart(before_dir, after_dir):
+    reference = [(440, 13), (560, 27.5), (1035, 110)]  # tomato-038 p11 Fig. 6: height (cm) at thermal time since emergence
+    lines = []
+    for name, directory, variant, color, dash in (("v1 B", before_dir, "B", BEFORE_C, "5 3"), ("v2 B", after_dir, "B", AFTER_C, None),
+                                                  ("v2 S", after_dir, "S", B_C, "2 3")):
+        s = load_series(directory, "tomato", "merlice", variant)
+        if not s:
+            continue
+        emerge = s["emergence_day"]
+        xs, ys = [], []
+        for d, h in enumerate(s["m"]["height_m"]):
+            tt = (d - emerge) * 16  # 20 C constant, base 4 C
+            if 0 <= tt <= 1200:
+                xs.append(tt)
+                ys.append(100 * h)
+        lines.append((name, color, dash, xs, ys))
+    points = [(x, y, REF_C, f"Merlice reference (tomato-038 p11 Fig. 6, raster read +-15 degCd): {y} cm at {x} degCd") for x, y in reference]
+    return svg_chart("Tomato Merlice: height vs thermal time (cm)", "thermal time since emergence (degCd, base 4 C)", "height (cm)",
+                     lines, width=560, height=300, points=points, xmax=1200)
+
+
+def light_charts(before_dir, after_dir):
+    parts = []
+    for paramset in ("calypso", "merlice"):
+        for key, label, agg in (("dry_biomass_g", "Total dry matter (g/plant)", False), ("live_leaf_area", "Live leaf area (m2/plant)", True)):
+            lines = []
+            for name, directory, par, color, dash in (("v1 PAR 6", before_dir, 6, BEFORE_C, "5 3"), ("v1 PAR 3", before_dir, 3, "#b9bec6", "2 3"),
+                                                      ("v2 PAR 6", after_dir, 6, AFTER_C, None), ("v2 PAR 3", after_dir, 3, B_C, None)):
+                s = load_series(directory, "tomato", paramset, "S", p=par)
+                if s:
+                    if key == "dry_biomass_g":  # produced dry matter: standing + harvest + removed
+                        ys = [x + y + z for x, y, z in zip(s["m"]["dry_biomass_g"], s["m"]["harvest_dry_g"], s["m"]["removed_dry_g"])]
+                        xs = list(range(len(ys)))
+                    else:
+                        xs, ys = series_xy(s, key, 1, agg)
+                    lines.append((name, color, dash, xs, ys))
+            parts.append(svg_chart(f"Tomato {paramset} S, halved light: {label}", "day", label, lines, width=420, height=260))
+    return '<div class="row">' + "".join(parts) + "</div>"
+
+
+def summary_table(before, after):
+    def counts(results):
+        c, t = Counter(), Counter()
+        for r in results:
+            t[(r["crop"], r["variant"])] += 1
+            c[(r["crop"], r["variant"])] += r["pass"]
+        return c, t
+
+    cb, tb = counts(before)
+    ca, ta = counts(after)
+    rows = []
+    for crop in ("tomato", "maize", "potato"):
+        for v in ("F", "B", "S"):
+            k = (crop, v)
+            rows.append(f"<tr><td>{crop}</td><td>{v}</td><td>{cb[k]} / {tb[k]}</td><td>{ca[k]} / {ta[k]}</td></tr>")
+    rows.append(f"<tr class='tot'><td colspan='2'>all</td><td>{sum(r['pass'] for r in before)} / {len(before)}</td>"
+                f"<td>{sum(r['pass'] for r in after)} / {len(after)}</td></tr>")
+    return ("<table><thead><tr><th>crop</th><th>variant</th><th>v1 (main 5a9bcdf)</th><th>v2 (this branch)</th></tr></thead><tbody>"
+            + "".join(rows) + "</tbody></table>")
+
+
+def benchmark_table(before, after):
+    by_id_b, by_id_a = defaultdict(list), defaultdict(list)
+    for r in before:
+        by_id_b[r["id"]].append(r)
+    for r in after:
+        by_id_a[r["id"]].append(r)
+    rows = []
+    for bid, rs in by_id_a.items():
+        rb = by_id_b.get(bid, [])
+        pb, pa = sum(r["pass"] for r in rb), sum(r["pass"] for r in rs)
+        fails = [r for r in rs if not r["pass"]]
+        just = "; ".join(sorted({KNOWN_FAILURES.get(r["key"], "UNJUSTIFIED") for r in fails}))
+        cls = "ok" if not fails else "warn"
+        rows.append(f"<tr class='{cls}'><td>{html.escape(bid)}</td><td>{html.escape(rs[0]['quantity'])}</td>"
+                    f"<td>{html.escape(str(rs[0]['window']))}</td><td>{pb} / {len(rb)}</td><td>{pa} / {len(rs)}</td>"
+                    f"<td class='just'>{html.escape(just) if fails else ''}</td></tr>")
+    return ("<table class='bench'><thead><tr><th>id</th><th>quantity</th><th>window</th><th>v1 pass</th><th>v2 pass</th>"
+            "<th>justified remaining failures</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
+
+
+CSS = """
+body{font:14px/1.45 system-ui,Segoe UI,sans-serif;margin:24px auto;max-width:1320px;padding:0 16px;color:#1b1f24}
+h1{font-size:22px}h2{margin-top:32px;border-bottom:1px solid #d0d4da;padding-bottom:4px}h3{margin:18px 0 6px}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #d0d4da;padding:3px 8px;text-align:left;vertical-align:top}
+th{background:#f1f3f6}tr.tot td{font-weight:600;background:#f7f8fa}tr.warn td{background:#fff8ec}.just{font-size:12px;max-width:640px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.chart{width:420px;max-width:100%;background:#fff;border:1px solid #e3e6ea}
+.chart .ct{font-size:12px;font-weight:600}.chart .grid{stroke:#e8ebef}.chart .tick{font-size:10px;fill:#555}
+.chart .axl{font-size:10px;fill:#333}.chart .leg{font-size:10px;fill:#333}.note{color:#555;max-width:900px}
+"""
+
+
+def main() -> int:
+    before = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    after = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+    before_dir, after_dir = Path(sys.argv[3]), Path(sys.argv[4])
+    out = Path(sys.argv[5]) if len(sys.argv) > 5 else HERE / "index.html"
+    unjustified = [r["key"] for r in after if not r["pass"] and r["key"] not in KNOWN_FAILURES]
+    page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CropSim baseline plausibility: before / after (track E)</title>
+<style>{CSS}</style></head><body>
+<h1>CropSim baseline F/B/S plausibility: model version 1 vs version 2</h1>
+<p class="note">Benchmarks: <code>tests/plausibility</code> (spec: <code>docs/science/BASELINE_MODEL_AUDIT.md</code> section 7). Version 1 is the frozen
+legacy model on main 5a9bcdf; version 2 adds the reduced-dm S v2 budget and the thermal-time architecture. Provenance of every window is in the
+table; every remaining v2 failure carries a written justification (<code>tests/plausibility/known_failures.py</code>).
+Unjustified failures: <b>{len(unjustified)}</b>.</p>
+<h2>1. Pass counts</h2>{summary_table(before, after)}
+<h2>2. Trajectories (nominal 20 C, PAR 6 MJ/day)</h2>
+<p class="note">Grey = version 1, blue = version 2 reduced-dm (S), orange = version 2 botanical (B); light grey dotted = version 1 B.</p>
+{crop_charts(before_dir, after_dir)}
+<h2>3. Seedling height versus the Merlice trajectory</h2>
+<p class="note">Reference points: tomato-038 p11 Fig. 6 (raster read, +-15 degCd): 13, 27.5 and 110 cm at 440, 560 and 1035 degCd after emergence.</p>
+{merlice_chart(before_dir, after_dir)}
+<h2>4. Half-light response (PAR 3 versus PAR 6 MJ/day)</h2>
+<p class="note">Target (tomato-018 p4 Table 2, TOMSIM elasticities): total dry matter ratio 0.40-0.75 and leaf area ratio 0.35-0.85.
+Version 1 gave 0.010 for both. Dry matter is standing + harvested + removed.</p>
+{light_charts(before_dir, after_dir)}
+<h2>5. All benchmarks</h2>{benchmark_table(before, after)}
+</body></html>"""
+    out.write_text(page, encoding="utf-8")
+    print(f"wrote {out} ({len(page) // 1024} KiB), unjustified failures: {len(unjustified)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
