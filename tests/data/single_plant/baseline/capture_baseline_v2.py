@@ -1,7 +1,7 @@
-"""Capture model-version-2 daily-hash CANDIDATES (track E re-baseline proposal; not an approved golden file).
+"""Capture the approved model-version-2 daily-hash golden file (track E4 re-baseline, 2026-12-04).
 
-Writes ``daily-hashes-msvc-v2-candidate.json`` beside the approved version-1 file, which it never touches. Approval is a
-separate step (docs/REBASELINE_2026-12.md). Usage: python -I capture_baseline_v2_candidate.py <cropsim.exe>
+Writes ``daily-hashes-msvc-v2.json`` beside the approved version-1 file, which it never touches. Version 2 was approved in E4; rerunning this script is a deliberate re-baseline (log it in
+docs/REBASELINE_2026-12.md). Usage: python -I capture_baseline_v2.py <cropsim.exe>
 """
 
 import argparse
@@ -30,7 +30,7 @@ def invoke(executable, *args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("native", type=Path)
-    parser.add_argument("--output", type=Path, default=HERE / "daily-hashes-msvc-v2-candidate.json")
+    parser.add_argument("--output", type=Path, default=HERE / "daily-hashes-msvc-v2.json")
     args = parser.parse_args()
     executable = args.native.resolve(strict=True)
     version = json.loads(invoke(executable, "version", "--json"))
@@ -53,7 +53,7 @@ def main():
                 })
                 print(f"{crop}/{named_set}/{variant}: {result['last_day']} days")
     software = {key: version.get(key) for key in ("abi", "build_type", "compiler", "core_version", "git_hash", "git_dirty", "toolchain")}
-    args.output.write_text(json.dumps({"software": software, "status": "candidate, not approved", "cases": cases}, indent=2) + "\n",
+    args.output.write_text(json.dumps({"software": software, "status": "approved 2026-12-04 (track E4 re-baseline, model version 2)", "cases": cases}, indent=2) + "\n",
                            encoding="utf-8")
 
 

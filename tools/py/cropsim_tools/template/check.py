@@ -639,11 +639,17 @@ def check_data(data: Any, *, kind: str = "template", file: str = "<memory>", reg
         report.error("TYPE", "", "top level must be a mapping")
         return report
     used: set[str] = set()
+    used_v2_block: set[str] = set()
     skip: list[str] = []
 
     # record-level rules first: their messages are clearer than the schema's oneOf errors
     for rec in iter_records(data):
-        check_record(rec, report, registry, used)
+        # Model version 2 records (E4 re-baseline) are registered in sources.yaml, but are not added to the template's
+        # `sources` list: that list is part of the version 1 template hash, which stays frozen for old runs.
+        in_v2_block = rec.dotted.startswith("phenology.simulation_v2.")
+        check_record(rec, report, registry, used_v2_block if in_v2_block else used)
+    used_base = set(used)
+    used |= used_v2_block
 
     if kind == "template":
         check_positions(data, report)
@@ -658,7 +664,7 @@ def check_data(data: Any, *, kind: str = "template", file: str = "<memory>", reg
         check_model_variants(data, report)
         listed = data.get("sources")
         if isinstance(listed, list):
-            for s in sorted(used - set(listed)):
+            for s in sorted(used_base - set(listed)):
                 report.error("SOURCES_LIST", "/sources", f"source {s!r} is used but missing from the template's sources list")
             for s in sorted(set(listed) - used):
                 report.warn("SOURCES_UNUSED", "/sources", f"source {s!r} is listed but not used")

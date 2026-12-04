@@ -27,7 +27,7 @@ namespace CropSim.Core
             // lesson run labels
             ["Warmer, 24 °C"] = "Melegebb, 24 °C", ["Cooler, 16 °C"] = "Hűvösebb, 16 °C", ["Baseline, 6 MJ PAR"] = "Alap, 6 MJ PAR",
             ["Lower PAR, 3 MJ"] = "Kevesebb PAR, 3 MJ", ["No limitation"] = "Nincs korlátozás", ["Water 0.6, nitrogen 0.8"] = "Víz 0,6, nitrogén 0,8",
-            ["Untopped"] = "Nincs visszacsípés", ["Topped on day 43"] = "Visszacsípve a 43. napon", ["Remove ripe fruit"] = "Érett termés eltávolítása",
+            ["Untopped"] = "Nincs visszacsípés", ["Topped on day 70"] = "Visszacsípve a 70. napon", ["Remove ripe fruit"] = "Érett termés eltávolítása",
             ["Keep ripe fruit attached"] = "Érett termés a növényen marad", ["Tomato"] = "Paradicsom", ["Maize"] = "Kukorica", ["Potato"] = "Burgonya",
             ["Botanical profile (B)"] = "Botanikai profil (B)", ["Reduced dry matter (S)"] = "Redukált szárazanyag (S)",
             ["Spring greenhouse"] = "Tavaszi üvegház", ["Cooler greenhouse"] = "Hűvösebb üvegház",

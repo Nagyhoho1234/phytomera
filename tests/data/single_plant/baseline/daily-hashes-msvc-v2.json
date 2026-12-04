@@ -8,7 +8,7 @@
     "git_dirty": false,
     "toolchain": "msvc"
   },
-  "status": "candidate, not approved",
+  "status": "approved 2026-12-04 (track E4 re-baseline, model version 2)",
   "cases": [
     {
       "crop": "tomato",

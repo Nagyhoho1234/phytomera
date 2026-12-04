@@ -244,3 +244,21 @@ def test_v2_reopens_checkpoint_saved_at_exact_memory_budget(native_run, native_p
                             "--hash-every-day")
     assert result.returncode == 0, result.stderr
     assert_resume_matches(load_json(output), checkpoint)
+
+
+@pytest.mark.parametrize("crop,paramset", [pair for pair in NAMED_SETS if pair[1] in FROZEN_SETS])
+@pytest.mark.parametrize("variant", ["F", "B", "S"])
+def test_model_version_2_golden_hashes(native_run, crop, paramset, variant):
+    """Approved model-version-2 goldens (track E4, 2026-12-04). Version 1 goldens above stay frozen."""
+    golden = load_json(FIXTURES / "daily-hashes-msvc-v2.json")
+    assert golden["status"].startswith("approved")
+    reference = next(case for case in golden["cases"] if (case["crop"], case["paramset"], case["variant"]) == (crop, paramset, variant))
+    profile = {"F": "fractal-anchored", "B": "botanical", "S": "reduced-dm"}[variant]
+    result = native_run({
+        "run_spec_version": 2, "template": str(crop_template(crop)), "paramset": paramset, "variant": variant,
+        "seed": MAX_SEED, "model_profile": {"id": profile, "version": 2},
+    })
+    assert reference["model_version"] == 2 and result["run_spec"]["seed"] == reference["seed"]
+    assert len(result["daily_hashes"]) == len(reference["days"])
+    for day, (actual, expected) in enumerate(zip(result["daily_hashes"], reference["days"], strict=True)):
+        assert bytes(actual).hex() == expected, f"first changed snapshot: day {day}"

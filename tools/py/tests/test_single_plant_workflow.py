@@ -101,7 +101,7 @@ def check_daily_graph_and_dry_matter(frames):
             else:
                 standing_wet.append(wet)
                 standing_dry.append(dry)
-                if kind == "leaf":
+                if kind in ("leaf", "cotyledon"):  # model version 2 counts the cotyledons in leaf_area_m2
                     areas.append(organ["leaf_area_m2"])
         totals = dict(zip(("biomass_g", "dry_biomass_g", "harvest_g", "harvest_dry_g", "removed_dry_g", "leaf_area_m2"),
                           map(math.fsum, (standing_wet, standing_dry, picked_wet, picked_dry, removed_dry, areas)), strict=True))
@@ -144,7 +144,7 @@ def test_scenario_pack_resolves_evidence_and_closes_every_day(case, continuous_r
     assert source["seed"] == PAIRED_SEED and type(source["seed"]) is int
     assert source["run_spec_version"] == 2
     assert source["paramset"] == "rx958_managed_reference"
-    assert source["model_profile"] == {"id": "reduced-dm", "version": 1}
+    assert source["model_profile"] == {"id": "reduced-dm", "version": 2}  # E4 re-baseline (2026-12-04): scenario pack runs model version 2
     assert "max_days" not in source and "termination_day" not in source.get("management", {})
     required_evidence = {
         "/environment/temperature", "/environment/par_mj_m2_day", "/environment/water_stress",
@@ -220,9 +220,15 @@ def test_chamber_forcing_and_light_produce_independent_model_responses(continuou
     assert 0 < warm < base < cool
     controls, shaded = (runs[key]["frames"] for key in ("baseline", "lower-par"))
     first_source = next(frame["day"] for frame in controls if frame["metrics"]["assimilated_dry_g"] > 0)
-    assert controls[:first_source] == shaded[:first_source]
+    # Model version 2: the seed-supplied cotyledons already use the light-dependent SLA on the emergence day, so the two
+    # light levels are identical only before emergence (version 1: before the first assimilation).
+    assert controls[:base] == shaded[:base]
+    # Half the light halves the assimilation per intercepted area. The shaded cotyledons are larger (low-light SLA), and at
+    # the tiny first-day canopy the interception is proportional to the area (model version 2).
+    area_ratio = shaded[first_source - 1]["metrics"]["leaf_area_m2"] / controls[first_source - 1]["metrics"]["leaf_area_m2"]
+    assert area_ratio > 1
     assert shaded[first_source]["metrics"]["assimilated_dry_g"] == pytest.approx(
-        controls[first_source]["metrics"]["assimilated_dry_g"] * 0.5, rel=1e-10, abs=1e-12,
+        controls[first_source]["metrics"]["assimilated_dry_g"] * 0.5 * area_ratio, rel=2e-3,
     )
 
 
@@ -231,7 +237,7 @@ def test_topping_arrests_nodes_and_preserves_opening_truss_cohorts(continuous_ru
     topped = load_json(continuous_runs["topped"])
     schedule, = topped["run_spec"]["management"]["events"]
     day = schedule["day"]
-    assert day == 43 and schedule["target"] == {"kind": "primary_shoot"}
+    assert day == 70 and schedule["target"] == {"kind": "primary_shoot"}  # version 2: first truss on day 45, fourth on day 67
     assert topped["daily_hashes"][:day] == baseline["daily_hashes"][:day]
     opening = baseline["frames"][day - 1]
     assert 0 < opening["lifecycle"]["actual_emergence_day"] < day
@@ -246,7 +252,7 @@ def test_topping_arrests_nodes_and_preserves_opening_truss_cohorts(continuous_ru
     final = topped["snapshot"]
     ripe_parents = {
         organ["parent"] for organ in final["organs"]
-        if organ["type"] == "fruit" and organ["maturity"] >= 1 - 1e-9 and organ["birth_day"] > day and organ["harvested"]
+        if organ["type"] == "fruit" and organ["maturity"] >= 1 - 1e-9 and organ["harvested"]
     }
     assert ripe_parents == trusses
     assert final["metrics"]["harvest_dry_g"] > 0

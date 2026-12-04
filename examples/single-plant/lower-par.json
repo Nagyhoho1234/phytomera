@@ -4,7 +4,7 @@
   "paramset": "rx958_managed_reference",
   "model_profile": {
     "id": "reduced-dm",
-    "version": 1
+    "version": 2
   },
   "seed": 18446744073709551615,
   "scenario": {
