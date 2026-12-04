@@ -242,15 +242,36 @@ def trivial_baselines(Xtr, Ytr, Xte, Yte, n_cls, metrics_fn):
     return {"status": "info", "baselines": res}
 
 
+# ---------------------------------------------------------------- synthetic masks (diagnosis F4a/F4b)
+def synthetic_masks(cfg, crop, syn):
+    """Boolean masks (train_all, train_early, val_early, test_early) over the synthetic cache.
+
+    - Scanner: only the scanners named in cfg["synthetic_scanners"] (default: all) are used. Pheno4D-matched training
+      uses `tri_matched` only; TLS clouds are reported separately (D9).
+    - Early window: by days since emergence (cfg["synthetic_early_max_dse"], from the 21- and 13-day Pheno4D periods,
+      P01 p5 and p9) when configured; otherwise the legacy simulation-day mask cfg["synthetic_early_max_day"].
+    """
+    ok = np.ones(len(syn["split"]), bool)
+    if cfg.get("synthetic_scanners"):
+        ok &= np.isin(syn["scanner"], cfg["synthetic_scanners"])
+    if cfg.get("synthetic_early_max_dse"):
+        if "dse" not in syn:
+            raise KeyError("synthetic cache lacks `dse`; rebuild it with prep.py (F4a)")
+        early = syn["dse"] <= cfg["synthetic_early_max_dse"][crop]
+    else:
+        early = syn["day"] <= cfg["synthetic_early_max_day"][crop]
+    split = syn["split"]
+    return (ok & (split == "train"), ok & (split == "train") & early, ok & (split == "val") & early,
+            ok & (split == "test") & early)
+
+
 # ---------------------------------------------------------------- orchestration
 def run_cpu_checks(cfg, crop, syn, p4, wur, log=print):
     """Runs all 3.1 checks. syn/p4/wur: dict-like of arrays (already N-point sliced). Returns (report, exit_code)."""
     from trainer import metrics  # local: keeps preflight importable for pure-array tests without a GPU
     t0 = time.time()
     n_cls = len(CLASSES[crop])
-    day_max = cfg["synthetic_early_max_day"][crop]
-    tr_all = syn["split"] == "train"
-    tr_early = tr_all & (syn["day"] <= day_max)
+    tr_all, tr_early, _, _ = synthetic_masks(cfg, crop, syn)
     test_plants = cfg["real_test_plants"]
     pool = cfg["real_train_plants"]
     real_tr = np.isin(p4["plant"], pool)
