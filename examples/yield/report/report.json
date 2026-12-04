@@ -120,8 +120,8 @@
       }
     },
     {
-      "tag": "n_plants_2.5",
-      "label": "Adams chambers at 2.5 instead of 2.2 plants m-2 (memo sensitivity)",
+      "tag": "n_plants_swapped",
+      "label": "plant densities swapped: Adams chambers (V1) at 2.5 instead of 2.2 plants m-2, diurnal runs (V2) at 2.2 instead of 2.5 plants m-2 (both [D], neither printed for the simulations)",
       "adams": {
         "14": 177.27088609807615,
         "18": 940.5242421558698,
@@ -129,16 +129,16 @@
         "26": 319.12571475381856
       },
       "A": {
-        "A1": 116.48456323807022,
-        "A2": 114.23841072620235,
-        "A3": 116.1720205482327
+        "A1": 116.48616248040923,
+        "A2": 114.24028288051011,
+        "A3": 116.17398079770328
       },
       "R": {
-        "R1": 33.21117701030286,
-        "R2": 20.5202747378342,
-        "R3": 59.03933768773618,
-        "R4": 75.87195196105714,
-        "R5": 57.47348882249751
+        "R1": 33.21176999001716,
+        "R2": 20.522934443072558,
+        "R3": 59.041076459769414,
+        "R4": 75.87252039464863,
+        "R5": 57.473611983150704
       }
     },
     {
@@ -737,5 +737,17 @@
   "assumptions": {
     "V1": "start 21 d after sowing, end week 26 after sowing (161 d), 12 h light 315 umol m-2 s-1 PAR above canopy, 1000 ppm CO2, constant T, LAI0 0.1, C_Leaf0 3.8e3, C_Stem0 2.5e3, T_CanSum0 -550, LAI_max 2.5; n_Plants 2.2 is not stated for the simulation [?]; chosen as [D] and independently supported by Adams 2001 (map tomato-094 p.2: 20 plants per 3x3 m room = 2.22 plants m-2)",
     "V2": "100 d, harvest rate over the last 7 d, LAI_max 2.5, 370 ppm CO2, 12 h sine PAR_Can amplitude 460 or 920, sine temperature (Fig. 3.4); fully generative: T_CanSum0 = +1035 degC d and Grower A pools C_Leaf0 40e3, C_Stem0 30e3 are a [D] choice because the thesis does not print them [?]"
+  },
+  "plant_density_m2": {
+    "V1_adams": {
+      "n_plants_m2": 2.2,
+      "conf": "D",
+      "provenance": "not printed for the simulation (M02 p.69); Adams 2001 chambers hold 20 plants per 3x3 m room = 2.22 plants m-2 (tomato-094 p.2)"
+    },
+    "V2_diurnal": {
+      "n_plants_m2": 2.5,
+      "conf": "D",
+      "provenance": "not printed for the V2 simulations (M02 pp.68-70); 2.5 plants m-2 is the density of the thesis fruit-set worked example (M02 p.257 Eq. 9.30, check V0a)"
+    }
   }
 }
