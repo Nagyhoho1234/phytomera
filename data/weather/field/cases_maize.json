@@ -1,0 +1,2107 @@
+{
+ "format": "cropsim-wofost-field-cases-1",
+ "licence_notice": "Contains data derived from the DROPS maize network (doi:10.15454/IASSTN, Millet et al. 2016), licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Share-alike: derivatives of this file must be distributed under CC BY-SA 4.0 or a compatible licence, with attribution.",
+ "licence": "CC BY-SA 4.0 (DROPS-derived cases); Welcker 2022 cases CC BY 4.0 (doi:10.15454/KLD0GH)",
+ "crop": "maize",
+ "cases": [
+  {
+   "id": "mz_drops_Bol12R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Bol12",
+   "site": "Bologna",
+   "country": "IT",
+   "lat": 44.9333333333333,
+   "lon": 11.8833333333333,
+   "elev": 5.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2012-05-17",
+   "emergence_date_assumed": "2012-05-23",
+   "last_env_date": "2012-08-30",
+   "n_plots": 752,
+   "n_plots_anthesis": 754,
+   "_obs": {
+    "yield_t_ha_15pct": 2.684002550131782,
+    "anthesis_d20": 67.75116450692998,
+    "silking_d20": 74.3773561178362
+   },
+   "obs": {
+    "grain_dm_kg_ha": 2281.4021676120146,
+    "anthesis_d20": 67.75116450692998,
+    "silking_d20": 74.3773561178362,
+    "anthesis_date": "2012-07-10",
+    "silking_date": "2012-07-13"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Bol12R.csv",
+   "forcing_sha256": "6fe5a5e4b4e3d5458beee244bc79717e50e3feb758c3b1bd459abc8603164113",
+   "forcing_span": [
+    "2012-05-23",
+    "2012-08-30"
+   ]
+  },
+  {
+   "id": "mz_drops_Bol12W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Bol12",
+   "site": "Bologna",
+   "country": "IT",
+   "lat": 44.9333333333333,
+   "lon": 11.8833333333333,
+   "elev": 5.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2012-05-17",
+   "emergence_date_assumed": "2012-05-23",
+   "last_env_date": "2012-08-30",
+   "n_plots": 449,
+   "n_plots_anthesis": 449,
+   "_obs": {
+    "yield_t_ha_15pct": 4.135972859073274,
+    "anthesis_d20": 65.90683866846993,
+    "silking_d20": 71.32615167317728
+   },
+   "obs": {
+    "grain_dm_kg_ha": 3515.5769302122826,
+    "anthesis_d20": 65.90683866846993,
+    "silking_d20": 71.32615167317728,
+    "anthesis_date": "2012-07-08",
+    "silking_date": "2012-07-12"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Bol12W.csv",
+   "forcing_sha256": "6fe5a5e4b4e3d5458beee244bc79717e50e3feb758c3b1bd459abc8603164113",
+   "forcing_span": [
+    "2012-05-23",
+    "2012-08-30"
+   ]
+  },
+  {
+   "id": "mz_drops_Cam11R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Cam11",
+   "site": "Campagnola",
+   "country": "IT",
+   "lat": 45.17102,
+   "lon": 9.53224,
+   "elev": 49.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2011-05-10",
+   "emergence_date_assumed": "2011-05-14",
+   "last_env_date": "2011-10-04",
+   "n_plots": 108,
+   "n_plots_anthesis": 108,
+   "_obs": {
+    "yield_t_ha_15pct": 5.6036149151018515,
+    "anthesis_d20": 67.64230257414536,
+    "silking_d20": 70.59223579788981
+   },
+   "obs": {
+    "grain_dm_kg_ha": 4763.072677836573,
+    "anthesis_d20": 67.64230257414536,
+    "silking_d20": 70.59223579788981,
+    "anthesis_date": "2011-07-08",
+    "silking_date": "2011-07-09"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Cam11R.csv",
+   "forcing_sha256": "034063be614c38af6d8e2b98321fadb9a894412531612fd7976d0ed128a65f39",
+   "forcing_span": [
+    "2011-05-14",
+    "2011-10-04"
+   ]
+  },
+  {
+   "id": "mz_drops_Cam11W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Cam11",
+   "site": "Campagnola",
+   "country": "IT",
+   "lat": 45.17102,
+   "lon": 9.53224,
+   "elev": 49.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2011-05-10",
+   "emergence_date_assumed": "2011-05-14",
+   "last_env_date": "2011-10-04",
+   "n_plots": 72,
+   "n_plots_anthesis": 72,
+   "_obs": {
+    "yield_t_ha_15pct": 6.692576932251389,
+    "anthesis_d20": 67.61568487771527,
+    "silking_d20": 69.32549955678333
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5688.6903924136805,
+    "anthesis_d20": 67.61568487771527,
+    "silking_d20": 69.32549955678333,
+    "anthesis_date": "2011-07-08",
+    "silking_date": "2011-07-09"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Cam11W.csv",
+   "forcing_sha256": "034063be614c38af6d8e2b98321fadb9a894412531612fd7976d0ed128a65f39",
+   "forcing_span": [
+    "2011-05-14",
+    "2011-10-04"
+   ]
+  },
+  {
+   "id": "mz_drops_Cam12R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Cam12",
+   "site": "Campagnola",
+   "country": "IT",
+   "lat": 45.17102,
+   "lon": 9.53224,
+   "elev": 49.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2012-05-17",
+   "emergence_date_assumed": "2012-05-23",
+   "last_env_date": "2012-10-04",
+   "n_plots": 756,
+   "n_plots_anthesis": 756,
+   "_obs": {
+    "yield_t_ha_15pct": 1.9714485893119047,
+    "anthesis_d20": 71.10088364325027,
+    "silking_d20": 82.57261030114854
+   },
+   "obs": {
+    "grain_dm_kg_ha": 1675.731300915119,
+    "anthesis_d20": 71.10088364325027,
+    "silking_d20": 82.57261030114854,
+    "anthesis_date": "2012-07-13",
+    "silking_date": "2012-07-21"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Cam12R.csv",
+   "forcing_sha256": "9f487e0d681d0ff4eab9bed105ab2f0232e7928d41ae55ee16f0ea9fbf2ac5da",
+   "forcing_span": [
+    "2012-05-23",
+    "2012-10-04"
+   ]
+  },
+  {
+   "id": "mz_drops_Cam12W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Cam12",
+   "site": "Campagnola",
+   "country": "IT",
+   "lat": 45.17102,
+   "lon": 9.53224,
+   "elev": 49.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2012-05-17",
+   "emergence_date_assumed": "2012-05-23",
+   "last_env_date": "2012-10-04",
+   "n_plots": 504,
+   "n_plots_anthesis": 504,
+   "_obs": {
+    "yield_t_ha_15pct": 4.22939747997877,
+    "anthesis_d20": 69.52185365620517,
+    "silking_d20": 74.64857564629027
+   },
+   "obs": {
+    "grain_dm_kg_ha": 3594.9878579819547,
+    "anthesis_d20": 69.52185365620517,
+    "silking_d20": 74.64857564629027,
+    "anthesis_date": "2012-07-12",
+    "silking_date": "2012-07-15"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Cam12W.csv",
+   "forcing_sha256": "9f487e0d681d0ff4eab9bed105ab2f0232e7928d41ae55ee16f0ea9fbf2ac5da",
+   "forcing_span": [
+    "2012-05-23",
+    "2012-10-04"
+   ]
+  },
+  {
+   "id": "mz_drops_Cam13R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Cam13",
+   "site": "Campagnola",
+   "country": "IT",
+   "lat": 45.17102,
+   "lon": 9.53224,
+   "elev": 49.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2013-06-14",
+   "emergence_date_assumed": "2013-06-19",
+   "last_env_date": "2013-11-13",
+   "n_plots": 756,
+   "n_plots_anthesis": 756,
+   "_obs": {
+    "yield_t_ha_15pct": 3.7084258444123015,
+    "anthesis_d20": 72.24423666556613,
+    "silking_d20": 79.42962436239907
+   },
+   "obs": {
+    "grain_dm_kg_ha": 3152.1619677504564,
+    "anthesis_d20": 72.24423666556613,
+    "silking_d20": 79.42962436239907,
+    "anthesis_date": "2013-08-05",
+    "silking_date": "2013-08-09"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Cam13R.csv",
+   "forcing_sha256": "ec7820d2682cfe70bea94adc72090601e59a96dec699a2b75791452a2efcc603",
+   "forcing_span": [
+    "2013-06-19",
+    "2013-11-13"
+   ]
+  },
+  {
+   "id": "mz_drops_Cam13W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Cam13",
+   "site": "Campagnola",
+   "country": "IT",
+   "lat": 45.17102,
+   "lon": 9.53224,
+   "elev": 49.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2013-06-14",
+   "emergence_date_assumed": "2013-06-19",
+   "last_env_date": "2013-11-13",
+   "n_plots": 504,
+   "n_plots_anthesis": 504,
+   "_obs": {
+    "yield_t_ha_15pct": 5.374407498800793,
+    "anthesis_d20": 71.96634238830218,
+    "silking_d20": 74.21670442150833
+   },
+   "obs": {
+    "grain_dm_kg_ha": 4568.246373980674,
+    "anthesis_d20": 71.96634238830218,
+    "silking_d20": 74.21670442150833,
+    "anthesis_date": "2013-08-05",
+    "silking_date": "2013-08-06"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Cam13W.csv",
+   "forcing_sha256": "ec7820d2682cfe70bea94adc72090601e59a96dec699a2b75791452a2efcc603",
+   "forcing_span": [
+    "2013-06-19",
+    "2013-11-13"
+   ]
+  },
+  {
+   "id": "mz_drops_Cra12R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Cra12",
+   "site": "Craiova",
+   "country": "RO",
+   "lat": 44.115568,
+   "lon": 24.347763,
+   "elev": 101.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2012-05-21",
+   "emergence_date_assumed": "2012-05-30",
+   "last_env_date": "2012-09-18",
+   "n_plots": 742,
+   "n_plots_anthesis": 752,
+   "_obs": {
+    "yield_t_ha_15pct": 1.4981500624540431,
+    "anthesis_d20": 71.0232357830863,
+    "silking_d20": 75.7724387993484
+   },
+   "obs": {
+    "grain_dm_kg_ha": 1273.4275530859368,
+    "anthesis_d20": 71.0232357830863,
+    "silking_d20": 75.7724387993484,
+    "anthesis_date": "2012-07-19",
+    "silking_date": "2012-07-22"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Cra12R.csv",
+   "forcing_sha256": "9de253910e405935ce911a81ca7eb1398b9ac1ff7156fd4b1001e9d71611998d",
+   "forcing_span": [
+    "2012-05-30",
+    "2012-09-18"
+   ]
+  },
+  {
+   "id": "mz_drops_Cra12W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Cra12",
+   "site": "Craiova",
+   "country": "RO",
+   "lat": 44.115568,
+   "lon": 24.347763,
+   "elev": 101.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2012-05-21",
+   "emergence_date_assumed": "2012-05-30",
+   "last_env_date": "2012-09-18",
+   "n_plots": 499,
+   "n_plots_anthesis": 500,
+   "_obs": {
+    "yield_t_ha_15pct": 4.339558121739079,
+    "anthesis_d20": 69.73887447351859,
+    "silking_d20": 72.62183673805492
+   },
+   "obs": {
+    "grain_dm_kg_ha": 3688.6244034782167,
+    "anthesis_d20": 69.73887447351859,
+    "silking_d20": 72.62183673805492,
+    "anthesis_date": "2012-07-18",
+    "silking_date": "2012-07-20"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Cra12W.csv",
+   "forcing_sha256": "9de253910e405935ce911a81ca7eb1398b9ac1ff7156fd4b1001e9d71611998d",
+   "forcing_span": [
+    "2012-05-30",
+    "2012-09-18"
+   ]
+  },
+  {
+   "id": "mz_drops_Deb11R",
+   "crop": "maize",
+   "group": "heldout_hu",
+   "group_reason": "Hungarian DROPS experiment (all held out)",
+   "dataset": "DROPS",
+   "env": "Deb11",
+   "site": "Debrecen",
+   "country": "HU",
+   "lat": 47.181531,
+   "lon": 20.542382,
+   "elev": 81.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2011-05-13",
+   "emergence_date_assumed": "2011-05-23",
+   "last_env_date": "2011-09-25",
+   "n_plots": 105,
+   "n_plots_anthesis": 105,
+   "_obs": {
+    "yield_t_ha_15pct": 6.113114209636191,
+    "anthesis_d20": 62.99475461890762,
+    "silking_d20": 64.83033908151714
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5196.147078190762,
+    "anthesis_d20": 62.99475461890762,
+    "silking_d20": 64.83033908151714,
+    "anthesis_date": "2011-07-17",
+    "silking_date": "2011-07-18"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Deb11R.csv",
+   "forcing_sha256": "5d55004a580a9aa47b0d10342e6e9c549651dc6eeb28793198bdb08c2c7733dd",
+   "forcing_span": [
+    "2011-05-23",
+    "2011-09-25"
+   ]
+  },
+  {
+   "id": "mz_drops_Deb11W",
+   "crop": "maize",
+   "group": "heldout_hu",
+   "group_reason": "Hungarian DROPS experiment (all held out)",
+   "dataset": "DROPS",
+   "env": "Deb11",
+   "site": "Debrecen",
+   "country": "HU",
+   "lat": 47.181531,
+   "lon": 20.542382,
+   "elev": 81.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2011-05-13",
+   "emergence_date_assumed": "2011-05-23",
+   "last_env_date": "2011-09-25",
+   "n_plots": 70,
+   "n_plots_anthesis": 70,
+   "_obs": {
+    "yield_t_ha_15pct": 6.295710032164286,
+    "anthesis_d20": 61.74575441059143,
+    "silking_d20": 64.09241058602714
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5351.353527339643,
+    "anthesis_d20": 61.74575441059143,
+    "silking_d20": 64.09241058602714,
+    "anthesis_date": "2011-07-16",
+    "silking_date": "2011-07-17"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Deb11W.csv",
+   "forcing_sha256": "5d55004a580a9aa47b0d10342e6e9c549651dc6eeb28793198bdb08c2c7733dd",
+   "forcing_span": [
+    "2011-05-23",
+    "2011-09-25"
+   ]
+  },
+  {
+   "id": "mz_drops_Deb12R",
+   "crop": "maize",
+   "group": "heldout_hu",
+   "group_reason": "Hungarian DROPS experiment (all held out)",
+   "dataset": "DROPS",
+   "env": "Deb12",
+   "site": "Debrecen",
+   "country": "HU",
+   "lat": 47.181531,
+   "lon": 20.542382,
+   "elev": 81.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2012-05-21",
+   "emergence_date_assumed": "2012-05-30",
+   "last_env_date": "2012-10-05",
+   "n_plots": 753,
+   "n_plots_anthesis": 756,
+   "_obs": {
+    "yield_t_ha_15pct": 5.362775225315405,
+    "anthesis_d20": 67.86943130620224,
+    "silking_d20": 70.2821040048586
+   },
+   "obs": {
+    "grain_dm_kg_ha": 4558.358941518094,
+    "anthesis_d20": 67.86943130620224,
+    "silking_d20": 70.2821040048586,
+    "anthesis_date": "2012-07-22",
+    "silking_date": "2012-07-24"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Deb12R.csv",
+   "forcing_sha256": "340b6d632c45c8c5071d186cdf089bc96a61c54874844592d4eeb032f5f445b6",
+   "forcing_span": [
+    "2012-05-30",
+    "2012-10-05"
+   ]
+  },
+  {
+   "id": "mz_drops_Deb12W",
+   "crop": "maize",
+   "group": "heldout_hu",
+   "group_reason": "Hungarian DROPS experiment (all held out)",
+   "dataset": "DROPS",
+   "env": "Deb12",
+   "site": "Debrecen",
+   "country": "HU",
+   "lat": 47.181531,
+   "lon": 20.542382,
+   "elev": 81.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2012-05-21",
+   "emergence_date_assumed": "2012-05-30",
+   "last_env_date": "2012-10-05",
+   "n_plots": 502,
+   "n_plots_anthesis": 504,
+   "_obs": {
+    "yield_t_ha_15pct": 6.361822094627889,
+    "anthesis_d20": 66.89026619150516,
+    "silking_d20": 68.0167319325133
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5407.548780433705,
+    "anthesis_d20": 66.89026619150516,
+    "silking_d20": 68.0167319325133,
+    "anthesis_date": "2012-07-21",
+    "silking_date": "2012-07-22"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Deb12W.csv",
+   "forcing_sha256": "340b6d632c45c8c5071d186cdf089bc96a61c54874844592d4eeb032f5f445b6",
+   "forcing_span": [
+    "2012-05-30",
+    "2012-10-05"
+   ]
+  },
+  {
+   "id": "mz_drops_Deb13R",
+   "crop": "maize",
+   "group": "heldout_hu",
+   "group_reason": "Hungarian DROPS experiment (all held out)",
+   "dataset": "DROPS",
+   "env": "Deb13",
+   "site": "Debrecen",
+   "country": "HU",
+   "lat": 47.181531,
+   "lon": 20.542382,
+   "elev": 81.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2013-05-23",
+   "emergence_date_assumed": "2013-06-01",
+   "last_env_date": "2013-10-11",
+   "n_plots": 755,
+   "n_plots_anthesis": 756,
+   "_obs": {
+    "yield_t_ha_15pct": 5.901231753709669,
+    "anthesis_d20": 72.9084109013586,
+    "silking_d20": 74.17894332509921
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5016.046990653218,
+    "anthesis_d20": 72.9084109013586,
+    "silking_d20": 74.17894332509921,
+    "anthesis_date": "2013-08-01",
+    "silking_date": "2013-08-02"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Deb13R.csv",
+   "forcing_sha256": "f2a94e8c90fe3beff7564fc36e620d3c9f81f0b904109de3a3f67ba2a8e4050e",
+   "forcing_span": [
+    "2013-06-01",
+    "2013-10-11"
+   ]
+  },
+  {
+   "id": "mz_drops_Gai12R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Gai12",
+   "site": "Gaillac",
+   "country": "FR",
+   "lat": 43.9,
+   "lon": 1.89,
+   "elev": 49.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2012-05-14",
+   "emergence_date_assumed": "2012-05-21",
+   "last_env_date": "2012-10-27",
+   "n_plots": 741,
+   "n_plots_anthesis": 754,
+   "_obs": {
+    "yield_t_ha_15pct": 2.9697759387163294,
+    "anthesis_d20": 67.31934416689616,
+    "silking_d20": 77.52952927122863
+   },
+   "obs": {
+    "grain_dm_kg_ha": 2524.3095479088797,
+    "anthesis_d20": 67.31934416689616,
+    "silking_d20": 77.52952927122863,
+    "anthesis_date": "2012-07-22",
+    "silking_date": "2012-07-29"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Gai12R.csv",
+   "forcing_sha256": "1c0abb028cc1bf44d45e84a4af9c2ef99f328883d181e1f826c215694ac017f8",
+   "forcing_span": [
+    "2012-05-21",
+    "2012-10-27"
+   ]
+  },
+  {
+   "id": "mz_drops_Gai12W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Gai12",
+   "site": "Gaillac",
+   "country": "FR",
+   "lat": 43.9,
+   "lon": 1.89,
+   "elev": 49.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2012-05-14",
+   "emergence_date_assumed": "2012-05-21",
+   "last_env_date": "2012-10-27",
+   "n_plots": 485,
+   "n_plots_anthesis": 504,
+   "_obs": {
+    "yield_t_ha_15pct": 11.228794976755257,
+    "anthesis_d20": 66.46790030255397,
+    "silking_d20": 67.18286711199028
+   },
+   "obs": {
+    "grain_dm_kg_ha": 9544.47573024197,
+    "anthesis_d20": 66.46790030255397,
+    "silking_d20": 67.18286711199028,
+    "anthesis_date": "2012-07-21",
+    "silking_date": "2012-07-22"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Gai12W.csv",
+   "forcing_sha256": "1c0abb028cc1bf44d45e84a4af9c2ef99f328883d181e1f826c215694ac017f8",
+   "forcing_span": [
+    "2012-05-21",
+    "2012-10-27"
+   ]
+  },
+  {
+   "id": "mz_drops_Gai13R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Gai13",
+   "site": "Gaillac",
+   "country": "FR",
+   "lat": 43.9,
+   "lon": 1.89,
+   "elev": 49.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2013-05-13",
+   "emergence_date_assumed": "2013-05-24",
+   "last_env_date": "2013-10-25",
+   "n_plots": 756,
+   "n_plots_anthesis": 755,
+   "_obs": {
+    "yield_t_ha_15pct": 7.844201048474603,
+    "anthesis_d20": 80.29347008156437,
+    "silking_d20": 83.41426956956053
+   },
+   "obs": {
+    "grain_dm_kg_ha": 6667.5708912034115,
+    "anthesis_d20": 80.29347008156437,
+    "silking_d20": 83.41426956956053,
+    "anthesis_date": "2013-08-05",
+    "silking_date": "2013-08-06"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Gai13R.csv",
+   "forcing_sha256": "8f1b7581fd2fdb3b4ae4de7adc4b9e880f5e1a081c88c16eb5a99c2f389e12d4",
+   "forcing_span": [
+    "2013-05-24",
+    "2013-10-25"
+   ]
+  },
+  {
+   "id": "mz_drops_Gai13W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Gai13",
+   "site": "Gaillac",
+   "country": "FR",
+   "lat": 43.9,
+   "lon": 1.89,
+   "elev": 49.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2013-05-13",
+   "emergence_date_assumed": "2013-05-24",
+   "last_env_date": "2013-10-25",
+   "n_plots": 504,
+   "n_plots_anthesis": 504,
+   "_obs": {
+    "yield_t_ha_15pct": 10.362256117724206,
+    "anthesis_d20": 76.10906802997957,
+    "silking_d20": 76.41907238330457
+   },
+   "obs": {
+    "grain_dm_kg_ha": 8807.917700065575,
+    "anthesis_d20": 76.10906802997957,
+    "silking_d20": 76.41907238330457,
+    "anthesis_date": "2013-08-02",
+    "silking_date": "2013-08-02"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Gai13W.csv",
+   "forcing_sha256": "8f1b7581fd2fdb3b4ae4de7adc4b9e880f5e1a081c88c16eb5a99c2f389e12d4",
+   "forcing_span": [
+    "2013-05-24",
+    "2013-10-25"
+   ]
+  },
+  {
+   "id": "mz_drops_Gra13R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Gra13",
+   "site": "Graneros",
+   "country": "CL",
+   "lat": -34.06,
+   "lon": -70.73,
+   "elev": 841.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2013-11-13",
+   "emergence_date_assumed": "2013-11-23",
+   "last_env_date": "2014-04-14",
+   "n_plots": 759,
+   "n_plots_anthesis": 759,
+   "_obs": {
+    "yield_t_ha_15pct": 6.848098827145586,
+    "anthesis_d20": 69.3459842103174,
+    "silking_d20": 73.34293414417259
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5820.884003073748,
+    "anthesis_d20": 69.3459842103174,
+    "silking_d20": 73.34293414417259,
+    "anthesis_date": "2014-01-22",
+    "silking_date": "2014-01-26"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Gra13R.csv",
+   "forcing_sha256": "177b780ab0e180133f838b049c64283261bceef0be31a83a85039fe2975678fc",
+   "forcing_span": [
+    "2013-11-23",
+    "2014-04-14"
+   ]
+  },
+  {
+   "id": "mz_drops_Gra13W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Gra13",
+   "site": "Graneros",
+   "country": "CL",
+   "lat": -34.06,
+   "lon": -70.73,
+   "elev": 841.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2013-11-13",
+   "emergence_date_assumed": "2013-11-23",
+   "last_env_date": "2014-04-14",
+   "n_plots": 506,
+   "n_plots_anthesis": 2,
+   "_obs": {
+    "yield_t_ha_15pct": 9.928686400448418,
+    "anthesis_d20": 69.30002155825,
+    "silking_d20": 71.50046037895001
+   },
+   "obs": {
+    "grain_dm_kg_ha": 8439.383440381154,
+    "anthesis_d20": 69.30002155825,
+    "silking_d20": 71.50046037895001,
+    "anthesis_date": "2014-01-22",
+    "silking_date": "2014-01-25"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Gra13W.csv",
+   "forcing_sha256": "177b780ab0e180133f838b049c64283261bceef0be31a83a85039fe2975678fc",
+   "forcing_span": [
+    "2013-11-23",
+    "2014-04-14"
+   ]
+  },
+  {
+   "id": "mz_drops_Kar11R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Kar11",
+   "site": "Karlsruhe",
+   "country": "DE",
+   "lat": 49.1,
+   "lon": 8.32,
+   "elev": 100.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2011-05-04",
+   "emergence_date_assumed": "2011-05-11",
+   "last_env_date": "2011-10-18",
+   "n_plots": 146,
+   "n_plots_anthesis": 148,
+   "_obs": {
+    "yield_t_ha_15pct": 9.467749136000686,
+    "anthesis_d20": 72.95040979026757,
+    "silking_d20": 73.96181225161419
+   },
+   "obs": {
+    "grain_dm_kg_ha": 8047.586765600583,
+    "anthesis_d20": 72.95040979026757,
+    "silking_d20": 73.96181225161419,
+    "anthesis_date": "2011-08-02",
+    "silking_date": "2011-08-03"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Kar11R.csv",
+   "forcing_sha256": "a097e6f255d080e3855ca776b49af55b00d33bb7ad25e2343cb0998b06a7d2ee",
+   "forcing_span": [
+    "2011-05-11",
+    "2011-10-18"
+   ]
+  },
+  {
+   "id": "mz_drops_Kar11W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Kar11",
+   "site": "Karlsruhe",
+   "country": "DE",
+   "lat": 49.1,
+   "lon": 8.32,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2011-05-04",
+   "emergence_date_assumed": "2011-05-11",
+   "last_env_date": "2011-10-18",
+   "n_plots": 100,
+   "n_plots_anthesis": 100,
+   "_obs": {
+    "yield_t_ha_15pct": 10.673979781705,
+    "anthesis_d20": 70.966889700987,
+    "silking_d20": 72.19199933921101
+   },
+   "obs": {
+    "grain_dm_kg_ha": 9072.882814449249,
+    "anthesis_d20": 70.966889700987,
+    "silking_d20": 72.19199933921101,
+    "anthesis_date": "2011-08-01",
+    "silking_date": "2011-08-02"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Kar11W.csv",
+   "forcing_sha256": "a097e6f255d080e3855ca776b49af55b00d33bb7ad25e2343cb0998b06a7d2ee",
+   "forcing_span": [
+    "2011-05-11",
+    "2011-10-18"
+   ]
+  },
+  {
+   "id": "mz_drops_Kar13R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Kar13",
+   "site": "Karlsruhe",
+   "country": "DE",
+   "lat": 49.1,
+   "lon": 8.32,
+   "elev": 100.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2013-04-17",
+   "emergence_date_assumed": "2013-05-27",
+   "last_env_date": "2013-10-21",
+   "n_plots": 721,
+   "n_plots_anthesis": 722,
+   "_obs": {
+    "yield_t_ha_15pct": 9.838813375396116,
+    "anthesis_d20": 67.44879896167285,
+    "silking_d20": 66.63897824544111
+   },
+   "obs": {
+    "grain_dm_kg_ha": 8362.991369086698,
+    "anthesis_d20": 67.44879896167285,
+    "silking_d20": 66.63897824544111,
+    "anthesis_date": "2013-08-01",
+    "silking_date": "2013-07-31"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Kar13R.csv",
+   "forcing_sha256": "74c423d6aa4a5cf443f5b653a6f14f8b6f05b9927e1e828a2c942b7d4da0f305",
+   "forcing_span": [
+    "2013-05-27",
+    "2013-10-21"
+   ]
+  },
+  {
+   "id": "mz_drops_Kar13W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Kar13",
+   "site": "Karlsruhe",
+   "country": "DE",
+   "lat": 49.1,
+   "lon": 8.32,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2013-04-17",
+   "emergence_date_assumed": "2013-05-27",
+   "last_env_date": "2013-10-21",
+   "n_plots": 486,
+   "n_plots_anthesis": 487,
+   "_obs": {
+    "yield_t_ha_15pct": 7.996835748943004,
+    "anthesis_d20": 66.26751591489014,
+    "silking_d20": 66.34511985053766
+   },
+   "obs": {
+    "grain_dm_kg_ha": 6797.310386601554,
+    "anthesis_d20": 66.26751591489014,
+    "silking_d20": 66.34511985053766,
+    "anthesis_date": "2013-07-31",
+    "silking_date": "2013-07-31"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Kar13W.csv",
+   "forcing_sha256": "74c423d6aa4a5cf443f5b653a6f14f8b6f05b9927e1e828a2c942b7d4da0f305",
+   "forcing_span": [
+    "2013-05-27",
+    "2013-10-21"
+   ]
+  },
+  {
+   "id": "mz_drops_Mar13R",
+   "crop": "maize",
+   "group": "heldout_hu",
+   "group_reason": "Hungarian DROPS experiment (all held out)",
+   "dataset": "DROPS",
+   "env": "Mar13",
+   "site": "Martonvasar",
+   "country": "HU",
+   "lat": 47.31083,
+   "lon": 18.77833,
+   "elev": 110.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2013-05-14",
+   "emergence_date_assumed": "2013-05-24",
+   "last_env_date": "2013-10-31",
+   "n_plots": 756,
+   "n_plots_anthesis": 756,
+   "_obs": {
+    "yield_t_ha_15pct": 7.801735520598412,
+    "anthesis_d20": 67.69045237840226,
+    "silking_d20": 70.52459464206561
+   },
+   "obs": {
+    "grain_dm_kg_ha": 6631.47519250865,
+    "anthesis_d20": 67.69045237840226,
+    "silking_d20": 70.52459464206561,
+    "anthesis_date": "2013-07-27",
+    "silking_date": "2013-07-28"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Mar13R.csv",
+   "forcing_sha256": "58e2cf4657d3bebcc0de3ec5a99a83e197b56296825211ea60f9bb3cbcbc0cea",
+   "forcing_span": [
+    "2013-05-24",
+    "2013-10-31"
+   ]
+  },
+  {
+   "id": "mz_drops_Mar13W",
+   "crop": "maize",
+   "group": "heldout_hu",
+   "group_reason": "Hungarian DROPS experiment (all held out)",
+   "dataset": "DROPS",
+   "env": "Mar13",
+   "site": "Martonvasar",
+   "country": "HU",
+   "lat": 47.31083,
+   "lon": 18.77833,
+   "elev": 110.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2013-05-14",
+   "emergence_date_assumed": "2013-05-24",
+   "last_env_date": "2013-10-31",
+   "n_plots": 504,
+   "n_plots_anthesis": 504,
+   "_obs": {
+    "yield_t_ha_15pct": 10.631890878612897,
+    "anthesis_d20": 68.28328006558314,
+    "silking_d20": 69.62092215333492
+   },
+   "obs": {
+    "grain_dm_kg_ha": 9037.107246820962,
+    "anthesis_d20": 68.28328006558314,
+    "silking_d20": 69.62092215333492,
+    "anthesis_date": "2013-07-27",
+    "silking_date": "2013-07-28"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Mar13W.csv",
+   "forcing_sha256": "58e2cf4657d3bebcc0de3ec5a99a83e197b56296825211ea60f9bb3cbcbc0cea",
+   "forcing_span": [
+    "2013-05-24",
+    "2013-10-31"
+   ]
+  },
+  {
+   "id": "mz_drops_Mur13R",
+   "crop": "maize",
+   "group": "heldout_hu",
+   "group_reason": "Hungarian DROPS experiment (all held out)",
+   "dataset": "DROPS",
+   "env": "Mur13",
+   "site": "Murony",
+   "country": "HU",
+   "lat": 46.78,
+   "lon": 21.05,
+   "elev": 85.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2013-05-21",
+   "emergence_date_assumed": "2013-06-07",
+   "last_env_date": "2013-10-12",
+   "n_plots": 754,
+   "n_plots_anthesis": 756,
+   "_obs": {
+    "yield_t_ha_15pct": 6.865749849451194,
+    "anthesis_d20": 61.9225222759746,
+    "silking_d20": 65.41130105510767
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5835.887372033515,
+    "anthesis_d20": 61.9225222759746,
+    "silking_d20": 65.41130105510767,
+    "anthesis_date": "2013-07-24",
+    "silking_date": "2013-07-27"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Mur13R.csv",
+   "forcing_sha256": "e9d54c6738d0ec75eb40f7e2109f5709b0eb3632968b7ef9dd4a5838eb0c6017",
+   "forcing_span": [
+    "2013-06-07",
+    "2013-10-12"
+   ]
+  },
+  {
+   "id": "mz_drops_Mur13W",
+   "crop": "maize",
+   "group": "heldout_hu",
+   "group_reason": "Hungarian DROPS experiment (all held out)",
+   "dataset": "DROPS",
+   "env": "Mur13",
+   "site": "Murony",
+   "country": "HU",
+   "lat": 46.78,
+   "lon": 21.05,
+   "elev": 85.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2013-05-21",
+   "emergence_date_assumed": "2013-06-07",
+   "last_env_date": "2013-10-12",
+   "n_plots": 502,
+   "n_plots_anthesis": 504,
+   "_obs": {
+    "yield_t_ha_15pct": 7.401942422638646,
+    "anthesis_d20": 63.2445343163125,
+    "silking_d20": 65.9759606620625
+   },
+   "obs": {
+    "grain_dm_kg_ha": 6291.6510592428485,
+    "anthesis_d20": 63.2445343163125,
+    "silking_d20": 65.9759606620625,
+    "anthesis_date": "2013-07-25",
+    "silking_date": "2013-07-27"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Mur13W.csv",
+   "forcing_sha256": "e9d54c6738d0ec75eb40f7e2109f5709b0eb3632968b7ef9dd4a5838eb0c6017",
+   "forcing_span": [
+    "2013-06-07",
+    "2013-10-12"
+   ]
+  },
+  {
+   "id": "mz_drops_Ner11R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Ner11",
+   "site": "Nerac",
+   "country": "FR",
+   "lat": 44.17035,
+   "lon": 0.30732,
+   "elev": 40.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2011-05-13",
+   "emergence_date_assumed": "2011-05-20",
+   "last_env_date": "2011-10-08",
+   "n_plots": 278,
+   "n_plots_anthesis": 285,
+   "_obs": {
+    "yield_t_ha_15pct": 7.8403710854870505,
+    "anthesis_d20": 72.75611282852562,
+    "silking_d20": 74.22196027181684
+   },
+   "obs": {
+    "grain_dm_kg_ha": 6664.315422663993,
+    "anthesis_d20": 72.75611282852562,
+    "silking_d20": 74.22196027181684,
+    "anthesis_date": "2011-07-29",
+    "silking_date": "2011-07-30"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Ner11R.csv",
+   "forcing_sha256": "700bec92ab4b8dcb0586ed0c96733c28b0ef460bb5458478498520cb46d93fab",
+   "forcing_span": [
+    "2011-05-20",
+    "2011-10-08"
+   ]
+  },
+  {
+   "id": "mz_drops_Ner11W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Ner11",
+   "site": "Nerac",
+   "country": "FR",
+   "lat": 44.17035,
+   "lon": 0.30732,
+   "elev": 40.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2011-05-13",
+   "emergence_date_assumed": "2011-05-20",
+   "last_env_date": "2011-10-08",
+   "n_plots": 187,
+   "n_plots_anthesis": 190,
+   "_obs": {
+    "yield_t_ha_15pct": 9.672803947783423,
+    "anthesis_d20": 75.58461844931475,
+    "silking_d20": 76.42773537822842
+   },
+   "obs": {
+    "grain_dm_kg_ha": 8221.88335561591,
+    "anthesis_d20": 75.58461844931475,
+    "silking_d20": 76.42773537822842,
+    "anthesis_date": "2011-08-01",
+    "silking_date": "2011-08-01"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Ner11W.csv",
+   "forcing_sha256": "700bec92ab4b8dcb0586ed0c96733c28b0ef460bb5458478498520cb46d93fab",
+   "forcing_span": [
+    "2011-05-20",
+    "2011-10-08"
+   ]
+  },
+  {
+   "id": "mz_drops_Ner12R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Ner12",
+   "site": "Nerac",
+   "country": "FR",
+   "lat": 44.17035,
+   "lon": 0.30732,
+   "elev": 40.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2012-05-27",
+   "emergence_date_assumed": "2012-06-02",
+   "last_env_date": "2012-10-09",
+   "n_plots": 742,
+   "n_plots_anthesis": 756,
+   "_obs": {
+    "yield_t_ha_15pct": 4.670819625021294,
+    "anthesis_d20": 69.27457076177407,
+    "silking_d20": 76.56892929226628
+   },
+   "obs": {
+    "grain_dm_kg_ha": 3970.1966812681,
+    "anthesis_d20": 69.27457076177407,
+    "silking_d20": 76.56892929226628,
+    "anthesis_date": "2012-07-31",
+    "silking_date": "2012-08-06"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Ner12R.csv",
+   "forcing_sha256": "57c94eff5c7af78115ce162410e54ac8551e3435ca26dc8e08538d21599e2ecf",
+   "forcing_span": [
+    "2012-06-02",
+    "2012-10-09"
+   ]
+  },
+  {
+   "id": "mz_drops_Ner12W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Ner12",
+   "site": "Nerac",
+   "country": "FR",
+   "lat": 44.17035,
+   "lon": 0.30732,
+   "elev": 40.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2012-05-27",
+   "emergence_date_assumed": "2012-06-02",
+   "last_env_date": "2012-10-09",
+   "n_plots": 504,
+   "n_plots_anthesis": 504,
+   "_obs": {
+    "yield_t_ha_15pct": 8.903554543755952,
+    "anthesis_d20": 69.67209335449007,
+    "silking_d20": 71.87167069949285
+   },
+   "obs": {
+    "grain_dm_kg_ha": 7568.0213621925595,
+    "anthesis_d20": 69.67209335449007,
+    "silking_d20": 71.87167069949285,
+    "anthesis_date": "2012-07-31",
+    "silking_date": "2012-08-02"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Ner12W.csv",
+   "forcing_sha256": "57c94eff5c7af78115ce162410e54ac8551e3435ca26dc8e08538d21599e2ecf",
+   "forcing_span": [
+    "2012-06-02",
+    "2012-10-09"
+   ]
+  },
+  {
+   "id": "mz_drops_Ner13R",
+   "crop": "maize",
+   "group": "heldout_rainfed",
+   "group_reason": "non-Hungarian rainfed DROPS experiment (held out)",
+   "dataset": "DROPS",
+   "env": "Ner13",
+   "site": "Nerac",
+   "country": "FR",
+   "lat": 44.17035,
+   "lon": 0.30732,
+   "elev": 40.0,
+   "treatment": "rainfed",
+   "mode": "wlp_fd",
+   "sowing_date": "2013-05-15",
+   "emergence_date_assumed": "2013-06-01",
+   "last_env_date": "2013-10-10",
+   "n_plots": 754,
+   "n_plots_anthesis": 756,
+   "_obs": {
+    "yield_t_ha_15pct": 3.8527718087160476,
+    "anthesis_d20": 73.67045140686865,
+    "silking_d20": 81.5832061363213
+   },
+   "obs": {
+    "grain_dm_kg_ha": 3274.8560374086405,
+    "anthesis_d20": 73.67045140686865,
+    "silking_d20": 81.5832061363213,
+    "anthesis_date": "2013-08-04",
+    "silking_date": "2013-08-10"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Ner13R.csv",
+   "forcing_sha256": "516b0d68f5c4ce50c79f7ffcede417826e7f6d3d6502baab9fcaf0820f5c2b0d",
+   "forcing_span": [
+    "2013-06-01",
+    "2013-10-10"
+   ]
+  },
+  {
+   "id": "mz_drops_Ner13W",
+   "crop": "maize",
+   "group": "train",
+   "group_reason": "non-Hungarian watered DROPS experiment",
+   "dataset": "DROPS",
+   "env": "Ner13",
+   "site": "Nerac",
+   "country": "FR",
+   "lat": 44.17035,
+   "lon": 0.30732,
+   "elev": 40.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "sowing_date": "2013-05-15",
+   "emergence_date_assumed": "2013-06-01",
+   "last_env_date": "2013-10-10",
+   "n_plots": 504,
+   "n_plots_anthesis": 504,
+   "_obs": {
+    "yield_t_ha_15pct": 7.918555663688095,
+    "anthesis_d20": 69.74802668097341,
+    "silking_d20": 71.96986142635654
+   },
+   "obs": {
+    "grain_dm_kg_ha": 6730.772314134881,
+    "anthesis_d20": 69.74802668097341,
+    "silking_d20": 71.96986142635654,
+    "anthesis_date": "2013-08-01",
+    "silking_date": "2013-08-02"
+   },
+   "forcing": "data/weather/field/maize/mz_drops_Ner13W.csv",
+   "forcing_sha256": "516b0d68f5c4ce50c79f7ffcede417826e7f6d3d6502baab9fcaf0820f5c2b0d",
+   "forcing_span": [
+    "2013-06-01",
+    "2013-10-10"
+   ]
+  },
+  {
+   "id": "mz_welcker_i1",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "i1",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2010-05-31",
+   "last_env_date": "2010-09-27",
+   "n_hybrids": 49,
+   "_obs": {
+    "yield_t_ha_mean": 9.595918367346938,
+    "yield_t_ha_modern_mean": 10.5105,
+    "n_modern": 20
+   },
+   "obs": {
+    "grain_dm_kg_ha": 8156.5306122448965,
+    "grain_dm_modern_kg_ha": 8933.925000000001,
+    "n_hybrids": 49,
+    "n_modern": 20
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_i1.csv",
+   "forcing_sha256": "4ea10b89ea957cd8f97cddea089f5f9531e14badc86f1cdd6448f16777e03ef5",
+   "forcing_span": [
+    "2010-05-31",
+    "2010-09-27"
+   ]
+  },
+  {
+   "id": "mz_welcker_i2",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "i2",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "water-deficit",
+   "mode": "wlp_fd",
+   "emergence_date_assumed": "2010-05-31",
+   "last_env_date": "2010-09-27",
+   "n_hybrids": 49,
+   "_obs": {
+    "yield_t_ha_mean": 6.04,
+    "yield_t_ha_modern_mean": 7.179,
+    "n_modern": 20
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5133.999999999999,
+    "grain_dm_modern_kg_ha": 6102.15,
+    "n_hybrids": 49,
+    "n_modern": 20
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_i2.csv",
+   "forcing_sha256": "b9ea841c5c8f1cac0589cb4d03d138c099f676165522a72a94ecacddbdb42fff",
+   "forcing_span": [
+    "2010-05-31",
+    "2010-09-27"
+   ]
+  },
+  {
+   "id": "mz_welcker_j1",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "j1",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-05-25",
+   "last_env_date": "2017-09-22",
+   "n_hybrids": 57,
+   "_obs": {
+    "yield_t_ha_mean": 9.30877192982456,
+    "yield_t_ha_modern_mean": 11.178846153846154,
+    "n_modern": 26
+   },
+   "obs": {
+    "grain_dm_kg_ha": 7912.456140350876,
+    "grain_dm_modern_kg_ha": 9502.01923076923,
+    "n_hybrids": 57,
+    "n_modern": 26
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_j1.csv",
+   "forcing_sha256": "f73e85ff4a185c39a596e554bba5b90d29a6d92b49b953cdc20b53d54746b398",
+   "forcing_span": [
+    "2017-05-25",
+    "2017-09-22"
+   ]
+  },
+  {
+   "id": "mz_welcker_l1",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "l1",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2013-05-21",
+   "last_env_date": "2013-10-23",
+   "n_hybrids": 44,
+   "_obs": {
+    "yield_t_ha_mean": 8.684318181818181,
+    "yield_t_ha_modern_mean": 9.9415,
+    "n_modern": 20
+   },
+   "obs": {
+    "grain_dm_kg_ha": 7381.670454545453,
+    "grain_dm_modern_kg_ha": 8450.275,
+    "n_hybrids": 44,
+    "n_modern": 20
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_l1.csv",
+   "forcing_sha256": "98caf472ecd77a17785698ea618164e3c65e045a705c769dddcdbe3b3f503ba9",
+   "forcing_span": [
+    "2013-05-21",
+    "2013-10-23"
+   ]
+  },
+  {
+   "id": "mz_welcker_l2",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "l2",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2013-05-28",
+   "last_env_date": "2013-10-15",
+   "n_hybrids": 47,
+   "_obs": {
+    "yield_t_ha_mean": 10.023829787234042,
+    "yield_t_ha_modern_mean": 11.744,
+    "n_modern": 20
+   },
+   "obs": {
+    "grain_dm_kg_ha": 8520.255319148935,
+    "grain_dm_modern_kg_ha": 9982.4,
+    "n_hybrids": 47,
+    "n_modern": 20
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_l2.csv",
+   "forcing_sha256": "33d136acc7e5eea520e9c3dbf812042006c2cf63df7ce6f8e53cfa14f6242a7b",
+   "forcing_span": [
+    "2013-05-28",
+    "2013-10-15"
+   ]
+  },
+  {
+   "id": "mz_welcker_m1",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m1",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-05-26",
+   "last_env_date": "2017-10-15",
+   "n_hybrids": 56,
+   "_obs": {
+    "yield_t_ha_mean": 10.196964285714285,
+    "yield_t_ha_modern_mean": 12.068,
+    "n_modern": 25
+   },
+   "obs": {
+    "grain_dm_kg_ha": 8667.419642857143,
+    "grain_dm_modern_kg_ha": 10257.8,
+    "n_hybrids": 56,
+    "n_modern": 25
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m1.csv",
+   "forcing_sha256": "d5438cba4eebec610032acf4b64e6c8dc7f5d59ab86d5c9293f3d174de2de8c6",
+   "forcing_span": [
+    "2017-05-26",
+    "2017-10-15"
+   ]
+  },
+  {
+   "id": "mz_welcker_m2",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m2",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "water-deficit",
+   "mode": "wlp_fd",
+   "emergence_date_assumed": "2017-05-26",
+   "last_env_date": "2017-10-15",
+   "n_hybrids": 53,
+   "_obs": {
+    "yield_t_ha_mean": 7.854905660377359,
+    "yield_t_ha_modern_mean": 10.02125,
+    "n_modern": 24
+   },
+   "obs": {
+    "grain_dm_kg_ha": 6676.669811320755,
+    "grain_dm_modern_kg_ha": 8518.0625,
+    "n_hybrids": 53,
+    "n_modern": 24
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m2.csv",
+   "forcing_sha256": "1731c40fc4ea1971d642d92b64b4c65a66a2e2722794825d43b6a9f2f712d89d",
+   "forcing_span": [
+    "2017-05-26",
+    "2017-10-15"
+   ]
+  },
+  {
+   "id": "mz_welcker_m3",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m3",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-05-15",
+   "last_env_date": "2017-10-13",
+   "n_hybrids": 55,
+   "_obs": {
+    "yield_t_ha_mean": 8.454727272727272,
+    "yield_t_ha_modern_mean": 10.2328,
+    "n_modern": 25
+   },
+   "obs": {
+    "grain_dm_kg_ha": 7186.518181818182,
+    "grain_dm_modern_kg_ha": 8697.88,
+    "n_hybrids": 55,
+    "n_modern": 25
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m3.csv",
+   "forcing_sha256": "6f46fe9cee9dba9f9571ebf898645693359229a4b617fb83f0e3f1ad4564cac8",
+   "forcing_span": [
+    "2017-05-15",
+    "2017-10-13"
+   ]
+  },
+  {
+   "id": "mz_welcker_m4",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m4",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-05-03",
+   "last_env_date": "2017-10-08",
+   "n_hybrids": 57,
+   "_obs": {
+    "yield_t_ha_mean": 10.576491228070175,
+    "yield_t_ha_modern_mean": 12.477692307692308,
+    "n_modern": 26
+   },
+   "obs": {
+    "grain_dm_kg_ha": 8990.017543859649,
+    "grain_dm_modern_kg_ha": 10606.038461538463,
+    "n_hybrids": 57,
+    "n_modern": 26
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m4.csv",
+   "forcing_sha256": "6571e389e94e1175339819e6abca2b40ee2bc032b744d364aa4f74cfc76cfd31",
+   "forcing_span": [
+    "2017-05-03",
+    "2017-10-08"
+   ]
+  },
+  {
+   "id": "mz_welcker_m5",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m5",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "water-deficit",
+   "mode": "wlp_fd",
+   "emergence_date_assumed": "2017-05-03",
+   "last_env_date": "2017-10-08",
+   "n_hybrids": 54,
+   "_obs": {
+    "yield_t_ha_mean": 9.190925925925926,
+    "yield_t_ha_modern_mean": 11.654583333333333,
+    "n_modern": 24
+   },
+   "obs": {
+    "grain_dm_kg_ha": 7812.287037037037,
+    "grain_dm_modern_kg_ha": 9906.395833333332,
+    "n_hybrids": 54,
+    "n_modern": 24
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m5.csv",
+   "forcing_sha256": "044d88cb1d28076c35ed65a9ba9198a6f34dfbfb705ba3768484076db76e6ae5",
+   "forcing_span": [
+    "2017-05-03",
+    "2017-10-08"
+   ]
+  },
+  {
+   "id": "mz_welcker_m6",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m6",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-04-27",
+   "last_env_date": "2017-09-26",
+   "n_hybrids": 56,
+   "_obs": {
+    "yield_t_ha_mean": 11.755178571428571,
+    "yield_t_ha_modern_mean": 13.6688,
+    "n_modern": 25
+   },
+   "obs": {
+    "grain_dm_kg_ha": 9991.901785714284,
+    "grain_dm_modern_kg_ha": 11618.479999999998,
+    "n_hybrids": 56,
+    "n_modern": 25
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m6.csv",
+   "forcing_sha256": "2f3d33b1b37211c842c2ff29c32c59a016cfd760f7f4e9819b47127c9d894d84",
+   "forcing_span": [
+    "2017-04-27",
+    "2017-09-26"
+   ]
+  },
+  {
+   "id": "mz_welcker_m7",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m7",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "water-deficit",
+   "mode": "wlp_fd",
+   "emergence_date_assumed": "2017-04-27",
+   "last_env_date": "2017-09-26",
+   "n_hybrids": 54,
+   "_obs": {
+    "yield_t_ha_mean": 11.266111111111112,
+    "yield_t_ha_modern_mean": 13.57375,
+    "n_modern": 24
+   },
+   "obs": {
+    "grain_dm_kg_ha": 9576.194444444445,
+    "grain_dm_modern_kg_ha": 11537.6875,
+    "n_hybrids": 54,
+    "n_modern": 24
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m7.csv",
+   "forcing_sha256": "0115c316350212dd7d449d34bd7ea7be25096a39921cf36938e11320e8d0a2d4",
+   "forcing_span": [
+    "2017-04-27",
+    "2017-09-26"
+   ]
+  },
+  {
+   "id": "mz_welcker_m8",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m8",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-05-14",
+   "last_env_date": "2017-10-16",
+   "n_hybrids": 55,
+   "_obs": {
+    "yield_t_ha_mean": 9.230727272727274,
+    "yield_t_ha_modern_mean": 11.472,
+    "n_modern": 25
+   },
+   "obs": {
+    "grain_dm_kg_ha": 7846.118181818182,
+    "grain_dm_modern_kg_ha": 9751.199999999999,
+    "n_hybrids": 55,
+    "n_modern": 25
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m8.csv",
+   "forcing_sha256": "bfee972604b3fe18a6847af1cf196554be22323ec0a288d2e184209b5a1b1ef2",
+   "forcing_span": [
+    "2017-05-14",
+    "2017-10-16"
+   ]
+  },
+  {
+   "id": "mz_welcker_m9",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m9",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-05-25",
+   "last_env_date": "2017-09-10",
+   "n_hybrids": 54,
+   "_obs": {
+    "yield_t_ha_mean": 8.300925925925926,
+    "yield_t_ha_modern_mean": 9.6788,
+    "n_modern": 25
+   },
+   "obs": {
+    "grain_dm_kg_ha": 7055.7870370370365,
+    "grain_dm_modern_kg_ha": 8226.980000000001,
+    "n_hybrids": 54,
+    "n_modern": 25
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m9.csv",
+   "forcing_sha256": "560470074854bd84a8781823f50b1bdbf89e500bb8d788ac3b70a7fef96507d1",
+   "forcing_span": [
+    "2017-05-25",
+    "2017-09-10"
+   ]
+  },
+  {
+   "id": "mz_welcker_m10",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m10",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "water-deficit",
+   "mode": "wlp_fd",
+   "emergence_date_assumed": "2017-05-03",
+   "last_env_date": "2017-09-08",
+   "n_hybrids": 49,
+   "_obs": {
+    "yield_t_ha_mean": 5.988979591836735,
+    "yield_t_ha_modern_mean": 7.596363636363637,
+    "n_modern": 22
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5090.632653061224,
+    "grain_dm_modern_kg_ha": 6456.909090909091,
+    "n_hybrids": 49,
+    "n_modern": 22
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m10.csv",
+   "forcing_sha256": "631ec7bda341d94b1da1fbb94a285675ad3032c649d79ed978c6ac221a47f3d8",
+   "forcing_span": [
+    "2017-05-03",
+    "2017-09-08"
+   ]
+  },
+  {
+   "id": "mz_welcker_m11",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m11",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-05-07",
+   "last_env_date": "2017-10-12",
+   "n_hybrids": 55,
+   "_obs": {
+    "yield_t_ha_mean": 11.541454545454545,
+    "yield_t_ha_modern_mean": 14.1796,
+    "n_modern": 25
+   },
+   "obs": {
+    "grain_dm_kg_ha": 9810.236363636363,
+    "grain_dm_modern_kg_ha": 12052.66,
+    "n_hybrids": 55,
+    "n_modern": 25
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m11.csv",
+   "forcing_sha256": "0d2410ec9afcbfaed140c57ea7769d9323e2f7ef391f019f474e8e0f9438c24f",
+   "forcing_span": [
+    "2017-05-07",
+    "2017-10-12"
+   ]
+  },
+  {
+   "id": "mz_welcker_m12",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m12",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-05-25",
+   "last_env_date": "2017-10-13",
+   "n_hybrids": 54,
+   "_obs": {
+    "yield_t_ha_mean": 11.119814814814815,
+    "yield_t_ha_modern_mean": 14.054166666666667,
+    "n_modern": 24
+   },
+   "obs": {
+    "grain_dm_kg_ha": 9451.842592592593,
+    "grain_dm_modern_kg_ha": 11946.041666666666,
+    "n_hybrids": 54,
+    "n_modern": 24
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m12.csv",
+   "forcing_sha256": "b552009c8bcb85ec115cc6252c452e27958b9e0db2f389754c8cbb3cf9df5f70",
+   "forcing_span": [
+    "2017-05-25",
+    "2017-10-13"
+   ]
+  },
+  {
+   "id": "mz_welcker_m13",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m13",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "water-deficit",
+   "mode": "wlp_fd",
+   "emergence_date_assumed": "2017-05-25",
+   "last_env_date": "2017-10-13",
+   "n_hybrids": 52,
+   "_obs": {
+    "yield_t_ha_mean": 6.678846153846154,
+    "yield_t_ha_modern_mean": 8.416666666666666,
+    "n_modern": 24
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5677.0192307692305,
+    "grain_dm_modern_kg_ha": 7154.166666666666,
+    "n_hybrids": 52,
+    "n_modern": 24
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m13.csv",
+   "forcing_sha256": "f45a604b1d5222c832943331261875bfb719007f0d7cf3f9e1f9146d07882994",
+   "forcing_span": [
+    "2017-05-25",
+    "2017-10-13"
+   ]
+  },
+  {
+   "id": "mz_welcker_m15",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m15",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-05-25",
+   "last_env_date": "2017-10-04",
+   "n_hybrids": 57,
+   "_obs": {
+    "yield_t_ha_mean": 9.144385964912281,
+    "yield_t_ha_modern_mean": 10.943333333333333,
+    "n_modern": 27
+   },
+   "obs": {
+    "grain_dm_kg_ha": 7772.728070175439,
+    "grain_dm_modern_kg_ha": 9301.833333333332,
+    "n_hybrids": 57,
+    "n_modern": 27
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m15.csv",
+   "forcing_sha256": "872c01fd380c826ff89592e69ab0509c30ef407063b861d8407d2e2e378544aa",
+   "forcing_span": [
+    "2017-05-25",
+    "2017-10-04"
+   ]
+  },
+  {
+   "id": "mz_welcker_m16",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m16",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "water-deficit",
+   "mode": "wlp_fd",
+   "emergence_date_assumed": "2017-05-25",
+   "last_env_date": "2017-10-04",
+   "n_hybrids": 52,
+   "_obs": {
+    "yield_t_ha_mean": 5.834807692307693,
+    "yield_t_ha_modern_mean": 7.983333333333333,
+    "n_modern": 24
+   },
+   "obs": {
+    "grain_dm_kg_ha": 4959.586538461538,
+    "grain_dm_modern_kg_ha": 6785.833333333334,
+    "n_hybrids": 52,
+    "n_modern": 24
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m16.csv",
+   "forcing_sha256": "31fdf00ffa1e992e23018d917809b051710dd646159bd04fb5dc121e66b5518f",
+   "forcing_span": [
+    "2017-05-25",
+    "2017-10-04"
+   ]
+  },
+  {
+   "id": "mz_welcker_m17",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m17",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "watered",
+   "mode": "pp",
+   "emergence_date_assumed": "2017-05-12",
+   "last_env_date": "2017-09-28",
+   "n_hybrids": 56,
+   "_obs": {
+    "yield_t_ha_mean": 9.29875,
+    "yield_t_ha_modern_mean": 12.168,
+    "n_modern": 25
+   },
+   "obs": {
+    "grain_dm_kg_ha": 7903.9375,
+    "grain_dm_modern_kg_ha": 10342.8,
+    "n_hybrids": 56,
+    "n_modern": 25
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m17.csv",
+   "forcing_sha256": "e09ab26d785a55bd13bb311131d3e3675c0043ebd9f5e0833b52a9543a4e4161",
+   "forcing_span": [
+    "2017-05-12",
+    "2017-09-28"
+   ]
+  },
+  {
+   "id": "mz_welcker_m18",
+   "crop": "maize",
+   "group": "heldout_welcker",
+   "group_reason": "Welcker 2022 panel (held out)",
+   "dataset": "Welcker2022",
+   "env": "m18",
+   "site": "unknown [?]",
+   "lat": 44.0,
+   "lon": 0.0,
+   "elev": 100.0,
+   "treatment": "water-deficit",
+   "mode": "wlp_fd",
+   "emergence_date_assumed": "2017-05-12",
+   "last_env_date": "2017-09-28",
+   "n_hybrids": 54,
+   "_obs": {
+    "yield_t_ha_mean": 6.854259259259259,
+    "yield_t_ha_modern_mean": 9.51625,
+    "n_modern": 24
+   },
+   "obs": {
+    "grain_dm_kg_ha": 5826.12037037037,
+    "grain_dm_modern_kg_ha": 8088.812499999999,
+    "n_hybrids": 54,
+    "n_modern": 24
+   },
+   "forcing": "data/weather/field/maize/mz_welcker_m18.csv",
+   "forcing_sha256": "fcc0093691f9ada8df7861f7696d4c8bff18d2848e0b5571156bce14302ff80c",
+   "forcing_span": [
+    "2017-05-12",
+    "2017-09-28"
+   ]
+  }
+ ],
+ "dropped_after_split": [],
+ "drops_rad_over_era5": {
+  "Bol12": 1.0479280049270372,
+  "Cam11": 1.0184486367930894,
+  "Cam12": 1.0740622014108396,
+  "Cam13": 1.0367748630278064,
+  "Cra12": 0.980673439987298,
+  "Deb11": 1.011123887887075,
+  "Deb12": 0.986313411130283,
+  "Deb13": 0.8755215230190136,
+  "Gai12": 0.9764027302846042,
+  "Gai13": 0.9760533208048608,
+  "Gra13": 1.0249869287907147,
+  "Kar11": 1.0083813825392454,
+  "Kar13": 1.017573564122738,
+  "Mar13": 1.0474065290937375,
+  "Mur13": 1.0165443854654848,
+  "Ner11": 1.009786144937918,
+  "Ner12": 0.9950452940092742,
+  "Ner13": 1.0073868080298947
+ }
+}
