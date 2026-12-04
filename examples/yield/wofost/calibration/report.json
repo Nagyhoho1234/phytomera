@@ -1,0 +1,6673 @@
+{
+ "format": "cropsim-wofost-calibration-1",
+ "split_sha256": "380eee04c2c9fd6db8768fe9def79d38f5ecbcf97f9ad98f442bd96b358c4dfe",
+ "engine": "WOFOST 7.2 (cropsim_wofost), no CO2 tables",
+ "crops": {
+  "potato": {
+   "fitted": {
+    "pheno": {
+     "TSUMEM": 170.0,
+     "TSUM1": 175.0
+    },
+    "growth": {
+     "AMAXTB_scale": 1.3,
+     "SPAN_scale": 1.1
+    }
+   },
+   "fitted_sha256": "98aa2b888c7aa13283426ee201dba06b89a51218302ffb40826db81afef1cb7e",
+   "train_ids": [
+    "pot_CHFI9801_FI01_19980601_bintje_rf",
+    "pot_CHFI9801_FI02_19980601_bintje_rf",
+    "pot_CHFI9801_FI03_19990529_bintje_rf",
+    "pot_CHFI9801_FI04_19990529_bintje_rf",
+    "pot_CHIE9801_IE01_19980508_bintje_rf",
+    "pot_CHIE9801_IECA_19990520_bintje_rf",
+    "pot_CHSE9801_SE01_19980525_bintje_irr",
+    "pot_CHSE9801_SE02_19980525_bintje_irr",
+    "pot_CHUK9801_UK01_19980506_bintje_irr",
+    "pot_CHUK9801_UK02_19980506_bintje_irr",
+    "pot_CHUK9801_UK03_19990512_bintje_irr",
+    "pot_CHUK9801_UK04_19990512_bintje_irr",
+    "pot_DIJY8101_DIJY_19810429_bintje_rf",
+    "pot_DIJY8101_DIJY_19820429_bintje_rf",
+    "pot_DIJY8101_DIJY_19830502_bintje_rf",
+    "pot_DITY8101_DITY_19810430_bintje_rf",
+    "pot_DITY8101_DITY_19820419_bintje_rf",
+    "pot_DITY8101_DITY_19830419_bintje_rf"
+   ],
+   "n_fit_requests": 54,
+   "pheno_fit": {
+    "TSUMEM": {
+     "fitted": 170.0,
+     "default": 170.0,
+     "n_cases": 15,
+     "sse_days2_best": 743,
+     "minimising_grid_values": [
+      170,
+      170
+     ],
+     "sse_days2_default": 743
+    },
+    "TSUM1": {
+     "fitted": 175.0,
+     "default": 150.0,
+     "n_cases": 15,
+     "sse_days2_best": 212,
+     "minimising_grid_values": [
+      175,
+      175
+     ],
+     "sse_days2_default": 271
+    }
+   },
+   "growth_fit": {
+    "best": {
+     "AMAXTB_scale": 1.3,
+     "SPAN_scale": 1.1,
+     "rmse_kg_ha": 7738.481931887471
+    },
+    "default": {
+     "rmse_kg_ha": 8437.49450070192
+    },
+    "five_lowest_sse": [
+     {
+      "AMAXTB_scale": 1.3,
+      "SPAN_scale": 1.1,
+      "rmse_kg_ha": 7738.481931887471
+     },
+     {
+      "AMAXTB_scale": 1.3,
+      "SPAN_scale": 1.2,
+      "rmse_kg_ha": 7738.481931887471
+     },
+     {
+      "AMAXTB_scale": 1.3,
+      "SPAN_scale": 1.3,
+      "rmse_kg_ha": 7738.481931887471
+     },
+     {
+      "AMAXTB_scale": 1.3,
+      "SPAN_scale": 0.9,
+      "rmse_kg_ha": 7738.610532888315
+     },
+     {
+      "AMAXTB_scale": 1.3,
+      "SPAN_scale": 1.0,
+      "rmse_kg_ha": 7738.691952094815
+     }
+    ],
+    "grid": {
+     "AMAXTB_scale": [
+      0.7,
+      1.3
+     ],
+     "SPAN_scale": [
+      0.7,
+      1.3
+     ]
+    },
+    "at_grid_edge": true
+   },
+   "overrides_calibrated": {
+    "TSUMEM": 170.0,
+    "TSUM1": 175.0,
+    "AMAXTB": [
+     0.0,
+     39.0,
+     1.57,
+     39.0,
+     2.0,
+     0.0
+    ],
+    "SPAN": 40.7
+   },
+   "groups": {
+    "train": {
+     "default": [
+      {
+       "id": "pot_CHFI9801_FI01_19980601_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 24919.18480320658,
+       "sim_kg_ha": 10725.50427550834,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": -2
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-15",
+        "date_anthesis": "1998-06-29"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-12",
+        "tuber_init": "1998-07-01"
+       }
+      },
+      {
+       "id": "pot_CHFI9801_FI02_19980601_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 21500.173893089952,
+       "sim_kg_ha": 9478.743475922198,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 5,
+        "tuber_init": -2
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-17",
+        "date_anthesis": "1998-06-29"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-12",
+        "tuber_init": "1998-07-01"
+       }
+      },
+      {
+       "id": "pot_CHFI9801_FI03_19990529_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 16964.0,
+       "sim_kg_ha": 2410.2722879218827,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 2,
+        "tuber_init": -6
+       },
+       "sim_dates": {
+        "date_emergence": "1999-06-10",
+        "date_anthesis": "1999-06-18"
+       },
+       "obs_dates": {
+        "emergence": "1999-06-08",
+        "tuber_init": "1999-06-24"
+       }
+      },
+      {
+       "id": "pot_CHFI9801_FI04_19990529_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 20075.333333333332,
+       "sim_kg_ha": 4722.0045240322415,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 0,
+        "tuber_init": -5
+       },
+       "sim_dates": {
+        "date_emergence": "1999-06-10",
+        "date_anthesis": "1999-06-19"
+       },
+       "obs_dates": {
+        "emergence": "1999-06-10",
+        "tuber_init": "1999-06-24"
+       }
+      },
+      {
+       "id": "pot_CHIE9801_IE01_19980508_bintje_rf",
+       "site": "Carlow, IE",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11860.333333333336,
+       "sim_kg_ha": 7729.0428593422885,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": -7
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-21",
+        "date_anthesis": "1998-05-31"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-18",
+        "tuber_init": "1998-06-07"
+       }
+      },
+      {
+       "id": "pot_CHIE9801_IECA_19990520_bintje_rf",
+       "site": "Carlow, IE",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 12378.566666666666,
+       "sim_kg_ha": 7626.8837559526055,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": -5
+       },
+       "sim_dates": {
+        "date_emergence": "1999-06-04",
+        "date_anthesis": "1999-06-17"
+       },
+       "obs_dates": {
+        "emergence": "1999-06-01",
+        "tuber_init": "1999-06-22"
+       }
+      },
+      {
+       "id": "pot_CHSE9801_SE01_19980525_bintje_irr",
+       "site": "Gothenburg, SE",
+       "mode": "pp",
+       "obs_kg_ha": 14460.014784569297,
+       "sim_kg_ha": 10940.9745764655,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": -1
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-09",
+        "date_anthesis": "1998-06-22"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-03",
+        "tuber_init": "1998-06-23"
+       }
+      },
+      {
+       "id": "pot_CHSE9801_SE02_19980525_bintje_irr",
+       "site": "Gothenburg, SE",
+       "mode": "pp",
+       "obs_kg_ha": 8596.719950938312,
+       "sim_kg_ha": 9392.449354340792,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 8,
+        "tuber_init": 4
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-11",
+        "date_anthesis": "1998-06-27"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-03",
+        "tuber_init": "1998-06-23"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK01_19980506_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 9783.333333333334,
+       "sim_kg_ha": 12407.12415145384,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": -4
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-22",
+        "date_anthesis": "1998-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-16",
+        "tuber_init": "1998-06-11"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK02_19980506_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 16876.666666666664,
+       "sim_kg_ha": 12407.12415145384,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": -2
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-22",
+        "date_anthesis": "1998-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-16",
+        "tuber_init": "1998-06-09"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK03_19990512_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 22731.150458000004,
+       "sim_kg_ha": 12558.568142816903,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": 6
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-30",
+        "date_anthesis": "1999-06-14"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-24",
+        "tuber_init": "1999-06-08"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK04_19990512_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 27173.027266666668,
+       "sim_kg_ha": 12558.568142816903,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": -1
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-30",
+        "date_anthesis": "1999-06-14"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-24",
+        "tuber_init": "1999-06-15"
+       }
+      },
+      {
+       "id": "pot_DIJY8101_DIJY_19810429_bintje_rf",
+       "site": "Jyndevad",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 9992.559523809525,
+       "sim_kg_ha": 9961.211629914334,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -2
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-21",
+        "date_anthesis": "1981-06-03"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1981-06-05"
+       }
+      },
+      {
+       "id": "pot_DIJY8101_DIJY_19820429_bintje_rf",
+       "site": "Jyndevad",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 15416.733630952382,
+       "sim_kg_ha": 10353.524707477474,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": 1
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-27",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1982-06-05"
+       }
+      },
+      {
+       "id": "pot_DIJY8101_DIJY_19830502_bintje_rf",
+       "site": "Jyndevad",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11441.683035714288,
+       "sim_kg_ha": 7740.691370854395,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -7
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-24",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1983-06-15"
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_bintje_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11850.0,
+       "sim_kg_ha": 14940.13613048716,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -13,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1981-06-04",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_bintje_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13170.0,
+       "sim_kg_ha": 14769.008760072915,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1982-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_bintje_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 16000.0,
+       "sim_kg_ha": 12743.101423000067,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -15,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-05"
+       },
+       "obs_dates": {
+        "emergence": "1983-06-03",
+        "tuber_init": null
+       }
+      }
+     ],
+     "pheno_only": [
+      {
+       "id": "pot_CHFI9801_FI01_19980601_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 24919.18480320658,
+       "sim_kg_ha": 10270.203438885803,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": 0
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-15",
+        "date_anthesis": "1998-07-01"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-12",
+        "tuber_init": "1998-07-01"
+       }
+      },
+      {
+       "id": "pot_CHFI9801_FI02_19980601_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 21500.173893089952,
+       "sim_kg_ha": 9144.703226985976,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 5,
+        "tuber_init": 0
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-17",
+        "date_anthesis": "1998-07-01"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-12",
+        "tuber_init": "1998-07-01"
+       }
+      },
+      {
+       "id": "pot_CHFI9801_FI03_19990529_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 16964.0,
+       "sim_kg_ha": 2783.8046091664937,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 2,
+        "tuber_init": -4
+       },
+       "sim_dates": {
+        "date_emergence": "1999-06-10",
+        "date_anthesis": "1999-06-20"
+       },
+       "obs_dates": {
+        "emergence": "1999-06-08",
+        "tuber_init": "1999-06-24"
+       }
+      },
+      {
+       "id": "pot_CHFI9801_FI04_19990529_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 20075.333333333332,
+       "sim_kg_ha": 5125.92286961351,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 0,
+        "tuber_init": -3
+       },
+       "sim_dates": {
+        "date_emergence": "1999-06-10",
+        "date_anthesis": "1999-06-21"
+       },
+       "obs_dates": {
+        "emergence": "1999-06-10",
+        "tuber_init": "1999-06-24"
+       }
+      },
+      {
+       "id": "pot_CHIE9801_IE01_19980508_bintje_rf",
+       "site": "Carlow, IE",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11860.333333333336,
+       "sim_kg_ha": 7358.545128128491,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": -5
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-21",
+        "date_anthesis": "1998-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-18",
+        "tuber_init": "1998-06-07"
+       }
+      },
+      {
+       "id": "pot_CHIE9801_IECA_19990520_bintje_rf",
+       "site": "Carlow, IE",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 12378.566666666666,
+       "sim_kg_ha": 7546.390047880831,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": -4
+       },
+       "sim_dates": {
+        "date_emergence": "1999-06-04",
+        "date_anthesis": "1999-06-18"
+       },
+       "obs_dates": {
+        "emergence": "1999-06-01",
+        "tuber_init": "1999-06-22"
+       }
+      },
+      {
+       "id": "pot_CHSE9801_SE01_19980525_bintje_irr",
+       "site": "Gothenburg, SE",
+       "mode": "pp",
+       "obs_kg_ha": 14460.014784569297,
+       "sim_kg_ha": 10520.959972024766,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": 1
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-09",
+        "date_anthesis": "1998-06-24"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-03",
+        "tuber_init": "1998-06-23"
+       }
+      },
+      {
+       "id": "pot_CHSE9801_SE02_19980525_bintje_irr",
+       "site": "Gothenburg, SE",
+       "mode": "pp",
+       "obs_kg_ha": 8596.719950938312,
+       "sim_kg_ha": 8928.014594244749,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 8,
+        "tuber_init": 6
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-11",
+        "date_anthesis": "1998-06-29"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-03",
+        "tuber_init": "1998-06-23"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK01_19980506_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 9783.333333333334,
+       "sim_kg_ha": 12198.762524683567,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": -3
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-22",
+        "date_anthesis": "1998-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-16",
+        "tuber_init": "1998-06-11"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK02_19980506_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 16876.666666666664,
+       "sim_kg_ha": 12198.762524683567,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": -1
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-22",
+        "date_anthesis": "1998-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-16",
+        "tuber_init": "1998-06-09"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK03_19990512_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 22731.150458000004,
+       "sim_kg_ha": 12256.302390638439,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": 8
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-30",
+        "date_anthesis": "1999-06-16"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-24",
+        "tuber_init": "1999-06-08"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK04_19990512_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 27173.027266666668,
+       "sim_kg_ha": 12256.302390638439,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": 1
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-30",
+        "date_anthesis": "1999-06-16"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-24",
+        "tuber_init": "1999-06-15"
+       }
+      },
+      {
+       "id": "pot_DIJY8101_DIJY_19810429_bintje_rf",
+       "site": "Jyndevad",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 9992.559523809525,
+       "sim_kg_ha": 9445.649126723245,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": 0
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-21",
+        "date_anthesis": "1981-06-05"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1981-06-05"
+       }
+      },
+      {
+       "id": "pot_DIJY8101_DIJY_19820429_bintje_rf",
+       "site": "Jyndevad",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 15416.733630952382,
+       "sim_kg_ha": 9767.710614266145,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": 3
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-27",
+        "date_anthesis": "1982-06-08"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1982-06-05"
+       }
+      },
+      {
+       "id": "pot_DIJY8101_DIJY_19830502_bintje_rf",
+       "site": "Jyndevad",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11441.683035714288,
+       "sim_kg_ha": 7217.76315600054,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -5
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-24",
+        "date_anthesis": "1983-06-10"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1983-06-15"
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_bintje_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11850.0,
+       "sim_kg_ha": 14486.42240441992,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -13,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1981-06-04",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_bintje_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13170.0,
+       "sim_kg_ha": 14482.264858784401,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": "1982-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_bintje_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 16000.0,
+       "sim_kg_ha": 12577.203109631846,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -15,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1983-06-03",
+        "tuber_init": null
+       }
+      }
+     ],
+     "calibrated": [
+      {
+       "id": "pot_CHFI9801_FI01_19980601_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 24919.18480320658,
+       "sim_kg_ha": 11191.064905541367,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": 0
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-15",
+        "date_anthesis": "1998-07-01"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-12",
+        "tuber_init": "1998-07-01"
+       }
+      },
+      {
+       "id": "pot_CHFI9801_FI02_19980601_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 21500.173893089952,
+       "sim_kg_ha": 9859.556354546958,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 5,
+        "tuber_init": 0
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-17",
+        "date_anthesis": "1998-07-01"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-12",
+        "tuber_init": "1998-07-01"
+       }
+      },
+      {
+       "id": "pot_CHFI9801_FI03_19990529_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 16964.0,
+       "sim_kg_ha": 3629.9201383276218,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 2,
+        "tuber_init": -4
+       },
+       "sim_dates": {
+        "date_emergence": "1999-06-10",
+        "date_anthesis": "1999-06-20"
+       },
+       "obs_dates": {
+        "emergence": "1999-06-08",
+        "tuber_init": "1999-06-24"
+       }
+      },
+      {
+       "id": "pot_CHFI9801_FI04_19990529_bintje_rf",
+       "site": "Jokionen_FI",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 20075.333333333332,
+       "sim_kg_ha": 6369.987566440261,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 0,
+        "tuber_init": -3
+       },
+       "sim_dates": {
+        "date_emergence": "1999-06-10",
+        "date_anthesis": "1999-06-21"
+       },
+       "obs_dates": {
+        "emergence": "1999-06-10",
+        "tuber_init": "1999-06-24"
+       }
+      },
+      {
+       "id": "pot_CHIE9801_IE01_19980508_bintje_rf",
+       "site": "Carlow, IE",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11860.333333333336,
+       "sim_kg_ha": 8061.745456477755,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": -5
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-21",
+        "date_anthesis": "1998-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-18",
+        "tuber_init": "1998-06-07"
+       }
+      },
+      {
+       "id": "pot_CHIE9801_IECA_19990520_bintje_rf",
+       "site": "Carlow, IE",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 12378.566666666666,
+       "sim_kg_ha": 8381.550097742173,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": -4
+       },
+       "sim_dates": {
+        "date_emergence": "1999-06-04",
+        "date_anthesis": "1999-06-18"
+       },
+       "obs_dates": {
+        "emergence": "1999-06-01",
+        "tuber_init": "1999-06-22"
+       }
+      },
+      {
+       "id": "pot_CHSE9801_SE01_19980525_bintje_irr",
+       "site": "Gothenburg, SE",
+       "mode": "pp",
+       "obs_kg_ha": 14460.014784569297,
+       "sim_kg_ha": 11600.220713226741,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": 1
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-09",
+        "date_anthesis": "1998-06-24"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-03",
+        "tuber_init": "1998-06-23"
+       }
+      },
+      {
+       "id": "pot_CHSE9801_SE02_19980525_bintje_irr",
+       "site": "Gothenburg, SE",
+       "mode": "pp",
+       "obs_kg_ha": 8596.719950938312,
+       "sim_kg_ha": 9840.675588427643,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 8,
+        "tuber_init": 6
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-11",
+        "date_anthesis": "1998-06-29"
+       },
+       "obs_dates": {
+        "emergence": "1998-06-03",
+        "tuber_init": "1998-06-23"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK01_19980506_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 9783.333333333334,
+       "sim_kg_ha": 13584.945002225359,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": -3
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-22",
+        "date_anthesis": "1998-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-16",
+        "tuber_init": "1998-06-11"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK02_19980506_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 16876.666666666664,
+       "sim_kg_ha": 13584.945002225359,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": -1
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-22",
+        "date_anthesis": "1998-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-16",
+        "tuber_init": "1998-06-09"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK03_19990512_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 22731.150458000004,
+       "sim_kg_ha": 13758.898216203279,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": 8
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-30",
+        "date_anthesis": "1999-06-16"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-24",
+        "tuber_init": "1999-06-08"
+       }
+      },
+      {
+       "id": "pot_CHUK9801_UK04_19990512_bintje_irr",
+       "site": "Sutton Bonington, UK",
+       "mode": "pp",
+       "obs_kg_ha": 27173.027266666668,
+       "sim_kg_ha": 13758.898216203279,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 6,
+        "tuber_init": 1
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-30",
+        "date_anthesis": "1999-06-16"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-24",
+        "tuber_init": "1999-06-15"
+       }
+      },
+      {
+       "id": "pot_DIJY8101_DIJY_19810429_bintje_rf",
+       "site": "Jyndevad",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 9992.559523809525,
+       "sim_kg_ha": 10418.467929857668,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": 0
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-21",
+        "date_anthesis": "1981-06-05"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1981-06-05"
+       }
+      },
+      {
+       "id": "pot_DIJY8101_DIJY_19820429_bintje_rf",
+       "site": "Jyndevad",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 15416.733630952382,
+       "sim_kg_ha": 10999.200076769079,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": 3
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-27",
+        "date_anthesis": "1982-06-08"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1982-06-05"
+       }
+      },
+      {
+       "id": "pot_DIJY8101_DIJY_19830502_bintje_rf",
+       "site": "Jyndevad",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11441.683035714288,
+       "sim_kg_ha": 8096.110604661791,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -5
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-24",
+        "date_anthesis": "1983-06-10"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1983-06-15"
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_bintje_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11850.0,
+       "sim_kg_ha": 16132.578920081929,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -13,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1981-06-04",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_bintje_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13170.0,
+       "sim_kg_ha": 16389.2723192395,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": "1982-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_bintje_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 16000.0,
+       "sim_kg_ha": 14308.18332657616,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -15,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1983-06-03",
+        "tuber_init": null
+       }
+      }
+     ],
+     "default_summary": {
+      "yield": {
+       "n": 18,
+       "mean_obs_kg_ha": 15843.860037793354,
+       "mean_sim_kg_ha": 10192.496317768537,
+       "bias_kg_ha": -5651.363720024818,
+       "bias_pct": -35.66910908417686,
+       "rmse_kg_ha": 8340.485041273445,
+       "rrmse_pct": 52.6417490521777,
+       "mae_kg_ha": 6552.3265102562655,
+       "r": 0.01858536884301484
+      },
+      "emergence": {
+       "n": 15,
+       "bias_days": 1.2666666666666666,
+       "mae_days": 5.933333333333334,
+       "rmse_days": 7.0379921379135775
+      },
+      "tuber_init": {
+       "n": 15,
+       "bias_days": -2.2,
+       "mae_days": 3.6666666666666665,
+       "rmse_days": 4.250490167812021
+      }
+     },
+     "pheno_only_summary": {
+      "yield": {
+       "n": 18,
+       "mean_obs_kg_ha": 15843.860037793354,
+       "mean_sim_kg_ha": 9920.315943744485,
+       "bias_kg_ha": -5923.54409404887,
+       "bias_pct": -37.38700089447312,
+       "rmse_kg_ha": 8437.49450070192,
+       "rrmse_pct": 53.254033301073314,
+       "mae_kg_ha": 6667.4786604778665,
+       "r": 0.03837264393917941
+      },
+      "emergence": {
+       "n": 15,
+       "bias_days": 1.2666666666666666,
+       "mae_days": 5.933333333333334,
+       "rmse_days": 7.0379921379135775
+      },
+      "tuber_init": {
+       "n": 15,
+       "bias_days": -0.4,
+       "mae_days": 2.933333333333333,
+       "rmse_days": 3.759432581299116
+      }
+     },
+     "calibrated_summary": {
+      "yield": {
+       "n": 18,
+       "mean_obs_kg_ha": 15843.860037793354,
+       "mean_sim_kg_ha": 11109.234468598552,
+       "bias_kg_ha": -4734.625569194803,
+       "bias_pct": -29.883030763343044,
+       "rmse_kg_ha": 7738.481931887471,
+       "rrmse_pct": 48.84215029310019,
+       "mae_kg_ha": 6176.10634161157,
+       "r": 0.04689863436301367
+      },
+      "emergence": {
+       "n": 15,
+       "bias_days": 1.2666666666666666,
+       "mae_days": 5.933333333333334,
+       "rmse_days": 7.0379921379135775
+      },
+      "tuber_init": {
+       "n": 15,
+       "bias_days": -0.4,
+       "mae_days": 2.933333333333333,
+       "rmse_days": 3.759432581299116
+      }
+     }
+    },
+    "heldout_central_eu": {
+     "default": [
+      {
+       "id": "pot_CHBE9801_BE01_19980507_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 16078.215666666667,
+       "sim_kg_ha": 12279.851309663742,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 5,
+        "tuber_init": -3
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-20",
+        "date_anthesis": "1998-06-01"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-15",
+        "tuber_init": "1998-06-04"
+       }
+      },
+      {
+       "id": "pot_CHBE9801_BE02_19990511_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 17087.759092106367,
+       "sim_kg_ha": 12133.730863481416,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 0,
+        "tuber_init": -12
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-24",
+        "date_anthesis": "1999-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-24",
+        "tuber_init": "1999-06-14"
+       }
+      },
+      {
+       "id": "pot_CHBE9801_BE03_19980505_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 17575.6205,
+       "sim_kg_ha": 12564.36413047617,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": -4
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-18",
+        "date_anthesis": "1998-05-31"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-15",
+        "tuber_init": "1998-06-04"
+       }
+      },
+      {
+       "id": "pot_CHBE9801_BE04_19990507_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 16468.76306627631,
+       "sim_kg_ha": 13434.33924339428,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 1,
+        "tuber_init": -10
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-22",
+        "date_anthesis": "1999-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-21",
+        "tuber_init": "1999-06-12"
+       }
+      },
+      {
+       "id": "pot_CHIT9801_IT01_19980521_bintje_rf",
+       "site": "Rapolano_IT",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8587.415735032813,
+       "sim_kg_ha": 448.64626159544923,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 7,
+        "tuber_init": 0
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-05",
+        "date_anthesis": "1998-06-16"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-29",
+        "tuber_init": "1998-06-16"
+       }
+      },
+      {
+       "id": "pot_CHIT9801_IT02_19990506_bintje_irr",
+       "site": "Rapolano_IT",
+       "mode": "pp",
+       "obs_kg_ha": 10564.824398878522,
+       "sim_kg_ha": 11623.161358082652,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": -14
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-20",
+        "date_anthesis": "1999-06-01"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-27",
+        "tuber_init": "1999-06-15"
+       }
+      }
+     ],
+     "pheno_only": [
+      {
+       "id": "pot_CHBE9801_BE01_19980507_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 16078.215666666667,
+       "sim_kg_ha": 12216.51334463657,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 5,
+        "tuber_init": -2
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-20",
+        "date_anthesis": "1998-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-15",
+        "tuber_init": "1998-06-04"
+       }
+      },
+      {
+       "id": "pot_CHBE9801_BE02_19990511_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 17087.759092106367,
+       "sim_kg_ha": 11975.183472029428,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 0,
+        "tuber_init": -10
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-24",
+        "date_anthesis": "1999-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-24",
+        "tuber_init": "1999-06-14"
+       }
+      },
+      {
+       "id": "pot_CHBE9801_BE03_19980505_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 17575.6205,
+       "sim_kg_ha": 12265.90659004575,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": -2
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-18",
+        "date_anthesis": "1998-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-15",
+        "tuber_init": "1998-06-04"
+       }
+      },
+      {
+       "id": "pot_CHBE9801_BE04_19990507_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 16468.76306627631,
+       "sim_kg_ha": 13237.179227735278,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 1,
+        "tuber_init": -8
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-22",
+        "date_anthesis": "1999-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-21",
+        "tuber_init": "1999-06-12"
+       }
+      },
+      {
+       "id": "pot_CHIT9801_IT01_19980521_bintje_rf",
+       "site": "Rapolano_IT",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8587.415735032813,
+       "sim_kg_ha": 367.33365809789717,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 7,
+        "tuber_init": 2
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-05",
+        "date_anthesis": "1998-06-18"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-29",
+        "tuber_init": "1998-06-16"
+       }
+      },
+      {
+       "id": "pot_CHIT9801_IT02_19990506_bintje_irr",
+       "site": "Rapolano_IT",
+       "mode": "pp",
+       "obs_kg_ha": 10564.824398878522,
+       "sim_kg_ha": 11531.404106873368,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": -13
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-20",
+        "date_anthesis": "1999-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-27",
+        "tuber_init": "1999-06-15"
+       }
+      }
+     ],
+     "calibrated": [
+      {
+       "id": "pot_CHBE9801_BE01_19980507_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 16078.215666666667,
+       "sim_kg_ha": 13804.664600980788,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 5,
+        "tuber_init": -2
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-20",
+        "date_anthesis": "1998-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-15",
+        "tuber_init": "1998-06-04"
+       }
+      },
+      {
+       "id": "pot_CHBE9801_BE02_19990511_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 17087.759092106367,
+       "sim_kg_ha": 13693.638192514933,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 0,
+        "tuber_init": -10
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-24",
+        "date_anthesis": "1999-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-24",
+        "tuber_init": "1999-06-14"
+       }
+      },
+      {
+       "id": "pot_CHBE9801_BE03_19980505_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 17575.6205,
+       "sim_kg_ha": 13669.746040799924,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 3,
+        "tuber_init": -2
+       },
+       "sim_dates": {
+        "date_emergence": "1998-05-18",
+        "date_anthesis": "1998-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-15",
+        "tuber_init": "1998-06-04"
+       }
+      },
+      {
+       "id": "pot_CHBE9801_BE04_19990507_bintje_irr",
+       "site": "Tervuren, Belgium",
+       "mode": "pp",
+       "obs_kg_ha": 16468.76306627631,
+       "sim_kg_ha": 15020.595049244674,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 1,
+        "tuber_init": -8
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-22",
+        "date_anthesis": "1999-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-21",
+        "tuber_init": "1999-06-12"
+       }
+      },
+      {
+       "id": "pot_CHIT9801_IT01_19980521_bintje_rf",
+       "site": "Rapolano_IT",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8587.415735032813,
+       "sim_kg_ha": 420.75650509060205,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": 7,
+        "tuber_init": 2
+       },
+       "sim_dates": {
+        "date_emergence": "1998-06-05",
+        "date_anthesis": "1998-06-18"
+       },
+       "obs_dates": {
+        "emergence": "1998-05-29",
+        "tuber_init": "1998-06-16"
+       }
+      },
+      {
+       "id": "pot_CHIT9801_IT02_19990506_bintje_irr",
+       "site": "Rapolano_IT",
+       "mode": "pp",
+       "obs_kg_ha": 10564.824398878522,
+       "sim_kg_ha": 13416.644085044483,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": -13
+       },
+       "sim_dates": {
+        "date_emergence": "1999-05-20",
+        "date_anthesis": "1999-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1999-05-27",
+        "tuber_init": "1999-06-15"
+       }
+      }
+     ],
+     "default_summary": {
+      "yield": {
+       "n": 6,
+       "mean_obs_kg_ha": 14393.76640982678,
+       "mean_sim_kg_ha": 10414.015527782285,
+       "bias_kg_ha": -3979.7508820444946,
+       "bias_pct": -27.649127884467234,
+       "rmse_kg_ha": 4841.660036900285,
+       "rrmse_pct": 33.637200292446266,
+       "mae_kg_ha": 4332.529868445872,
+       "r": 0.7893095112584894
+      },
+      "emergence": {
+       "n": 6,
+       "bias_days": 1.5,
+       "mae_days": 3.8333333333333335,
+       "rmse_days": 4.708148963941845
+      },
+      "tuber_init": {
+       "n": 6,
+       "bias_days": -7.166666666666667,
+       "mae_days": 7.166666666666667,
+       "rmse_days": 8.803408430829505
+      }
+     },
+     "pheno_only_summary": {
+      "yield": {
+       "n": 6,
+       "mean_obs_kg_ha": 14393.76640982678,
+       "mean_sim_kg_ha": 10265.586733236381,
+       "bias_kg_ha": -4128.179676590398,
+       "bias_pct": -28.680329797293677,
+       "rmse_kg_ha": 4969.765183747166,
+       "rrmse_pct": 34.527204640157656,
+       "mae_kg_ha": 4450.37291258868,
+       "r": 0.783835640384532
+      },
+      "emergence": {
+       "n": 6,
+       "bias_days": 1.5,
+       "mae_days": 3.8333333333333335,
+       "rmse_days": 4.708148963941845
+      },
+      "tuber_init": {
+       "n": 6,
+       "bias_days": -5.5,
+       "mae_days": 6.166666666666667,
+       "rmse_days": 7.582875444051551
+      }
+     },
+     "calibrated_summary": {
+      "yield": {
+       "n": 6,
+       "mean_obs_kg_ha": 14393.76640982678,
+       "mean_sim_kg_ha": 11671.007412279234,
+       "bias_kg_ha": -2722.7589975475457,
+       "bias_pct": -18.916237210079277,
+       "rmse_kg_ha": 4259.681825487158,
+       "rrmse_pct": 29.59393465339987,
+       "mae_kg_ha": 3673.365559602867,
+       "r": 0.765709085965674
+      },
+      "emergence": {
+       "n": 6,
+       "bias_days": 1.5,
+       "mae_days": 3.8333333333333335,
+       "rmse_days": 4.708148963941845
+      },
+      "tuber_init": {
+       "n": 6,
+       "bias_days": -5.5,
+       "mae_days": 6.166666666666667,
+       "rmse_days": 7.582875444051551
+      }
+     }
+    },
+    "heldout_cultivar": {
+     "default": [
+      {
+       "id": "pot_DIJY8401_DIJY_19840426_tilva_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 13849.294544544544,
+       "sim_kg_ha": 14395.11867645142,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -12
+       },
+       "sim_dates": {
+        "date_emergence": "1984-05-24",
+        "date_anthesis": "1984-06-06"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1984-06-18"
+       }
+      },
+      {
+       "id": "pot_DIJY8401_DIJY_19850429_tilva_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 16002.577577577576,
+       "sim_kg_ha": 15369.297766151618,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -16
+       },
+       "sim_dates": {
+        "date_emergence": "1985-05-22",
+        "date_anthesis": "1985-06-03"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1985-06-19"
+       }
+      },
+      {
+       "id": "pot_DIJY8401_DIJY_19860428_tilva_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 18050.758358358355,
+       "sim_kg_ha": 16087.676383012129,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -10
+       },
+       "sim_dates": {
+        "date_emergence": "1986-05-18",
+        "date_anthesis": "1986-06-03"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1986-06-13"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19900417_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 12988.355483333333,
+       "sim_kg_ha": 15411.376513505238,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -12
+       },
+       "sim_dates": {
+        "date_emergence": "1990-05-06",
+        "date_anthesis": "1990-05-22"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1990-06-03"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19910411_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 13559.389883333331,
+       "sim_kg_ha": 14399.692370723385,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": 7
+       },
+       "sim_dates": {
+        "date_emergence": "1991-05-22",
+        "date_anthesis": "1991-06-10"
+       },
+       "obs_dates": {
+        "emergence": "1991-05-29",
+        "tuber_init": "1991-06-03"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19920409_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 12773.16575,
+       "sim_kg_ha": 13788.534902163388,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -4,
+        "tuber_init": -6
+       },
+       "sim_dates": {
+        "date_emergence": "1992-05-14",
+        "date_anthesis": "1992-05-25"
+       },
+       "obs_dates": {
+        "emergence": "1992-05-18",
+        "tuber_init": "1992-05-31"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19930420_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 11354.500933333335,
+       "sim_kg_ha": 17211.795373509703,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -5,
+        "tuber_init": -5
+       },
+       "sim_dates": {
+        "date_emergence": "1993-05-08",
+        "date_anthesis": "1993-05-20"
+       },
+       "obs_dates": {
+        "emergence": "1993-05-13",
+        "tuber_init": "1993-05-25"
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_dianellla_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 21750.0,
+       "sim_kg_ha": 14940.13613048716,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -3,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1981-05-25",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_kaptah_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13180.0,
+       "sim_kg_ha": 14940.13613048716,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -8,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1981-05-30",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_posmo_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13900.0,
+       "sim_kg_ha": 14940.13613048716,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1981-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_sava_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 10120.0,
+       "sim_kg_ha": 14940.13613048716,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1981-06-01",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_dianellla_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 20590.0,
+       "sim_kg_ha": 14769.008760072915,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1982-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_kaptah_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13860.0,
+       "sim_kg_ha": 14769.008760072915,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1982-06-01",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_posmo_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11420.0,
+       "sim_kg_ha": 14769.008760072915,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1982-06-01",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_sava_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8660.0,
+       "sim_kg_ha": 14769.008760072915,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -13,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-04"
+       },
+       "obs_dates": {
+        "emergence": "1982-06-04",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_dianellla_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 15200.0,
+       "sim_kg_ha": 12743.101423000067,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-05"
+       },
+       "obs_dates": {
+        "emergence": "1983-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_kaptah_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 14920.0,
+       "sim_kg_ha": 12743.101423000067,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -15,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-05"
+       },
+       "obs_dates": {
+        "emergence": "1983-06-03",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_posmo_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 16470.0,
+       "sim_kg_ha": 12743.101423000067,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -11,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-05"
+       },
+       "obs_dates": {
+        "emergence": "1983-05-30",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_sava_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 12300.0,
+       "sim_kg_ha": 12743.101423000067,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -15,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-05"
+       },
+       "obs_dates": {
+        "emergence": "1983-06-03",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19840413_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 13053.6,
+       "sim_kg_ha": 15262.712253779133,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -14,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1984-05-15",
+        "date_anthesis": "1984-06-02"
+       },
+       "obs_dates": {
+        "emergence": "1984-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19850424_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 9908.6,
+       "sim_kg_ha": 12858.737468501646,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -9,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1985-05-25",
+        "date_anthesis": "1985-06-10"
+       },
+       "obs_dates": {
+        "emergence": "1985-06-03",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19860515_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 8201.65,
+       "sim_kg_ha": 12844.779271692558,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -8,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1986-06-07",
+        "date_anthesis": "1986-06-22"
+       },
+       "obs_dates": {
+        "emergence": "1986-06-15",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19870429_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 10498.25,
+       "sim_kg_ha": 12886.61979051435,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1987-05-26",
+        "date_anthesis": "1987-06-13"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": null
+       }
+      }
+     ],
+     "pheno_only": [
+      {
+       "id": "pot_DIJY8401_DIJY_19840426_tilva_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 13849.294544544544,
+       "sim_kg_ha": 14128.628648516202,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -10
+       },
+       "sim_dates": {
+        "date_emergence": "1984-05-24",
+        "date_anthesis": "1984-06-08"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1984-06-18"
+       }
+      },
+      {
+       "id": "pot_DIJY8401_DIJY_19850429_tilva_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 16002.577577577576,
+       "sim_kg_ha": 15050.860569036255,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -14
+       },
+       "sim_dates": {
+        "date_emergence": "1985-05-22",
+        "date_anthesis": "1985-06-05"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1985-06-19"
+       }
+      },
+      {
+       "id": "pot_DIJY8401_DIJY_19860428_tilva_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 18050.758358358355,
+       "sim_kg_ha": 15943.32553865221,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -7
+       },
+       "sim_dates": {
+        "date_emergence": "1986-05-18",
+        "date_anthesis": "1986-06-06"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1986-06-13"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19900417_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 12988.355483333333,
+       "sim_kg_ha": 15268.676283278834,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -9
+       },
+       "sim_dates": {
+        "date_emergence": "1990-05-06",
+        "date_anthesis": "1990-05-25"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1990-06-03"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19910411_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 13559.389883333331,
+       "sim_kg_ha": 14195.988354966054,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": 10
+       },
+       "sim_dates": {
+        "date_emergence": "1991-05-22",
+        "date_anthesis": "1991-06-13"
+       },
+       "obs_dates": {
+        "emergence": "1991-05-29",
+        "tuber_init": "1991-06-03"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19920409_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 12773.16575,
+       "sim_kg_ha": 13394.92686196263,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -4,
+        "tuber_init": -4
+       },
+       "sim_dates": {
+        "date_emergence": "1992-05-14",
+        "date_anthesis": "1992-05-27"
+       },
+       "obs_dates": {
+        "emergence": "1992-05-18",
+        "tuber_init": "1992-05-31"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19930420_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 11354.500933333335,
+       "sim_kg_ha": 16939.13386757856,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -5,
+        "tuber_init": -3
+       },
+       "sim_dates": {
+        "date_emergence": "1993-05-08",
+        "date_anthesis": "1993-05-22"
+       },
+       "obs_dates": {
+        "emergence": "1993-05-13",
+        "tuber_init": "1993-05-25"
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_dianellla_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 21750.0,
+       "sim_kg_ha": 14486.42240441992,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -3,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1981-05-25",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_kaptah_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13180.0,
+       "sim_kg_ha": 14486.42240441992,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -8,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1981-05-30",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_posmo_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13900.0,
+       "sim_kg_ha": 14486.42240441992,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1981-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_sava_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 10120.0,
+       "sim_kg_ha": 14486.42240441992,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1981-06-01",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_dianellla_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 20590.0,
+       "sim_kg_ha": 14482.264858784401,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": "1982-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_kaptah_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13860.0,
+       "sim_kg_ha": 14442.59324697423,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": "1982-06-01",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_posmo_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11420.0,
+       "sim_kg_ha": 14442.59324697423,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": "1982-06-01",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_sava_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8660.0,
+       "sim_kg_ha": 14442.59324697423,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -13,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": "1982-06-04",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_dianellla_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 15200.0,
+       "sim_kg_ha": 12577.203109631846,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1983-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_kaptah_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 14920.0,
+       "sim_kg_ha": 12577.203109631846,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -15,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1983-06-03",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_posmo_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 16470.0,
+       "sim_kg_ha": 12577.203109631846,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -11,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1983-05-30",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_sava_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 12300.0,
+       "sim_kg_ha": 12577.203109631846,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -15,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1983-06-03",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19840413_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 13053.6,
+       "sim_kg_ha": 14980.235419565961,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -14,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1984-05-15",
+        "date_anthesis": "1984-06-05"
+       },
+       "obs_dates": {
+        "emergence": "1984-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19850424_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 9908.6,
+       "sim_kg_ha": 12393.328870351626,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -9,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1985-05-25",
+        "date_anthesis": "1985-06-13"
+       },
+       "obs_dates": {
+        "emergence": "1985-06-03",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19860515_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 8201.65,
+       "sim_kg_ha": 12327.937148131321,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -8,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1986-06-07",
+        "date_anthesis": "1986-06-25"
+       },
+       "obs_dates": {
+        "emergence": "1986-06-15",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19870429_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 10498.25,
+       "sim_kg_ha": 12375.86849861865,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1987-05-26",
+        "date_anthesis": "1987-06-17"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": null
+       }
+      }
+     ],
+     "calibrated": [
+      {
+       "id": "pot_DIJY8401_DIJY_19840426_tilva_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 13849.294544544544,
+       "sim_kg_ha": 15783.55116713848,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -10
+       },
+       "sim_dates": {
+        "date_emergence": "1984-05-24",
+        "date_anthesis": "1984-06-08"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1984-06-18"
+       }
+      },
+      {
+       "id": "pot_DIJY8401_DIJY_19850429_tilva_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 16002.577577577576,
+       "sim_kg_ha": 16839.04285191573,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -14
+       },
+       "sim_dates": {
+        "date_emergence": "1985-05-22",
+        "date_anthesis": "1985-06-05"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1985-06-19"
+       }
+      },
+      {
+       "id": "pot_DIJY8401_DIJY_19860428_tilva_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 18050.758358358355,
+       "sim_kg_ha": 17934.51273016314,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -7
+       },
+       "sim_dates": {
+        "date_emergence": "1986-05-18",
+        "date_anthesis": "1986-06-06"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1986-06-13"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19900417_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 12988.355483333333,
+       "sim_kg_ha": 17318.211531612014,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": -9
+       },
+       "sim_dates": {
+        "date_emergence": "1990-05-06",
+        "date_anthesis": "1990-05-25"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": "1990-06-03"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19910411_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 13559.389883333331,
+       "sim_kg_ha": 16032.321302887956,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": 10
+       },
+       "sim_dates": {
+        "date_emergence": "1991-05-22",
+        "date_anthesis": "1991-06-13"
+       },
+       "obs_dates": {
+        "emergence": "1991-05-29",
+        "tuber_init": "1991-06-03"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19920409_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 12773.16575,
+       "sim_kg_ha": 15082.52034640936,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -4,
+        "tuber_init": -4
+       },
+       "sim_dates": {
+        "date_emergence": "1992-05-14",
+        "date_anthesis": "1992-05-27"
+       },
+       "obs_dates": {
+        "emergence": "1992-05-18",
+        "tuber_init": "1992-05-31"
+       }
+      },
+      {
+       "id": "pot_DIJY9001_DIJY_19930420_kaptah_irr",
+       "site": "Jyndevad",
+       "mode": "pp",
+       "obs_kg_ha": 11354.500933333335,
+       "sim_kg_ha": 18898.34285488231,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -5,
+        "tuber_init": -3
+       },
+       "sim_dates": {
+        "date_emergence": "1993-05-08",
+        "date_anthesis": "1993-05-22"
+       },
+       "obs_dates": {
+        "emergence": "1993-05-13",
+        "tuber_init": "1993-05-25"
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_dianellla_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 21750.0,
+       "sim_kg_ha": 16132.578920081929,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -3,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1981-05-25",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_kaptah_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13180.0,
+       "sim_kg_ha": 16132.578920081929,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -8,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1981-05-30",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_posmo_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13900.0,
+       "sim_kg_ha": 16132.578920081929,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1981-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19810430_sava_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 10120.0,
+       "sim_kg_ha": 16132.578920081929,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1981-05-22",
+        "date_anthesis": "1981-06-07"
+       },
+       "obs_dates": {
+        "emergence": "1981-06-01",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_dianellla_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 20590.0,
+       "sim_kg_ha": 16389.2723192395,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -7,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": "1982-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_kaptah_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 13860.0,
+       "sim_kg_ha": 16299.019236819087,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": "1982-06-01",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_posmo_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 11420.0,
+       "sim_kg_ha": 16299.019236819087,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": "1982-06-01",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19820419_sava_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8660.0,
+       "sim_kg_ha": 16299.019236819087,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -13,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1982-05-22",
+        "date_anthesis": "1982-06-06"
+       },
+       "obs_dates": {
+        "emergence": "1982-06-04",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_dianellla_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 15200.0,
+       "sim_kg_ha": 14308.18332657616,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -10,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1983-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_kaptah_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 14920.0,
+       "sim_kg_ha": 14308.18332657616,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -15,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1983-06-03",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_posmo_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 16470.0,
+       "sim_kg_ha": 14308.18332657616,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -11,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1983-05-30",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_DITY8101_DITY_19830419_sava_rf",
+       "site": "Tylstrup",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 12300.0,
+       "sim_kg_ha": 14308.18332657616,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -15,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1983-05-19",
+        "date_anthesis": "1983-06-08"
+       },
+       "obs_dates": {
+        "emergence": "1983-06-03",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19840413_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 13053.6,
+       "sim_kg_ha": 16803.56231155457,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -14,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1984-05-15",
+        "date_anthesis": "1984-06-05"
+       },
+       "obs_dates": {
+        "emergence": "1984-05-29",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19850424_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 9908.6,
+       "sim_kg_ha": 13627.654487037098,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -9,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1985-05-25",
+        "date_anthesis": "1985-06-13"
+       },
+       "obs_dates": {
+        "emergence": "1985-06-03",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19860515_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 8201.65,
+       "sim_kg_ha": 13581.072171083495,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": -8,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1986-06-07",
+        "date_anthesis": "1986-06-25"
+       },
+       "obs_dates": {
+        "emergence": "1986-06-15",
+        "tuber_init": null
+       }
+      },
+      {
+       "id": "pot_SCDU8401_SCDU_19870429_marispiper_irr",
+       "site": "Dundee",
+       "mode": "pp",
+       "obs_kg_ha": 10498.25,
+       "sim_kg_ha": 13679.541671760944,
+       "finish": "harvest",
+       "pheno_days": {
+        "emergence": null,
+        "tuber_init": null
+       },
+       "sim_dates": {
+        "date_emergence": "1987-05-26",
+        "date_anthesis": "1987-06-17"
+       },
+       "obs_dates": {
+        "emergence": null,
+        "tuber_init": null
+       }
+      }
+     ],
+     "default_summary": {
+      "yield": {
+       "n": 23,
+       "mean_obs_kg_ha": 13591.745327412194,
+       "mean_sim_kg_ha": 14361.97069670631,
+       "bias_kg_ha": 770.2253692941158,
+       "bias_pct": 5.666861398151014,
+       "rmse_kg_ha": 3421.2283065232255,
+       "rrmse_pct": 25.17136853368788,
+       "mae_kg_ha": 2821.3482064429777,
+       "r": 0.18113114190160265
+      },
+      "emergence": {
+       "n": 18,
+       "bias_days": -9.222222222222221,
+       "mae_days": 9.222222222222221,
+       "rmse_days": 9.837569708915805
+      },
+      "tuber_init": {
+       "n": 7,
+       "bias_days": -7.714285714285714,
+       "mae_days": 9.714285714285714,
+       "rmse_days": 10.37854930682924
+      }
+     },
+     "pheno_only_summary": {
+      "yield": {
+       "n": 23,
+       "mean_obs_kg_ha": 13591.745327412194,
+       "mean_sim_kg_ha": 14046.23724854663,
+       "bias_kg_ha": 454.49192113443496,
+       "bias_pct": 3.343881967960388,
+       "rmse_kg_ha": 3327.977579328215,
+       "rrmse_pct": 24.48528499585893,
+       "mae_kg_ha": 2653.522637321182,
+       "r": 0.21296813677448398
+      },
+      "emergence": {
+       "n": 18,
+       "bias_days": -9.222222222222221,
+       "mae_days": 9.222222222222221,
+       "rmse_days": 9.837569708915805
+      },
+      "tuber_init": {
+       "n": 7,
+       "bias_days": -5.285714285714286,
+       "mae_days": 8.142857142857142,
+       "rmse_days": 8.87210717441385
+      }
+     },
+     "calibrated_summary": {
+      "yield": {
+       "n": 23,
+       "mean_obs_kg_ha": 13591.745327412194,
+       "mean_sim_kg_ha": 15766.509236642358,
+       "bias_kg_ha": 2174.7639092301633,
+       "bias_pct": 16.000622854844412,
+       "rmse_kg_ha": 3931.7634465098854,
+       "rrmse_pct": 28.927583263204614,
+       "mae_kg_ha": 3357.3590752427976,
+       "r": 0.24821719701256673
+      },
+      "emergence": {
+       "n": 18,
+       "bias_days": -9.222222222222221,
+       "mae_days": 9.222222222222221,
+       "rmse_days": 9.837569708915805
+      },
+      "tuber_init": {
+       "n": 7,
+       "bias_days": -5.285714285714286,
+       "mae_days": 8.142857142857142,
+       "rmse_days": 8.87210717441385
+      }
+     }
+    }
+   },
+   "variants": {
+    "default": "WOFOST 7.2 [M-sw] parameter set unchanged",
+    "pheno_only": "phenology parameters [C] only (TSUMEM/TSUM1)",
+    "calibrated": "phenology + AMAXTB and SPAN multipliers [C]"
+   },
+   "overrides_pheno_only": {
+    "TSUMEM": 170.0,
+    "TSUM1": 175.0
+   },
+   "heldout_accesses": 29,
+   "dropped_after_split": [],
+   "unscored_groups": {
+    "heldout_elevated_co2": 10
+   },
+   "calibrated_param_file": "data/params/yield/potato/calibrated/wofost72_potato_701_c6cal.yaml",
+   "pheno_only_param_file": "data/params/yield/potato/calibrated/wofost72_potato_701_c6cal_pheno.yaml"
+  },
+  "maize": {
+   "fitted": {
+    "pheno": {
+     "TSUM1": 910.0
+    },
+    "growth": {
+     "AMAXTB_scale": 0.75,
+     "SPAN_scale": 0.8
+    }
+   },
+   "fitted_sha256": "dce29b17cfc1f1ab18a4224a7301fae49aed0bb32a8b5dc4c72ff26a2c2e28a8",
+   "train_ids": [
+    "mz_drops_Bol12W",
+    "mz_drops_Cam11W",
+    "mz_drops_Cam12W",
+    "mz_drops_Cam13W",
+    "mz_drops_Cra12W",
+    "mz_drops_Gai12W",
+    "mz_drops_Gai13W",
+    "mz_drops_Gra13W",
+    "mz_drops_Kar11W",
+    "mz_drops_Kar13W",
+    "mz_drops_Ner11W",
+    "mz_drops_Ner12W",
+    "mz_drops_Ner13W"
+   ],
+   "n_fit_requests": 39,
+   "pheno_fit": {
+    "TSUM1": {
+     "fitted": 910.0,
+     "default": 775.0,
+     "n_cases": 13,
+     "sse_days2_best": 187,
+     "minimising_grid_values": [
+      910,
+      910
+     ],
+     "sse_days2_default": 1144
+    }
+   },
+   "growth_fit": {
+    "best": {
+     "AMAXTB_scale": 0.75,
+     "SPAN_scale": 0.8,
+     "rmse_kg_ha": 2162.1533940190657
+    },
+    "default": {
+     "rmse_kg_ha": 3783.5199820359767
+    },
+    "five_lowest_sse": [
+     {
+      "AMAXTB_scale": 0.75,
+      "SPAN_scale": 0.8,
+      "rmse_kg_ha": 2162.1533940190657
+     },
+     {
+      "AMAXTB_scale": 0.7,
+      "SPAN_scale": 0.8,
+      "rmse_kg_ha": 2171.2619787283356
+     },
+     {
+      "AMAXTB_scale": 0.8,
+      "SPAN_scale": 0.8,
+      "rmse_kg_ha": 2185.318949658021
+     },
+     {
+      "AMAXTB_scale": 0.7,
+      "SPAN_scale": 0.9,
+      "rmse_kg_ha": 2229.9744048830225
+     },
+     {
+      "AMAXTB_scale": 0.85,
+      "SPAN_scale": 0.8,
+      "rmse_kg_ha": 2232.6847207327114
+     }
+    ],
+    "grid": {
+     "AMAXTB_scale": [
+      0.7,
+      1.3
+     ],
+     "SPAN_scale": [
+      0.7,
+      1.3
+     ]
+    },
+    "at_grid_edge": false
+   },
+   "overrides_calibrated": {
+    "TSUM1": 910.0,
+    "AMAXTB": [
+     0.0,
+     52.5,
+     1.25,
+     52.5,
+     1.5,
+     47.25,
+     1.75,
+     36.75,
+     2.0,
+     15.75
+    ],
+    "SPAN": 26.400000000000002
+   },
+   "groups": {
+    "train": {
+     "default": [
+      {
+       "id": "mz_drops_Bol12W",
+       "site": "Bologna",
+       "mode": "pp",
+       "obs_kg_ha": 3515.5769302122826,
+       "sim_kg_ha": 9081.900470489469,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -1
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-07"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-08"
+       }
+      },
+      {
+       "id": "mz_drops_Cam11W",
+       "site": "Campagnola",
+       "mode": "pp",
+       "obs_kg_ha": 5688.6903924136805,
+       "sim_kg_ha": 11621.115227666334,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -5
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-03"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-08"
+       }
+      },
+      {
+       "id": "mz_drops_Cam12W",
+       "site": "Campagnola",
+       "mode": "pp",
+       "obs_kg_ha": 3594.9878579819547,
+       "sim_kg_ha": 9996.480127624345,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -5
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-07"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-12"
+       }
+      },
+      {
+       "id": "mz_drops_Cam13W",
+       "site": "Campagnola",
+       "mode": "pp",
+       "obs_kg_ha": 4568.246373980674,
+       "sim_kg_ha": 10533.369039668174,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -5
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-31"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-05"
+       }
+      },
+      {
+       "id": "mz_drops_Cra12W",
+       "site": "Craiova",
+       "mode": "pp",
+       "obs_kg_ha": 3688.6244034782167,
+       "sim_kg_ha": 8121.742552324584,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -5
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-18"
+       }
+      },
+      {
+       "id": "mz_drops_Gai12W",
+       "site": "Gaillac",
+       "mode": "pp",
+       "obs_kg_ha": 9544.47573024197,
+       "sim_kg_ha": 9750.851225567176,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -6
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-15"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-21"
+       }
+      },
+      {
+       "id": "mz_drops_Gai13W",
+       "site": "Gaillac",
+       "mode": "pp",
+       "obs_kg_ha": 8807.917700065575,
+       "sim_kg_ha": 10758.357282116609,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -10
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-23"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-02"
+       }
+      },
+      {
+       "id": "mz_drops_Gra13W",
+       "site": "Graneros",
+       "mode": "pp",
+       "obs_kg_ha": 8439.383440381154,
+       "sim_kg_ha": 17047.086242305682,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -4
+       },
+       "sim_dates": {
+        "date_anthesis": "2014-01-18"
+       },
+       "obs_dates": {
+        "anthesis_date": "2014-01-22"
+       }
+      },
+      {
+       "id": "mz_drops_Kar11W",
+       "site": "Karlsruhe",
+       "mode": "pp",
+       "obs_kg_ha": 9072.882814449249,
+       "sim_kg_ha": 11447.61320793597,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -18
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-14"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Kar13W",
+       "site": "Karlsruhe",
+       "mode": "pp",
+       "obs_kg_ha": 6797.310386601554,
+       "sim_kg_ha": 11521.24009297862,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -4
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-27"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-31"
+       }
+      },
+      {
+       "id": "mz_drops_Ner11W",
+       "site": "Nerac",
+       "mode": "pp",
+       "obs_kg_ha": 8221.88335561591,
+       "sim_kg_ha": 10181.450980771731,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -17
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-15"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Ner12W",
+       "site": "Nerac",
+       "mode": "pp",
+       "obs_kg_ha": 7568.0213621925595,
+       "sim_kg_ha": 8141.811981392629,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -11
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-20"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-31"
+       }
+      },
+      {
+       "id": "mz_drops_Ner13W",
+       "site": "Nerac",
+       "mode": "pp",
+       "obs_kg_ha": 6730.772314134881,
+       "sim_kg_ha": 11738.170182442791,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -8
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-24"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-01"
+       }
+      }
+     ],
+     "pheno_only": [
+      {
+       "id": "mz_drops_Bol12W",
+       "site": "Bologna",
+       "mode": "pp",
+       "obs_kg_ha": 3515.5769302122826,
+       "sim_kg_ha": 7853.353528125022,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 5
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-08"
+       }
+      },
+      {
+       "id": "mz_drops_Cam11W",
+       "site": "Campagnola",
+       "mode": "pp",
+       "obs_kg_ha": 5688.6903924136805,
+       "sim_kg_ha": 10185.19261742241,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-11"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-08"
+       }
+      },
+      {
+       "id": "mz_drops_Cam12W",
+       "site": "Campagnola",
+       "mode": "pp",
+       "obs_kg_ha": 3594.9878579819547,
+       "sim_kg_ha": 8506.597265220433,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 2
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-14"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-12"
+       }
+      },
+      {
+       "id": "mz_drops_Cam13W",
+       "site": "Campagnola",
+       "mode": "pp",
+       "obs_kg_ha": 4568.246373980674,
+       "sim_kg_ha": 10053.00571357362,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 2
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-07"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-05"
+       }
+      },
+      {
+       "id": "mz_drops_Cra12W",
+       "site": "Craiova",
+       "mode": "pp",
+       "obs_kg_ha": 3688.6244034782167,
+       "sim_kg_ha": 7218.570922046915,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 1
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-19"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-18"
+       }
+      },
+      {
+       "id": "mz_drops_Gai12W",
+       "site": "Gaillac",
+       "mode": "pp",
+       "obs_kg_ha": 9544.47573024197,
+       "sim_kg_ha": 8163.796102208379,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 4
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-25"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-21"
+       }
+      },
+      {
+       "id": "mz_drops_Gai13W",
+       "site": "Gaillac",
+       "mode": "pp",
+       "obs_kg_ha": 8807.917700065575,
+       "sim_kg_ha": 10144.83842214895,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -3
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-02"
+       }
+      },
+      {
+       "id": "mz_drops_Gra13W",
+       "site": "Graneros",
+       "mode": "pp",
+       "obs_kg_ha": 8439.383440381154,
+       "sim_kg_ha": 15249.499074378757,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 5
+       },
+       "sim_dates": {
+        "date_anthesis": "2014-01-27"
+       },
+       "obs_dates": {
+        "anthesis_date": "2014-01-22"
+       }
+      },
+      {
+       "id": "mz_drops_Kar11W",
+       "site": "Karlsruhe",
+       "mode": "pp",
+       "obs_kg_ha": 9072.882814449249,
+       "sim_kg_ha": 10643.65096365479,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -6
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-26"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Kar13W",
+       "site": "Karlsruhe",
+       "mode": "pp",
+       "obs_kg_ha": 6797.310386601554,
+       "sim_kg_ha": 9694.35504283016,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-03"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-31"
+       }
+      },
+      {
+       "id": "mz_drops_Ner11W",
+       "site": "Nerac",
+       "mode": "pp",
+       "obs_kg_ha": 8221.88335561591,
+       "sim_kg_ha": 8521.391876383546,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -6
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-26"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Ner12W",
+       "site": "Nerac",
+       "mode": "pp",
+       "obs_kg_ha": 7568.0213621925595,
+       "sim_kg_ha": 6982.692277257475,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -3
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-28"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-31"
+       }
+      },
+      {
+       "id": "mz_drops_Ner13W",
+       "site": "Nerac",
+       "mode": "pp",
+       "obs_kg_ha": 6730.772314134881,
+       "sim_kg_ha": 11093.07083869929,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -2
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-01"
+       }
+      }
+     ],
+     "calibrated": [
+      {
+       "id": "mz_drops_Bol12W",
+       "site": "Bologna",
+       "mode": "pp",
+       "obs_kg_ha": 3515.5769302122826,
+       "sim_kg_ha": 4788.951229663312,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 5
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-08"
+       }
+      },
+      {
+       "id": "mz_drops_Cam11W",
+       "site": "Campagnola",
+       "mode": "pp",
+       "obs_kg_ha": 5688.6903924136805,
+       "sim_kg_ha": 6941.195092932765,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-11"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-08"
+       }
+      },
+      {
+       "id": "mz_drops_Cam12W",
+       "site": "Campagnola",
+       "mode": "pp",
+       "obs_kg_ha": 3594.9878579819547,
+       "sim_kg_ha": 5401.793183251334,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 2
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-14"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-12"
+       }
+      },
+      {
+       "id": "mz_drops_Cam13W",
+       "site": "Campagnola",
+       "mode": "pp",
+       "obs_kg_ha": 4568.246373980674,
+       "sim_kg_ha": 6223.066845381936,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 2
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-07"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-05"
+       }
+      },
+      {
+       "id": "mz_drops_Cra12W",
+       "site": "Craiova",
+       "mode": "pp",
+       "obs_kg_ha": 3688.6244034782167,
+       "sim_kg_ha": 4129.209558163427,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 1
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-19"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-18"
+       }
+      },
+      {
+       "id": "mz_drops_Gai12W",
+       "site": "Gaillac",
+       "mode": "pp",
+       "obs_kg_ha": 9544.47573024197,
+       "sim_kg_ha": 5367.735657553129,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 4
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-25"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-21"
+       }
+      },
+      {
+       "id": "mz_drops_Gai13W",
+       "site": "Gaillac",
+       "mode": "pp",
+       "obs_kg_ha": 8807.917700065575,
+       "sim_kg_ha": 6402.529826078445,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -3
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-02"
+       }
+      },
+      {
+       "id": "mz_drops_Gra13W",
+       "site": "Graneros",
+       "mode": "pp",
+       "obs_kg_ha": 8439.383440381154,
+       "sim_kg_ha": 11133.986995741527,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 5
+       },
+       "sim_dates": {
+        "date_anthesis": "2014-01-27"
+       },
+       "obs_dates": {
+        "anthesis_date": "2014-01-22"
+       }
+      },
+      {
+       "id": "mz_drops_Kar11W",
+       "site": "Karlsruhe",
+       "mode": "pp",
+       "obs_kg_ha": 9072.882814449249,
+       "sim_kg_ha": 7802.232139140236,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -6
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-26"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Kar13W",
+       "site": "Karlsruhe",
+       "mode": "pp",
+       "obs_kg_ha": 6797.310386601554,
+       "sim_kg_ha": 7523.753702676258,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-03"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-31"
+       }
+      },
+      {
+       "id": "mz_drops_Ner11W",
+       "site": "Nerac",
+       "mode": "pp",
+       "obs_kg_ha": 8221.88335561591,
+       "sim_kg_ha": 5696.606640156815,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -6
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-26"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Ner12W",
+       "site": "Nerac",
+       "mode": "pp",
+       "obs_kg_ha": 7568.0213621925595,
+       "sim_kg_ha": 4080.3847817819383,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -3
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-28"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-31"
+       }
+      },
+      {
+       "id": "mz_drops_Ner13W",
+       "site": "Nerac",
+       "mode": "pp",
+       "obs_kg_ha": 6730.772314134881,
+       "sim_kg_ha": 7190.785344560094,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -2
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-01"
+       }
+      }
+     ],
+     "default_summary": {
+      "yield": {
+       "n": 13,
+       "mean_obs_kg_ha": 6633.751773980743,
+       "mean_sim_kg_ha": 10764.706816406471,
+       "bias_kg_ha": 4130.955042425729,
+       "bias_pct": 62.27177595984798,
+       "rmse_kg_ha": 4784.02255918647,
+       "rrmse_pct": 72.11639389267805,
+       "mae_kg_ha": 4130.955042425727,
+       "r": 0.3668446626055651
+      },
+      "anthesis_date": {
+       "n": 13,
+       "bias_days": -7.615384615384615,
+       "mae_days": 7.615384615384615,
+       "rmse_days": 9.059631508892792
+      }
+     },
+     "pheno_only_summary": {
+      "yield": {
+       "n": 13,
+       "mean_obs_kg_ha": 6633.751773980743,
+       "mean_sim_kg_ha": 9562.308818765365,
+       "bias_kg_ha": 2928.557044784622,
+       "bias_pct": 44.14631636159746,
+       "rmse_kg_ha": 3783.5199820359767,
+       "rrmse_pct": 57.034391863679645,
+       "mae_kg_ha": 3231.0199237028796,
+       "r": 0.3496516821836225
+      },
+      "anthesis_date": {
+       "n": 13,
+       "bias_days": 0.38461538461538464,
+       "mae_days": 3.4615384615384617,
+       "rmse_days": 3.7927055494218616
+      }
+     },
+     "calibrated_summary": {
+      "yield": {
+       "n": 13,
+       "mean_obs_kg_ha": 6633.751773980743,
+       "mean_sim_kg_ha": 6360.171615160094,
+       "bias_kg_ha": -273.58015882064865,
+       "bias_pct": -4.124063850168459,
+       "rmse_kg_ha": 2162.1533940190657,
+       "rrmse_pct": 32.5932212673314,
+       "mae_kg_ha": 1859.6032131569966,
+       "r": 0.4127293667012977
+      },
+      "anthesis_date": {
+       "n": 13,
+       "bias_days": 0.38461538461538464,
+       "mae_days": 3.4615384615384617,
+       "rmse_days": 3.7927055494218616
+      }
+     }
+    },
+    "heldout_hu": {
+     "default": [
+      {
+       "id": "mz_drops_Deb11R",
+       "site": "Debrecen",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5196.147078190762,
+       "sim_kg_ha": 10203.163831812224,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -1
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-16"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-17"
+       }
+      },
+      {
+       "id": "mz_drops_Deb11W",
+       "site": "Debrecen",
+       "mode": "pp",
+       "obs_kg_ha": 5351.353527339643,
+       "sim_kg_ha": 11036.500466315727,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 0
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-16"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-16"
+       }
+      },
+      {
+       "id": "mz_drops_Deb12R",
+       "site": "Debrecen",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 4558.358941518094,
+       "sim_kg_ha": 1484.7203948626166,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -4
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-18"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-22"
+       }
+      },
+      {
+       "id": "mz_drops_Deb12W",
+       "site": "Debrecen",
+       "mode": "pp",
+       "obs_kg_ha": 5407.548780433705,
+       "sim_kg_ha": 10367.506870727955,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -3
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-18"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-21"
+       }
+      },
+      {
+       "id": "mz_drops_Deb13R",
+       "site": "Debrecen",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5016.046990653218,
+       "sim_kg_ha": 3680.0709044980917,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -7
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-25"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Mar13R",
+       "site": "Martonvasar",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6631.47519250865,
+       "sim_kg_ha": 1077.867500388453,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -4
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-23"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-27"
+       }
+      },
+      {
+       "id": "mz_drops_Mar13W",
+       "site": "Martonvasar",
+       "mode": "pp",
+       "obs_kg_ha": 9037.107246820962,
+       "sim_kg_ha": 11803.598936513452,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -4
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-23"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-27"
+       }
+      },
+      {
+       "id": "mz_drops_Mur13R",
+       "site": "Murony",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5835.887372033515,
+       "sim_kg_ha": 362.7689910420679,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 2
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-26"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-24"
+       }
+      },
+      {
+       "id": "mz_drops_Mur13W",
+       "site": "Murony",
+       "mode": "pp",
+       "obs_kg_ha": 6291.6510592428485,
+       "sim_kg_ha": 10237.866272535364,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 1
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-26"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-25"
+       }
+      }
+     ],
+     "pheno_only": [
+      {
+       "id": "mz_drops_Deb11R",
+       "site": "Debrecen",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5196.147078190762,
+       "sim_kg_ha": 10679.96195149952,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 8
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-25"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-17"
+       }
+      },
+      {
+       "id": "mz_drops_Deb11W",
+       "site": "Debrecen",
+       "mode": "pp",
+       "obs_kg_ha": 5351.353527339643,
+       "sim_kg_ha": 10373.898349902427,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 9
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-25"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-16"
+       }
+      },
+      {
+       "id": "mz_drops_Deb12R",
+       "site": "Debrecen",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 4558.358941518094,
+       "sim_kg_ha": 1065.71898059932,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 5
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-27"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-22"
+       }
+      },
+      {
+       "id": "mz_drops_Deb12W",
+       "site": "Debrecen",
+       "mode": "pp",
+       "obs_kg_ha": 5407.548780433705,
+       "sim_kg_ha": 9503.180399205703,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 6
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-27"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-21"
+       }
+      },
+      {
+       "id": "mz_drops_Deb13R",
+       "site": "Debrecen",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5016.046990653218,
+       "sim_kg_ha": 4332.604588153461,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 0
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-01"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Mar13R",
+       "site": "Martonvasar",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6631.47519250865,
+       "sim_kg_ha": 1666.1428247485837,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-27"
+       }
+      },
+      {
+       "id": "mz_drops_Mar13W",
+       "site": "Martonvasar",
+       "mode": "pp",
+       "obs_kg_ha": 9037.107246820962,
+       "sim_kg_ha": 10813.272319476764,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-27"
+       }
+      },
+      {
+       "id": "mz_drops_Mur13R",
+       "site": "Murony",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5835.887372033515,
+       "sim_kg_ha": 595.1626832880452,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 9
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-02"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-24"
+       }
+      },
+      {
+       "id": "mz_drops_Mur13W",
+       "site": "Murony",
+       "mode": "pp",
+       "obs_kg_ha": 6291.6510592428485,
+       "sim_kg_ha": 9629.463114614591,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 8
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-02"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-25"
+       }
+      }
+     ],
+     "calibrated": [
+      {
+       "id": "mz_drops_Deb11R",
+       "site": "Debrecen",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5196.147078190762,
+       "sim_kg_ha": 7021.468896912169,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 8
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-25"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-17"
+       }
+      },
+      {
+       "id": "mz_drops_Deb11W",
+       "site": "Debrecen",
+       "mode": "pp",
+       "obs_kg_ha": 5351.353527339643,
+       "sim_kg_ha": 6999.309965752555,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 9
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-25"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-16"
+       }
+      },
+      {
+       "id": "mz_drops_Deb12R",
+       "site": "Debrecen",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 4558.358941518094,
+       "sim_kg_ha": 798.7577344891563,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 5
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-27"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-22"
+       }
+      },
+      {
+       "id": "mz_drops_Deb12W",
+       "site": "Debrecen",
+       "mode": "pp",
+       "obs_kg_ha": 5407.548780433705,
+       "sim_kg_ha": 6226.296810325668,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 6
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-27"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-21"
+       }
+      },
+      {
+       "id": "mz_drops_Deb13R",
+       "site": "Debrecen",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5016.046990653218,
+       "sim_kg_ha": 1921.9606574212667,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 0
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-01"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Mar13R",
+       "site": "Martonvasar",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6631.47519250865,
+       "sim_kg_ha": 271.74859681959794,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-27"
+       }
+      },
+      {
+       "id": "mz_drops_Mar13W",
+       "site": "Martonvasar",
+       "mode": "pp",
+       "obs_kg_ha": 9037.107246820962,
+       "sim_kg_ha": 7247.63298685942,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-27"
+       }
+      },
+      {
+       "id": "mz_drops_Mur13R",
+       "site": "Murony",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5835.887372033515,
+       "sim_kg_ha": 19.896141828837713,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 9
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-02"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-24"
+       }
+      },
+      {
+       "id": "mz_drops_Mur13W",
+       "site": "Murony",
+       "mode": "pp",
+       "obs_kg_ha": 6291.6510592428485,
+       "sim_kg_ha": 6073.686283988488,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 8
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-02"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-07-25"
+       }
+      }
+     ],
+     "default_summary": {
+      "yield": {
+       "n": 9,
+       "mean_obs_kg_ha": 5925.0640209712665,
+       "mean_sim_kg_ha": 6694.896018743994,
+       "bias_kg_ha": 769.8319977727278,
+       "bias_pct": 12.992804719881038,
+       "rmse_kg_ha": 4437.817991781512,
+       "rrmse_pct": 74.89907241633556,
+       "mae_kg_ha": 4200.129932422116,
+       "r": 0.3212271612201578
+      },
+      "anthesis_date": {
+       "n": 9,
+       "bias_days": -2.2222222222222223,
+       "mae_days": 2.888888888888889,
+       "rmse_days": 3.5276684147527875
+      }
+     },
+     "pheno_only_summary": {
+      "yield": {
+       "n": 9,
+       "mean_obs_kg_ha": 5925.0640209712665,
+       "mean_sim_kg_ha": 6517.71169016538,
+       "bias_kg_ha": 592.6476691941134,
+       "bias_pct": 10.002384229039327,
+       "rmse_kg_ha": 4098.149722036631,
+       "rrmse_pct": 69.1663365582477,
+       "mae_kg_ha": 3788.678651399461,
+       "r": 0.29744325622052814
+      },
+      "anthesis_date": {
+       "n": 9,
+       "bias_days": 5.666666666666667,
+       "mae_days": 5.666666666666667,
+       "rmse_days": 6.4031242374328485
+      }
+     },
+     "calibrated_summary": {
+      "yield": {
+       "n": 9,
+       "mean_obs_kg_ha": 5925.0640209712665,
+       "mean_sim_kg_ha": 4064.528674933017,
+       "bias_kg_ha": -1860.5353460382494,
+       "bias_pct": -31.401101143431372,
+       "rmse_kg_ha": 3463.2592726552657,
+       "rrmse_pct": 58.451001717405084,
+       "mae_kg_ha": 2814.3189653774225,
+       "r": 0.28669403929601345
+      },
+      "anthesis_date": {
+       "n": 9,
+       "bias_days": 5.666666666666667,
+       "mae_days": 5.666666666666667,
+       "rmse_days": 6.4031242374328485
+      }
+     }
+    },
+    "heldout_rainfed": {
+     "default": [
+      {
+       "id": "mz_drops_Bol12R",
+       "site": "Bologna",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 2281.4021676120146,
+       "sim_kg_ha": 49.17123460989038,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -3
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-07"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-10"
+       }
+      },
+      {
+       "id": "mz_drops_Cam11R",
+       "site": "Campagnola",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 4763.072677836573,
+       "sim_kg_ha": 9872.91537636891,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -5
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-03"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-08"
+       }
+      },
+      {
+       "id": "mz_drops_Cam12R",
+       "site": "Campagnola",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 1675.731300915119,
+       "sim_kg_ha": 82.04298907716836,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -6
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-07"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-13"
+       }
+      },
+      {
+       "id": "mz_drops_Cam13R",
+       "site": "Campagnola",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 3152.1619677504564,
+       "sim_kg_ha": 2329.305126998026,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -5
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-31"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-05"
+       }
+      },
+      {
+       "id": "mz_drops_Cra12R",
+       "site": "Craiova",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 1273.4275530859368,
+       "sim_kg_ha": 439.0712068554143,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -6
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-19"
+       }
+      },
+      {
+       "id": "mz_drops_Gai12R",
+       "site": "Gaillac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 2524.3095479088797,
+       "sim_kg_ha": 268.66920565873016,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -7
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-15"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-22"
+       }
+      },
+      {
+       "id": "mz_drops_Gai13R",
+       "site": "Gaillac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6667.5708912034115,
+       "sim_kg_ha": 2056.8421192990595,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -13
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-23"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-05"
+       }
+      },
+      {
+       "id": "mz_drops_Gra13R",
+       "site": "Graneros",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5820.884003073748,
+       "sim_kg_ha": 16.359731837157486,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -4
+       },
+       "sim_dates": {
+        "date_anthesis": "2014-01-18"
+       },
+       "obs_dates": {
+        "anthesis_date": "2014-01-22"
+       }
+      },
+      {
+       "id": "mz_drops_Kar11R",
+       "site": "Karlsruhe",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8047.586765600583,
+       "sim_kg_ha": 10129.53401753529,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -19
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-14"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-08-02"
+       }
+      },
+      {
+       "id": "mz_drops_Kar13R",
+       "site": "Karlsruhe",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8362.991369086698,
+       "sim_kg_ha": 8311.322306961642,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -5
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-27"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Ner11R",
+       "site": "Nerac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6664.315422663993,
+       "sim_kg_ha": 5993.181393389746,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -14
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-15"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-29"
+       }
+      },
+      {
+       "id": "mz_drops_Ner12R",
+       "site": "Nerac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 3970.1966812681,
+       "sim_kg_ha": 224.89317945963586,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -11
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-20"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-31"
+       }
+      },
+      {
+       "id": "mz_drops_Ner13R",
+       "site": "Nerac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 3274.8560374086405,
+       "sim_kg_ha": 698.2028274297572,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -11
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-24"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-04"
+       }
+      }
+     ],
+     "pheno_only": [
+      {
+       "id": "mz_drops_Bol12R",
+       "site": "Bologna",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 2281.4021676120146,
+       "sim_kg_ha": 6.628166412217356,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-10"
+       }
+      },
+      {
+       "id": "mz_drops_Cam11R",
+       "site": "Campagnola",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 4763.072677836573,
+       "sim_kg_ha": 7094.429475363145,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-11"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-08"
+       }
+      },
+      {
+       "id": "mz_drops_Cam12R",
+       "site": "Campagnola",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 1675.731300915119,
+       "sim_kg_ha": 22.389029752972675,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 1
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-14"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-13"
+       }
+      },
+      {
+       "id": "mz_drops_Cam13R",
+       "site": "Campagnola",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 3152.1619677504564,
+       "sim_kg_ha": 2771.58793483253,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 2
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-07"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-05"
+       }
+      },
+      {
+       "id": "mz_drops_Cra12R",
+       "site": "Craiova",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 1273.4275530859368,
+       "sim_kg_ha": 492.386080404003,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 0
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-19"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-19"
+       }
+      },
+      {
+       "id": "mz_drops_Gai12R",
+       "site": "Gaillac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 2524.3095479088797,
+       "sim_kg_ha": 303.0181691444535,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-25"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-22"
+       }
+      },
+      {
+       "id": "mz_drops_Gai13R",
+       "site": "Gaillac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6667.5708912034115,
+       "sim_kg_ha": 2221.129326778511,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -6
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-05"
+       }
+      },
+      {
+       "id": "mz_drops_Gra13R",
+       "site": "Graneros",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5820.884003073748,
+       "sim_kg_ha": 0.4689530717636251,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 5
+       },
+       "sim_dates": {
+        "date_anthesis": "2014-01-27"
+       },
+       "obs_dates": {
+        "anthesis_date": "2014-01-22"
+       }
+      },
+      {
+       "id": "mz_drops_Kar11R",
+       "site": "Karlsruhe",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8047.586765600583,
+       "sim_kg_ha": 9157.328699759053,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -7
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-26"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-08-02"
+       }
+      },
+      {
+       "id": "mz_drops_Kar13R",
+       "site": "Karlsruhe",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8362.991369086698,
+       "sim_kg_ha": 7753.964860984754,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 2
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-03"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Ner11R",
+       "site": "Nerac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6664.315422663993,
+       "sim_kg_ha": 5154.039990335781,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -3
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-26"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-29"
+       }
+      },
+      {
+       "id": "mz_drops_Ner12R",
+       "site": "Nerac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 3970.1966812681,
+       "sim_kg_ha": 25.713229811605473,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -3
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-28"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-31"
+       }
+      },
+      {
+       "id": "mz_drops_Ner13R",
+       "site": "Nerac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 3274.8560374086405,
+       "sim_kg_ha": 777.9096404462498,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -5
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-04"
+       }
+      }
+     ],
+     "calibrated": [
+      {
+       "id": "mz_drops_Bol12R",
+       "site": "Bologna",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 2281.4021676120146,
+       "sim_kg_ha": 10.134901302627823,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-10"
+       }
+      },
+      {
+       "id": "mz_drops_Cam11R",
+       "site": "Campagnola",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 4763.072677836573,
+       "sim_kg_ha": 6139.257157011768,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-11"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-08"
+       }
+      },
+      {
+       "id": "mz_drops_Cam12R",
+       "site": "Campagnola",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 1675.731300915119,
+       "sim_kg_ha": 28.244209401900488,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 1
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-14"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-13"
+       }
+      },
+      {
+       "id": "mz_drops_Cam13R",
+       "site": "Campagnola",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 3152.1619677504564,
+       "sim_kg_ha": 1073.2991027595401,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 2
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-07"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-05"
+       }
+      },
+      {
+       "id": "mz_drops_Cra12R",
+       "site": "Craiova",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 1273.4275530859368,
+       "sim_kg_ha": 120.01706427815401,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 0
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-19"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-19"
+       }
+      },
+      {
+       "id": "mz_drops_Gai12R",
+       "site": "Gaillac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 2524.3095479088797,
+       "sim_kg_ha": 184.454428583115,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": 3
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-25"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-22"
+       }
+      },
+      {
+       "id": "mz_drops_Gai13R",
+       "site": "Gaillac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6667.5708912034115,
+       "sim_kg_ha": 1035.7404552003366,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -6
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-05"
+       }
+      },
+      {
+       "id": "mz_drops_Gra13R",
+       "site": "Graneros",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5820.884003073748,
+       "sim_kg_ha": 1.4145797268115157,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 5
+       },
+       "sim_dates": {
+        "date_anthesis": "2014-01-27"
+       },
+       "obs_dates": {
+        "anthesis_date": "2014-01-22"
+       }
+      },
+      {
+       "id": "mz_drops_Kar11R",
+       "site": "Karlsruhe",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8047.586765600583,
+       "sim_kg_ha": 6689.145037193738,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -7
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-26"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-08-02"
+       }
+      },
+      {
+       "id": "mz_drops_Kar13R",
+       "site": "Karlsruhe",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 8362.991369086698,
+       "sim_kg_ha": 5231.980844176345,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": 2
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-08-03"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-01"
+       }
+      },
+      {
+       "id": "mz_drops_Ner11R",
+       "site": "Nerac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6664.315422663993,
+       "sim_kg_ha": 2952.770667210175,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -3
+       },
+       "sim_dates": {
+        "date_anthesis": "2011-07-26"
+       },
+       "obs_dates": {
+        "anthesis_date": "2011-07-29"
+       }
+      },
+      {
+       "id": "mz_drops_Ner12R",
+       "site": "Nerac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 3970.1966812681,
+       "sim_kg_ha": 37.9047382303632,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -3
+       },
+       "sim_dates": {
+        "date_anthesis": "2012-07-28"
+       },
+       "obs_dates": {
+        "anthesis_date": "2012-07-31"
+       }
+      },
+      {
+       "id": "mz_drops_Ner13R",
+       "site": "Nerac",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 3274.8560374086405,
+       "sim_kg_ha": 181.42890744248436,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": -5
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-30"
+       },
+       "obs_dates": {
+        "anthesis_date": "2013-08-04"
+       }
+      }
+     ],
+     "default_summary": {
+      "yield": {
+       "n": 13,
+       "mean_obs_kg_ha": 4498.346645031858,
+       "mean_sim_kg_ha": 3113.193131960033,
+       "bias_kg_ha": -1385.1535130718253,
+       "bias_pct": -30.792502721008404,
+       "rmse_kg_ha": 3044.537401634948,
+       "rrmse_pct": 67.68125362231584,
+       "mae_kg_ha": 2491.582736220601,
+       "r": 0.7122112117712515
+      },
+      "anthesis_date": {
+       "n": 13,
+       "bias_days": -8.384615384615385,
+       "mae_days": 8.384615384615385,
+       "rmse_days": 9.563552606721963
+      }
+     },
+     "pheno_only_summary": {
+      "yield": {
+       "n": 13,
+       "mean_obs_kg_ha": 4498.346645031858,
+       "mean_sim_kg_ha": 2752.3841197766956,
+       "bias_kg_ha": -1745.9625252551627,
+       "bias_pct": -38.813427755361374,
+       "rmse_kg_ha": 2750.629256443257,
+       "rrmse_pct": 61.14756094844656,
+       "mae_kg_ha": 2275.3623301297844,
+       "r": 0.7547046119126777
+      },
+      "anthesis_date": {
+       "n": 13,
+       "bias_days": -0.38461538461538464,
+       "mae_days": 3.3076923076923075,
+       "rmse_days": 3.812933455813455
+      }
+     },
+     "calibrated_summary": {
+      "yield": {
+       "n": 13,
+       "mean_obs_kg_ha": 4498.346645031858,
+       "mean_sim_kg_ha": 1821.98400711672,
+       "bias_kg_ha": -2676.3626379151383,
+       "bias_pct": -59.49658505911306,
+       "rmse_kg_ha": 3245.51532058722,
+       "rrmse_pct": 72.14907112976026,
+       "mae_kg_ha": 2888.083327019014,
+       "r": 0.7034139727570814
+      },
+      "anthesis_date": {
+       "n": 13,
+       "bias_days": -0.38461538461538464,
+       "mae_days": 3.3076923076923075,
+       "rmse_days": 3.812933455813455
+      }
+     }
+    },
+    "heldout_welcker": {
+     "default": [
+      {
+       "id": "mz_welcker_i1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8156.5306122448965,
+       "sim_kg_ha": 11375.128348839202,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2010-07-19"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8933.925000000001
+      },
+      {
+       "id": "mz_welcker_i2",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5133.999999999999,
+       "sim_kg_ha": 244.10011863408852,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2010-07-19"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 6102.15
+      },
+      {
+       "id": "mz_welcker_j1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7912.456140350876,
+       "sim_kg_ha": 9896.041985459871,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-11"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9502.01923076923
+      },
+      {
+       "id": "mz_welcker_l1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7381.670454545453,
+       "sim_kg_ha": 10755.618185373918,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-23"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8450.275
+      },
+      {
+       "id": "mz_welcker_l2",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8520.255319148935,
+       "sim_kg_ha": 11762.895576259409,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-22"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9982.4
+      },
+      {
+       "id": "mz_welcker_m1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8667.419642857143,
+       "sim_kg_ha": 10084.004050512785,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 10257.8
+      },
+      {
+       "id": "mz_welcker_m10",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5090.632653061224,
+       "sim_kg_ha": 7831.177768753302,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-06-30"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 6456.909090909091
+      },
+      {
+       "id": "mz_welcker_m11",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 9810.236363636363,
+       "sim_kg_ha": 11071.916519798231,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-04"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 12052.66
+      },
+      {
+       "id": "mz_welcker_m12",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 9451.842592592593,
+       "sim_kg_ha": 11368.321733535566,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-14"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 11946.041666666666
+      },
+      {
+       "id": "mz_welcker_m13",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5677.0192307692305,
+       "sim_kg_ha": 3679.1616776820433,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-14"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 7154.166666666666
+      },
+      {
+       "id": "mz_welcker_m15",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7772.728070175439,
+       "sim_kg_ha": 10205.6337931332,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9301.833333333332
+      },
+      {
+       "id": "mz_welcker_m16",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 4959.586538461538,
+       "sim_kg_ha": 1990.1700893893772,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 6785.833333333334
+      },
+      {
+       "id": "mz_welcker_m17",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7903.9375,
+       "sim_kg_ha": 10617.48258508656,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-06-27"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 10342.8
+      },
+      {
+       "id": "mz_welcker_m18",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5826.12037037037,
+       "sim_kg_ha": 2771.82127917755,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-06-27"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8088.812499999999
+      },
+      {
+       "id": "mz_welcker_m2",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6676.669811320755,
+       "sim_kg_ha": 1209.1028874074407,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8518.0625
+      },
+      {
+       "id": "mz_welcker_m3",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7186.518181818182,
+       "sim_kg_ha": 10092.135999018072,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-11"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8697.88
+      },
+      {
+       "id": "mz_welcker_m4",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8990.017543859649,
+       "sim_kg_ha": 13081.443915073458,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-07"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 10606.038461538463
+      },
+      {
+       "id": "mz_welcker_m5",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 7812.287037037037,
+       "sim_kg_ha": 1170.2874858748212,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-07"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9906.395833333332
+      },
+      {
+       "id": "mz_welcker_m6",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 9991.901785714284,
+       "sim_kg_ha": 12945.837147285174,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-04"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 11618.479999999998
+      },
+      {
+       "id": "mz_welcker_m7",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 9576.194444444445,
+       "sim_kg_ha": 3441.7067649507194,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-04"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 11537.6875
+      },
+      {
+       "id": "mz_welcker_m8",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7846.118181818182,
+       "sim_kg_ha": 11552.496660173148,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-09"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9751.199999999999
+      },
+      {
+       "id": "mz_welcker_m9",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7055.7870370370365,
+       "sim_kg_ha": 8759.315347394706,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-13"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8226.980000000001
+      }
+     ],
+     "pheno_only": [
+      {
+       "id": "mz_welcker_i1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8156.5306122448965,
+       "sim_kg_ha": 10509.147313322494,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2010-07-27"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8933.925000000001
+      },
+      {
+       "id": "mz_welcker_i2",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5133.999999999999,
+       "sim_kg_ha": 215.14049983052615,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2010-07-27"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 6102.15
+      },
+      {
+       "id": "mz_welcker_j1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7912.456140350876,
+       "sim_kg_ha": 9022.790652475202,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-17"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9502.01923076923
+      },
+      {
+       "id": "mz_welcker_l1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7381.670454545453,
+       "sim_kg_ha": 10188.231970043416,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-29"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8450.275
+      },
+      {
+       "id": "mz_welcker_l2",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8520.255319148935,
+       "sim_kg_ha": 11091.016596854824,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-29"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9982.4
+      },
+      {
+       "id": "mz_welcker_m1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8667.419642857143,
+       "sim_kg_ha": 9110.505604862708,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-20"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 10257.8
+      },
+      {
+       "id": "mz_welcker_m10",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5090.632653061224,
+       "sim_kg_ha": 4998.358668844559,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-08"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 6456.909090909091
+      },
+      {
+       "id": "mz_welcker_m11",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 9810.236363636363,
+       "sim_kg_ha": 9844.286236781923,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-12"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 12052.66
+      },
+      {
+       "id": "mz_welcker_m12",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 9451.842592592593,
+       "sim_kg_ha": 10954.295963132732,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-22"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 11946.041666666666
+      },
+      {
+       "id": "mz_welcker_m13",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5677.0192307692305,
+       "sim_kg_ha": 3318.775363324942,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-22"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 7154.166666666666
+      },
+      {
+       "id": "mz_welcker_m15",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7772.728070175439,
+       "sim_kg_ha": 9433.954179651964,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-20"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9301.833333333332
+      },
+      {
+       "id": "mz_welcker_m16",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 4959.586538461538,
+       "sim_kg_ha": 1845.5481653814425,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-20"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 6785.833333333334
+      },
+      {
+       "id": "mz_welcker_m17",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7903.9375,
+       "sim_kg_ha": 9159.824604411588,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-06"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 10342.8
+      },
+      {
+       "id": "mz_welcker_m18",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5826.12037037037,
+       "sim_kg_ha": 2152.936063482565,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-06"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8088.812499999999
+      },
+      {
+       "id": "mz_welcker_m2",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6676.669811320755,
+       "sim_kg_ha": 1355.481199205619,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-20"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8518.0625
+      },
+      {
+       "id": "mz_welcker_m3",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7186.518181818182,
+       "sim_kg_ha": 9742.246260013259,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-19"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8697.88
+      },
+      {
+       "id": "mz_welcker_m4",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8990.017543859649,
+       "sim_kg_ha": 12294.001625755407,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-17"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 10606.038461538463
+      },
+      {
+       "id": "mz_welcker_m5",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 7812.287037037037,
+       "sim_kg_ha": 1647.9721233375772,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-17"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9906.395833333332
+      },
+      {
+       "id": "mz_welcker_m6",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 9991.901785714284,
+       "sim_kg_ha": 12215.301173126436,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-12"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 11618.479999999998
+      },
+      {
+       "id": "mz_welcker_m7",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 9576.194444444445,
+       "sim_kg_ha": 3779.6447883424294,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-12"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 11537.6875
+      },
+      {
+       "id": "mz_welcker_m8",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7846.118181818182,
+       "sim_kg_ha": 10922.678522016533,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-18"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9751.199999999999
+      },
+      {
+       "id": "mz_welcker_m9",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7055.7870370370365,
+       "sim_kg_ha": 8012.1994304238915,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-22"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8226.980000000001
+      }
+     ],
+     "calibrated": [
+      {
+       "id": "mz_welcker_i1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8156.5306122448965,
+       "sim_kg_ha": 6842.097232189408,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2010-07-27"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8933.925000000001
+      },
+      {
+       "id": "mz_welcker_i2",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5133.999999999999,
+       "sim_kg_ha": 125.68018294892288,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2010-07-27"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 6102.15
+      },
+      {
+       "id": "mz_welcker_j1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7912.456140350876,
+       "sim_kg_ha": 5658.143599687426,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-17"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9502.01923076923
+      },
+      {
+       "id": "mz_welcker_l1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7381.670454545453,
+       "sim_kg_ha": 6486.3888273368275,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-29"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8450.275
+      },
+      {
+       "id": "mz_welcker_l2",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8520.255319148935,
+       "sim_kg_ha": 7079.121887989999,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2013-07-29"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9982.4
+      },
+      {
+       "id": "mz_welcker_m1",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8667.419642857143,
+       "sim_kg_ha": 5891.262943048156,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-20"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 10257.8
+      },
+      {
+       "id": "mz_welcker_m10",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5090.632653061224,
+       "sim_kg_ha": 4011.7924103201995,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-08"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 6456.909090909091
+      },
+      {
+       "id": "mz_welcker_m11",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 9810.236363636363,
+       "sim_kg_ha": 6613.301955485884,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-12"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 12052.66
+      },
+      {
+       "id": "mz_welcker_m12",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 9451.842592592593,
+       "sim_kg_ha": 7169.265037929981,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-22"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 11946.041666666666
+      },
+      {
+       "id": "mz_welcker_m13",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5677.0192307692305,
+       "sim_kg_ha": 1918.141632654446,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-22"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 7154.166666666666
+      },
+      {
+       "id": "mz_welcker_m15",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7772.728070175439,
+       "sim_kg_ha": 6153.919720351862,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-20"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9301.833333333332
+      },
+      {
+       "id": "mz_welcker_m16",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 4959.586538461538,
+       "sim_kg_ha": 1077.2332074065791,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-20"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 6785.833333333334
+      },
+      {
+       "id": "mz_welcker_m17",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7903.9375,
+       "sim_kg_ha": 5843.5703173512,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-06"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 10342.8
+      },
+      {
+       "id": "mz_welcker_m18",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 5826.12037037037,
+       "sim_kg_ha": 1101.6190357289022,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-06"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8088.812499999999
+      },
+      {
+       "id": "mz_welcker_m2",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 6676.669811320755,
+       "sim_kg_ha": 709.8816720660166,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-20"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8518.0625
+      },
+      {
+       "id": "mz_welcker_m3",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7186.518181818182,
+       "sim_kg_ha": 6538.751084814661,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-19"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8697.88
+      },
+      {
+       "id": "mz_welcker_m4",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 8990.017543859649,
+       "sim_kg_ha": 8723.287736535458,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-17"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 10606.038461538463
+      },
+      {
+       "id": "mz_welcker_m5",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 7812.287037037037,
+       "sim_kg_ha": 798.5928138566602,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-17"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9906.395833333332
+      },
+      {
+       "id": "mz_welcker_m6",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 9991.901785714284,
+       "sim_kg_ha": 8619.536750973859,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-12"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 11618.479999999998
+      },
+      {
+       "id": "mz_welcker_m7",
+       "site": "unknown [?]",
+       "mode": "wlp_fd",
+       "obs_kg_ha": 9576.194444444445,
+       "sim_kg_ha": 2331.6810716354453,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-12"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 11537.6875
+      },
+      {
+       "id": "mz_welcker_m8",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7846.118181818182,
+       "sim_kg_ha": 7402.645940736123,
+       "finish": "maturity",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-18"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 9751.199999999999
+      },
+      {
+       "id": "mz_welcker_m9",
+       "site": "unknown [?]",
+       "mode": "pp",
+       "obs_kg_ha": 7055.7870370370365,
+       "sim_kg_ha": 4739.7309568837945,
+       "finish": "harvest",
+       "pheno_days": {
+        "anthesis_date": null
+       },
+       "sim_dates": {
+        "date_anthesis": "2017-07-22"
+       },
+       "obs_dates": {
+        "anthesis_date": null
+       },
+       "obs_modern_kg_ha": 8226.980000000001
+      }
+     ],
+     "default_summary": {
+      "yield": {
+       "n": 22,
+       "mean_obs_kg_ha": 7609.087705057437,
+       "mean_sim_kg_ha": 7995.718178127848,
+       "bias_kg_ha": 386.6304730704105,
+       "bias_pct": 5.081167257586395,
+       "rmse_kg_ha": 3519.3949329581737,
+       "rrmse_pct": 46.25252158177887,
+       "mae_kg_ha": 3218.95112118744,
+       "r": 0.6315851842617658
+      },
+      "anthesis_date": {
+       "n": 0
+      },
+      "yield_modern_hybrids": {
+       "n": 22,
+       "mean_obs_kg_ha": 9282.743187115913,
+       "mean_sim_kg_ha": 7995.718178127848,
+       "bias_kg_ha": -1287.0250089880656,
+       "bias_pct": -13.864705540646716,
+       "rmse_kg_ha": 3843.61528254344,
+       "rrmse_pct": 41.406028423561565,
+       "mae_kg_ha": 2832.88566310624,
+       "r": 0.5421903830597541
+      }
+     },
+     "pheno_only_summary": {
+      "yield": {
+       "n": 22,
+       "mean_obs_kg_ha": 7609.087705057437,
+       "mean_sim_kg_ha": 7355.197136573729,
+       "bias_kg_ha": -253.8905684837082,
+       "bias_pct": -3.336675542784951,
+       "rmse_kg_ha": 3116.5604159462932,
+       "rrmse_pct": 40.9583978625302,
+       "mae_kg_ha": 2604.168814581286,
+       "r": 0.6898437900075022
+      },
+      "anthesis_date": {
+       "n": 0
+      },
+      "yield_modern_hybrids": {
+       "n": 22,
+       "mean_obs_kg_ha": 9282.743187115913,
+       "mean_sim_kg_ha": 7355.197136573729,
+       "bias_kg_ha": -1927.5460505421843,
+       "bias_pct": -20.76483224503661,
+       "rmse_kg_ha": 3766.452681228908,
+       "rrmse_pct": 40.57478059348446,
+       "mae_kg_ha": 2750.68658198878,
+       "r": 0.5968340861713353
+      }
+     },
+     "calibrated_summary": {
+      "yield": {
+       "n": 22,
+       "mean_obs_kg_ha": 7609.087705057437,
+       "mean_sim_kg_ha": 4810.711182633264,
+       "bias_kg_ha": -2798.3765224241733,
+       "bias_pct": -36.77676787145207,
+       "rmse_kg_ha": 3455.3881934286915,
+       "rrmse_pct": 45.41133349181981,
+       "mae_kg_ha": 2798.376522424174,
+       "r": 0.6785861439662608
+      },
+      "anthesis_date": {
+       "n": 0
+      },
+      "yield_modern_hybrids": {
+       "n": 22,
+       "mean_obs_kg_ha": 9282.743187115913,
+       "mean_sim_kg_ha": 4810.711182633264,
+       "bias_kg_ha": -4472.032004482649,
+       "bias_pct": -48.17575919464901,
+       "rmse_kg_ha": 4986.9338019238185,
+       "rrmse_pct": 53.72263027641968,
+       "mae_kg_ha": 4472.03200448265,
+       "r": 0.5861776670072875
+      }
+     }
+    }
+   },
+   "variants": {
+    "default": "WOFOST 7.2 [M-sw] parameter set unchanged",
+    "pheno_only": "phenology parameters [C] only (TSUMEM/TSUM1)",
+    "calibrated": "phenology + AMAXTB and SPAN multipliers [C]"
+   },
+   "overrides_pheno_only": {
+    "TSUM1": 910.0
+   },
+   "heldout_accesses": 44,
+   "dropped_after_split": [],
+   "unscored_groups": {},
+   "calibrated_param_file": "data/params/yield/maize/calibrated/wofost72_grain_maize_203_c6cal.yaml",
+   "pheno_only_param_file": "data/params/yield/maize/calibrated/wofost72_grain_maize_203_c6cal_pheno.yaml"
+  }
+ },
+ "kooman_reported_only": {
+  "observed": {
+   "tuber_dm_kg_ha": 12200.0,
+   "total_dm_kg_ha": 15200.0,
+   "planting_to_emergence_d": 27.5
+  },
+  "source": "potato-033 Kooman 1995 Tables 4.1/4.2 (Bintje, Wageningen)",
+  "mode": "pp",
+  "planting_doy": 113,
+  "seasons": {
+   "1991": {
+    "default": {
+     "twso_kg_ha": 12883.655287860478,
+     "tagp_kg_ha": 17331.64118421393,
+     "laimax": 5.852956394516316,
+     "hi": 0.7433603748729356,
+     "emergence": "1991-05-24",
+     "days_to_emergence": 31,
+     "dvs1": "1991-06-10",
+     "finish": "harvest",
+     "rel_error_tuber_pct": 5.603731867708836
+    },
+    "pheno_only": {
+     "twso_kg_ha": 12793.259601323743,
+     "tagp_kg_ha": 17490.22856714006,
+     "laimax": 6.116579819061461,
+     "hi": 0.7314518247839943,
+     "emergence": "1991-05-24",
+     "days_to_emergence": 31,
+     "dvs1": "1991-06-12",
+     "finish": "harvest",
+     "rel_error_tuber_pct": 4.862783617407733
+    },
+    "calibrated": {
+     "twso_kg_ha": 14672.857344184966,
+     "tagp_kg_ha": 19942.311094455967,
+     "laimax": 6.4407966307731925,
+     "hi": 0.7357651414967683,
+     "emergence": "1991-05-24",
+     "days_to_emergence": 31,
+     "dvs1": "1991-06-12",
+     "finish": "harvest",
+     "rel_error_tuber_pct": 20.269322493319393
+    }
+   },
+   "1992": {
+    "default": {
+     "twso_kg_ha": 14057.972041993244,
+     "tagp_kg_ha": 18010.36336994102,
+     "laimax": 5.397224830259756,
+     "hi": 0.7805490513009722,
+     "emergence": "1992-05-15",
+     "days_to_emergence": 23,
+     "dvs1": "1992-05-25",
+     "finish": "harvest",
+     "rel_error_tuber_pct": 15.229279032731505
+    },
+    "pheno_only": {
+     "twso_kg_ha": 13984.7686128669,
+     "tagp_kg_ha": 18163.643598456467,
+     "laimax": 5.64927451694234,
+     "hi": 0.7699318992393858,
+     "emergence": "1992-05-15",
+     "days_to_emergence": 23,
+     "dvs1": "1992-05-26",
+     "finish": "harvest",
+     "rel_error_tuber_pct": 14.62925092513852
+    },
+    "calibrated": {
+     "twso_kg_ha": 15939.734924987159,
+     "tagp_kg_ha": 20661.974925233124,
+     "laimax": 6.0501255408725,
+     "hi": 0.7714526313513719,
+     "emergence": "1992-05-15",
+     "days_to_emergence": 23,
+     "dvs1": "1992-05-26",
+     "finish": "harvest",
+     "rel_error_tuber_pct": 30.653564958911137
+    }
+   }
+  },
+  "status": "reported only, never fitted; row = mean of two seasons or one season [?]"
+ }
+}
