@@ -105,6 +105,14 @@ if(_py AND EXISTS "${_py}")
 endif()
 
 # CLI smoke tests.
+# Baseline F/B/S plausibility suite (track E): literature-bounded benchmarks, ctest label "plausibility".
+if(_py AND EXISTS "${_py}")
+  add_test(NAME plausibility.suite
+    COMMAND "${_py}" -I -X utf8 -m pytest -q -p no:cacheprovider "${CMAKE_CURRENT_SOURCE_DIR}/plausibility")
+  set_tests_properties(plausibility.suite PROPERTIES LABELS "plausibility" TIMEOUT 1800
+    ENVIRONMENT "CROPSIM_NATIVE_EXE=$<TARGET_FILE:cropsim>")
+endif()
+
 add_test(NAME cli.selftest COMMAND cropsim selftest)
 set_tests_properties(cli.selftest PROPERTIES LABELS "unit")
 add_test(NAME cli.version_json COMMAND cropsim version --json)

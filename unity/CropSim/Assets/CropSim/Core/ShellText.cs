@@ -34,6 +34,7 @@ namespace CropSim.Core
             // metric labels
             ["height_m"] = "Magasság (m)", ["leaf_area_m2"] = "Levélfelület (m²)", ["biomass_g"] = "Friss biomassza (g)", ["harvest_g"] = "Friss termés (g)",
             ["dry_biomass_g"] = "Száraz biomassza (gDM)", ["harvest_dry_g"] = "Száraz termés (gDM)",
+            ["nonstructural_reserve_dry_g"] = "Nem szerkezeti tartalék (gDM)", ["total_dry_matter_g"] = "Szárazanyag tartalékkal együtt (gDM)",
             ["yield_fw_har_g_plant"] = "Összes leszedett termés (g friss tömeg növényenként)",
             ["yield_fw_har_kg_m2"] = "Összes leszedett termés (kg friss tömeg m²-enként)",
             ["yield_dm_har_g_plant"] = "Összes leszedett termés (g szárazanyag növényenként)",

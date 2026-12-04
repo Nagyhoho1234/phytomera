@@ -123,11 +123,13 @@ int metrics(const cropsim::cli::GlobalOptions&) {
   else {
     std::ofstream f(utf8path(metrics_args.out));
     if (!f) throw std::runtime_error("cannot write metrics CSV");
-    f << "day,stage,height_m,leaf_area_m2,leaf_count,biomass_g,harvest_g,thermal_time_degC_day\n";
+    f << "day,stage,height_m,leaf_area_m2,leaf_count,biomass_g,harvest_g,thermal_time_degC_day,dry_biomass_g,"
+         "nonstructural_reserve_dry_g,total_dry_matter_g\n";
     for (const auto& r : rows)
       f << r["day"] << ',' << r["stage"].get<std::string>() << ',' << r["height_m"] << ','
         << r["leaf_area_m2"] << ',' << r["leaf_count"] << ',' << r["biomass_g"] << ',' << r["harvest_g"]
-        << ',' << r["thermal_time_degC_day"] << '\n';
+        << ',' << r["thermal_time_degC_day"] << ',' << r["dry_biomass_g"] << ','
+        << r["nonstructural_reserve_dry_g"] << ',' << r["total_dry_matter_g"] << '\n';
   }
   return 0;
 }

@@ -259,6 +259,236 @@ phenology:
       - potato-024
       rows:
       - potato-024:p3-5
+  simulation_v2:
+    # Model version 2 (reduced-dm v2 and architecture v2): records here replace same-named `simulation` records for
+    # version 2 runs only. Version 1 never reads this block. Provenance per record; see docs/REBASELINE_2026-12.md.
+    stem_to_leaf_sink_ratio:
+      v: 0.3
+      unit: "1"
+      conf: E
+      note: "Stem sink strength as a fraction of the leaf sink; leaf:stem 7:3 of the vegetative dry matter; potato stems are a smaller share, tomato 3:7 lowered [E]"
+    stem_young_radius_fraction:
+      v: 0.25
+      unit: "1"
+      conf: E
+      note: "Radius of a freshly appeared internode as a fraction of its final radius; the radius then grows with the square root of the elongation so seedling stems do not outcompete leaves for carbon (sink strength is proportional to r2 L) [E]"
+    root_initial_length_fraction:
+      v: 0.02
+      unit: "1"
+      conf: E
+      note: "Minimum length fraction of a newly appeared lateral or fractal root segment (the segment grows to full length over root_elongation_degC_day) [E]"
+    thermal_reference_temp_degC:
+      v: 20
+      unit: degC
+      conf: D
+      note: "Reference temperature at which a reference day equals (20 - base) degC d; converts the day-based leaf lifespan, expansion and decline records into thermal time [D]"
+    structural_fresh_density_g_cm3:
+      v: 1.0
+      unit: "g_cm3"
+      conf: D
+      note: "Fresh density of stem and root tissue used for the structural potential mass (pi r2 L x density): water-like tissue [D]"
+    tuber_relative_growth_rate_per_day:
+      v: 0.37
+      unit: per_day
+      conf: M
+      note: "Maximum relative tuber growth rate rgr_tb of LINTUL-POTATO (Ingram and McCloud 1984): the S version 2 tuber sink strength is P_tb = rgr_tb x E_T x W_tb with W_tb >= W_tb0 (eqn 3.1a, p58); replaces the harvest-index cap of the previous revision"
+      src: [potato-033]
+      rows: ["potato-033:p59", "potato-033:p123"]
+    tuber_initial_dry_mass_g_m2:
+      v: 1.0
+      unit: g_per_m2
+      conf: M
+      note: "Initial tuber weight at tuber initiation W_tb0 (LINTUL-POTATO Ch3, = TI definition Ch5); per plant = W_tb0 x ground area, shared by the tubers; the lower bound of the sink-strength weight"
+      src: [potato-033]
+      rows: ["potato-033:p55", "potato-033:p95"]
+    tuber_growth_temp_min_degC:
+      v: 2
+      unit: degC
+      conf: M
+      note: "Relative tuber growth rate temperature response E_T,t, piecewise linear (2,0)(19,1)(21,1)(26,0), LINTUL-POTATO Fig. 6.3D read from the figure (+-1 degC, evidence L?)"
+      src: [potato-033]
+      rows: ["potato-033:p117"]
+    tuber_growth_temp_opt_low_degC:
+      v: 19
+      unit: degC
+      conf: M
+      note: "Lower optimum of E_T,t (Fig. 6.3D, L?)"
+      src: [potato-033]
+      rows: ["potato-033:p117"]
+    tuber_growth_temp_opt_high_degC:
+      v: 21
+      unit: degC
+      conf: M
+      note: "Upper optimum of E_T,t (Fig. 6.3D, L?)"
+      src: [potato-033]
+      rows: ["potato-033:p117"]
+    tuber_growth_temp_max_degC:
+      v: 26
+      unit: degC
+      conf: M
+      note: "Upper limit of E_T,t (Fig. 6.3D, L?)"
+      src: [potato-033]
+      rows: ["potato-033:p117"]
+    leaf_final_area_by_rank_cm2:
+      v: [1, 5.5, 10, 28, 50, 82, 121, 148, 228, 241, 303, 354, 351, 348, 310, 262, 235, 188, 210, 233, 209, 105, 163, 155, 158, 137, 65, 77, 42, 53, 55, 48]
+      unit: cm2
+      conf: M
+      note: "Final area per leaf by rank of one Bintje stem system: main stem L1-L18, sympodia L19-L23, L24-L29, L30-L32 (eye-digitised from Fig. 3.8, evidence L?). L2 is not in the figure reading and is interpolated between L1 and L3 [D]; ranks above 32 use the L32 value [E]; true-seed plants use the same profile [E transfer]. S version 2 leaf sink = this area x the blade's expansion fraction x the reference LMA, for every main stem of the plant (propagule.axes_per_propagule)"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    reserve_max_fraction_of_leaf_dm:
+      v: 0.30
+      unit: g_per_g
+      conf: E
+      note: "Non-structural reserve bound, transferred from the tomato TOMGRO rule (tomato-065 p3: above 30% of leaf weight, net assimilation is reduced to meet sink demand); no mapped potato value [E transfer]. Above the bound the propagule release is reduced first (demand-driven mobilisation [E]), then net assimilation"
+      src: [tomato-065]
+      rows: ["tomato-065:p3"]
+    sympodium_azimuth_step_rad:
+      v: 2.399963
+      unit: rad
+      conf: D
+      note: "Azimuth step between successive sympodial levels: the golden angle pi (3 - sqrt 5), a deterministic spread of the level directions [D]"
+    potato_sympodial_level_1_leaves:
+      v: 5
+      unit: count
+      conf: M
+      note: "Leaves of the second-level sympodium: main stem L1-L18, then L19-L23 (Bintje, about 74 DAE)"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    potato_sympodial_level_2_leaves:
+      v: 6
+      unit: count
+      conf: M
+      note: "Leaves of the third-level sympodium: L24-L29"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    potato_sympodial_level_3_leaves:
+      v: 3
+      unit: count
+      conf: M
+      note: "Leaves of the fourth-level sympodium: L30-L32 (total 32 leaves per stem system, mapped range 32-38)"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    potato_sympodial_level_4_leaves:
+      v: 6
+      unit: count
+      conf: E
+      note: "Leaves of a fifth sympodium so that the stem system can reach the upper end (38) of the mapped 32-38 leaves per stem system; no mapped level beyond L32 [E]"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    max_leaf_count:
+      v: 38
+      unit: count
+      conf: M
+      note: "Leaves per stem system capped at the upper end of the mapped 32-38 (potato-002 p8)"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    branch_radius_fraction:
+      v: 0.8
+      unit: "1"
+      conf: E
+      note: "Radius of a sympodial stem as a fraction of the main stem radius [E]"
+    propagule_release_rate_per_day:
+      v: 0.15
+      unit: per_day
+      conf: E
+      note: "Fraction of the mother-tuber reserve supplied per day from emergence on; maize seed rate 0.15 d-1 (maize-009 p4) transferred [E transfer]"
+      src: [maize-009]
+      rows: ["maize-009:p4"]
+    mother_tuber_supply_end_lai:
+      v: 0.75
+      unit: "1"
+      conf: M
+      note: "The mother tuber stops supplying energy at canopy LAI 0.75 (LINTUL-POTATO)"
+      src: [potato-031]
+      rows: ["potato-031:p2"]
+    leaf_decline_days:
+      v: 30
+      unit: d
+      conf: E
+      note: "Duration of the leaf senescence decline after onset; version 1 hard-coded 30 d made explicit (thermal time at 20 degC) [E]"
+    root_sink_fraction_of_aboveground_vegetative:
+      v: 0.2
+      unit: "1"
+      conf: M
+      note: "Root growth as a fraction of leaf plus stem growth: SUBSTOR GRORT = (GROLF + GROSTM) x 0.2"
+      src: [potato-035]
+      rows: ["potato-035:p4"]
+    internode_length_m:
+      v: 0.02
+      unit: m
+      conf: D
+      note: "Main-stem and branch internode length: 18 main-stem nodes reach 0.36 m inside the mapped main stem 27-45 cm"
+      src: [potato-015, potato-004]
+      rows: ["potato-015:p12", "potato-004:p5"]
+    internode_elongation_klen:
+      v: 0.02
+      unit: per_degC_day
+      conf: E
+      note: "Logistic internode steepness transferred from tomato Merlice (tomato-038 p8) [E transfer]"
+      src: [tomato-038]
+      rows: ["tomato-038:p8"]
+    internode_elongation_tmlen_degC_day:
+      v: 116
+      unit: degC_day
+      conf: E
+      note: "Logistic internode midpoint transferred from tomato Merlice (tomato-038 p8) [E transfer]"
+      src: [tomato-038]
+      rows: ["tomato-038:p8"]
+    main_stem_leaf_count:
+      v: 18
+      unit: count
+      conf: M
+      note: "Leaves on the main stem before it ends in an inflorescence; later leaves are carried by sympodial branches"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    branch_angle_from_vertical_deg:
+      v: 35
+      unit: deg
+      conf: E
+      note: "Branch axis angle from the vertical [E]"
+    root_elongation_degC_day:
+      v: 300
+      unit: degC_day
+      conf: E
+      note: "Thermal duration over which lateral and fractal root segments reach full length [E]"
+    specific_leaf_area_high_light_cm2_g:
+      v: 183
+      unit: cm2_per_g
+      conf: M
+      note: "Bintje green-leaf SLA 183 cm2 g-1 (55 g m-2)"
+      src: [potato-010]
+      rows: ["potato-010:p7"]
+    specific_leaf_area_low_light_cm2_g:
+      v: 270
+      unit: cm2_per_g
+      conf: E
+      note: "SLA 270 cm2 g-1 is the value LINTUL-POTATO treats as conservative across conditions and varieties (potato-031 p3), not a measured low-light value; used here as the low-light end of the SLA ramp [M value, E role]"
+      src: [potato-031]
+      rows: ["potato-031:p3"]
+    light_extinction_coefficient:
+      v: 0.65
+      unit: "1"
+      conf: E
+      note: "Canopy extinction coefficient; no potato value mapped here, the version 1 backend default made an explicit record [E]"
+    ground_area_m2:
+      v: 0.25
+      unit: m2
+      conf: M
+      note: "Ground area per plant at 4 plants m-2"
+      src: [potato-031]
+      rows: ["potato-031:p4"]
+    sla_par_low_mj_m2_day:
+      v: 3
+      unit: MJ_per_m2_day
+      conf: E
+      note: "Daily PAR at and below which SLA takes its low-light value (MJ m-2 d-1) [E]"
+    sla_par_high_mj_m2_day:
+      v: 10
+      unit: MJ_per_m2_day
+      conf: E
+      note: "Daily PAR at and above which SLA takes its high-light value (MJ m-2 d-1) [E]"
+
   simulation:
     initial_propagule_reserve_dm_g:
       v: 10

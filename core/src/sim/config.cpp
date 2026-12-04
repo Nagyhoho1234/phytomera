@@ -290,10 +290,18 @@ void prepare_versioned_run_spec(Json& spec) {
     if (spec.contains("variant") && variant != selected)
       run_error("/variant", "base variant conflicts with /model_profile");
     selected = variant;
+    // Profile version 2 (plausibility-fixed models) exists only for the single-plant F/B/S profiles.
+    if (profile.at("version") != 1) {
+      const auto& versions = profiles.at(profile.at("id").get<std::string>()).at("versions");
+      if (std::find(versions.begin(), versions.end(), profile.at("version")) == versions.end())
+        run_error("/model_profile/version", "this profile is available as version 1 only");
+    }
   } else {
+    // A versioned run specification without a model profile selects the current (version 2) model of the
+    // chosen base variant. Pin {"id": ..., "version": 1} to reproduce the frozen baseline models.
     for (auto it = profiles.begin(); it != profiles.end(); ++it)
-      if (it.value().at("variant") == selected) {
-        spec["model_profile"] = {{"id", it.key()}, {"version", 1}};
+      if (it.value().at("variant") == selected && it.value().at("versions").back() >= 2) {
+        spec["model_profile"] = {{"id", it.key()}, {"version", it.value().at("versions").back()}};
         break;
       }
   }

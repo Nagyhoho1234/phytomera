@@ -86,6 +86,8 @@ namespace CropSim.Core
                 case "carbon_g": return "Cumulative assimilated dry matter (gDM, legacy S alias)";
                 case "harvest_g": return "Fresh harvest (g)";
                 case "harvest_dry_g": return "Dry harvest (gDM)";
+                case "nonstructural_reserve_dry_g": return "Non-structural reserve (gDM)";
+                case "total_dry_matter_g": return "Dry matter incl. reserve (gDM)";
                 case "temperature_degC": return "Temperature (°C)";
                 case "yield_fw_har_g_plant": return "Cumulative harvested yield (g fresh mass per plant)";
                 case "yield_fw_har_kg_m2": return "Cumulative harvested yield (kg fresh mass per m²)";

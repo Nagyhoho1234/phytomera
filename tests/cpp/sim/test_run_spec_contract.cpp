@@ -151,7 +151,7 @@ TEST_CASE("V1 rejects ineffective controls and reports their field paths", "[run
   invalid["variant"] = "B";
   CHECK_THROWS_WITH(Simulation(invalid), ContainsSubstring("/variant"));
   invalid = spec;
-  invalid["model_profile"]["version"] = 2;
+  invalid["model_profile"]["version"] = 3;
   CHECK_THROWS_WITH(Simulation(invalid), ContainsSubstring("/model_profile/version"));
   invalid = spec;
   invalid["run_spec_version"] = 1.0;

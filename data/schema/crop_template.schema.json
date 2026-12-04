@@ -421,6 +421,9 @@
     "density": [
       "g_cm3"
     ],
+    "irradiation_per_day": [
+      "MJ_per_m2_day"
+    ],
     "length": [
       "cm",
       "km",
@@ -450,6 +453,9 @@
     ],
     "mass_per_energy": [
       "g_per_MJ_PAR"
+    ],
+    "mass_per_time": [
+      "mg_per_day"
     ],
     "rate": [
       "leaves per day",
@@ -547,6 +553,8 @@
           "enum": [
             "g_per_MJ_PAR",
             "g_per_m2",
+            "MJ_per_m2_day",
+            "mg_per_day",
             "mm",
             "cm",
             "m",
@@ -637,6 +645,8 @@
           "enum": [
             "g_per_MJ_PAR",
             "g_per_m2",
+            "MJ_per_m2_day",
+            "mg_per_day",
             "mm",
             "cm",
             "m",
@@ -746,6 +756,8 @@
           "enum": [
             "g_per_MJ_PAR",
             "g_per_m2",
+            "MJ_per_m2_day",
+            "mg_per_day",
             "mm",
             "cm",
             "m",
