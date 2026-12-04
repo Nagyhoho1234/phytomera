@@ -1,0 +1,169 @@
+{
+ "retrieved_utc": "2026-12-04T02:17:39+00:00",
+ "datasets": {
+  "Raymundo2018_potato": {
+   "doi": "https://doi.org/10.7910/DVN/4KJ5ME",
+   "licence": "CC0 1.0",
+   "version": 2,
+   "release_time": "2025-02-04T10:12:43Z",
+   "files": [
+    {
+     "file": "15813-Transcripts-15959-1-2-20161027.rar",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/3124254",
+     "bytes": 1699408,
+     "sha256": "459ecd1d6fd1c9765e9e90ee7391ac44e79e8f318ad428b31e62a6a6e2759cfc",
+     "md5_published": "f61b2a16df7144e7243bad30d8f8d0d5"
+    },
+    {
+     "file": "15813-Transcripts-20180425.7z",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/3147429",
+     "bytes": 1529029,
+     "sha256": "d733663045ed5574c8d309962b5a211dad3dc4576a9d0b20e3a25a2c70d8a3fe",
+     "md5_published": "61e8786dae144967344a999c9fd1d042"
+    }
+   ]
+  },
+  "DROPS_maize": {
+   "doi": "https://doi.org/10.15454/IASSTN",
+   "licence": "CC BY-SA 4.0 (share-alike: derived files inherit BY-SA)",
+   "version": 6,
+   "release_time": "2025-12-15T17:08:59Z",
+   "files": [
+    {
+     "file": "0_Data_outline.pdf",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/84071",
+     "bytes": 1065625,
+     "sha256": "1477f160db7740c15b442b23de9b4e2c975c8ca58d3d78e3f0ca0790d7b137e3",
+     "md5_published": "1a11142041623c0364c90acae645ae78"
+    },
+    {
+     "file": "10-Info-ObservedVariable.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/150587",
+     "bytes": 22661,
+     "sha256": "66e74cd068740e2f05792110a875bd07a545dcab4d192e39da4deaa328835db6",
+     "md5_published": "201476ec95c321c19622e1dbf9c58f89"
+    },
+    {
+     "file": "11-Info-Study.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/150681",
+     "bytes": 6784,
+     "sha256": "f234dacbe9236c61cb9a7bd9f421a55f751882d82a8834802239039f05ed4a1e",
+     "md5_published": "95b930f7d42fb81536baa18f50315cee"
+    },
+    {
+     "file": "12a-Info-EIPO-Environmental_Traits.csv",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/658574",
+     "bytes": 2458,
+     "sha256": "13f8e0c787dfab7f745d351a547266d9bf7b98ee89da5a918ed6b510672f8b7d",
+     "md5_published": "c2c3487a53d07c602789e98c9b9a86f8"
+    },
+    {
+     "file": "12b-Info-MIPO-Maize_traits.csv",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/150589",
+     "bytes": 12600,
+     "sha256": "53d2fa66957b1986b7723662fbc98229c937a12aa57476664f7f2b8645ec7031",
+     "md5_published": "6f581300ee776212a473d7a3a011cce7"
+    },
+    {
+     "file": "1-Env_variables_daily.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/107179",
+     "bytes": 847507,
+     "sha256": "f61d366e7a4674ceec5f6832b168d68129b5b138e1e1d19a29fb0a13622e71c1",
+     "md5_published": "6675f43b3bf55b92ac9653368ce6dd7a"
+    },
+    {
+     "file": "2a-GrainYield_components_Plot_level.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/102919",
+     "bytes": 3613360,
+     "sha256": "d2c0f3e059d3af1bf3fab0b6bb6d75430c84484ff633381c5a3903b6fefc7997",
+     "md5_published": "347a51704fa68ef0e4cc7f9316449eea"
+    },
+    {
+     "file": "2b-GrainYield_components_BLUEs_level-1.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/102920",
+     "bytes": 1368838,
+     "sha256": "fb6298585164f061446e7bad6a0aa9b080d10af2d0d04d3e1059308799507429",
+     "md5_published": "a9f1b18377a8461f7703e81d3c5f6085"
+    },
+    {
+     "file": "3b-Indices_Env_level.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/102922",
+     "bytes": 2944,
+     "sha256": "958b2af27a2207f6a1375a2df75341c86b47ad8f3719da34c70f0cda5b9b07a6",
+     "md5_published": "6974e646a3e975aab52ae467a87641a4"
+    },
+    {
+     "file": "5-Leaf_Stages_Plot_level.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/83982",
+     "bytes": 16889,
+     "sha256": "111d21b15d7e541ddf28d37b755bd8095c0be55d6fb62bbd62d8e2c5870f1b62",
+     "md5_published": "c53f45551d1377fdcc227c083e15f293"
+    }
+   ]
+  },
+  "Welcker2022_maize": {
+   "doi": "https://doi.org/10.15454/KLD0GH",
+   "licence": "CC BY 4.0",
+   "version": 2,
+   "release_time": "2022-02-15T16:06:46Z",
+   "files": [
+    {
+     "file": "Exp_ijlm_BluesPerScenario_data.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/124884",
+     "bytes": 141908,
+     "sha256": "67b8ef1ebc3149ee93479a7aaf474020cc443c8d806e7a5a54cd792922d7e0f4",
+     "md5_published": "b30a2fd0b6614c3665d272a16a134030"
+    },
+    {
+     "file": "Expijlm_BluesPerScenario_variables.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/124894",
+     "bytes": 26250,
+     "sha256": "f158afca21f9a0d3d20c1b6f67926d405664c03692f3210254edeef417e798ed",
+     "md5_published": "478ff56db26a5c264147d97484048fe9"
+    },
+    {
+     "file": "Exp_ijlm_dailyEnv_data.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/124896",
+     "bytes": 445157,
+     "sha256": "4c2482e8b9a5f9f2fadaf9ade618f09dc06fdb7c376a3ed447cf6aa1a4b2c47e",
+     "md5_published": "160bcd84612e089b4afe20775acda8f0"
+    },
+    {
+     "file": "Expijlm_dailyEnv_variables.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/124906",
+     "bytes": 5208,
+     "sha256": "60232d00e41c4e37f1dc68b0180ed43ebba63889cf3314a0f3197642147e7d42",
+     "md5_published": "4ef685839395b5d5d14ba1da6a9150c3"
+    },
+    {
+     "file": "Exp_ijlm_EnvIndicators_data.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/124888",
+     "bytes": 5562,
+     "sha256": "9a4d63896e3c13b3a79d0595560abb698a5fd936f023b0f8f77016da61b3dbdf",
+     "md5_published": "85d272befa0ea9c59f9c4d34fb7ac1d8"
+    },
+    {
+     "file": "Expijlm_EnvIndicators_variables.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/124887",
+     "bytes": 19133,
+     "sha256": "d21c2bb94353dd49c6242bc081d06f2084d9de0b6d9281ea728d86b2e6aefd0c",
+     "md5_published": "4e7b7a4dda785c13d35f332fec307c42"
+    },
+    {
+     "file": "Exp_ijlm_YieldPhenology_data.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/124880",
+     "bytes": 115837,
+     "sha256": "cdb1d9b992cc179e6ea5f8f97031948a62808fae88ef7c2b03a38bf7e1fc4251",
+     "md5_published": "5bdcc4a1d2dab4a04a70f45bf49ebb9b"
+    },
+    {
+     "file": "Expijlm_YieldPhenology_variables.tab",
+     "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/124914",
+     "bytes": 5638,
+     "sha256": "707e61565bb0d40d97645052a913174d8ab5c10080570453fd877fc8e6392436",
+     "md5_published": "0f8838f21457e94c1a1e5a34e1379e93"
+    }
+   ]
+  }
+ }
+}

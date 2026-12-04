@@ -1,0 +1,942 @@
+{
+ "format": "cropsim-wofost-field-split-1",
+ "written_before_fitting": true,
+ "rules": {
+  "potato": [
+   "Source: Raymundo et al. 2018 global potato set (CC0), AgMIP format, doi:10.7910/DVN/4KJ5ME; site-split.",
+   "train: CHIP ambient-CO2 Bintje at Jokioinen FI, Gothenburg SE, Carlow IE, Sutton Bonington UK, plus Bintje at Jyndevad and Tylstrup DK (memo section 4).",
+   "heldout_central_eu: CHIP ambient-CO2 Bintje at Tervuren BE and Rapolano IT. Giessen DE is listed but has no planting date in the set (excluded for that reason, not by choice).",
+   "heldout_cultivar: Maris Piper at Dundee UK and non-Bintje Danish cultivars (cultivar-transfer test).",
+   "heldout_elevated_co2: every elevated-CO2 CHIP treatment (treatment code '+' in the CO2 token [E decoding]); not scored because co2_mode is a WOFOST 7.3 table extension and the CO2 level is unverified [?].",
+   "unused: tropical/Andean, other-continent and non-Bintje non-Danish experiments (outside the Potato_701 domain [D]).",
+   "Replicate treatments with identical weather and management are merged into one case (observations averaged).",
+   "Kooman 1995 Wageningen 1991/92 (potato-033 Table 4.2): reported-only independent PP check, never fitted."
+  ],
+  "maize": [
+   "Source: DROPS network (CC BY-SA 4.0), doi:10.15454/IASSTN; Welcker et al. 2022 panel (CC BY 4.0), doi:10.15454/KLD0GH.",
+   "train: non-Hungarian WATERED DROPS experiments (experiment means over hybrids).",
+   "heldout_hu: ALL Hungarian DROPS experiments, watered and rainfed (Debrecen 2011-13, Martonvasar 2013, Murony 2013).",
+   "heldout_rainfed: all non-Hungarian rainfed DROPS experiments.",
+   "heldout_welcker: all 30 environments of the Welcker panel (experiment means over 66 hybrids; modern-release subset also reported).",
+   "excluded by rule (metadata): Kar12 (emergence date not recoverable from D20cum.air)."
+  ]
+ },
+ "groups": {
+  "potato": {
+   "heldout_central_eu": [
+    "pot_CHBE9801_BE01_19980507_bintje_irr",
+    "pot_CHBE9801_BE02_19990511_bintje_irr",
+    "pot_CHBE9801_BE03_19980505_bintje_irr",
+    "pot_CHBE9801_BE04_19990507_bintje_irr",
+    "pot_CHIT9801_IT01_19980521_bintje_rf",
+    "pot_CHIT9801_IT02_19990506_bintje_irr"
+   ],
+   "heldout_cultivar": [
+    "pot_DIJY8401_DIJY_19840426_tilva_irr",
+    "pot_DIJY8401_DIJY_19850429_tilva_irr",
+    "pot_DIJY8401_DIJY_19860428_tilva_irr",
+    "pot_DIJY9001_DIJY_19900417_kaptah_irr",
+    "pot_DIJY9001_DIJY_19910411_kaptah_irr",
+    "pot_DIJY9001_DIJY_19920409_kaptah_irr",
+    "pot_DIJY9001_DIJY_19930420_kaptah_irr",
+    "pot_DITY8101_DITY_19810430_dianellla_rf",
+    "pot_DITY8101_DITY_19810430_kaptah_rf",
+    "pot_DITY8101_DITY_19810430_posmo_rf",
+    "pot_DITY8101_DITY_19810430_sava_rf",
+    "pot_DITY8101_DITY_19820419_dianellla_rf",
+    "pot_DITY8101_DITY_19820419_kaptah_rf",
+    "pot_DITY8101_DITY_19820419_posmo_rf",
+    "pot_DITY8101_DITY_19820419_sava_rf",
+    "pot_DITY8101_DITY_19830419_dianellla_rf",
+    "pot_DITY8101_DITY_19830419_kaptah_rf",
+    "pot_DITY8101_DITY_19830419_posmo_rf",
+    "pot_DITY8101_DITY_19830419_sava_rf",
+    "pot_SCDU8401_SCDU_19840413_marispiper_irr",
+    "pot_SCDU8401_SCDU_19850424_marispiper_irr",
+    "pot_SCDU8401_SCDU_19860515_marispiper_irr",
+    "pot_SCDU8401_SCDU_19870429_marispiper_irr"
+   ],
+   "heldout_elevated_co2": [
+    "pot_CHBE9801_BE01_19980507_bintje_irr_eco2",
+    "pot_CHBE9801_BE02_19990511_bintje_irr_eco2",
+    "pot_CHFI9801_FI03_19990529_bintje_rf_eco2",
+    "pot_CHIE9801_IE01_19980508_bintje_rf_eco2",
+    "pot_CHIE9801_IECA_19990520_bintje_rf_eco2",
+    "pot_CHIT9801_IT01_19980521_bintje_rf_eco2",
+    "pot_CHIT9801_IT02_19990506_bintje_irr_eco2",
+    "pot_CHSE9801_SE01_19980525_bintje_irr_eco2",
+    "pot_CHUK9801_UK01_19980506_bintje_irr_eco2",
+    "pot_CHUK9801_UK03_19990512_bintje_irr_eco2"
+   ],
+   "train": [
+    "pot_CHFI9801_FI01_19980601_bintje_rf",
+    "pot_CHFI9801_FI02_19980601_bintje_rf",
+    "pot_CHFI9801_FI03_19990529_bintje_rf",
+    "pot_CHFI9801_FI04_19990529_bintje_rf",
+    "pot_CHIE9801_IE01_19980508_bintje_rf",
+    "pot_CHIE9801_IECA_19990520_bintje_rf",
+    "pot_CHSE9801_SE01_19980525_bintje_irr",
+    "pot_CHSE9801_SE02_19980525_bintje_irr",
+    "pot_CHUK9801_UK01_19980506_bintje_irr",
+    "pot_CHUK9801_UK02_19980506_bintje_irr",
+    "pot_CHUK9801_UK03_19990512_bintje_irr",
+    "pot_CHUK9801_UK04_19990512_bintje_irr",
+    "pot_DIJY8101_DIJY_19810429_bintje_rf",
+    "pot_DIJY8101_DIJY_19820429_bintje_rf",
+    "pot_DIJY8101_DIJY_19830502_bintje_rf",
+    "pot_DITY8101_DITY_19810430_bintje_rf",
+    "pot_DITY8101_DITY_19820419_bintje_rf",
+    "pot_DITY8101_DITY_19830419_bintje_rf"
+   ]
+  },
+  "maize": {
+   "heldout_rainfed": [
+    "mz_drops_Bol12R",
+    "mz_drops_Cam11R",
+    "mz_drops_Cam12R",
+    "mz_drops_Cam13R",
+    "mz_drops_Cra12R",
+    "mz_drops_Gai12R",
+    "mz_drops_Gai13R",
+    "mz_drops_Gra13R",
+    "mz_drops_Kar11R",
+    "mz_drops_Kar13R",
+    "mz_drops_Ner11R",
+    "mz_drops_Ner12R",
+    "mz_drops_Ner13R"
+   ],
+   "train": [
+    "mz_drops_Bol12W",
+    "mz_drops_Cam11W",
+    "mz_drops_Cam12W",
+    "mz_drops_Cam13W",
+    "mz_drops_Cra12W",
+    "mz_drops_Gai12W",
+    "mz_drops_Gai13W",
+    "mz_drops_Gra13W",
+    "mz_drops_Kar11W",
+    "mz_drops_Kar13W",
+    "mz_drops_Ner11W",
+    "mz_drops_Ner12W",
+    "mz_drops_Ner13W"
+   ],
+   "heldout_hu": [
+    "mz_drops_Deb11R",
+    "mz_drops_Deb11W",
+    "mz_drops_Deb12R",
+    "mz_drops_Deb12W",
+    "mz_drops_Deb13R",
+    "mz_drops_Mar13R",
+    "mz_drops_Mar13W",
+    "mz_drops_Mur13R",
+    "mz_drops_Mur13W"
+   ],
+   "heldout_welcker": [
+    "mz_welcker_i1",
+    "mz_welcker_i2",
+    "mz_welcker_j1",
+    "mz_welcker_l1",
+    "mz_welcker_l2",
+    "mz_welcker_m1",
+    "mz_welcker_m10",
+    "mz_welcker_m11",
+    "mz_welcker_m12",
+    "mz_welcker_m13",
+    "mz_welcker_m15",
+    "mz_welcker_m16",
+    "mz_welcker_m17",
+    "mz_welcker_m18",
+    "mz_welcker_m2",
+    "mz_welcker_m3",
+    "mz_welcker_m4",
+    "mz_welcker_m5",
+    "mz_welcker_m6",
+    "mz_welcker_m7",
+    "mz_welcker_m8",
+    "mz_welcker_m9"
+   ]
+  }
+ },
+ "excluded_before_fitting": {
+  "potato": [
+   {
+    "file": "ANMG9901.xlsx",
+    "trt": 1,
+    "trt_name": "Variedad Capiro",
+    "group": "unused",
+    "excluded": [
+     "no harvest date"
+    ]
+   },
+   {
+    "file": "CHGR9801.xlsx",
+    "trt": 1,
+    "trt_name": "OTC_NF_CF_98",
+    "group": "heldout_central_eu",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "CHGR9801.xlsx",
+    "trt": 2,
+    "trt_name": "OTC_NF+_CF_98",
+    "group": "heldout_elevated_co2",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "CHGR9801.xlsx",
+    "trt": 3,
+    "trt_name": "OTC_NF++_CF_98",
+    "group": "heldout_elevated_co2",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "CHGR9801.xlsx",
+    "trt": 8,
+    "trt_name": "FACE_FACE_CF_98",
+    "group": "heldout_central_eu",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "CHGR9801.xlsx",
+    "trt": 9,
+    "trt_name": "FACE_FACE+_CF_98",
+    "group": "heldout_elevated_co2",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "CHGR9801.xlsx",
+    "trt": 10,
+    "trt_name": "OTC_NF_CF_99",
+    "group": "heldout_central_eu",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "CHGR9801.xlsx",
+    "trt": 11,
+    "trt_name": "OTC_NF+_CF_99",
+    "group": "heldout_elevated_co2",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "CHGR9801.xlsx",
+    "trt": 12,
+    "trt_name": "OTC_NF++_CF_99",
+    "group": "heldout_elevated_co2",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "CHGR9801.xlsx",
+    "trt": 17,
+    "trt_name": "FACE_FACE_CF_99",
+    "group": "heldout_central_eu",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "CHGR9801.xlsx",
+    "trt": 18,
+    "trt_name": "FACE_FACE+_CF_99",
+    "group": "heldout_elevated_co2",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "CILM0301.xlsx",
+    "trt": 1,
+    "trt_name": 2003,
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CILM0301.xlsx",
+    "trt": 2,
+    "trt_name": 2004,
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CILM0301.xlsx",
+    "trt": 3,
+    "trt_name": 2005,
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CILM0301.xlsx",
+    "trt": 4,
+    "trt_name": 2006,
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CILM0301.xlsx",
+    "trt": 5,
+    "trt_name": 2007,
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CILM0301.xlsx",
+    "trt": 6,
+    "trt_name": 2008,
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CILM0301.xlsx",
+    "trt": 7,
+    "trt_name": 2009,
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CILM0301.xlsx",
+    "trt": 8,
+    "trt_name": 2010,
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CIMO0201.xlsx",
+    "trt": 6,
+    "trt_name": 2007,
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CPSR8401.xlsx",
+    "trt": 1,
+    "trt_name": "DTO-33",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CPSR8401.xlsx",
+    "trt": 2,
+    "trt_name": "LT-1          ",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "CPSR8401.xlsx",
+    "trt": 3,
+    "trt_name": "REVOLUCION",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "INBA91001.xlsx",
+    "trt": 4,
+    "trt_name": "SPUNTA, N3",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "IPSG8501.xlsx",
+    "trt": 1,
+    "trt_name": "MARIA F.AGRIC (168N)",
+    "group": "unused",
+    "excluded": [
+     "no harvest date"
+    ]
+   },
+   {
+    "file": "IPSG8501.xlsx",
+    "trt": 2,
+    "trt_name": "MARIA F.AGRIC (168N)",
+    "group": "unused",
+    "excluded": [
+     "no harvest date"
+    ]
+   },
+   {
+    "file": "IPSG8501.xlsx",
+    "trt": 3,
+    "trt_name": "GABRIELA F.AGRIC (168N)",
+    "group": "unused",
+    "excluded": [
+     "no harvest date"
+    ]
+   },
+   {
+    "file": "IPSG8501.xlsx",
+    "trt": 4,
+    "trt_name": "GABRIELA F.INIAP (117N)",
+    "group": "unused",
+    "excluded": [
+     "no harvest date"
+    ]
+   },
+   {
+    "file": "OSBO8801.xlsx",
+    "trt": 1,
+    "trt_name": "NASA-PIX Field #1",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "OSBO8801.xlsx",
+    "trt": 2,
+    "trt_name": "NASA-PIX Field #2",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "OSBO8801.xlsx",
+    "trt": 3,
+    "trt_name": "NASA-PIX Field #3",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "OSBO8801.xlsx",
+    "trt": 4,
+    "trt_name": "NASA-PIX Field #4",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "OSBO8801.xlsx",
+    "trt": 5,
+    "trt_name": "NASA-PIX Field #5",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "OSBO8801.xlsx",
+    "trt": 6,
+    "trt_name": "NASA-PIX Field #6",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "OSBO8801.xlsx",
+    "trt": 7,
+    "trt_name": "NASA-PIX Field #7",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "OSBO8801.xlsx",
+    "trt": 8,
+    "trt_name": "NASA-PIX Field #8",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "OSBO8801.xlsx",
+    "trt": 9,
+    "trt_name": "NASA-PIX Field #9",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "OSBO8801.xlsx",
+    "trt": 10,
+    "trt_name": "NASA-PIX Field #10",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 1,
+    "trt_name": "I08N0",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 2,
+    "trt_name": "I08N135",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 3,
+    "trt_name": "I08N180",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 4,
+    "trt_name": "I08N225",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 5,
+    "trt_name": "I14N0",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 6,
+    "trt_name": "I14N135",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 7,
+    "trt_name": "I14N180",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 8,
+    "trt_name": "I14N225",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 9,
+    "trt_name": "I20N0",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 10,
+    "trt_name": "I20N135",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 11,
+    "trt_name": "I20N180",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 12,
+    "trt_name": "I20N225",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 13,
+    "trt_name": "I08N0",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 14,
+    "trt_name": "I08N135",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 15,
+    "trt_name": "I08N180",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 16,
+    "trt_name": "I08N225",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 17,
+    "trt_name": "I14N0",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 18,
+    "trt_name": "I14N135",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 19,
+    "trt_name": "I14N180",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 20,
+    "trt_name": "I14N225",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 21,
+    "trt_name": "I20N0",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 22,
+    "trt_name": "I20N135",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 23,
+    "trt_name": "I20N180",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "PULU0801.xlsx",
+    "trt": 24,
+    "trt_name": "I20N225",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "SFUF1001.xlsx",
+    "trt": 1,
+    "trt_name": "Pivot19(2010)",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "SFUF1001.xlsx",
+    "trt": 2,
+    "trt_name": "Pivot12(2011)",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "SFUF1001.xlsx",
+    "trt": 3,
+    "trt_name": "Pivot17(2011)",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "SFUF1001.xlsx",
+    "trt": 4,
+    "trt_name": "Pivot10(2012)",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "SFUF1001.xlsx",
+    "trt": 5,
+    "trt_name": "Pivot18(2012)",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)",
+     "harvest not after planting"
+    ]
+   },
+   {
+    "file": "SFUF1001.xlsx",
+    "trt": 6,
+    "trt_name": "Pivot12(2013)",
+    "group": "unused",
+    "excluded": [
+     "no tuber dry weight at harvest (UWAH)"
+    ]
+   },
+   {
+    "file": "UFSF0101.xlsx",
+    "trt": 1,
+    "trt_name": "North_Farmer_2001",
+    "group": "unused",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   },
+   {
+    "file": "UFSF0101.xlsx",
+    "trt": 2,
+    "trt_name": "South_New_2001",
+    "group": "unused",
+    "excluded": [
+     "missing planting or harvest date"
+    ]
+   }
+  ],
+  "maize": [
+   {
+    "id": "mz_drops_Kar12R",
+    "group": "heldout_rainfed",
+    "excluded": "D20cum.air is 7.1 d20 on the first environment row: emergence date not recoverable"
+   },
+   {
+    "id": "mz_drops_Kar12W",
+    "group": "train",
+    "excluded": "D20cum.air is 7.1 d20 on the first environment row: emergence date not recoverable"
+   },
+   {
+    "id": "mz_welcker_m14",
+    "excluded": "no yield record"
+   }
+  ]
+ },
+ "group_reasons": {
+  "pot_CHBE9801_BE03_19980505_bintje_irr": "CHIP ambient-CO2 Bintje, central Europe",
+  "pot_CHBE9801_BE01_19980507_bintje_irr": "CHIP ambient-CO2 Bintje, central Europe",
+  "pot_CHBE9801_BE04_19990507_bintje_irr": "CHIP ambient-CO2 Bintje, central Europe",
+  "pot_CHBE9801_BE02_19990511_bintje_irr": "CHIP ambient-CO2 Bintje, central Europe",
+  "pot_CHIT9801_IT01_19980521_bintje_rf": "CHIP ambient-CO2 Bintje, central Europe",
+  "pot_CHIT9801_IT02_19990506_bintje_irr": "CHIP ambient-CO2 Bintje, central Europe",
+  "pot_DIJY8401_DIJY_19840426_tilva_irr": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DIJY8401_DIJY_19850429_tilva_irr": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DIJY8401_DIJY_19860428_tilva_irr": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DIJY9001_DIJY_19900417_kaptah_irr": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DIJY9001_DIJY_19910411_kaptah_irr": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DIJY9001_DIJY_19920409_kaptah_irr": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DIJY9001_DIJY_19930420_kaptah_irr": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19810430_sava_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19810430_posmo_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19810430_kaptah_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19810430_dianellla_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19820419_sava_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19820419_posmo_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19820419_kaptah_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19820419_dianellla_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19830419_sava_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19830419_posmo_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19830419_kaptah_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_DITY8101_DITY_19830419_dianellla_rf": "Danish non-Bintje cultivar (cultivar-transfer test)",
+  "pot_SCDU8401_SCDU_19840413_marispiper_irr": "Maris Piper, Dundee (cultivar and site transfer)",
+  "pot_SCDU8401_SCDU_19850424_marispiper_irr": "Maris Piper, Dundee (cultivar and site transfer)",
+  "pot_SCDU8401_SCDU_19860515_marispiper_irr": "Maris Piper, Dundee (cultivar and site transfer)",
+  "pot_SCDU8401_SCDU_19870429_marispiper_irr": "Maris Piper, Dundee (cultivar and site transfer)",
+  "pot_CHBE9801_BE01_19980507_bintje_irr_eco2": "CHIP elevated-CO2 treatment (needs co2_mode, level [?])",
+  "pot_CHBE9801_BE02_19990511_bintje_irr_eco2": "CHIP elevated-CO2 treatment (needs co2_mode, level [?])",
+  "pot_CHFI9801_FI03_19990529_bintje_rf_eco2": "CHIP elevated-CO2 treatment (needs co2_mode, level [?])",
+  "pot_CHIE9801_IE01_19980508_bintje_rf_eco2": "CHIP elevated-CO2 treatment (needs co2_mode, level [?])",
+  "pot_CHIE9801_IECA_19990520_bintje_rf_eco2": "CHIP elevated-CO2 treatment (needs co2_mode, level [?])",
+  "pot_CHIT9801_IT01_19980521_bintje_rf_eco2": "CHIP elevated-CO2 treatment (needs co2_mode, level [?])",
+  "pot_CHIT9801_IT02_19990506_bintje_irr_eco2": "CHIP elevated-CO2 treatment (needs co2_mode, level [?])",
+  "pot_CHSE9801_SE01_19980525_bintje_irr_eco2": "CHIP elevated-CO2 treatment (needs co2_mode, level [?])",
+  "pot_CHUK9801_UK01_19980506_bintje_irr_eco2": "CHIP elevated-CO2 treatment (needs co2_mode, level [?])",
+  "pot_CHUK9801_UK03_19990512_bintje_irr_eco2": "CHIP elevated-CO2 treatment (needs co2_mode, level [?])",
+  "pot_CHFI9801_FI01_19980601_bintje_rf": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHFI9801_FI02_19980601_bintje_rf": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHFI9801_FI03_19990529_bintje_rf": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHFI9801_FI04_19990529_bintje_rf": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHIE9801_IE01_19980508_bintje_rf": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHIE9801_IECA_19990520_bintje_rf": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHSE9801_SE01_19980525_bintje_irr": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHSE9801_SE02_19980525_bintje_irr": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHUK9801_UK01_19980506_bintje_irr": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHUK9801_UK02_19980506_bintje_irr": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHUK9801_UK03_19990512_bintje_irr": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_CHUK9801_UK04_19990512_bintje_irr": "CHIP ambient-CO2 Bintje, northern/western Europe",
+  "pot_DIJY8101_DIJY_19810429_bintje_rf": "Danish Bintje (Jyndevad, Tylstrup)",
+  "pot_DIJY8101_DIJY_19820429_bintje_rf": "Danish Bintje (Jyndevad, Tylstrup)",
+  "pot_DIJY8101_DIJY_19830502_bintje_rf": "Danish Bintje (Jyndevad, Tylstrup)",
+  "pot_DITY8101_DITY_19810430_bintje_rf": "Danish Bintje (Jyndevad, Tylstrup)",
+  "pot_DITY8101_DITY_19820419_bintje_rf": "Danish Bintje (Jyndevad, Tylstrup)",
+  "pot_DITY8101_DITY_19830419_bintje_rf": "Danish Bintje (Jyndevad, Tylstrup)",
+  "mz_drops_Bol12R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Bol12W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Cam11R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Cam11W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Cam12R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Cam12W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Cam13R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Cam13W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Cra12R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Cra12W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Deb11R": "Hungarian DROPS experiment (all held out)",
+  "mz_drops_Deb11W": "Hungarian DROPS experiment (all held out)",
+  "mz_drops_Deb12R": "Hungarian DROPS experiment (all held out)",
+  "mz_drops_Deb12W": "Hungarian DROPS experiment (all held out)",
+  "mz_drops_Deb13R": "Hungarian DROPS experiment (all held out)",
+  "mz_drops_Gai12R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Gai12W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Gai13R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Gai13W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Gra13R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Gra13W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Kar11R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Kar11W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Kar13R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Kar13W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Mar13R": "Hungarian DROPS experiment (all held out)",
+  "mz_drops_Mar13W": "Hungarian DROPS experiment (all held out)",
+  "mz_drops_Mur13R": "Hungarian DROPS experiment (all held out)",
+  "mz_drops_Mur13W": "Hungarian DROPS experiment (all held out)",
+  "mz_drops_Ner11R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Ner11W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Ner12R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Ner12W": "non-Hungarian watered DROPS experiment",
+  "mz_drops_Ner13R": "non-Hungarian rainfed DROPS experiment (held out)",
+  "mz_drops_Ner13W": "non-Hungarian watered DROPS experiment",
+  "mz_welcker_i1": "Welcker 2022 panel (held out)",
+  "mz_welcker_i2": "Welcker 2022 panel (held out)",
+  "mz_welcker_j1": "Welcker 2022 panel (held out)",
+  "mz_welcker_l1": "Welcker 2022 panel (held out)",
+  "mz_welcker_l2": "Welcker 2022 panel (held out)",
+  "mz_welcker_m1": "Welcker 2022 panel (held out)",
+  "mz_welcker_m2": "Welcker 2022 panel (held out)",
+  "mz_welcker_m3": "Welcker 2022 panel (held out)",
+  "mz_welcker_m4": "Welcker 2022 panel (held out)",
+  "mz_welcker_m5": "Welcker 2022 panel (held out)",
+  "mz_welcker_m6": "Welcker 2022 panel (held out)",
+  "mz_welcker_m7": "Welcker 2022 panel (held out)",
+  "mz_welcker_m8": "Welcker 2022 panel (held out)",
+  "mz_welcker_m9": "Welcker 2022 panel (held out)",
+  "mz_welcker_m10": "Welcker 2022 panel (held out)",
+  "mz_welcker_m11": "Welcker 2022 panel (held out)",
+  "mz_welcker_m12": "Welcker 2022 panel (held out)",
+  "mz_welcker_m13": "Welcker 2022 panel (held out)",
+  "mz_welcker_m15": "Welcker 2022 panel (held out)",
+  "mz_welcker_m16": "Welcker 2022 panel (held out)",
+  "mz_welcker_m17": "Welcker 2022 panel (held out)",
+  "mz_welcker_m18": "Welcker 2022 panel (held out)"
+ },
+ "sizes": {
+  "potato": {
+   "heldout_central_eu": 6,
+   "heldout_cultivar": 23,
+   "heldout_elevated_co2": 10,
+   "train": 18
+  },
+  "maize": {
+   "heldout_rainfed": 13,
+   "train": 13,
+   "heldout_hu": 9,
+   "heldout_welcker": 22
+  }
+ },
+ "groups_sha256": "380eee04c2c9fd6db8768fe9def79d38f5ecbcf97f9ad98f442bd96b358c4dfe"
+}
