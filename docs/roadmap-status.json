@@ -142,16 +142,10 @@
                     {
                         "id": "B3",
                         "title": "Presentation",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Yield and fruit panel (from Y), complete HU translation, one-click sci-fi video per lesson, advanced controls behind Expert.",
                         "depends_on": ["B2", "C3"],
-                        "blockers": [
-                            {
-                                "text": "Yield panel, Y profile, yield lesson and IL2CPP video done; Hungarian translation still incomplete (sidebar, lesson labels, status lines).",
-                                "kind": "technical",
-                                "since": "2026-12-04"
-                            }
-                        ],
+                        "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -162,7 +156,7 @@
                     {
                         "id": "B4",
                         "title": "Release",
-                        "status": "planned",
+                        "status": "active",
                         "accept": "Single ZIP/installer, first-run welcome, acceptance gate G1 automated in batch mode.",
                         "depends_on": ["B3"],
                         "blockers": [],
