@@ -63,7 +63,7 @@ _add("T5max", TOMATO, "S",
      "cm2 g-1 at the peak, an interpolation between the mapped 245 [E within M] and 400 cm2 g-1 (tomato-072 p31) with the light "
      "thresholds sla_par_low/high_mj_m2_day [E]; (3) the RUE-LAI feedback (more leaf area, more interception, more supply). "
      "Source evidence is only that TOMSIM's own LAI was over-predicted (6.8 simulated vs 3.9 measured, one fruit-pruning "
-     "treatment, Exp 3, tomato-072 p247, map row 'SLA overestimated'), which the author attributes to a strong overestimation "
+     "treatment, Exp 3, tomato-072 p247, map row 'simulated vs measured final LAI in Exp 3 pruning treatment'; SLA cause in p247 text, Fig. 7A), which the author attributes to a strong overestimation "
      "of SLA over the whole experimental period (Fig. 7A). p247 does not attribute it to a missing canopy-level limit. p191 "
      "adds that storage of excess assimilates may over-estimate vegetative sink strength. A leaf-area or SLA feedback would "
      "need its own source.")
