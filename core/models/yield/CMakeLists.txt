@@ -9,3 +9,5 @@ add_library(cropsim_yield STATIC
 cropsim_apply_warnings(cropsim_yield)
 target_include_directories(cropsim_yield PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(cropsim_yield PUBLIC yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
+
+add_subdirectory(wofost)

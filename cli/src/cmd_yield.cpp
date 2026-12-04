@@ -9,6 +9,7 @@
 
 #include "cropsim/sim/simulation.hpp"
 #include "cropsim/yield/io.hpp"
+#include "cropsim/yield/wofost/io.hpp"
 
 #include "command.hpp"
 
@@ -36,6 +37,36 @@ std::optional<int> try_run_yield(const Json& document, const std::string& input,
   const Json& spec = spec_of(document);
   if (!spec.is_object() || !spec.contains("model_profile") || !spec.at("model_profile").is_object()) return std::nullopt;
   const auto& profile = spec.at("model_profile");
+  if (profile.contains("id") && profile.at("id").is_string() &&
+      cropsim::yield::wofost::is_wofost_profile(profile.at("id").get<std::string>())) {
+    // WOFOST 7.2 standalone (C6a): yield-wofost-potato | yield-wofost-maize
+    try {
+      auto run = cropsim::yield::wofost::run_spec(document, input, target);
+      Json daily_hashes = Json::array();
+      if (hashes)
+        for (const auto& f : run.bundle.at("yield")) daily_hashes.push_back(cropsim::sim::hash128(f.dump()));
+      if (hashes) run.bundle["daily_hashes"] = daily_hashes;
+      if (!output.empty()) {
+        write_w4_bundle_atomically(output, run.bundle.dump(2));
+        auto csv = u8(output);
+        csv.replace_extension(".csv");
+        std::ofstream f(csv, std::ios::binary);
+        if (!f) throw std::runtime_error("cannot write " + csv.string());
+        f << run.csv;
+      }
+      std::cout << run.bundle.at("closing_frame").dump(2) << '\n' << std::flush;
+      return std::cout ? exit_code::ok : exit_code::io;
+    } catch (const Json::exception& error) {
+      std::fprintf(stderr, "error: %s: %s\n", input.c_str(), error.what());
+      return exit_code::validation;
+    } catch (const std::invalid_argument& error) {
+      std::fprintf(stderr, "error: %s: %s\n", input.c_str(), error.what());
+      return exit_code::validation;
+    } catch (const std::exception& error) {
+      std::fprintf(stderr, "error: %s: %s\n", input.c_str(), error.what());
+      return exit_code::runtime;
+    }
+  }
   if (!profile.contains("id") || profile.at("id") != "yield-vanthoor") return std::nullopt;
   namespace Y = cropsim::yield;
   try {

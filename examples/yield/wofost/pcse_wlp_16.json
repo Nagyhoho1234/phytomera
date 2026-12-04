@@ -1,0 +1,23 @@
+{
+  "run_spec_version": 2,
+  "template": "../../../data/crops/maize/maize.yaml",
+  "model_profile": {
+    "id": "yield-wofost-maize",
+    "version": 1
+  },
+  "daily_field_weather_file": "pcse/forcing/maize_16_wlp.csv",
+  "yield": {
+    "model": "wofost72",
+    "mode": "wlp_fd",
+    "coupling": "standalone",
+    "params": "pcse/params/maize_16_wlp.yaml",
+    "crop_start": {
+      "date": "2010-05-17",
+      "type": "emergence"
+    },
+    "crop_end": {
+      "type": "maturity",
+      "max_duration": 365
+    }
+  }
+}

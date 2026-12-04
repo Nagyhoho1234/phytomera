@@ -1,0 +1,2 @@
+# keep the fetched EUPL data byte-exact so the SHA-256 values in MANIFEST.json stay valid
+* -text
