@@ -51,6 +51,7 @@ OUT = ROOT / "examples/yield/wofost/hungary"
 SOILDIR = ROOT / "data/params/yield/wofost/soils/hungary"
 SCRATCH = ROOT / "out/c6cal/hungary"
 LOGS = ROOT / "out/logs"
+SOIL_MODE = "site"   # "site": SoilGrids-derived site soils (SITE_SOIL_RULE_v1, current); "class": v1 texture-class assumption (kept for comparison)
 
 
 def vg(theta_r, theta_s, alpha, n, h_cm):
@@ -113,7 +114,10 @@ def site_forcing(key, cache, manifest):
 
 def spec_for(crop, key, year, mode, params, forcing_path, rel_to=None):
     m = MANAGEMENT[crop]
-    soil = ROOT / f"data/params/yield/wofost/soils/hungary/hungary_{SITES[key]['soil']}.yaml"
+    if SOIL_MODE == "site":
+        soil = ROOT / f"data/params/yield/wofost/soils/sites/{key}_scenario_{crop}.yaml"
+    else:
+        soil = ROOT / f"data/params/yield/wofost/soils/hungary/hungary_{SITES[key]['soil']}.yaml"
     sp = {"run_spec_version": 2, "template": str(fr.TEMPLATE[crop]), "model_profile": {"id": fr.PROFILE[crop], "version": 1},
           "daily_field_weather_file": str(forcing_path),
           "yield": {"model": "wofost72", "mode": mode, "coupling": "standalone", "params": str(params), "soil": str(soil),
@@ -132,11 +136,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--om-cache", required=True)
     ap.add_argument("--om-manifest", required=True)
+    ap.add_argument("--soils", choices=["site", "class"], default="site")
     a = ap.parse_args()
+    global SOIL_MODE
+    SOIL_MODE = a.soils
     OUT.mkdir(parents=True, exist_ok=True)
     SOILDIR.mkdir(parents=True, exist_ok=True)
-    for cls in CLASSES:
-        (SOILDIR / f"hungary_{cls}.yaml").write_text(soil_yaml(cls), encoding="utf-8")
+    if SOIL_MODE == "class":
+        for cls in CLASSES:
+            (SOILDIR / f"hungary_{cls}.yaml").write_text(soil_yaml(cls), encoding="utf-8")
     report = json.loads((ROOT / "examples/yield/wofost/calibration/report.json").read_text(encoding="utf-8"))
     paramsets = {"default": {c: fr.PARAMS[c] for c in fr.PARAMS},
                  "c6_pheno": {c: ROOT / report["crops"][c]["pheno_only_param_file"] for c in fr.PARAMS}}
@@ -156,7 +164,7 @@ def main():
         key, crop, mode, pname, y, sp = j
         return j, fr.run_spec(sp, SCRATCH, f"hu_{key}_{crop}_{mode}_{pname}_{y}", LOGS)["summary"]
 
-    with cf.ThreadPoolExecutor(24) as ex:
+    with cf.ThreadPoolExecutor(16) as ex:
         res = list(ex.map(run, jobs))
     for (key, crop, mode, pname, y, _), s in res:
         rows.append({"site": key, "crop": crop, "mode": mode, "paramset": pname, "year": y, "rain_apr_sep_mm": round(rain_amj[(key, y)], 1),
@@ -168,7 +176,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     # summary and committed example specs
-    summary = {"years": [Y0, Y1], "management": MANAGEMENT, "soil_classes": {k: v["soil"] for k, v in SITES.items()}, "cells": {}}
+    summary = {"years": [Y0, Y1], "management": MANAGEMENT, "soil_mode": SOIL_MODE, "soil_classes_v1": {k: v["soil"] for k, v in SITES.items()}, "cells": {}}
     for key in SITES:
         wet = sorted(range(Y0, Y1 + 1), key=lambda y: rain_amj[(key, y)])
         pick = {"driest": wet[0], "median": wet[len(wet) // 2], "wettest": wet[-1]}

@@ -1,0 +1,90 @@
+{
+ "status": "centre pixel has no data; median of 2 valid pixel(s) in ring 1 (+/-0.0025 deg)",
+ "ring": 1,
+ "n_pixels": 2,
+ "profile": {
+  "0-5": {
+   "clay_pct": 18.1,
+   "sand_pct": 40.8,
+   "silt_pct": 41.1,
+   "bdod_kg_dm3": 1.225,
+   "soc_g_kg": 41.25,
+   "cfvo_pct": 12.45
+  },
+  "5-15": {
+   "clay_pct": 18.4,
+   "sand_pct": 41.3,
+   "silt_pct": 40.2,
+   "bdod_kg_dm3": 1.2850000000000001,
+   "soc_g_kg": 34.65,
+   "cfvo_pct": 13.0
+  },
+  "15-30": {
+   "clay_pct": 19.55,
+   "sand_pct": 41.3,
+   "silt_pct": 39.2,
+   "bdod_kg_dm3": 1.365,
+   "soc_g_kg": 34.25,
+   "cfvo_pct": 11.5
+  },
+  "30-60": {
+   "clay_pct": 18.7,
+   "sand_pct": 41.9,
+   "silt_pct": 39.4,
+   "bdod_kg_dm3": 1.435,
+   "soc_g_kg": 22.799999999999997,
+   "cfvo_pct": 11.899999999999999
+  },
+  "60-100": {
+   "clay_pct": 18.4,
+   "sand_pct": 42.2,
+   "silt_pct": 39.4,
+   "bdod_kg_dm3": 1.455,
+   "soc_g_kg": 23.049999999999997,
+   "cfvo_pct": 13.15
+  }
+ },
+ "queries": [
+  [
+   -34.06,
+   -70.73
+  ],
+  [
+   -34.0625,
+   -70.7325
+  ],
+  [
+   -34.0625,
+   -70.73
+  ],
+  [
+   -34.0625,
+   -70.7275
+  ],
+  [
+   -34.06,
+   -70.7325
+  ],
+  [
+   -34.06,
+   -70.7275
+  ],
+  [
+   -34.0575,
+   -70.7325
+  ],
+  [
+   -34.0575,
+   -70.73
+  ],
+  [
+   -34.0575,
+   -70.7275
+  ]
+ ],
+ "site": "graneros",
+ "lat": -34.06,
+ "lon": -70.73,
+ "source": "ISRIC SoilGrids 2.0 REST, value=mean",
+ "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)"
+}
