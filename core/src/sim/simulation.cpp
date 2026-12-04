@@ -115,6 +115,8 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
     if (model_version_ >= 2 && template_.contains("phenology") && template_["phenology"].contains("simulation_v2"))
       for (const auto& [key, record] : template_["phenology"]["simulation_v2"].items())
         template_["phenology"]["simulation"][key] = record;
+    // Version 1 runs and bundles must keep their original template hash and embedded template: drop the unused block.
+    if (model_version_ < 2 && template_.contains("phenology")) template_["phenology"].erase("simulation_v2");
     if (!spec_.contains("paramset") || spec_["paramset"].get<std::string>().empty())
       spec_["paramset"] =
           text(template_["phenology"].value("simulation", Json::object()), "default_paramset", "");

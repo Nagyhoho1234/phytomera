@@ -49,6 +49,8 @@ def reference_spec(variant="S"):
     source = json.loads(FIXTURE.read_text(encoding="utf-8"))
     source["template"] = str((FIXTURE.parent / source["template"]).resolve())
     source["variant"] = variant
+    # day numbers and organ ids in these acceptance tests belong to the frozen version-1 architecture
+    source["model_profile"] = {"id": {"S": "reduced-dm", "B": "botanical", "F": "fractal-anchored"}[variant], "version": 1}
     return source
 
 
