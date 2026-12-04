@@ -1,0 +1,460 @@
+{
+ "config_hash": "039eb630992d",
+ "cache_hashes": {
+  "synthetic_tomato.npz": "61b92535c1c36fbb36e0dbd64253ce087b979a0d86eb799405278a87a1c4cc5c",
+  "pheno4d_tomato.npz": "cc21e2817be29cbaf0889be4c4f6b9267c20fef96c6ddf1b5777d44eb9249079",
+  "tomatowur_tomato.npz": "ddb8cfe1b39b798d5333f9c669a8a574503c0a2003ef67c1ae8fe882a1cafbc8"
+ },
+ "code_id": "6b688ae+bc579a29",
+ "ok": true,
+ "cpu": {
+  "crop": "tomato",
+  "checks": {
+   "class_histograms": {
+    "status": "warn",
+    "groups": {
+     "synthetic/B/tls": {
+      "share": [
+       0.75126,
+       0.0826,
+       0.16614
+      ],
+      "ignore_share": 0.0,
+      "clouds": 144
+     },
+     "synthetic/B/tri": {
+      "share": [
+       0.59913,
+       0.09592,
+       0.30495
+      ],
+      "ignore_share": 0.0,
+      "clouds": 144
+     },
+     "synthetic/F/tls": {
+      "share": [
+       0.7532,
+       0.08141,
+       0.1654
+      ],
+      "ignore_share": 0.0,
+      "clouds": 144
+     },
+     "synthetic/F/tri": {
+      "share": [
+       0.60065,
+       0.09572,
+       0.30363
+      ],
+      "ignore_share": 0.0,
+      "clouds": 144
+     },
+     "synthetic/S/tls": {
+      "share": [
+       0.7838,
+       0.21547,
+       0.00074
+      ],
+      "ignore_share": 0.0,
+      "clouds": 144
+     },
+     "synthetic/S/tri": {
+      "share": [
+       0.53208,
+       0.46443,
+       0.00348
+      ],
+      "ignore_share": 0.0,
+      "clouds": 144
+     },
+     "pheno4d/plant1": {
+      "share": [
+       0.58954,
+       0.07598,
+       0.33448
+      ],
+      "ignore_share": 0.0,
+      "clouds": 44
+     },
+     "pheno4d/plant2": {
+      "share": [
+       0.65518,
+       0.06153,
+       0.28328
+      ],
+      "ignore_share": 0.0,
+      "clouds": 44
+     },
+     "pheno4d/plant3": {
+      "share": [
+       0.62957,
+       0.07445,
+       0.29598
+      ],
+      "ignore_share": 0.0,
+      "clouds": 44
+     },
+     "pheno4d/plant4": {
+      "share": [
+       0.63845,
+       0.06602,
+       0.29553
+      ],
+      "ignore_share": 0.0,
+      "clouds": 44
+     }
+    },
+    "violations": [
+     "synthetic/S/tls: class 2 share 0.0007 < 0.005",
+     "synthetic/S/tri: class 2 share 0.0035 < 0.005"
+    ],
+    "per_day_info": {
+     "synthetic/day10": {
+      "share": [
+       0.74278,
+       0.21122,
+       0.046
+      ],
+      "ignore_share": 0.0,
+      "clouds": 216
+     },
+     "synthetic/day14": {
+      "share": [
+       0.68773,
+       0.18211,
+       0.13016
+      ],
+      "ignore_share": 0.0,
+      "clouds": 216
+     },
+     "synthetic/day18": {
+      "share": [
+       0.63065,
+       0.16608,
+       0.20327
+      ],
+      "ignore_share": 0.0,
+      "clouds": 216
+     },
+     "synthetic/day22": {
+      "share": [
+       0.61892,
+       0.13095,
+       0.25012
+      ],
+      "ignore_share": 0.0,
+      "clouds": 216
+     }
+    },
+    "waived": true
+   },
+   "signature": {
+    "status": "warn",
+    "ratios": {
+     "class0_z_p50_ratio": 0.09,
+     "class0_r_p50_ratio": 0.533,
+     "class1_z_p50_ratio": 0.982,
+     "class1_r_p50_ratio": 0.103,
+     "class2_z_p50_ratio": 0.589,
+     "class2_r_p50_ratio": 0.612
+    },
+    "warnings": [
+     "class 0 z p50 ratio 0.09 (syn 0.001 vs real 0.016)",
+     "class 1 r p50 ratio 0.10 (syn 0.023 vs real 0.220)"
+    ],
+    "synthetic": {
+     "0": {
+      "z": [
+       -9.71124700299697e-06,
+       0.0014673088444396853,
+       0.022173061966896057
+      ],
+      "r": [
+       0.10183069854974747,
+       0.308419793844223,
+       0.6308472752571106
+      ],
+      "n": 2371161
+     },
+     "1": {
+      "z": [
+       0.0938119888305664,
+       0.43373337388038635,
+       0.7604535222053528
+      ],
+      "r": [
+       0.00956528540700674,
+       0.02270950935781002,
+       0.10153219103813171
+      ],
+      "n": 610791
+     },
+     "2": {
+      "z": [
+       0.2038683459162712,
+       0.3383091241121292,
+       0.5937867045402527
+      ],
+      "r": [
+       0.08880531787872314,
+       0.24591118097305298,
+       0.4283186942338944
+      ],
+      "n": 556992
+     }
+    },
+    "real_train": {
+     "0": {
+      "z": [
+       -0.002116556279361248,
+       0.016227632761001587,
+       0.06688288897275928
+      ],
+      "r": [
+       0.22952296137809755,
+       0.5782856941223145,
+       0.9016854524612429
+      ],
+      "n": 452857
+     },
+     "1": {
+      "z": [
+       0.1412308320403099,
+       0.44181686639785767,
+       0.6616926312446594
+      ],
+      "r": [
+       0.07630285471677781,
+       0.22036133706569672,
+       0.4201483130455017
+      ],
+      "n": 50100
+     },
+     "2": {
+      "z": [
+       0.27555053234100346,
+       0.5743921995162964,
+       0.7691321849822998
+      ],
+      "r": [
+       0.16269991397857672,
+       0.4019103944301605,
+       0.6952401280403138
+      ],
+      "n": 217939
+     }
+    }
+   },
+   "leakage": {
+    "status": "pass",
+    "issues": []
+   },
+   "duplicates": {
+    "status": "warn",
+    "rates": {
+     "synthetic_train": 0.22222,
+     "pheno4d": 0.0
+    },
+    "dedup": true
+   },
+   "density": {
+    "status": "warn",
+    "share_below_n_points": {
+     "synthetic_train_early": 0.6771,
+     "pheno4d": 0.0,
+     "tomatowur": 0.0
+    },
+    "allow_sparse": [
+     "synthetic_train_early",
+     "pheno4d"
+    ]
+   },
+   "normalisation": {
+    "status": "info",
+    "domains": {
+     "synthetic": {
+      "H_p10_p50_p90": [
+       0.0655,
+       0.2713,
+       0.3689
+      ],
+      "soil_radial_p99": 0.9268,
+      "z_max_p99": 0.7819
+     },
+     "pheno4d": {
+      "H_p10_p50_p90": [
+       30.319,
+       63.891,
+       129.0904
+      ],
+      "soil_radial_p99": 0.9936,
+      "z_max_p99": 0.8066
+     },
+     "tomatowur": {
+      "H_p10_p50_p90": [
+       578.3,
+       597.0,
+       611.4
+      ]
+     }
+    },
+    "note": "pre-crop point counts are not stored in the caches; crop share not reported"
+   },
+   "trivial_baselines": {
+    "status": "info",
+    "baselines": {
+     "height": {
+      "iou": [
+       0.9573365206944707,
+       0.0,
+       0.8034022081158261
+      ],
+      "miou": 0.5869129096034323,
+      "oa": 0.9074836499763258,
+      "plant_miou": 0.40170110405791304,
+      "support": [
+       315830,
+       42815,
+       182027
+      ],
+      "rule": {
+       "f": 0,
+       "t": 0.18052554686864217,
+       "lo": {
+        "f": 0,
+        "t": 0.12293809635298622,
+        "lo": {
+         "cls": 0
+        },
+        "hi": {
+         "cls": 0
+        }
+       },
+       "hi": {
+        "f": 0,
+        "t": 0.549707670722689,
+        "lo": {
+         "cls": 2
+        },
+        "hi": {
+         "cls": 2
+        }
+       }
+      }
+     },
+     "height_radius": {
+      "iou": [
+       0.9589189123001429,
+       0.0,
+       0.8061851465857085
+      ],
+      "miou": 0.5883680196286171,
+      "oa": 0.9084398674242424,
+      "plant_miou": 0.40309257329285425,
+      "support": [
+       315830,
+       42815,
+       182027
+      ],
+      "rule": {
+       "f": 0,
+       "t": 0.18052554686864217,
+       "lo": {
+        "f": 0,
+        "t": 0.12293809635298622,
+        "lo": {
+         "f": 0,
+         "t": 0.06938067802361082,
+         "lo": {
+          "cls": 0
+         },
+         "hi": {
+          "cls": 0
+         }
+        },
+        "hi": {
+         "f": 1,
+         "t": 0.5426741838455201,
+         "lo": {
+          "cls": 0
+         },
+         "hi": {
+          "cls": 2
+         }
+        }
+       },
+       "hi": {
+        "f": 1,
+        "t": 0.33588579893112186,
+        "lo": {
+         "f": 0,
+         "t": 0.551580548286438,
+         "lo": {
+          "cls": 2
+         },
+         "hi": {
+          "cls": 2
+         }
+        },
+        "hi": {
+         "f": 0,
+         "t": 0.3215495539563043,
+         "lo": {
+          "cls": 2
+         },
+         "hi": {
+          "cls": 2
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "ignore_share": {
+    "status": "info",
+    "synthetic_train_early": 0.0,
+    "pheno4d": 0.0
+   }
+  },
+  "exit_code": 0,
+  "status": "pass",
+  "seconds": 4.3
+ },
+ "time": "2026-12-04T04:59:37",
+ "overfit": {
+  "real": {
+   "ok": true,
+   "miou": 0.9977999688619167,
+   "loss0": 1.2043750286102295,
+   "loss": 0.0041236416436731815,
+   "steps": 150
+  },
+  "synthetic": {
+   "ok": true,
+   "miou": 0.9972368964288844,
+   "loss0": 1.1882723569869995,
+   "loss": 0.003565671620890498,
+   "steps": 150
+  }
+ },
+ "bench": {
+  "s_per_step": 0.3899,
+  "clouds_per_s": 41.0,
+  "eval_s": 11.57,
+  "total_steps": 10800,
+  "arm_runs": 27,
+  "eta_min": 75.4,
+  "budget_min": 90,
+  "peak_gib": 3.394,
+  "eta_by_arm_min": {
+   "T0": 0.6,
+   "S0": 16.2,
+   "R": 25.1,
+   "M": 25.1,
+   "F": 8.4
+  },
+  "ok": true
+ },
+ "seconds": 61.4
+}

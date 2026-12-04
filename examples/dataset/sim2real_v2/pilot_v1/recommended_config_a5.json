@@ -1,0 +1,12 @@
+{
+  "notes": "A5.7 pilot recommendation (v1 caches, dev plant 4, tomato). Re-run the pilot on the v2 caches before freezing (plan 3.7: once per dataset version). Values to merge into config_a5.json.",
+  "n_points": 2048,
+  "arms": {
+    "S0": {"steps": 400, "plateau": "drop the synthetic-val plateau stop: synthetic val keeps rising to 0.927 at 800-900 steps while real dev plant-mIoU peaks at 200-400 and falls to 0.37-0.44 by 800-1600"},
+    "R":  {"steps": 1000},
+    "M":  {"steps": 1000, "note": "same steps as R(b); not piloted, c1 and p4 budgets not piloted"},
+    "F":  {"steps": 1000, "note": "equal to R; init S0 at 400 steps"},
+    "A":  {"steps": 400, "note": "synthetic-only ablations, same rule as S0"}
+  },
+  "time_budget_min": 90
+}
