@@ -19,7 +19,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-rx958_managed_reference-F",
@@ -41,7 +43,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 19.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-rx958_managed_reference-F",
@@ -63,7 +67,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.119336115590668,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-rx958_managed_reference-F",
@@ -85,7 +91,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 30.57810393394774,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-rx958_managed_reference-F",
@@ -107,7 +115,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 108.52684329846345,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-rx958_managed_reference-F",
@@ -129,7 +139,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-rx958_managed_reference-F",
@@ -151,7 +163,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.23696408366820151,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-rx958_managed_reference-F",
@@ -173,7 +187,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 17.619348173380324,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5min-rx958_managed_reference-F",
@@ -195,7 +211,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.25472367781008426,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5max-rx958_managed_reference-F",
@@ -217,7 +235,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.425517796762941,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-rx958_managed_reference-B",
@@ -239,7 +259,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-rx958_managed_reference-B",
@@ -261,7 +283,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 19.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-rx958_managed_reference-B",
@@ -283,7 +307,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.394098807165097,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-rx958_managed_reference-B",
@@ -305,7 +331,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 31.20755291441452,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-rx958_managed_reference-B",
@@ -327,7 +355,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 106.45141265315897,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@440-rx958_managed_reference-B",
@@ -349,7 +379,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.8502268330759022,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@690-rx958_managed_reference-B",
@@ -371,7 +403,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 10.722136313337804,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@1035-rx958_managed_reference-B",
@@ -393,7 +427,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 39.686402836128394,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-rx958_managed_reference-B",
@@ -415,7 +451,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-rx958_managed_reference-B",
@@ -437,7 +475,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.24591688875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-rx958_managed_reference-B",
@@ -459,7 +499,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 17.41289704144656,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5min-rx958_managed_reference-B",
@@ -481,7 +523,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2505429333333334,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5max-rx958_managed_reference-B",
@@ -503,7 +547,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.4514832979910712,
+  "pass_incl_reserve": true
  },
  {
   "key": "T10-rx958_managed_reference-B",
@@ -523,9 +569,11 @@
   "error": null,
   "scope": "S,B",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "tomato-056 p165 (B/F fruit dry mass = fruit_mass_g 75 g x dry-matter content, the same page as the evidence)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.2,
+  "pass_incl_reserve": true
  },
  {
   "key": "T11-rx958_managed_reference-B",
@@ -547,7 +595,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 358.2712721110673,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-rx958_managed_reference-S",
@@ -569,7 +619,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-rx958_managed_reference-S",
@@ -591,7 +643,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 19.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-rx958_managed_reference-S",
@@ -613,7 +667,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.394098807165097,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-rx958_managed_reference-S",
@@ -635,7 +691,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 31.20755291441452,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-rx958_managed_reference-S",
@@ -657,7 +715,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 106.45141265315897,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@440-rx958_managed_reference-S",
@@ -672,14 +732,16 @@
    0.3,
    3
   ],
-  "value": 0.08620367454516217,
+  "value": 0.0475222968172835,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0475222968172835,
+  "pass_incl_reserve": false
  },
  {
   "key": "T3@690-rx958_managed_reference-S",
@@ -694,14 +756,16 @@
    5,
    45
   ],
-  "value": 2.3712925449846547,
+  "value": 1.3470171555808377,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.3470171555808377,
+  "pass_incl_reserve": false
  },
  {
   "key": "T3@1035-rx958_managed_reference-S",
@@ -716,14 +780,16 @@
    25,
    150
   ],
-  "value": 31.40506475913541,
+  "value": 42.888244872081735,
   "pass": true,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 49.81237443735034,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-rx958_managed_reference-S",
@@ -745,7 +811,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-rx958_managed_reference-S",
@@ -760,14 +828,16 @@
    0.03,
    0.25
   ],
-  "value": 0.16553062290277354,
+  "value": 0.11102672999383689,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.11102672999383689,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-rx958_managed_reference-S",
@@ -782,14 +852,16 @@
    0.7,
    16
   ],
-  "value": 8.179481692454845,
+  "value": 5.5016997950480615,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 5.5016997950480615,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5min-rx958_managed_reference-S",
@@ -804,14 +876,16 @@
    0.6,
    2.0
   ],
-  "value": 0.2503549160433535,
-  "pass": false,
+  "value": 0.6983859691586438,
+  "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6983859691586438,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-rx958_managed_reference-S",
@@ -826,14 +900,16 @@
    0.6,
    2.0
   ],
-  "value": 1.429840991101311,
-  "pass": true,
+  "value": 2.800392799973336,
+  "pass": false,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.800392799973336,
+  "pass_incl_reserve": false
  },
  {
   "key": "T6@d100-rx958_managed_reference-S",
@@ -848,14 +924,16 @@
    5,
    40
   ],
-  "value": 7.6772813804771936,
+  "value": 18.427051280265946,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 18.427051280265946,
+  "pass_incl_reserve": true
  },
  {
   "key": "T6@d190-rx958_managed_reference-S",
@@ -870,14 +948,16 @@
    5,
    40
   ],
-  "value": 8.637921634429476,
+  "value": 27.026064151170566,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 27.026064151170566,
+  "pass_incl_reserve": true
  },
  {
   "key": "T7@d100-rx958_managed_reference-S",
@@ -892,14 +972,16 @@
    0.55,
    0.8
   ],
-  "value": 0.693194760474561,
+  "value": 0.6314052011436013,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6314052011436013,
+  "pass_incl_reserve": true
  },
  {
   "key": "T7@d150-rx958_managed_reference-S",
@@ -914,14 +996,16 @@
    0.55,
    0.8
   ],
-  "value": 0.5561461049308132,
-  "pass": true,
+  "value": 0.47693004130914934,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.47693004130914934,
+  "pass_incl_reserve": false
  },
  {
   "key": "T8a-rx958_managed_reference-S",
@@ -936,14 +1020,16 @@
    0.05,
    0.2
   ],
-  "value": 0.12770391678625204,
+  "value": 0.12927930211092747,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.12927930211092747,
+  "pass_incl_reserve": true
  },
  {
   "key": "T8b-rx958_managed_reference-S",
@@ -958,14 +1044,16 @@
    0.02,
    0.1
   ],
-  "value": 0.047136966525467706,
+  "value": 0.09209723379177576,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.09209723379177576,
+  "pass_incl_reserve": true
  },
  {
   "key": "T9-rx958_managed_reference-S",
@@ -980,14 +1068,16 @@
    0.5,
    0.85
   ],
-  "value": 0.9656529943267068,
-  "pass": false,
+  "value": 0.7504956670316169,
+  "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "calibrated",
+  "basis": "anthesis_delay_days [C] (flips when reverted to 25 d)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.733249252839621,
+  "pass_incl_reserve": true
  },
  {
   "key": "T10-rx958_managed_reference-S",
@@ -1002,14 +1092,16 @@
    1.5,
    8
   ],
-  "value": 4.200000000000001,
+  "value": 5.72257944695171,
   "pass": true,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 5.72257944695171,
+  "pass_incl_reserve": true
  },
  {
   "key": "T11-rx958_managed_reference-S",
@@ -1024,14 +1116,16 @@
    60,
    500
   ],
-  "value": 422.16048440741827,
-  "pass": true,
+  "value": 594.8543983408742,
+  "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 600.303947050666,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12dm@d120-rx958_managed_reference-S",
@@ -1046,14 +1140,16 @@
    0.4,
    0.75
   ],
-  "value": 0.31456993452763965,
+  "value": 0.2623940467168731,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2623940467168731,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12dm@end-rx958_managed_reference-S",
@@ -1068,14 +1164,16 @@
    0.4,
    0.75
   ],
-  "value": 0.41278416348804015,
-  "pass": true,
+  "value": 0.39836614741949006,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.4014266450860044,
+  "pass_incl_reserve": true
  },
  {
   "key": "T12la@d120-rx958_managed_reference-S",
@@ -1090,14 +1188,16 @@
    0.35,
    0.85
   ],
-  "value": 0.49164645624438275,
+  "value": 0.5635322673678843,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.5635322673678843,
+  "pass_incl_reserve": true
  },
  {
   "key": "T12la@peak-rx958_managed_reference-S",
@@ -1112,14 +1212,16 @@
    0.35,
    0.85
   ],
-  "value": 0.5236790493958684,
+  "value": 0.6753385287436954,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6753385287436954,
+  "pass_incl_reserve": true
  },
  {
   "key": "T13dm-rx958_managed_reference-S",
@@ -1134,14 +1236,16 @@
    0.4,
    1.5
   ],
-  "value": 3.0200931471511017,
+  "value": 1.84596390656798,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.758274980496536,
+  "pass_incl_reserve": false
  },
  {
   "key": "T13la-rx958_managed_reference-S",
@@ -1156,14 +1260,16 @@
    0.3,
    1.6
   ],
-  "value": 1.1925533567225737,
+  "value": 1.133565057954621,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.133565057954621,
+  "pass_incl_reserve": true
  },
  {
   "key": "T14-rx958_managed_reference-S",
@@ -1178,14 +1284,16 @@
    0.35,
    0.75
   ],
-  "value": 0.3832425591213454,
-  "pass": true,
+  "value": 0.2952637948846659,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2952637948846659,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-nominal-rx958_managed_reference-S",
@@ -1200,14 +1308,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.10702016978878766,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-nominal-rx958_managed_reference-S",
@@ -1222,14 +1332,16 @@
    0,
    0
   ],
-  "value": 0.0,
-  "pass": true,
+  "value": 1.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-warm-rx958_managed_reference-S",
@@ -1244,14 +1356,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.11108978901184739,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-warm-rx958_managed_reference-S",
@@ -1266,14 +1380,16 @@
    0,
    0
   ],
-  "value": 0.0,
-  "pass": true,
+  "value": 2.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-cool-rx958_managed_reference-S",
@@ -1288,14 +1404,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.08128129372958805,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-cool-rx958_managed_reference-S",
@@ -1317,7 +1435,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": true,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-calypso-F",
@@ -1339,7 +1459,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-calypso-F",
@@ -1361,7 +1483,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 19.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-calypso-F",
@@ -1383,7 +1507,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.119336115590668,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-calypso-F",
@@ -1405,7 +1531,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 30.57810393394774,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-calypso-F",
@@ -1427,7 +1555,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 108.52684329846345,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-calypso-F",
@@ -1449,7 +1579,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-calypso-F",
@@ -1471,7 +1603,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.23696408366820151,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-calypso-F",
@@ -1493,7 +1627,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 17.619348173380324,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5min-calypso-F",
@@ -1515,7 +1651,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.1057893017224654,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-calypso-F",
@@ -1537,7 +1675,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.4493301665531664,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-calypso-B",
@@ -1559,7 +1699,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-calypso-B",
@@ -1581,7 +1723,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 19.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-calypso-B",
@@ -1603,7 +1747,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.394098807165097,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-calypso-B",
@@ -1625,7 +1771,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 31.20755291441452,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-calypso-B",
@@ -1647,7 +1795,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 106.45141265315897,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@440-calypso-B",
@@ -1669,7 +1819,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.8502268330759022,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@690-calypso-B",
@@ -1691,7 +1843,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 10.722136313337804,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@1035-calypso-B",
@@ -1713,7 +1867,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 39.686402836128394,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-calypso-B",
@@ -1735,7 +1891,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-calypso-B",
@@ -1757,7 +1915,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.24591688875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-calypso-B",
@@ -1779,7 +1939,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 17.41289704144656,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5min-calypso-B",
@@ -1801,7 +1963,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.1224292857142861,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-calypso-B",
@@ -1823,7 +1987,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.4669060714285713,
+  "pass_incl_reserve": true
  },
  {
   "key": "T10-calypso-B",
@@ -1843,9 +2009,11 @@
   "error": null,
   "scope": "S,B",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "tomato-056 p165 (B/F fruit dry mass = fruit_mass_g 75 g x dry-matter content, the same page as the evidence)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.199999999999999,
+  "pass_incl_reserve": true
  },
  {
   "key": "T11-calypso-B",
@@ -1867,7 +2035,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 402.31340770253934,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-calypso-S",
@@ -1889,7 +2059,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-calypso-S",
@@ -1911,7 +2083,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 19.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-calypso-S",
@@ -1933,7 +2107,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.394098807165097,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-calypso-S",
@@ -1955,7 +2131,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 31.20755291441452,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-calypso-S",
@@ -1977,7 +2155,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 106.45141265315897,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@440-calypso-S",
@@ -1992,14 +2172,16 @@
    0.3,
    3
   ],
-  "value": 0.08620367454516217,
+  "value": 0.0475222968172835,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0475222968172835,
+  "pass_incl_reserve": false
  },
  {
   "key": "T3@690-calypso-S",
@@ -2014,14 +2196,16 @@
    5,
    45
   ],
-  "value": 2.3712925449846547,
+  "value": 1.3470171555808377,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.3470171555808377,
+  "pass_incl_reserve": false
  },
  {
   "key": "T3@1035-calypso-S",
@@ -2036,14 +2220,16 @@
    25,
    150
   ],
-  "value": 31.40506475913541,
+  "value": 42.888244872081735,
   "pass": true,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 49.81237443735034,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-calypso-S",
@@ -2065,7 +2251,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-calypso-S",
@@ -2080,14 +2268,16 @@
    0.03,
    0.25
   ],
-  "value": 0.16553062290277354,
+  "value": 0.11102672999383689,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.11102672999383689,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-calypso-S",
@@ -2102,14 +2292,16 @@
    0.7,
    16
   ],
-  "value": 8.179481692454845,
+  "value": 5.5016997950480615,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 5.5016997950480615,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5min-calypso-S",
@@ -2124,14 +2316,16 @@
    0.6,
    2.0
   ],
-  "value": 1.1221442017576397,
+  "value": 1.728295741697864,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "calibrated",
+  "basis": "anthesis_delay_days [C] (flips when reverted to 25 d)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.728295741697864,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-calypso-S",
@@ -2146,14 +2340,16 @@
    0.6,
    2.0
   ],
-  "value": 1.4640588482441683,
-  "pass": true,
+  "value": 2.800975118699723,
+  "pass": false,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.800975118699723,
+  "pass_incl_reserve": false
  },
  {
   "key": "T6@d100-calypso-S",
@@ -2168,14 +2364,16 @@
    5,
    40
   ],
-  "value": 7.6772813804771936,
+  "value": 18.427051280265946,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 18.427051280265946,
+  "pass_incl_reserve": true
  },
  {
   "key": "T6@d190-calypso-S",
@@ -2190,14 +2388,16 @@
    5,
    40
   ],
-  "value": 9.314928181925042,
+  "value": 22.164699684294384,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 22.164699684294384,
+  "pass_incl_reserve": true
  },
  {
   "key": "T7@d100-calypso-S",
@@ -2212,14 +2412,16 @@
    0.55,
    0.8
   ],
-  "value": 0.693194760474561,
+  "value": 0.6314052011436013,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6314052011436013,
+  "pass_incl_reserve": true
  },
  {
   "key": "T7@d150-calypso-S",
@@ -2234,14 +2436,16 @@
    0.55,
    0.8
   ],
-  "value": 0.5979640147231943,
-  "pass": true,
+  "value": 0.4880431510212521,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.4880431510212521,
+  "pass_incl_reserve": false
  },
  {
   "key": "T8a-calypso-S",
@@ -2256,14 +2460,16 @@
    0.05,
    0.2
   ],
-  "value": 0.12770391678625204,
+  "value": 0.12927930211092747,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.12927930211092747,
+  "pass_incl_reserve": true
  },
  {
   "key": "T8b-calypso-S",
@@ -2278,14 +2484,16 @@
    0.02,
    0.1
   ],
-  "value": 0.047136966525467706,
+  "value": 0.09209723379177576,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.09209723379177576,
+  "pass_incl_reserve": true
  },
  {
   "key": "T9-calypso-S",
@@ -2300,14 +2508,16 @@
    0.5,
    0.85
   ],
-  "value": 0.8399905494962236,
+  "value": 0.6799565674161668,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6799565674161668,
+  "pass_incl_reserve": true
  },
  {
   "key": "T10-calypso-S",
@@ -2322,14 +2532,16 @@
    1.5,
    8
   ],
-  "value": 4.200000000000001,
+  "value": 5.226963489844282,
   "pass": true,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 5.226963489844282,
+  "pass_incl_reserve": true
  },
  {
   "key": "T11-calypso-S",
@@ -2344,14 +2556,16 @@
    60,
    500
   ],
-  "value": 472.89960577130194,
-  "pass": true,
+  "value": 601.1043297068973,
+  "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 601.1043297068973,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12dm@d120-calypso-S",
@@ -2366,14 +2580,16 @@
    0.4,
    0.75
   ],
-  "value": 0.31455513882309516,
+  "value": 0.26239417956930533,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.26239417956930533,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12dm@end-calypso-S",
@@ -2388,14 +2604,16 @@
    0.4,
    0.75
   ],
-  "value": 0.39616158009721214,
-  "pass": false,
+  "value": 0.4003823166705767,
+  "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.4003823166705767,
+  "pass_incl_reserve": true
  },
  {
   "key": "T12la@d120-calypso-S",
@@ -2410,14 +2628,16 @@
    0.35,
    0.85
   ],
-  "value": 0.49163431996902207,
+  "value": 0.563543514713162,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.563543514713162,
+  "pass_incl_reserve": true
  },
  {
   "key": "T12la@peak-calypso-S",
@@ -2432,14 +2652,16 @@
    0.35,
    0.85
   ],
-  "value": 0.5807669489648438,
+  "value": 0.689660631766267,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.689660631766267,
+  "pass_incl_reserve": true
  },
  {
   "key": "T13dm-calypso-S",
@@ -2454,14 +2676,16 @@
    0.4,
    1.5
   ],
-  "value": 3.228513804665301,
+  "value": 1.8475998427713642,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.7588768132827894,
+  "pass_incl_reserve": false
  },
  {
   "key": "T13la-calypso-S",
@@ -2476,14 +2700,16 @@
    0.3,
    1.6
   ],
-  "value": 1.578113600039737,
+  "value": 1.1737082634243898,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.1737082634243898,
+  "pass_incl_reserve": true
  },
  {
   "key": "T14-calypso-S",
@@ -2498,14 +2724,16 @@
    0.35,
    0.75
   ],
-  "value": 0.3832245403599521,
-  "pass": true,
+  "value": 0.29526399135273074,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.29526399135273074,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-nominal-calypso-S",
@@ -2520,14 +2748,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.05083064081682067,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-nominal-calypso-S",
@@ -2542,14 +2772,16 @@
    0,
    0
   ],
-  "value": 0.0,
-  "pass": true,
+  "value": 1.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-warm-calypso-S",
@@ -2564,14 +2796,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.048918256785272334,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-warm-calypso-S",
@@ -2586,14 +2820,16 @@
    0,
    0
   ],
-  "value": 0.0,
-  "pass": true,
+  "value": 2.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-cool-calypso-S",
@@ -2608,14 +2844,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.06162645605815176,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-cool-calypso-S",
@@ -2637,7 +2875,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": true,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-calypso_long_cycle-F",
@@ -2659,7 +2899,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-calypso_long_cycle-F",
@@ -2681,7 +2923,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 19.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-calypso_long_cycle-F",
@@ -2703,7 +2947,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.119336115590668,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-calypso_long_cycle-F",
@@ -2725,7 +2971,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 30.57810393394774,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-calypso_long_cycle-F",
@@ -2747,7 +2995,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 108.52684329846345,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-calypso_long_cycle-F",
@@ -2769,7 +3019,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-calypso_long_cycle-F",
@@ -2791,7 +3043,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.23696408366820151,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-calypso_long_cycle-F",
@@ -2813,7 +3067,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 17.619348173380324,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5min-calypso_long_cycle-F",
@@ -2835,7 +3091,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.049189284061062,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-calypso_long_cycle-F",
@@ -2857,7 +3115,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.4493301665531664,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-calypso_long_cycle-B",
@@ -2879,7 +3139,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-calypso_long_cycle-B",
@@ -2901,7 +3163,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 19.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-calypso_long_cycle-B",
@@ -2923,7 +3187,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.394098807165097,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-calypso_long_cycle-B",
@@ -2945,7 +3211,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 31.20755291441452,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-calypso_long_cycle-B",
@@ -2967,7 +3235,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 106.45141265315897,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@440-calypso_long_cycle-B",
@@ -2989,7 +3259,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.8502268330759022,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@690-calypso_long_cycle-B",
@@ -3011,7 +3283,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 10.722136313337804,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@1035-calypso_long_cycle-B",
@@ -3033,7 +3307,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 39.686402836128394,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-calypso_long_cycle-B",
@@ -3055,7 +3331,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-calypso_long_cycle-B",
@@ -3077,7 +3355,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.24591688875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-calypso_long_cycle-B",
@@ -3099,7 +3379,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 17.41289704144656,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5min-calypso_long_cycle-B",
@@ -3121,7 +3403,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.0321535714285717,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-calypso_long_cycle-B",
@@ -3143,7 +3427,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.4669060714285713,
+  "pass_incl_reserve": true
  },
  {
   "key": "T10-calypso_long_cycle-B",
@@ -3163,9 +3449,11 @@
   "error": null,
   "scope": "S,B",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "tomato-056 p165 (B/F fruit dry mass = fruit_mass_g 75 g x dry-matter content, the same page as the evidence)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.199999999999998,
+  "pass_incl_reserve": true
  },
  {
   "key": "T11-calypso_long_cycle-B",
@@ -3187,7 +3475,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 402.31340770253934,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-calypso_long_cycle-S",
@@ -3209,7 +3499,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-calypso_long_cycle-S",
@@ -3231,7 +3523,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 19.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-calypso_long_cycle-S",
@@ -3253,7 +3547,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.394098807165097,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-calypso_long_cycle-S",
@@ -3275,7 +3571,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 31.20755291441452,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-calypso_long_cycle-S",
@@ -3297,7 +3595,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 106.45141265315897,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@440-calypso_long_cycle-S",
@@ -3312,14 +3612,16 @@
    0.3,
    3
   ],
-  "value": 0.08620367454516217,
+  "value": 0.0475222968172835,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0475222968172835,
+  "pass_incl_reserve": false
  },
  {
   "key": "T3@690-calypso_long_cycle-S",
@@ -3334,14 +3636,16 @@
    5,
    45
   ],
-  "value": 2.3712925449846547,
+  "value": 1.3470171555808377,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.3470171555808377,
+  "pass_incl_reserve": false
  },
  {
   "key": "T3@1035-calypso_long_cycle-S",
@@ -3356,14 +3660,16 @@
    25,
    150
   ],
-  "value": 31.40506475913541,
+  "value": 42.888244872081735,
   "pass": true,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 49.81237443735034,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-calypso_long_cycle-S",
@@ -3385,7 +3691,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-calypso_long_cycle-S",
@@ -3400,14 +3708,16 @@
    0.03,
    0.25
   ],
-  "value": 0.16553062290277354,
+  "value": 0.11102672999383689,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.11102672999383689,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-calypso_long_cycle-S",
@@ -3422,14 +3732,16 @@
    0.7,
    16
   ],
-  "value": 8.179481692454845,
+  "value": 5.5016997950480615,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 5.5016997950480615,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5min-calypso_long_cycle-S",
@@ -3444,14 +3756,16 @@
    0.6,
    2.0
   ],
-  "value": 1.0321535714285717,
+  "value": 1.6568830613367191,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "calibrated",
+  "basis": "anthesis_delay_days [C] (flips when reverted to 25 d)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.6568830613367191,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-calypso_long_cycle-S",
@@ -3466,14 +3780,16 @@
    0.6,
    2.0
   ],
-  "value": 1.4640588482441683,
-  "pass": true,
+  "value": 2.800975118699723,
+  "pass": false,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.800975118699723,
+  "pass_incl_reserve": false
  },
  {
   "key": "T6@d100-calypso_long_cycle-S",
@@ -3488,14 +3804,16 @@
    5,
    40
   ],
-  "value": 7.6772813804771936,
+  "value": 18.427051280265946,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 18.427051280265946,
+  "pass_incl_reserve": true
  },
  {
   "key": "T6@d190-calypso_long_cycle-S",
@@ -3510,14 +3828,16 @@
    5,
    40
   ],
-  "value": 9.314928181925042,
+  "value": 22.164699684294384,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 22.164699684294384,
+  "pass_incl_reserve": true
  },
  {
   "key": "T7@d100-calypso_long_cycle-S",
@@ -3532,14 +3852,16 @@
    0.55,
    0.8
   ],
-  "value": 0.693194760474561,
+  "value": 0.6314052011436013,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6314052011436013,
+  "pass_incl_reserve": true
  },
  {
   "key": "T7@d150-calypso_long_cycle-S",
@@ -3554,14 +3876,16 @@
    0.55,
    0.8
   ],
-  "value": 0.5979640147231943,
-  "pass": true,
+  "value": 0.4880431510212521,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.4880431510212521,
+  "pass_incl_reserve": false
  },
  {
   "key": "T8a-calypso_long_cycle-S",
@@ -3576,14 +3900,16 @@
    0.05,
    0.2
   ],
-  "value": 0.12770391678625204,
+  "value": 0.12927930211092747,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.12927930211092747,
+  "pass_incl_reserve": true
  },
  {
   "key": "T8b-calypso_long_cycle-S",
@@ -3598,14 +3924,16 @@
    0.02,
    0.1
   ],
-  "value": 0.047136966525467706,
+  "value": 0.09209723379177576,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.09209723379177576,
+  "pass_incl_reserve": true
  },
  {
   "key": "T9-calypso_long_cycle-S",
@@ -3620,14 +3948,16 @@
    0.5,
    0.85
   ],
-  "value": 0.8411716453721753,
+  "value": 0.6830680232095256,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6830680232095256,
+  "pass_incl_reserve": true
  },
  {
   "key": "T10-calypso_long_cycle-S",
@@ -3642,14 +3972,16 @@
    1.5,
    8
   ],
-  "value": 4.199999999999998,
+  "value": 5.312355982561866,
   "pass": true,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 5.312355982561866,
+  "pass_incl_reserve": true
  },
  {
   "key": "T11-calypso_long_cycle-S",
@@ -3664,14 +3996,16 @@
    60,
    500
   ],
-  "value": 472.89960577130194,
-  "pass": true,
+  "value": 601.1043297068973,
+  "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 601.1043297068973,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12dm@d120-calypso_long_cycle-S",
@@ -3686,14 +4020,16 @@
    0.4,
    0.75
   ],
-  "value": 0.31455513882309516,
+  "value": 0.26239417956930533,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.26239417956930533,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12dm@end-calypso_long_cycle-S",
@@ -3708,14 +4044,16 @@
    0.4,
    0.75
   ],
-  "value": 0.4220976580472559,
+  "value": 0.42749976347934765,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.42749976347934765,
+  "pass_incl_reserve": true
  },
  {
   "key": "T12la@d120-calypso_long_cycle-S",
@@ -3730,14 +4068,16 @@
    0.35,
    0.85
   ],
-  "value": 0.49163431996902207,
+  "value": 0.563543514713162,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.563543514713162,
+  "pass_incl_reserve": true
  },
  {
   "key": "T12la@peak-calypso_long_cycle-S",
@@ -3752,14 +4092,16 @@
    0.35,
    0.85
   ],
-  "value": 0.5807669489648438,
+  "value": 0.689660631766267,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.689660631766267,
+  "pass_incl_reserve": true
  },
  {
   "key": "T13dm-calypso_long_cycle-S",
@@ -3774,14 +4116,16 @@
    0.4,
    1.5
   ],
-  "value": 3.228513804665301,
+  "value": 1.8475998427713642,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.7588768132827894,
+  "pass_incl_reserve": false
  },
  {
   "key": "T13la-calypso_long_cycle-S",
@@ -3796,14 +4140,16 @@
    0.3,
    1.6
   ],
-  "value": 1.578113600039737,
+  "value": 1.1737082634243898,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.1737082634243898,
+  "pass_incl_reserve": true
  },
  {
   "key": "T14-calypso_long_cycle-S",
@@ -3818,14 +4164,16 @@
    0.35,
    0.75
   ],
-  "value": 0.3832245403599521,
-  "pass": true,
+  "value": 0.29526399135273074,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.29526399135273074,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-nominal-calypso_long_cycle-S",
@@ -3840,14 +4188,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.03102804279254554,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-nominal-calypso_long_cycle-S",
@@ -3862,14 +4212,16 @@
    0,
    0
   ],
-  "value": 0.0,
-  "pass": true,
+  "value": 1.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-warm-calypso_long_cycle-S",
@@ -3884,14 +4236,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.031018637522863057,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-warm-calypso_long_cycle-S",
@@ -3906,14 +4260,16 @@
    0,
    0
   ],
-  "value": 0.0,
-  "pass": true,
+  "value": 2.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-cool-calypso_long_cycle-S",
@@ -3928,14 +4284,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.03321823727131952,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-cool-calypso_long_cycle-S",
@@ -3957,7 +4315,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": true,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-counter-F",
@@ -3979,7 +4339,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-counter-F",
@@ -4001,7 +4363,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 20.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-counter-F",
@@ -4023,7 +4387,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.49887260662968,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-counter-F",
@@ -4045,7 +4411,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 32.63029730570508,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-counter-F",
@@ -4067,7 +4435,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 112.72600681912743,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-counter-F",
@@ -4089,7 +4459,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-counter-F",
@@ -4111,7 +4483,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.23831727548209217,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-counter-F",
@@ -4133,7 +4507,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 17.59878732827893,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5min-counter-F",
@@ -4155,7 +4531,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.292987546388583,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-counter-F",
@@ -4177,7 +4555,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.4749688010762045,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-counter-B",
@@ -4199,7 +4579,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-counter-B",
@@ -4221,7 +4603,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 20.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-counter-B",
@@ -4243,7 +4627,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.763556849109543,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-counter-B",
@@ -4265,7 +4651,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 33.127723387076756,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-counter-B",
@@ -4287,7 +4675,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 110.90382778250552,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@440-counter-B",
@@ -4309,7 +4699,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.8937680509496975,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@690-counter-B",
@@ -4331,7 +4723,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 11.30043871588232,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@1035-counter-B",
@@ -4353,7 +4747,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 43.13516819013582,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-counter-B",
@@ -4375,7 +4771,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-counter-B",
@@ -4397,7 +4795,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.24719367446428572,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-counter-B",
@@ -4419,7 +4819,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 17.38839143346023,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5min-counter-B",
@@ -4441,7 +4843,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.3139921878571428,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-counter-B",
@@ -4463,7 +4867,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.4804850449999998,
+  "pass_incl_reserve": true
  },
  {
   "key": "T10-counter-B",
@@ -4483,9 +4889,11 @@
   "error": null,
   "scope": "S,B",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "tomato-056 p165 (B/F fruit dry mass = fruit_mass_g 75 g x dry-matter content, the same page as the evidence)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.199999999999999,
+  "pass_incl_reserve": true
  },
  {
   "key": "T11-counter-B",
@@ -4507,7 +4915,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 437.9299569095749,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-counter-S",
@@ -4529,7 +4939,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.5,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-counter-S",
@@ -4551,7 +4963,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 20.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-counter-S",
@@ -4573,7 +4987,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13.763556849109543,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-counter-S",
@@ -4595,7 +5011,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 33.127723387076756,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-counter-S",
@@ -4617,7 +5035,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 110.90382778250552,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@440-counter-S",
@@ -4632,14 +5052,16 @@
    0.3,
    3
   ],
-  "value": 0.08645525082812038,
+  "value": 0.0475222968172835,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0475222968172835,
+  "pass_incl_reserve": false
  },
  {
   "key": "T3@690-counter-S",
@@ -4654,14 +5076,16 @@
    5,
    45
   ],
-  "value": 2.3778838927278385,
+  "value": 1.347017155580838,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.347017155580838,
+  "pass_incl_reserve": false
  },
  {
   "key": "T3@1035-counter-S",
@@ -4676,14 +5100,16 @@
    25,
    150
   ],
-  "value": 34.45914203859719,
+  "value": 44.55622159391426,
   "pass": true,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 51.60632432345127,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-counter-S",
@@ -4705,7 +5131,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-counter-S",
@@ -4720,14 +5148,16 @@
    0.03,
    0.25
   ],
-  "value": 0.14968711669925494,
+  "value": 0.0910963853242337,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0910963853242337,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-counter-S",
@@ -4742,14 +5172,16 @@
    0.7,
    16
   ],
-  "value": 7.402310972318339,
+  "value": 4.506571931007372,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.506571931007372,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5min-counter-S",
@@ -4764,14 +5196,16 @@
    0.6,
    2.0
   ],
-  "value": 1.3076247899544797,
+  "value": 1.8248071967808928,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "calibrated",
+  "basis": "anthesis_delay_days [C] (flips when reverted to 25 d)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.8248071967808928,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-counter-S",
@@ -4786,14 +5220,16 @@
    0.6,
    2.0
   ],
-  "value": 1.4801999610433534,
-  "pass": true,
+  "value": 2.578454849642894,
+  "pass": false,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.578454849642894,
+  "pass_incl_reserve": false
  },
  {
   "key": "T6@d100-counter-S",
@@ -4808,14 +5244,16 @@
    5,
    40
   ],
-  "value": 7.665120771578873,
+  "value": 17.624221705439606,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 17.624221705439606,
+  "pass_incl_reserve": true
  },
  {
   "key": "T6@d190-counter-S",
@@ -4830,14 +5268,16 @@
    5,
    40
   ],
-  "value": 9.378102307048268,
+  "value": 20.288167329689454,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 20.288167329689454,
+  "pass_incl_reserve": true
  },
  {
   "key": "T7@d100-counter-S",
@@ -4852,14 +5292,16 @@
    0.55,
    0.8
   ],
-  "value": 0.6943759240170142,
+  "value": 0.641120924357731,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.641120924357731,
+  "pass_incl_reserve": true
  },
  {
   "key": "T7@d150-counter-S",
@@ -4874,14 +5316,16 @@
    0.55,
    0.8
   ],
-  "value": 0.585531383665958,
-  "pass": true,
+  "value": 0.4713751057009825,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.4713751057009825,
+  "pass_incl_reserve": false
  },
  {
   "key": "T8a-counter-S",
@@ -4896,14 +5340,16 @@
    0.05,
    0.2
   ],
-  "value": 0.12902072915293294,
+  "value": 0.12962793991168867,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.12962793991168867,
+  "pass_incl_reserve": true
  },
  {
   "key": "T8b-counter-S",
@@ -4918,14 +5364,16 @@
    0.02,
    0.1
   ],
-  "value": 0.044651567365298926,
+  "value": 0.08461600698009142,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.08461600698009142,
+  "pass_incl_reserve": true
  },
  {
   "key": "T9-counter-S",
@@ -4940,14 +5388,16 @@
    0.5,
    0.85
   ],
-  "value": 0.8361258800927808,
+  "value": 0.676042208823464,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.676042208823464,
+  "pass_incl_reserve": true
  },
  {
   "key": "T10-counter-S",
@@ -4962,14 +5412,16 @@
    1.5,
    8
   ],
-  "value": 4.200000000000001,
+  "value": 4.767946916409052,
   "pass": true,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.767946916409052,
+  "pass_incl_reserve": true
  },
  {
   "key": "T11-counter-S",
@@ -4984,14 +5436,16 @@
    60,
    500
   ],
-  "value": 515.7695532274421,
+  "value": 596.5309173399828,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 596.5309173399828,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12dm@d120-counter-S",
@@ -5006,14 +5460,16 @@
    0.4,
    0.75
   ],
-  "value": 0.2835332373080201,
+  "value": 0.2543178339372437,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2543178339372437,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12dm@end-counter-S",
@@ -5028,14 +5484,16 @@
    0.4,
    0.75
   ],
-  "value": 0.35379335770293674,
+  "value": 0.3960718800339599,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.3960718800339599,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12la@d120-counter-S",
@@ -5050,14 +5508,16 @@
    0.35,
    0.85
   ],
-  "value": 0.4913103916235705,
+  "value": 0.5827991803157653,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.5827991803157653,
+  "pass_incl_reserve": true
  },
  {
   "key": "T12la@peak-counter-S",
@@ -5072,14 +5532,16 @@
    0.35,
    0.85
   ],
-  "value": 0.5548174945816962,
+  "value": 0.6749418402793902,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6749418402793902,
+  "pass_incl_reserve": true
  },
  {
   "key": "T13dm-counter-S",
@@ -5094,14 +5556,16 @@
    0.4,
    1.5
   ],
-  "value": 3.107975583090105,
+  "value": 1.7350079573047323,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.6797581360158584,
+  "pass_incl_reserve": false
  },
  {
   "key": "T13la-counter-S",
@@ -5116,14 +5580,16 @@
    0.3,
    1.6
   ],
-  "value": 1.5822054221761455,
+  "value": 1.1280011626205402,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.1280011626205402,
+  "pass_incl_reserve": true
  },
  {
   "key": "T14-counter-S",
@@ -5138,14 +5604,16 @@
    0.35,
    0.75
   ],
-  "value": 0.34195977207668377,
+  "value": 0.2863078450971039,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2863078450971039,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-nominal-counter-S",
@@ -5160,14 +5628,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.0525867239602346,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-nominal-counter-S",
@@ -5182,14 +5652,16 @@
    0,
    0
   ],
-  "value": 0.0,
-  "pass": true,
+  "value": 1.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-warm-counter-S",
@@ -5204,14 +5676,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.04976051996223218,
+  "value": 0.04889893029122314,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.04889893029122314,
+  "pass_incl_reserve": true
  },
  {
   "key": "T16-warm-counter-S",
@@ -5226,14 +5700,16 @@
    0,
    0
   ],
-  "value": 0.0,
-  "pass": true,
+  "value": 2.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-cool-counter-S",
@@ -5248,14 +5724,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.061513866450045425,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-cool-counter-S",
@@ -5277,7 +5755,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": true,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-merlice-F",
@@ -5299,7 +5779,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 5.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-merlice-F",
@@ -5321,7 +5803,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 23.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-merlice-F",
@@ -5343,7 +5827,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 16.454389223714067,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-merlice-F",
@@ -5365,7 +5851,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 41.25066176601583,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-merlice-F",
@@ -5387,7 +5875,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 148.426063279141,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-merlice-F",
@@ -5409,7 +5899,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 15.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-merlice-F",
@@ -5431,7 +5923,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2701538710062601,
+  "pass_incl_reserve": false
  },
  {
   "key": "T4c-merlice-F",
@@ -5453,7 +5947,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 20.387179806806852,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5min-merlice-F",
@@ -5475,7 +5971,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.4897326318491488,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-merlice-F",
@@ -5495,9 +5993,11 @@
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "calibrated",
+  "basis": "anthesis_delay_days [C] (flips when reverted to 25 d)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.7703749218335767,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-merlice-B",
@@ -5519,7 +6019,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 5.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-merlice-B",
@@ -5541,7 +6043,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 23.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-merlice-B",
@@ -5563,7 +6067,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 16.49298076122148,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-merlice-B",
@@ -5585,7 +6091,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 42.031251857892265,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-merlice-B",
@@ -5607,7 +6115,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 146.8652817370931,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@440-merlice-B",
@@ -5627,9 +6137,11 @@
   "error": null,
   "scope": "S,B",
   "model_version": 2,
-  "category": "in_sample",
-  "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "category": "calibrated",
+  "basis": "leaf_rank_first_length_fraction / leaf_rank_full_size_rank [C] (flips when the ramp is off)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.0443987442885163,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@690-merlice-B",
@@ -5651,7 +6163,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14.108105460578829,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@1035-merlice-B",
@@ -5673,7 +6187,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 52.962907423418834,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-merlice-B",
@@ -5695,7 +6211,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 15.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-merlice-B",
@@ -5717,7 +6235,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.27983434375,
+  "pass_incl_reserve": false
  },
  {
   "key": "T4c-merlice-B",
@@ -5739,7 +6259,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 20.18634362050795,
+  "pass_incl_reserve": false
  },
  {
   "key": "T5min-merlice-B",
@@ -5761,7 +6283,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.4947850449999998,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-merlice-B",
@@ -5781,9 +6305,11 @@
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "calibrated",
+  "basis": "anthesis_delay_days [C] (flips when reverted to 25 d)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.7682274999999994,
+  "pass_incl_reserve": true
  },
  {
   "key": "T10-merlice-B",
@@ -5803,9 +6329,11 @@
   "error": null,
   "scope": "S,B",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "tomato-056 p165 (B/F fruit dry mass = fruit_mass_g 75 g x dry-matter content, the same page as the evidence)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.199999999999999,
+  "pass_incl_reserve": true
  },
  {
   "key": "T11-merlice-B",
@@ -5825,9 +6353,11 @@
   "error": null,
   "scope": "S,B",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "calibrated",
+  "basis": "anthesis_delay_days [C] (flips when reverted to 25 d); leaf_rank_first_length_fraction / leaf_rank_full_size_rank [C] (flips when the ramp is off)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 499.30254676657887,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@440-merlice-S",
@@ -5849,7 +6379,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 5.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T1@1035-merlice-S",
@@ -5871,7 +6403,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (first-leaf lag, klen/tmlen set from the same source)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 23.6875,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@440-merlice-S",
@@ -5893,7 +6427,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 16.49298076122148,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@560-merlice-S",
@@ -5915,7 +6451,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 42.031251857892265,
+  "pass_incl_reserve": true
  },
  {
   "key": "T2@1035-merlice-S",
@@ -5937,7 +6475,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p8/p11 (klen/tmlen, lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 146.8652817370931,
+  "pass_incl_reserve": true
  },
  {
   "key": "T3@440-merlice-S",
@@ -5952,14 +6492,16 @@
    0.3,
    3
   ],
-  "value": 0.08645525082812038,
+  "value": 0.0475222968172835,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0475222968172835,
+  "pass_incl_reserve": false
  },
  {
   "key": "T3@690-merlice-S",
@@ -5974,14 +6516,16 @@
    5,
    45
   ],
-  "value": 2.37788389272784,
+  "value": 1.347017155580838,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.347017155580838,
+  "pass_incl_reserve": false
  },
  {
   "key": "T3@1035-merlice-S",
@@ -5996,14 +6540,16 @@
    25,
    150
   ],
-  "value": 37.74101050089559,
+  "value": 47.312059609203075,
   "pass": true,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-038 p11 (lag)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 52.71328211469034,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4a-merlice-S",
@@ -6025,7 +6571,9 @@
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 15.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4b-merlice-S",
@@ -6040,14 +6588,16 @@
    0.03,
    0.25
   ],
-  "value": 0.12858544122389692,
+  "value": 0.07456403211588397,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.07456403211588397,
+  "pass_incl_reserve": true
  },
  {
   "key": "T4c-merlice-S",
@@ -6062,14 +6612,16 @@
    0.7,
    16
   ],
-  "value": 6.352285468705683,
+  "value": 3.6824737923132336,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "calibrated",
   "basis": "anthesis_delay_days, leaf_rank_first_length_fraction, leaf_rank_full_size_rank [C]",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 3.6824737923132336,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5min-merlice-S",
@@ -6084,14 +6636,16 @@
    0.6,
    2.0
   ],
-  "value": 1.3606172527824165,
+  "value": 1.8363373227556863,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "calibrated",
+  "basis": "anthesis_delay_days [C] (flips when reverted to 25 d)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.8363373227556863,
+  "pass_incl_reserve": true
  },
  {
   "key": "T5max-merlice-S",
@@ -6106,14 +6660,16 @@
    0.6,
    2.0
   ],
-  "value": 1.7674179220402364,
-  "pass": true,
+  "value": 2.925557987137355,
+  "pass": false,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.925557987137355,
+  "pass_incl_reserve": false
  },
  {
   "key": "T6@d100-merlice-S",
@@ -6128,14 +6684,16 @@
    5,
    40
   ],
-  "value": 6.502716246096157,
+  "value": 15.080213859252297,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 15.080213859252297,
+  "pass_incl_reserve": true
  },
  {
   "key": "T6@d190-merlice-S",
@@ -6150,14 +6708,16 @@
    5,
    40
   ],
-  "value": 7.639190816291817,
+  "value": 16.65160714670895,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 16.65160714670895,
+  "pass_incl_reserve": true
  },
  {
   "key": "T7@d100-merlice-S",
@@ -6172,14 +6732,16 @@
    0.55,
    0.8
   ],
-  "value": 0.6963398548971853,
+  "value": 0.6470668829402999,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6470668829402999,
+  "pass_incl_reserve": true
  },
  {
   "key": "T7@d150-merlice-S",
@@ -6194,14 +6756,16 @@
    0.55,
    0.8
   ],
-  "value": 0.5867404969043272,
-  "pass": true,
+  "value": 0.453374903597161,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "tomato-072 p33 (stem:leaf sink ratio defines the share)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.453374903597161,
+  "pass_incl_reserve": false
  },
  {
   "key": "T8a-merlice-S",
@@ -6216,14 +6780,16 @@
    0.05,
    0.2
   ],
-  "value": 0.1299942728448465,
+  "value": 0.13000158122924996,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.13000158122924996,
+  "pass_incl_reserve": true
  },
  {
   "key": "T8b-merlice-S",
@@ -6238,14 +6804,16 @@
    0.02,
    0.1
   ],
-  "value": 0.044651567365298926,
+  "value": 0.08461600698009142,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.08461600698009142,
+  "pass_incl_reserve": true
  },
  {
   "key": "T9-merlice-S",
@@ -6260,14 +6828,16 @@
    0.5,
    0.85
   ],
-  "value": 0.8353663672057168,
+  "value": 0.6522444336968458,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6522444336968458,
+  "pass_incl_reserve": true
  },
  {
   "key": "T10-merlice-S",
@@ -6282,14 +6852,16 @@
    1.5,
    8
   ],
-  "value": 4.030136411593091,
+  "value": 4.553358173576381,
   "pass": true,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.553358173576381,
+  "pass_incl_reserve": true
  },
  {
   "key": "T11-merlice-S",
@@ -6304,14 +6876,16 @@
    60,
    500
   ],
-  "value": 556.804403572822,
+  "value": 608.5901011908584,
   "pass": false,
   "error": null,
   "scope": "S,B",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 608.5901011908584,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12dm@d120-merlice-S",
@@ -6326,14 +6900,16 @@
    0.4,
    0.75
   ],
-  "value": 0.26348425570223544,
+  "value": 0.24434014163127799,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.24434014163127799,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12dm@end-merlice-S",
@@ -6348,14 +6924,16 @@
    0.4,
    0.75
   ],
-  "value": 0.3504428088557135,
+  "value": 0.3920796238221434,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.3920796238221434,
+  "pass_incl_reserve": false
  },
  {
   "key": "T12la@d120-merlice-S",
@@ -6370,14 +6948,16 @@
    0.35,
    0.85
   ],
-  "value": 0.45242375883339053,
+  "value": 0.5400261615516069,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.5400261615516069,
+  "pass_incl_reserve": true
  },
  {
   "key": "T12la@peak-merlice-S",
@@ -6392,14 +6972,16 @@
    0.35,
    0.85
   ],
-  "value": 0.5330644386070126,
+  "value": 0.6898697474592361,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6898697474592361,
+  "pass_incl_reserve": true
  },
  {
   "key": "T13dm-merlice-S",
@@ -6414,14 +6996,16 @@
    0.4,
    1.5
   ],
-  "value": 3.0775861711503114,
+  "value": 1.572658349841226,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.572658349841226,
+  "pass_incl_reserve": false
  },
  {
   "key": "T13la-merlice-S",
@@ -6436,14 +7020,16 @@
    0.3,
    1.6
   ],
-  "value": 1.6845145637896817,
-  "pass": false,
+  "value": 1.0404391251147824,
+  "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.0404391251147824,
+  "pass_incl_reserve": true
  },
  {
   "key": "T14-merlice-S",
@@ -6458,14 +7044,16 @@
    0.35,
    0.75
   ],
-  "value": 0.3211894042953511,
+  "value": 0.27532226953203404,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.27532226953203404,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-nominal-merlice-S",
@@ -6480,14 +7068,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.05094962012065137,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-nominal-merlice-S",
@@ -6502,14 +7092,16 @@
    0,
    0
   ],
-  "value": 0.0,
-  "pass": true,
+  "value": 2.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-warm-merlice-S",
@@ -6524,14 +7116,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.04431174267329646,
+  "value": 0.04826490924707485,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.04826490924707485,
+  "pass_incl_reserve": true
  },
  {
   "key": "T16-warm-merlice-S",
@@ -6546,14 +7140,16 @@
    0,
    0
   ],
-  "value": 0.0,
-  "pass": true,
+  "value": 3.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 3.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-cool-merlice-S",
@@ -6568,14 +7164,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.06129937098557327,
-  "pass": true,
+  "value": 0.0,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-cool-merlice-S",
@@ -6597,7 +7195,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": true,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z1-modern_hybrid-F",
@@ -6619,7 +7219,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 20.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z2a-modern_hybrid-F",
@@ -6641,7 +7243,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "maize-057 p3 (leaf area profile)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 35.16061925984174,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z2b-modern_hybrid-F",
@@ -6663,7 +7267,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "maize-052 p7 (leaf area profile)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 891.9582702876916,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z2c-modern_hybrid-F",
@@ -6685,7 +7291,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "maize-052 p7",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 13,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z3-modern_hybrid-F",
@@ -6707,7 +7315,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.8635441307689923,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z4-modern_hybrid-F",
@@ -6729,7 +7339,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.1842431714426516,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z5a-modern_hybrid-F",
@@ -6751,7 +7363,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 256.95478711157824,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z5b-modern_hybrid-F",
@@ -6773,7 +7387,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.3728418570322202,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z1-modern_hybrid-B",
@@ -6795,7 +7411,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 20.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z2a-modern_hybrid-B",
@@ -6817,7 +7435,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "maize-057 p3 (leaf area profile)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 39.19999999999999,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z2b-modern_hybrid-B",
@@ -6839,7 +7459,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "maize-052 p7 (leaf area profile)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 854.1559724279048,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z2c-modern_hybrid-B",
@@ -6861,7 +7483,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "maize-052 p7",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 14,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z3-modern_hybrid-B",
@@ -6883,7 +7507,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.887028670943532,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z4-modern_hybrid-B",
@@ -6905,7 +7531,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.1569998455125248,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z5a-modern_hybrid-B",
@@ -6927,7 +7555,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 255.85853753049017,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z5b-modern_hybrid-B",
@@ -6949,7 +7579,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.3744393324712994,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z1-modern_hybrid-S",
@@ -6971,7 +7603,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 20.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z2a-modern_hybrid-S",
@@ -6986,14 +7620,16 @@
    0,
    80
   ],
-  "value": 39.19999999999999,
+  "value": 40.944959999999995,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "in_sample",
   "basis": "maize-057 p3 (leaf area profile)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 40.944959999999995,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z2b-modern_hybrid-S",
@@ -7008,14 +7644,16 @@
    500,
    1100
   ],
-  "value": 782.8516355868873,
+  "value": 817.91396734242,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "in_sample",
   "basis": "maize-052 p7 (leaf area profile)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 817.91396734242,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z2c-modern_hybrid-S",
@@ -7030,14 +7668,16 @@
    11,
    16
   ],
-  "value": 12,
+  "value": 15,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "in_sample",
   "basis": "maize-052 p7",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 15,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z3-modern_hybrid-S",
@@ -7052,14 +7692,16 @@
    0.4,
    1.0
   ],
-  "value": 0.763179614690477,
+  "value": 0.8535692406815354,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.8535692406815354,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z4-modern_hybrid-S",
@@ -7081,7 +7723,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 2.1569998455125248,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z5a-modern_hybrid-S",
@@ -7096,14 +7740,16 @@
    150,
    450
   ],
-  "value": 140.94780879987448,
-  "pass": false,
+  "value": 150.04215161892358,
+  "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 150.04215161892358,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z5b-modern_hybrid-S",
@@ -7118,14 +7764,16 @@
    0.35,
    0.6
   ],
-  "value": 0.6251691437364064,
+  "value": 0.6062954617748455,
   "pass": false,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.6062954617748455,
+  "pass_incl_reserve": false
  },
  {
   "key": "Z6a-modern_hybrid-S",
@@ -7140,14 +7788,16 @@
    0.1,
    1.0
   ],
-  "value": 0.27249052503906246,
+  "value": 0.9780236712168727,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "maize-009 p4 (seed supply rate)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.9780236712168727,
+  "pass_incl_reserve": true
  },
  {
   "key": "Z6b-modern_hybrid-S",
@@ -7169,7 +7819,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.37037037037037035,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-maize-modern_hybrid-S",
@@ -7184,14 +7836,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.1254380402243269,
+  "value": 0.12700387271423905,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.12700387271423905,
+  "pass_incl_reserve": true
  },
  {
   "key": "T16-maize-modern_hybrid-S",
@@ -7213,7 +7867,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": true,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P1-bintje-F",
@@ -7235,7 +7891,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-015 p12/potato-004 p5 (internode length)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.7482600819520285,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2a-bintje-F",
@@ -7257,7 +7915,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-002 p8 (main-stem leaf count)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 18.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2b-bintje-F",
@@ -7277,9 +7937,11 @@
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "potato-002 p8 (max_leaf_count 38 and sympodial levels 5/6/3 from the same 32-38 leaves per stem system)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 38.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P3-bintje-F",
@@ -7301,7 +7963,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.9597898907503782,
+  "pass_incl_reserve": true
  },
  {
   "key": "P4-bintje-F",
@@ -7323,7 +7987,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1000.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P5a-bintje-F",
@@ -7345,7 +8011,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 240.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P5b-bintje-F",
@@ -7367,7 +8035,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2,
+  "pass_incl_reserve": true
  },
  {
   "key": "P1-bintje-B",
@@ -7389,7 +8059,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-015 p12/potato-004 p5 (internode length)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.742660817715598,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2a-bintje-B",
@@ -7411,7 +8083,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-002 p8 (main-stem leaf count)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 18.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2b-bintje-B",
@@ -7431,9 +8105,11 @@
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "potato-002 p8 (max_leaf_count 38 and sympodial levels 5/6/3 from the same 32-38 leaves per stem system)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 38.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P3-bintje-B",
@@ -7455,7 +8131,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.9755561111111117,
+  "pass_incl_reserve": true
  },
  {
   "key": "P4-bintje-B",
@@ -7477,7 +8155,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 980.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P5a-bintje-B",
@@ -7499,7 +8179,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 240.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P5b-bintje-B",
@@ -7521,7 +8203,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2,
+  "pass_incl_reserve": true
  },
  {
   "key": "P1-bintje-S",
@@ -7543,7 +8227,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-015 p12/potato-004 p5 (internode length)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.742660817715598,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2a-bintje-S",
@@ -7565,7 +8251,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-002 p8 (main-stem leaf count)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 18.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2b-bintje-S",
@@ -7585,9 +8273,11 @@
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "potato-002 p8 (max_leaf_count 38 and sympodial levels 5/6/3 from the same 32-38 leaves per stem system)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 38.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P3-bintje-S",
@@ -7602,14 +8292,16 @@
    0.5,
    1.6
   ],
-  "value": 0.9755561111111117,
+  "value": 0.9303626143207471,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.9303626143207471,
+  "pass_incl_reserve": true
  },
  {
   "key": "P4-bintje-S",
@@ -7624,14 +8316,16 @@
    450,
    1000
   ],
-  "value": 980.0,
+  "value": 800.0,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 800.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P5a-bintje-S",
@@ -7646,14 +8340,16 @@
    80,
    350
   ],
-  "value": 167.0222909690701,
+  "value": 189.65288977651184,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 189.65288977651184,
+  "pass_incl_reserve": true
  },
  {
   "key": "P5b-bintje-S",
@@ -7668,14 +8364,16 @@
    0.17,
    0.23
   ],
-  "value": 0.19999999999999998,
+  "value": 0.2,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2,
+  "pass_incl_reserve": true
  },
  {
   "key": "P6a-bintje-S",
@@ -7690,14 +8388,16 @@
    0.5,
    1.0
   ],
-  "value": 0.85,
+  "value": 1.0,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-031 p2 (supply stop)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P6b-bintje-S",
@@ -7712,14 +8412,16 @@
    0.0,
    0.25
   ],
-  "value": 0.03875953108451436,
-  "pass": true,
+  "value": 0.2674306167465094,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-031 p2 (supply stop)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2674306167465094,
+  "pass_incl_reserve": false
  },
  {
   "key": "T15-potato-bintje-S",
@@ -7734,14 +8436,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.030355500494959255,
-  "pass": true,
+  "value": 0.008103680305587793,
+  "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.008103680305587793,
+  "pass_incl_reserve": false
  },
  {
   "key": "T16-potato-bintje-S",
@@ -7756,14 +8460,16 @@
    0,
    0
   ],
-  "value": 13.0,
+  "value": 29.0,
   "pass": false,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 29.0,
+  "pass_incl_reserve": false
  },
  {
   "key": "P1-tps_reference-F",
@@ -7785,7 +8491,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-015 p12/potato-004 p5 (internode length)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.7482600819479414,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2a-tps_reference-F",
@@ -7807,7 +8515,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-002 p8 (main-stem leaf count)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 18.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2b-tps_reference-F",
@@ -7827,9 +8537,11 @@
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "potato-002 p8 (max_leaf_count 38 and sympodial levels 5/6/3 from the same 32-38 leaves per stem system)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 25.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P3-tps_reference-F",
@@ -7851,7 +8563,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.563177239892466,
+  "pass_incl_reserve": true
  },
  {
   "key": "P4-tps_reference-F",
@@ -7873,7 +8587,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": Infinity,
+  "pass_incl_reserve": false
  },
  {
   "key": "P5a-tps_reference-F",
@@ -7895,7 +8611,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 240.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P5b-tps_reference-F",
@@ -7917,7 +8635,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2,
+  "pass_incl_reserve": true
  },
  {
   "key": "P1-tps_reference-B",
@@ -7939,7 +8659,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-015 p12/potato-004 p5 (internode length)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.7426608177115348,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2a-tps_reference-B",
@@ -7961,7 +8683,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-002 p8 (main-stem leaf count)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 18.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2b-tps_reference-B",
@@ -7981,9 +8705,11 @@
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "potato-002 p8 (max_leaf_count 38 and sympodial levels 5/6/3 from the same 32-38 leaves per stem system)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 25.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P3-tps_reference-B",
@@ -8005,7 +8731,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.5691843083333334,
+  "pass_incl_reserve": true
  },
  {
   "key": "P4-tps_reference-B",
@@ -8027,7 +8755,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": Infinity,
+  "pass_incl_reserve": false
  },
  {
   "key": "P5a-tps_reference-B",
@@ -8049,7 +8779,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 240.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P5b-tps_reference-B",
@@ -8071,7 +8803,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.2,
+  "pass_incl_reserve": true
  },
  {
   "key": "P1-tps_reference-S",
@@ -8093,7 +8827,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-015 p12/potato-004 p5 (internode length)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.7426608177115348,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2a-tps_reference-S",
@@ -8115,7 +8851,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-002 p8 (main-stem leaf count)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 18.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P2b-tps_reference-S",
@@ -8135,9 +8873,11 @@
   "error": null,
   "scope": "all",
   "model_version": 2,
-  "category": "independent",
-  "basis": "",
-  "amended_rule_dependent": false
+  "category": "in_sample",
+  "basis": "potato-002 p8 (max_leaf_count 38 and sympodial levels 5/6/3 from the same 32-38 leaves per stem system)",
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 25.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "P3-tps_reference-S",
@@ -8152,14 +8892,16 @@
    0.5,
    1.6
   ],
-  "value": 0.39982808134120346,
+  "value": 0.07288251889455166,
   "pass": false,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.07288251889455166,
+  "pass_incl_reserve": false
  },
  {
   "key": "P4-tps_reference-S",
@@ -8181,7 +8923,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": Infinity,
+  "pass_incl_reserve": false
  },
  {
   "key": "P5a-tps_reference-S",
@@ -8196,14 +8940,16 @@
    40,
    250
   ],
-  "value": 32.10429232179869,
+  "value": 34.3649015605839,
   "pass": false,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 34.3649015605839,
+  "pass_incl_reserve": false
  },
  {
   "key": "P5b-tps_reference-S",
@@ -8218,14 +8964,16 @@
    0.17,
    0.23
   ],
-  "value": 0.20000000000000007,
+  "value": 0.19999999999999993,
   "pass": true,
   "error": null,
   "scope": "all",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.19999999999999993,
+  "pass_incl_reserve": true
  },
  {
   "key": "P6a-tps_reference-S",
@@ -8247,7 +8995,9 @@
   "model_version": 2,
   "category": "in_sample",
   "basis": "potato-031 p2 (supply stop)",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.8500000000000001,
+  "pass_incl_reserve": true
  },
  {
   "key": "T15-potato-tps_reference-S",
@@ -8262,14 +9012,16 @@
    0.01,
    Infinity
   ],
-  "value": 0.18547843404873837,
+  "value": 0.08454439515867201,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 0.08454439515867201,
+  "pass_incl_reserve": true
  },
  {
   "key": "T16-potato-tps_reference-S",
@@ -8291,7 +9043,9 @@
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": true
+  "amended_rule_dependent": true,
+  "value_incl_reserve": 0.0,
+  "pass_incl_reserve": true
  },
  {
   "key": "C1-rx958_managed_reference-S",
@@ -8306,14 +9060,16 @@
    0,
    1e-07
   ],
-  "value": 2.3874235921539366e-12,
+  "value": 1.1368683772161603e-13,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.1368683772161603e-13,
+  "pass_incl_reserve": true
  },
  {
   "key": "C1-calypso-S",
@@ -8328,14 +9084,16 @@
    0,
    1e-07
   ],
-  "value": 7.958078640513122e-13,
+  "value": 3.410605131648481e-13,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 3.410605131648481e-13,
+  "pass_incl_reserve": true
  },
  {
   "key": "C1-calypso_long_cycle-S",
@@ -8350,14 +9108,16 @@
    0,
    1e-07
   ],
-  "value": 6.821210263296962e-13,
+  "value": 1.3642420526593924e-12,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.3642420526593924e-12,
+  "pass_incl_reserve": true
  },
  {
   "key": "C1-counter-S",
@@ -8372,14 +9132,16 @@
    0,
    1e-07
   ],
-  "value": 3.410605131648481e-13,
+  "value": 5.684341886080801e-13,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 5.684341886080801e-13,
+  "pass_incl_reserve": true
  },
  {
   "key": "C1-merlice-S",
@@ -8394,14 +9156,16 @@
    0,
    1e-07
   ],
-  "value": 7.958078640513122e-13,
+  "value": 1.1368683772161603e-13,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.1368683772161603e-13,
+  "pass_incl_reserve": true
  },
  {
   "key": "C1-modern_hybrid-S",
@@ -8416,14 +9180,16 @@
    0,
    1e-07
   ],
-  "value": 5.684341886080802e-14,
+  "value": 4.831690603168681e-13,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 4.831690603168681e-13,
+  "pass_incl_reserve": true
  },
  {
   "key": "C1-bintje-S",
@@ -8438,14 +9204,16 @@
    0,
    1e-07
   ],
-  "value": 1.1368683772161603e-13,
+  "value": 1.9895196601282805e-13,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 1.9895196601282805e-13,
+  "pass_incl_reserve": true
  },
  {
   "key": "C1-tps_reference-S",
@@ -8460,13 +9228,15 @@
    0,
    1e-07
   ],
-  "value": 2.842170943040401e-14,
+  "value": 7.105427357601002e-15,
   "pass": true,
   "error": null,
   "scope": "S",
   "model_version": 2,
   "category": "independent",
   "basis": "",
-  "amended_rule_dependent": false
+  "amended_rule_dependent": false,
+  "value_incl_reserve": 7.105427357601002e-15,
+  "pass_incl_reserve": true
  }
 ]
