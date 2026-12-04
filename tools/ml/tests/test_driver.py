@@ -58,7 +58,7 @@ def test_training_set_builders_never_touch_tomatowur():
 
 
 def run_cli(args, env=None):
-    e = {**os.environ, "CROPSIM_DEVICE": "cpu", "PYTHONIOENCODING": "utf-8", **(env or {})}
+    e = {**os.environ, "CROPSIM_DEVICE": "cpu", "PYTHONIOENCODING": "utf-8", "OMP_NUM_THREADS": "2", "MKL_NUM_THREADS": "2", **(env or {})}  # no thread oversubscription on a busy host
     return subprocess.run([sys.executable, "-X", "utf8", str(ML / "sim2real.py"), *args], capture_output=True, text=True, env=e, timeout=900)
 
 

@@ -69,7 +69,9 @@ def main():
     a = ap.parse_args()
     out_dir, log_dir = Path(a.out_dir), Path(a.log_dir)
     log_dir.mkdir(parents=True, exist_ok=True)
-    qlog = T.RunLog(log_dir / "a50_queue")
+    import sim2real as S  # noqa: E402
+    prefix = S.log_prefix(S.load_config(a.config))
+    qlog = T.RunLog(log_dir / f"{prefix}_queue")
     crops = [c for c in a.crops.split(",") if c]
     steps = ([("smoke", crops[0])] if a.smoke else []) + [(p, c) for c in crops for p in a.phases.split(",") if p]
     qlog.status(state="waiting", phase="queue", steps_total=len(steps), steps_done=0)
@@ -96,12 +98,13 @@ def main():
             if a.n_points:
                 cmd += ["--n-points", str(a.n_points)]
             qlog.text("RUN " + " ".join(cmd))
-            with open(log_dir / f"a50_queue_{crop}_{phase}.out", "w", encoding="utf-8") as f:
+            with open(log_dir / f"{prefix}_queue_{crop}_{phase}.out", "w", encoding="utf-8") as f:
                 rc = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT,
                                     env={**os.environ, "PYTHONIOENCODING": "utf-8", "CROPSIM_GPU_PARENT": str(os.getpid())}).returncode
             qlog.text(f"{phase} {crop} exit {rc}")
             if rc:
-                code = rc
+                # a killed child reports -1 / 0xFFFFFFFF on Windows: keep the documented exit-code range (1..255)
+                code = rc if 0 < rc < 256 else T.EXIT_EXC
                 break
         qlog.status(state="done" if code == 0 else "failed", exit_code=code, steps_done=len(steps) if code == 0 else i)
     except T.HarnessError as e:

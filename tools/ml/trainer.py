@@ -47,6 +47,18 @@ def suppress_error_dialogs():
         ctypes.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)
 
 
+def set_determinism(on=True):
+    """Bitwise-reproducible GPU runs (slower): deterministic kernels, no cuDNN autotune. Must run before the first CUDA call.
+    Measured in the A5 shakedown: without it two identical seeded runs diverge from about step 50 (atomic adds in the
+    gather backward), final plant-mIoU differs by about 1e-3."""
+    if not on:
+        return
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    torch.use_deterministic_algorithms(True, warn_only=True)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
+
 def get_device(name=None):
     name = name or os.environ.get("CROPSIM_DEVICE")
     return torch.device(name or ("cuda" if torch.cuda.is_available() else "cpu"))
@@ -373,10 +385,14 @@ def class_weights(Y, n_cls):
 
 
 def weighted_loss(out, y, w, sample_w=None):
-    """Class-weighted CE (fp32). With sample_w=None identical to F.cross_entropy(weight=w, ignore_index=IGNORE)."""
+    """Class-weighted CE (fp32). With sample_w=None equals F.cross_entropy(weight=w, ignore_index=IGNORE) on B,C,N logits.
+    Computed on flattened (B*N, C) logits: the 3-D form dispatches to nll_loss2d, which has no deterministic CUDA kernel."""
+    B, C, N = out.shape
+    flat = out.float().permute(0, 2, 1).reshape(-1, C)
+    yf = y.reshape(-1)
     if sample_w is None:
-        return F.cross_entropy(out.float(), y, weight=w, ignore_index=IGNORE)
-    l = F.cross_entropy(out.float(), y, weight=w, ignore_index=IGNORE, reduction="none")  # B,N
+        return F.cross_entropy(flat, yf, weight=w, ignore_index=IGNORE)
+    l = F.cross_entropy(flat, yf, weight=w, ignore_index=IGNORE, reduction="none").view(B, N)
     valid = (y != IGNORE)
     den = (w[y.clamp(max=len(w) - 1)] * valid * sample_w[:, None]).sum().clamp(min=1e-12)
     return (l * sample_w[:, None]).sum() / den
