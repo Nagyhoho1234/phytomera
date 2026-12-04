@@ -1,0 +1,1671 @@
+{
+ "format": "cropsim-wofost-field-cases-1",
+ "crop": "potato",
+ "cases": [
+  {
+   "id": "pot_CHBE9801_BE03_19980505_bintje_irr",
+   "crop": "potato",
+   "group": "heldout_central_eu",
+   "group_reason": "CHIP ambient-CO2 Bintje, central Europe",
+   "file": "CHBE9801.xlsx",
+   "site": "Tervuren, Belgium",
+   "lat": 50.83,
+   "lon": 4.51,
+   "elev": 97.0,
+   "wst_id": "BE03",
+   "soil_id": "CHBE000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1998-05-05",
+   "harvest_date": "1998-08-26",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHBE9801#6:AA_98"
+   ],
+   "obs": {
+    "emergence": "1998-05-15",
+    "tuber_init": "1998-06-04",
+    "tuber_dw_kg_ha": 17575.6205,
+    "n_treatments": 1
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHBE9801_BE03_19980505_bintje_irr.csv",
+   "forcing_sha256": "14f4dc39ee6d898e6e8a4d57163400f1df8497afbb670e0d7eada593ed441681",
+   "forcing_span": [
+    "1998-05-05",
+    "1998-08-26"
+   ]
+  },
+  {
+   "id": "pot_CHBE9801_BE01_19980507_bintje_irr",
+   "crop": "potato",
+   "group": "heldout_central_eu",
+   "group_reason": "CHIP ambient-CO2 Bintje, central Europe",
+   "file": "CHBE9801.xlsx",
+   "site": "Tervuren, Belgium",
+   "lat": 50.83,
+   "lon": 4.51,
+   "elev": 97.0,
+   "wst_id": "BE01",
+   "soil_id": "CHBE000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1998-05-07",
+   "harvest_date": "1998-09-14",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHBE9801#1:OTC_CF_CF_98",
+    "CHBE9801#2:OTC_NF_NF_98"
+   ],
+   "obs": {
+    "emergence": "1998-05-15",
+    "tuber_init": "1998-06-04",
+    "tuber_dw_kg_ha": 16078.215666666667,
+    "n_treatments": 2
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHBE9801_BE01_19980507_bintje_irr.csv",
+   "forcing_sha256": "a415c1f0a12b5a61b7e9db193219a189e0795bb955469bd27516eddb8d8f89f5",
+   "forcing_span": [
+    "1998-05-07",
+    "1998-09-14"
+   ]
+  },
+  {
+   "id": "pot_CHBE9801_BE04_19990507_bintje_irr",
+   "crop": "potato",
+   "group": "heldout_central_eu",
+   "group_reason": "CHIP ambient-CO2 Bintje, central Europe",
+   "file": "CHBE9801.xlsx",
+   "site": "Tervuren, Belgium",
+   "lat": 50.83,
+   "lon": 4.51,
+   "elev": 97.0,
+   "wst_id": "BE04",
+   "soil_id": "CHBE000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1999-05-07",
+   "harvest_date": "1999-09-07",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHBE9801#12:AA_99"
+   ],
+   "obs": {
+    "emergence": "1999-05-21",
+    "tuber_init": "1999-06-12",
+    "tuber_dw_kg_ha": 16468.76306627631,
+    "n_treatments": 1
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHBE9801_BE04_19990507_bintje_irr.csv",
+   "forcing_sha256": "51875f1b2ffe8a4f39d3ac54ab77c4a7f76bf5d1b87c4335497fcdbf3b2c2206",
+   "forcing_span": [
+    "1999-05-07",
+    "1999-09-07"
+   ]
+  },
+  {
+   "id": "pot_CHBE9801_BE02_19990511_bintje_irr",
+   "crop": "potato",
+   "group": "heldout_central_eu",
+   "group_reason": "CHIP ambient-CO2 Bintje, central Europe",
+   "file": "CHBE9801.xlsx",
+   "site": "Tervuren, Belgium",
+   "lat": 50.83,
+   "lon": 4.51,
+   "elev": 97.0,
+   "wst_id": "BE02",
+   "soil_id": "CHBE000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1999-05-11",
+   "harvest_date": "1999-09-07",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHBE9801#7:OTC_CF_CF_99",
+    "CHBE9801#8:OTC_NF_NF_99"
+   ],
+   "obs": {
+    "emergence": "1999-05-24",
+    "tuber_init": "1999-06-14",
+    "tuber_dw_kg_ha": 17087.759092106367,
+    "n_treatments": 2
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHBE9801_BE02_19990511_bintje_irr.csv",
+   "forcing_sha256": "d12c3f8bc37d578f08fc2def397b52da0a937daf9528bb5a108ec44b37bd146f",
+   "forcing_span": [
+    "1999-05-11",
+    "1999-09-07"
+   ]
+  },
+  {
+   "id": "pot_CHIT9801_IT01_19980521_bintje_rf",
+   "crop": "potato",
+   "group": "heldout_central_eu",
+   "group_reason": "CHIP ambient-CO2 Bintje, central Europe",
+   "file": "CHIT9801.xlsx",
+   "site": "Rapolano_IT",
+   "lat": 43.28,
+   "lon": 11.65,
+   "elev": 310.0,
+   "wst_id": "IT01",
+   "soil_id": "ITIT000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1998-05-21",
+   "harvest_date": "1998-08-25",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHIT9801#1:AA_98",
+    "CHIT9801#3:FACE_NF_98"
+   ],
+   "obs": {
+    "emergence": "1998-05-29",
+    "tuber_init": "1998-06-16",
+    "tuber_dw_kg_ha": 8587.415735032813,
+    "n_treatments": 2
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/ITIT000001.yaml",
+   "forcing": "data/weather/field/potato/pot_CHIT9801_IT01_19980521_bintje_rf.csv",
+   "forcing_sha256": "c504b624371dba6e697ba67d193481de4893021d8c6b081b9e1c1bec9a1d78ac",
+   "forcing_span": [
+    "1998-05-21",
+    "1998-08-25"
+   ]
+  },
+  {
+   "id": "pot_CHIT9801_IT02_19990506_bintje_irr",
+   "crop": "potato",
+   "group": "heldout_central_eu",
+   "group_reason": "CHIP ambient-CO2 Bintje, central Europe",
+   "file": "CHIT9801.xlsx",
+   "site": "Rapolano_IT",
+   "lat": 43.28,
+   "lon": 11.65,
+   "elev": 310.0,
+   "wst_id": "IT02",
+   "soil_id": "ITIT000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1999-05-06",
+   "harvest_date": "1999-08-25",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHIT9801#4:AA_99",
+    "CHIT9801#6:FACE_NF_99"
+   ],
+   "obs": {
+    "emergence": "1999-05-27",
+    "tuber_init": "1999-06-15",
+    "tuber_dw_kg_ha": 10564.824398878522,
+    "n_treatments": 2
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHIT9801_IT02_19990506_bintje_irr.csv",
+   "forcing_sha256": "6c4f6a5b21e879ff7cdbabe42f9d50a3303f16b6d21be00f896b14c827dc9822",
+   "forcing_span": [
+    "1999-05-06",
+    "1999-08-25"
+   ]
+  },
+  {
+   "id": "pot_DIJY8401_DIJY_19840426_tilva_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DIJY8401.xlsx",
+   "site": "Jyndevad",
+   "lat": 54.9,
+   "lon": 9.133333333333333,
+   "elev": 12.0,
+   "wst_id": "DIJY",
+   "soil_id": "DIJY000001",
+   "cultivar": "Tilva",
+   "plant_date": "1984-04-26",
+   "harvest_date": "1984-10-04",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "DIJY8401#1:Tylva_84_150N",
+    "DIJY8401#2:Tylva_84_200N"
+   ],
+   "obs": {
+    "emergence": null,
+    "tuber_init": "1984-06-18",
+    "tuber_dw_kg_ha": 13849.294544544544,
+    "n_treatments": 2
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_DIJY8401_DIJY_19840426_tilva_irr.csv",
+   "forcing_sha256": "77ae4c15f31cb737c5900c23a01a44c9bd385ac126a7e6b058d5695ef4bdce91",
+   "forcing_span": [
+    "1984-04-26",
+    "1984-10-04"
+   ]
+  },
+  {
+   "id": "pot_DIJY8401_DIJY_19850429_tilva_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DIJY8401.xlsx",
+   "site": "Jyndevad",
+   "lat": 54.9,
+   "lon": 9.133333333333333,
+   "elev": 12.0,
+   "wst_id": "DIJY",
+   "soil_id": "DIJY000001",
+   "cultivar": "Tilva",
+   "plant_date": "1985-04-29",
+   "harvest_date": "1985-09-27",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "DIJY8401#3:Tylva_85_150N",
+    "DIJY8401#4:Tylva_85_200N"
+   ],
+   "obs": {
+    "emergence": null,
+    "tuber_init": "1985-06-19",
+    "tuber_dw_kg_ha": 16002.577577577576,
+    "n_treatments": 2
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_DIJY8401_DIJY_19850429_tilva_irr.csv",
+   "forcing_sha256": "d15c317a04555f9885bd109ce089d680232fa7c47e3188cafaeced75bea98ee9",
+   "forcing_span": [
+    "1985-04-29",
+    "1985-09-27"
+   ]
+  },
+  {
+   "id": "pot_DIJY8401_DIJY_19860428_tilva_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DIJY8401.xlsx",
+   "site": "Jyndevad",
+   "lat": 54.9,
+   "lon": 9.133333333333333,
+   "elev": 12.0,
+   "wst_id": "DIJY",
+   "soil_id": "DIJY000001",
+   "cultivar": "Tilva",
+   "plant_date": "1986-04-28",
+   "harvest_date": "1986-10-20",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "DIJY8401#5:Tylva_86_150N",
+    "DIJY8401#6:Tylva_86_200N"
+   ],
+   "obs": {
+    "emergence": null,
+    "tuber_init": "1986-06-13",
+    "tuber_dw_kg_ha": 18050.758358358355,
+    "n_treatments": 2
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_DIJY8401_DIJY_19860428_tilva_irr.csv",
+   "forcing_sha256": "91d7f2bffebfcd3859b4bf84017341bdc63e918daa661896554bfef580efb226",
+   "forcing_span": [
+    "1986-04-28",
+    "1986-10-20"
+   ]
+  },
+  {
+   "id": "pot_DIJY9001_DIJY_19900417_kaptah_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DIJY9001.xlsx",
+   "site": "Jyndevad",
+   "lat": 54.9,
+   "lon": 9.133333333333333,
+   "elev": 12.0,
+   "wst_id": "DIJY",
+   "soil_id": "DIJY000001",
+   "cultivar": "Kaptah",
+   "plant_date": "1990-04-17",
+   "harvest_date": "1990-09-24",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "DIJY9001#1:Kap-90-1",
+    "DIJY9001#2:Kap-90-4",
+    "DIJY9001#3:Kap-90-9"
+   ],
+   "obs": {
+    "emergence": null,
+    "tuber_init": "1990-06-03",
+    "tuber_dw_kg_ha": 12988.355483333333,
+    "n_treatments": 3
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_DIJY9001_DIJY_19900417_kaptah_irr.csv",
+   "forcing_sha256": "f1c0ed403f1f30fa73a72febf7640c35f8ae4941bb71cc4c80e5b6a152e2b256",
+   "forcing_span": [
+    "1990-04-17",
+    "1990-09-24"
+   ]
+  },
+  {
+   "id": "pot_DIJY9001_DIJY_19910411_kaptah_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DIJY9001.xlsx",
+   "site": "Jyndevad",
+   "lat": 54.9,
+   "lon": 9.133333333333333,
+   "elev": 12.0,
+   "wst_id": "DIJY",
+   "soil_id": "DIJY000001",
+   "cultivar": "Kaptah",
+   "plant_date": "1991-04-11",
+   "harvest_date": "1991-09-30",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "DIJY9001#4:Kap-91-1",
+    "DIJY9001#5:Kap-91-3",
+    "DIJY9001#6:Kap-91-9"
+   ],
+   "obs": {
+    "emergence": "1991-05-29",
+    "tuber_init": "1991-06-03",
+    "tuber_dw_kg_ha": 13559.389883333331,
+    "n_treatments": 3
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_DIJY9001_DIJY_19910411_kaptah_irr.csv",
+   "forcing_sha256": "61093e5fe283ae65f2e6a324c4a8b93bbee7607e689d0ec6fca19e58a1b42f45",
+   "forcing_span": [
+    "1991-04-11",
+    "1991-09-30"
+   ]
+  },
+  {
+   "id": "pot_DIJY9001_DIJY_19920409_kaptah_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DIJY9001.xlsx",
+   "site": "Jyndevad",
+   "lat": 54.9,
+   "lon": 9.133333333333333,
+   "elev": 12.0,
+   "wst_id": "DIJY",
+   "soil_id": "DIJY000001",
+   "cultivar": "Kaptah",
+   "plant_date": "1992-04-09",
+   "harvest_date": "1992-08-11",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "DIJY9001#7:Kap-92-1",
+    "DIJY9001#8:Kap-92-3",
+    "DIJY9001#9:Kap-92-9"
+   ],
+   "obs": {
+    "emergence": "1992-05-18",
+    "tuber_init": "1992-05-31",
+    "tuber_dw_kg_ha": 12773.16575,
+    "n_treatments": 3
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_DIJY9001_DIJY_19920409_kaptah_irr.csv",
+   "forcing_sha256": "4be3a31239908acba2661b9a4e360f85596658743692ed031e3e2e8d9ac047d6",
+   "forcing_span": [
+    "1992-04-09",
+    "1992-08-11"
+   ]
+  },
+  {
+   "id": "pot_DIJY9001_DIJY_19930420_kaptah_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DIJY9001.xlsx",
+   "site": "Jyndevad",
+   "lat": 54.9,
+   "lon": 9.133333333333333,
+   "elev": 12.0,
+   "wst_id": "DIJY",
+   "soil_id": "DIJY000001",
+   "cultivar": "Kaptah",
+   "plant_date": "1993-04-20",
+   "harvest_date": "1993-09-20",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "DIJY9001#10:Kap-93-1",
+    "DIJY9001#11:Kap-93-3",
+    "DIJY9001#12:Kap-93-9"
+   ],
+   "obs": {
+    "emergence": "1993-05-13",
+    "tuber_init": "1993-05-25",
+    "tuber_dw_kg_ha": 11354.500933333335,
+    "n_treatments": 3
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_DIJY9001_DIJY_19930420_kaptah_irr.csv",
+   "forcing_sha256": "2d4cd0e02eadb94a01f4e3e801449fe0be824d17cc9a976ff89d26c0c8f8afc2",
+   "forcing_span": [
+    "1993-04-20",
+    "1993-09-20"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19810430_sava_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Sava",
+   "plant_date": "1981-04-30",
+   "harvest_date": "1981-09-29",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#2:Sava_81"
+   ],
+   "obs": {
+    "emergence": "1981-06-01",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 10120.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19810430_sava_rf.csv",
+   "forcing_sha256": "1ec6ad68d88a25d45c872b1943fc67a0c1c0cb0e824b6c16dba1239a64338e27",
+   "forcing_span": [
+    "1981-04-30",
+    "1981-09-29"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19810430_posmo_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Posmo",
+   "plant_date": "1981-04-30",
+   "harvest_date": "1981-09-29",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#3:Posmo_81"
+   ],
+   "obs": {
+    "emergence": "1981-05-29",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 13900.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19810430_posmo_rf.csv",
+   "forcing_sha256": "1ec6ad68d88a25d45c872b1943fc67a0c1c0cb0e824b6c16dba1239a64338e27",
+   "forcing_span": [
+    "1981-04-30",
+    "1981-09-29"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19810430_kaptah_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Kaptah",
+   "plant_date": "1981-04-30",
+   "harvest_date": "1981-09-29",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#4:Kaptah_81"
+   ],
+   "obs": {
+    "emergence": "1981-05-30",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 13180.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19810430_kaptah_rf.csv",
+   "forcing_sha256": "1ec6ad68d88a25d45c872b1943fc67a0c1c0cb0e824b6c16dba1239a64338e27",
+   "forcing_span": [
+    "1981-04-30",
+    "1981-09-29"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19810430_dianellla_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Dianellla",
+   "plant_date": "1981-04-30",
+   "harvest_date": "1981-09-29",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#5:Dianella_81"
+   ],
+   "obs": {
+    "emergence": "1981-05-25",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 21750.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19810430_dianellla_rf.csv",
+   "forcing_sha256": "1ec6ad68d88a25d45c872b1943fc67a0c1c0cb0e824b6c16dba1239a64338e27",
+   "forcing_span": [
+    "1981-04-30",
+    "1981-09-29"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19820419_sava_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Sava",
+   "plant_date": "1982-04-19",
+   "harvest_date": "1982-09-27",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#7:Sava_82"
+   ],
+   "obs": {
+    "emergence": "1982-06-04",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 8660.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19820419_sava_rf.csv",
+   "forcing_sha256": "def015e98af5c8ea8378d47fb6375778c69f89dd10c9ace4ceb9c6f1881bf955",
+   "forcing_span": [
+    "1982-04-19",
+    "1982-09-27"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19820419_posmo_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Posmo",
+   "plant_date": "1982-04-19",
+   "harvest_date": "1982-09-27",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#8:Posmo_82"
+   ],
+   "obs": {
+    "emergence": "1982-06-01",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 11420.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19820419_posmo_rf.csv",
+   "forcing_sha256": "def015e98af5c8ea8378d47fb6375778c69f89dd10c9ace4ceb9c6f1881bf955",
+   "forcing_span": [
+    "1982-04-19",
+    "1982-09-27"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19820419_kaptah_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Kaptah",
+   "plant_date": "1982-04-19",
+   "harvest_date": "1982-09-27",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#9:Kaptah_82"
+   ],
+   "obs": {
+    "emergence": "1982-06-01",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 13860.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19820419_kaptah_rf.csv",
+   "forcing_sha256": "def015e98af5c8ea8378d47fb6375778c69f89dd10c9ace4ceb9c6f1881bf955",
+   "forcing_span": [
+    "1982-04-19",
+    "1982-09-27"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19820419_dianellla_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Dianellla",
+   "plant_date": "1982-04-19",
+   "harvest_date": "1982-10-25",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#10:Dianella_82"
+   ],
+   "obs": {
+    "emergence": "1982-05-29",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 20590.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19820419_dianellla_rf.csv",
+   "forcing_sha256": "42dc6e99b7b20cead0d9f2b901b9054f2c466ff42d1060017f4dac3b81055014",
+   "forcing_span": [
+    "1982-04-19",
+    "1982-10-25"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19830419_sava_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Sava",
+   "plant_date": "1983-04-19",
+   "harvest_date": "1983-10-03",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#12:Sava_83"
+   ],
+   "obs": {
+    "emergence": "1983-06-03",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 12300.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19830419_sava_rf.csv",
+   "forcing_sha256": "bb50e44328b57cee978fd49b0dc89d4989d3058447988df36c165ff4b6605d52",
+   "forcing_span": [
+    "1983-04-19",
+    "1983-10-03"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19830419_posmo_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Posmo",
+   "plant_date": "1983-04-19",
+   "harvest_date": "1983-10-03",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#13:Posmo_83"
+   ],
+   "obs": {
+    "emergence": "1983-05-30",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 16470.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19830419_posmo_rf.csv",
+   "forcing_sha256": "bb50e44328b57cee978fd49b0dc89d4989d3058447988df36c165ff4b6605d52",
+   "forcing_span": [
+    "1983-04-19",
+    "1983-10-03"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19830419_kaptah_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Kaptah",
+   "plant_date": "1983-04-19",
+   "harvest_date": "1983-10-03",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#14:Kaptah_83"
+   ],
+   "obs": {
+    "emergence": "1983-06-03",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 14920.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19830419_kaptah_rf.csv",
+   "forcing_sha256": "bb50e44328b57cee978fd49b0dc89d4989d3058447988df36c165ff4b6605d52",
+   "forcing_span": [
+    "1983-04-19",
+    "1983-10-03"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19830419_dianellla_rf",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Danish non-Bintje cultivar (cultivar-transfer test)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Dianellla",
+   "plant_date": "1983-04-19",
+   "harvest_date": "1983-10-03",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#15:Dianella_83"
+   ],
+   "obs": {
+    "emergence": "1983-05-29",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 15200.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19830419_dianellla_rf.csv",
+   "forcing_sha256": "bb50e44328b57cee978fd49b0dc89d4989d3058447988df36c165ff4b6605d52",
+   "forcing_span": [
+    "1983-04-19",
+    "1983-10-03"
+   ]
+  },
+  {
+   "id": "pot_SCDU8401_SCDU_19840413_marispiper_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Maris Piper, Dundee (cultivar and site transfer)",
+   "file": "SCDU8401.xlsx",
+   "site": "Dundee",
+   "lat": 56.45,
+   "lon": -3.06666666666667,
+   "elev": 40.0,
+   "wst_id": "SCDU",
+   "soil_id": "SCDU000001",
+   "cultivar": "MARIS PIPER",
+   "plant_date": "1984-04-13",
+   "harvest_date": "1984-09-24",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "SCDU8401#1:MarPip_N0_84",
+    "SCDU8401#2:MarPip_N240_84"
+   ],
+   "obs": {
+    "emergence": "1984-05-29",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 13053.6,
+    "n_treatments": 2
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_SCDU8401_SCDU_19840413_marispiper_irr.csv",
+   "forcing_sha256": "4334c5a1506ccdf0ceb06369ff1f1e788fdf7e5a4f62591dcfe4ae891c2a3fab",
+   "forcing_span": [
+    "1984-04-13",
+    "1984-09-24"
+   ]
+  },
+  {
+   "id": "pot_SCDU8401_SCDU_19850424_marispiper_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Maris Piper, Dundee (cultivar and site transfer)",
+   "file": "SCDU8401.xlsx",
+   "site": "Dundee",
+   "lat": 56.45,
+   "lon": -3.06666666666667,
+   "elev": 40.0,
+   "wst_id": "SCDU",
+   "soil_id": "SCDU000002",
+   "cultivar": "MARIS PIPER",
+   "plant_date": "1985-04-24",
+   "harvest_date": "1985-09-19",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "SCDU8401#3:MarPip_N0_85",
+    "SCDU8401#4:MarPip_N240_85"
+   ],
+   "obs": {
+    "emergence": "1985-06-03",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 9908.6,
+    "n_treatments": 2
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_SCDU8401_SCDU_19850424_marispiper_irr.csv",
+   "forcing_sha256": "2106fed936b1d2cd65400ca6d6fff355a1edb6867a3097761e7d36899cc258f2",
+   "forcing_span": [
+    "1985-04-24",
+    "1985-09-19"
+   ]
+  },
+  {
+   "id": "pot_SCDU8401_SCDU_19860515_marispiper_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Maris Piper, Dundee (cultivar and site transfer)",
+   "file": "SCDU8401.xlsx",
+   "site": "Dundee",
+   "lat": 56.45,
+   "lon": -3.06666666666667,
+   "elev": 40.0,
+   "wst_id": "SCDU",
+   "soil_id": "SCDU000003",
+   "cultivar": "MARIS PIPER",
+   "plant_date": "1986-05-15",
+   "harvest_date": "1986-09-23",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "SCDU8401#5:MarPip_wet_86",
+    "SCDU8401#6:MarPip_dry_86"
+   ],
+   "obs": {
+    "emergence": "1986-06-15",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 8201.65,
+    "n_treatments": 2
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_SCDU8401_SCDU_19860515_marispiper_irr.csv",
+   "forcing_sha256": "eb605a09b5d55f0aa0a5b35901d0f0e6c7d1b575f6702618c29df217607382b4",
+   "forcing_span": [
+    "1986-05-15",
+    "1986-09-23"
+   ]
+  },
+  {
+   "id": "pot_SCDU8401_SCDU_19870429_marispiper_irr",
+   "crop": "potato",
+   "group": "heldout_cultivar",
+   "group_reason": "Maris Piper, Dundee (cultivar and site transfer)",
+   "file": "SCDU8401.xlsx",
+   "site": "Dundee",
+   "lat": 56.45,
+   "lon": -3.06666666666667,
+   "elev": 40.0,
+   "wst_id": "SCDU",
+   "soil_id": "SCDU000003",
+   "cultivar": "MARIS PIPER",
+   "plant_date": "1987-04-29",
+   "harvest_date": "1987-09-15",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "SCDU8401#7:MarPip_wet_87",
+    "SCDU8401#8:MarPip_dry_87"
+   ],
+   "obs": {
+    "emergence": null,
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 10498.25,
+    "n_treatments": 2
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_SCDU8401_SCDU_19870429_marispiper_irr.csv",
+   "forcing_sha256": "69652904e096bb0195c5b5594ec78285688084ca52494d63acfba55706926e42",
+   "forcing_span": [
+    "1987-04-29",
+    "1987-09-15"
+   ]
+  },
+  {
+   "id": "pot_CHFI9801_FI01_19980601_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHFI9801.xlsx",
+   "site": "Jokionen_FI",
+   "lat": 60.83,
+   "lon": 23.46,
+   "elev": 0.0,
+   "wst_id": "FI01",
+   "soil_id": "FIFI000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1998-06-01",
+   "harvest_date": "1998-09-29",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHFI9801#1:OTC_AA_AA_98"
+   ],
+   "obs": {
+    "emergence": "1998-06-12",
+    "tuber_init": "1998-07-01",
+    "tuber_dw_kg_ha": 24919.18480320658,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/FIFI000001.yaml",
+   "forcing": "data/weather/field/potato/pot_CHFI9801_FI01_19980601_bintje_rf.csv",
+   "forcing_sha256": "4f61d565fa32eb00e1ba1d3c95735104817796af50aac7afea7a2dfa9235af80",
+   "forcing_span": [
+    "1998-06-01",
+    "1998-09-29"
+   ]
+  },
+  {
+   "id": "pot_CHFI9801_FI02_19980601_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHFI9801.xlsx",
+   "site": "Jokionen_FI",
+   "lat": 60.83,
+   "lon": 23.46,
+   "elev": 0.0,
+   "wst_id": "FI02",
+   "soil_id": "FIFI000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1998-06-01",
+   "harvest_date": "1998-09-27",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHFI9801#2:OTC_NF_NF_98"
+   ],
+   "obs": {
+    "emergence": "1998-06-12",
+    "tuber_init": "1998-07-01",
+    "tuber_dw_kg_ha": 21500.173893089952,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/FIFI000001.yaml",
+   "forcing": "data/weather/field/potato/pot_CHFI9801_FI02_19980601_bintje_rf.csv",
+   "forcing_sha256": "51ab03345a97ceab16720fea3ffb579adedc62bb4ebf7c6e627260e05f819dfe",
+   "forcing_span": [
+    "1998-06-01",
+    "1998-09-27"
+   ]
+  },
+  {
+   "id": "pot_CHFI9801_FI03_19990529_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHFI9801.xlsx",
+   "site": "Jokionen_FI",
+   "lat": 60.83,
+   "lon": 23.46,
+   "elev": 0.0,
+   "wst_id": "FI03",
+   "soil_id": "FIFI000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1999-05-29",
+   "harvest_date": "1999-09-21",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHFI9801#5:OTC_NF_NF_99"
+   ],
+   "obs": {
+    "emergence": "1999-06-08",
+    "tuber_init": "1999-06-24",
+    "tuber_dw_kg_ha": 16964.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/FIFI000001.yaml",
+   "forcing": "data/weather/field/potato/pot_CHFI9801_FI03_19990529_bintje_rf.csv",
+   "forcing_sha256": "a3a41191b7a45dc28284b8a6a42340d6ae3168765a405c77a53a275a24487055",
+   "forcing_span": [
+    "1999-05-29",
+    "1999-09-21"
+   ]
+  },
+  {
+   "id": "pot_CHFI9801_FI04_19990529_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHFI9801.xlsx",
+   "site": "Jokionen_FI",
+   "lat": 60.83,
+   "lon": 23.46,
+   "elev": 0.0,
+   "wst_id": "FI04",
+   "soil_id": "FIFI000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1999-05-29",
+   "harvest_date": "1999-09-21",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHFI9801#4:OTC_AA_AA_99"
+   ],
+   "obs": {
+    "emergence": "1999-06-10",
+    "tuber_init": "1999-06-24",
+    "tuber_dw_kg_ha": 20075.333333333332,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/FIFI000001.yaml",
+   "forcing": "data/weather/field/potato/pot_CHFI9801_FI04_19990529_bintje_rf.csv",
+   "forcing_sha256": "2a6eec64d22e4d86c7c3930af2f74fe6a8470d2302b3c5ec6a4a52c035d448e5",
+   "forcing_span": [
+    "1999-05-29",
+    "1999-09-21"
+   ]
+  },
+  {
+   "id": "pot_CHIE9801_IE01_19980508_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHIE9801.xlsx",
+   "site": "Carlow, IE",
+   "lat": 52.85,
+   "lon": -6.9,
+   "elev": 57.0,
+   "wst_id": "IE01",
+   "soil_id": "IEIE000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1998-05-08",
+   "harvest_date": "1998-10-07",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHIE9801#1:OTC_NF_NF_98"
+   ],
+   "obs": {
+    "emergence": "1998-05-18",
+    "tuber_init": "1998-06-07",
+    "tuber_dw_kg_ha": 11860.333333333336,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/IEIE000001.yaml",
+   "forcing": "data/weather/field/potato/pot_CHIE9801_IE01_19980508_bintje_rf.csv",
+   "forcing_sha256": "2131d964c3ade1fa3ab86185e66c5605ec0c5c52e463ba271e7695fc30f116fc",
+   "forcing_span": [
+    "1998-05-08",
+    "1998-10-07"
+   ]
+  },
+  {
+   "id": "pot_CHIE9801_IECA_19990520_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHIE9801.xlsx",
+   "site": "Carlow, IE",
+   "lat": 52.85,
+   "lon": -6.9,
+   "elev": 57.0,
+   "wst_id": "IECA",
+   "soil_id": "IEIE000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1999-05-20",
+   "harvest_date": "1999-09-06",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHIE9801#3:OTC_NF_NF_99"
+   ],
+   "obs": {
+    "emergence": "1999-06-01",
+    "tuber_init": "1999-06-22",
+    "tuber_dw_kg_ha": 12378.566666666666,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/IEIE000001.yaml",
+   "forcing": "data/weather/field/potato/pot_CHIE9801_IECA_19990520_bintje_rf.csv",
+   "forcing_sha256": "681c349de8c10ec60fb8386c012f66fb95e19fe2de84b560bc7dc8819d77d0d8",
+   "forcing_span": [
+    "1999-05-20",
+    "1999-09-06"
+   ]
+  },
+  {
+   "id": "pot_CHSE9801_SE01_19980525_bintje_irr",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHSE9801.xlsx",
+   "site": "Gothenburg, SE",
+   "lat": 57.9,
+   "lon": 12.4,
+   "elev": 58.0,
+   "wst_id": "SE01",
+   "soil_id": "SESE000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1998-05-25",
+   "harvest_date": "1998-09-09",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHSE9801#2:OTC_NF_NF_98"
+   ],
+   "obs": {
+    "emergence": "1998-06-03",
+    "tuber_init": "1998-06-23",
+    "tuber_dw_kg_ha": 14460.014784569297,
+    "n_treatments": 1
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHSE9801_SE01_19980525_bintje_irr.csv",
+   "forcing_sha256": "2393b5964a9f673048d6e65f3492f1c34b494fcafba481d114633cbaec02f168",
+   "forcing_span": [
+    "1998-05-25",
+    "1998-09-09"
+   ]
+  },
+  {
+   "id": "pot_CHSE9801_SE02_19980525_bintje_irr",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHSE9801.xlsx",
+   "site": "Gothenburg, SE",
+   "lat": 57.9,
+   "lon": 12.4,
+   "elev": 58.0,
+   "wst_id": "SE02",
+   "soil_id": "SESE000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1998-05-25",
+   "harvest_date": "1998-09-09",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHSE9801#3:AA_98"
+   ],
+   "obs": {
+    "emergence": "1998-06-03",
+    "tuber_init": "1998-06-23",
+    "tuber_dw_kg_ha": 8596.719950938312,
+    "n_treatments": 1
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHSE9801_SE02_19980525_bintje_irr.csv",
+   "forcing_sha256": "97aeec79a00bd649c3e331dfcf9f04279918725eb1d0b1970d4931614d1a40a9",
+   "forcing_span": [
+    "1998-05-25",
+    "1998-09-09"
+   ]
+  },
+  {
+   "id": "pot_CHUK9801_UK01_19980506_bintje_irr",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHUK9801.xlsx",
+   "site": "Sutton Bonington, UK",
+   "lat": 52.75,
+   "lon": -1.25,
+   "elev": 87.0,
+   "wst_id": "UK01",
+   "soil_id": "UKUK000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1998-05-06",
+   "harvest_date": "1998-08-27",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHUK9801#1:OTC_NF_NF_98"
+   ],
+   "obs": {
+    "emergence": "1998-05-16",
+    "tuber_init": "1998-06-11",
+    "tuber_dw_kg_ha": 9783.333333333334,
+    "n_treatments": 1
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHUK9801_UK01_19980506_bintje_irr.csv",
+   "forcing_sha256": "aeddb1e47738f0a16d4a029ce1dfe4703be7183d819b282d2bc03779917115b2",
+   "forcing_span": [
+    "1998-05-06",
+    "1998-08-27"
+   ]
+  },
+  {
+   "id": "pot_CHUK9801_UK02_19980506_bintje_irr",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHUK9801.xlsx",
+   "site": "Sutton Bonington, UK",
+   "lat": 52.75,
+   "lon": -1.25,
+   "elev": 87.0,
+   "wst_id": "UK02",
+   "soil_id": "UKUK000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1998-05-06",
+   "harvest_date": "1998-08-27",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHUK9801#4:AA_98"
+   ],
+   "obs": {
+    "emergence": "1998-05-16",
+    "tuber_init": "1998-06-09",
+    "tuber_dw_kg_ha": 16876.666666666664,
+    "n_treatments": 1
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHUK9801_UK02_19980506_bintje_irr.csv",
+   "forcing_sha256": "9bb804df67b362228ce2f594eb5ca299b38a4d4622811ca95525e30f4f68b1da",
+   "forcing_span": [
+    "1998-05-06",
+    "1998-08-27"
+   ]
+  },
+  {
+   "id": "pot_CHUK9801_UK03_19990512_bintje_irr",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHUK9801.xlsx",
+   "site": "Sutton Bonington, UK",
+   "lat": 52.75,
+   "lon": -1.25,
+   "elev": 87.0,
+   "wst_id": "UK03",
+   "soil_id": "UKUK000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1999-05-12",
+   "harvest_date": "1999-09-06",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHUK9801#5:OTC_NF_NF_99"
+   ],
+   "obs": {
+    "emergence": "1999-05-24",
+    "tuber_init": "1999-06-08",
+    "tuber_dw_kg_ha": 22731.150458000004,
+    "n_treatments": 1
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHUK9801_UK03_19990512_bintje_irr.csv",
+   "forcing_sha256": "0ae55615d053d9f1bdee738cf35292896bc4980e9a2cdc804753be68a48731d7",
+   "forcing_span": [
+    "1999-05-12",
+    "1999-09-06"
+   ]
+  },
+  {
+   "id": "pot_CHUK9801_UK04_19990512_bintje_irr",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "CHIP ambient-CO2 Bintje, northern/western Europe",
+   "file": "CHUK9801.xlsx",
+   "site": "Sutton Bonington, UK",
+   "lat": 52.75,
+   "lon": -1.25,
+   "elev": 87.0,
+   "wst_id": "UK04",
+   "soil_id": "UKUK000001",
+   "cultivar": "BINTJE",
+   "plant_date": "1999-05-12",
+   "harvest_date": "1999-09-06",
+   "irrigated": true,
+   "co2_class": "ambient",
+   "treatments": [
+    "CHUK9801#8:AA_99"
+   ],
+   "obs": {
+    "emergence": "1999-05-24",
+    "tuber_init": "1999-06-15",
+    "tuber_dw_kg_ha": 27173.027266666668,
+    "n_treatments": 1
+   },
+   "mode": "pp",
+   "soil": null,
+   "forcing": "data/weather/field/potato/pot_CHUK9801_UK04_19990512_bintje_irr.csv",
+   "forcing_sha256": "b9e74a334857780de43bcdfef73b0cf1c319260fa142c95125e7402a63317b0b",
+   "forcing_span": [
+    "1999-05-12",
+    "1999-09-06"
+   ]
+  },
+  {
+   "id": "pot_DIJY8101_DIJY_19810429_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "Danish Bintje (Jyndevad, Tylstrup)",
+   "file": "DIJY8101.xlsx",
+   "site": "Jyndevad",
+   "lat": 54.9,
+   "lon": 9.133333333333333,
+   "elev": 12.0,
+   "wst_id": "DIJY",
+   "soil_id": "DIJY000001",
+   "cultivar": "Bintje",
+   "plant_date": "1981-04-29",
+   "harvest_date": "1981-08-13",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DIJY8101#1:Bintje_81_N"
+   ],
+   "obs": {
+    "emergence": null,
+    "tuber_init": "1981-06-05",
+    "tuber_dw_kg_ha": 9992.559523809525,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DIJY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DIJY8101_DIJY_19810429_bintje_rf.csv",
+   "forcing_sha256": "325f2bd19b237b95cc15d7e526e0ad2dfe00c8de920e4260018db00a142737b2",
+   "forcing_span": [
+    "1981-04-29",
+    "1981-08-13"
+   ]
+  },
+  {
+   "id": "pot_DIJY8101_DIJY_19820429_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "Danish Bintje (Jyndevad, Tylstrup)",
+   "file": "DIJY8101.xlsx",
+   "site": "Jyndevad",
+   "lat": 54.9,
+   "lon": 9.133333333333333,
+   "elev": 12.0,
+   "wst_id": "DIJY",
+   "soil_id": "DIJY000001",
+   "cultivar": "Bintje",
+   "plant_date": "1982-04-29",
+   "harvest_date": "1982-08-24",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DIJY8101#2:Bintje_82_N"
+   ],
+   "obs": {
+    "emergence": null,
+    "tuber_init": "1982-06-05",
+    "tuber_dw_kg_ha": 15416.733630952382,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DIJY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DIJY8101_DIJY_19820429_bintje_rf.csv",
+   "forcing_sha256": "c97484c73e98b12c06487ec994f4b29daaa3edb6d25bd50cb332bf6d23d32547",
+   "forcing_span": [
+    "1982-04-29",
+    "1982-08-24"
+   ]
+  },
+  {
+   "id": "pot_DIJY8101_DIJY_19830502_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "Danish Bintje (Jyndevad, Tylstrup)",
+   "file": "DIJY8101.xlsx",
+   "site": "Jyndevad",
+   "lat": 54.9,
+   "lon": 9.133333333333333,
+   "elev": 12.0,
+   "wst_id": "DIJY",
+   "soil_id": "DIJY000001",
+   "cultivar": "Bintje",
+   "plant_date": "1983-05-02",
+   "harvest_date": "1983-08-03",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DIJY8101#3:Bintje_83_N"
+   ],
+   "obs": {
+    "emergence": null,
+    "tuber_init": "1983-06-15",
+    "tuber_dw_kg_ha": 11441.683035714288,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DIJY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DIJY8101_DIJY_19830502_bintje_rf.csv",
+   "forcing_sha256": "5feff68349b470577cbf518947d6241d2c2870403d473fc76687fba4aa025534",
+   "forcing_span": [
+    "1983-05-02",
+    "1983-08-03"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19810430_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "Danish Bintje (Jyndevad, Tylstrup)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Bintje",
+   "plant_date": "1981-04-30",
+   "harvest_date": "1981-09-29",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#1:Bintje_81"
+   ],
+   "obs": {
+    "emergence": "1981-06-04",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 11850.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19810430_bintje_rf.csv",
+   "forcing_sha256": "1ec6ad68d88a25d45c872b1943fc67a0c1c0cb0e824b6c16dba1239a64338e27",
+   "forcing_span": [
+    "1981-04-30",
+    "1981-09-29"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19820419_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "Danish Bintje (Jyndevad, Tylstrup)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Bintje",
+   "plant_date": "1982-04-19",
+   "harvest_date": "1982-10-25",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#6:Bintje_82"
+   ],
+   "obs": {
+    "emergence": "1982-05-29",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 13170.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19820419_bintje_rf.csv",
+   "forcing_sha256": "42dc6e99b7b20cead0d9f2b901b9054f2c466ff42d1060017f4dac3b81055014",
+   "forcing_span": [
+    "1982-04-19",
+    "1982-10-25"
+   ]
+  },
+  {
+   "id": "pot_DITY8101_DITY_19830419_bintje_rf",
+   "crop": "potato",
+   "group": "train",
+   "group_reason": "Danish Bintje (Jyndevad, Tylstrup)",
+   "file": "DITY8101.xlsx",
+   "site": "Tylstrup",
+   "lat": 57.1944,
+   "lon": 9.9514,
+   "elev": 12.0,
+   "wst_id": "DITY",
+   "soil_id": "DITY000001",
+   "cultivar": "Bintje",
+   "plant_date": "1983-04-19",
+   "harvest_date": "1983-10-03",
+   "irrigated": false,
+   "co2_class": "ambient",
+   "treatments": [
+    "DITY8101#11:Bintje_83"
+   ],
+   "obs": {
+    "emergence": "1983-06-03",
+    "tuber_init": null,
+    "tuber_dw_kg_ha": 16000.0,
+    "n_treatments": 1
+   },
+   "mode": "wlp_fd",
+   "soil": "data/params/yield/wofost/soils/field/DITY000001.yaml",
+   "forcing": "data/weather/field/potato/pot_DITY8101_DITY_19830419_bintje_rf.csv",
+   "forcing_sha256": "bb50e44328b57cee978fd49b0dc89d4989d3058447988df36c165ff4b6605d52",
+   "forcing_span": [
+    "1983-04-19",
+    "1983-10-03"
+   ]
+  }
+ ],
+ "dropped_after_split": []
+}

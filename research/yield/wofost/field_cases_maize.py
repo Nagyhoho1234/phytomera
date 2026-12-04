@@ -114,11 +114,18 @@ def drops_forcing(case, om_cache, om_manifest):
         vap = fw.vap_from_rh(tmin, tmax, rhmin, rhmax) if None not in (tmin, tmax, rhmin, rhmax) else None
         rows.append({"date": d, "tmin_degC": tmin, "tmax_degC": tmax, "irrad_MJ_m2_d": rad, "vap_hPa": vap,
                      "wind2m_m_s": ee["wind2"] if ee else None, "rain_mm": rain})
-    notes += fw.fill_gaps(rows)
     ratio = None
-    pairs = [(r["irrad_MJ_m2_d"], era[r["date"]]["srad"]) for r in rows if era.get(r["date"]) and era[r["date"]]["srad"]]
+    pairs = [(r["irrad_MJ_m2_d"], era[r["date"]]["srad"]) for r in rows
+             if r["irrad_MJ_m2_d"] is not None and era.get(r["date"]) and era[r["date"]]["srad"]]
     if pairs:
         ratio = sum(a for a, _ in pairs) / sum(b for _, b in pairs)
+    # radiation gaps longer than the interpolation limit: ERA5 shortwave scaled by the file's own station/ERA5 ratio [E]
+    gap = [r for r in rows if r["irrad_MJ_m2_d"] is None and era.get(r["date"]) and era[r["date"]]["srad"] is not None]
+    if gap and ratio:
+        for r in gap:
+            r["irrad_MJ_m2_d"] = era[r["date"]]["srad"] * ratio
+        notes.append(f"irradiance: {len(gap)} missing days filled from ERA5 x {ratio:.3f}")
+    notes += fw.fill_gaps(rows)
     hdr = {"site": f"DROPS {case['env']} {case['site']}", "lat": case["lat"], "lon": case["lon"], "elev": case["elev"],
            "source": "1-Env_variables_daily.tab (DROPS, doi:10.15454/IASSTN): Tmin.air, Tmax.air, Rad, RHmin/RHmax -> VAP, Raincum; "
                      "wind from ERA5 via Open-Meteo [E]",
@@ -162,9 +169,17 @@ def welcker_cases(raw):
 
 
 def welcker_forcing(case):
+    by = {d: r for r, d in zip(case["_env"], case["_dates"])}
+    d0, d1 = case["_dates"][0], case["_dates"][-1]
     rows = []
-    for r, d in zip(case["_env"], case["_dates"]):
-        tmin, tmax, tm = fnum(r["Tmin"]), fnum(r["Tmax"]), fnum(r["Tmean"])
+    for i in range((d1 - d0).days + 1):
+        d = d0 + dt.timedelta(days=i)
+        r = by.get(d)
+        if r is None:
+            rows.append({"date": d.isoformat(), "tmin_degC": None, "tmax_degC": None, "irrad_MJ_m2_d": None, "vap_hPa": None,
+                         "wind2m_m_s": None, "rain_mm": None})
+            continue
+        tmin, tmax = fnum(r["Tmin"]), fnum(r["Tmax"])
         rh = fnum(r["RH"])
         rows.append({"date": d.isoformat(), "tmin_degC": tmin, "tmax_degC": tmax, "irrad_MJ_m2_d": fnum(r["Incident_rad"]),
                      "vap_hPa": fw.vap_from_rh(tmin, tmax, rh_mean=rh) if None not in (tmin, tmax, rh) else None,

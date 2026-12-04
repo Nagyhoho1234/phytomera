@@ -1,0 +1,19 @@
+# Field soil for the Raymundo 2018 case set: DSSAT soil IEIE000001 (Raymundo 2018 soils/*.SOL, CC0) 0-100 cm thickness-weighted mean [E: single-layer reduction]
+format: cropsim-wofost72-params-1
+id: field_IEIE000001
+crop: ""
+params:
+  SMW:    {v: 0.2594, unit: "cm3 cm-3", conf: E, src: "DSSAT soil IEIE000001 (Raymundo 2018 soils/*.SOL, CC0) 0-100 cm thickness-weighted mean [E: single-layer reduction], SLLL"}
+  SMFCF:  {v: 0.4114, unit: "cm3 cm-3", conf: E, src: "DSSAT soil IEIE000001 (Raymundo 2018 soils/*.SOL, CC0) 0-100 cm thickness-weighted mean [E: single-layer reduction], SDUL"}
+  SM0:    {v: 0.4696, unit: "cm3 cm-3", conf: E, src: "DSSAT soil IEIE000001 (Raymundo 2018 soils/*.SOL, CC0) 0-100 cm thickness-weighted mean [E: single-layer reduction], SSAT"}
+  SMLIM:  {v: 0.4696, unit: "cm3 cm-3", conf: E, src: "initial soil moisture limit set equal to SM0 [E]"}
+  CRAIRC: {v: 0.06, unit: "cm3 cm-3", conf: E, src: "pcse DummySoilDataProvider default"}
+  SOPE:   {v: 10.0, unit: "cm d-1", conf: E, src: "pcse DummySoilDataProvider default"}
+  KSUB:   {v: 10.0, unit: "cm d-1", conf: E, src: "pcse DummySoilDataProvider default"}
+  K0:     {v: 10.0, unit: "cm d-1", conf: E, src: "pcse DummySoilDataProvider default"}
+  RDMSOL: {v: 100.0, unit: "cm", conf: E, src: "rooting depth limited to the top 100 cm profile used for the soil mean [E]"}
+  IFUNRN: {v: 0.0, unit: "-", conf: D, src: "no intensity-dependent non-infiltrating rain [D]"}
+  NOTINF: {v: 0.0, unit: "-", conf: D, src: "all rain infiltrates [D]"}
+  SSMAX:  {v: 0.0, unit: "cm", conf: D, src: "no surface storage [D]"}
+  SSI:    {v: 0.0, unit: "cm", conf: D, src: "no initial surface storage [D]"}
+  WAV:    {v: 10.0000, unit: "cm", conf: E, src: "initial available water in the root zone [E]"}
