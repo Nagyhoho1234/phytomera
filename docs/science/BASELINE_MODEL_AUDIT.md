@@ -1,14 +1,18 @@
 # Baseline single-plant model plausibility audit (F/B/S, tomato, maize, potato)
 
-> Status 2026-12-04 (track E, after the independent review `TRACK_E_REVIEW.md`): the fix plan was implemented as model version 2
-> (version 1 stays frozen). Of 385 benchmarks, 333 pass on version 2 (version 1: 144 under the same final rules; 136 under the
-> original rules). **This is not independent agreement.** Passing checks by evidence category (v1 -> v2): independent 114 -> 170 of
-> 200, in-sample 21 -> 130 of 140, calibrated [C] 9 -> 33 of 45; only **143** passing checks are independent and do not depend on the
-> amended T15/T16 rules (v1: 106). 52 checks still fail on version 2; each has a written, sourced reason in
-> `tests/plausibility/known_failures.py` (strict xfail), which documents a limitation and does not make the value acceptable. Open
-> limitations: seedling growth (T3), seed-started temperature and light contrasts (T12dm, T13), maize S biomass, true-seed potato,
-> haulm senescence tail. P0-5 (S not capped by the B potential) is implemented as a genuine source/sink budget; see
-> `docs/REBASELINE_2026-12.md`. Before/after report: `examples/plausibility/report/index.html`.
+> Status 2026-12-04 (track E, second round after the follow-up review `TRACK_E_REVIEW.md` F.0-F.8): the fix plan is implemented as
+> model version 2 (version 1 stays frozen). **113** passing checks are independent of the model's own parameter sources, of
+> calibration and of the amended T15/T16 rules (previous round, re-tagged per review F2: 120; version 1: 93). By evidence category
+> (version 1 / previous round / this round): independent 101 / 147 / 120 passing, in-sample 32 / 146 / 134, calibrated [C] 11 / 40 /
+> 42. Counting in-sample and calibrated checks too, 296 of 385 pass (previous round 333, version 1 144); the drop comes from P0-5:
+> S sink strengths are now mapped organ potentials (TOMSIM fruit and vegetative unit, tomato-072; maize kernel G5, maize-032;
+> LINTUL-POTATO tuber sink, potato-033; potato leaf area by rank, potato-002) instead of the B potentials, leaf area is S carbon x
+> SLA without the B cap, and the free reserve is bounded at 30% of the leaf dry mass (TOMGRO feedback, tomato-065 p3) and
+> reported (`nonstructural_reserve_dry_g`, `total_dry_matter_g`). 89 checks fail on version 2; each has a written, sourced reason in
+> `tests/plausibility/known_failures.py` (strict xfail), which documents a limitation and does not make the value acceptable. Main
+> open limitations: the tomato seedling has no mapped sink during the first-leaf lag (T15, T3), TOMSIM's over-predicted canopy
+> (T5max, T11, T16 rise; tomato-072 p247), seed-started temperature and light contrasts (T12dm, T13dm, T14), true-seed potato.
+> See `docs/REBASELINE_2026-12.md`; before/after report `examples/plausibility/report/index.html`.
 
 Audit date 2026-12-04, repository `main` at `b726a70`. Diagnosis and fix plan only; no model code or parameter was changed. Pages are one-based physical PDF pages from `literature/maps/<id>.md`, `literature/PARAMETER_TABLE.csv` and `literature/addendum/`. Provenance flags follow the project rule: **[M]** mapped, **[E]** estimate, **[D]** design/derived, **[?]** unknown. Pheno4D and TomatoWUR are held out. They appear below only as a symptom and must never be used for fitting.
 
@@ -182,7 +186,7 @@ windows after the season-end event (physiological maturity or the harvest event,
 already allows for harvest events and CLAUDE.md rule 9 requires for a managed season end; (3) the rise rule of T16 ("after d60") is
 replaced by the crop-consistent condition LAI >= 0.5 at the window start (ground areas 0.4, 0.127 and 0.25 m2 per plant), because a
 cool or late seedling is still exponential at d60. A check that passes only under the amended rules is flagged
-`amended_rule_dependent` in the results and counted separately in the report.
+`amended_rule_dependent` in the results and counted separately in the report. (The suite's code first kept "after day 60" as an extra condition; it was aligned with this text on 2026-12-04, review F6.)
 
 Run every benchmark for F, B and S. Mark T12–T14, T15–T16, Z6 and P6 as **S-only** (B/F ignore carbon by design). Mark T3 S-and-B and the rest geometry/all-variant.
 

@@ -1,7 +1,9 @@
 """Build examples/plausibility/report/index.html (before/after plausibility report, track E).
 
 Usage: python -I -X utf8 build_report.py <before.json> <after.json> <series_before_dir> <series_after_dir> [out.html]
+                                         [--previous <v2_previous_round.json>]
 Inputs come from tests/plausibility/run_benchmarks.py (before = model version 1, after = version 2, --series-dir).
+--previous: version 2 results of the previous review round (a3e1ce0), re-tagged with the review's F2 categories.
 Pure standard library; the page is static HTML with inline SVG.
 """
 
@@ -15,7 +17,23 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "tests" / "plausibility"))
+import plausibility_lib as lib  # noqa: E402
 from known_failures import KNOWN_FAILURES  # noqa: E402
+
+# Review F.5 (2026-12-04) calibration probe on the previous round (a3e1ce0): checks that flipped when anthesis_delay_days
+# was reverted to 25 d; at that round T10 was in-sample for S and B (both used fruit_mass_g).
+PREVIOUS_CALIBRATED = ({f"T13la-{p}-S" for p in ("calypso", "calypso_long_cycle", "counter")}
+                       | {f"T5max-merlice-{v}" for v in "FBS"} | {"T11-merlice-B"})
+
+
+def previous_category(r):
+    """Review F2 categories for the previous round's results (the tags stored in that file were incomplete)."""
+    base = r["id"].split("@")[0]
+    if r["key"] in PREVIOUS_CALIBRATED or base in lib.CALIBRATED:
+        return "calibrated"
+    if base in lib.IN_SAMPLE or base == "T10":
+        return "in_sample"
+    return "independent"
 
 BEFORE_C, AFTER_C, B_C, REF_C = "#8a8f98", "#1f6fb5", "#d9822b", "#2a9d5b"
 CROPS = (("tomato", "calypso", "Tomato (calypso)"), ("maize", "modern_hybrid", "Maize (modern_hybrid)"),
@@ -87,6 +105,9 @@ def crop_charts(before_dir, after_dir):
                 if s:
                     xs, ys = series_xy(s, key, scale, agg)
                     lines.append((name, color, dash, xs, ys))
+            if key == "dry_biomass_g" and a and "total_dry_matter_g" in a["m"]:
+                xs, ys = series_xy(a, "total_dry_matter_g")
+                lines.append(("v2 S incl. reserve", REF_C, "4 2", xs, ys))
             if key != "dry_biomass_g":
                 for name, s, color, dash in (("v1 B", bb, "#b9bec6", "2 3"), ("v2 B", ab, B_C, None)):
                     if s:
@@ -158,24 +179,75 @@ def summary_table(before, after):
             + "".join(rows) + "</tbody></table>")
 
 
-def evidence_table(before, after):
+def evidence_table(before, after, previous=None):
     """Pass counts by evidence category (independent / in-sample / calibrated) and the amended-rule dependents."""
+    cols = [(before, lambda r: r.get("category"))]
+    if previous:
+        cols.append((previous, previous_category))
+    cols.append((after, lambda r: r.get("category")))
     names = (("independent", "independent: no parameter was set from this source or tuned to this benchmark"),
              ("in_sample", "in-sample: a parameter under test was set from the same source and quantity (consistency check)"),
-             ("calibrated", "calibrated: a parameter was chosen so that this benchmark passes [C]"))
+             ("calibrated", "calibrated: the check depends on a value chosen so that a benchmark passes [C]"))
     rows = []
+    indep_not_a1 = [sum(1 for r in rs if r["pass"] and f(r) == "independent" and not r.get("amended_rule_dependent"))
+                    for rs, f in cols]
+    rows.append("<tr class='tot'><td>passing independent checks that do not depend on the amended T15/T16 rules</td>"
+                + "".join(f"<td>{n}</td>" for n in indep_not_a1) + "</tr>")
     for key, label in names:
-        b = [r for r in before if r.get("category") == key]
-        a = [r for r in after if r.get("category") == key]
-        rows.append(f"<tr><td>{html.escape(label)}</td><td>{sum(r['pass'] for r in b)} / {len(b)}</td><td>{sum(r['pass'] for r in a)} / {len(a)}</td></tr>")
-    ib = sum(1 for r in before if r["pass"] and r.get("category") == "independent" and not r.get("amended_rule_dependent"))
-    ia = sum(1 for r in after if r["pass"] and r.get("category") == "independent" and not r.get("amended_rule_dependent"))
-    ab = sum(1 for r in before if r["pass"] and r.get("amended_rule_dependent"))
-    aa = sum(1 for r in after if r["pass"] and r.get("amended_rule_dependent"))
-    rows.append(f"<tr class='tot'><td>passing independent checks that do not depend on the amended T15/T16 rules</td><td>{ib}</td><td>{ia}</td></tr>")
-    rows.append(f"<tr><td>passing checks that pass only under the amended T15/T16 rules (dated [D] amendment, audit section 7)</td><td>{ab}</td><td>{aa}</td></tr>")
-    return ("<table><thead><tr><th>evidence category</th><th>v1 pass</th><th>v2 pass</th></tr></thead><tbody>" + "".join(rows)
-            + "</tbody></table>"), ia
+        cells = []
+        for rs, f in cols:
+            sel = [r for r in rs if f(r) == key]
+            cells.append(f"<td>{sum(r['pass'] for r in sel)} / {len(sel)}</td>")
+        rows.append(f"<tr><td>{html.escape(label)}</td>{''.join(cells)}</tr>")
+    amended = [sum(1 for r in rs if r["pass"] and r.get("amended_rule_dependent")) for rs, _ in cols]
+    rows.append("<tr><td>passing checks that pass only under the amended T15/T16 rules (dated [D] amendment A1, audit section 7)</td>"
+                + "".join(f"<td>{n}</td>" for n in amended) + "</tr>")
+    rows.append("<tr><td>all checks</td>" + "".join(f"<td>{sum(r['pass'] for r in rs)} / {len(rs)}</td>" for rs, _ in cols) + "</tr>")
+    head = "<th>v1 pass</th>" + ("<th>v2 previous round (a3e1ce0, review F2 tags)</th>" if previous else "") + "<th>v2 pass (this round)</th>"
+    return ("<table><thead><tr><th>evidence category</th>" + head + "</tr></thead><tbody>" + "".join(rows)
+            + "</tbody></table>"), indep_not_a1[-1], sum(r["pass"] for r in after if r.get("category") == "independent")
+
+
+def s_vs_b_table(after_dir):
+    """Mechanistic S vs B comparison at fixed days (nominal 20 C, PAR 6)."""
+    rows = []
+    for crop, paramset, days in (("tomato", "calypso", (60, 90, 120, 150, 211)), ("maize", "modern_hybrid", (60, 90, 120)),
+                                 ("potato", "bintje", (60, 90, 120, 140)), ("potato", "tps_reference", (60, 100, 150))):
+        sb = {v: load_series(after_dir, crop, paramset, v) for v in "BS"}
+        if not all(sb.values()):
+            continue
+        for d in days:
+            cells = []
+            for v in "BS":
+                s = sb[v]
+                d2 = min(d, len(s["days"]) - 1)
+                m, ag = s["m"], s["agg"]
+                produced = m["dry_biomass_g"][d2] + m["harvest_dry_g"][d2] + m["removed_dry_g"][d2]
+                cells.append(f"<td>{ag['live_leaf_area'][d2]:.3f}</td><td>{produced:.1f}</td>"
+                             f"<td>{ag['fruit_dry'][d2] + m['harvest_dry_g'][d2]:.1f}</td>")
+                if v == "S":
+                    reserve = m.get("nonstructural_reserve_dry_g", [float("nan")] * (d2 + 1))[d2]
+                    sat = m.get("sink_satisfaction", [float("nan")] * (d2 + 1))[d2]
+                    cells.append(f"<td>{reserve:.2f}</td><td>{sat:.2f}</td>")
+            rows.append(f"<tr><td>{crop} {paramset}</td><td>{d}</td>{''.join(cells)}</tr>")
+    return ("<table><thead><tr><th>run</th><th>day</th><th>B live LA (m2)</th><th>B DM produced (g)</th><th>B fruit+harvest (g)</th>"
+            "<th>S live LA (m2)</th><th>S DM produced (g)</th><th>S fruit+harvest (g)</th><th>S free reserve (g)</th>"
+            "<th>S sink satisfaction</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
+
+
+def reserve_table(after):
+    rows = [r for r in after if r.get("value_incl_reserve") is not None and r["value"] is not None
+            and r["value_incl_reserve"] != r["value"]]
+    out = []
+    for r in rows:
+        if r["pass"] == r.get("pass_incl_reserve"):
+            flip = ""
+        else:
+            flip = " (passes incl. reserve)" if r.get("pass_incl_reserve") else " (fails incl. reserve)"
+        out.append(f"<tr><td>{html.escape(r['key'])}</td><td>{r['value']:.4g}</td><td>{r['value_incl_reserve']:.4g}</td>"
+                   f"<td>{html.escape(str(r['window']))}</td><td>{'pass' if r['pass'] else 'fail'}{flip}</td></tr>")
+    return ("<table><thead><tr><th>check</th><th>structural DM (scored)</th><th>incl. free reserve</th><th>window</th>"
+            "<th>status</th></tr></thead><tbody>" + "".join(out) + "</tbody></table>")
 
 
 def benchmark_table(before, after):
@@ -214,22 +286,36 @@ def main() -> int:
     before = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     after = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
     before_dir, after_dir = Path(sys.argv[3]), Path(sys.argv[4])
-    out = Path(sys.argv[5]) if len(sys.argv) > 5 else HERE / "index.html"
+    args = list(sys.argv[1:])
+    previous = None
+    if "--previous" in args:
+        i = args.index("--previous")
+        previous = json.loads(Path(args[i + 1]).read_text(encoding="utf-8"))
+        del args[i:i + 2]
+    out = Path(args[4]) if len(args) > 4 else HERE / "index.html"
     undocumented = [r["key"] for r in after if not r["pass"] and r["key"] not in KNOWN_FAILURES]
-    evidence, independent = evidence_table(before, after)
+    evidence, independent, independent_all = evidence_table(before, after, previous)
     passed_b, passed_a = sum(r["pass"] for r in before), sum(r["pass"] for r in after)
     ratio = {r["key"]: r["value"] for r in after if r["id"] in ("T12dm@d120", "T12la@peak")}
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CropSim baseline plausibility: before / after (track E)</title>
 <style>{CSS}</style></head><body>
 <h1>CropSim baseline F/B/S plausibility: model version 1 vs version 2</h1>
-<p class="note"><b>Headline.</b> {passed_a} of {len(after)} benchmarks pass on version 2 (version 1: {passed_b}), but this is not
-independent agreement: only <b>{independent}</b> passing checks are independent of the model's own parameter sources, of calibration and of the
-amended T15/T16 rules (table 1b). Benchmarks: <code>tests/plausibility</code> (spec: <code>docs/science/BASELINE_MODEL_AUDIT.md</code> section 7).
+<p class="note"><b>Headline.</b> <b>{independent}</b> passing checks on version 2 are independent of the model's own parameter sources, of
+calibration and of the amended T15/T16 rules ({independent_all} independent checks pass in all; table 1b). Counting in-sample and calibrated
+checks too, {passed_a} of {len(after)} pass (version 1: {passed_b}); those extra passes are consistency checks, not independent agreement. Benchmarks: <code>tests/plausibility</code> (spec: <code>docs/science/BASELINE_MODEL_AUDIT.md</code> section 7).
 Version 1 is the frozen legacy model; version 2 is the source/sink reduced-dm S and the thermal-time architecture. The {len(after) - passed_a} remaining
 version 2 failures are documented with a source in <code>tests/plausibility/known_failures.py</code> (strict xfail); documenting a failure
 does not make the value acceptable. Failures without a documented reason: {len(undocumented)}.</p>
 <h2>1. Pass counts</h2>{summary_table(before, after)}
 <h3>1b. By evidence category</h3>{evidence}
+<h3>1c. Standing dry matter including the free non-structural reserve (reporting view, not scored)</h3>
+<p class="note">S keeps unallocated assimilate as a free reserve, bounded at 30% of the leaf dry mass (TOMGRO feedback, tomato-065 p3).
+An oven-dry destructive harvest would include it. Checks are scored on structural dry matter as first committed; the values below show
+the same checks with the reserve added (metric total_dry_matter_g).</p>{reserve_table(after)}
+<h3>1d. S versus B under nominal conditions (20 C, PAR 6 MJ/day)</h3>
+<p class="note">B grows to its template potentials without a carbon budget; S grows each organ at its mapped potential rate times the
+sink satisfaction R = min(1, supply/demand). The free reserve and R explain the differences (docs/REBASELINE_2026-12.md section 3).</p>
+{s_vs_b_table(after_dir)}
 <h2>2. Trajectories (nominal 20 C, PAR 6 MJ/day)</h2>
 <p class="note">Grey = version 1, blue = version 2 reduced-dm (S), orange = version 2 botanical (B); light grey dotted = version 1 B.</p>
 {crop_charts(before_dir, after_dir)}
@@ -243,7 +329,7 @@ ratio at day 120 is too low (documented failure: seed-started crop compounds the
 {light_charts(before_dir, after_dir)}
 <h2>5. All benchmarks</h2>{benchmark_table(before, after)}
 </body></html>"""
-    out.write_text(page, encoding="utf-8")
+    out.write_text(page, encoding="utf-8", newline="\n")
     print(f"wrote {out} ({len(page) // 1024} KiB), independent passing {independent}, undocumented failures {len(undocumented)}")
     return 0
 
