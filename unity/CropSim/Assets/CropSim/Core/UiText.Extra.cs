@@ -10,7 +10,7 @@ namespace CropSim.Core
             Add("MJ/m²/day", "MJ/m²/nap");
             Add(" · water ", " · víz ");
             Add(" · nitrogen ", " · nitrogén ");
-            Add("Observation seed must be a decimal uint64.", "A megfigyelési mag decimális uint64 szám legyen.");
+            Add("Observation seed must be a decimal uint64.", "A megfigyelési véletlenmag decimális uint64 szám legyen.");
             Add("' shows no difference between A and B in ", "' leckében nincs különbség A és B között ebben: ");
             Add("Run A and B to start playback", "Futtassa az A és B futtatást a lejátszáshoz");
             Add("Expected boolean terminal and text stop_reason for run ", "Logikai terminal és szöveges stop_reason szükséges ehhez a futtatáshoz: ");
