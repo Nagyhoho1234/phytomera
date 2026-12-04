@@ -1,0 +1,160 @@
+crop tomato classes ['other', 'stem', 'leaf'] synthetic train early 864 all 2160 test-real clouds 33 (x4 subsets)
+== synth_only seed 0: 864 clouds, 800 steps
+  step 0/800 loss 1.1877 (1s)
+  step 200/800 loss 0.0656 (81s)
+  step 400/800 loss 0.0454 (161s)
+  step 600/800 loss 0.0459 (241s)
+  step 799/800 loss 0.0422 (321s)
+[synth_only seed 0] pheno4d mIoU 0.615 plant-mIoU 0.462 OA 0.840 | wur plant-mIoU 0.485 | synth-test mIoU 0.961
+  step 0/200 loss 0.4171 (0s)
+  step 199/200 loss 0.1530 (81s)
+[synth_ft_n1 seed 0] pheno4d mIoU 0.768 plant-mIoU 0.660 OA 0.939 | wur plant-mIoU 0.301 | synth-test mIoU 0.708
+  step 0/200 loss 0.6616 (0s)
+  step 199/200 loss 0.1599 (81s)
+[synth_ft_n3 seed 0] pheno4d mIoU 0.785 plant-mIoU 0.685 OA 0.943 | wur plant-mIoU 0.268 | synth-test mIoU 0.779
+  step 0/200 loss 0.6913 (0s)
+  step 199/200 loss 0.1358 (80s)
+[synth_ft_n4 seed 0] pheno4d mIoU 0.788 plant-mIoU 0.688 OA 0.944 | wur plant-mIoU 0.249 | synth-test mIoU 0.757
+== synth_all_days seed 0: 2160 clouds, 800 steps
+  step 0/800 loss 1.1582 (0s)
+  step 200/800 loss 0.1095 (81s)
+  step 400/800 loss 0.0774 (161s)
+  step 600/800 loss 0.0858 (242s)
+  step 799/800 loss 0.0531 (322s)
+[synth_all_days seed 0] pheno4d mIoU 0.634 plant-mIoU 0.488 OA 0.849 | wur plant-mIoU 0.444 | synth-test mIoU 0.957
+== real_only_n1 seed 0: plants [1]
+  step 0/400 loss 1.1724 (0s)
+  step 200/400 loss 0.1017 (80s)
+  step 399/400 loss 0.0995 (159s)
+[real_only_n1 seed 0] pheno4d mIoU 0.824 plant-mIoU 0.740 OA 0.958 | wur plant-mIoU 0.374 | synth-test mIoU 0.581
+== real_only_n3 seed 0: plants [1, 2, 3]
+  step 0/400 loss 1.1557 (0s)
+  step 200/400 loss 0.1220 (80s)
+  step 399/400 loss 0.1088 (159s)
+[real_only_n3 seed 0] pheno4d mIoU 0.858 plant-mIoU 0.791 OA 0.967 | wur plant-mIoU 0.366 | synth-test mIoU 0.595
+== real_only_n4 seed 0: plants [1, 2, 3, 4]
+  step 0/400 loss 1.1547 (0s)
+  step 200/400 loss 0.1430 (80s)
+  step 399/400 loss 0.1133 (159s)
+[real_only_n4 seed 0] pheno4d mIoU 0.869 plant-mIoU 0.806 OA 0.970 | wur plant-mIoU 0.427 | synth-test mIoU 0.633
+== synth_only seed 1: 864 clouds, 800 steps
+  step 0/800 loss 1.1466 (0s)
+  step 200/800 loss 0.0472 (80s)
+  step 400/800 loss 0.0466 (160s)
+  step 600/800 loss 0.0370 (240s)
+  step 799/800 loss 0.0480 (318s)
+[synth_only seed 1] pheno4d mIoU 0.627 plant-mIoU 0.477 OA 0.850 | wur plant-mIoU 0.462 | synth-test mIoU 0.963
+  step 0/200 loss 0.6952 (0s)
+  step 199/200 loss 0.1195 (80s)
+[synth_ft_n1 seed 1] pheno4d mIoU 0.752 plant-mIoU 0.639 OA 0.933 | wur plant-mIoU 0.204 | synth-test mIoU 0.657
+  step 0/200 loss 0.6019 (0s)
+  step 199/200 loss 0.1564 (80s)
+[synth_ft_n3 seed 1] pheno4d mIoU 0.775 plant-mIoU 0.668 OA 0.939 | wur plant-mIoU 0.238 | synth-test mIoU 0.821
+  step 0/200 loss 0.7150 (0s)
+  step 199/200 loss 0.1697 (81s)
+[synth_ft_n4 seed 1] pheno4d mIoU 0.775 plant-mIoU 0.668 OA 0.941 | wur plant-mIoU 0.429 | synth-test mIoU 0.813
+== synth_all_days seed 1: 2160 clouds, 800 steps
+  step 0/800 loss 1.1282 (0s)
+  step 200/800 loss 0.0935 (80s)
+  step 400/800 loss 0.0619 (159s)
+  step 600/800 loss 0.0671 (238s)
+  step 799/800 loss 0.0717 (317s)
+[synth_all_days seed 1] pheno4d mIoU 0.595 plant-mIoU 0.430 OA 0.822 | wur plant-mIoU 0.358 | synth-test mIoU 0.951
+== real_only_n1 seed 1: plants [2]
+  step 0/400 loss 1.0089 (0s)
+  step 200/400 loss 0.1175 (80s)
+  step 399/400 loss 0.0726 (158s)
+[real_only_n1 seed 1] pheno4d mIoU 0.837 plant-mIoU 0.762 OA 0.962 | wur plant-mIoU 0.406 | synth-test mIoU 0.605
+== real_only_n3 seed 1: plants [2, 3, 4]
+  step 0/400 loss 1.0244 (0s)
+  step 200/400 loss 0.1055 (80s)
+  step 399/400 loss 0.1093 (158s)
+[real_only_n3 seed 1] pheno4d mIoU 0.870 plant-mIoU 0.809 OA 0.970 | wur plant-mIoU 0.331 | synth-test mIoU 0.616
+== real_only_n4 seed 1: plants [1, 2, 3, 4]
+  step 0/400 loss 1.0604 (0s)
+  step 200/400 loss 0.1226 (80s)
+  step 399/400 loss 0.1086 (159s)
+[real_only_n4 seed 1] pheno4d mIoU 0.863 plant-mIoU 0.798 OA 0.968 | wur plant-mIoU 0.410 | synth-test mIoU 0.626
+== synth_only seed 2: 864 clouds, 800 steps
+  step 0/800 loss 1.1659 (0s)
+  step 200/800 loss 0.0460 (80s)
+  step 400/800 loss 0.0419 (159s)
+  step 600/800 loss 0.0342 (239s)
+  step 799/800 loss 0.0454 (318s)
+[synth_only seed 2] pheno4d mIoU 0.598 plant-mIoU 0.433 OA 0.827 | wur plant-mIoU 0.449 | synth-test mIoU 0.964
+  step 0/200 loss 0.8040 (0s)
+  step 199/200 loss 0.1432 (80s)
+[synth_ft_n1 seed 2] pheno4d mIoU 0.766 plant-mIoU 0.661 OA 0.933 | wur plant-mIoU 0.190 | synth-test mIoU 0.839
+  step 0/200 loss 0.6545 (0s)
+  step 199/200 loss 0.1157 (79s)
+[synth_ft_n3 seed 2] pheno4d mIoU 0.783 plant-mIoU 0.680 OA 0.943 | wur plant-mIoU 0.244 | synth-test mIoU 0.782
+  step 0/200 loss 0.5844 (0s)
+  step 199/200 loss 0.2437 (79s)
+[synth_ft_n4 seed 2] pheno4d mIoU 0.775 plant-mIoU 0.667 OA 0.941 | wur plant-mIoU 0.236 | synth-test mIoU 0.768
+== synth_all_days seed 2: 2160 clouds, 800 steps
+  step 0/800 loss 1.1451 (0s)
+  step 200/800 loss 0.1023 (80s)
+  step 400/800 loss 0.0518 (159s)
+  step 600/800 loss 0.0708 (238s)
+  step 799/800 loss 0.0706 (317s)
+[synth_all_days seed 2] pheno4d mIoU 0.618 plant-mIoU 0.464 OA 0.840 | wur plant-mIoU 0.360 | synth-test mIoU 0.957
+== real_only_n1 seed 2: plants [3]
+  step 0/400 loss 1.1932 (0s)
+  step 200/400 loss 0.0922 (80s)
+  step 399/400 loss 0.0823 (159s)
+[real_only_n1 seed 2] pheno4d mIoU 0.856 plant-mIoU 0.792 OA 0.963 | wur plant-mIoU 0.335 | synth-test mIoU 0.702
+== real_only_n3 seed 2: plants [3, 4, 1]
+  step 0/400 loss 1.1378 (0s)
+  step 200/400 loss 0.1620 (80s)
+  step 399/400 loss 0.1073 (159s)
+[real_only_n3 seed 2] pheno4d mIoU 0.879 plant-mIoU 0.822 OA 0.973 | wur plant-mIoU 0.459 | synth-test mIoU 0.644
+== real_only_n4 seed 2: plants [1, 2, 3, 4]
+  step 0/400 loss 1.1539 (0s)
+  step 200/400 loss 0.1074 (80s)
+  step 399/400 loss 0.1053 (159s)
+[real_only_n4 seed 2] pheno4d mIoU 0.870 plant-mIoU 0.808 OA 0.971 | wur plant-mIoU 0.375 | synth-test mIoU 0.617
+done
+crop tomato classes ['other', 'stem', 'leaf'] synthetic train early 864 all 2160 test-real clouds 33 (x4 subsets)
+== synth_only seed 0: 864 clouds, 800 steps
+  step 0/800 loss 1.1877 (1s)
+  step 200/800 loss 0.0686 (80s)
+  step 400/800 loss 0.0465 (159s)
+  step 600/800 loss 0.0458 (242s)
+  step 799/800 loss 0.0427 (325s)
+  step 0/400 loss 0.4428 (0s)
+  step 200/400 loss 0.1207 (83s)
+  step 399/400 loss 0.1162 (165s)
+[synth_fteq_n1 seed 0] pheno4d mIoU 0.817 plant-mIoU 0.731 OA 0.955 | wur plant-mIoU 0.444 | synth-test mIoU 0.634
+  step 0/400 loss 0.7142 (0s)
+  step 200/400 loss 0.1086 (83s)
+  step 399/400 loss 0.1000 (165s)
+[synth_fteq_n3 seed 0] pheno4d mIoU 0.865 plant-mIoU 0.802 OA 0.969 | wur plant-mIoU 0.303 | synth-test mIoU 0.634
+== synth_only seed 1: 864 clouds, 800 steps
+  step 0/800 loss 1.1466 (0s)
+  step 200/800 loss 0.0485 (84s)
+  step 400/800 loss 0.0478 (167s)
+  step 600/800 loss 0.0368 (250s)
+  step 799/800 loss 0.0485 (333s)
+  step 0/400 loss 0.5893 (0s)
+  step 200/400 loss 0.0659 (84s)
+  step 399/400 loss 0.0815 (168s)
+[synth_fteq_n1 seed 1] pheno4d mIoU 0.832 plant-mIoU 0.755 OA 0.958 | wur plant-mIoU 0.223 | synth-test mIoU 0.637
+  step 0/400 loss 0.7078 (0s)
+  step 200/400 loss 0.1131 (84s)
+  step 399/400 loss 0.0815 (168s)
+[synth_fteq_n3 seed 1] pheno4d mIoU 0.869 plant-mIoU 0.807 OA 0.969 | wur plant-mIoU 0.259 | synth-test mIoU 0.703
+== synth_only seed 2: 864 clouds, 800 steps
+  step 0/800 loss 1.1659 (0s)
+  step 200/800 loss 0.0446 (84s)
+  step 400/800 loss 0.0409 (167s)
+  step 600/800 loss 0.0342 (250s)
+  step 799/800 loss 0.0445 (330s)
+  step 0/400 loss 0.7278 (0s)
+  step 200/400 loss 0.0726 (81s)
+  step 399/400 loss 0.0700 (161s)
+[synth_fteq_n1 seed 2] pheno4d mIoU 0.868 plant-mIoU 0.811 OA 0.967 | wur plant-mIoU 0.323 | synth-test mIoU 0.785
+  step 0/400 loss 0.4933 (0s)
+  step 200/400 loss 0.0819 (80s)
+  step 399/400 loss 0.1072 (160s)
+[synth_fteq_n3 seed 2] pheno4d mIoU 0.875 plant-mIoU 0.816 OA 0.971 | wur plant-mIoU 0.255 | synth-test mIoU 0.586
+done
