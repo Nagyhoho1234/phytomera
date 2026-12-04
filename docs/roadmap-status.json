@@ -1,6 +1,6 @@
 {
     "title":  "CropSim 1.0 roadmap",
-    "updated_at":  "2026-12-04T02:30:00+01:00",
+    "updated_at":  "2026-12-04T09:00:00+01:00",
     "source_revision":  "Product plan 1.0 (tracks A-E)",
     "overview":  "CropSim 1.0 is tracked as four parallel tracks (A synthetic LiDAR dataset, B the app, C yield model Y, D methods paper) with four acceptance demos. The earlier Wave 0-5 engineering record, Wave 4 task cards and scientific holds are preserved below under Engineering history.",
     "product":  {
@@ -49,7 +49,9 @@
                         "title": "Scanner realism",
                         "status": "accepted",
                         "accept": "Multi-view TLS plus laser-triangulation profile matching the Pheno4D sensor, with noise, dropout, density and mixed-pixel models from the sensing corpus.",
-                        "depends_on": ["A1"],
+                        "depends_on": [
+                            "A1"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -63,7 +65,10 @@
                         "title": "Realism check vs Pheno4D and TomatoWUR",
                         "status": "accepted",
                         "accept": "Domain-gap report page: point density, organ size and per-day trait distributions against the two real datasets.",
-                        "depends_on": ["A1", "A2"],
+                        "depends_on": [
+                            "A1",
+                            "A2"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -81,7 +86,9 @@
                         "title": "Sim-to-real baseline",
                         "status": "accepted",
                         "accept": "Accepted 2026-12-04 as v1 baseline + diagnosis (synthetic pretraining no gain in-domain; label mismatch petiole/rachis, tomato 3.4x too tall, sparse clouds; synth-only beats real-only on TomatoWUR +0.061). Segmenter trained on synthetic only and synthetic plus few real, tested on real Pheno4D; headline number reported.",
-                        "depends_on": ["A3"],
+                        "depends_on": [
+                            "A3"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -89,18 +96,39 @@
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
                             }
                         ]
-                    }
-                    ,{
+                    },
+                    {
                         "id": "A5",
                         "title": "Sim-to-real v2: label parity, matched scanner, v2 plants, pre-debugged training",
                         "status": "active",
-                        "accept": "Preflight + smoke pass; dataset v2 passes D1-D5 (or failures reported with cause); revised matrix runs end-to-end within budget (~1.2 h GPU); report with paired statistics. WPs: A5.0 harness, A5.1 labels, A5.4 gap metrics, A5.2+A5.3 part labels + scanner realism (running); A5.6 dataset v2 and A5.7 matrix after E4.",
-                        "depends_on": ["A4", "E4"],
-                        "blockers": [],
+                        "accept": "Dataset v3 built with the v2 models (interim; v2 archived). Codex Astra review fixes for training, harness and dataset are on fix branches under integration. Pheno4D/TomatoWUR now a previously examined benchmark (10 looks logged); HR3D external cohort sealed, opened once at final v4 evaluation. Next: dataset v4 once integration is accepted, then pre-registered v4 pilot + 70-row matrix (plan §12, ~13 h GPU) and events 11/12.",
+                        "depends_on": [
+                            "A4",
+                            "E4"
+                        ],
+                        "blockers": [
+                            {
+                                "kind": "technical",
+                                "text": "Dataset v4 waits for the integration merge (v2.3 geometry, v2.4 temperature, core/dataset fixes) and its independent review.",
+                                "since": "2026-12-04T09:00:00+01:00"
+                            }
+                        ],
                         "links": [
                             {
                                 "label": "Track A improvement plan",
                                 "href": "TRACK_A_IMPROVEMENT_PLAN.md"
+                            },
+                            {
+                                "label": "Dataset v2 gap diagnosis",
+                                "href": "dataset/DATASET_V2_GAP_DIAGNOSIS.md"
+                            },
+                            {
+                                "label": "External cohort seal",
+                                "href": "dataset/EXTERNAL_COHORT_SEAL.md"
+                            },
+                            {
+                                "label": "External eval driver spec",
+                                "href": "dataset/EXTERNAL_EVAL_DRIVER_SPEC.md"
                             }
                         ]
                     }
@@ -140,7 +168,9 @@
                         "title": "Guided lessons",
                         "status": "accepted",
                         "accept": "6-8 preset contrasts (temperature, light, water/N, pruning/topping, determinate vs indeterminate, crop comparison) with explanation panel and fixed camera paths.",
-                        "depends_on": ["B1"],
+                        "depends_on": [
+                            "B1"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -158,7 +188,10 @@
                         "title": "Presentation",
                         "status": "accepted",
                         "accept": "Yield and fruit panel (from Y), complete HU translation, one-click sci-fi video per lesson, advanced controls behind Expert.",
-                        "depends_on": ["B2", "C3"],
+                        "depends_on": [
+                            "B2",
+                            "C3"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -172,12 +205,41 @@
                         "title": "Release",
                         "status": "accepted",
                         "accept": "Single ZIP/installer, first-run welcome, acceptance gate G1 automated in batch mode.",
-                        "depends_on": ["B3"],
+                        "depends_on": [
+                            "B3"
+                        ],
                         "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "B5",
+                        "title": "Release 1.0.1: licence and privacy fixes",
+                        "status": "active",
+                        "accept": "rc3 built (CropSim-1.0.1-win64-rc3.zip): full EUPL/third-party/FFmpeg notices, no PDB or private paths, safe installer (marker-checked uninstall), D3D12Core dropped. Accept: final ZIP verified, v1.0.0 asset removed and replaced, Zenodo version bumped; Git history scrubbed of account name and local paths after all branches merge.",
+                        "depends_on": [
+                            "B4"
+                        ],
+                        "blockers": [
+                            {
+                                "kind": "user",
+                                "text": "Publishing 1.0.1 needs the user's go-ahead.",
+                                "since": "2026-12-04T09:00:00+01:00"
+                            },
+                            {
+                                "kind": "technical",
+                                "text": "History rewrite runs only after the integration branch merges.",
+                                "since": "2026-12-04T09:00:00+01:00"
+                            }
+                        ],
+                        "links": [
+                            {
+                                "label": "Release 1.0.0 notes",
+                                "href": "RELEASE_1.0.0.md"
                             }
                         ]
                     }
@@ -216,10 +278,18 @@
                     {
                         "id": "C2",
                         "title": "Y for tomato, weather-driven",
-                        "status": "accepted",
+                        "status": "active",
                         "accept": "Daily step with temperature, radiation and CO2 forcing; published curves reproduced within stated tolerance.",
-                        "depends_on": ["C1"],
-                        "blockers": [],
+                        "depends_on": [
+                            "C1"
+                        ],
+                        "blockers": [
+                            {
+                                "kind": "technical",
+                                "text": "Codex review: only 17/24 published reproduction points are within the stated tolerance; acceptance needs the misses fixed or the tolerance claim restated.",
+                                "since": "2026-12-04T09:00:00+01:00"
+                            }
+                        ],
                         "links": [
                             {
                                 "label": "Y reproduction report",
@@ -236,7 +306,9 @@
                         "title": "Y coupled to architecture",
                         "status": "accepted",
                         "accept": "Y supplies daily partitioning and fruit growth; truss and fruit sizes in the 3D view follow it, flower/yield anchors preserved.",
-                        "depends_on": ["C2"],
+                        "depends_on": [
+                            "C2"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -258,7 +330,9 @@
                         "title": "Calibration and scenario library",
                         "status": "accepted",
                         "accept": "Calibrate on part of the public tomato data, report held-out error; real-weather scenarios; potato/maize Y after tomato.",
-                        "depends_on": ["C3"],
+                        "depends_on": [
+                            "C3"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -289,13 +363,20 @@
                         "id": "C6",
                         "title": "Potato and maize Y implemented, verified and coupled",
                         "status": "active",
-                        "accept": "WOFOST 7.2 (C5 memo). C6a done: WOFOST 24/24 PCSE cases. Calibration merged 2026-12-04 after independent review: watered held-out transfers (Hungary +1.8%/19.7%), rainfed fails on generic soils (open: site soils); only default-set held-out errors are untouched. C6b coupling running. Published simulations reproduced within tolerance; held-out field error reported; coupled to v2 architectures with anchors preserved; Hungarian field scenarios.",
-                        "depends_on": ["C5", "E4"],
+                        "accept": "WOFOST 7.2: 24/24 PCSE cases. Calibration merged after review. The 'rainfed' WLP cases were actually irrigated: irrigation input added, DROPS/Welcker relabelled managed deficit, potato parser fixed, station ET0 used (yield-fix branch, under integration). Remaining: per-regime held-out errors reported after re-run; potato refit hit a parameter bound (not adopted, pending review); C6b coupling to v2 architectures with anchors preserved.",
+                        "depends_on": [
+                            "C5",
+                            "E4"
+                        ],
                         "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            },
+                            {
+                                "label": "WLP rainfed diagnosis",
+                                "href": "science/WLP_RAINFED_DIAGNOSIS.md"
                             }
                         ]
                     }
@@ -336,9 +417,20 @@
                         "id": "D2",
                         "title": "Reproducible figures and tables",
                         "status": "active",
-                        "accept": "Figures/tables generated by scripts from A3/A4 and C2/C4 outputs.",
-                        "depends_on": ["A3", "A4", "C2", "C4"],
-                        "blockers": [],
+                        "accept": "Manuscript re-framed (ILA headline replaces the withdrawn 108/136). Figures and numbers regenerate with make_all --regen once integration, v4 matrix and C2/C6 results are final; placeholders pending.",
+                        "depends_on": [
+                            "A3",
+                            "A4",
+                            "C2",
+                            "C4"
+                        ],
+                        "blockers": [
+                            {
+                                "kind": "technical",
+                                "text": "Final numbers depend on integration review, dataset v4 matrix and C2/C6 re-runs.",
+                                "since": "2026-12-04T09:00:00+01:00"
+                            }
+                        ],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
@@ -351,7 +443,9 @@
                         "title": "Full draft and submission package",
                         "status": "planned",
                         "accept": "Licence decided 2026-12-04: code Apache-2.0, dataset/docs CC BY 4.0 (DROPS-derived files CC BY-SA). Draft passes citation, placeholder and statistics gates; all numbers traceable to artifacts.",
-                        "depends_on": ["D2"],
+                        "depends_on": [
+                            "D2"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -393,7 +487,9 @@
                         "title": "Reduced dry-matter model S v2",
                         "status": "accepted",
                         "accept": "Gradual seed-reserve release, no double respiration, sink-strength allocation, source-dependent fruit set, carbon-driven leaf area; v1 kept for old runs; benchmarks pass for S.",
-                        "depends_on": ["E1"],
+                        "depends_on": [
+                            "E1"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -407,7 +503,9 @@
                         "title": "Architecture growth fixes",
                         "status": "accepted",
                         "accept": "Gradual internode/stem/root elongation, first-leaf delay, potato multi-stem height, thermal-time leaf lifespan; seedling trajectory within benchmark; anchors preserved.",
-                        "depends_on": ["E1"],
+                        "depends_on": [
+                            "E1"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -421,7 +519,10 @@
                         "title": "Deliberate re-baseline",
                         "status": "accepted",
                         "accept": "New golden hashes recorded with a change log; dataset, lessons and app packages regenerated from the fixed models; W4 kernels unchanged.",
-                        "depends_on": ["E2", "E3"],
+                        "depends_on": [
+                            "E2",
+                            "E3"
+                        ],
                         "blockers": [],
                         "links": [
                             {
@@ -435,12 +536,49 @@
                         "title": "Reconcile Y leaf area with displayed architecture",
                         "status": "planned",
                         "accept": "Leaf area drawn on the 3D plant agrees with the yield model LAI per plant within a stated tolerance, without moving anchors; app note removed.",
-                        "depends_on": ["E4", "C3"],
+                        "depends_on": [
+                            "E4",
+                            "C3"
+                        ],
                         "blockers": [],
                         "links": [
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "E6",
+                        "title": "Model upgrades v2.1-v2.4 with independent literature agreement (ILA)",
+                        "status": "active",
+                        "accept": "v2.1 N4 and v2.2 seedling merged. v2.3 geometry (hypocotyl, >=5 cm leaf count, maize rank-dependent blade extension, stem-height definition) and v2.4 TOMGRO temperature-dependent SLA are on branches under integration with core/CLI/C-API fixes. Plausibility headline is ILA from tests/plausibility/evidence_manifest.yaml; regression total reported separately; 70 provenance offenders allow-listed under a non-growing ceiling. Accept: integration merged with goldens, tests, ILA, PCSE and probe passing; ILA drop (15/30 on v2.3/v2.4 base vs ~27/34 on main) explained; one independent Opus review passes.",
+                        "depends_on": [
+                            "E4"
+                        ],
+                        "blockers": [
+                            {
+                                "kind": "technical",
+                                "text": "ILA discrepancy between the integration base and main must be explained before merge.",
+                                "since": "2026-12-04T09:00:00+01:00"
+                            }
+                        ],
+                        "links": [
+                            {
+                                "label": "Plausibility evidence review",
+                                "href": "science/PLAUSIBILITY_EVIDENCE_REVIEW.md"
+                            },
+                            {
+                                "label": "v2.2 seedling design",
+                                "href": "science/V2_2_SEEDLING_DESIGN.md"
+                            },
+                            {
+                                "label": "v2.4 temperature design",
+                                "href": "science/V2_4_TEMPERATURE_RESPONSE_DESIGN.md"
+                            },
+                            {
+                                "label": "Hypocotyl sources",
+                                "href": "science/HYPOCOTYL_SOURCES.md"
                             }
                         ]
                     }
@@ -453,7 +591,11 @@
                 "title": "App demo",
                 "status": "accepted",
                 "accept": "PASSED 2026-12-04 on CropSim-1.0.0-win64.zip (SHA-256 8291e58f..., docs/RELEASE_1.0.0.md): tomato Y+B spring 6244 g vs cooler 4052 g/plant, HU DOCX + video; maize/potato single B runs (their Y coupling is C6b). Unzip, launch, pick tomato, scenario \"greenhouse spring\", model Y+B, run to season end, see trusses/fruit and cumulative yield, compare with a cooler scenario, export HU DOCX and video; same for maize and potato; unattended in -batchmode.",
-                "depends_on": ["B4", "C3", "E4"],
+                "depends_on": [
+                    "B4",
+                    "C3",
+                    "E4"
+                ],
                 "blockers": [],
                 "links": [
                     {
@@ -467,7 +609,10 @@
                 "title": "Dataset",
                 "status": "planned",
                 "accept": "cropsim dataset examples/dataset/v1.json produces the published dataset; the domain-gap and sim-to-real report reproduces.",
-                "depends_on": ["A5", "E4"],
+                "depends_on": [
+                    "A5",
+                    "E4"
+                ],
                 "blockers": [],
                 "links": [
                     {
@@ -479,10 +624,19 @@
             {
                 "id": "G3",
                 "title": "Yield",
-                "status": "accepted",
+                "status": "active",
                 "accept": "Y reproduces the chosen published simulation results; held-out public-data error is reported, not hidden.",
-                "depends_on": ["C2", "C4"],
-                "blockers": [],
+                "depends_on": [
+                    "C2",
+                    "C4"
+                ],
+                "blockers": [
+                    {
+                        "kind": "technical",
+                        "text": "Reopened with C2 (17/24 within tolerance).",
+                        "since": "2026-12-04T09:00:00+01:00"
+                    }
+                ],
                 "links": [
                     {
                         "label": "Product plan: acceptance",
@@ -495,7 +649,9 @@
                 "title": "Paper",
                 "status": "planned",
                 "accept": "Submission-ready manuscript referencing the D2 and D3 artifacts.",
-                "depends_on": ["D3"],
+                "depends_on": [
+                    "D3"
+                ],
                 "blockers": [],
                 "links": [
                     {
@@ -583,11 +739,12 @@
         "maintenance": "Update this roadmap when a work package or wave passes its acceptance gate, and when a reviewed component materially changes the integration picture. Record the evidence scope and tested revision in the status data, then regenerate this page."
     },
     "current_wave":  "wave-4",
-    "current_summary":  "W4-89–96 are planned and unstarted. Agent A plans an opt-in single-fruit Unity lab and the joint Windows Research package. Agent B plans the prescribed-architecture lab. The roadmap has 71 accepted, 13 held and 12 planned subtasks. W4-81–88 remain accepted for authored numerical verification and prescribed replay.",
+    "current_summary":  "Integration branch is merging the Codex Astra review fixes (core, harness, dataset, yield, C-API, CLI) with v2.3 geometry and v2.4 temperature. After one independent review it goes to main; then the Git history privacy rewrite, release 1.0.1, dataset v4 and the pre-registered v4 matrix. C2/G3 reopened (17/24 within tolerance).",
     "current_gates":  [
-                          "Admit the shared host and private runtime under W4-89 while W4-93 independently admits the topology adapter and view. Start lab implementation only as each named prerequisite passes.",
-                          "Stage both labs together. Agent B independently verifies the private module and the actual Architecture Lab in A’s packaged candidate at W4-96 before A closes the joint W4-92 release gate.",
-                          "Retain the whole-plant producer 93eee1d and accepted Research and rollback packages. All 23 empirical cohorts remain exposed. Existing scientific holds retain their named admission requirements."
+                          "Integration: goldens, tests, ILA, PCSE and probe pass; ILA discrepancy explained; independent Opus review accepts (E6).",
+                          "Post-merge: history rewrite (account name, paths), then release 1.0.1 on user go-ahead (B5).",
+                          "Dataset v4 -> v4 pilot, matrix and events 11/12; HR3D opened once at final evaluation (A5, G2).",
+                          "C2 tolerance misses resolved; C6 per-regime held-out errors; paper numbers regenerated (D2)."
                       ],
     "delivery":  "Unity is the desktop application, rendering, playback and interaction layer. Native C++ owns biology and committed daily states. GroIMP and published model code serve as reference evidence for interpretation and native validation; they do not replace the production stack.",
     "coordination":  [
@@ -1475,6 +1632,11 @@
                                ]
                  },
     "milestones":  [
+                       {
+                           "date":  "2026-12-04 09:00 +01:00",
+                           "title":  "Codex reviews, v2.2 merged, integration under way",
+                           "summary":  "Twelve Codex Astra adversarial reviews; fixes on branches now being integrated with v2.3/v2.4. 108/136 headline withdrawn for ILA; HR3D sealed; rainfed cases shown irrigated; release 1.0.1 rc3 built; C2/G3 reopened."
+                       },
                        {
                            "date":  "2026-12-03 07:58 +01:00",
                            "title":  "3D plant and contrast corrected; depth4 campaign accepted",
