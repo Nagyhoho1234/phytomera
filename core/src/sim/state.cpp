@@ -70,8 +70,9 @@ Json Simulation::snapshot(int day) const {
   for (const auto& o : d.organs) {
     height = std::max(height, std::max(o.a.z, o.b.z));
     counts[o.type] = counts.value(o.type, 0) + 1;
-    if (o.type == "leaf" && !o.removed) area += o.area;
-    organs.push_back({{"id", o.id},
+    // Model version 2 reports the intercepting canopy: cotyledons count (the S source already uses them).
+    if ((o.type == "leaf" || (model_version_ >= 2 && o.type == "cotyledon")) && !o.removed) area += o.area;
+    Json organ = {{"id", o.id},
                       {"parent", o.parent},
                       {"type", o.type},
                       {"birth_day", o.birth},
@@ -88,7 +89,13 @@ Json Simulation::snapshot(int day) const {
                       {"reproductive_started", o.reproductive_started},
                       {"maturity", o.maturity},
                       {"harvested", o.harvested},
-                      {"removed", o.removed}});
+                      {"removed", o.removed}};
+    if (model_version_ >= 2) {
+      organ["thermal_age"] = o.thermal_age;
+      organ["elongation"] = o.elongation;
+      organ["potential_area_m2"] = o.potential_area;
+    }
+    organs.push_back(std::move(organ));
   }
   Json frame = {{"day", d.day},
           {"crop", crop_},
@@ -141,6 +148,12 @@ Json Simulation::snapshot(int day) const {
           {"events", d.events},
           {"organs", organs},
           {"simulated_data", true}};
+  if (model_version_ >= 2) {  // version 2 adds fields only; version 1 frames keep their exact layout
+    frame["model_version"] = model_version_;
+    frame["metrics"]["seed_pool_dry_g"] = d.seed_pool_dry_g;
+    frame["metrics"]["sink_satisfaction"] = d.sink_satisfaction;
+    frame["metrics"]["leaf_thermal_time_degC_day"] = d.leaf_thermal_time;
+  }
   if (!d.yield.is_null()) {  // yield-coupled runs only (track C3); other runs keep their exact frame layout
     frame["yield"] = d.yield;
     if (d.yield.contains("metrics"))
@@ -237,6 +250,10 @@ Simulation Simulation::from_bundle(const Json& bundle) {
     d.respired_dry_g = m.at("respired_dry_g");
     d.reserve_dry_g = m.at("reserve_dry_g");
     d.removed_dry_g = m.at("removed_dry_g");
+    if (s.model_version_ >= 2) {
+      d.seed_pool_dry_g = m.at("seed_pool_dry_g");
+      d.sink_satisfaction = m.at("sink_satisfaction");
+    }
     d.carbon_g = d.assimilated_dry_g;
     d.events = frame.at("events");
     if (frame.contains("yield")) d.yield = frame.at("yield");
@@ -272,6 +289,11 @@ Simulation Simulation::from_bundle(const Json& bundle) {
       o.growth = j.at("growth");
       o.development_age = j.at("development_age");
       o.reproductive_started = j.at("reproductive_started");
+      if (s.model_version_ >= 2) {
+        o.thermal_age = j.at("thermal_age");
+        o.elongation = j.at("elongation");
+        o.potential_area = j.at("potential_area_m2");
+      }
       d.organs.push_back(o);
     }
     const auto bytes = committed_day_bytes(d);

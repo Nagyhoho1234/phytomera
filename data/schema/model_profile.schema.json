@@ -1,46 +1,52 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://cropsim.invalid/schema/model_profile.schema.json",
-  "title": "Single-plant curated model profile reference, v1 candidate",
+  "title": "Single-plant curated model profile reference (version 1 frozen baseline, version 2 plausibility-fixed)",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "version"],
   "properties": {
     "id": { "enum": ["fractal-anchored", "botanical", "reduced-dm", "yield-vanthoor", "yield-vanthoor-botanical", "yield-vanthoor-fractal"] },
-    "version": { "type": "integer", "const": 1 }
+    "version": { "type": "integer", "enum": [1, 2] }
   },
   "x-cropsim-profiles": {
     "fractal-anchored": {
+      "versions": [1, 2],
       "variant": "F",
       "crops": ["tomato", "maize", "potato"],
       "architecture": "bounded stochastic dimensions with crop-specific botanical anchors",
       "source": "procedural potential growth"
     },
     "botanical": {
+      "versions": [1, 2],
       "variant": "B",
       "crops": ["tomato", "maize", "potato"],
       "architecture": "crop-specific botanical phytomers and reproductive anchors",
       "source": "procedural potential growth"
     },
     "reduced-dm": {
+      "versions": [1, 2],
       "variant": "S",
       "crops": ["tomato", "maize", "potato"],
       "architecture": "crop-specific botanical phytomers and reproductive anchors",
       "source": "reduced RUE and whole-plant dry-matter allocation"
     },
     "yield-vanthoor": {
+      "versions": [1],
       "variant": "Y",
       "crops": ["tomato"],
       "architecture": "none (standalone stand model per m2 of ground; 3D coupling is track C3)",
       "source": "Vanthoor 2011 carbohydrate-buffer yield model with 50 fruit age classes (M02 Ch. 9)"
     },
     "yield-vanthoor-botanical": {
+      "versions": [1],
       "variant": "B",
       "crops": ["tomato"],
       "architecture": "crop-specific botanical phytomers and reproductive anchors; organ masses follow Y",
       "source": "Vanthoor 2011 yield model Y coupled to the botanical architecture (track C3, run_spec_v2 yield.coupling=architecture)"
     },
     "yield-vanthoor-fractal": {
+      "versions": [1],
       "variant": "F",
       "crops": ["tomato"],
       "architecture": "bounded stochastic dimensions with crop-specific botanical anchors; organ masses follow Y",

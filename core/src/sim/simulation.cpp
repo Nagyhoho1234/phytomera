@@ -94,6 +94,7 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   if (versioned) {
     prepare_versioned_run_spec(spec_);
     versioned_management_ = spec_.at("run_spec_version") == 2;
+    model_version_ = spec_.at("model_profile").at("version").get<int>();
   } else {
     const std::set<std::string> allowed{
         "template", "template_path", "seed",      "variant",      "variants",
@@ -108,6 +109,12 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
   template_ = embedded ? std::move(resolved)
                        : versioned ? read_run_document_v1(path, "/template") : read_document(path);
   if (!embedded) {
+    // Model version 2: crop-specific records of `phenology.simulation_v2` replace their version 1 counterparts
+    // (corrected parameters and new process records). They apply before the parameter set, scenario options and
+    // run-spec overrides so that explicit user choices still win. Version 1 never reads this block.
+    if (model_version_ >= 2 && template_.contains("phenology") && template_["phenology"].contains("simulation_v2"))
+      for (const auto& [key, record] : template_["phenology"]["simulation_v2"].items())
+        template_["phenology"]["simulation"][key] = record;
     if (!spec_.contains("paramset") || spec_["paramset"].get<std::string>().empty())
       spec_["paramset"] =
           text(template_["phenology"].value("simulation", Json::object()), "default_paramset", "");
@@ -302,6 +309,7 @@ Simulation::Simulation(Json spec, Json resolved) : spec_(std::move(spec)) {
     initial.seed_source_dry_g = resolve_parameter("initial_propagule_reserve_dm_g", crop_ == "maize" ? .25 : crop_ == "potato" ? 10 : .003,
                           parameters_);
     initial.reserve_dry_g = initial.seed_source_dry_g;
+    if (model_version_ >= 2) initial.seed_pool_dry_g = initial.seed_source_dry_g;
   }
   days_.push_back(initial);
 }
@@ -360,8 +368,12 @@ void Simulation::step() {
   double stress = std::min(number(env, "water_stress", 1), number(env, "nitrogen_stress", 1));
   const auto scheduled = management_due(draft);
   apply_management_events(draft, scheduled, ManagementPhase::start_of_day);
-  const auto [emerge, count, firstnode] = advance_development(draft, t, stress);
-  realize_resources(draft, env, stress);
+  const auto [emerge, count, firstnode] = model_version_ >= 2 ? advance_development_v2(draft, t, stress)
+                                                              : advance_development(draft, t, stress);
+  if (model_version_ >= 2)
+    realize_resources_v2(draft, env, stress);
+  else
+    realize_resources(draft, env, stress);
   couple_yield(draft);
   apply_management_events(draft, scheduled, ManagementPhase::end_of_day);
   bool harvest =

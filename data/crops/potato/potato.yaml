@@ -259,6 +259,132 @@ phenology:
       - potato-024
       rows:
       - potato-024:p3-5
+  simulation_v2:
+    # Model version 2 (reduced-dm v2 and architecture v2): records here replace same-named `simulation` records for
+    # version 2 runs only. Version 1 never reads this block. Provenance per record; see docs/REBASELINE_2026-12.md.
+    organ_deficit_recovery_per_day:
+      v: 0.25
+      unit: per_day
+      conf: E
+      note: "Fraction of an organ's accumulated growth shortfall (potential minus realized) demanded again each day; a carbon-limited organ keeps expanding later instead of losing the deficit permanently [E]"
+    reserve_pool_max_fraction_of_dry_biomass:
+      v: 0.3
+      unit: g_per_g
+      conf: E
+      note: "Capacity of the free (non-structural) assimilate pool as a fraction of the standing dry mass; production above the capacity is not realized (feedback inhibition of a sink-limited plant) [E]"
+    reserve_pool_min_capacity_g:
+      v: 0.05
+      unit: g
+      conf: E
+      note: "Minimum capacity of the free assimilate pool so that a seedling can bank carbon before its first leaves [E]"
+    stem_to_leaf_sink_ratio:
+      v: 0.3
+      unit: "1"
+      conf: E
+      note: "Stem sink strength as a fraction of the leaf sink; leaf:stem 7:3 of the vegetative dry matter; potato stems are a smaller share, tomato 3:7 lowered [E]"
+    propagule_release_rate_per_day:
+      v: 0.15
+      unit: per_day
+      conf: E
+      note: "Fraction of the mother-tuber reserve supplied per day from emergence on; maize seed rate 0.15 d-1 (maize-009 p4) transferred [E transfer]"
+      src: [maize-009]
+      rows: ["maize-009:p4"]
+    mother_tuber_supply_end_lai:
+      v: 0.75
+      unit: "1"
+      conf: M
+      note: "The mother tuber stops supplying energy at canopy LAI 0.75 (LINTUL-POTATO)"
+      src: [potato-031]
+      rows: ["potato-031:p2"]
+    leaf_decline_days:
+      v: 30
+      unit: d
+      conf: E
+      note: "Duration of the leaf senescence decline after onset; version 1 hard-coded 30 d made explicit (thermal time at 20 degC) [E]"
+    root_sink_fraction_of_aboveground_vegetative:
+      v: 0.2
+      unit: "1"
+      conf: E
+      note: "Root sink as a fraction of aboveground vegetative sink; tomato value 0.15 (tomato-072 p238) raised for potato [E]"
+    internode_length_m:
+      v: 0.02
+      unit: m
+      conf: D
+      note: "Main-stem and branch internode length: 18 main-stem nodes reach 0.36 m inside the mapped main stem 27-45 cm"
+      src: [potato-015, potato-004]
+      rows: ["potato-015:p12", "potato-004:p5"]
+    internode_elongation_klen:
+      v: 0.02
+      unit: per_degC_day
+      conf: E
+      note: "Logistic internode steepness transferred from tomato Merlice (tomato-038 p8) [E transfer]"
+      src: [tomato-038]
+      rows: ["tomato-038:p8"]
+    internode_elongation_tmlen_degC_day:
+      v: 116
+      unit: degC_day
+      conf: E
+      note: "Logistic internode midpoint transferred from tomato Merlice (tomato-038 p8) [E transfer]"
+      src: [tomato-038]
+      rows: ["tomato-038:p8"]
+    main_stem_leaf_count:
+      v: 18
+      unit: count
+      conf: M
+      note: "Leaves on the main stem before it ends in an inflorescence; later leaves are carried by sympodial branches"
+      src: [potato-002]
+      rows: ["potato-002:p8"]
+    sympodial_branch_count:
+      v: 3
+      unit: count
+      conf: D
+      note: "Number of sympodial branches that carry the leaves above the main-stem count [D]"
+    branch_angle_from_vertical_deg:
+      v: 35
+      unit: deg
+      conf: E
+      note: "Branch axis angle from the vertical [E]"
+    root_elongation_degC_day:
+      v: 300
+      unit: degC_day
+      conf: E
+      note: "Thermal duration over which lateral and fractal root segments reach full length [E]"
+    specific_leaf_area_high_light_cm2_g:
+      v: 183
+      unit: cm2_per_g
+      conf: M
+      note: "Bintje green-leaf SLA 183 cm2 g-1 (55 g m-2)"
+      src: [potato-010]
+      rows: ["potato-010:p7"]
+    specific_leaf_area_low_light_cm2_g:
+      v: 270
+      unit: cm2_per_g
+      conf: M
+      note: "LINTUL-POTATO early-canopy SLA 270 cm2 g-1"
+      src: [potato-031]
+      rows: ["potato-031:p3"]
+    light_extinction_coefficient:
+      v: 0.65
+      unit: "1"
+      conf: E
+      note: "Canopy extinction coefficient; no potato value mapped here, the version 1 backend default made an explicit record [E]"
+    ground_area_m2:
+      v: 0.25
+      unit: m2
+      conf: M
+      note: "Ground area per plant at 4 plants m-2"
+      src: [potato-031]
+      rows: ["potato-031:p4"]
+    sla_par_low_mj_m2_day:
+      v: 3
+      unit: "1"
+      conf: E
+      note: "Daily PAR at and below which SLA takes its low-light value (MJ m-2 d-1) [E]"
+    sla_par_high_mj_m2_day:
+      v: 10
+      unit: "1"
+      conf: E
+      note: "Daily PAR at and above which SLA takes its high-light value (MJ m-2 d-1) [E]"
   simulation:
     initial_propagule_reserve_dm_g:
       v: 10
