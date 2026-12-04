@@ -1,0 +1,60 @@
+{
+  "id": "SITE_SOIL_RULE_v1",
+  "fixed_utc_date": "2026-12-04",
+  "status": "FIXED before any new held-out scoring and before any yield was simulated with site soils. Not to be edited after the first scoring look.",
+  "purpose": "Replace the generic medium-texture soil by site-specific soils for rainfed (wlp_fd) C6 field cases and the Hungarian scenario sites. Soil values must not be tuned to yields.",
+  "implementation": "research/yield/wofost/site_soil.py (derivation), fetch_soilgrids.py (data), build_site_soils.py (writes the YAML files)",
+  "precedence": [
+    "1. Dataset soil: where the dataset carries a site soil profile, use it (Raymundo 2018 DSSAT soils: potato rainfed cases keep their existing field/*.yaml soils, label [M-dataset], unchanged).",
+    "2. SoilGrids 2.0 at the trial/scenario site coordinates (rainfed DROPS sites incl. all Hungarian DROPS sites; Debrecen and Martonvasar scenario sites).",
+    "3. No coordinates or no valid pixel: the generic soil is kept and the case is reported separately [E]. This applies to the Welcker 2022 panel (site identities and coordinates are not in the deposit; its 8 water-deficit environments keep the generic soil). Welcker l1/l2 are well-watered PP cases and do not use soil."
+  ],
+  "dataset_metadata_checked": {
+    "DROPS (doi:10.15454/IASSTN)": "11-Info-Study.tab, 12a/12b, 10-Info-ObservedVariable.tab and 0_Data_outline.pdf contain no soil texture, water-holding capacity, rooting depth or initial soil water (only soil-water-potential observations as a stress index). Coordinates only.",
+    "Welcker 2022 (doi:10.15454/KLD0GH)": "No soil texture, water-holding capacity, rooting depth, initial water or site coordinates.",
+    "Raymundo 2018 (doi:10.7910/DVN/4KJ5ME)": "DSSAT soil profiles (SLLL/SDUL/SSAT) for the potato sites: already used. Initial water (ICH2O) is given for a minority of experiments only; not applied, because applying it would change the training fit inputs (potato WLP training cases). Open item."
+  },
+  "soilgrids": {
+    "service": "ISRIC SoilGrids 2.0 REST API, https://rest.isric.org/soilgrids/v2.0/properties/query",
+    "licence": "CC BY 4.0 (ISRIC; Poggio et al. 2021, SOIL 7:217-240, doi:10.5194/soil-7-217-2021)",
+    "properties": ["clay", "sand", "silt", "bdod", "soc", "cfvo"],
+    "statistic": "mean",
+    "layers_cm": ["0-5", "5-15", "15-30", "30-60", "60-100"],
+    "units_after_d_factor": {"clay/sand/silt": "% (mass)", "bdod": "kg dm-3", "soc": "g kg-1", "cfvo": "% (volume)"},
+    "pixel_fallback": "Query the site coordinate (rounded to 4 decimals). If any of clay, sand, silt, soc, cfvo is null in any layer 0-100 cm, query the 8 neighbours at +/- k*0.0025 degrees (k = 1..4, ring by ring); use the per-layer per-property median over the valid pixels of the first ring that has at least one valid pixel. If no ring up to k = 4 is valid, the site is unresolved and keeps the generic soil [E].",
+    "bdod_use": "recorded only: HYPRES class hydraulics do not take bulk density as input"
+  },
+  "texture_class_rules": {
+    "source": "[M] Wosten et al. 1999 Table 3, shared-093 physical p. 7 (clay < 2 um, silt 2-50 um, sand 50-2000 um)",
+    "order_applied": ["clay > 60 -> very_fine", "35 <= clay <= 60 -> fine", "sand < 15 -> medium_fine", "clay < 18 and sand > 65 -> coarse", "otherwise medium"],
+    "organic": "[E] SOC >= 120 g/kg -> HYPRES organic class (one row for both horizons)",
+    "subsoil_rules": "[E] the same rules for subsoil layers (the paper prints subsoil definitions only as horizon counts)",
+    "topsoil_subsoil_boundary_cm": "[E] 30: layers 0-5, 5-15, 15-30 use topsoil rows, deeper layers subsoil rows"
+  },
+  "hydraulics": {
+    "class_parameters": "[M] HYPRES Table 4, shared-093 physical p. 9 (theta_r, theta_s, alpha, n, Ks); values in site_soil.HYPRES",
+    "SM0": "[E] class theta_s",
+    "SMFCF": "[E] van Genuchten theta at h = 100 cm (pF 2.0, WOFOST convention)",
+    "SMW": "[E] van Genuchten theta at h = 15849 cm (pF 4.2, WOFOST convention)",
+    "coarse_fragments": "[E] SM0, SMFCF and SMW of a layer are multiplied by (1 - cfvo/100)",
+    "root_zone_reduction": "[E] thickness-weighted mean of the layer values over 0..RDMSOL cm (layers clipped at RDMSOL)",
+    "K0_SOPE": "[D] Ks cm d-1 (unit assumed, map flag L?): thickness-weighted harmonic mean of topsoil-layer Ks within the root zone; SOPE = K0",
+    "KSUB": "[D] thickness-weighted harmonic mean of subsoil-layer Ks within the root zone",
+    "SMLIM": "[E] = SM0",
+    "CRAIRC, IFUNRN, NOTINF, SSMAX, SSI": "unchanged from the generic soil file (CRAIRC pcse default [E]; the rest [D])"
+  },
+  "rooting_depth": {
+    "RDMSOL": "= the crop's maximum rooting depth RDMCR from the [M-sw] WOFOST crop file (maize 100 cm, potato 50 cm; shared-090 table of WOFOST 5.0 crop data, RDI/RRI/RDMCR rows). Soil limitation to rooting is not available from SoilGrids layers (depth to bedrock not queried) and is assumed not limiting within RDMCR [E]. Dataset metadata give no rooting depth.",
+    "soil_file_per_crop": "one soil YAML per site and crop because RDMSOL and the averaging depth differ"
+  },
+  "initial_water": {
+    "WAV": "[E] (SMFCF - SMW) * RDMSOL cm: the profile is at field capacity when the simulation starts (winter recharge assumption, as in the earlier Hungarian scenario library). No dataset gives initial soil water for the maize sites."
+  },
+  "scoring_protocol": [
+    "1. Commit this rule, site_soil.py and its tests (this commit).",
+    "2. Fetch SoilGrids, derive and commit the soil files.",
+    "3. Rerun the training cases with the frozen fitted parameters; confirm they do not depend on the soil change (maize training cases are all PP; potato training soils are dataset soils and unchanged).",
+    "4. Run the held-out scoring ONCE through the HeldOut guard with the frozen fitted hash, purpose 'post-review soil input change, rule fixed before the look'. No parameter, soil value, rooting depth or water value is adjusted afterwards.",
+    "5. Report old versus new for every group, keeping the with/without-overlap and PP/WLP splits; rerun the Hungarian scenario library (Debrecen, Martonvasar 1986-2025) with site soils."
+  ]
+}
