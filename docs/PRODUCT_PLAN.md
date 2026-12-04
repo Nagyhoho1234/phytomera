@@ -136,8 +136,39 @@ All files, worktrees, packages and receipts stay untouched.
 
 ## 7. Status
 
-Status note, 2026-12-04 (main at 6b688ae; the plan above is unchanged). Source: `docs/roadmap-status.json`.
+Status note, 2026-12-04 evening (main at f06fe79; sections 0 to 6 unchanged; previous version archived in
+`plan_history/PRODUCT_PLAN_2026-12-04_pre-schedule.md`). Source: `docs/roadmap-status.json` plus a branch check.
 
-- **Accepted milestones:** A1 to A4 (dataset sweep, scanner realism, domain-gap check, sim-to-real baseline), B1 to B4 (research mode, lessons, presentation, release 1.0.0), C1 to C5 (yield model choice, tomato Y, coupling, calibration and scenario library, potato and maize model-choice memo), D1 (framing, outline, methods), E1 to E4 (plausibility benchmarks, reduced dry-matter model S v2, architecture growth fixes, re-baseline with version 2 as default), G1 (app demo, `docs/RELEASE_1.0.0.md`) and G3 (yield).
-- **Active work:** A5 (sim-to-real v2: label parity, matched scanner, version 2 plants, pre-debugged matrix; A5.0 to A5.4 merged, dataset v2 and the matrix pending), C6 (potato and maize Y implemented, verified and coupled; the WOFOST 7.2 reproduction C6a passes 24 of 24 PCSE cases, see `examples/yield/wofost/report`), D2 (reproducible paper figures and tables, refreshed for E4, C4, C6a, A4 and A5.4).
-- **Open items:** dataset v2 (A5.6) and the v2 sim-to-real matrix with confidence intervals (A5.7), which also gate the v2 paper results and G2; the v1 domain-gap checks D1 to D5 all fail on the v1 dataset and are the baseline for v2 (`docs/TRACK_A_IMPROVEMENT_PLAN.md`); C6 coupling of potato and maize Y to the architecture; E5 (reconcile Y leaf area with the displayed architecture); 89 documented plausibility failures of version 2 (`tests/plausibility/known_failures.py`); D3 (full draft) and G4 (paper); optional Project 1 physiology items (SP-07) and the held W4 items stay gated by the scientific adoption checks. Project 2 remains preserved and is not a release dependency.
+- **Accepted milestones:** A1 to A4, B1 to B4 (release 1.0.0), C1, C3 to C5, D1, E1 to E4, G1.
+- **Integration:** branch `integ` (0cd9781) holds main plus ten fix branches (core, CLI, C API, plausibility harness,
+  yield, release 1.0.1, v2.3 geometry, v2.4 temperature, training harness with the v4 prerequisites, dataset). An
+  independent Opus review of `integ`, `c2-diag`, `c6-heldout` and `a57-v3` and a Unity EditMode check are running.
+- **Active work:** A5 (dataset v3 interim result, synthetic test only; dataset v4 and the pre-registered 70-row
+  matrix wait for the merge and the history rewrite), B5 (release 1.0.1: rc3 built, needs the final build and the
+  user's go-ahead), C2 and G3 (17/24 within tolerance; diagnosis on `c2-diag` recommends acceptance with restated
+  wording), C6 (C6b coupling merged on main; held-out error by water regime on `c6-heldout`; CHUK 1999 exclusion pending
+  the primary paper), D2, E5 (mostly delivered with C6b; maize leaf-area placement open), E6 (v2.3/v2.4 under review),
+  GSA of the tomato yield model (branch `gsa`).
+- **Open items:** G2 and G4; D3; the H3 ablation now runs on v4 as G-L/G-LD (the separate A5.5 v1-plant caches are
+  superseded); 89 documented plausibility failures of version 2; 70 provenance offenders (allow-listed, non-growing
+  ceiling); literature integrity (187 page candidates, 1,389 rows not text-verifiable, 109 missing core papers, 5
+  class A). Project 2 stays preserved and is not a release dependency.
+
+## 8. Execution schedule (2026-12-04)
+
+The parallel schedule is `EXECUTION_SCHEDULE.md`. Summary:
+
+- **Critical path:** review → must-fixes → merge `integ` and the accepted branches to main → history rewrite (freeze) →
+  release 1.0.1 final build and publish (user go-ahead) → dataset v4 with G-L/G-LD → caches, preflight, pilot →
+  70-row matrix (one GPU job, never stopped at budget) → events 11 and 12 → report and `make_all --regen` → D3.
+- **Lanes:** CPU-A heavy generation (40 workers, exclusive), CPU-B analysis (12 to 20), CPU-C literature (4 to 16),
+  CPU-D builds/tests (4 compile threads per build, at most two builds), one GPU queue (about 20 h, 13.8 h of it the
+  pre-registered Track A block), an Opus lane, a user-decision lane.
+- **Rules [D]:** `integ` stays read-only during the review; nothing that records a commit SHA (dataset, caches, run
+  hashes, GSA outputs) is produced between the merge and the end of the rewrite repair; model, scanner, label and
+  harness behaviour are frozen from v4 generation to event 12, and later model work lands as a new model version.
+- **Now (before the merge):** the v4 dry run on a mini dataset with stand-in held-out sets (fills the idle GPU), disk
+  archiving for v4, literature integrity work, C6 primary papers and rainfed-data search, design memos (E5 remainder,
+  maintenance respiration, indeterminate sympodial graph), small backlog fixes on branches off `integ`, the GSA
+  extension to potato and maize, and paper methods drafting.
+- **Roadmap edits** are listed in `EXECUTION_SCHEDULE.md` §7 and applied on main after the merge.
