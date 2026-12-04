@@ -1,0 +1,1207 @@
+# Evidence manifest of the plausibility benchmark (track E). Specification: docs/science/PLAUSIBILITY_EVIDENCE_REVIEW.md.
+# Every plausibility count and report table is generated from this file. One record per check-id pattern; a harness key is
+# "<id>-<paramset>-<variant>" and must match exactly one record (id in `ids`, paramset in `paramsets`, variant in `variants`).
+# Pages are physical PDF pages of literature/maps/<source>.md (E:/Paradicsom_fejlődés/literature/maps). [D] = design decision.
+schema: cropsim.plausibility.evidence_manifest/1
+manifest_version: 1
+date: "2026-12-04"
+memo: docs/science/PLAUSIBILITY_EVIDENCE_REVIEW.md
+review_input: "Codex adversarial review against main 45b101f, C:/cropsim_work/codex_review_harness/review.md"
+maps_root: "E:/Paradicsom_fejlődés/literature/maps"
+
+classes:
+  literature_independent: "Measured published value, page-verified, quantity/unit/stage/treatment matched, no shared first-order determinant."
+  shared_source: "A first-order determinant of the output was set from the same evidence row or quantity (any source) or from the same experimental dataset. In-sample consistency check."
+  calibrated: "Outcome depends on a [C] value: listed by base id or flagged by the calibration probe (key level)."
+  invariant: "Bookkeeping or code identity; must hold; not agreement with literature."
+  design_sanity: "No published target, a structural rule, or evidence that is a simulation output / model parameter / unmatchable treatment."
+  parameter_check: "The output equals an [E]/[D] input parameter; compared once with an independent published range."
+  model_sensitivity: "Response to an imposed contrast compared with another model's sensitivity, or a seed-started contrast without matched measured response."
+precedence: [calibrated, shared_source, model_sensitivity, parameter_check, design_sanity, invariant, literature_independent]
+evidence_types:
+  measured: "Observation of real plants or crops reported by the source."
+  simulation_output: "Output of another model (TOMSIM, Hybrid-Maize, synthetic canopy)."
+  model_parameter: "A parameter of another model (GRAAL, LINTUL-POTATO-DSS)."
+  model_assumption: "A value the source assumed, not measured."
+  secondary_statement: "Background text of the source citing other work without data."
+  none: "No published value."
+shared_source_levels:
+  quantity: "Parameter is the checked quantity or fixes it algebraically -> shared_source."
+  dataset: "First-order determinant from the same experiment(s) as the evidence -> shared_source."
+  document: "Same document, different experiment and quantity -> stays literature_independent with same_document: true."
+
+headline:
+  name: "Independent Literature Agreement (ILA)"
+  include_when:
+    - "record.classification == literature_independent"
+    - "record.counted_in_headline == true"
+    - "all evidence[].evidence_type == measured"
+    - "paramset not in record.not_applicable"
+    - "key not in calibration.calibrated_keys[build]"
+  unit: distinct_outcome
+  distinct_outcome_rule: "Scenario checks of the same contrast_id whose values agree within 1e-9 relative are one distinct outcome (any paramset or variant)."
+  unavailable_rule: "MeasurementUnavailable counts in the denominator as outside the window and is listed separately."
+  formula: "ILA = distinct outcomes inside window / distinct applicable outcomes"
+  report_alongside:
+    - "evidence contrasts: total, all outcomes inside, at least one inside"
+    - "scenario checks k/n and per variant F, B, S"
+    - "sensitivity without same_document contrasts"
+    - "sensitivity without raster-read (confidence L?) evidence"
+    - "regression-suite statistic (all assertions) with build fingerprint and date, labelled as such"
+    - "parameter checks (one line per parameter) and shared_source checks in separate tables"
+  provenance_required: [executable_sha256, template_sha256, model_version, manifest_version, calibration_probe_file]
+
+window_rules:
+  keep: "Quantity and evidence unchanged: committed window kept."
+  convert: "Same evidence, corrected conversion: window converted with the same factors (window/evidence ratios kept)."
+  factor_1_5: "New or re-matched evidence: [lo / 1.5, hi * 1.5] of the matched observed range, fixed here before any run [D]."
+  ratio_band: "model_sensitivity comparisons: mapped value x [0.5, 2] with the mapped sign required [D]."
+
+measurement_validity:
+  - "No fallback days: a missing event or crossing raises MeasurementUnavailable (review finding 11)."
+  - "Series.at() must not clamp: a day outside the frames raises MeasurementUnavailable; frame days must be contiguous from 0 and the run identity (crop, paramset, variant, environment) must match the request."
+  - "Inputs must be finite; NaN or inf in an input series raises MeasurementUnavailable (review finding 6)."
+  - "A valid value outside the window raises WindowMiss(side=below|above); only WindowMiss may be strict-xfailed and known_failures records the expected side; an evaluation error is never xfail (review finding 7)."
+  - "T15/T16 return a coverage count; zero eligible weeks/windows is MeasurementUnavailable, not a pass."
+  - "C1 uses the maximum absolute daily residual over every frame."
+
+scenarios:
+  nominal: {temperature: 20.0, par_mj_m2_day: 6.0, water_stress: 1.0, nitrogen_stress: 1.0, ground_area_m2: {tomato: 0.4, maize: 0.127, potato: 0.25}}
+  tomato_2p1: {crop: tomato, ground_area_m2: 0.47619, basis: "2.1 pl m-2, tomato-072 p27 Table 5 conditions"}
+  maize_10p3: {crop: maize, ground_area_m2: 0.097087, basis: "10.3 pl m-2, maize-016 p12 Fig. 8"}
+  maize_7: {crop: maize, ground_area_m2: 0.142857, basis: "7 pl m-2, maize-006 p5"}
+  potato_3p33: {crop: potato, ground_area_m2: 0.30, basis: "75 x 40 cm, potato-062 p1"}
+  potato_tps_6p7: {crop: potato, ground_area_m2: 0.149254, basis: "0.75 x 0.20 m, one plant per hole, potato-005 p2, p12"}
+  stage_aligned_perturbation:
+    crop: tomato
+    ground_area_m2: 0.4
+    method: "Baseline run to its first-anthesis event day d_a; perturbed runs use environment.daily_weather identical to nominal before d_a and perturbed from d_a on: PAR x1.1 and x0.9; temperature +1 K and -1 K."
+    periods: {p1: "days 1-60 after first anthesis", p2: "days 61-250 after first anthesis or season end"}
+    outputs: {cgr: "period-mean aboveground DM growth rate", lai: "period-mean live LAI", dm: "aboveground produced DM (standing + harvested + removed - live roots) at period end"}
+    radiation_elasticity: "(ln y+ - ln y-) / (ln 1.1 - ln 0.9)"
+    temperature_sensitivity: "(y+ - y-) / (2 y0) per K"
+
+applicability:
+  rx958_managed_reference: "Topped crop: architecture stops at truss 10 (reference_topping_truss, tomato-052 p2), last leaf day 117. Not applicable to checks whose source crop was untopped at the evaluated stage."
+  tps_reference: "True-seed propagule. Not applicable to seed-tuber evidence."
+  bintje: "Seed tuber. Not applicable to TPS evidence."
+
+calibration:
+  probe: "tests/plausibility/probe_calibration.py; must fingerprint exe/template/model version/baseline key set, fail on a missing or invalid key, report numerical deltas, include every record of this manifest (review finding 9)."
+  probes: {anthesis_delay_25: {anthesis_delay_days: 25}, rank_ramp_off: {leaf_rank_first_length_fraction: 1, leaf_rank_full_size_rank: 1}}
+  calibrated_base_ids: [T4a, T4b, T4c]
+  calibrated_keys:
+    main_v22:
+      source: "plausibility_lib.CALIBRATED_KEYS at 45b101f (probe v22_probe.json) + scratch probe 2026-12-04 on the new T5i/T6 definitions"
+      keys: [T11-merlice-B, T3@440-merlice-B, T5max-merlice-B, T5max-merlice-F, T5min-calypso-S, T5min-calypso_long_cycle-S,
+             T5min-counter-S, T5min-merlice-S, T5min-rx958_managed_reference-S, T8b-calypso-S, T8b-calypso_long_cycle-S,
+             T8b-rx958_managed_reference-S, T9-rx958_managed_reference-S, T5i-calypso_long_cycle-S]
+    v23_geom:
+      source: ".claude/worktrees/v23-geom/out/baseline/probe_after.json (T5i/T6 not yet probed on v2.3)"
+      keys: [T11-merlice-B, T3@440-calypso-B, T3@440-calypso_long_cycle-B, T3@440-counter-B, T3@440-merlice-B,
+             T3@440-rx958_managed_reference-B, T5max-merlice-B, T5max-merlice-F, T5min-calypso-S, T5min-calypso_long_cycle-S,
+             T5min-counter-S, T5min-merlice-S, T5min-rx958_managed_reference-S, T8b-calypso-S, T8b-calypso_long_cycle-S,
+             T8b-rx958_managed_reference-S, T9-rx958_managed_reference-S]
+
+paramset_groups:
+  tomato_all: [rx958_managed_reference, calypso, calypso_long_cycle, counter, merlice]
+  tomato_untopped: [calypso, calypso_long_cycle, counter, merlice]
+  maize_all: [modern_hybrid]
+  potato_all: [bintje, tps_reference]
+
+# Treatment shorthands used below
+treatments:
+  T072_GH: "cv. Counter; Venlo glasshouse Wageningen; soil; single stem high-wire, side shoots removed; 7 fruits per truss; 2.1 pl m-2; no CO2 enrichment; leaves picked below the lowest truss (tomato-072 p21-25)"
+  T038_NPEC: "cv. Merlice; NPEC Venlo greenhouse, LED + CO2; 5 L pots on conveyor; single stem, side shoots pruned; 5 fruits per truss; no leaf pruning (tomato-038 p6)"
+  T018_TOMSIM: "TOMSIM sensitivity reference: 20 C, 350 ppm CO2, 2.5 pl m-2, 8 fruits per truss, De Bilt year, from first anthesis (tomato-018 p4 Table 2)"
+
+records:
+  # ---------------------------------------------------------------- tomato
+  - id_pattern: "T1@*"
+    ids: ["T1@440", "T1@1035"]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [F, B, S]
+    status: unchanged
+    quantity: "Counted leaf number at a thermal time since emergence (base 4 C)"
+    unit: leaves
+    stage: "440 / 1035 degCd since emergence"
+    measurement: "leaf_count at emergence_day + tt / (T - 4)"
+    evidence:
+      - {source: tomato-038, page: 11, locator: "Fig. 6A (count rule p6: leaf >= 5 cm)", value: "5.4 / 17.4", unit: leaves, stage: "440 / 1035 degCd since emergence, base 4", treatment: T038_NPEC, evidence_type: measured, confidence: "L?"}
+    shared_source_params:
+      - {param: first_leaf_delay_degC_day, row: "tomato-038:p11", level: quantity, relation: "count lag read from the same figure; every paramset"}
+      - {param: "merlice phyllochron 32.5", row: "tomato-038:p8", level: dataset, relation: "merlice paramset only"}
+    classification: shared_source
+    counted_in_headline: false
+    same_document: true
+    contrast_id: C-T1
+    window: {"T1@440": [3, 9], "T1@1035": [12, 24]}
+    window_basis: keep
+
+  - id_pattern: "T2@*"
+    ids: ["T2@440", "T2@560", "T2@1035"]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [F, B, S]
+    status: unchanged
+    quantity: "Plant height at a thermal time since emergence"
+    unit: cm
+    stage: "440 / 560 / 1035 degCd since emergence, base 4"
+    measurement: "100 * height_m at the thermal-time day"
+    evidence:
+      - {source: tomato-038, page: 11, locator: "Fig. 6", value: "13 / 27.5 / 110", unit: cm, stage: "440 / 560 / 1035 degCd", treatment: T038_NPEC, evidence_type: measured, confidence: "L?"}
+    shared_source_params:
+      - {param: "internode logistic klen, tmlen, maxlen", row: "tomato-038:p8, tomato-038:p10", level: dataset, relation: "fitted to the same Merlice experiment; transferred to all cultivars [E transfer]"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T2
+    window: {"T2@440": [5, 30], "T2@560": [12, 55], "T2@1035": [70, 160]}
+    window_basis: keep
+
+  - id_pattern: "T3@*"
+    ids: ["T3@440", "T3@690", "T3@1035"]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [B, S]
+    status: unchanged
+    quantity: "Plant structural dry matter at a thermal time since emergence"
+    unit: g DM
+    stage: "440 / 690 / 1035 degCd since emergence"
+    measurement: "dry_biomass_g (structural) at the thermal-time day; 20 C only"
+    evidence:
+      - {source: tomato-038, page: 11, locator: "Fig. 6", value: "0.9 / 14.8 / 60.5", unit: g, stage: "440 / 690 / 1035 degCd", treatment: T038_NPEC, evidence_type: measured, confidence: "L?"}
+    shared_source_params:
+      - {param: leaf_initiation_stage_offset, row: "tomato-038:p11", level: dataset, relation: "derived from the 270 degCd count lag of the same figure; sets the young-leaf sink timing in S"}
+      - {param: "internode logistic (B mass = geometry x density)", row: "tomato-038:p8", level: dataset, relation: "B only"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T3
+    treatment_mismatch: "source high light + CO2; chamber PAR 6"
+    window: {"T3@440": [0.3, 3], "T3@690": [5, 45], "T3@1035": [25, 150]}
+    window_basis: keep
+
+  - id_pattern: "T4a"
+    ids: [T4a]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [F, B, S]
+    status: redefined
+    quantity: "Leaves longer than 0.5 cm at first-truss anthesis"
+    unit: leaves
+    stage: "first anthesis event day (required)"
+    measurement: "count of live true leaves with drawn length (|end - start| x growth) >= 0.005 m on the first 'anthesis' event day"
+    previous_measurement: "leaf_count (5 cm counting rule) at first anthesis"
+    evidence:
+      - {source: tomato-072, page: 25, locator: "Table 3", value: "11.1-17.0", unit: "leaves > 0.5 cm", stage: "planting = first-truss anthesis, 35-70 d from sowing", treatment: "T072_GH; transplants raised in 12 cm pots, partly winter low-light raising", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: anthesis_delay_days, row: "tomato-072:p25", level: dataset, relation: "[C] 12 d set against T4a/T4b/T4c on the same Table 3"}
+    classification: calibrated
+    counted_in_headline: false
+    contrast_id: C-T4a
+    window: [9, 20]
+    window_basis: keep
+    estimate_main_v22: "F/B 14-15, S 21-24"
+
+  - id_pattern: "T4b|T4c"
+    ids: [T4b, T4c]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [F, B, S]
+    status: unchanged
+    quantity: "Live leaf area / structural dry matter at first-truss anthesis"
+    unit: {T4b: m2, T4c: g DM}
+    stage: "first anthesis event day (required)"
+    measurement: "live leaf area; dry_biomass_g"
+    evidence:
+      - {source: tomato-072, page: 25, locator: "Table 3", value: "446-1842 cm2; 1.42-8.21 g", unit: "cm2; g", stage: "planting = first-truss anthesis", treatment: "T072_GH; low-light transplant raising", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: anthesis_delay_days, row: "tomato-072:p25", level: dataset, relation: "[C]"}
+      - {param: "leaf_rank_first_length_fraction, leaf_rank_full_size_rank", row: "tomato-072:p25", level: dataset, relation: "[C]"}
+    classification: calibrated
+    counted_in_headline: false
+    contrast_id: C-T4bc
+    treatment_mismatch: "low-light transplant raising vs PAR 6 chamber"
+    window: {T4b: [0.03, 0.25], T4c: [0.7, 16]}
+    window_basis: keep
+
+  - id_pattern: "T5min|T5max"
+    ids: [T5min, T5max]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [F, B, S]
+    status: unchanged
+    quantity: "Minimum / maximum live leaf area per plant, first harvest to season end (ground 0.4 m2)"
+    unit: m2
+    stage: "first harvest event (required) to season end"
+    measurement: "min / max of live leaf area over the frames"
+    evidence:
+      - {source: tomato-072, page: 31, locator: "Fig. 4A", value: "LAI about 3 plateau; almost 5 maximum; about 2 in low-light crops", unit: "m2 m-2", stage: "50-80 d after planting onward", treatment: T072_GH, evidence_type: measured, confidence: L}
+      - {source: tomato-072, page: 117, locator: "Table 4", value: "1.69-2.41 commercial; 2.5-3.2 late in experiments", unit: "m2 m-2", stage: production, treatment: "commercial Pronto and Counter crops", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: leaf_senescence_days_with_picking, row: "tomato-072:p31", level: dataset, relation: "[E] justified by the same LAI-3 plateau"}
+      - {param: leaf_removal_margin_leaves, row: "tomato-072:p31", level: dataset, relation: "[E] picking margin from the same page"}
+      - {param: "sla_* records", row: "tomato-072:p31", level: dataset, relation: "SLA ranges of the same crops"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T5-p31
+    window: [0.6, 2.0]
+    window_basis: keep
+
+  - id_pattern: "T5i"
+    ids: [T5i]
+    crop: tomato
+    paramsets: tomato_untopped
+    variants: [F, B, S]
+    status: new
+    quantity: "Median live LAI in the production phase"
+    unit: "m2 m-2"
+    stage: "first harvest event (required) to season end"
+    measurement: "median over frames [first harvest, last frame] of live leaf area / 0.4 m2"
+    scenario: nominal
+    evidence:
+      - {source: tomato-010, page: 3, locator: text, value: "2.7 (winter, 11 Jan 2011) / 3.4 (summer, 9 Aug 2011)", unit: "m2 m-2", stage: "producing high-wire crop", treatment: "cv. Kommeet; Bleiswijk NL glasshouse; high-wire single stem on slabs; 2.5 stems m-2", evidence_type: measured, confidence: L}
+    shared_source_params: []
+    shared_source_note: "tomato-010 p3 also supplies divergence_deg_tomato_010 (130 deg), which does not set leaf area."
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: false
+    contrast_id: C-T5i
+    not_applicable: {rx958_managed_reference: "topped crop (applicability.rx958_managed_reference)"}
+    window: [1.8, 5.1]
+    window_basis: factor_1_5
+    estimate_main_v22: "F 3.13-4.08, B 3.10-4.05 (pass); S 5.17 calypso, 5.22 counter, 5.66 merlice (fail); calypso_long_cycle S 4.99 calibrated"
+
+  - id_pattern: "T6"
+    ids: [T6]
+    replaces: ["T6@d100", "T6@d190"]
+    crop: tomato
+    paramsets: tomato_untopped
+    variants: [S]
+    status: redefined
+    quantity: "Main-stem dry matter per metre of main-stem path length"
+    unit: "g m-1"
+    stage: "first day on which the main-stem path length reaches 3.02 m (end-of-experiment shoot length 3.02-3.96 m, tomato-072 p161 Table 3)"
+    measurement: "sum of dry_mass_g / sum of |end - start| over live main-axis stem organs (vertical stems of parent 0, plus the hypocotyl where drawn); no height_m"
+    previous_measurement: "all live stem dry mass / height_m at day 100 and 190"
+    evidence:
+      - {source: tomato-072, page: 165, locator: "Table 5 (page image); CSV note", value: "controls 10.9 (Exp 1) and 15.5 (Exp 2); range 9.9-26.4 includes fruitless shoots (thicker)", unit: "g m-1", stage: "end of the Ch 5.2 experiments", treatment: "T072_GH; single-shoot control plants with fruit (fruitless and double-shoot treatments excluded)", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: stem_to_leaf_sink_ratio, row: "tomato-072:p33", level: document, relation: "Ch 2 produced leaf:stem 7:3, different experiment and quantity"}
+    follow_up: "verify on tomato-072 pp. 157-160 that the Ch 5.2 experiments are not Ch 2 crops; if they are, reclassify shared_source"
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: true
+    contrast_id: C-T6
+    not_applicable: {rx958_managed_reference: "topped; main stem stops at 2.28 m"}
+    window: [7.27, 23.25]
+    window_basis: factor_1_5
+    estimate_main_v22: "S 22.95 calypso and calypso_long_cycle (one distinct outcome), 21.64 counter, 16.69 merlice"
+
+  - id_pattern: "T7@*"
+    ids: ["T7@d100", "T7@d150"]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [S]
+    status: redefined
+    quantity: "Leaf share of produced vegetative dry matter"
+    unit: "-"
+    stage: "day 100 and day 150 (ratio constant with development in the source)"
+    measurement: "(standing + picked leaf DM) / (standing + picked leaf DM + standing stem DM)"
+    previous_measurement: "standing leaf / (standing leaf + stem)"
+    evidence:
+      - {source: tomato-072, page: 33, locator: "Fig. 5B", value: "7:3 (0.70)", unit: ratio, stage: "constant with development", treatment: T072_GH, evidence_type: measured, confidence: L}
+      - {source: tomato-056, page: 137, locator: text, value: "7:3 (citing Heuvelink 1995a)", unit: ratio, stage: any, treatment: greenhouse, evidence_type: secondary_statement, confidence: L}
+    shared_source_params:
+      - {param: stem_to_leaf_sink_ratio, row: "tomato-072:p33, tomato-056:p137", level: quantity, relation: "the model splits each phytomer sink 7:3"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T7
+    window: [0.55, 0.80]
+    window_basis: keep
+    estimate_main_v22: "S 0.7000 at both days (by construction)"
+
+  - id_pattern: "T8a"
+    ids: [T8a]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [S]
+    status: unchanged
+    quantity: "Root share of standing dry matter at first anthesis"
+    unit: "-"
+    stage: "first anthesis event (required; no day-60 fallback)"
+    measurement: "live root DM / standing DM"
+    evidence:
+      - {source: tomato-072, page: 115, locator: text, value: "13%", unit: "%", stage: "planting = first anthesis", treatment: "TOMSIM validation input", evidence_type: model_assumption, confidence: L}
+      - {source: tomato-072, page: 238, locator: text, value: "13% (Heuvelink 1989 young plants); root sink 15% of aboveground vegetative sink", unit: "%", stage: "first anthesis", treatment: "TOMSIM", evidence_type: model_assumption, confidence: L}
+      - {source: tomato-056, page: 16, locator: text, value: "13% young to about 6% mature", unit: "%", stage: "young to mature", treatment: greenhouse, evidence_type: secondary_statement, confidence: L}
+    shared_source_params:
+      - {param: root_sink_fraction_of_aboveground_vegetative, row: "tomato-072:p238", level: quantity, relation: "0.15/1.15 = 0.130; S returns 0.1296-0.1297"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T8
+    window: [0.05, 0.20]
+    window_basis: keep
+
+  - id_pattern: "T8b"
+    ids: [T8b]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [S]
+    status: unchanged
+    quantity: "Root share of standing dry matter 14 d after first harvest"
+    unit: "-"
+    stage: "first harvest event (required; no planned-day fallback) + 14 d"
+    measurement: "live root DM / standing DM"
+    evidence:
+      - {source: tomato-072, page: 134, locator: text, value: "4% from first harvest (linear interpolation from 13%)", unit: "%", stage: "from first fruit harvest", treatment: "TOMSIM validation input", evidence_type: model_assumption, confidence: L}
+      - {source: tomato-056, page: 16, locator: text, value: "about 6% mature", unit: "%", stage: mature, treatment: greenhouse, evidence_type: secondary_statement, confidence: L}
+    shared_source_params:
+      - {param: root_sink_fraction_of_aboveground_vegetative, row: "tomato-072:p238", level: quantity, relation: "same root rule"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T8
+    window: [0.02, 0.10]
+    window_basis: keep
+
+  - id_pattern: "T9"
+    ids: [T9]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [S]
+    status: unchanged
+    quantity: "Fruit share of the dry-matter increment, first harvest to season end"
+    unit: "-"
+    stage: "first harvest event (required) to season end"
+    measurement: "(fruit + harvested DM increment) / total DM increment"
+    evidence:
+      - {source: tomato-072, page: 152, locator: "Fig. 2 / eqn 6; p153 text", value: "nf/(nf + 2.96) = 0.70 at 7 fruits per truss", unit: "-", stage: "steady state", treatment: "T072_GH; fruit pruning 2-7 per truss (Ch 5.1)", evidence_type: measured, confidence: L}
+      - {source: tomato-072, page: 33, locator: "Fig. 6A", value: "FDW = 0.642 (TDW - 80.0), marginal fruit share 0.642", unit: "-", stage: "TDW > 90 g m-2", treatment: T072_GH, evidence_type: measured, confidence: L}
+      - {source: tomato-056, page: 10, locator: text, value: "about 70% in a full-grown crop", unit: "%", stage: "full-grown crop", treatment: greenhouse, evidence_type: secondary_statement, confidence: L}
+    shared_source_params:
+      - {param: vegetative_unit_to_fruit_sink_ratio, row: "tomato-072:p152, tomato-072:p153, tomato-072:p191", level: quantity, relation: "2.96 is the steady-state fruit share parameter"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T9
+    window: [0.50, 0.85]
+    window_basis: keep
+
+  - id_pattern: "T10"
+    ids: [T10]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [S]
+    status: unchanged
+    quantity: "Mean dry matter per harvested fruit over the season"
+    unit: g DM
+    stage: "season end (cumulative harvest); requires fruit_harvested > 0"
+    measurement: "harvest_dry_g / number of harvested fruits"
+    evidence:
+      - {source: tomato-056, page: 165, locator: "text, Fig. 6.3.8", value: "2.7-5.4 (1990); 2.6-4.2 (1992)", unit: "g DM fruit-1", stage: "seasonal harvested fruit", treatment: "commercial glasshouse crops, cv. Calypso and Pronto", evidence_type: measured, confidence: L}
+      - {source: tomato-072, page: 34, locator: "Table 8", value: "2.98-4.04 (trusses 1-4)", unit: "g DM fruit-1", stage: "trusses 1-4", treatment: "T072_GH; 7 fruits per truss", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: "fruit_potential_richards_a_g (and b, c, d)", row: "tomato-072:p190", level: document, relation: "potential growth from Ch 5.5, not the achieved mean of Ch 2"}
+      - {param: "fruit_set_flowers_intercept / per_g_vegetative", row: "tomato-056:p53", level: document, relation: "experimental regression, not the commercial validation crops of p165"}
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: true
+    contrast_id: C-T10
+    window: [1.5, 8]
+    window_basis: keep
+    estimate_main_v22: "5.66, 5.19, 5.16, 4.69, 4.55 (rx958, calypso, calypso_long_cycle, counter, merlice)"
+
+  - id_pattern: "T10"
+    ids: [T10]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [B]
+    status: unchanged
+    quantity: "Mean dry matter per harvested fruit over the season"
+    unit: g DM
+    stage: "season end"
+    measurement: "harvest_dry_g / number of harvested fruits"
+    evidence:
+      - {source: tomato-056, page: 165, locator: "text, Fig. 6.3.8", value: "2.6-5.4", unit: "g DM fruit-1", stage: seasonal, treatment: "commercial Calypso/Pronto", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: fruit_mass_g, row: "tomato-056:p165", level: quantity, relation: "B fruit DM = 75 g x dry-matter content from the same page"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T10
+    window: [1.5, 8]
+    window_basis: keep
+
+  - id_pattern: "T11"
+    ids: [T11]
+    crop: tomato
+    paramsets: tomato_untopped
+    variants: [B, S]
+    status: redefined
+    quantity: "Aboveground dry matter produced from first anthesis to first anthesis + 98 d"
+    unit: "g DM plant-1"
+    stage: "first anthesis event (required) + 98 d"
+    scenario: tomato_2p1
+    measurement: "dry_biomass_g + harvest_dry_g + removed_dry_g - live root DM, at first anthesis + 98 d, ground 0.47619 m2"
+    previous_measurement: "total_dm including roots at 0.4 m2, converted at 2.5 pl m-2"
+    evidence:
+      - {source: tomato-072, page: 27, locator: "Table 5", value: "197-1025 g m-2 -> 93.8-488.1 g plant-1", unit: "g m-2", stage: "95-101 d after planting = first anthesis", treatment: "T072_GH, 2.1 pl m-2; incl. picked leaves and harvested fruit; roots not measured", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: "sla_high_par, sla_low_par, reference leaf mass per area (SLA 300)", row: "tomato-072:p31", level: dataset, relation: "SLA of the same Ch 2 crops; sets S interception and B leaf mass"}
+      - {param: net_rue_g_per_mj, row: "tomato-072:p45", level: document, relation: "Ch 3.1 growth analyses"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T11
+    not_applicable: {rx958_managed_reference: "topped before the evaluated stage (last leaf day 117)"}
+    window: [71.2, 595.2]
+    window_basis: convert
+    estimate_main_v22: "B 397-494 g (inside); S 682-708 g (above)"
+
+  - id_pattern: "T12dm@*|T12la@*|T13dm|T13la"
+    ids: ["T12dm@d120", "T12dm@end", "T12la@d120", "T12la@peak", T13dm, T13la]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [S]
+    status: demoted
+    quantity: "Seed-started contrast ratios PAR 3 / PAR 6 and 24 C / 16 C"
+    unit: "-"
+    stage: "day 120, season end, canopy peak"
+    measurement: "unchanged (reported as model sensitivity; aboveground DM in reporting)"
+    evidence:
+      - {source: tomato-018, page: 4, locator: "Table 2", value: "radiation elasticities DM 0.66/0.89, LAI 0.51/0.92, CGR 1.00/0.89; temperature DM -0.06/-0.10, LAI -0.07/-0.10, CGR -0.07/-0.05 K-1 (days 1-60 / 61-250 after first anthesis)", unit: "elasticity; K-1", stage: "from first anthesis", treatment: T018_TOMSIM, evidence_type: simulation_output, confidence: L}
+    shared_source_params:
+      - {param: "TOMSIM partitioning structure (sink ratios, Richards fruit potential)", row: "tomato-072:p152-191", level: document, relation: "S reimplements the model whose sensitivity is the evidence"}
+      - {param: ground_area_m2, row: "tomato-018:p4", level: document, relation: "density"}
+    classification: model_sensitivity
+    counted_in_headline: false
+    contrast_id: C-T12T13-seed
+    window: {"T12dm@d120": [0.40, 0.75], "T12dm@end": [0.40, 0.75], "T12la@d120": [0.35, 0.85], "T12la@peak": [0.35, 0.85], T13dm: [0.4, 1.5], T13la: [0.3, 1.6]}
+    window_basis: keep
+    note: "T13la passes at 1.015 with the warmer plant larger although the mapped LAI response is negative; the seed-started contrast cannot test the sign."
+
+  - id_pattern: "T12e-*|T13e-*"
+    ids: ["T12e-dm@p1", "T12e-dm@p2", "T12e-lai@p1", "T12e-lai@p2", "T12e-cgr@p1", "T12e-cgr@p2",
+          "T13e-dm@p1", "T13e-dm@p2", "T13e-lai@p1", "T13e-lai@p2", "T13e-cgr@p1", "T13e-cgr@p2"]
+    crop: tomato
+    paramsets: tomato_untopped
+    variants: [S]
+    status: new
+    quantity: "Stage-aligned local sensitivity from first anthesis: radiation elasticity (T12e) or relative change per K (T13e)"
+    unit: {T12e: elasticity, T13e: "K-1"}
+    stage: "periods p1 (days 1-60) and p2 (days 61-250 or season end) after first anthesis"
+    scenario: stage_aligned_perturbation
+    measurement: "see scenarios.stage_aligned_perturbation; aboveground only"
+    evidence:
+      - {source: tomato-018, page: 4, locator: "Table 2", value: {"T12e-dm@p1": 0.66, "T12e-dm@p2": 0.89, "T12e-lai@p1": 0.51, "T12e-lai@p2": 0.92, "T12e-cgr@p1": 1.00, "T12e-cgr@p2": 0.89, "T13e-dm@p1": -0.06, "T13e-dm@p2": -0.10, "T13e-lai@p1": -0.07, "T13e-lai@p2": -0.10, "T13e-cgr@p1": -0.07, "T13e-cgr@p2": -0.05}, unit: "elasticity; K-1", stage: "from first anthesis", treatment: T018_TOMSIM, evidence_type: simulation_output, confidence: L}
+    shared_source_params:
+      - {param: "TOMSIM partitioning structure", row: "tomato-072:p152-191", level: document, relation: "model-to-model comparison"}
+    classification: model_sensitivity
+    counted_in_headline: false
+    contrast_id: C-T12T13-local
+    not_applicable: {rx958_managed_reference: "topped; p2 not reachable"}
+    window_basis: ratio_band
+    window_rule: "same sign as the mapped value and |value| in [0.5, 2] x |mapped value|"
+    treatment_mismatch: "model runs 7 fruits per truss vs 8 in the reference"
+
+  - id_pattern: "T14"
+    ids: [T14]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [S]
+    status: unchanged
+    quantity: "Total DM ratio water 0.6 / N 0.8 vs none at day 120"
+    unit: "-"
+    stage: "day 120"
+    measurement: unchanged
+    evidence:
+      - {source: none, page: null, locator: "audit section 7", value: "no mapped single-plant evidence [?]; expectation ~ multiplier [D]", unit: "-", stage: "-", treatment: "-", evidence_type: none, confidence: "?"}
+    shared_source_params: []
+    classification: design_sanity
+    counted_in_headline: false
+    contrast_id: null
+    window: [0.35, 0.75]
+    window_basis: keep
+
+  - id_pattern: "T15-*|T16-*"
+    ids: ["T15-nominal", "T15-warm", "T15-cool", "T16-nominal", "T16-warm", "T16-cool", "T15-maize", "T16-maize", "T15-potato", "T16-potato"]
+    crop: [tomato, maize, potato]
+    paramsets: {tomato: tomato_all, maize: maize_all, potato: potato_all}
+    variants: [S]
+    status: redefined
+    quantity: "Liveness (minimum weekly relative assimilation increase) / smoothness (count of unexplained 10-day live-LA jumps)"
+    unit: {T15: "-", T16: count}
+    stage: "emergence to cessation (amendment A1)"
+    measurement: "unchanged rules plus: finite inputs required; return (value, coverage); coverage 0 -> MeasurementUnavailable"
+    evidence:
+      - {source: none, page: null, locator: "BASELINE_MODEL_AUDIT section 7, amendment A1", value: "structural [D]", unit: "-", stage: "-", treatment: "-", evidence_type: none, confidence: D}
+    shared_source_params: []
+    classification: design_sanity
+    counted_in_headline: false
+    contrast_id: null
+    window: {T15: [0.01, .inf], T16: [0, 0]}
+    window_basis: keep
+
+  # ---------------------------------------------------------------- maize
+  - id_pattern: "Z1"
+    ids: [Z1]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: reclassified
+    quantity: "Final leaf number"
+    unit: leaves
+    stage: "season end"
+    measurement: "leaf_count at the last frame"
+    evidence:
+      - {source: maize-021, page: 4, locator: "text; Fig. 3", value: "17.27-19.76 by cultivar (n = 960); 16.40-21.10 over sowing dates", unit: leaves, stage: final, treatment: "hybrids FK139, JNK728, ZD958; Xinxiang field, irrigated, 7.5 pl m-2", evidence_type: measured, confidence: L}
+      - {source: maize-020, page: 2, locator: text, value: "4-7 leaves above the ear", unit: leaves, stage: final, treatment: "inbred panel", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: max_leaf_count, row: "none ([E] reference prior 20)", level: quantity, relation: "output equals the parameter"}
+    classification: parameter_check
+    counted_in_headline: false
+    count_once: true
+    contrast_id: C-Z1
+    window: [16, 22]
+    window_basis: keep
+
+  - id_pattern: "Z2a"
+    ids: [Z2a]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: redefined
+    quantity: "Realized area of leaves 1-4 (each > 0, largest <= 80 cm2)"
+    unit: cm2
+    stage: "per-leaf maximum over the season"
+    measurement: "fail if any of leaves 1-4 has zero maximum area; value = largest of the four"
+    evidence:
+      - {source: maize-057, page: 3, locator: text, value: "9.8 x rank cm2 (9.8-39.2 for ranks 1-4)", unit: cm2, stage: final, treatment: "field maize", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: "leaf_area_rank_linear_slope_cm2, leaf_area_rank_linear_until", row: "maize-057:p3", level: quantity, relation: "same law"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-Z2
+    window: [0, 80]
+    window_basis: keep
+
+  - id_pattern: "Z2b|Z2c"
+    ids: [Z2b, Z2c]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: unchanged
+    quantity: "Largest single-leaf area / its rank"
+    unit: {Z2b: cm2, Z2c: rank}
+    stage: "per-leaf maximum over the season"
+    measurement: unchanged
+    evidence:
+      - {source: maize-052, page: 7, locator: text, value: "855 cm2 at rank 13.8, width 4.5", unit: "cm2; rank", stage: final, treatment: "field maize", evidence_type: measured, confidence: L}
+      - {source: maize-015, page: 7, locator: "Table 3", value: "639 (TLN 17) / 816 cm2 (TLN 19)", unit: cm2, stage: final, treatment: "model prediction", evidence_type: simulation_output, confidence: D}
+    shared_source_params:
+      - {param: "leaf_area_rank_peak_cm2, leaf_area_rank_peak_position, leaf_area_rank_width", row: "maize-052:p7", level: quantity, relation: "Gaussian rank profile from the same row"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-Z2
+    window: {Z2b: [500, 1100], Z2c: [11, 16]}
+    window_basis: keep
+
+  - id_pattern: "Z3"
+    ids: [Z3]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: redefined
+    quantity: "Season-peak LAI at matched density"
+    unit: "m2 m-2"
+    stage: "seasonal maximum of live leaf area"
+    scenario: maize_10p3
+    measurement: "max live leaf area / 0.097087 m2"
+    previous_measurement: "peak plant leaf area at 0.127 m2 against maize-041 LAI 4.5 at 60 DAS, 20 pl m-2"
+    evidence:
+      - {source: maize-016, page: 12, locator: "Fig. 8 (graph reading)", value: 6.0, unit: "m2 m-2", stage: "peak, about 58 d after planting", treatment: "hybrid P3790, Morris MN 1986, 0.76 m rows, 10.3 pl m-2, field", evidence_type: measured, confidence: "L?"}
+    context_unscored:
+      - {source: maize-041, page: 7, locator: "Table I", value: "LAI 4.5 (60 DAS) / 6.4 (74) / 6.7 (90) at 20 pl m-2; 2.9 / 4.3 / 4.9 at 10 pl m-2", note: "no peak, no temperature; cv. Dea, Grignon"}
+    shared_source_params: []
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: false
+    contrast_id: C-Z3
+    window: [4.0, 9.0]
+    window_basis: factor_1_5
+    estimate_main_v22: "F 8.90, B 9.14, S 7.55"
+
+  - id_pattern: "Z4"
+    ids: [Z4]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: redefined
+    quantity: "Final plant height (culm + peduncle + tassel)"
+    unit: cm
+    stage: "season maximum"
+    scenario: maize_7
+    measurement: "100 x max over frames of the highest start/end z of live organs of type stem and tassel (leaf tips excluded)"
+    previous_measurement: "max height_m (includes leaf tips) against inbred heights"
+    evidence:
+      - {source: maize-006, page: 5, locator: "Fig. 3 (graph reading)", value: 210, unit: cm, stage: "final, about 65 DAS", treatment: "Pioneer 31H50 hybrid; Gatton Qld; irrigated; 7 pl m-2; nutrients non-limiting", evidence_type: measured, confidence: "L?"}
+      - {source: maize-006, page: 4, locator: text, value: "height = internode + peduncle + tassel lengths", unit: definition, stage: "-", treatment: "-", evidence_type: measured, confidence: L}
+    context_unscored:
+      - {source: maize-020, page: 5, locator: "Table 1", value: "104-150 cm inbred parents; 70-246 cm F2:3", note: "inbreds, not a hybrid"}
+    shared_source_params: []
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: false
+    contrast_id: C-Z4
+    window: [140, 315]
+    window_basis: factor_1_5
+    estimate_main_v22: "F 218, B 216, S 216"
+
+  - id_pattern: "Z5a"
+    ids: [Z5a]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: demoted
+    quantity: "Aboveground dry matter at physiological maturity"
+    unit: g DM
+    stage: "physiological maturity event (required)"
+    measurement: "aboveground produced DM at the maturity event"
+    evidence:
+      - {source: maize-092, page: 7, locator: "Fig. 5", value: "24.15 Mg ha-1 at 79,000 pl ha-1 (305 g plant-1)", unit: "Mg ha-1", stage: "physiological maturity", treatment: "Hybrid-Maize, Lincoln NE, 1986-2004 weather, water-optimal, 2323 MJ m-2 solar", evidence_type: simulation_output, confidence: L}
+    shared_source_params:
+      - {param: "physiological_maturity_day, ground_area_m2", row: "maize-092:p6-7, maize-092:p7", level: document, relation: "stage clock and density from the same simulation"}
+    classification: design_sanity
+    counted_in_headline: false
+    contrast_id: C-Z5a
+    treatment_mismatch: "field radiation vs PAR 6 chamber"
+    window: [150, 450]
+    window_basis: keep
+
+  - id_pattern: "Z5b"
+    ids: [Z5b]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: unchanged
+    quantity: "Grain harvest index at physiological maturity"
+    unit: "-"
+    stage: "physiological maturity event (required; no last-frame fallback)"
+    measurement: "(harvest + kernel DM) / aboveground DM at the maturity event"
+    evidence:
+      - {source: maize-032, page: 15, locator: "Table 5", value: "0.49-0.54 (mean 0.51)", unit: "-", stage: "final harvest", treatment: "hybrids 33A14, 33P67; irrigated; 6.9-11.3 pl m-2", evidence_type: measured, confidence: L}
+    context_unscored:
+      - {source: maize-092, page: 7, locator: "Fig. 5", value: 0.48, note: "Hybrid-Maize simulation"}
+    shared_source_params:
+      - {param: kernel_potential_growth_mg_per_day, row: "maize-032:p21", level: document, relation: "CERES G5 coefficient (Jones & Kiniry 1986), not the field data of Table 5"}
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: true
+    contrast_id: C-Z5b
+    treatment_mismatch: "field radiation vs PAR 6 chamber"
+    window: [0.35, 0.60]
+    window_basis: keep
+    estimate_main_v22: "F 0.373, B 0.374, S 0.606"
+
+  - id_pattern: "Z6a"
+    ids: [Z6a]
+    crop: maize
+    paramsets: maize_all
+    variants: [S]
+    status: unchanged
+    quantity: "Seed reserve fraction left 7 d after emergence"
+    unit: "-"
+    stage: "emergence + 7 d"
+    measurement: unchanged
+    evidence:
+      - {source: maize-009, page: 4, locator: "Table 1", value: "seed DM 0.29 g; seed supply rate 0.15 d-1", unit: "g; d-1", stage: "-", treatment: "GRAAL parameterization, cv. Dea", evidence_type: model_parameter, confidence: L}
+    shared_source_params:
+      - {param: propagule_release_rate_per_day, row: "maize-009:p4", level: quantity, relation: "same supply rate"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-Z6
+    window: [0.10, 1.0]
+    window_basis: keep
+
+  - id_pattern: "Z6b"
+    ids: [Z6b]
+    crop: maize
+    paramsets: maize_all
+    variants: [S]
+    status: demoted
+    quantity: "Leaf share of standing dry matter at V4"
+    unit: "-"
+    stage: "first day with 4 counted leaves"
+    measurement: unchanged; "seed-carbon tracing (fraction of seed carbon used before V4 that went to leaves) is not available in the frame output"
+    evidence:
+      - {source: maize-009, page: 4, locator: "Table 1", value: "no leaf share of seed carbon; only seed mass and supply rate", unit: "-", stage: "-", treatment: "-", evidence_type: none, confidence: "?"}
+    shared_source_params: []
+    classification: design_sanity
+    counted_in_headline: false
+    contrast_id: null
+    window: [0.40, 1.0]
+    window_basis: keep
+
+  # ---------------------------------------------------------------- potato
+  - id_pattern: "P1"
+    ids: [P1]
+    crop: potato
+    paramsets: potato_all
+    variants: [F, B, S]
+    status: unchanged
+    quantity: "Maximum plant height"
+    unit: m
+    stage: "season maximum"
+    measurement: unchanged
+    evidence:
+      - {source: potato-015, page: 12, locator: "Table 4", value: "main stem 27.2 cm (E1); total length per stem 50-84 cm", unit: cm, stage: final, treatment: "Kennebec, seed tuber, chambers, Beltsville", evidence_type: measured, confidence: L}
+      - {source: potato-004, page: 5, locator: "Table 2", value: "internode 1.6 (TPS) / 2.3 cm (seedling tuber)", unit: cm, stage: "week 12", treatment: "SOLHY007, greenhouse pots", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: "internode length / elongation records", row: "potato-015:p12, potato-004:p5", level: quantity, relation: "same rows"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-P1
+    window: [0.25, 0.8]
+    window_basis: keep
+
+  - id_pattern: "P1i"
+    ids: [P1i]
+    crop: potato
+    paramsets: [bintje]
+    variants: [F, B, S]
+    status: new
+    quantity: "Maximum plant height"
+    unit: cm
+    stage: "season maximum"
+    scenario: nominal
+    measurement: "100 x max height_m"
+    evidence:
+      - {source: potato-020, page: 20, locator: "Table 3.2", value: "59 (induced control, 10 h, 21/11 C) and 64 (non-induced control, 16 h, 28/25 C)", unit: cm, stage: final, treatment: "Katahdin, detached sprouts, growth chambers (Langille & Hepler 1991); growth-regulator treatments excluded", evidence_type: measured, confidence: L}
+    shared_source_params: []
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: false
+    contrast_id: C-P1i
+    not_applicable: {tps_reference: "true-seed propagule; evidence is vegetative"}
+    window: [39.3, 96.0]
+    window_basis: factor_1_5
+    estimate_main_v22: "72.5, 71.9, 71.9"
+
+  - id_pattern: "P2a|P2b"
+    ids: [P2a, P2b]
+    crop: potato
+    paramsets: potato_all
+    variants: [F, B, S]
+    status: unchanged
+    quantity: "Main-axis leaves per stem system / total leaves per stem system at 70-75 DAE"
+    unit: leaves
+    stage: "season maximum / emergence + 72 d"
+    measurement: unchanged
+    evidence:
+      - {source: potato-002, page: 8, locator: "text, Fig. 3.8", value: "about 18 main-stem leaves then sympodial; 32-38 per stem system", unit: leaves, stage: "70-75 DAE", treatment: "Bintje seed tubers", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: "max_leaf_count 38, sympodial levels 5/6/3, main-stem leaves", row: "potato-002:p8", level: quantity, relation: "same rows"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-P2
+    window: {P2a: [1, 20], P2b: [25, 45]}
+    window_basis: keep
+
+  - id_pattern: "P3"
+    ids: [P3]
+    crop: potato
+    paramsets: potato_all
+    variants: [F, B, S]
+    status: unchanged
+    quantity: "Peak leaf area per plant (ground 0.25 m2)"
+    unit: m2
+    stage: "season maximum"
+    measurement: unchanged
+    evidence:
+      - {source: potato-031, page: 3, locator: text, value: "LAI 3 gives 100% interception and cover", unit: "m2 m-2", stage: "-", treatment: "LINTUL-POTATO-DSS, seed tuber, 4 pl m-2 (p4)", evidence_type: model_parameter, confidence: L}
+    shared_source_params:
+      - {param: "sla_low_light (SLA 270)", row: "potato-031:p3", level: dataset, relation: "same model"}
+      - {param: ground_area_m2, row: "potato-031:p4", level: dataset, relation: "same model"}
+      - {param: mother_tuber_supply_end_lai, row: "potato-031:p2", level: dataset, relation: "same model"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-P3-lintul
+    window: [0.5, 1.6]
+    window_basis: keep
+
+  - id_pattern: "P3i"
+    ids: [P3i]
+    crop: potato
+    paramsets: [bintje]
+    variants: [F, B, S]
+    status: new
+    quantity: "Season-peak LAI at matched density"
+    unit: "m2 m-2"
+    stage: "seasonal maximum of live leaf area"
+    scenario: potato_3p33
+    measurement: "max live leaf area / 0.30 m2"
+    evidence:
+      - {source: potato-062, page: 1, locator: "text (Fig. 1), quadratic-regression maxima", value: "2.0-4.0 (Danshakuimo 2.4 / 2.0; Norin No. 1 4.0 / 3.0; Sapporo / Shimamatsu)", unit: "m2 m-2", stage: "seasonal maximum", treatment: "halved seed tubers; Hokkaido field 1977; 75 x 40 / 75 x 39 cm (3.33-3.42 pl m-2)", evidence_type: measured, confidence: L}
+    context_unscored:
+      - {source: potato-027, page: 16, locator: "Table 13", value: "LAI 3.0-6.8 (Iwama 1999, wet/dry shelters)", note: "secondary citation, density not stated"}
+    shared_source_params: []
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: false
+    contrast_id: C-P3i
+    not_applicable: {tps_reference: "true-seed propagule; evidence is seed tuber"}
+    window: [1.33, 6.0]
+    window_basis: factor_1_5
+    estimate_main_v22: "3.24, 3.25, 3.23"
+
+  - id_pattern: "P4"
+    ids: [P4]
+    crop: potato
+    paramsets: [bintje]
+    variants: [F, B, S]
+    status: restricted
+    quantity: "Thermal time (base 0) from emergence to leaf area 0.75 m2 (LAI 3)"
+    unit: degCd
+    stage: "first crossing of LA 0.75 m2 (required; no crossing -> MeasurementUnavailable)"
+    measurement: unchanged
+    evidence:
+      - {source: potato-031, page: 4, locator: "text; Table 1", value: 650, unit: degCd, stage: "emergence to 100% cover", treatment: "LINTUL-POTATO-DSS TSUM, seed tuber, base 0, 4 pl m-2, no stress", evidence_type: model_parameter, confidence: L}
+    shared_source_params:
+      - {param: "sla_low_light, ground_area_m2, mother_tuber_supply_end_lai", row: "potato-031:p2-4", level: dataset, relation: "same model"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-P4
+    removed_keys: [P4-tps_reference-F, P4-tps_reference-B, P4-tps_reference-S]
+    removed_reason: "no TPS-specific evidence mapped; the three strict xfails are deleted"
+    window: [450, 1000]
+    window_basis: keep
+
+  - id_pattern: "P5a"
+    ids: [P5a]
+    crop: potato
+    paramsets: [tps_reference]
+    variants: [F, B, S]
+    status: redefined
+    quantity: "Tuber dry matter per plant at final harvest, matched density"
+    unit: "g DM plant-1"
+    stage: "season end (final harvest)"
+    scenario: potato_tps_6p7
+    measurement: "live tuber DM + harvest_dry_g at the last frame, ground 0.149254 m2"
+    evidence:
+      - {source: potato-005, page: 12, locator: "Table 5", value: "511.2 +- 7.8 g m-2 -> 76.3 g plant-1", unit: "g m-2", stage: "final harvest, 2180 degCd", treatment: "TPS SOLHY007, D1 one plant per hole, 6.7 pl m-2 (0.75 x 0.20 m, p2), Wageningen field 2021", evidence_type: measured, confidence: L}
+    shared_source_params: []
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: false
+    contrast_id: C-P5a-tps
+    window: [50.9, 114.5]
+    window_basis: factor_1_5
+    estimate_main_v22: "F 240, B 240 (potential mass, one distinct outcome), S 36.5"
+
+  - id_pattern: "P5a"
+    ids: [P5a]
+    crop: potato
+    paramsets: [bintje]
+    variants: [F, B, S]
+    status: demoted
+    quantity: "Tuber dry matter per plant at season end"
+    unit: g DM
+    stage: "season end"
+    measurement: unchanged
+    evidence:
+      - {source: potato-005, page: 12, locator: "Table 5", value: "TPS stand only", unit: "g m-2", stage: "-", treatment: "TPS, not seed tuber", evidence_type: measured, confidence: L}
+      - {source: potato-025, page: 10, locator: text, value: "3.30 g DM per MJ intercepted PAR (large tubers)", unit: "g MJ-1", stage: "-", treatment: "a RUE, not a yield", evidence_type: measured, confidence: L}
+    shared_source_params: []
+    classification: design_sanity
+    counted_in_headline: false
+    contrast_id: null
+    follow_up: "map a seed-tuber tuber DM at known density (candidates potato-012 SPAR Kennebec 12 pl m-2; potato-026 per-plant yields); page check required"
+    window: [80, 350]
+    window_basis: keep
+
+  - id_pattern: "P5b"
+    ids: [P5b]
+    crop: potato
+    paramsets: potato_all
+    variants: [F, B, S]
+    status: reclassified
+    quantity: "Tuber dry-matter fraction"
+    unit: "-"
+    stage: "season end"
+    measurement: unchanged
+    evidence:
+      - {source: potato-005, page: 12, locator: "Table 5", value: "19.6 +- 0.1%", unit: "%", stage: "final harvest", treatment: "TPS D1, 6.7 pl m-2, Wageningen 2021", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: fruit_dry_matter_fraction, row: "none ([E] prior 0.2)", level: quantity, relation: "output equals the parameter in every scenario (0.20)"}
+    classification: parameter_check
+    counted_in_headline: false
+    count_once: true
+    contrast_id: C-P5b
+    window: [0.17, 0.23]
+    window_basis: keep
+
+  - id_pattern: "P6a"
+    ids: [P6a]
+    crop: potato
+    paramsets: potato_all
+    variants: [S]
+    status: unchanged
+    quantity: "Seed-pool fraction left on the emergence day"
+    unit: "-"
+    stage: "emergence day"
+    measurement: unchanged
+    evidence:
+      - {source: none, page: null, locator: "gradual-supply rule [E] (rate transferred from maize-009 p4)", value: "-", unit: "-", stage: "-", treatment: "-", evidence_type: none, confidence: E}
+    shared_source_params: []
+    classification: design_sanity
+    counted_in_headline: false
+    contrast_id: null
+    window: [0.5, 1.0]
+    window_basis: keep
+
+  - id_pattern: "P6b"
+    ids: [P6b]
+    crop: potato
+    paramsets: [bintje]
+    variants: [S]
+    status: unchanged
+    quantity: "Seed-pool fraction left when LAI first reaches 1.0"
+    unit: "-"
+    stage: "first crossing of LAI 1.0 (required; no last-frame fallback)"
+    measurement: unchanged
+    evidence:
+      - {source: potato-031, page: 2, locator: text, value: "mother tuber stops supplying at LAI 0.75", unit: "m2 m-2", stage: "-", treatment: "LINTUL-POTATO 1.0, seed tuber", evidence_type: model_parameter, confidence: L}
+    shared_source_params:
+      - {param: mother_tuber_supply_end_lai, row: "potato-031:p2", level: quantity, relation: "same row"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-P6
+    window: [0.0, 0.25]
+    window_basis: keep
+
+  # ---------------------------------------------------------------- invariants
+  - id_pattern: "C1"
+    ids: [C1]
+    crop: [tomato, maize, potato]
+    paramsets: {tomato: tomato_all, maize: maize_all, potato: potato_all}
+    variants: [S]
+    status: redefined
+    quantity: "Dry-matter conservation residual"
+    unit: g DM
+    stage: "every frame"
+    measurement: "max over frames of |seed_source + assimilated - (standing + harvest + removed + respired + reserve)|"
+    previous_measurement: "last frame only"
+    evidence:
+      - {source: none, page: null, locator: "audit section 8 invariant", value: "identity [D]", unit: "-", stage: "-", treatment: "-", evidence_type: none, confidence: D}
+    shared_source_params: []
+    classification: invariant
+    counted_in_headline: false
+    contrast_id: null
+    window: [0, 1.0e-7]
+    window_basis: keep
+
+  # ---------------------------------------------------------------- v2.2 acceptance ctests (tests/cpp/sim/test_seedling_v22.cpp)
+  - id_pattern: "A*"
+    harness: ctest
+    tag: "[seedling-v22]"
+    crop: tomato
+    status: unchanged
+    entries:
+      A1: {quantity: "zero-assimilation days after emergence <= 1", classification: design_sanity}
+      A2: {quantity: "cotyledon pair <= template blade 3.9 cm2; >= 0.9 cm2 at 20 C (fallback F1 trigger)", classification: design_sanity, evidence: {source: A2-006, page: 20, value: "0.91-2.17 cm2", evidence_type: measured, role: "diagnostic and trigger only"}}
+      A3: {quantity: "drawn area = exported area", classification: invariant}
+      A4: {quantity: "timing identity with v2 S and B", classification: invariant}
+      A5: {quantity: "F/B, maize, potato golden identity", classification: invariant}
+      A6: {quantity: "pose identity S vs B", classification: invariant}
+      A7: {quantity: "uncounted organs; 270 degCd to the count; stage 0 at count", classification: shared_source, shared_source_params: [{param: first_leaf_delay_degC_day, row: "tomato-038:p11", level: quantity}]}
+      A8: {quantity: "closure identity and determinism", classification: invariant}
+      A9: {quantity: "root:shoot 0.10-0.20 to first anthesis", classification: shared_source, shared_source_params: [{param: root_sink_fraction_of_aboveground_vegetative, row: "tomato-072:p238", level: quantity}]}
+    counted_in_headline: false
+
+  - id_pattern: "seedling-v23 ctests"
+    harness: ctest
+    tag: "[seedling-v23]"
+    crop: [tomato, maize]
+    status: pending_branch
+    classification: invariant
+    counted_in_headline: false
+    note: "Mirror the pre-registered T2s/Z-early/Zs checks and the count/anthesis identity; not counted."
+
+  # ---------------------------------------------------------------- v2.3 pre-registered seedling checks (branch v23-geom)
+  - id_pattern: "T2s-a"
+    ids: [T2s-a]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [F, B, S]
+    status: pending_branch
+    quantity: "Drawn plant height when the 4th leaf is counted"
+    unit: cm
+    stage: "first day leaf_count >= 4 (required)"
+    measurement: "100 x height_m on that day"
+    evidence:
+      - {source: tomato-011, page: 5, locator: text, value: "9 (Exp 1) / 14 (Exp 2)", unit: cm, stage: "3-4 leaves, treatment start", treatment: "Ingar F1, greenhouse raising before LED treatments; leaf-count criterion not stated", evidence_type: measured, confidence: L}
+    shared_source_params: []
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: false
+    contrast_id: C-T2s-a
+    window: [9, 14]
+    window_basis: keep
+    estimate_v23: "12.5-13.3 (15/15 inside)"
+
+  - id_pattern: "T2s-b"
+    ids: [T2s-b]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [F, B, S]
+    status: pending_branch
+    quantity: "Main-stem length when the 5th leaf is counted"
+    unit: cm
+    stage: "first day leaf_count >= 5 (required)"
+    measurement: "100 x main-stem path length (hypocotyl + main-axis internodes)"
+    evidence:
+      - {source: tomato-060, page: 3, locator: "Table 1", value: "15.7-21.3 at 5.0-5.3 leaves", unit: cm, stage: "21 d after germination", treatment: "Momotaro plug seedlings, Sakai lowland (38.1/25.5 C) or Kawakami highland (31.4/16.4 C), 22% shade", evidence_type: measured, confidence: L}
+    shared_source_params: []
+    shared_source_note: "tomato-060 p3 also gives NL1 vs night temperature (an alternative record), not stem length."
+    classification: literature_independent
+    counted_in_headline: true
+    same_document: false
+    contrast_id: C-T2s-b
+    treatment_mismatch: "hot plug raising promotes stretching; chamber 20 C"
+    window: [15.7, 21.3]
+    window_basis: keep
+    estimate_v23: "12.6-13.4 (0/15 inside)"
+
+  - id_pattern: "T2s-leaf5"
+    ids: [T2s-leaf5]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [F, B, S]
+    status: pending_branch
+    quantity: "Shortest drawn leaf of ranks 1-4 on the day it is counted"
+    unit: cm
+    stage: "count day of each rank"
+    measurement: unchanged
+    evidence:
+      - {source: tomato-038, page: 6, locator: "text; p11 Fig. 6A", value: ">= 5", unit: cm, stage: "count", treatment: T038_NPEC, evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: "first_leaf_delay_degC_day and the F/B count-length rule", row: "tomato-038:p6, tomato-038:p11", level: quantity, relation: "the same rule defines the count"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T2s-leaf5
+    window: [5.0, .inf]
+    window_basis: keep
+
+  - id_pattern: "T2s-angle"
+    ids: [T2s-angle]
+    crop: tomato
+    paramsets: tomato_all
+    variants: [F, B, S]
+    status: pending_branch
+    quantity: "Elevation of the 3rd leaf on its count day"
+    unit: deg
+    stage: "first day leaf_count >= 3"
+    measurement: unchanged
+    evidence:
+      - {source: tomato-044, page: 5, locator: "Fig. 1B", value: "petiole-stem angle 36-57 (elevation 33-54)", unit: deg, stage: "young plants", treatment: greenhouse, evidence_type: measured, confidence: L}
+      - {source: tomato-013, page: 63, locator: "Fig. 2", value: "49-55.5", unit: deg, stage: "young plants", treatment: greenhouse, evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: "young-leaf elevation 43.5 deg [D]", row: "tomato-044:p5, tomato-044:p4, tomato-013:p63", level: quantity, relation: "midpoint of the same range; every variant returns 43.5"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-T2s-angle
+    window: [33.0, 54.0]
+    window_basis: keep
+
+  - id_pattern: "Z-early-tips"
+    ids: [Z-early-tips]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: pending_branch
+    quantity: "Thermal time (base 8) from emergence to the 5th visible tip"
+    unit: degCd
+    stage: "5th tip"
+    measurement: unchanged
+    evidence:
+      - {source: maize-018, page: 7, locator: "Table 3a", value: "45.5-55.5 per tip x 5", unit: degCd, stage: "emergence to 5 tips", treatment: "field trial with shade tunnels", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: leaf_tip_phyllochron_degC_day, row: "maize-018:p7", level: quantity, relation: "50 [D] = midpoint of the same rows"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-Z-tips
+    window: [227.5, 277.5]
+    window_basis: keep
+
+  - id_pattern: "Z-early-h4|Z-early-h8"
+    ids: [Z-early-h4, Z-early-h8]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: demoted
+    quantity: "Drawn plant height at collar stage 4 / 8"
+    unit: m
+    stage: "first day leaf_count >= 4 / 8"
+    measurement: unchanged
+    evidence:
+      - {source: maize-037, page: 14, locator: "Table III", value: "0.09 / 0.20", unit: m, stage: "leaf stage 4 / 8", treatment: "synthetic stand of the España maize model, 7.14 pl m-2; height definition unresolved", evidence_type: simulation_output, confidence: L}
+    shared_source_params:
+      - {param: "vertical young-leaf rule", row: "maize-037:p5", level: document, relation: "same model"}
+    classification: design_sanity
+    counted_in_headline: false
+    contrast_id: null
+    window: {Z-early-h4: [0.045, 0.18], Z-early-h8: [0.10, 0.40]}
+    window_basis: keep
+
+  - id_pattern: "Z-early-vertical"
+    ids: [Z-early-vertical]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: pending_branch
+    quantity: "Minimum elevation of the three youngest leaves when 6 tips are visible"
+    unit: deg
+    stage: "6 tips"
+    measurement: unchanged
+    evidence:
+      - {source: maize-037, page: 5, locator: "p5-6 text", value: "three most recently appeared leaves stay vertical", unit: rule, stage: vegetative, treatment: "España maize model description", evidence_type: model_assumption, confidence: L}
+    shared_source_params:
+      - {param: "vertical leaf count 3 and elevation 85 deg", row: "maize-037:p5", level: quantity, relation: "same rule"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-Z-vertical
+    window: [75.0, 90.001]
+    window_basis: keep
+
+  - id_pattern: "Zs-sheath2|Zs-sheath6"
+    ids: [Zs-sheath2, Zs-sheath6]
+    crop: maize
+    paramsets: maize_all
+    variants: [F, B, S]
+    status: pending_branch
+    quantity: "Final sheath length of rank 2 / rank 6"
+    unit: cm
+    stage: "final"
+    measurement: unchanged
+    evidence:
+      - {source: maize-060, page: 5, locator: "Fig. 3", value: "7-9 (rank 2)", unit: cm, stage: final, treatment: "field maize", evidence_type: measured, confidence: L}
+      - {source: maize-061, page: 4, locator: "Fig. 1c", value: "17.2-19.5 (rank 6)", unit: cm, stage: final, treatment: "field maize", evidence_type: measured, confidence: L}
+    shared_source_params:
+      - {param: "sheath length by rank", row: "maize-060:p5, maize-061:p4", level: quantity, relation: "same figures"}
+    classification: shared_source
+    counted_in_headline: false
+    contrast_id: C-Zs
+    window: {Zs-sheath2: [7, 9], Zs-sheath6: [17.2, 19.5]}
+    window_basis: keep
+
+removed_records:
+  - {ids: ["T6@d100", "T6@d190"], replaced_by: T6, reason: "height divisor and two unaligned days; one stage-aligned check per scenario"}
+  - {keys: [P4-tps_reference-F, P4-tps_reference-B, P4-tps_reference-S], reason: "seed-tuber evidence applied to TPS"}
+
+estimate:
+  date: "2026-12-04"
+  inputs:
+    archived_main: ".claude/worktrees/v22-seedling/out/logs/v22fix_plaus.json (reproduces 108/136 with the committed classifier)"
+    scratch_main: "scratch runs of .claude/worktrees/v22-seedling/out/install/msvc/bin/cropsim.exe, sim sources identical to 45b101f"
+    archived_v23: ".claude/worktrees/v23-geom/out/baseline/after_reclass.json and cropsim_after.exe with v23-geom templates"
+  main_v22: {scenario_checks: "30/38", ila_distinct: "27/34", contrasts: 9, contrasts_all_inside: 5, contrasts_any_inside: 8,
+             per_variant: {F: "9/10", B: "8/10", S: "13/18"}, without_same_document: "19/26 scenario, 17/23 distinct", without_raster_reads: "25/32 scenario"}
+  v23_geom: {scenario_checks: "45/68", ila_distinct: "36/49", contrasts: 11, contrasts_all_inside: 6, contrasts_any_inside: 9}
+  superseded: {independent_literature_backed: "108/136 (withdrawn)", regression_suite_all_assertions: "322/385 (kept, dated, v2.2 d588c3f)"}
