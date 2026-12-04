@@ -1,6 +1,6 @@
 {
  "notes": "A5 v2 matrix config (docs/TRACK_A_IMPROVEMENT_PLAN.md 4.2 and section 9 amendment 2026-12-04). Early window by days since emergence (tomato <=20, maize <=12, i.e. Pheno4D day <= 21 and 13, P01 p5 and p9); synthetic training uses tri_matched only (D9); the density gate waives the held-out real domain only (amendment 2). data_dir points at the candidate ML cache.",
- "data_dir": "C:/cropsim_work/ml-cache-v22c",
+ "data_dir": "C:/cropsim_work/ml-cache-v3",
  "seeds": [
   0,
   1,
