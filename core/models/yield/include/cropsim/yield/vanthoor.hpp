@@ -53,6 +53,13 @@ struct VanthoorParams {
   double gross_mode = 0;   // [D] Eq. 9.12: 0 = as printed (P already net, R subtracted again); 1 = gross J*C/(4(C+2G))
   double tau_rgr = 0;      // s, averaging period of the crop RGR (Heuvelink: 5 d) for rgr_mode == 2
 
+  // --- determinate-habit / dwarf-cultivar extension (Righini et al. 2026, A2-030 p. 8, Eqs. 2-6, Table 4) [D].
+  // All four default to "off", so the Vanthoor 2011 behaviour is unchanged unless a parameter set enables them.
+  double t_base_dev = 0;           // degC; > 0: dT_CanSum/dt = max(T_Can - t_base_dev, 0)/86400 (default 0: Eq. 9.8, T_Can/86400)
+  double t_sum_final = 0;          // degC d; > 0: fruit set, fruit and organ growth stop beyond this T_CanSum (Eqs. 3, 4, 6)
+  double s_tsum_final = 0.05;      // 1/(degC d), logistic slope of h_Tsum24Final: S = 1/(1+exp(s (T_Sum - T_Sum^Final))), 0.05 = |s_Tsum_MN| of Table 9.2 mirrored [D]
+  double h24_from_cardinals = 0;   // 1: smooth h_Tcan24 switches rebuilt from t_*_24 so that they give 3 %/97 % at the cardinal temperatures
+
   bool smooth = true;      // smooth (thesis, default) or hard switches
   double dt_s = 60.0;      // fixed RK4 inner step [D, memo section 3]
 };
@@ -76,6 +83,7 @@ struct HourlyForcing {
   double par = 0;         // umol photons m-2 s-1: above canopy, or absorbed by the canopy if par_is_absorbed
   double co2 = 370;       // umol mol-1
   bool par_is_absorbed = false;  // [D] V2 feeds the thesis "PAR absorbed by the crop" directly as PAR_Can
+  double n_plants = 0;    // plants (stems) m-2; 0 = use VanthoorParams::n_plants (optional forcing column n_plants_m2) [D]
 };
 
 struct Fluxes {  // diagnostic instantaneous fluxes, mg CH2O m-2 s-1 unless noted
@@ -98,6 +106,7 @@ double carbon_residual(const VanthoorState& s);
 // Helper functions exposed for unit tests (V0 anchors).
 double trapezoid(double t, double base, double opt1, double opt2, double max);
 double h_tcan24(const VanthoorParams& p, double t24);   // Fig. 3.3, smooth/hard according to p.smooth
+double h_tsum24_final(const VanthoorParams& p, double t_sum);  // Righini Eq. 5 (1 before t_sum_final, 0 after) [D]
 double h_tcan(const VanthoorParams& p, double t);
 double fruit_set_max(const VanthoorParams& p, double t24, double n_plants);   // fruits m-2 s-1, Eq. 9.30
 double r_dev(const VanthoorParams& p, double t24);                           // s-1, Eq. 9.32

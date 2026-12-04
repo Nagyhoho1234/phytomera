@@ -1,0 +1,134 @@
+{
+ "dutch_agc_reference_c4": {
+  "days": 166,
+  "dm_har_g_m2": 1126.893633962845,
+  "fresh_kg_m2_eta_dmfm": 17.973953461707378,
+  "lai_end": 3.0,
+  "carbon_residual_max": 1.7271933805020652e-14,
+  "T_mean_season": 22.72135266064256,
+  "params_id": "vanthoor2011-agc-axiany",
+  "provenance_counts": {
+   "C": 1,
+   "D": 7,
+   "E": 1,
+   "M": 72
+  },
+  "label": "[C] calibrated on the Reference compartment"
+ },
+ "dutch_agc_reference_vanthoor_default": {
+  "days": 166,
+  "dm_har_g_m2": 1828.862687924775,
+  "fresh_kg_m2_eta_dmfm": 29.170359872400162,
+  "lai_end": 3.0,
+  "carbon_residual_max": 1.1908344155436179e-14,
+  "T_mean_season": 22.72135266064256,
+  "params_id": "vanthoor2011",
+  "provenance_counts": {
+   "D": 7,
+   "M": 74
+  },
+  "label": "[M] unchanged Vanthoor 2011 set"
+ },
+ "dwarf_chamber_reference_f12414_c4": {
+  "days": 113,
+  "dm_har_g_m2": 786.7779205623926,
+  "fresh_kg_m2_eta_dmfm": 12.549107832970163,
+  "lai_end": 1.404454330509631,
+  "carbon_residual_max": 1.2637016147301245e-14,
+  "T_mean_season": 20.712020648967552,
+  "params_id": "vanthoor2011-dwarf-f12414",
+  "provenance_counts": {
+   "C": 5,
+   "D": 9,
+   "M": 71
+  },
+  "label": "[C] calibrated on folders 1-4"
+ },
+ "dwarf_chamber_reference_f12414_righini": {
+  "days": 113,
+  "dm_har_g_m2": 705.0707764754969,
+  "fresh_kg_m2_eta_dmfm": 11.245878884784178,
+  "lai_end": 1.9505485436840575,
+  "carbon_residual_max": 1.5569691466618173e-14,
+  "T_mean_season": 20.712020648967552,
+  "params_id": "vanthoor2011-dwarf-f12414",
+  "provenance_counts": {
+   "D": 9,
+   "M": 76
+  },
+  "label": "[M] Righini 2026 Table 4"
+ },
+ "dwarf_chamber_reference_f13469b_c4": {
+  "days": 113,
+  "dm_har_g_m2": 676.6296934014407,
+  "fresh_kg_m2_eta_dmfm": 10.792243609752981,
+  "lai_end": 0.734501672678746,
+  "carbon_residual_max": 1.6133235738172614e-14,
+  "T_mean_season": 20.712020648967552,
+  "params_id": "vanthoor2011-dwarf-f13469b",
+  "provenance_counts": {
+   "C": 5,
+   "D": 9,
+   "M": 71
+  },
+  "label": "[C] calibrated on folders 1-4"
+ },
+ "dwarf_chamber_reference_f13469b_righini": {
+  "days": 113,
+  "dm_har_g_m2": 781.6820088689332,
+  "fresh_kg_m2_eta_dmfm": 12.467828041459486,
+  "lai_end": 1.2981765052413308,
+  "carbon_residual_max": 1.7525856735179924e-14,
+  "T_mean_season": 20.712020648967552,
+  "params_id": "vanthoor2011-dwarf-f13469b",
+  "provenance_counts": {
+   "D": 9,
+   "M": 76
+  },
+  "label": "[M] Righini 2026 Table 4"
+ },
+ "hungary_greenhouse_spring_agc_c4": {
+  "days": 120,
+  "dm_har_g_m2": 586.3257729535205,
+  "fresh_kg_m2_eta_dmfm": 9.351896078608654,
+  "lai_end": 2.5648066009937893,
+  "carbon_residual_max": 7.828349886474963e-15,
+  "T_mean_season": 22.313559027777774,
+  "params_id": "vanthoor2011-agc-axiany",
+  "provenance_counts": {
+   "C": 1,
+   "D": 7,
+   "E": 1,
+   "M": 72
+  },
+  "label": "[E] prescribed greenhouse climate over real outside weather"
+ },
+ "hungary_greenhouse_spring_vanthoor_default": {
+  "days": 120,
+  "dm_har_g_m2": 898.7690209845922,
+  "fresh_kg_m2_eta_dmfm": 14.335365884704245,
+  "lai_end": 2.5620222446067302,
+  "carbon_residual_max": 1.5269072756343062e-14,
+  "T_mean_season": 22.313559027777774,
+  "params_id": "vanthoor2011",
+  "provenance_counts": {
+   "D": 7,
+   "M": 74
+  },
+  "label": "[E] prescribed greenhouse climate over real outside weather"
+ },
+ "hungary_openfield_season_vanthoor_default": {
+  "days": 120,
+  "dm_har_g_m2": 885.1915183005676,
+  "fresh_kg_m2_eta_dmfm": 14.118804716894054,
+  "lai_end": 3.0,
+  "carbon_residual_max": 1.3301210535881093e-14,
+  "T_mean_season": 21.94489583333333,
+  "params_id": "vanthoor2011",
+  "provenance_counts": {
+   "D": 7,
+   "M": 74
+  },
+  "label": "[E] OUT-OF-DOMAIN (greenhouse model applied to an open-field season)"
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "run_spec_version": 2,
+  "template": "../../../data/crops/tomato/tomato.yaml",
+  "model_profile": {
+    "id": "yield-vanthoor",
+    "version": 1
+  },
+  "scenario_info": {
+    "name": "hungary_openfield_season_vanthoor_default",
+    "label": "[E] OUT-OF-DOMAIN (greenhouse model applied to an open-field season)",
+    "note": "Hungarian open-field season, transplant 15 May 2023, Debrecen reanalysis weather. Yield numbers are indicative only: no water, wind, chilling or heat-set model; determinate processing-tomato habit is not represented (dwarf determinate sets are cultivar-specific to LED chambers).",
+    "domain": "OUT OF DOMAIN"
+  },
+  "hourly_weather_file": "forcing/hungary_openfield_season.csv",
+  "yield": {
+    "coupling": "standalone",
+    "params": "../../../data/params/yield/tomato/vanthoor2011.yaml",
+    "n_plants_m2": 2.5,
+    "lai_max": 3.0,
+    "days": 120,
+    "cycle_forcing": false,
+    "initial": {
+      "c_leaf_mg_m2": 12000.0,
+      "c_stem_mg_m2": 8000.0,
+      "t_can_sum_degC_d": -300.0
+    }
+  }
+}

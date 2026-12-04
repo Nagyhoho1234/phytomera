@@ -33,7 +33,7 @@ VanthoorState from_vec(const Vec& v) {
 
 double h_tcansum(const VanthoorParams& p, double tsum) {
   const double x = tsum / p.t_sum_end;
-  if (p.smooth) {  // Eq. B.6 [M02 p. 266]; grouping reconstructed from the page image text
+  if (p.smooth) {  // Eq. B.6 [M02 p. 266]; grouping confirmed on the page image (M02 p. 266)
     const double e = p.smooth_eps_b6;
     return 0.5 * (x + std::sqrt(x * x + e)) - 0.5 * ((x - 1.0) + std::sqrt((x - 1.0) * (x - 1.0) + e));
   }
@@ -69,7 +69,24 @@ double trapezoid(double t, double base, double opt1, double opt2, double max) {
   return (max - t) / (max - opt2);
 }
 
+double h_tsum24_final(const VanthoorParams& p, double t_sum) {
+  // Righini et al. 2026 Eq. 5 [A2-030 p. 8]: printed with the branches inverted; the text ("halted once T_sum^Final is
+  // reached") gives h = 1 before and 0 after [D].  Smoothed with a logistic like the other T_Sum switches [D].
+  if (!(p.t_sum_final > 0)) return 1.0;
+  if (p.smooth) return sw(t_sum, p.s_tsum_final, p.t_sum_final);
+  return t_sum < p.t_sum_final ? 1.0 : 0.0;
+}
+
 double h_tcan24(const VanthoorParams& p, double t24) {
+  if (p.smooth && p.h24_from_cardinals != 0.0) {
+    // [D] Appendix-B smooth form rebuilt from the cardinal temperatures: switch point at the middle of each ramp,
+    // slope so that the switch gives 3 % / 97 % at the cardinal temperature.  Reproduces Table 9.2 exactly for the
+    // Vanthoor cardinals (12/18/22/27 degC -> s = -1.1587 at 15 degC and 1.3904 at 24.5 degC) [M02 p. 273].
+    const double kk = 2.0 * std::log(0.97 / 0.03);
+    const double s1 = -kk / (p.t_opt1_24 - p.t_base_24), k1 = 0.5 * (p.t_base_24 + p.t_opt1_24);
+    const double s2 = kk / (p.t_max_24 - p.t_opt2_24), k2 = 0.5 * (p.t_opt2_24 + p.t_max_24);
+    return sw(t24, s1, k1) * sw(t24, s2, k2);
+  }
   if (p.smooth)  // Eq. B.3 with Table 9.2 [M02 pp. 265, 273]
     return sw(t24, p.s_tcan24_min, p.k_tcan24_min) * sw(t24, p.s_tcan24_max, p.k_tcan24_max);
   return trapezoid(t24, p.t_base_24, p.t_opt1_24, p.t_opt2_24, p.t_max_24);  // Fig. 3.3, Table 9.1 p. 272
@@ -137,7 +154,10 @@ void derivatives(const VanthoorParams& p, const VanthoorState& s, const HourlyFo
     // Eq. 9.12 as printed, J(C-G)/(4(C+2G)), is the Farquhar (1980, 1988) electron-transport-limited rate that
     // is already NET of photorespiratory CO2 release; subtracting Eq. 9.13 from it counts photorespiration twice.
     // gross_mode 1 [D] uses the gross carboxylation J*C/(4(C+2G)), so that P - R (Eq. 9.10) equals the Farquhar
-    // net rate the thesis text describes ("net = gross minus photorespiration", M02 p. 246).  0 = literal print.
+    // net rate the thesis text describes ("net = gross minus photorespiration", M02 p. 250 (printed p. 246)).
+    // 0 = literal print.  Eq. 9.13 R = P*Gamma/CO2_Stom is Farquhar's photorespiration only for P = gross
+    // carboxylation J*C/(4(C+2G)) [M02 p. 251]; thesis Ch. 9 is the journal e-appendix [M02 p. 245;
+    // YIELD_Y_APPENDIX_CHECK.md section 1].
     pg = p.gross_mode != 0.0 ? j * co2_stom / (4.0 * (co2_stom + 2.0 * gamma))
                              : j * (co2_stom - gamma) / (4.0 * (co2_stom + 2.0 * gamma));  // Eq. 9.12
     rr = pg * gamma / co2_stom;                                                          // Eq. 9.13
@@ -150,12 +170,13 @@ void derivatives(const VanthoorParams& p, const VanthoorState& s, const HourlyFo
   const double h_t = h_tcan(p, f.t_can), h_t24 = h_tcan24(p, s.t_can24);
   const double h_sum = h_tcansum(p, s.t_can_sum);
   const double gt = g_tcan24(p, s.t_can24);
-  const double mc_pot_fruit = h_buforg * h_t * h_t24 * h_sum * gt * p.rg_fruit;  // Eq. 9.24
-  const double mc_leaf = h_buforg * h_t24 * gt * p.rg_leaf;                       // Eq. 9.25
-  const double mc_stem = h_buforg * h_t24 * gt * p.rg_stem;
+  const double h_fin = h_tsum24_final(p, s.t_can_sum);  // Righini Eq. 4/6 factor, 1 when t_sum_final is off
+  const double mc_pot_fruit = h_buforg * h_t * h_t24 * h_sum * gt * p.rg_fruit * h_fin;  // Eq. 9.24 (x Righini Eq. 4)
+  const double mc_leaf = h_buforg * h_t24 * gt * p.rg_leaf * h_fin;                       // Eq. 9.25 (x Righini Eq. 6)
+  const double mc_stem = h_buforg * h_t24 * gt * p.rg_stem * h_fin;
 
   // ---- fruit set, Eq. 9.29-9.30 / B.4 [M02 pp. 257, 266] ------------------------------------------------------
-  const double mn1_max = fruit_set_max(p, s.t_can24, p.n_plants);
+  const double mn1_max = fruit_set_max(p, s.t_can24, f.n_plants > 0 ? f.n_plants : p.n_plants) * h_fin;  // Righini Eq. 3
   const double set_frac = p.smooth ? sw(mc_pot_fruit, p.s_fruitset, p.k_fruitset)
                                    : std::min(1.0, mc_pot_fruit / p.r_maxfrtset);
   const double mn_set = mn1_max * set_frac;
@@ -174,7 +195,7 @@ void derivatives(const VanthoorParams& p, const VanthoorState& s, const HourlyFo
     const double t_j = (j + 0.5) * g.fgp / kNDev;  // Eq. 9.42 (j-1+0.5 with 1-based j)
     const double e = std::exp(-g.b * (t_j - g.m));
     gr[j] = p.g_max * std::exp(-e) * g.b * e;      // Eq. 9.38 (mg CH2O fruit-1 d-1)
-    if (j >= 1) sum_ng += std::max(s.n_fruit[j], 0.0) * gr[j];  // Eq. 9.37, sum j = 2..n_Dev [D]
+    if (j >= 1) sum_ng += std::max(s.n_fruit[j], 0.0) * gr[j];  // Eq. 9.37: j = 2..n_Dev as printed beside the equation [M02 p. 259]
   }
   const double remainder = std::max(mc_pot_fruit - mc_fruit1, 0.0);
   if (sum_ng > 1e-12) {
@@ -232,7 +253,8 @@ void derivatives(const VanthoorParams& p, const VanthoorState& s, const HourlyFo
   d.c_leaf = mc_leaf - maint_leaf;                  // Eq. 9.4 (pruning applied after the step)
   d.c_stem = mc_stem - maint_stem;                  // Eq. 9.6
   d.dm_har = p.eta_c_dm * mc_har;                   // Eq. 9.7
-  d.t_can_sum = f.t_can / 86400.0;                  // Eq. 9.8
+  // Eq. 9.8; Righini Eq. 2 is printed without a base temperature, so t_base_dev defaults to 0 (see params note) [D]
+  d.t_can_sum = (p.t_base_dev > 0 ? std::max(f.t_can - p.t_base_dev, 0.0) : f.t_can) / 86400.0;
   d.t_can24 = (p.k_24 * f.t_can - s.t_can24) / p.tau_24;  // Eq. 9.9 / A.2
   d.photo_cum = mc_airbuf;
   d.resp_growth_cum = mc_buf_air;
@@ -275,7 +297,10 @@ void step(const VanthoorParams& p, VanthoorState& s, const HourlyForcing& f, dou
   s = from_vec(y1);
   s.total0 = total0;
 
-  // Leaf pruning, Eq. 9.46-9.47 / B.5 [M02 pp. 261, 266]: instantaneous removal of the excess above C_Leaf^Max.
+  // Leaf pruning, Eq. 9.46-9.47 [M02 p. 261], applied as an instantaneous post-step clamp in both switch modes [D].
+  // Eq. B.5 [M02 p. 266, Table 9.2 p. 273, s = -5e-5] is NOT used: as printed it is two-sided (S > 0 below
+  // C_Leaf^Max gives a negative pruning flow that creates leaf C) and would pin LAI at LAI_max from day 1,
+  // contradicting the V1 results; GreenLight also uses a one-sided form (YIELD_Y_APPENDIX_CHECK.md section 2).
   const double c_leaf_max = p.lai_max / p.sla;
   if (s.c_leaf > c_leaf_max) {
     s.pruned_cum += s.c_leaf - c_leaf_max;
