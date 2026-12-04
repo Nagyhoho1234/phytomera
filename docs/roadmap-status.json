@@ -260,7 +260,7 @@
                     {
                         "id": "C5",
                         "title": "Potato and maize yield-model choice memo (Opus)",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Recommended model and fallback per crop with verification targets, public calibration/held-out data, coupling to tubers/ear anchors and a Sonnet implementation brief.",
                         "depends_on": [],
                         "blockers": [],
@@ -274,8 +274,8 @@
                     {
                         "id": "C6",
                         "title": "Potato and maize Y implemented, verified and coupled",
-                        "status": "planned",
-                        "accept": "Published simulations reproduced within tolerance; held-out field error reported; coupled to v2 architectures with anchors preserved; Hungarian field scenarios.",
+                        "status": "active",
+                        "accept": "WOFOST 7.2 (C5 memo). C6a done 2026-12-04: WOFOST engine reproduces 24/24 PCSE reference cases (54,050 daily values). Next: Raymundo/DROPS/Welcker calibration + held-out, Hungarian weather; C6b coupling after E4. Published simulations reproduced within tolerance; held-out field error reported; coupled to v2 architectures with anchors preserved; Hungarian field scenarios.",
                         "depends_on": ["C5", "E4"],
                         "blockers": [],
                         "links": [

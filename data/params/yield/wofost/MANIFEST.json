@@ -1,0 +1,990 @@
+{
+ "licence": "EUPL 1.1 (PCSE and WOFOST_crop_parameters, Alterra/WUR, A. de Wit)",
+ "purpose": "verification data only; not vendored into C++",
+ "files": [
+  {
+   "path": "crop_parameters/maize.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/WOFOST_crop_parameters/fc6eda46ea0081eb0ad31fa92ea49fea60e11075/maize.yaml",
+   "repo": "ajwdewit/WOFOST_crop_parameters",
+   "commit": "fc6eda46ea0081eb0ad31fa92ea49fea60e11075",
+   "sha256": "bcc63309c8c96137fe3f5463585463387169f3c15a4a8d102a43820b695d88d9",
+   "bytes": 27148
+  },
+  {
+   "path": "crop_parameters/potato.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/WOFOST_crop_parameters/fc6eda46ea0081eb0ad31fa92ea49fea60e11075/potato.yaml",
+   "repo": "ajwdewit/WOFOST_crop_parameters",
+   "commit": "fc6eda46ea0081eb0ad31fa92ea49fea60e11075",
+   "sha256": "ff1240ed85021a82bbdb797b46d9e22da23e87764812175fde011a4b7a69baad",
+   "bytes": 32577
+  },
+  {
+   "path": "crop_parameters/sunflower.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/WOFOST_crop_parameters/fc6eda46ea0081eb0ad31fa92ea49fea60e11075/sunflower.yaml",
+   "repo": "ajwdewit/WOFOST_crop_parameters",
+   "commit": "fc6eda46ea0081eb0ad31fa92ea49fea60e11075",
+   "sha256": "dfd38c057184f11d290e6d01c0a2d6019b08848e8ef535e07aa8f557b98cf119",
+   "bytes": 14163
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_10.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_10.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "5392d917ec0341fb35b9ef15e8a24bc6849970e5d29041f3077ab25258fee28e",
+   "bytes": 117261
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_11.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_11.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "514710ae5fd08a6f82ecf0c20cadb621a01bff7c1c9c6280c08fe1abd9b148d1",
+   "bytes": 48324
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_12.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_12.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "3204d38f06e8dfffb5d742d1645ff73c867f8d47a4e5d63f9446ce2458ad24ff",
+   "bytes": 38360
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_13.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_13.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "7fe1071887ae81b9b38e992844b766380a8ffcc53b7acb2e410f5e08b5946222",
+   "bytes": 52434
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_14.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_14.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "12e5a07b9d31ed945b1598de5792c8f190a9c7a0e00d0aeddb405df74685ada4",
+   "bytes": 50047
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_15.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_15.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "6d5458baf26f4e38083c21007419f76acc77e3bd726c3a3a44275a9b01208fa2",
+   "bytes": 33860
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_16.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_16.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "1c325d00a2e10e07a3e7dcb04954764b5eff74649030d45108ba66e05b1927e2",
+   "bytes": 33656
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_40.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_40.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "81400b5ac62cb99629b0cbd04fe34afdcb2cdb609fbceba1adc94555451b97d7",
+   "bytes": 86020
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_41.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_41.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "35e86bf3414656b210a2cd7699e9340ab6daf77e0d11604cf76689c3df7a5dfe",
+   "bytes": 87375
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_42.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_42.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "5bf25a76c8b75f5db2a0a59bbe8c05050be223250b261ef2a7de0e128fa2a003",
+   "bytes": 85241
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_43.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_43.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "93691eca2ed153df4392449bbf5351ee3d619c55c26998bfc78c219f21beeafb",
+   "bytes": 83802
+  },
+  {
+   "path": "wofost72/test_assimilation_wofost72_44.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_assimilation_wofost72_44.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "614a619e03ca0fd5e3ec4ccfc75b2c8a9f43e2dbcd99a96e5dc7f83958cd42b4",
+   "bytes": 89510
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_10.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_10.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "307a3f6a5e858c52299364f45683771af2fc6f6dbb0f4eeef1338d55bf4918c3",
+   "bytes": 155018
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_11.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_11.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "649b3c849bf2ffbf881860a2f1fb45c7a7862b0e368f44b6de39a122416bc3f2",
+   "bytes": 62035
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_12.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_12.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "1c78b5288ab701e5ba186bf43a213009bb6def43e17ced4fe2a3cd9af53ff392",
+   "bytes": 49064
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_13.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_13.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "eedb1260343f7e1a318c24026a2e2cd4842b84dc503786b13a67b3bfabbe91d4",
+   "bytes": 67322
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_14.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_14.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "fade48cd8f1b7836b6e88cade53c00b654cec6b095969a694b2ec27f1f71ebad",
+   "bytes": 64052
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_15.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_15.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "a77ba448c01beeb45f6ece7ae9a1e0f0a5b62fbf2743d1eb0e5a3eb31dfc986c",
+   "bytes": 43109
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_16.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_16.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "2c7d2e31a4dbd4b66b9dbe02abc0df624346dc94cbf3749efd7a5d4b40febc03",
+   "bytes": 42871
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_40.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_40.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "b0d0749496ad5a2f9f9a60d0448d3792691c767b9b8a70bd2e4c13ab755c298f",
+   "bytes": 118924
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_41.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_41.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "a16c1f4588b7c90d759f48b3d5128b6497d2217009d44ac06e477da09b0e6170",
+   "bytes": 119517
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_42.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_42.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "8846bad8d30a7e46027a4a286229955ee9498decb49d68af5e03071887e84bdd",
+   "bytes": 119220
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_43.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_43.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "619e60badc7560c1dc35ec23bcc14591749ad9e640c466c5e27eb3b8494ddb2d",
+   "bytes": 115120
+  },
+  {
+   "path": "wofost72/test_astro_wofost72_44.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_astro_wofost72_44.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "c75ea9cddbd40e50f29b69ae5a47404712134164c8c6d98941f56c5ecc148589",
+   "bytes": 124251
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_10.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_10.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "41867034aa20f260e2d3073d77ed2578921163acdfca65cff74878aa46b71a57",
+   "bytes": 150280
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_11.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_11.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "848ceb8ceaeb24e2a0cbf78dd82e936988d16d8a66f854be04bb777067212e93",
+   "bytes": 62248
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_12.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_12.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "77cac095994089dbe5b02f7af920e304d4792b66cc97ba8bccd27672695adf31",
+   "bytes": 49754
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_13.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_13.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "37f5dd8b4829da1e2ab7d2c7bb027bb249192fce354bb7ba9d4819081baac8e2",
+   "bytes": 67678
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_14.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_14.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "0c6209a061c405fa79cca31f8f82f0c1d992b7ef446c1945249a5c26066aa801",
+   "bytes": 64614
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_15.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_15.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "f4dd992bffa1265ef0f182e939f3aab98f7d755c52126f6252f6f74d81ec7e3f",
+   "bytes": 43920
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_16.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_16.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "ed17ba66eabe880d7f1857f4f5561c339d3f4cb28dd60a6372900dbafe7e59a7",
+   "bytes": 43729
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_40.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_40.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "079c0f1afccceffe8b2e2e4e1e0bc19063e7f596c6004798355a066bfd7ffe1f",
+   "bytes": 110465
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_41.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_41.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "275effdf7074167db08292e680db06c29a640e448a405792dbdccaf80c9e44dc",
+   "bytes": 111819
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_42.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_42.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "0618d5079e948a2bb28cd3e37e8bad1f3892ae2ad09cfd343f26fb821d33c960",
+   "bytes": 109488
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_43.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_43.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "b635941ce442ab0d805fe6cb660b2fac3c2a711526d0c937a04f382dd7a7355e",
+   "bytes": 107097
+  },
+  {
+   "path": "wofost72/test_leafdynamics_wofost72_44.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_leafdynamics_wofost72_44.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "bf8c31902b70d551b36e84298e9f9ddbb4c449a82978679209782b584f9cbfe3",
+   "bytes": 114694
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_10.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_10.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "c3652f9dfe427f95c3db682d4fb818093386cc6fc045cd894307c441ca621bd1",
+   "bytes": 117984
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_11.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_11.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "2563c83a4e080099a2ffba760d80419583810e2f533787fa783b143133a045e6",
+   "bytes": 49307
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_12.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_12.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "3b220433901608182cb81ee910dbeb8b64b33557dfa6a4c1f2e91b935be594cd",
+   "bytes": 39309
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_13.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_13.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "92a6e38783d232da0d6b3cb4faa995599059815499baf4eea304206fbc41dd94",
+   "bytes": 53175
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_14.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_14.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "bf4890932de12b1cfce6f46ef206b2f2bfce98a2cee69e7248fcd4ef96e09482",
+   "bytes": 50895
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_15.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_15.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "f28f3b971d740a913df94a7beda442dd4f3e14d0d1705c91fc5622d04f7b0a29",
+   "bytes": 34938
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_16.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_16.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "1cf90e9f232b5e11facfa3d0e7c23c3c459a65099078511364817105824ded12",
+   "bytes": 34723
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_40.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_40.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "0006dda064d0e20508de24ffea52833b2d7aca29513c293c48757009057e0110",
+   "bytes": 88341
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_41.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_41.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "c3eaef8699db9fb2c226b7f5bf3ff8965ca058e1cf88759c42615cebd9fed9d3",
+   "bytes": 89391
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_42.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_42.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "fbdb54c8400eeb03758f164c53cc7cd6131083c21efaa4a137941c44385c877c",
+   "bytes": 87923
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_43.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_43.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "f5f48a396c34b66b52588c793904484ffb0786c96ef789f7d6fb69b94caa12b9",
+   "bytes": 85359
+  },
+  {
+   "path": "wofost72/test_partitioning_wofost72_44.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_partitioning_wofost72_44.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "2307fc975fb8ab6a8823f5bc6cb764acb9ed606eea60705aae40820474673cdd",
+   "bytes": 92028
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_10.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_10.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "99aa2261574d973d554628cf624524e39b00277f10955e8856ff63da1476ae7d",
+   "bytes": 116780
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_11.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_11.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "2a7caf1ad250fffa7f8d56c9300bb8023dd402ea0a28efcc23e7b0558cd7bb43",
+   "bytes": 47979
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_12.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_12.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "8039a96d8b80a422f7dea8fcb11cc038917a129d42ac6c48d9522c52b455f926",
+   "bytes": 38034
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_13.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_13.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "a9efae79a7ca80b0ba43c86138856b0aee2940485772686cd8f5fe521a263478",
+   "bytes": 52065
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_14.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_14.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "dec47b037e43173c6981437f70974a719412a0cdef9be8eaab5d3e2b86e80eb3",
+   "bytes": 49698
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_15.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_15.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "8622cd226b4d4a73ef133b7b6e3eeb640591d0250d96fab9751d72bb3fb0dcd8",
+   "bytes": 33552
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_16.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_16.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "34fb0659485a6d68373cb7100377e7df7b33de1c487d601db2e334c87bea050b",
+   "bytes": 33361
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_40.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_40.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "ed12b4e74cce081dd7451bf508db45db647f899d1f406ca1c81039b3ebe476a7",
+   "bytes": 86765
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_41.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_41.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "26814fb818e2c881d0989944a8695d8c8a58cb9d40d2c0aa2dcfcb5415a006a7",
+   "bytes": 87987
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_42.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_42.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "999f15db814bc6a1ce4b958a93b51a159e607e7f864b47585a3054106d9041c5",
+   "bytes": 85985
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_43.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_43.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "9ba886a8808d79af5345fd354357847eebcc6b8141e55cbfe5e64bd91abfde31",
+   "bytes": 84284
+  },
+  {
+   "path": "wofost72/test_phenology_wofost72_44.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_phenology_wofost72_44.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "f888afbd898828c99ed620fcb0fa463a94331b7d100aeaed6c2797eb49daf89a",
+   "bytes": 90565
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_10.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_10.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "af86e6b08a6d289bbebcc1917aa2fb7c5676062478b7e29a8e688e21771bdcb4",
+   "bytes": 171585
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_11.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_11.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "113645335bee97d7407b51d64f555e0103e4b0af77669033d1a7ca827a16f0c8",
+   "bytes": 69856
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_12.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_12.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "fff54d44834759f1c180f2e170bfc5afdccda1ee085828ae8e5052b6a8b54c35",
+   "bytes": 55788
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_13.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_13.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "ac65980e7348fc381f6d19b773d9b66b9f7d13f866efbe74ff4b93b9297c5c56",
+   "bytes": 75701
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_14.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_14.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "d928c64d9f1eab6e87fa45e3a5182fc2bb606e496a20488c539d2d7d8fc4f9ff",
+   "bytes": 72094
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_15.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_15.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "ffec9505daecec70a1321b4925bcb318b6d4af72e3ccd1d6e2ccf08698f2b19e",
+   "bytes": 49301
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_16.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_16.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "e97fc4a3aee273f2965fa2b5ae06ea9e243b20c3eb53c5c36925e39cef18c92c",
+   "bytes": 49028
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_40.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_40.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "40ed3fcf33623dbcc5280a2b2322df981aeb86081d4fce0d864ecca9894a5a5f",
+   "bytes": 125271
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_41.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_41.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "e9887899806423532297bd5643638ff8b293783930c298102af8b4238a5dbdba",
+   "bytes": 126110
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_42.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_42.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "8841e9b59057b5f188d824df8eb7cf440b231f5769441be112729e52c647d3f8",
+   "bytes": 124278
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_43.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_43.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "614a3065a13b06bf10453140d268ad331b296b6d8e6712035251f5a725012991",
+   "bytes": 121695
+  },
+  {
+   "path": "wofost72/test_potentialproduction_wofost72_44.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_potentialproduction_wofost72_44.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "9b19928933992a52bfec061274317727157f2f26c5a47cd3488ae966add441d1",
+   "bytes": 129773
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_10.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_10.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "3156d18e2c71e815998c3e653de8b38a602934da87e6467fd13b1811115cc158",
+   "bytes": 143689
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_11.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_11.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "bf72cd1f78ba6dcd6e8d572d1b7e6e83e213f3c1a0eda489787a81dc2eed1085",
+   "bytes": 57142
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_12.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_12.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "eb754709a41de4f2ea035f76a78d5a0950377013b52577f39deda807029bc3d9",
+   "bytes": 45255
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_13.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_13.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "89d65906c6ce749c5310684fcad1cdc3de91b63abdf4ce76186951815bbd1d56",
+   "bytes": 62148
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_14.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_14.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "90e1f62c6ea31978fc91f7d05507f12f66dd2917eb585031ab96f80d7e4964f1",
+   "bytes": 59172
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_15.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_15.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "a2be21230093a95e2ac51263453dee7478613ec3bf266dd16acc2e65280964c1",
+   "bytes": 39757
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_16.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_16.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "1cd6c6954124d83e13d7ec193cc54561444b559febef8c79939bdeba66a0f97a",
+   "bytes": 39482
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_40.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_40.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "95ac0092be1847b778a7341bf5eee7e92484b7a1404573fc1dd5a9c696da6b86",
+   "bytes": 105896
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_41.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_41.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "7b332644275a43d94feba56a887b0df8ad24fbf2fe6ed2c80c70f7719f0763d3",
+   "bytes": 106593
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_42.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_42.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "9dbb466b8b2456f27ac3824e34e03220dd4b1a59fc40050bf7723ed30aefd941",
+   "bytes": 105497
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_43.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_43.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "8d77042a86006412b8ccd7df4b9ac48d0272a1c564d75ee28f58f1795da519a7",
+   "bytes": 102593
+  },
+  {
+   "path": "wofost72/test_respiration_wofost72_44.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_respiration_wofost72_44.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "7cfad7c7b791e7f460b11d9b9cdae144f00582cb75ae6660cd3704888953be81",
+   "bytes": 109831
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_10.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_10.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "d05feabd6b958a13bacdf43b80b852f91b53dd5b72aef74bfbd1e8dfb9ea4dce",
+   "bytes": 124950
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_11.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_11.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "01c2f2ade1497988da94fc6e777dd25977d7cc3f99685665ce8136aedbd15a2f",
+   "bytes": 51904
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_12.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_12.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "797b94d78126e2647678939ce8acc6dd3c4d0ff0ceec6d05351cb49ce4a4e1c5",
+   "bytes": 41535
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_13.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_13.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "0bb08399154591015fb5858a918e1a00ef07b1dea6fb929438f6f745852049df",
+   "bytes": 56433
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_14.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_14.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "1ef31ff27a03eebd26937a5dc7a08a24e570bca4f91108c1f631e449870c794f",
+   "bytes": 54031
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_15.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_15.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "ac8a9c33716880e8efc79dec606a3738dfa06a42f679f523d4184ed762ac31bb",
+   "bytes": 36813
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_16.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_16.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "45d5e1cb70376fb7fd21700ce39f087d5f2fb742f4cfc15acf3a375c1711c92c",
+   "bytes": 36532
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_40.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_40.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "3798fb313d72b427167828f7abeac844d5f92ae63c2d1c29e52c1a3630c13058",
+   "bytes": 92810
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_41.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_41.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "dfdb87e6272add931aeb400fc156d674dafd54f4c6e1c02f668fa8c10b1e36a3",
+   "bytes": 93755
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_42.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_42.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "68fcb96e3d0bac962038b7df4d6f94d08b1e7734cb3bf877fed83d01951d53b8",
+   "bytes": 92087
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_43.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_43.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "d8cae58232f7c9923d0dc3d385c354332617242bfb62e4ccb5c5ab27547dd425",
+   "bytes": 90124
+  },
+  {
+   "path": "wofost72/test_rootdynamics_wofost72_44.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_rootdynamics_wofost72_44.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "886266321bdff3da828bd547fbad7a55102c34bcfdefc5d71c08fc129f98cbca",
+   "bytes": 96687
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_10.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_10.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "972d8362fc88b4972316ef1c48e0f262cec6f25ad52d764f6e2154474d688bd2",
+   "bytes": 156521
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_11.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_11.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "26842fd754a80fa4f681a52fdb9b6388409d3831e64bf2351474a89db85ae928",
+   "bytes": 60585
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_12.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_12.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "7189ba3bd89969d09358c24eecc9e6acd45a1ed627a6e62bb8960ac128094e8c",
+   "bytes": 49783
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_13.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_13.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "ca681e7749eb9f6f74a813b0270d687b7cdcb7eeb815606db2d68a448361eb65",
+   "bytes": 68188
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_14.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_14.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "ae12483008dfb803a764f66b31f4aa4f8904e04443e9d3c435aa835db3721b5c",
+   "bytes": 64951
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_15.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_15.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "5add12ae0069f5bca70fb38582b7a4afa7ad7f57c9981d9196c80d2b81fba8cd",
+   "bytes": 43754
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_16.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_16.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "e2e5dac56891b54b55ad7ee949ac79dc0805a267877f664450a12126160b77ed",
+   "bytes": 43596
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_40.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_40.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "eadff971abeb2ad0c64118439317a6d4ad503ab7a2f20212a7bef0403547bf70",
+   "bytes": 107772
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_41.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_41.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "3bd746b1e208cd80372bfc0ff1a22174989a9d32b51137d69fb2b8831ada461b",
+   "bytes": 109822
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_42.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_42.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "336df29cec23b00b13a8f9c20491606765b6bb30f5c4aa2d3f118874993533cb",
+   "bytes": 106377
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_43.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_43.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "c4c2cc3e3d1c828dbcd38cb09a051972f2ed0c46ddba19ad9535c01061cfd9c2",
+   "bytes": 105937
+  },
+  {
+   "path": "wofost72/test_transpiration_wofost72_44.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_transpiration_wofost72_44.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "ca231f4106d228fff2a02f7448ce6477370e46f8240ed1b3a3f9461ad3d37f24",
+   "bytes": 112097
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_10.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_10.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "f0e0ef9b7fca2f32af42e0dfae0495dd263069682ef64ec114981a0ca6fa3d70",
+   "bytes": 199264
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_11.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_11.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "cecb6cf71210beb7a4361a106d728bbeb2967892aadfe7f5701b8623cea7d409",
+   "bytes": 79193
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_12.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_12.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "78695bba730484574d56d5ec211e20b288c35fadc0da06ee2fd1928f89642d6f",
+   "bytes": 65659
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_13.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_13.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "95977199730cf8740ae95c8c9e09138d1b78d96e21a1d88147e676452075835e",
+   "bytes": 88651
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_14.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_14.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "bd1a292ddc298ec61677073011fe86a68e5b61738cc214fb2d2742b536b57858",
+   "bytes": 85369
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_15.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_15.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "e1dca1f0a6c591dbd88189e9f0a0ff0117265b66fdbb5f9ab7b115510e29b388",
+   "bytes": 57841
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_16.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_16.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "67716df24db19739d07e4b7b4743ee2682d08d4fe5994b848eba96847c7e54d6",
+   "bytes": 57041
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_40.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_40.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "271e28fef6fb6fad61d0ca2576b8c052ef5d6733e4b6072364b325cbaed3611d",
+   "bytes": 147201
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_41.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_41.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "5458a3a658704811200b5516c7506fa64c30d560dab9e41495c95bf7ec3d84b1",
+   "bytes": 147348
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_42.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_42.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "9654972160f42577b213fccf4eadb608d3f5d173e181b55723c0fd1736f0b8dc",
+   "bytes": 148746
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_43.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_43.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "ca61ab47f1e211f315504eeacef95b3cdecce257d2ba8d7ae97b03d37ed27bcb",
+   "bytes": 141194
+  },
+  {
+   "path": "wofost72/test_waterlimitedproduction_wofost72_44.yaml",
+   "url": "https://raw.githubusercontent.com/ajwdewit/pcse/cb2286e63cc1c62a652baad10b61f555a4a579a4/tests/test_data/wofost72/test_waterlimitedproduction_wofost72_44.yaml",
+   "repo": "ajwdewit/pcse",
+   "commit": "cb2286e63cc1c62a652baad10b61f555a4a579a4",
+   "sha256": "a415cef841915f046843823c679d0239fe03a2ed19f0df72690074e0f1711fe6",
+   "bytes": 156340
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+# Generic medium-texture single-layer soil for the WOFOST 7.2 classic water balance (free drainage).
+# [E] estimate: the values equal the PCSE DummySoilDataProvider defaults and are NOT a Hungarian soil.
+# Hungarian scenario soils (HYPRES texture-class means [E]) are a later C6 step (YIELD_MODEL_Y_POTATO_MAIZE.md section 6).
+format: cropsim-wofost72-params-1
+id: generic_medium_texture
+crop: ""
+params:
+  SMFCF:  {v: 0.30, unit: "cm3 cm-3", conf: E, src: "pcse DummySoilDataProvider default (pcse/input/soildataproviders.py), not site data"}
+  SM0:    {v: 0.40, unit: "cm3 cm-3", conf: E, src: "pcse DummySoilDataProvider default"}
+  SMW:    {v: 0.10, unit: "cm3 cm-3", conf: E, src: "pcse DummySoilDataProvider default"}
+  SMLIM:  {v: 0.40, unit: "cm3 cm-3", conf: E, src: "initial soil moisture limit: set equal to SM0 [E]"}
+  CRAIRC: {v: 0.06, unit: "cm3 cm-3", conf: E, src: "pcse DummySoilDataProvider default"}
+  SOPE:   {v: 10.0, unit: "cm d-1", conf: E, src: "pcse DummySoilDataProvider default"}
+  KSUB:   {v: 10.0, unit: "cm d-1", conf: E, src: "pcse DummySoilDataProvider default"}
+  K0:     {v: 10.0, unit: "cm d-1", conf: E, src: "pcse DummySoilDataProvider default"}
+  RDMSOL: {v: 120.0, unit: "cm", conf: E, src: "maximum rooting depth of the soil, memo section 6 [E] 120 cm"}
+  IFUNRN: {v: 0.0, unit: "-", conf: D, src: "no non-infiltrating rain fraction depends on intensity [D]"}
+  NOTINF: {v: 0.0, unit: "-", conf: D, src: "all rain infiltrates (no surface runoff modelled) [D]"}
+  SSMAX:  {v: 0.0, unit: "cm", conf: D, src: "no surface storage [D]"}
+  SSI:    {v: 0.0, unit: "cm", conf: D, src: "no initial surface storage [D]"}
+  WAV:    {v: 10.0, unit: "cm", conf: E, src: "initial available water in the rooting zone, field capacity is about 20 cm over 100 cm [E]"}
