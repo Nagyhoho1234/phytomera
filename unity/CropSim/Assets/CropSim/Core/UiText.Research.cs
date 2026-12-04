@@ -1,0 +1,173 @@
+namespace CropSim.Core
+{
+    public static partial class UiText
+    {
+        // W4 research workspace: run browser, plant view, ledger, provenance, continuation, execution.
+        static void Research()
+        {
+            Add("Run A", "A futtatás");
+            Add("Run B", "B futtatás");
+            Add("Compare A and B", "A és B összehasonlítása");
+            Add("Open 80-day tomato example", "80 napos paradicsom-példa megnyitása");
+            Add("Import runs and inspect provenance", "Futtatások importálása és az eredet vizsgálata");
+            Add("Cancel import", "Importálás megszakítása");
+            Add("Inspect records from", "Rekordok vizsgálata innen:");
+            Add("Previous day", "Előző nap");
+            Add("Next day", "Következő nap");
+            Add("No run loaded.", "Nincs betöltött futtatás.");
+            Add("Research runs", "Kutatási futtatások");
+            Add("Back to simulation", "Vissza a szimulációhoz");
+            Add("Choose a run", "Válasszon futtatást");
+            Add("Follow a Twiggy Red tomato from transplant through day 80, or import a committed CropSim run.", "Kövessen egy Twiggy Red paradicsomot az ültetéstől a 80. napig, vagy importáljon egy rögzített CropSim-futtatást.");
+            Add("Import a committed CropSim run to explore its recorded days.", "Importáljon egy rögzített CropSim-futtatást a rögzített napjainak felfedezéséhez.");
+            Add("Plant view", "Növénynézet");
+            Add("Open a run to inspect its committed plant development.", "Nyisson meg egy futtatást a rögzített növényfejlődés vizsgálatához.");
+            Add("Load a local .csrun or .csrun.gz bundle.", "Helyi .csrun vagy .csrun.gz csomag betöltése.");
+            Add("Days after transplant (DAT)", "Ültetés óta eltelt napok (DAT)");
+            Add("Daily metrics and ledger", "Napi mutatók és főkönyv");
+            Add("Export this day", "Ennek a napnak az exportálása");
+            Add("Copy displayed DAT TSV", "A megjelenített DAT TSV másolása");
+            Add("Save displayed DAT TSV", "A megjelenített DAT TSV mentése");
+            Add("Save organ and event TSV", "Szerv- és esemény-TSV mentése");
+            Add("Native inventory and events", "Natív leltár és események");
+            Add("Bundle path", "Csomag elérési útja");
+            Add("Load run ", "Futtatás betöltése: ");
+            Add("Run provenance", "A futtatás eredete");
+            Add("Enter a bundle path.", "Adja meg a csomag elérési útját.");
+            Add(" load failed. ", " betöltése sikertelen. ");
+            Add(" import cancelled.", " importálása megszakítva.");
+            Add("Replaying checkpoint DAT ", "Ellenőrzőpont újrajátszása, DAT ");
+            Add(" and validating continuation through DAT ", " és a folytatás ellenőrzése eddig: DAT ");
+            Add("Running and validating native research through DAT ", "A natív kutatási futtatás és ellenőrzése eddig: DAT ");
+            Add("Checkpoint DAT ", "Ellenőrzőpont DAT ");
+            Add("Requested DAT ", "Kért DAT ");
+            Add(" · Run A committed DAT ", " · Az A futtatás rögzített DAT-ja ");
+            Add(". Saved ", ". Mentve: ");
+            Add("Checkpoint continuation cancelled.", "Az ellenőrzőpont folytatása megszakítva.");
+            Add("Research run cancelled.", "A kutatási futtatás megszakítva.");
+            Add("Checkpoint continuation failed. ", "Az ellenőrzőpont folytatása sikertelen. ");
+            Add("Research run failed. ", "A kutatási futtatás sikertelen. ");
+            Add("Cancelling the native research run…", "A natív kutatási futtatás megszakítása…");
+            Add("Could not stop the native research process. ", "A natív kutatási folyamatot nem sikerült leállítani. ");
+            Add("Choose a committed DAT between 0 and ", "Válasszon rögzített DAT-ot 0 és eközött: ");
+            AddExact("Pause", "Szünet");
+            AddExact("Play", "Lejátszás");
+            Add("Committed DAT 0–", "Rögzített DAT 0–");
+            Add(" · Subdivision depth ", " · Felosztási mélység ");
+            Add("  ·  Subdivision depth ", "  ·  Felosztási mélység ");
+            Add("Demand ", "Igény ");
+            Add("Source ", "Forrás ");
+            Add("Path ", "Útvonal ");
+            Add("Format ", "Formátum ");
+            Add("Light mode ", "Fényüzemmód ");
+            Add("Parameter set ", "Paraméterkészlet ");
+            Add("Declared case SHA-256 ", "Deklarált eset SHA-256 ");
+            Add("Declared build ", "Deklarált összeállítás ");
+            Add("Declared hash policy ", "Deklarált lenyomat-szabályzat ");
+            Add("Declared base revision ", "Deklarált alapváltozat ");
+            Add("Declared base file SHA-256 ", "Deklarált alapfájl SHA-256 ");
+            Add("Computed file SHA-256 ", "Számított fájl SHA-256 ");
+            Add("Computed payload SHA-256 ", "Számított adattartalom SHA-256 ");
+            Add("Declared scenario provenance ", "Deklarált forgatókönyv-eredet ");
+            Add("Computed executed scenario file SHA-256 ", "Számított végrehajtott forgatókönyv-fájl SHA-256 ");
+            Add("Continued from DAT ", "Folytatva innen: DAT ");
+            Add("Checkpoint file SHA-256 ", "Ellenőrzőpont-fájl SHA-256 ");
+            Add("Checkpoint payload SHA-256 ", "Ellenőrzőpont adattartalom SHA-256 ");
+            Add("A/B shows descriptive differences at shared DAT. ", "Az A/B leíró jellegű eltéréseket mutat a közös DAT-nál. ");
+            Add("DAT alignment uses the recorded transplant day.", "A DAT szerinti igazítás a rögzített ültetési napot használja.");
+            Add("Comparison unavailable. ", "Az összehasonlítás nem érhető el. ");
+            Add("DAT 0 · Transplant snapshot", "DAT 0 · Ültetési pillanatkép");
+            Add(" · Closing snapshot", " · Záró pillanatkép");
+            Add("Declared native state hash A ", "Deklarált natív állapot-lenyomat A ");
+            Add("Declared native state hash B ", "Deklarált natív állapot-lenyomat B ");
+            Add("Declared native state hash ", "Deklarált natív állapot-lenyomat ");
+            Add("Measure per plant", "Mutató növényenként");
+            Add("Plant thermal age (°C d)", "A növény hőidő-kora (°C nap)");
+            Add("Attached structure (mg dry matter)", "A növényen lévő szerkezet (mg szárazanyag)");
+            Add("Root (mg dry matter)", "Gyökér (mg szárazanyag)");
+            Add("Stem (mg dry matter)", "Szár (mg szárazanyag)");
+            Add("Foliage (mg dry matter)", "Lomb (mg szárazanyag)");
+            Add("Truss support (mg dry matter)", "Fürttartó (mg szárazanyag)");
+            Add("Attached fruit (mg dry matter)", "A növényen lévő termés (mg szárazanyag)");
+            Add("Attached fruit (count)", "A növényen lévő termés (db)");
+            Add("Ripe attached fruit (count)", "A növényen lévő érett termés (db)");
+            Add("Closing reserve (mg CH₂O)", "Záró tartalék (mg CH₂O)");
+            Add("DAT 0 is the initialized transplant. Daily ledger and events start at DAT 1.", "A DAT 0 az inicializált ültetvény. A napi főkönyv és az események a DAT 1-gyel kezdődnek.");
+            Add("Daily ledger", "Napi főkönyv");
+            Add("Gross substrate (mg CH₂O)", "Bruttó szubsztrát (mg CH₂O)");
+            Add("Maintenance requested (mg CH₂O)", "Kért fenntartás (mg CH₂O)");
+            Add("Maintenance paid (mg CH₂O)", "Kifizetett fenntartás (mg CH₂O)");
+            Add("Maintenance unpaid (mg CH₂O)", "Ki nem fizetett fenntartás (mg CH₂O)");
+            Add("Allocation (mg CH₂O)", "Elosztás (mg CH₂O)");
+            Add("Structural gain (mg dry matter)", "Szerkezeti gyarapodás (mg szárazanyag)");
+            Add("Exported structure (mg dry matter)", "Exportált szerkezet (mg szárazanyag)");
+            Add("Exported reserve (mg CH₂O)", "Exportált tartalék (mg CH₂O)");
+            Add("Recorded events · DAT ", "Rögzített események · DAT ");
+            Add("No day ledger at transplant.", "Az ültetéskor nincs napi főkönyv.");
+            Add("No recorded events.", "Nincs rögzített esemény.");
+            Add(" · organ ", " · szerv ");
+            Add(" · structure export ", " · szerkezet-export ");
+            Add(" mg dry matter", " mg szárazanyag");
+            Add(" · reserve export ", " · tartalék-export ");
+            Add("Organ records · ", "Szervrekordok · ");
+            Add(" issued IDs", " kiadott azonosító");
+            Add("Attached, ripe", "A növényen, érett");
+            Add("Removed DAT ", "Eltávolítva, DAT ");
+            Add(" · born DAT ", " · születés DAT ");
+            Add(" · axis ", " · tengely ");
+            Add(" · rank ", " · rang ");
+            Add(" · slot ", " · pozíció ");
+            Add("Thermal age ", "Hőidő-kor ");
+            Add(" °C d · stock ", " °C nap · készlet ");
+            Add(" mg dry matter · export ", " mg szárazanyag · export ");
+            Add("Copied displayed DAT ", "A megjelenített DAT másolva: ");
+            Add(" with run provenance.", " a futtatás eredetével.");
+            Add("Saved ", "Mentve: ");
+            Add("Export failed. ", "Az exportálás sikertelen. ");
+
+            // continuation
+            Add("Checkpoint", "Ellenőrzőpont");
+            Add("Continue a checkpoint", "Ellenőrzőpont folytatása");
+            Add("Replay the embedded scenario from transplant and extend its committed record through a later DAT.", "A beágyazott forgatókönyv újrajátszása az ültetéstől, a rögzített nyilvántartás kiterjesztése egy későbbi DAT-ig.");
+            Add("Continue checkpoint", "Ellenőrzőpont folytatása");
+            Add("Cancel continuation", "Folytatás megszakítása");
+            Add("Select a slot with an imported checkpoint.", "Válasszon egy importált ellenőrzőpontot tartalmazó pozíciót.");
+            Add("Source DAT ", "Forrás DAT ");
+            Add(" · Forcing horizon ", " · Hajtóerő-horizont ");
+            Add(" · Optical depth ", " · Optikai mélység ");
+            Add("Source SHA-256 ", "Forrás SHA-256 ");
+            Add("Checkpoint limits ", "Ellenőrzőpont-korlátok ");
+            Add(" MiB stored gzip, ", " MiB tárolt gzip, ");
+            Add(" MiB decoded or raw, through optical depth ", " MiB dekódolt vagy nyers, optikai mélységig: ");
+            Add("Staging space ", "Átmeneti tárhely ");
+            Add("Requires ", "Szükséges: ");
+            Add(" MiB including the raw result allowance.", " MiB a nyers eredményre szánt ráhagyással együtt.");
+            Add("There is insufficient free space for this checkpoint job.", "Nincs elég szabad hely ehhez az ellenőrzőpont-feladathoz.");
+            Add("The verified native research runtime is unavailable in this installation.", "Az ellenőrzött natív kutatási futtatókörnyezet nem érhető el ebben a telepítésben.");
+            Add("Eligible target DAT ", "Megengedett cél-DAT ");
+            Add("Enter a valid continuation target. ", "Adjon meg érvényes folytatási célt. ");
+
+            // execution
+            Add("Run a research scenario", "Kutatási forgatókönyv futtatása");
+            Add("The verified native research runtime is unavailable. You can still open, edit and save drafts.", "Az ellenőrzött natív kutatási futtatókörnyezet nem érhető el. A tervezeteket továbbra is megnyithatja, szerkesztheti és mentheti.");
+            Add("Set ", "Állítsa be: ");
+            Add(" to the verified research runtime directory.", " értékét az ellenőrzött kutatási futtatókörnyezet könyvtárára.");
+            Add("Use whole-plant example", "Teljes növény példa használata");
+            Add("Use controlled example", "Kontrollált példa használata");
+            Add("Days after transplant. DAT 0 is the initialized transplant.", "Az ültetés óta eltelt napok. A DAT 0 az inicializált ültetvény.");
+            Add("Run native research scenario", "Natív kutatási forgatókönyv futtatása");
+            Add("Cancel research run", "Kutatási futtatás megszakítása");
+
+            // plant view
+            Add("Drag to rotate. Scroll to zoom. Double-click to reset.", "Húzással forgat. Görgetéssel nagyít. Dupla kattintással alaphelyzet.");
+            Add("Planar leaves · Fruit size illustrates dry mass · Trusses and roots illustrated", "Sík levelek · A termés mérete a szárazanyagot szemlélteti · Fürtök és gyökerek szemléltetve");
+            Add("Reset view", "Nézet visszaállítása");
+            Add("This run has no supported geometry convention.", "Ez a futtatás nem használ támogatott geometriai konvenciót.");
+            Add("This day has incomplete committed geometry dimensions.", "Ennek a napnak hiányosak a rögzített geometriai méretei.");
+            Add("Research plant rendering is unavailable.", "A kutatási növény megjelenítése nem érhető el.");
+            Add("This day has no displayable plant geometry.", "Ennek a napnak nincs megjeleníthető növénygeometriája.");
+            Add("Research plant preview", "Kutatási növény előnézete");
+            Add("Research preview camera", "Kutatási előnézeti kamera");
+        }
+    }
+}

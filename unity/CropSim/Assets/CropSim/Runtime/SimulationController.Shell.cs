@@ -52,6 +52,35 @@ namespace CropSim.Runtime
             _simulationSidebar.style.maxHeight = StyleKeyword.None;
             _simulationSidebar.style.marginTop = 8; _simulationSidebar.style.marginBottom = 8;
             _shell.Refresh();
+            ShowWelcome();
+            UiLocalizer.Start(_root, _language);
+        }
+
+        // ---- first-run welcome ------------------------------------------------
+
+        bool _welcomeChecked, _welcomeOpen;
+        WelcomePanel _welcome;
+
+        /// <summary>Adds the welcome card on top of the shell on the first launch of an interactive session (or with -welcome).</summary>
+        void ShowWelcome()
+        {
+            if (!_welcomeChecked)
+            {
+                _welcomeChecked = true;
+                _welcomeOpen = HasArg("-welcome") || (!Application.isBatchMode && !HasSimulationArguments && !File.Exists(WelcomePanel.FlagPath));
+            }
+            if (!_welcomeOpen) return;
+            _welcome = new WelcomePanel(this, _language);
+            _root.Add(_welcome);
+        }
+
+        internal void CloseWelcome(bool startYieldLesson)
+        {
+            _welcomeOpen = false;
+            _welcome?.RemoveFromHierarchy();
+            _welcome = null;
+            if (!HasArg("-welcome")) WelcomePanel.MarkSeen();
+            if (startYieldLesson) StartLesson("yield-season");
         }
 
         public void SelectProfile(string code)
@@ -312,6 +341,9 @@ namespace CropSim.Runtime
         /// <summary>Renders the plant camera and the UI document into separate off-screen textures and composites them. No screen capture.</summary>
         IEnumerator CaptureShell(string path, int width = 1600, int height = 900)
         {
+            UiLocalizer.Apply(_root, _language);
+            yield return null;
+            yield return null;
             var gpu = GpuGate.Inspect(null);
             if (gpu.Software) throw new InvalidOperationException("Hardware GPU required for screenshots: " + gpu.Reason);
             var document = GetComponent<UIDocument>();
@@ -379,7 +411,25 @@ namespace CropSim.Runtime
             }
             for (int i = 0; i < 20; i++) yield return null;
             if (HasArg("-uiDump")) { var field = _shell.Top.Q<DropdownField>("shell-crop"); DumpStyles(field, 0); DumpStyles(_shell.Top.Q<Button>("shell-profile-F"), 0); }
+            if (HasArg("-textDump")) { UiLocalizer.Apply(_root, _language); File.WriteAllLines(Option("-textDump", required: true), CollectVisibleText(_root)); }
             yield return CaptureShell(path);
+        }
+
+        /// <summary>Every text and tooltip in the live UI tree (also inside collapsed foldouts), for the language audit.</summary>
+        static System.Collections.Generic.List<string> CollectVisibleText(VisualElement root)
+        {
+            var lines = new System.Collections.Generic.List<string>();
+            void Walk(VisualElement element, string path)
+            {
+                if (element.ClassListContains("unity-base-text-field__input")) return;
+                string here = path + "/" + (string.IsNullOrEmpty(element.name) ? element.GetType().Name : element.name);
+                if (element is TextElement text && !string.IsNullOrWhiteSpace(text.text)) lines.Add(here + " :: " + text.text.Replace("\n", " | "));
+                if (!string.IsNullOrEmpty(element.tooltip)) lines.Add(here + " :: [tooltip] " + element.tooltip);
+                if (element is DropdownField dropdown) lines.Add(here + " :: [choices] " + string.Join(" ; ", dropdown.choices.Select(dropdown.formatListItemCallback ?? (c => c))));
+                foreach (var child in element.hierarchy.Children()) Walk(child, here);
+            }
+            Walk(root, "");
+            return lines;
         }
 
         static void DumpStyles(VisualElement element, int depth)
