@@ -248,11 +248,15 @@
                     {
                         "id": "C4",
                         "title": "Calibration and scenario library",
-                        "status": "active",
+                        "status": "accepted",
                         "accept": "Calibrate on part of the public tomato data, report held-out error; real-weather scenarios; potato/maize Y after tomato.",
                         "depends_on": ["C3"],
                         "blockers": [],
                         "links": [
+                            {
+                                "label": "Calibration and held-out report",
+                                "href": "../examples/yield/calibration/index.html"
+                            },
                             {
                                 "label": "Product plan: tracks",
                                 "href": "PRODUCT_PLAN.md#3-tracks-run-in-parallel"
